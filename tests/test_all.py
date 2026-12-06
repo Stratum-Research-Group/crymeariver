@@ -126,3 +126,8 @@ def test_c24_to_c28_smoke():
     c24.main()
     c27.main()
     c28.main()
+
+
+def test_c25_space_probes():
+    import challenges.c25_sha1_space_probes as c25
+    c25.main()

@@ -71,8 +71,12 @@ def main():
     if not _HAS_FPYLLL:
         print("C5 HNP Grid: skipped (fpylll not installed)")
         return
-    for name, (curve, bits, n) in CURVES.items():
-        for b, m in [(32, 14), (24, 20), (16, 30), (12, 40), (8, 60), (0, 50)]:
+    import sys
+    fast = "--fast" in sys.argv
+    curves = {"P-256": CURVES["P-256"]} if fast else CURVES
+    grid = [(32, 14), (0, 50)] if fast else [(32, 14), (24, 20), (16, 30), (12, 40), (8, 60), (0, 50)]
+    for name, (curve, bits, n) in curves.items():
+        for b, m in grid:
             run_cell(name, curve, bits, n, b, m, trials=10)
 
 

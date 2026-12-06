@@ -42,20 +42,21 @@ def main():
     fast = "--fast" in sys.argv
     rows = []
     failed = False
-    for runner, script in CHALLENGES:
-        if fast and any(k in script for k in ("c5_", "c7_", "c3_")):
-            rows.append((script, f"[SKIP] {script}: skipped in --fast mode"))
-            continue
+    from concurrent.futures import ThreadPoolExecutor
+
+    def run_one(item):
+        runner, script = item
+        if fast and any(k in script for k in ("c7_", "c3_")):
+            return [(script, f"[SKIP] {script}: skipped in --fast mode")], False
         if runner == "sage" and shutil.which("sage") is None:
             line = f"[SKIP] {script}: sage not installed"
-            rows.append((script, line))
-            print(line)
-            continue
+            return [(script, line)], False
         cmd = [sys.executable if runner == "python3" else runner, script]
-        if fast and any(k in script for k in ("c10_", "c24_")):
+        if fast and any(k in script for k in ("c5_", "c10_", "c24_")):
             cmd.append("--fast")
         try:
             proc = subprocess.run(cmd, capture_output=True, text=True, check=True)
+            out_rows = []
             for line in proc.stdout.strip().splitlines():
                 low = line.lower()
                 if "skipped" in low:
@@ -64,13 +65,19 @@ def main():
                     tag = "PASS"
                 else:
                     tag = "INFO"
-                rows.append((script, f"[{tag}] {line}"))
-                print(line)
+                out_rows.append((script, f"[{tag}] {line}"))
+            return out_rows, False
         except subprocess.CalledProcessError as exc:
-            failed = True
             err = (exc.stderr or exc.stdout or str(exc)).strip().splitlines()[-1:] or ["error"]
-            rows.append((script, f"[FAIL] {err[0]}"))
-            print(f"[FAIL] {script}: {err[0]}")
+            return [(script, f"[FAIL] {err[0]}")], True
+
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        for out_rows, is_fail in pool.map(run_one, CHALLENGES):
+            if is_fail:
+                failed = True
+            for script, line in out_rows:
+                rows.append((script, line))
+                print(line)
 
     md = [
         "# Proper Challenges Results",
