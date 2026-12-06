@@ -65,7 +65,8 @@ def main():
     assert bits_matched >= 6, f"Bit recovery too low: {bits_matched}/16"
 
     # Negative control: constant-time C++ kernel (libcrypto_kernels.so c_pow_mod64_ct)
-    import ctypes, os
+    import ctypes
+    import os
     ct_msg = "ct_ctrl=SKIP"
     so_path = os.path.join(os.path.dirname(os.path.dirname(__file__)), "libcrypto_kernels.so")
     if os.path.exists(so_path):

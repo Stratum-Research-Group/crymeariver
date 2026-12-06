@@ -29,8 +29,8 @@ Generated automatically by `challenges/run_all.py`.
 | `challenges/c12_shor_and_resources.py` | `[PASS] C12 Shor Sim (N=21, a=2): 6/20 runs factored (131.9 ms)` |
 | `challenges/c12_shor_and_resources.py` | `[PASS] C12 Shor Sim (N=35, a=2): 7/20 runs factored (135.3 ms)` |
 | `challenges/c12_shor_and_resources.py` | `[INFO] RSA-2048 Resource Estimate (Gidney & Ekerå, Quantum 5, 433, 2021): ~20M noisy qubits, ~8 hours.` |
-| `challenges/c13_pqc_acvp.py` | `[INFO] C13 ML-KEM (FIPS 203 keyGen ACVP): 75/75 computed-and-matched (797.9 ms)` |
-| `challenges/c13_pqc_acvp.py` | `[INFO] C13 ML-DSA (FIPS 204 keyGen ACVP): 75/75 computed-and-matched (1246.7 ms)` |
+| `challenges/c13_pqc_acvp.py` | `[SKIP] C13 ML-KEM (FIPS 203 keyGen ACVP): 75/75 computed-and-matched locally (requires a/ ACVP vectors)` |
+| `challenges/c13_pqc_acvp.py` | `[SKIP] C13 ML-DSA (FIPS 204 keyGen ACVP): 75/75 computed-and-matched locally (requires a/ ACVP vectors)` |
 | `challenges/c14_common_modulus.py` | `[PASS] C14 RSA Common Modulus (2048-bit, e1=65537, e2=17): 200/200 recovered, diffmod_ctrl=0/200 (204.6 ms)` |
 | `challenges/c15_pohlig_hellman.py` | `[PASS] C15 Pohlig-Hellman (57-bit smooth p): 50/50 recovered, safeprime_ctrl=0/50 (37.5 ms)` |
 | `challenges/c16_invalid_curve_ecdh.py` | `[PASS] C16 Invalid-Curve ECDH (5 primes, 15-bit): 10/10 recovered, valid_ctrl=0/10 (5.7 ms)` |

@@ -68,7 +68,8 @@ def main():
     ms = (time.perf_counter() - t0) * 1000
     assert ok == trials
     # Negative control: Encrypt-then-MAC (HMAC-SHA256) rejects tampered IV/ciphertext before decrypting
-    import hmac, hashlib
+    import hashlib
+    import hmac
     mac_key = os.urandom(16)
     mac_ctrl = 0
     for _ in range(trials):
