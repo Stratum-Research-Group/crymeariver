@@ -35,3 +35,14 @@ jobs:
           python3 challenges/c8_hastad_broadcast.py
           python3 challenges/c9_crt_fault.py
           python3 challenges/c12_shor_and_resources.py
+
+  sage:
+    runs-on: ubuntu-latest
+    container:
+      image: sagemath/sagemath:latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run SageMath challenges
+        run: |
+          sage challenges/c7_coppersmith.sage
+          sage challenges/c26_boneh_durfee.sage

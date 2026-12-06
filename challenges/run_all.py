@@ -85,6 +85,11 @@ def main():
 
     Path("RESULTS.md").write_text("\n".join(md) + "\n")
     print("\nWrote RESULTS.md")
+    if "--json" in sys.argv:
+        import json
+        json_rows = [{"script": s, "output": o} for s, o in rows]
+        Path("RESULTS.json").write_text(json.dumps(json_rows, indent=2) + "\n")
+        print("Wrote RESULTS.json")
     if failed:
         sys.exit(1)
 

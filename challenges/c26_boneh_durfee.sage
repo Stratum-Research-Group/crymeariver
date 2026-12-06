@@ -12,7 +12,7 @@ from sage.all import ZZ, PolynomialRing, Matrix, next_prime, set_random_seed, in
 set_random_seed(2026)
 
 
-def boneh_durfee_recover(N, e, delta: float = 0.27, m: int = 5, t: int = 2):
+def boneh_durfee_recover(N, e, delta: float = 0.27, m: int = 5, t: int = 1):
     R = PolynomialRing(ZZ, names=("x", "y"))
     x, y = R.gen(0), R.gen(1)
     A = N + 1

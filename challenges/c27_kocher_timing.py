@@ -25,6 +25,10 @@ def main():
     samples = 400
     bases = [rng.randrange(2, p - 1) for _ in range(samples)]
 
+    # Warmup to avoid cold-start CPU frequency scaling skew
+    for b in bases[:20]:
+        pow_mod_vartime(b, 0x0001, p, 16)
+
     # Compare 0-heavy exponent (0x0001) vs 1-heavy exponent (0xFFFF)
     t0 = time.perf_counter_ns()
     for b in bases:
@@ -42,8 +46,8 @@ def main():
     # Bit-by-bit timing recovery of a 16-bit secret exponent via differential prefix timing
     secret_d = 0b1011010011001010
     recovered_d = 0
-    p_big = (1 << 2048) - 1
-    bases_big = [rng.randrange(2, p_big - 1) for _ in range(80)]
+    p_big = (1 << 4096) - 1
+    bases_big = [rng.randrange(2, p_big - 1) for _ in range(120)]
     def min_ns(exp_val: int, n_bits: int) -> int:
         best = 1 << 60
         for _ in range(3):
