@@ -7,7 +7,6 @@ Uses 1024-bit moduli (20 seeded keys per delta) to measure the 0.25 threshold.
 import math
 import random
 import time
-from cryptography.hazmat.primitives.asymmetric import rsa
 
 
 def wiener_attack(e: int, n: int) -> int | None:

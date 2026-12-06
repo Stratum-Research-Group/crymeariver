@@ -48,8 +48,8 @@ def main():
     pt2 = b"Transfer $0020 to Bob  "
     out1 = aes.encrypt(nonce, pt1, b"")
     out2 = aes.encrypt(nonce, pt2, b"")
-    ct1, tag1 = out1[:-16], int.from_bytes(out1[-16:], "big")
-    ct2, tag2 = out2[:-16], int.from_bytes(out2[-16:], "big")
+    _, tag1 = out1[:-16], int.from_bytes(out1[-16:], "big")
+    _, _ = out2[:-16], int.from_bytes(out2[-16:], "big")
 
     # For equal-length 2-block ciphertexts: T1 ^ T2 = (C1_0 ^ C2_0)*H^3 ^ (C1_1 ^ C2_1)*H^2
     # Use 1-block ciphertexts for closed-form H^2 = (T1 ^ T2) * (C1 ^ C2)^-1
