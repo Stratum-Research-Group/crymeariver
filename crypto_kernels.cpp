@@ -387,6 +387,14 @@ uint64_t c_ct_max_u64(uint64_t a, uint64_t b) {
     uint64_t mask = -lt;
     return (a & ~mask) | (b & mask);
 }
+uint64_t c_ct_rotl64(uint64_t x, uint32_t r) {
+    uint32_t s = r & 63U;
+    return (x << s) | (x >> ((-s) & 63U));
+}
+uint64_t c_ct_rotr64(uint64_t x, uint32_t r) {
+    uint32_t s = r & 63U;
+    return (x >> s) | (x << ((-s) & 63U));
+}
 uint64_t c_tonelli_shanks(uint64_t n, uint64_t p) {
     return tonelli_shanks(n, p);
 }

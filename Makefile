@@ -2,7 +2,7 @@ CXX = g++
 CXXFLAGS = -O3 -march=native -std=c++20 -fopenmp -Wall -Wextra
 NVCC = /opt/cuda/bin/nvcc
 
-.PHONY: all cuda test clean
+.PHONY: all cuda test full bench-gpu lint ci-local check-results sync-results clean
 
 all: crypto_kernels libcrypto_kernels.so
 

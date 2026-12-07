@@ -145,3 +145,9 @@ Generated automatically by `challenges/run_all.py`.
 | `challenges/c116_rsa_oaep_label_binding.py` | `[PASS] c116_rsa_oaep_label_binding: valid=20/20, wrong_label_bypass=0/40` |
 | `challenges/c117_hmac_truncation_forgery.py` | `[PASS] c117_hmac_truncation_forgery: 8bit_forged=1/1 (attempts=127), 512bit_forged=0/256` |
 | `challenges/c118_p256_offcurve_point_rejection.py` | `[PASS] c118_p256_offcurve_point_rejection: valid=20/20, offcurve_rejected=20/20` |
+| `challenges/c119_aes_gmac_aad_only.py` | `[PASS] c119_aes_gmac_aad_only: valid=20/20, aad_tamper_bypass=0/20` |
+| `challenges/c120_ct_rotate_u64.py` | `[PASS] c120_ct_rotate_u64: random=10000/10000, edges=40/40 PASS` |
+| `challenges/c121_x448_key_agreement.py` | `[PASS] c121_x448_key_agreement: matched=20/20 (56B), wrong_peer_match=0/20` |
+| `challenges/c122_ed448_sign_verify.py` | `[PASS] c122_ed448_sign_verify: valid=20/20 (114B), msg_tamper_bypass=0/20, sig_tamper_bypass=0/20` |
+| `challenges/c123_aes_key_wrap_rfc3394.py` | `[PASS] c123_aes_key_wrap_rfc3394: valid=20/20 (40B), tamper_bypass=0/20` |
+| `challenges/c124_poly1305_mac_standalone.py` | `[PASS] c124_poly1305_mac_standalone: valid=20/20 (16B), msg_tamper_bypass=0/20, tag_tamper_bypass=0/20` |

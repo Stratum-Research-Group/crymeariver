@@ -83,6 +83,12 @@ _lib.c_ct_min_u64.restype = ctypes.c_uint64
 _lib.c_ct_max_u64.argtypes = [ctypes.c_uint64, ctypes.c_uint64]
 _lib.c_ct_max_u64.restype = ctypes.c_uint64
 
+_lib.c_ct_rotl64.argtypes = [ctypes.c_uint64, ctypes.c_uint32]
+_lib.c_ct_rotl64.restype = ctypes.c_uint64
+
+_lib.c_ct_rotr64.argtypes = [ctypes.c_uint64, ctypes.c_uint32]
+_lib.c_ct_rotr64.restype = ctypes.c_uint64
+
 _lib.c_tonelli_shanks.argtypes = [ctypes.c_uint64, ctypes.c_uint64]
 _lib.c_tonelli_shanks.restype = ctypes.c_uint64
 
@@ -190,6 +196,14 @@ def ct_min_u64(a: int, b: int) -> int:
 
 def ct_max_u64(a: int, b: int) -> int:
     return _lib.c_ct_max_u64(a, b)
+
+
+def ct_rotl64(x: int, r: int) -> int:
+    return _lib.c_ct_rotl64(x, r)
+
+
+def ct_rotr64(x: int, r: int) -> int:
+    return _lib.c_ct_rotr64(x, r)
 
 
 def tonelli_shanks(n: int, p: int) -> int:

@@ -125,6 +125,12 @@ CHALLENGES = [
     ("python3", "challenges/c116_rsa_oaep_label_binding.py"),
     ("python3", "challenges/c117_hmac_truncation_forgery.py"),
     ("python3", "challenges/c118_p256_offcurve_point_rejection.py"),
+    ("python3", "challenges/c119_aes_gmac_aad_only.py"),
+    ("python3", "challenges/c120_ct_rotate_u64.py"),
+    ("python3", "challenges/c121_x448_key_agreement.py"),
+    ("python3", "challenges/c122_ed448_sign_verify.py"),
+    ("python3", "challenges/c123_aes_key_wrap_rfc3394.py"),
+    ("python3", "challenges/c124_poly1305_mac_standalone.py"),
 ]
 
 

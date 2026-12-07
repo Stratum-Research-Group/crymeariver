@@ -116,3 +116,9 @@
 - **`C116` (RSA-OAEP Label Binding):** Binding a protocol context string in the OAEP `label` prevents cross-context ciphertext decryption.
 - **`C117` (HMAC Tag Truncation):** Truncating HMAC-SHA512 to 8 bits allows blind forgery in `<= 256` tries; retain full tag length.
 - **`C118` (P-256 Off-Curve Point Rejection):** Validate received ECDH public keys lie on the curve to prevent invalid-curve attacks.
+- **`C119` (AES-GMAC AAD-Only):** AES-GCM with empty plaintext acts as GMAC, authenticating AAD and rejecting 1-bit AAD tampering.
+- **`C120` (Constant-Time 64-Bit Rotations):** UB-free `c_ct_rotl64` and `c_ct_rotr64` avoid `<< 64` undefined behavior on `r=0` and `r>=64`.
+- **`C121` (X448 Key Agreement):** RFC 7748 Curve448 derives 56-byte shared secrets with 224-bit security margin.
+- **`C122` (Ed448 Signatures):** RFC 8032 Ed448 114-byte deterministic signatures reject 1-bit message and signature tampering.
+- **`C123` (RFC 3394 AES Key Wrap):** Authenticated key wrapping detects 1-bit wrapped-key tampering via `InvalidUnwrap`.
+- **`C124` (Standalone Poly1305 MAC):** Fresh per-message 32-byte keys produce 16-byte tags rejecting message and tag tampering.

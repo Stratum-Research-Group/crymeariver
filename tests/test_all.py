@@ -377,3 +377,18 @@ def test_c113_to_c118_smoke():
     c116.main()
     c117.main()
     c118.main()
+
+
+def test_c119_to_c124_smoke():
+    import challenges.c119_aes_gmac_aad_only as c119
+    import challenges.c120_ct_rotate_u64 as c120
+    import challenges.c121_x448_key_agreement as c121
+    import challenges.c122_ed448_sign_verify as c122
+    import challenges.c123_aes_key_wrap_rfc3394 as c123
+    import challenges.c124_poly1305_mac_standalone as c124
+    c119.main()
+    c120.main()
+    c121.main()
+    c122.main()
+    c123.main()
+    c124.main()

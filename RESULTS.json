@@ -562,5 +562,29 @@
   {
     "script": "challenges/c118_p256_offcurve_point_rejection.py",
     "output": "[PASS] c118_p256_offcurve_point_rejection: valid=20/20, offcurve_rejected=20/20"
+  },
+  {
+    "script": "challenges/c119_aes_gmac_aad_only.py",
+    "output": "[PASS] c119_aes_gmac_aad_only: valid=20/20, aad_tamper_bypass=0/20"
+  },
+  {
+    "script": "challenges/c120_ct_rotate_u64.py",
+    "output": "[PASS] c120_ct_rotate_u64: random=10000/10000, edges=40/40 PASS"
+  },
+  {
+    "script": "challenges/c121_x448_key_agreement.py",
+    "output": "[PASS] c121_x448_key_agreement: matched=20/20 (56B), wrong_peer_match=0/20"
+  },
+  {
+    "script": "challenges/c122_ed448_sign_verify.py",
+    "output": "[PASS] c122_ed448_sign_verify: valid=20/20 (114B), msg_tamper_bypass=0/20, sig_tamper_bypass=0/20"
+  },
+  {
+    "script": "challenges/c123_aes_key_wrap_rfc3394.py",
+    "output": "[PASS] c123_aes_key_wrap_rfc3394: valid=20/20 (40B), tamper_bypass=0/20"
+  },
+  {
+    "script": "challenges/c124_poly1305_mac_standalone.py",
+    "output": "[PASS] c124_poly1305_mac_standalone: valid=20/20 (16B), msg_tamper_bypass=0/20, tag_tamper_bypass=0/20"
   }
 ]

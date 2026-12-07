@@ -191,3 +191,14 @@
 - `C118` NIST P-256 ECDH off-curve public key point rejection (`20/20` valid, `20/20` off-curve rejected)
 - Added `make sync-results` target in `Makefile` to sync `RESULTS.json` from `RESULTS.md` and run `make check-results`
 - Updated `README.md` (`C1`–`C118` + Category Index), `CHALLENGE_WEAKNESSES.md` (`C113`–`C118`), `CITATION.cff` (`3.3.0`), and synced `RESULTS.md` & `RESULTS.json` (141 rows, zero `[SKIP]`, zero `[FAIL]`)
+
+## [3.4.0] - 2026-12-07
+### Added
+- `C119` AES-GMAC (AAD-only authentication with empty plaintext, `20/20` valid, `0/20` AAD tamper bypass)
+- `C120` Constant-time UB-free C++20 `c_ct_rotl64` & `c_ct_rotr64` bit-rotation kernels (`10,000` random + `40` edges exact)
+- `C121` RFC 7748 X448 (Curve448, 56B) ECDH key agreement (`20/20` matched, `0/20` wrong-peer match)
+- `C122` RFC 8032 Ed448 (114B) sign/verify + 1-bit message/signature tamper rejection (`20/20` valid, `0/20` bypasses)
+- `C123` RFC 3394 AES-256 Key Wrap (`20/20` exact 40B wrap/unwrap, `0/20` tamper bypass)
+- `C124` Standalone Poly1305 one-time MAC (`20/20` valid 16B tags, `0/20` message/tag tamper bypass)
+- Updated `.PHONY` in `Makefile` to include all utility targets
+- Updated `README.md` (`C1`–`C124` + Category Index), `CHALLENGE_WEAKNESSES.md` (`C119`–`C124`), `CITATION.cff` (`3.4.0`), and synced `RESULTS.md` & `RESULTS.json` (147 rows, zero `[SKIP]`, zero `[FAIL]`)
