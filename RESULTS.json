@@ -370,5 +370,21 @@
   {
     "script": "challenges/c72_rsa_leaked_dp.py",
     "output": "[PASS] C72 RSA-CRT Leaked d_p Factoring (1024-bit): 10/10 factored, random_dp_ctrl=0/10 (95.9 ms)"
+  },
+  {
+    "script": "challenges/c73_pollard_p_minus_1.py",
+    "output": "[PASS] C73 Pollard p-1 Smooth-Prime (512-bit): 5/5 factored, random_prime_ctrl=0/5 (24.2 ms)"
+  },
+  {
+    "script": "challenges/c74_williams_p_plus_1.py",
+    "output": "[PASS] C74 Williams p+1 Lucas Factoring (512-bit): 3/3 factored, random_prime_ctrl=0/3 (191.5 ms)"
+  },
+  {
+    "script": "challenges/c75_lenstra_ecm.py",
+    "output": "[PASS] C75 Lenstra ECM (20-bit factor in 120-bit N): 5/5 factored, prime_ctrl=0/5 (138.1 ms)"
+  },
+  {
+    "script": "challenges/c76_ct_cswap_u64.py",
+    "output": "[PASS] C76 Constant-Time C++20 cswap: 10000/10000 exact, cond0_vs_cond1_ratio=1.00x PASS (46.5 ms)"
   }
 ]

@@ -36,5 +36,8 @@ lint:
 ci-local: clean all test
 	python3 challenges/run_all.py --fast --json --summary
 
+check-results:
+	python3 -c 'import json; d=json.load(open("RESULTS.json")); assert all("[FAIL]" not in r["output"] for r in d), "FAIL found in RESULTS.json"; print(f"RESULTS.json OK ({len(d)} rows, 0 FAIL)")'
+
 clean:
 	rm -f crypto_kernels libcrypto_kernels.so batch_modexp c29_cayley_tensor_qubit lib_c29_cuda.so

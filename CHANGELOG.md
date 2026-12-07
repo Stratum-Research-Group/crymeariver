@@ -103,3 +103,11 @@
 - `C72` RSA-CRT 1024-bit factoring from leaked $d_p$ only (`10/10` factored, `0/10` random-$d_p$ control)
 - Branchless C++20 `c_ct_cswap_u64` kernel in `crypto_kernels.cpp` + `ct_cswap_u64()` in `kernels_ctypes.py`
 - Updated `README.md` (`C1`–`C72` + Category Index), `CITATION.cff` (`1.9.0`), and synced `RESULTS.md` & `RESULTS.json` (93 rows, zero `[SKIP]`)
+
+## [2.0.0] - 2026-12-07
+### Added
+- `C73` Pollard's $p - 1$ smooth-prime 512-bit RSA factoring (`5/5` factored, `0/5` random-prime control)
+- `C74` Williams' $p + 1$ Lucas-sequence 512-bit RSA factoring (`3/3` factored, `0/3` random-prime control)
+- `C75` Lenstra ECM small-factor extraction (`5/5` factored, `0/5` prime-modulus control)
+- `C76` Constant-time C++20 `c_ct_cswap_u64` conditional-swap verification (`10,000/10,000` exact, `1.00x` ratio)
+- `Makefile` `check-results` target, `CHALLENGE_WEAKNESSES.md` (`C69`–`C76`), `CITATION.cff` (`2.0.0`), and synced `RESULTS.md` & `RESULTS.json` (97 rows, zero `[SKIP]`, zero `[FAIL]`)

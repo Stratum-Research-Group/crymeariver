@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this repository, please cite it as below."
 title: "Cry Me a River: Cryptographic Challenges, Kernels & Hardening Demos"
-version: "1.9.0"
+version: "2.0.0"
 authors:
   - name: "Nicholas Charles Mynhardt"
     affiliation: "Stratum Research Group"

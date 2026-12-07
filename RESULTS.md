@@ -99,3 +99,7 @@ Generated automatically by `challenges/run_all.py`.
 | `challenges/c70_birthday_collision.py` | `[PASS] C70 Birthday Collision (32-bit SHA-256): collision found in 9534 hashes PASS, full_256_ctrl=0 (5.8 ms)` |
 | `challenges/c71_cbcmac_forgery.py` | `[PASS] C71 CBC-MAC Variable-Length Forgery: 20/20 forged PASS, hmac_ctrl=0/20 (0.8 ms)` |
 | `challenges/c72_rsa_leaked_dp.py` | `[PASS] C72 RSA-CRT Leaked d_p Factoring (1024-bit): 10/10 factored, random_dp_ctrl=0/10 (95.9 ms)` |
+| `challenges/c73_pollard_p_minus_1.py` | `[PASS] C73 Pollard p-1 Smooth-Prime (512-bit): 5/5 factored, random_prime_ctrl=0/5 (24.2 ms)` |
+| `challenges/c74_williams_p_plus_1.py` | `[PASS] C74 Williams p+1 Lucas Factoring (512-bit): 3/3 factored, random_prime_ctrl=0/3 (191.5 ms)` |
+| `challenges/c75_lenstra_ecm.py` | `[PASS] C75 Lenstra ECM (20-bit factor in 120-bit N): 5/5 factored, prime_ctrl=0/5 (138.1 ms)` |
+| `challenges/c76_ct_cswap_u64.py` | `[PASS] C76 Constant-Time C++20 cswap: 10000/10000 exact, cond0_vs_cond1_ratio=1.00x PASS (46.5 ms)` |

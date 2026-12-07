@@ -79,6 +79,10 @@ CHALLENGES = [
     ("python3", "challenges/c70_birthday_collision.py"),
     ("python3", "challenges/c71_cbcmac_forgery.py"),
     ("python3", "challenges/c72_rsa_leaked_dp.py"),
+    ("python3", "challenges/c73_pollard_p_minus_1.py"),
+    ("python3", "challenges/c74_williams_p_plus_1.py"),
+    ("python3", "challenges/c75_lenstra_ecm.py"),
+    ("python3", "challenges/c76_ct_cswap_u64.py"),
 ]
 
 

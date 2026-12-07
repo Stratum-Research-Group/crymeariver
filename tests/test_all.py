@@ -258,3 +258,14 @@ def test_c69_to_c72_smoke():
     c70.main()
     c71.main()
     c72.main()
+
+
+def test_c73_to_c76_smoke():
+    import challenges.c73_pollard_p_minus_1 as c73
+    import challenges.c74_williams_p_plus_1 as c74
+    import challenges.c75_lenstra_ecm as c75
+    import challenges.c76_ct_cswap_u64 as c76
+    c73.main()
+    c74.main()
+    c75.main()
+    c76.main()

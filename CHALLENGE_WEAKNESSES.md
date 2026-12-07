@@ -61,3 +61,11 @@
 - **`C64` / `C67` (Hybrid PQC KEM & Signatures):** Combining X25519 + ML-KEM-768 (HKDF-SHA256) and Ed25519 + ML-DSA-65 preserves security if either classical or post-quantum primitive is broken.
 - **`C66` (SIV Nonce-Misuse Resistance):** Deriving the IV synthetically via MAC over `(nonce || pt)` prevents two-time pad keystream recovery under nonce reuse.
 - **`C68` (Wiener vs Boneh–Durfee Boundary):** Empirically confirms the $\delta=0.25$ continued-fraction limit vs the $\delta=0.292$ lattice boundary (`C26`).
+
+## Special-Purpose Factoring, DLog & Constant-Time Swap (`C69`–`C76`)
+- **`C69` (Pollard's Rho DLog):** $O(\sqrt{q})$ cycle-finding breaks small prime-order subgroups. Mitigation: $\ge 256$-bit prime-order groups.
+- **`C70` (Birthday Collision):** Truncated $b$-bit hashes collide in $O(2^{b/2})$ evaluations. Mitigation: full 256-bit SHA-256/SHA-3.
+- **`C71` (CBC-MAC Variable-Length Forgery):** Raw CBC-MAC is only secure for fixed-length messages. Mitigation: CMAC or HMAC-SHA256.
+- **`C72` (RSA-CRT Leaked $d_p$):** Leaking $d_p = d \bmod (p-1)$ alone immediately factors $N$ via $\gcd(a^{e d_p - 1} - 1, N) = p$. Mitigation: protect all CRT components equally.
+- **`C73` / `C74` / `C75` (Pollard $p-1$, Williams $p+1$, Lenstra ECM):** Primes with smooth $p-1$, smooth $p+1$, or small prime factors are factored rapidly. Mitigation: random full-size ($\ge 1024$-bit) primes.
+- **`C76` (Constant-Time C++20 `c_ct_cswap_u64`):** Branchless XOR-mask conditional swap eliminates secret-dependent branches in Montgomery ladders.

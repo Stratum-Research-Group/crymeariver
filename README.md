@@ -22,7 +22,7 @@
 Crymeariver is designed around four core engineering principles:
 
 1. **Reproducible Weaknesses, Not Hand-Waving:**  
-   Every attack (`C1`–`C72`) is a self-contained, deterministic script with explicit success/failure counts and negative controls (e.g., `b=0` HNP control, RSA-OAEP against Hastad $e=3$, verify-before-release against Bellcore CRT faults, Encrypt-then-MAC against CBC padding oracle, unique-nonce control against AES-GCM, CSPRNG controls against MT19937/ECDSA-LCG, and HMAC against SHA-256 length extension).
+   Every attack (`C1`–`C76`) is a self-contained, deterministic script with explicit success/failure counts and negative controls (e.g., `b=0` HNP control, RSA-OAEP against Hastad $e=3$, verify-before-release against Bellcore CRT faults, Encrypt-then-MAC against CBC padding oracle, unique-nonce control against AES-GCM, CSPRNG controls against MT19937/ECDSA-LCG, and HMAC against SHA-256 length extension).
 2. **Strict Target Boundaries:**  
    All targets are published historical factorizations (RSA-896, RSA-250) or locally generated seeded keys, oracles, and fault models. None of the demonstrations break properly generated, full-entropy RSA-3072 or P-384 keys.
 3. **Bare-Metal & GPU Acceleration:**  
@@ -203,13 +203,17 @@ python3 challenges/run_all.py
 | `C70` | `c70_birthday_collision.py` | Birthday collision attack on 32-bit truncated SHA-256 + full 256-bit control (`0`) |
 | `C71` | `c71_cbcmac_forgery.py` | CBC-MAC variable-length forgery (`20/20`) + HMAC-SHA256 control (`0/20`) |
 | `C72` | `c72_rsa_leaked_dp.py` | RSA-CRT 1024-bit factoring from leaked $d_p$ only (`10/10`) + random-$d_p$ control (`0/10`) |
+| `C73` | `c73_pollard_p_minus_1.py` | Pollard's $p - 1$ smooth-prime 512-bit RSA factoring (`5/5`) + random-prime control (`0/5`) |
+| `C74` | `c74_williams_p_plus_1.py` | Williams' $p + 1$ Lucas-sequence 512-bit RSA factoring (`3/3`) + random-prime control (`0/3`) |
+| `C75` | `c75_lenstra_ecm.py` | Lenstra ECM small-factor extraction (20-bit factor in 120-bit $N$) + prime-modulus control (`0/5`) |
+| `C76` | `c76_ct_cswap_u64.py` | Constant-time C++20 `c_ct_cswap_u64` conditional-swap kernel (`10,000/10,000` exact) |
 
-### Category Index (`C1`–`C72`)
-- **RSA & Factoring:** `C1`, `C2A`, `C2B`, `C3`, `C4`, `C7`, `C8`, `C9`, `C10`, `C14`, `C19`, `C20`, `C23`, `C26`, `C33`, `C34`, `C37`, `C41`, `C46`, `C53`, `C55`, `C57`, `C62`, `C68`, `C72`
+### Category Index (`C1`–`C76`)
+- **RSA & Factoring:** `C1`, `C2A`, `C2B`, `C3`, `C4`, `C7`, `C8`, `C9`, `C10`, `C14`, `C19`, `C20`, `C23`, `C26`, `C33`, `C34`, `C37`, `C41`, `C46`, `C53`, `C55`, `C57`, `C62`, `C68`, `C72`, `C73`, `C74`, `C75`
 - **ECC, ECDSA, DH, Schnorr & Ed25519:** `C5`, `C6`, `C15`, `C16`, `C28`, `C32`, `C36`, `C38`, `C47`, `C48`, `C51`, `C60`, `C63`, `C69`
 - **Lattice & Post-Quantum (FIPS 203/204/205 & Hybrid):** `C13`, `C24`, `C30`, `C31`, `C64`, `C67`
 - **Symmetric, AEAD, Hash & KDF:** `C17`, `C18`, `C21`, `C22`, `C25`, `C35`, `C39`, `C40`, `C42`, `C43`, `C45`, `C49`, `C52`, `C54`, `C58`, `C66`, `C70`, `C71`
-- **Quantum, Side-Channel, Constant-Time & Protocol/Threshold:** `C11`, `C12`, `C27`, `C29`, `C44`, `C50`, `C56`, `C59`, `C61`, `C65`
+- **Quantum, Side-Channel, Constant-Time & Protocol/Threshold:** `C11`, `C12`, `C27`, `C29`, `C44`, `C50`, `C56`, `C59`, `C61`, `C65`, `C76`
 
 ---
 
