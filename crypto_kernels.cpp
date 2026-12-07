@@ -291,6 +291,12 @@ uint64_t c_pow_mod64_vartime(uint64_t base, uint64_t exp, uint64_t mod) {
     }
     return res;
 }
+void c_batch_pow_mod64_omp(const uint64_t* bases, const uint64_t* exps, uint64_t mod, uint64_t* out, int n) {
+    #pragma omp parallel for schedule(static)
+    for (int i = 0; i < n; ++i) {
+        out[i] = pow_mod64_ct(bases[i], exps[i], mod);
+    }
+}
 uint64_t c_tonelli_shanks(uint64_t n, uint64_t p) {
     return tonelli_shanks(n, p);
 }

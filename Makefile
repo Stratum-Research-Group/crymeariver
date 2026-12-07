@@ -1,5 +1,5 @@
 CXX = g++
-CXXFLAGS = -O3 -march=native -std=c++20 -fopenmp
+CXXFLAGS = -O3 -march=native -std=c++20 -fopenmp -Wall -Wextra
 NVCC = /opt/cuda/bin/nvcc
 
 .PHONY: all cuda test clean

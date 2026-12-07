@@ -26,3 +26,13 @@ g++ -O3 -march=native -std=c++20 -fopenmp -shared -fPIC crypto_kernels.cpp -o li
 - **SHA-1 Preimage GPU (`nist_seed_bench.cu`, RTX 5060 Ti `sm_120` + `LOP3.B32`):** `4,294,967,296` ($2^{32}$) hashes in `0.342 s` (`12.55 GH/s`) — standalone throughput benchmark (not a challenge or defense).
 - **Turbo Multi-Challenge GPU (`crymeariver_turbo_challenges.cu`, RTX 5060 Ti `sm_120`):** `1,048,576 x 64-bit` CT `pow_mod` in `4.98 ms` (~`210M ops/sec`); 60-bit parallel Pollard's rho (`65,536` walks) in `44.23 ms`.
 - **Turbo SHA-1 (`crymeariver_turbo_sha1.cu`, precomputed rounds 0–3):** `4,294,967,296` hashes in `0.352 s` (`12.19 GH/s`).
+
+## Recent Architecture Upgrades (`v1.4+`)
+- **Strict C++20 Build:** `crypto_kernels.cpp` compiles with `-O3 -march=native -std=c++20 -fopenmp -Wall -Wextra` with **0 warnings**, exporting `c_pow_mod64_ct`, `c_pow_mod64_vartime`, and OpenMP-parallel `c_batch_pow_mod64_omp` via `libcrypto_kernels.so`.
+- **CUDA `c29_cayley_tensor_qubit.cu` (`lib_c29_cuda.so`):**
+  - `CUDA_CHECK` error-checking macro on all CUDA runtime calls.
+  - Collaborative `__shared__` $16\times 16$ tiling in `cayley_tile16_kernel`.
+  - Warp-shuffle (`__shfl_down_sync`) device-side reduction in `grover_oracle_sum_kernel` + async `cudaStream_t` pipeline (`c_grover_run`).
+- **Measured `make bench-gpu` Output:**
+  - `batch_modexp`: `1,048,576 x 64-bit CT modexp` in **`4.91 ms`** (~213.6M modexp/s).
+  - `C29` (`12q, native-cuda`): **`151.9 ms`** (`grover_p=0.9999`, `unitary_err=6.7e-16`, `clifford_ghz=64q`).
