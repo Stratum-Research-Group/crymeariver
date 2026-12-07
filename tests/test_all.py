@@ -468,3 +468,27 @@ def test_c143_to_c148_smoke():
     assert r147["rc4_recovered"] == 5 and r147["chacha_recovered"] <= 1
     r148 = c148.main()
     assert r148["lcg_cracked"] == 10 and r148["csprng_ctrl"] == 0
+
+
+def test_c149_to_c155_smoke():
+    import challenges.c149_aes_ecb_cut_and_paste as c149
+    import challenges.c150_aes_ctr_bitflip_privilege as c150
+    import challenges.c151_repeating_key_xor_crack as c151
+    import challenges.c152_rsa_leaked_d_factoring as c152
+    import challenges.c153_xorshift32_state_inversion as c153
+    import challenges.c154_rabin_cca_factoring as c154
+    import challenges.c155_aes_ecb_random_prefix_oracle as c155
+    r149 = c149.main()
+    assert r149["forged"] == 20 and r149["gcm_ctrl"] == 0
+    r150 = c150.main()
+    assert r150["ctr_forged"] == 20 and r150["gcm_ctrl"] == 0
+    r151 = c151.main()
+    assert r151["xor_recovered"] == 10 and r151["chacha_ctrl"] == 0
+    r152 = c152.main()
+    assert r152["factored"] == 20 and r152["wrong_d_ctrl"] == 0
+    r153 = c153.main()
+    assert r153["cracked"] == 20 and r153["csprng_ctrl"] == 0
+    r154 = c154.main()
+    assert r154["factored"] == 20 and r154["padded_ctrl"] == 0
+    r155 = c155.main()
+    assert r155["ecb_recovered"] == 10 and r155["cbc_ctrl"] == 0

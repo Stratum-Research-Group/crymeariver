@@ -155,6 +155,13 @@ CHALLENGES = [
     ("python3", "challenges/c146_rsa_blind_sig_forgery.py"),
     ("python3", "challenges/c147_rc4_second_byte_bias.py"),
     ("python3", "challenges/c148_truncated_lcg_crack.py"),
+    ("python3", "challenges/c149_aes_ecb_cut_and_paste.py"),
+    ("python3", "challenges/c150_aes_ctr_bitflip_privilege.py"),
+    ("python3", "challenges/c151_repeating_key_xor_crack.py"),
+    ("python3", "challenges/c152_rsa_leaked_d_factoring.py"),
+    ("python3", "challenges/c153_xorshift32_state_inversion.py"),
+    ("python3", "challenges/c154_rabin_cca_factoring.py"),
+    ("python3", "challenges/c155_aes_ecb_random_prefix_oracle.py"),
 ]
 
 

@@ -146,3 +146,10 @@
 - **`C146` (Textbook RSA Blind-Signature Forgery):** Multiplicative homomorphism lets an attacker blind forbidden messages (`m * r^e mod N`); use RSA-PSS.
 - **`C147` (RC4 Second-Byte Zero Bias):** Mantin-Shamir `Pr[Z_2 = 0] ≈ 2/256` recovers plaintext bytes across random keys; use ChaCha20/AES-GCM.
 - **`C148` (Truncated 48-Bit LCG Crack):** Exposing top 32 bits of a 48-bit LCG lets brute-force over 16 hidden bits predict all future outputs; use CSPRNG.
+- **`C149` (AES-ECB Cut-and-Paste):** Independent ECB blocks can be spliced across ciphertexts to escalate privileges (`role=admin`); use AEAD.
+- **`C150` (AES-CTR Bit-Flipping):** Unauthenticated CTR mode allows targeted in-place plaintext modification; use AES-GCM / ChaCha20-Poly1305.
+- **`C151` (Repeating-Key XOR / Vigenère):** Periodic keystreams leak key length via Hamming distance and key bytes via frequency analysis; use modern stream ciphers.
+- **`C152` (RSA Leaked `d` Factoring):** Knowing `(N, e, d)` factors `N` via randomized square-roots of unity (`e*d - 1 = 2^s * t`).
+- **`C153` (Xorshift32 State Inversion):** Non-cryptographic GF(2)-linear PRNGs are bijectively invertible from a single output; use CSPRNG.
+- **`C154` (Rabin CCA Factoring):** Unpadded Rabin (`e=2`) decryption oracles factor `N` in ~2 queries via `gcd(r - x, N)`; enforce redundancy/OAEP.
+- **`C155` (AES-ECB Random-Prefix Oracle):** Twin-block alignment detects unknown prefix lengths in ECB mode and recovers secret suffixes byte-by-byte.

@@ -249,3 +249,14 @@
 - `C147` RC4 Mantin-Shamir second-byte zero bias attack (`5/5` bytes recovered) vs ChaCha20 control (`0/5`)
 - `C148` Truncated 48-bit LCG (`java.util.Random`-style) state recovery (`10/10` cracked) vs CSPRNG control (`0/10`)
 - Regenerated `RESULTS.md` & `RESULTS.json` verbatim via `run_all.py --fast --json --summary` (167 rows, 0 FAIL)
+
+## [4.0.0] - 2026-12-07
+### Added (Active Cryptanalytic Attacks — `C1`–`C155` Milestone)
+- `C149` AES-ECB cut-and-paste block-splicing privilege escalation (`20/20` forged) vs AES-GCM control (`0/20`)
+- `C150` AES-CTR unauthenticated bit-flipping privilege escalation (`20/20` forged) vs AES-GCM control (`0/20`)
+- `C151` Repeating-key XOR / Vigenère cryptanalysis (`10/10` keys recovered) vs ChaCha20 control (`0/10`)
+- `C152` RSA factoring from leaked `(N, e, d)` via square-root of unity (`20/20` 1024-bit factored) vs wrong-`d` control (`0/20`)
+- `C153` Xorshift32 bijective state inversion (`20/20` cracked) vs CSPRNG control (`0/20`)
+- `C154` Rabin (`e = 2`) chosen-ciphertext factoring attack (`20/20` 1024-bit factored) vs padded-oracle control (`0/20`)
+- `C155` AES-ECB byte-at-a-time with unknown random prefix (`10/10` recovered) vs AES-CBC random-IV control (`0/10`)
+- Regenerated `RESULTS.md` & `RESULTS.json` verbatim via `run_all.py --fast --json --summary` (174 rows, 0 FAIL)
