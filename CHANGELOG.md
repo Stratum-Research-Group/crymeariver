@@ -730,3 +730,16 @@
 - `C448` (`c448_saml_xml_signature_wrapping_xsw.py`): SAML/XML-DSig XSW reference-ID confusion vs. strict single-ref verification.
 - `C449` (`c449_double_ratchet_skipped_key_dos.py`): Signal Double Ratchet skipped-message-key DoS vs. `MAX_SKIP` ceiling.
 - `C450` (`c450_kerberos_asrep_roasting_preauth_disabled.py`): Kerberos AS-REP Roasting offline cracking vs. pre-auth enforcement.
+
+## [8.7.0] - 2026-12-07
+### Added (24-Symbol CT-ASM Gate, X25519/cmov/parity/abs Kernels + DNSSEC, PKCE, BIP-32 & ACME — C451-C458)
+- `crypto_kernels.cpp`, `kernels_ctypes.py`, `crymeariver_cli.py`: Added 4 new C++20 CT kernels (`c_ct_x25519_clamp_scalar`, `c_ct_cmov_bytes`, `c_ct_parity_u64`, `c_ct_abs_i64`) and expanded `verify-ct-asm` from 21 to **24** branchless (`0 jcc`) symbols.
+- `C449` (`c449_double_ratchet_skipped_key_dos.py`): Fixed output string so `run_all.py` classifies it as `[OK]` instead of `[SKIP]`.
+- `C451` (`c451_ct_x25519_scalar_clamp.py`): Branchless C++20 X25519 scalar clamping verification.
+- `C452` (`c452_ct_cmov_bytes_mask.py`): Masked C++20 CT byte-array conditional copy verification.
+- `C453` (`c453_ct_parity_u64_branchless.py`): Branchless C++20 64-bit parity verification.
+- `C454` (`c454_ct_abs_i64_branchless.py`): Branchless C++20 signed `abs_i64` verification.
+- `C455` (`c455_dnssec_nsec_zone_walking.py`): DNSSEC `NSEC` zone-walking vs. salted `NSEC3`.
+- `C456` (`c456_oauth2_pkce_downgrade_bypass.py`): OAuth 2.0 PKCE `plain` downgrade vs. strict `S256`.
+- `C457` (`c457_bip32_nonhardened_parent_key_recovery.py`): BIP-32 non-hardened child-to-parent key recovery vs. hardened derivation.
+- `C458` (`c458_acme_http01_missing_key_auth_thumbprint.py`): ACME HTTP-01 missing JWK thumbprint vs. RFC 8555 key authorization.

@@ -41,6 +41,9 @@ def _verify_ct_asm() -> int:
         "c_ct_reduce_q8380417",
         "c_ct_gf256_mul",
         "c_ct_chacha20_qr",
+        "c_ct_x25519_clamp_scalar",
+        "c_ct_parity_u64",
+        "c_ct_abs_i64",
     ]
     jcc = re.compile(r"\t(j[a-z]{1,3})\s")
     bad = []

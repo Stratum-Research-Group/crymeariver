@@ -306,6 +306,14 @@ _lib.c_ct_gf256_mul.argtypes = [ctypes.c_uint8, ctypes.c_uint8]
 _lib.c_ct_gf256_mul.restype = ctypes.c_uint8
 _lib.c_ct_chacha20_qr.argtypes = [ctypes.POINTER(ctypes.c_uint32)]
 _lib.c_ct_chacha20_qr.restype = None
+_lib.c_ct_x25519_clamp_scalar.argtypes = [ctypes.c_void_p]
+_lib.c_ct_x25519_clamp_scalar.restype = None
+_lib.c_ct_cmov_bytes.argtypes = [ctypes.c_void_p, ctypes.c_void_p, ctypes.c_size_t, ctypes.c_uint64]
+_lib.c_ct_cmov_bytes.restype = None
+_lib.c_ct_parity_u64.argtypes = [ctypes.c_uint64]
+_lib.c_ct_parity_u64.restype = ctypes.c_uint64
+_lib.c_ct_abs_i64.argtypes = [ctypes.c_int64]
+_lib.c_ct_abs_i64.restype = ctypes.c_int64
 
 
 def dudect_pow_mod64_t(samples: int = 1000) -> float:
@@ -366,6 +374,27 @@ def ct_chacha20_qr(state: list[int]) -> list[int]:
     arr = (ctypes.c_uint32 * 4)(*(x & 0xFFFFFFFF for x in state))
     _lib.c_ct_chacha20_qr(arr)
     return [int(arr[i]) for i in range(4)]
+
+
+def ct_x25519_clamp_scalar(scalar: bytearray) -> None:
+    assert len(scalar) == 32
+    arr = (ctypes.c_uint8 * 32).from_buffer(scalar)
+    _lib.c_ct_x25519_clamp_scalar(ctypes.byref(arr))
+
+
+def ct_cmov_bytes(dst: bytearray, src: bytes, cond: int) -> None:
+    assert len(dst) == len(src)
+    d_arr = (ctypes.c_uint8 * len(dst)).from_buffer(dst)
+    s_arr = (ctypes.c_uint8 * len(src)).from_buffer_copy(src)
+    _lib.c_ct_cmov_bytes(ctypes.byref(d_arr), ctypes.byref(s_arr), len(dst), cond & 1)
+
+
+def ct_parity_u64(x: int) -> int:
+    return int(_lib.c_ct_parity_u64(x & 0xFFFFFFFFFFFFFFFF))
+
+
+def ct_abs_i64(x: int) -> int:
+    return int(_lib.c_ct_abs_i64(x))
 
 
 if __name__ == "__main__":

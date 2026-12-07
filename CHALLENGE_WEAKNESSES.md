@@ -467,3 +467,11 @@
 - **C448 (`c448_saml_xml_signature_wrapping_xsw.py`)**: SAML / XML-DSig Signature Wrapping (XSW) doc-order vs. ref-ID confusion vs. strict single-ref verification.
 - **C449 (`c449_double_ratchet_skipped_key_dos.py`)**: Signal Double Ratchet unbounded skipped-message-key DoS vs. `MAX_SKIP=1000` ceiling.
 - **C450 (`c450_kerberos_asrep_roasting_preauth_disabled.py`)**: Kerberos AS-REP Roasting (`DONT_REQUIRE_PREAUTH`) offline cracking vs. `PA-ENC-TIMESTAMP` pre-auth enforcement.
+- **C451 (`c451_ct_x25519_scalar_clamp.py`)**: Branchless C++20 RFC 7748 X25519 scalar clamping (`c_ct_x25519_clamp_scalar`, `5,000` scalars).
+- **C452 (`c452_ct_cmov_bytes_mask.py`)**: Masked C++20 CT byte-array conditional copy (`c_ct_cmov_bytes`, `1,000` random buffers).
+- **C453 (`c453_ct_parity_u64_branchless.py`)**: Branchless C++20 64-bit XOR-fold parity (`c_ct_parity_u64`, `10,009` checks).
+- **C454 (`c454_ct_abs_i64_branchless.py`)**: Branchless C++20 signed 64-bit `abs` (`c_ct_abs_i64`, `10,009` checks; `verify-ct-asm` expanded to 24 `0 jcc` symbols).
+- **C455 (`c455_dnssec_nsec_zone_walking.py`)**: DNSSEC `NSEC` plaintext zone-walking enumeration vs. salted `NSEC3` (RFC 5155).
+- **C456 (`c456_oauth2_pkce_downgrade_bypass.py`)**: OAuth 2.0 PKCE `plain` downgrade & missing verifier bypass vs. strict `S256` enforcement.
+- **C457 (`c457_bip32_nonhardened_parent_key_recovery.py`)**: BIP-32 HD wallet non-hardened child-to-parent master key recovery vs. hardened derivation (`i >= 2^31`).
+- **C458 (`c458_acme_http01_missing_key_auth_thumbprint.py`)**: ACME (RFC 8555) HTTP-01 missing JWK thumbprint binding hijack vs. full key-authorization verification.

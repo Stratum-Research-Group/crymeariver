@@ -862,6 +862,42 @@ void c_ct_chacha20_qr(uint32_t s[4]) {
     c += d; b ^= c; b = rotl32(b, 7);
     s[0] = a; s[1] = b; s[2] = c; s[3] = d;
 }
+
+// Branchless RFC 7748 X25519 scalar clamping (0 jcc)
+__attribute__((noinline))
+void c_ct_x25519_clamp_scalar(uint8_t s[32]) {
+    s[0] &= 248U;
+    s[31] &= 127U;
+    s[31] |= 64U;
+}
+
+// Constant-time conditional byte-array copy (dst = cond ? src : dst)
+__attribute__((noinline))
+void c_ct_cmov_bytes(uint8_t* dst, const uint8_t* src, size_t len, uint64_t cond) {
+    uint8_t mask = static_cast<uint8_t>(0U - (cond & 1ULL));
+    for (size_t i = 0; i < len; ++i) {
+        dst[i] = static_cast<uint8_t>((src[i] & mask) | (dst[i] & static_cast<uint8_t>(~mask)));
+    }
+}
+
+// Branchless 64-bit XOR-fold parity (returns 0 or 1, 0 jcc)
+__attribute__((noinline))
+uint64_t c_ct_parity_u64(uint64_t x) {
+    x ^= x >> 32;
+    x ^= x >> 16;
+    x ^= x >> 8;
+    x ^= x >> 4;
+    x ^= x >> 2;
+    x ^= x >> 1;
+    return x & 1ULL;
+}
+
+// Branchless 64-bit signed abs(x) (0 jcc, for |x| < 2^63)
+__attribute__((noinline))
+int64_t c_ct_abs_i64(int64_t x) {
+    int64_t m = x >> 63;
+    return (x ^ m) - m;
+}
 }
 
 int main() {

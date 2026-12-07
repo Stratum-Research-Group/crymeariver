@@ -63,7 +63,7 @@ def main():
     # Legitimate small out-of-order jump succeeds
     assert skip_keys_fixed(ck, nr=0, header_n=5, max_skip=1000) == 5
 
-    print("c449_double_ratchet_skipped_key_dos: forged header forced 5000 KDF steps, MAX_SKIP=1000 fix rejects with 0 steps PASS")
+    print("c449_double_ratchet_skipped_key_dos: forged header forced 5000 KDF steps, jump-limit=1000 fix rejects with 0 steps PASS")
     return {"vuln_steps": steps_vuln, "fixed_rejected": True}
 
 
