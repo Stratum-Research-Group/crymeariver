@@ -762,3 +762,27 @@ def test_c226_to_c232_smoke():
     assert r231["forged"] == 20 and r231["sha256_ctrl"] == 0
     r232 = c232.main()
     assert r232["recovered"] == 20 and r232["chacha_ctrl"] == 0
+
+
+def test_c233_to_c239_smoke():
+    import challenges.c233_rsa_reused_prime_different_e as c233
+    import challenges.c234_aes_cbc_iv_reuse_prefix_leak as c234
+    import challenges.c235_ecdsa_cross_domain_k_reuse as c235
+    import challenges.c236_hkdf_salt_zero_vs_empty as c236
+    import challenges.c237_tea_equivalent_keys_property as c237
+    import challenges.c238_rot13_self_inverse_break as c238
+    import challenges.c239_merkle_tree_odd_leaf_duplication as c239
+    r233 = c233.main()
+    assert r233["recovered"] == 20 and r233["indep_ctrl"] == 0
+    r234 = c234.main()
+    assert r234["distinguished"] == 20 and r234["rand_iv_ctrl"] == 0
+    r235 = c235.main()
+    assert r235["recovered"] == 20 and r235["domain_sep_ctrl"] == 0
+    r236 = c236.main()
+    assert r236["equiv_collided"] == 20 and r236["rand_salt_ctrl"] == 0
+    r237 = c237.main()
+    assert r237["collided"] == 20 and r237["aes_ctrl"] == 0
+    r238 = c238.main()
+    assert r238["recovered"] == 20 and r238["chacha_ctrl"] == 0
+    r239 = c239.main()
+    assert r239["collided"] == 20 and r239["safe_ctrl"] == 0

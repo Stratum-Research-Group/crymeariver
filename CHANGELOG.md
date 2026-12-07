@@ -403,3 +403,14 @@
 - `C231` CRC-16/CCITT linearity forgery via GF(2) payload patching (`20/20`) vs SHA-256 control (`0/20`)
 - `C232` Atbash fixed-involution cipher automated recovery (`20/20`) vs ChaCha20 control (`0/20`)
 - Regenerated `RESULTS.md` & `RESULTS.json` verbatim via `run_all.py --fast --json --summary` (253 rows, 0 FAIL)
+
+## [5.6.0] - 2026-12-07
+### Added (Active Cryptanalytic Attacks — `C233`–`C239`)
+- `C233` RSA shared-prime cross-key private-exponent recovery (`20/20`) vs independent-prime control (`0/20`)
+- `C234` AES-CBC static-IV common-prefix distinguisher (`20/20`) vs random-IV control (`0/20`)
+- `C235` ECDSA cross-domain deterministic-nonce reuse key recovery (`20/20`) vs domain-separated control (`0/20`)
+- `C236` HKDF-SHA256 RFC 5869 `salt=None` vs all-zero salt equivalence (`20/20`) vs random-salt control (`0/20`)
+- `C237` TEA equivalent-key collision (`K` vs MSB-flipped `K`, `20/20`) vs AES-128 control (`0/20`)
+- `C238` ROT13 self-inverse substitution automated recovery (`20/20`) vs ChaCha20 control (`0/20`)
+- `C239` Bitcoin Merkle tree odd-leaf duplication collision (CVE-2012-2459, `20/20`) vs RFC 6962 safe Merkle tree (`0/20`)
+- Regenerated `RESULTS.md` & `RESULTS.json` verbatim via `run_all.py --fast --json --summary` (260 rows, 0 FAIL)

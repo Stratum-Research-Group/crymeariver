@@ -230,3 +230,10 @@
 - **`C230` (Reduced-Round Speck32/64 Differential):** 1-round Speck32/64 propagates `(0x0040, 0x0000)` to `(0x8000, 0x8000)` with probability 1; use full 22 rounds or AES-GCM.
 - **`C231` (CRC-16/CCITT Linearity Patching):** GF(2) linearity lets an attacker append a 2-byte patch to preserve CRC-16 across edits; use HMAC-SHA256.
 - **`C232` (Atbash Fixed Involution):** Keyless involutions decrypt themselves immediately ($E(E(P)) = P$); use keyed modern AEAD ciphers.
+- **`C233` (RSA Shared-Prime Cross-Key Recovery):** Two RSA keys sharing one prime factor with distinct exponents still split via $\gcd(N_1, N_2) = p$; generate independent primes.
+- **`C234` (AES-CBC Static-IV Prefix Leak):** Static IVs leak shared 16-byte plaintext prefixes across messages; sample fresh random IVs per message.
+- **`C235` (ECDSA Cross-Domain Nonce Reuse):** Deriving deterministic nonces without domain separation leaks $d$ across protocols; include domain tags in RFC 6979 / Ed25519.
+- **`C236` (HKDF `salt=None` vs Zero-Salt Equivalence):** RFC 5869 maps omitted salt to `HashLen` zero bytes; pass explicit random salts when keying independent sessions.
+- **`C237` (TEA Equivalent Keys):** Flipping bit 31 of `(k0, k1)` produces identical TEA ciphertexts for all inputs; use AES-128/256.
+- **`C238` (ROT13 Self-Inverse):** Keyless Caesar-13 obfuscation decrypts itself immediately; never use ROT13 for confidentiality.
+- **`C239` (Merkle Odd-Leaf Duplication, CVE-2012-2459):** Duplicating trailing odd nodes makes `[A, B, C]` and `[A, B, C, C]` share the same root; promote odd nodes and bind leaf count.

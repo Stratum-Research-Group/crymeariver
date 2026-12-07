@@ -239,6 +239,13 @@ CHALLENGES = [
     ("python3", "challenges/c230_speck_reduced_round_diff.py"),
     ("python3", "challenges/c231_crc16_linearity_patch.py"),
     ("python3", "challenges/c232_atbash_involution_break.py"),
+    ("python3", "challenges/c233_rsa_reused_prime_different_e.py"),
+    ("python3", "challenges/c234_aes_cbc_iv_reuse_prefix_leak.py"),
+    ("python3", "challenges/c235_ecdsa_cross_domain_k_reuse.py"),
+    ("python3", "challenges/c236_hkdf_salt_zero_vs_empty.py"),
+    ("python3", "challenges/c237_tea_equivalent_keys_property.py"),
+    ("python3", "challenges/c238_rot13_self_inverse_break.py"),
+    ("python3", "challenges/c239_merkle_tree_odd_leaf_duplication.py"),
 ]
 
 
