@@ -225,6 +225,13 @@ CHALLENGES = [
     ("python3", "challenges/c216_sha256_xor_mac_forgery.py"),
     ("python3", "challenges/c217_rc4_weak_iv_fms_bias.py"),
     ("python3", "challenges/c218_playfair_digraph_symmetry_break.py"),
+    ("python3", "challenges/c219_rsa_multi_prime_shared_factor.py"),
+    ("python3", "challenges/c220_aes_cbc_iv_first_block_forge.py"),
+    ("python3", "challenges/c221_ed25519_small_order_pubkey_bypass.py"),
+    ("python3", "challenges/c222_dh_composite_modulus_crt.py"),
+    ("python3", "challenges/c223_hmac_prefix_oracle_forgery.py"),
+    ("python3", "challenges/c224_feistel_slide_attack_distinguisher.py"),
+    ("python3", "challenges/c225_aes_ctr_counter_wrap_reuse.py"),
 ]
 
 

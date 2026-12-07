@@ -216,3 +216,10 @@
 - **`C216` (XOR-of-Block-Hashes MAC Forgery):** Order-independent XOR-MACs allow block swapping and duplicate-pair injection; use HMAC-SHA256.
 - **`C217` (RC4 FMS Weak-IV Attack):** Weak IVs `(3, 255, X)` correlate the first RC4 keystream byte with `K[0]`; replace RC4 with ChaCha20.
 - **`C218` (Playfair Reverse-Digraph Symmetry):** Rectangle digraphs satisfy $E(BA) = \text{rev}(E(AB))$ with probability 1; use modern block/AEAD ciphers.
+- **`C219` (Multi-Prime RSA Shared-Factor GCD):** Sharing a single prime across 3-prime RSA moduli allows immediate GCD splitting; generate independent CSPRNG primes.
+- **`C220` (AES-CBC IV First-Block Forgery):** Controlling the CBC IV allows arbitrary first-block plaintext forgery via $\text{IV}' = \text{IV} \oplus P_0 \oplus P_{\text{target}}$; use AEAD (`AES-GCM`).
+- **`C221` (Ed25519 Cofactor Identity-Key Bypass):** Naive cofactored verifiers accepting small-order/identity public keys allow universal `(R=O, S=0)` forgery; reject torsion points.
+- **`C222` (DH Composite-Modulus CRT Reduction):** Composite DH moduli split via CRT into small-prime discrete logs; always use safe primes or Curve25519.
+- **`C223` (HMAC Prefix-Length Oracle Forgery):** Early-exit tag comparison leaks mismatch index and reduces forgery from $2^{64}$ to $8 \times 256$; always use `hmac.compare_digest`.
+- **`C224` (Feistel Slide-Attack Distinguisher):** Identical round keys without round constants satisfy $E(F(P)) = F(E(P))$ for any round count; use distinct round subkeys.
+- **`C225` (AES-CTR Counter Wraparound):** Narrow CTR counters wrap and repeat keystream; use full 64/128-bit counters and rotate keys well before wraparound.

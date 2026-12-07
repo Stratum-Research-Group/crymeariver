@@ -714,3 +714,27 @@ def test_c212_to_c218_smoke():
     assert r217["rc4_recovered"] == 5 and r217["chacha_ctrl"] == 0
     r218 = c218.main()
     assert r218["distinguished"] == 20 and r218["aes_ctrl"] == 0
+
+
+def test_c219_to_c225_smoke():
+    import challenges.c219_rsa_multi_prime_shared_factor as c219
+    import challenges.c220_aes_cbc_iv_first_block_forge as c220
+    import challenges.c221_ed25519_small_order_pubkey_bypass as c221
+    import challenges.c222_dh_composite_modulus_crt as c222
+    import challenges.c223_hmac_prefix_oracle_forgery as c223
+    import challenges.c224_feistel_slide_attack_distinguisher as c224
+    import challenges.c225_aes_ctr_counter_wrap_reuse as c225
+    r219 = c219.main()
+    assert r219["shared_factored"] == 10 and r219["indep_ctrl"] == 0
+    r220 = c220.main()
+    assert r220["cbc_forged"] == 20 and r220["gcm_ctrl"] == 0
+    r221 = c221.main()
+    assert r221["naive_forged"] == 20 and r221["strict_ctrl"] == 0
+    r222 = c222.main()
+    assert r222["recovered"] == 10 and r222["safe_ctrl"] == 0
+    r223 = c223.main()
+    assert r223["forged"] == 20 and r223["ct_ctrl"] == 0
+    r224 = c224.main()
+    assert r224["slid_hits"] == 20 and r224["distinct_ctrl"] == 0
+    r225 = c225.main()
+    assert r225["wrapped_recovered"] == 10 and r225["ctr128_ctrl"] == 0

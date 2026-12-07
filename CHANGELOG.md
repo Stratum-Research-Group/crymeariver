@@ -381,3 +381,14 @@
 - `C217` RC4 Fluhrer-Mantin-Shamir (FMS) weak-IV key-byte recovery (`5/5`) vs ChaCha20 control (`0/5`)
 - `C218` Playfair cipher reverse-digraph symmetry distinguisher (`20/20`) vs AES-128 control (`0/20`)
 - Regenerated `RESULTS.md` & `RESULTS.json` verbatim via `run_all.py --fast --json --summary` (239 rows, 0 FAIL)
+
+## [5.4.0] - 2026-12-07
+### Added (Active Cryptanalytic Attacks — `C219`–`C225`)
+- `C219` Multi-prime RSA ($N = p \cdot q \cdot r$) shared-factor GCD corpus recovery (`10/10`) vs independent-prime control (`0/10`)
+- `C220` AES-CBC first-block arbitrary forgery via IV manipulation (`20/20`) vs AES-GCM control (`0/20`)
+- `C221` Ed25519 cofactor / identity public-key verification bypass (`20/20`) vs strict torsion-rejecting verifier (`0/20`)
+- `C222` Diffie-Hellman composite-modulus CRT discrete log reduction (`10/10`) vs 64-bit safe-prime control (`0/10`)
+- `C223` Byte-by-byte HMAC forgery via early-exit prefix-length oracle (`20/20`) vs `hmac.compare_digest` control (`0/20`)
+- `C224` Identical-round-key Feistel slide-attack distinguisher (`20/20`) vs distinct-round-key control (`0/20`)
+- `C225` AES-CTR 8-bit counter wraparound keystream reuse (`10/10`) vs 128-bit AES-CTR control (`0/10`)
+- Regenerated `RESULTS.md` & `RESULTS.json` verbatim via `run_all.py --fast --json --summary` (246 rows, 0 FAIL)
