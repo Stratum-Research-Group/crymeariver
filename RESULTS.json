@@ -434,5 +434,29 @@
   {
     "script": "challenges/c88_ct_eq_lt_u64.py",
     "output": "[PASS] C88 Constant-Time C++20 eq/lt_u64: 10000/10000 + 36 edges exact PASS (10.0 ms)"
+  },
+  {
+    "script": "challenges/c89_ct_zero_nonzero.py",
+    "output": "[PASS] C89 Constant-Time C++20 zero/nonzero: 10000/10000 + 6 edges exact PASS (22.6 ms)"
+  },
+  {
+    "script": "challenges/c90_rsa_e3_low_msg.py",
+    "output": "[PASS] C90 RSA e=3 Low-Message Cube-Root: 20/20 recovered, oaep_ctrl=0/20 (15.3 ms)"
+  },
+  {
+    "script": "challenges/c91_forward_secrecy_ecdhe.py",
+    "output": "[PASS] C91 Static DH vs Ephemeral ECDHE Forward Secrecy: static_exposed=10/10, ecdhe_ctrl=0/10 PASS (6.7 ms)"
+  },
+  {
+    "script": "challenges/c92_chacha20_aad_tag_integrity.py",
+    "output": "[PASS] C92 ChaCha20-Poly1305 AAD/Tag Integrity: valid=50/50, aad_bypass=0/50, tag_bypass=0/50 PASS (1.0 ms)"
+  },
+  {
+    "script": "challenges/c93_ed25519_batch_verify.py",
+    "output": "[PASS] C93 Ed25519 Batch Verification: valid_batch=PASS, single_corrupt_caught=20/20 (19.2 ms)"
+  },
+  {
+    "script": "challenges/c94_hkdf_entropy_extract.py",
+    "output": "[PASS] C94 HKDF Entropy Extraction: 100/100 unique PRKs, mean_byte=128.4/255 PASS (0.5 ms)"
   }
 ]

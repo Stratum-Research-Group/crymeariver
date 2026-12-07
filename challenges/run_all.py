@@ -95,6 +95,12 @@ CHALLENGES = [
     ("python3", "challenges/c86_crt_fault_vs_native.py"),
     ("python3", "challenges/c87_scrypt_vs_sha256.py"),
     ("python3", "challenges/c88_ct_eq_lt_u64.py"),
+    ("python3", "challenges/c89_ct_zero_nonzero.py"),
+    ("python3", "challenges/c90_rsa_e3_low_msg.py"),
+    ("python3", "challenges/c91_forward_secrecy_ecdhe.py"),
+    ("python3", "challenges/c92_chacha20_aad_tag_integrity.py"),
+    ("python3", "challenges/c93_ed25519_batch_verify.py"),
+    ("python3", "challenges/c94_hkdf_entropy_extract.py"),
 ]
 
 

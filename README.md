@@ -22,7 +22,7 @@
 Crymeariver is designed around four core engineering principles:
 
 1. **Reproducible Weaknesses, Not Hand-Waving:**  
-   Every attack (`C1`–`C88`) is a self-contained, deterministic script with explicit success/failure counts and negative controls (e.g., `b=0` HNP control, RSA-OAEP against Hastad $e=3$, verify-before-release against Bellcore CRT faults, Encrypt-then-MAC against CBC padding oracle, unique-nonce control against AES-GCM, CSPRNG controls against MT19937/ECDSA-LCG, and HMAC against SHA-256 length extension).
+   Every attack (`C1`–`C94`) is a self-contained, deterministic script with explicit success/failure counts and negative controls (e.g., `b=0` HNP control, RSA-OAEP against Hastad $e=3$, verify-before-release against Bellcore CRT faults, Encrypt-then-MAC against CBC padding oracle, unique-nonce control against AES-GCM, CSPRNG controls against MT19937/ECDSA-LCG, and HMAC against SHA-256 length extension).
 2. **Strict Target Boundaries:**  
    All targets are published historical factorizations (RSA-896, RSA-250) or locally generated seeded keys, oracles, and fault models. None of the demonstrations break properly generated, full-entropy RSA-3072 or P-384 keys.
 3. **Bare-Metal & GPU Acceleration:**  
@@ -219,13 +219,19 @@ python3 challenges/run_all.py
 | `C86` | `c86_crt_fault_vs_native.py` | Unguarded RSA-CRT fault factoring (`100/100`) vs native C++20 `c_rsa_crt_decrypt_verified` (`0/100` leaks) |
 | `C87` | `c87_scrypt_vs_sha256.py` | Salted memory-hard `scrypt` (`5/5` unique) vs unsalted SHA-256 rainbow-table precomputation (`1/20`) |
 | `C88` | `c88_ct_eq_lt_u64.py` | Constant-time C++20 `c_ct_eq_u64` & `c_ct_lt_u64` kernels (`10,000` random + 36 edge pairs exact) |
+| `C89` | `c89_ct_zero_nonzero.py` | Constant-time C++20 `c_ct_zero_u64` & `c_ct_nonzero_u64` predicates (`10,000` + 6 edges exact) |
+| `C90` | `c90_rsa_e3_low_msg.py` | RSA $e=3$ single-ciphertext low-message cube-root (`20/20`) + RSA-OAEP control (`0/20`) |
+| `C91` | `c91_forward_secrecy_ecdhe.py` | Static-static DH forward-secrecy failure (`10/10` exposed) vs ephemeral ECDHE (`0/10`) |
+| `C92` | `c92_chacha20_aad_tag_integrity.py` | ChaCha20-Poly1305 AAD & tag integrity verification (`0/50` bypasses) |
+| `C93` | `c93_ed25519_batch_verify.py` | Ed25519 batch verification + single-corrupted-signature detection (`20/20` caught) |
+| `C94` | `c94_hkdf_entropy_extract.py` | HKDF-SHA256 entropy extraction from biased IKM (`100/100` unique PRKs, uniform byte mean) |
 
-### Category Index (`C1`–`C88`)
-- **RSA & Factoring:** `C1`, `C2A`, `C2B`, `C3`, `C4`, `C7`, `C8`, `C9`, `C10`, `C14`, `C19`, `C20`, `C23`, `C26`, `C33`, `C34`, `C37`, `C41`, `C46`, `C53`, `C55`, `C57`, `C62`, `C68`, `C72`, `C73`, `C74`, `C75`, `C78`, `C82`, `C85`, `C86`
-- **ECC, ECDSA, DH, ElGamal, Schnorr & Ed25519:** `C5`, `C6`, `C15`, `C16`, `C28`, `C32`, `C36`, `C38`, `C47`, `C48`, `C51`, `C60`, `C63`, `C69`, `C83`
+### Category Index (`C1`–`C94`)
+- **RSA & Factoring:** `C1`, `C2A`, `C2B`, `C3`, `C4`, `C7`, `C8`, `C9`, `C10`, `C14`, `C19`, `C20`, `C23`, `C26`, `C33`, `C34`, `C37`, `C41`, `C46`, `C53`, `C55`, `C57`, `C62`, `C68`, `C72`, `C73`, `C74`, `C75`, `C78`, `C82`, `C85`, `C86`, `C90`
+- **ECC, ECDSA, DH, ElGamal, Schnorr & Ed25519:** `C5`, `C6`, `C15`, `C16`, `C28`, `C32`, `C36`, `C38`, `C47`, `C48`, `C51`, `C60`, `C63`, `C69`, `C83`, `C91`, `C93`
 - **Lattice & Post-Quantum (FIPS 203/204/205 & Hybrid):** `C13`, `C24`, `C30`, `C31`, `C64`, `C67`
-- **Symmetric, AEAD, Hash & KDF:** `C17`, `C18`, `C21`, `C22`, `C25`, `C35`, `C39`, `C40`, `C42`, `C43`, `C45`, `C49`, `C52`, `C54`, `C58`, `C66`, `C70`, `C71`, `C79`, `C84`, `C87`
-- **Quantum, Side-Channel, Constant-Time, PCA & Protocol/Threshold:** `C11`, `C12`, `C27`, `C29`, `C44`, `C50`, `C56`, `C59`, `C61`, `C65`, `C76`, `C77`, `C80`, `C81`, `C88`
+- **Symmetric, AEAD, Hash & KDF:** `C17`, `C18`, `C21`, `C22`, `C25`, `C35`, `C39`, `C40`, `C42`, `C43`, `C45`, `C49`, `C52`, `C54`, `C58`, `C66`, `C70`, `C71`, `C79`, `C84`, `C87`, `C92`, `C94`
+- **Quantum, Side-Channel, Constant-Time, PCA & Protocol/Threshold:** `C11`, `C12`, `C27`, `C29`, `C44`, `C50`, `C56`, `C59`, `C61`, `C65`, `C76`, `C77`, `C80`, `C81`, `C88`, `C89`
 
 ---
 

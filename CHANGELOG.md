@@ -135,3 +135,13 @@
 - `C87` Salted memory-hard `scrypt` (`5/5` unique, `avg=28.3 ms`) vs unsalted SHA-256 (`1/20`)
 - `C88` Constant-time C++20 `c_ct_eq_u64` & `c_ct_lt_u64` kernels (`10,000` random + 36 boundary pairs exact)
 - Updated `README.md` (`C1`–`C88` + Category Index), `CHALLENGE_WEAKNESSES.md` (`C85`–`C88`), `CITATION.cff` (`2.3.0`), and synced `RESULTS.md` & `RESULTS.json` (109 rows, zero `[SKIP]`, zero `[FAIL]`)
+
+## [2.4.0] - 2026-12-07
+### Added
+- `C89` Constant-time C++20 `c_ct_zero_u64` & `c_ct_nonzero_u64` predicates (`10,000` + 6 edges exact)
+- `C90` RSA $e=3$ single-ciphertext low-message cube-root (`20/20` recovered, `0/20` OAEP control)
+- `C91` Static-static DH forward-secrecy failure (`10/10` exposed) vs ephemeral ECDHE (`0/10`)
+- `C92` ChaCha20-Poly1305 AAD & tag integrity verification (`0/50` AAD bypass, `0/50` tag bypass)
+- `C93` Ed25519 batch verification + single-corrupted-signature detection (`20/20` caught)
+- `C94` HKDF-SHA256 entropy extraction from biased IKM (`100/100` unique PRKs, `mean_byte=128.4/255`)
+- Updated `README.md` (`C1`–`C94` + Category Index), `CHALLENGE_WEAKNESSES.md` (`C89`–`C94`), `CITATION.cff` (`2.4.0`), and synced `RESULTS.md` & `RESULTS.json` (115 rows, zero `[SKIP]`, zero `[FAIL]`)

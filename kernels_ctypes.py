@@ -52,6 +52,12 @@ _lib.c_ct_eq_u64.restype = ctypes.c_uint64
 _lib.c_ct_lt_u64.argtypes = [ctypes.c_uint64, ctypes.c_uint64]
 _lib.c_ct_lt_u64.restype = ctypes.c_uint64
 
+_lib.c_ct_zero_u64.argtypes = [ctypes.c_uint64]
+_lib.c_ct_zero_u64.restype = ctypes.c_uint64
+
+_lib.c_ct_nonzero_u64.argtypes = [ctypes.c_uint64]
+_lib.c_ct_nonzero_u64.restype = ctypes.c_uint64
+
 _lib.c_tonelli_shanks.argtypes = [ctypes.c_uint64, ctypes.c_uint64]
 _lib.c_tonelli_shanks.restype = ctypes.c_uint64
 
@@ -121,6 +127,14 @@ def ct_eq_u64(a: int, b: int) -> int:
 
 def ct_lt_u64(a: int, b: int) -> int:
     return int(_lib.c_ct_lt_u64(a, b))
+
+
+def ct_zero_u64(a: int) -> int:
+    return int(_lib.c_ct_zero_u64(a))
+
+
+def ct_nonzero_u64(a: int) -> int:
+    return int(_lib.c_ct_nonzero_u64(a))
 
 
 def tonelli_shanks(n: int, p: int) -> int:

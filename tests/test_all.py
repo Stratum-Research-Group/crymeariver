@@ -302,3 +302,18 @@ def test_c85_to_c88_smoke():
     c86.main()
     c87.main()
     c88.main()
+
+
+def test_c89_to_c94_smoke():
+    import challenges.c89_ct_zero_nonzero as c89
+    import challenges.c90_rsa_e3_low_msg as c90
+    import challenges.c91_forward_secrecy_ecdhe as c91
+    import challenges.c92_chacha20_aad_tag_integrity as c92
+    import challenges.c93_ed25519_batch_verify as c93
+    import challenges.c94_hkdf_entropy_extract as c94
+    c89.main()
+    c90.main()
+    c91.main()
+    c92.main()
+    c93.main()
+    c94.main()

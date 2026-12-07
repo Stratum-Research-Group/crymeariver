@@ -115,3 +115,9 @@ Generated automatically by `challenges/run_all.py`.
 | `challenges/c86_crt_fault_vs_native.py` | `[PASS] C86 RSA-CRT Fault vs Native Guard: unguarded=100/100 factored, guarded_leaks=0/100 PASS (0.6 ms)` |
 | `challenges/c87_scrypt_vs_sha256.py` | `[PASS] C87 Scrypt Memory-Hard vs SHA-256: unsalted_unique=1/20, scrypt_unique=5/5 (avg=28.3 ms) PASS (141.7 ms)` |
 | `challenges/c88_ct_eq_lt_u64.py` | `[PASS] C88 Constant-Time C++20 eq/lt_u64: 10000/10000 + 36 edges exact PASS (10.0 ms)` |
+| `challenges/c89_ct_zero_nonzero.py` | `[PASS] C89 Constant-Time C++20 zero/nonzero: 10000/10000 + 6 edges exact PASS (22.6 ms)` |
+| `challenges/c90_rsa_e3_low_msg.py` | `[PASS] C90 RSA e=3 Low-Message Cube-Root: 20/20 recovered, oaep_ctrl=0/20 (15.3 ms)` |
+| `challenges/c91_forward_secrecy_ecdhe.py` | `[PASS] C91 Static DH vs Ephemeral ECDHE Forward Secrecy: static_exposed=10/10, ecdhe_ctrl=0/10 PASS (6.7 ms)` |
+| `challenges/c92_chacha20_aad_tag_integrity.py` | `[PASS] C92 ChaCha20-Poly1305 AAD/Tag Integrity: valid=50/50, aad_bypass=0/50, tag_bypass=0/50 PASS (1.0 ms)` |
+| `challenges/c93_ed25519_batch_verify.py` | `[PASS] C93 Ed25519 Batch Verification: valid_batch=PASS, single_corrupt_caught=20/20 (19.2 ms)` |
+| `challenges/c94_hkdf_entropy_extract.py` | `[PASS] C94 HKDF Entropy Extraction: 100/100 unique PRKs, mean_byte=128.4/255 PASS (0.5 ms)` |

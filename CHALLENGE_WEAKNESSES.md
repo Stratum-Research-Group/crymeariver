@@ -84,3 +84,11 @@
 - **`C86` (RSA-CRT Fault vs Native Guard):** Unguarded CRT leaks $p$ in `100/100` faults; `c_rsa_crt_decrypt_verified` catches `100/100` (`0` leaks).
 - **`C87` (Scrypt vs Unsalted SHA-256):** Unsalted SHA-256 is trivially precomputable; salted memory-hard `scrypt` defeats rainbow tables and GPU cracking.
 - **`C88` (Constant-Time C++20 `c_ct_eq_u64` & `c_ct_lt_u64`):** Branchless 64-bit equality and unsigned less-than comparisons verified across 10,000 random + 36 boundary pairs.
+
+## Forward Secrecy, AEAD Integrity & Entropy Extraction (`C89`–`C94`)
+- **`C89` (Constant-Time C++20 `c_ct_zero_u64` & `c_ct_nonzero_u64`):** Branchless 64-bit zero/nonzero predicates verified across 10,000 random + 6 boundary inputs.
+- **`C90` (RSA $e=3$ Low-Message Cube-Root):** Unpadded messages with $m^3 < N$ are trivially inverted via integer cube root. Mitigation: RSA-OAEP.
+- **`C91` (Forward Secrecy):** Static-static DH exposes all past sessions if the long-term key is compromised. Mitigation: ephemeral ECDHE with destroyed ephemeral keys.
+- **`C92` (ChaCha20-Poly1305 AAD/Tag Integrity):** Single-bit AAD or tag tampering is rejected `50/50` times.
+- **`C93` (Ed25519 Batch Verification):** Confirms any single corrupted signature in a 20-signature batch is caught (`20/20`).
+- **`C94` (HKDF Entropy Extraction):** Salted HKDF-SHA256 extracts uniform pseudorandom keys from biased IKM.
