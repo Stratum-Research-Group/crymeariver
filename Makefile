@@ -15,6 +15,7 @@ libcrypto_kernels.so: crypto_kernels.cpp
 cuda: batch_modexp.cu c29_cayley_tensor_qubit.cu
 	$(NVCC) -O3 batch_modexp.cu -o batch_modexp
 	$(NVCC) -O3 c29_cayley_tensor_qubit.cu -o c29_cayley_tensor_qubit
+	$(NVCC) -O3 -DC29_SHARED_LIB -Xcompiler -fPIC -shared c29_cayley_tensor_qubit.cu -o lib_c29_cuda.so
 
 test: all
 	./crypto_kernels

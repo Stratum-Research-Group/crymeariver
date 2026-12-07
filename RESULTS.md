@@ -9,7 +9,8 @@ Generated automatically by `challenges/run_all.py`.
 | `challenges/c2b_factoring_ladder.py` | `[INFO] C2B 35-bit (11 digits): 17183539171 -> 131101 x 131071 (0.22 ms)` |
 | `challenges/c2b_factoring_ladder.py` | `[INFO] C2B 48-bit (15 digits): 281475647799167 -> 16777259 x 16777213 (0.45 ms)` |
 | `challenges/c2b_factoring_ladder.py` | `[INFO] C2B 60-bit (19 digits): 1152921470247108503 -> 1073741827 x 1073741789 (17.67 ms)` |
-| `challenges/c3_batch_gcd.py` | `[SKIP] challenges/c3_batch_gcd.py: skipped in --fast mode` |
+| `challenges/c3_batch_gcd.py` | `[PASS] C3 Batch GCD (N=1000, K=20, 512-bit): found=20/20 planted (gcd=688.7 ms, gen=0.3 ms)` |
+| `challenges/c3_batch_gcd.py` | `[PASS] C3 Batch GCD (N=10000, K=20, 512-bit): found=20/20 planted (gcd=57528.8 ms, gen=2.2 ms)` |
 | `challenges/c4_wiener_sweep.py` | `[PASS] C4 Wiener (1024-bit, delta=0.20): 20/20 recovered (2.4 ms)` |
 | `challenges/c4_wiener_sweep.py` | `[PASS] C4 Wiener (1024-bit, delta=0.25): 9/20 recovered (11.6 ms)` |
 | `challenges/c4_wiener_sweep.py` | `[PASS] C4 Wiener (1024-bit, delta=0.28): 0/20 recovered (19.0 ms)` |
@@ -20,7 +21,10 @@ Generated automatically by `challenges/run_all.py`.
 | `challenges/c5_hnp_fpylll_grid.py` | `[PASS] C5 P-256 (b= 0, m= 50): 0/10 recovered (3706.6 ms)` |
 | `challenges/c6_ecdsa_nonce_reuse.py` | `[PASS] C6 P-256: recovered=1000/1000, neg_ctrl=0/1000 (307.5 ms)` |
 | `challenges/c6_ecdsa_nonce_reuse.py` | `[PASS] C6 P-384: recovered=1000/1000, neg_ctrl=0/1000 (2779.9 ms)` |
-| `challenges/c7_coppersmith.sage` | `[SKIP] challenges/c7_coppersmith.sage: skipped in --fast mode` |
+| `challenges/c7_coppersmith.sage` | `[PASS] C7 Coppersmith (1024-bit, known=45% of p): 0/10 factored (6655.8 ms)` |
+| `challenges/c7_coppersmith.sage` | `[PASS] C7 Coppersmith (1024-bit, known=50% of p): 0/10 factored (5161.5 ms)` |
+| `challenges/c7_coppersmith.sage` | `[PASS] C7 Coppersmith (1024-bit, known=55% of p): 8/10 factored (16375.3 ms)` |
+| `challenges/c7_coppersmith.sage` | `[PASS] C7 Coppersmith (1024-bit, known=60% of p): 8/10 factored (25966.7 ms)` |
 | `challenges/c8_hastad_broadcast.py` | `[INFO] C8 Hastad (e=3, 2048-bit): unpadded=200/200, oaep_ctrl=0/200 (5191.6 ms)` |
 | `challenges/c9_crt_fault.py` | `[PASS] C9 Bellcore CRT Fault (2048-bit): recovered=1000/1000, guarded_ctrl=0/1000 (7154.3 ms)` |
 | `challenges/c10_bleichenbacher.py` | `[PASS] C10 Bleichenbacher (256-bit): 1/1 recovered | queries median=3442, max=3442 (430.2 ms)` |
@@ -50,5 +54,6 @@ Generated automatically by `challenges/run_all.py`.
 | `challenges/c26_boneh_durfee.sage` | `[PASS] C26 Boneh-Durfee (512-bit, delta=0.27): 3/3 recovered, full_d_ctrl=0/3 (24184.2 ms)` |
 | `challenges/c27_kocher_timing.py` | `[PASS] C27 Kocher Timing (521-bit modexp): hw=1=678 ns vs hw=16=21041 ns (ratio=31.06x), 14/16 bits recovered, ct_kernel_ratio=0.98x` |
 | `challenges/c28_ecdsa_lcg_nonces.py` | `[PASS] C28 ECDSA LCG Nonces (P-256, 3 sigs): 10/10 recovered, csprng_ctrl=0/10 (56.5 ms)` |
-| `challenges/c29_cayley_tensor_qubit.py` | `[PASS] C29 Cayley Tensor-Cell Qubit (12q, numpy-cpu): unitary_err=6.7e-16, grover_p=0.9999, quant_err=9.4e-04, symp_err=0.0e+00, e8=240, leech=196560, q8_drift=3.80/64, clifford_ghz=64q (9.5 ms)` |
+| `challenges/c29_cayley_tensor_qubit.py` | `[PASS] C29 Cayley Tensor-Cell Qubit (12q, native-cuda): unitary_err=6.7e-16, grover_p=0.9999, quant_err=9.4e-04, symp_err=0.0e+00, e8=240, leech=196560, q8_drift=3.80/64, clifford_ghz=64q (232.4 ms)` |
 | `challenges/c30_babai_cvp.py` | `[PASS] C30 Babai CVP (n=12): 20/20 recovered, large_noise_ctrl=0/20, log10_defect=7.3->0.00 (25.7 ms)` |
+| `challenges/c31_lwe_babai_cvp.py` | `[PASS] C31 LWE-to-CVP Babai (n=10, m=20, q=3329): 10/10 recovered, large_noise_ctrl=0/10 (100.9 ms)` |

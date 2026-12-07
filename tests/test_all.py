@@ -140,3 +140,8 @@ def test_c29_cayley_tensor_qubit():
 def test_c30_babai_cvp():
     import challenges.c30_babai_cvp as c30
     c30.main()
+
+
+def test_c31_lwe_babai_cvp():
+    import challenges.c31_lwe_babai_cvp as c31
+    c31.main()

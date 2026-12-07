@@ -63,9 +63,30 @@ def main():
     iters = int(round((math.pi / 4.0) * math.sqrt(N)))
 
     backend = "numpy-cpu"
+    import ctypes
+    import os
+    cuda_so = os.path.join(os.path.dirname(os.path.dirname(__file__)), "lib_c29_cuda.so")
+    if os.path.exists(cuda_so):
+        backend = "native-cuda"
+        lib_cu = ctypes.CDLL(cuda_so)
+        c_dp = ctypes.POINTER(ctypes.c_double)
+        lib_cu.c_cayley_tile16.argtypes = [c_dp, c_dp, c_dp, c_dp, c_dp, c_dp, ctypes.c_int]
+        u_re = np.ascontiguousarray(U.real, dtype=np.float64)
+        u_im = np.ascontiguousarray(U.imag, dtype=np.float64)
+        x_re = np.ascontiguousarray(psi0.real, dtype=np.float64)
+        x_im = np.ascontiguousarray(psi0.imag, dtype=np.float64)
+        o_re = np.zeros(16, dtype=np.float64)
+        o_im = np.zeros(16, dtype=np.float64)
+        lib_cu.c_cayley_tile16(
+            u_re.ctypes.data_as(c_dp), u_im.ctypes.data_as(c_dp),
+            x_re.ctypes.data_as(c_dp), x_im.ctypes.data_as(c_dp),
+            o_re.ctypes.data_as(c_dp), o_im.ctypes.data_as(c_dp), 1,
+        )
+        gpu_err = float(np.max(np.abs((o_re + 1j * o_im) - (U @ psi0))))
+        assert gpu_err < 1e-12, f"CUDA tile16 mismatch: {gpu_err}"
     try:
         import torch
-        if torch.cuda.is_available():
+        if backend == "numpy-cpu" and torch.cuda.is_available():
             backend = "torch-cuda"
     except ImportError:
         torch = None
