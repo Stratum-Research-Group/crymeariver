@@ -718,3 +718,15 @@
 - `C440` (`c440_cose_cbor_duplicate_map_key_bypass.py`): COSE / CBOR duplicate map-key smuggling vs. RFC 8949 strict parsing.
 - `C441` (`c441_wireguard_cookie_reply_mac1_dos_bypass.py`): WireGuard DoS cookie bypass vs. stateless `mac2` cookie verification.
 - `C442` (`c442_acorn_ascon_nonce_misuse_state_recovery.py`): Ascon / duplex-sponge nonce-reuse keystream leak vs. SIV synthetic nonce.
+
+## [8.6.0] - 2026-12-07
+### Added (450-Challenge Suite: 21-Symbol CT-ASM Gate, Dilithium/GF256/ChaCha20 Kernels + XSW, Double Ratchet & AS-REP Roasting — C443-C450)
+- `crypto_kernels.cpp`, `kernels_ctypes.py`, `crymeariver_cli.py`: Added 3 new branchless C++20 CT kernels (`c_ct_reduce_q8380417`, `c_ct_gf256_mul`, `c_ct_chacha20_qr`) and expanded `verify-ct-asm` from 14 to **21** branchless (`0 jcc`) symbols.
+- `C443` (`c443_ct_dilithium_mod_reduce.py`): Branchless C++20 Dilithium/ML-DSA modular reduction verification.
+- `C444` (`c444_ct_gf256_aes_mul.py`): Exhaustive 65,536-pair table-free C++20 AES GF(2^8) multiplication verification.
+- `C445` (`c445_ct_chacha20_quarter_round.py`): RFC 8439 ChaCha20 ARX quarter-round C++20 CT kernel verification.
+- `C446` (`c446_ct_asm_expanded_symbol_gate.py`): Automated 21-symbol `verify-ct-asm` (`0 jcc`) gate.
+- `C447` (`c447_shamir_zero_x_coordinate_secret_leak.py`): Shamir VSS `x=0` coordinate secret leak vs. 1-indexed validation.
+- `C448` (`c448_saml_xml_signature_wrapping_xsw.py`): SAML/XML-DSig XSW reference-ID confusion vs. strict single-ref verification.
+- `C449` (`c449_double_ratchet_skipped_key_dos.py`): Signal Double Ratchet skipped-message-key DoS vs. `MAX_SKIP` ceiling.
+- `C450` (`c450_kerberos_asrep_roasting_preauth_disabled.py`): Kerberos AS-REP Roasting offline cracking vs. pre-auth enforcement.

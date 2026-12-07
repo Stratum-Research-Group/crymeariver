@@ -821,6 +821,47 @@ void c_ct_kyber_ntt_butterfly(int16_t* a, int16_t* b, int16_t zeta) {
     *a = static_cast<int16_t>(c_ct_barrett_reduce_q3329(av + prod));
     *b = static_cast<int16_t>(c_ct_barrett_reduce_q3329(av - prod));
 }
+
+// Branchless Dilithium/ML-DSA (q=8380417) modular reduction normalized to [0, q-1] (0 jcc)
+__attribute__((noinline))
+int32_t c_ct_reduce_q8380417(int64_t a) {
+    constexpr int64_t Q = 8380417LL;
+    int64_t r = a % Q;
+    // Branchless normalize into [0, Q-1]
+    r += Q & (r >> 63);
+    int64_t d = r - Q;
+    r = d + (Q & (d >> 63));
+    return static_cast<int32_t>(r);
+}
+
+// Branchless table-free AES GF(2^8) multiplication mod x^8+x^4+x^3+x+1 (0x11b) (0 jcc)
+__attribute__((noinline))
+uint8_t c_ct_gf256_mul(uint8_t a, uint8_t b) {
+    uint8_t res = 0;
+    #pragma GCC unroll 8
+    for (int i = 0; i < 8; ++i) {
+        uint8_t mask = static_cast<uint8_t>(-(b & 1U));
+        res ^= (a & mask);
+        uint8_t hi = static_cast<uint8_t>(-((a >> 7) & 1U));
+        a = static_cast<uint8_t>((a << 1) ^ (0x1BU & hi));
+        b >>= 1;
+    }
+    return res;
+}
+
+// Branchless RFC 8439 ChaCha20 ARX quarter-round (0 jcc)
+__attribute__((noinline))
+void c_ct_chacha20_qr(uint32_t s[4]) {
+    auto rotl32 = [](uint32_t x, unsigned n) -> uint32_t {
+        return (x << n) | (x >> (32U - n));
+    };
+    uint32_t a = s[0], b = s[1], c = s[2], d = s[3];
+    a += b; d ^= a; d = rotl32(d, 16);
+    c += d; b ^= c; b = rotl32(b, 12);
+    a += b; d ^= a; d = rotl32(d, 8);
+    c += d; b ^= c; b = rotl32(b, 7);
+    s[0] = a; s[1] = b; s[2] = c; s[3] = d;
+}
 }
 
 int main() {

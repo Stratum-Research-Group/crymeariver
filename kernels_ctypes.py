@@ -300,6 +300,12 @@ _lib.c_ct_clamp_u64.argtypes = [ctypes.c_uint64, ctypes.c_uint64, ctypes.c_uint6
 _lib.c_ct_clamp_u64.restype = ctypes.c_uint64
 _lib.c_ct_kyber_ntt_butterfly.argtypes = [ctypes.POINTER(ctypes.c_int16), ctypes.POINTER(ctypes.c_int16), ctypes.c_int16]
 _lib.c_ct_kyber_ntt_butterfly.restype = None
+_lib.c_ct_reduce_q8380417.argtypes = [ctypes.c_int64]
+_lib.c_ct_reduce_q8380417.restype = ctypes.c_int32
+_lib.c_ct_gf256_mul.argtypes = [ctypes.c_uint8, ctypes.c_uint8]
+_lib.c_ct_gf256_mul.restype = ctypes.c_uint8
+_lib.c_ct_chacha20_qr.argtypes = [ctypes.POINTER(ctypes.c_uint32)]
+_lib.c_ct_chacha20_qr.restype = None
 
 
 def dudect_pow_mod64_t(samples: int = 1000) -> float:
@@ -345,6 +351,21 @@ def ct_kyber_ntt_butterfly(a: int, b: int, zeta: int) -> tuple[int, int]:
     cb = ctypes.c_int16(b)
     _lib.c_ct_kyber_ntt_butterfly(ctypes.byref(ca), ctypes.byref(cb), ctypes.c_int16(zeta))
     return int(ca.value), int(cb.value)
+
+
+def ct_reduce_q8380417(a: int) -> int:
+    return int(_lib.c_ct_reduce_q8380417(a))
+
+
+def ct_gf256_mul(a: int, b: int) -> int:
+    return int(_lib.c_ct_gf256_mul(a & 0xFF, b & 0xFF))
+
+
+def ct_chacha20_qr(state: list[int]) -> list[int]:
+    assert len(state) == 4
+    arr = (ctypes.c_uint32 * 4)(*(x & 0xFFFFFFFF for x in state))
+    _lib.c_ct_chacha20_qr(arr)
+    return [int(arr[i]) for i in range(4)]
 
 
 if __name__ == "__main__":

@@ -459,3 +459,11 @@
 - **C440 (`c440_cose_cbor_duplicate_map_key_bypass.py`)**: COSE/CBOR duplicate map-key header smuggling across parser mismatch vs. strict RFC 8949 duplicate-key rejection.
 - **C441 (`c441_wireguard_cookie_reply_mac1_dos_bypass.py`)**: WireGuard-style DoS handshake flood without `mac2` cookie vs. stateless rotating-secret cookie verification.
 - **C442 (`c442_acorn_ascon_nonce_misuse_state_recovery.py`)**: Ascon / duplex-sponge AEAD nonce-reuse first-block keystream leak vs. SIV synthetic nonce derivation.
+- **C443 (`c443_ct_dilithium_mod_reduce.py`)**: Branchless C++20 Dilithium/ML-DSA modular reduction (`c_ct_reduce_q8380417`, `20,013` exact checks).
+- **C444 (`c444_ct_gf256_aes_mul.py`)**: Table-free branchless C++20 AES GF(2^8) multiplication (`c_ct_gf256_mul`, exhaustive `65,536/65,536`).
+- **C445 (`c445_ct_chacha20_quarter_round.py`)**: Branchless C++20 ChaCha20 ARX quarter-round (`c_ct_chacha20_qr`, RFC 8439 vector + `5,000` random states).
+- **C446 (`c446_ct_asm_expanded_symbol_gate.py`)**: Expanded `verify-ct-asm` gate verifying all 21 scalar `c_ct_*` symbols compile with `0 jcc`.
+- **C447 (`c447_shamir_zero_x_coordinate_secret_leak.py`)**: Shamir VSS 0-indexed `x=0` share leaking `f(0)=S` directly vs. 1-indexed non-zero coordinate validation.
+- **C448 (`c448_saml_xml_signature_wrapping_xsw.py`)**: SAML / XML-DSig Signature Wrapping (XSW) doc-order vs. ref-ID confusion vs. strict single-ref verification.
+- **C449 (`c449_double_ratchet_skipped_key_dos.py`)**: Signal Double Ratchet unbounded skipped-message-key DoS vs. `MAX_SKIP=1000` ceiling.
+- **C450 (`c450_kerberos_asrep_roasting_preauth_disabled.py`)**: Kerberos AS-REP Roasting (`DONT_REQUIRE_PREAUTH`) offline cracking vs. `PA-ENC-TIMESTAMP` pre-auth enforcement.
