@@ -7,7 +7,7 @@
 
 ## [1.0.0] - 2026-12-07
 ### Added
-- Complete `C1`–`C31` challenge suite with zero `[SKIP]` rows in `RESULTS.md`, including:
+- Complete `C1`–`C31` challenge suite with zero `[SKIP]` rows on a full run with SageMath, including:
   - `C12` state-vector FFT QFT period-finding (`N=143`)
   - `C13` byte-for-byte FIPS 203/204 ACVP `keyGen` (`kyber-py`/`dilithium-py`) + bundled `tests/fixtures/acvp/`
   - `C24` Paper 3 LWE Dual Attack (`43/50` vs `4/50` uniform control)

@@ -1,8 +1,9 @@
 CXX = g++
 CXXFLAGS = -O3 -march=native -std=c++20 -fopenmp -Wall -Wextra
-NVCC = /opt/cuda/bin/nvcc
+SO_CXXFLAGS = -O3 -march=x86-64-v2 -std=c++20 -fopenmp -Wall -Wextra
+NVCC ?= $(shell command -v nvcc || echo /usr/local/cuda/bin/nvcc)
 
-.PHONY: all cuda test full bench-gpu lint ci-local check-results sync-results clean
+.PHONY: all cuda test full bench-gpu lint ci-local check-results doctor clean
 
 all: crypto_kernels libcrypto_kernels.so
 
@@ -10,7 +11,7 @@ crypto_kernels: crypto_kernels.cpp
 	$(CXX) $(CXXFLAGS) $< -o $@
 
 libcrypto_kernels.so: crypto_kernels.cpp
-	$(CXX) $(CXXFLAGS) -shared -fPIC $< -o $@
+	$(CXX) $(SO_CXXFLAGS) -shared -fPIC $< -o $@
 
 cuda: batch_modexp.cu c29_cayley_tensor_qubit.cu
 	$(NVCC) -O3 batch_modexp.cu -o batch_modexp
@@ -39,9 +40,12 @@ ci-local: clean all test
 check-results:
 	python3 -c 'import json; d=json.load(open("RESULTS.json")); assert all("[FAIL]" not in r["output"] for r in d), "FAIL found in RESULTS.json"; print(f"RESULTS.json OK ({len(d)} rows, 0 FAIL)")'
 
-sync-results:
-	python3 -c 'import json, pathlib, re; rows=[{"script":m.group(1),"output":m.group(2)} for l in pathlib.Path("RESULTS.md").read_text().splitlines() if (m:=re.match(r"^\|\s*`([^`]+)`\s*\|\s*`([^`]+)`\s*\|$$", l))]; pathlib.Path("RESULTS.json").write_text(json.dumps(rows, indent=2)+"\n"); print(f"Synced {len(rows)} rows to RESULTS.json")'
-	$(MAKE) check-results
+doctor:
+	@echo "=== Crymeariver Environment ==="
+	@python3 --version
+	@$(CXX) --version | head -n 1
+	@command -v sage >/dev/null && sage --version || echo "sage: not installed"
+	@command -v nvcc >/dev/null && nvcc --version | tail -n 1 || echo "nvcc: not installed"
 
 clean:
 	rm -f crypto_kernels libcrypto_kernels.so batch_modexp c29_cayley_tensor_qubit lib_c29_cuda.so

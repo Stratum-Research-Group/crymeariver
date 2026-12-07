@@ -22,13 +22,13 @@
 Crymeariver is designed around four core engineering principles:
 
 1. **Reproducible Weaknesses, Not Hand-Waving:**  
-   Every attack (`C1`–`C94`) is a self-contained, deterministic script with explicit success/failure counts and negative controls (e.g., `b=0` HNP control, RSA-OAEP against Hastad $e=3$, verify-before-release against Bellcore CRT faults, Encrypt-then-MAC against CBC padding oracle, unique-nonce control against AES-GCM, CSPRNG controls against MT19937/ECDSA-LCG, and HMAC against SHA-256 length extension).
+   Every attack (`C1`–`C130`) is a self-contained, deterministic script with explicit success/failure counts and negative controls (e.g., `b=0` HNP control, RSA-OAEP against Hastad $e=3$, verify-before-release against Bellcore CRT faults, Encrypt-then-MAC against CBC padding oracle, unique-nonce control against AES-GCM, CSPRNG controls against MT19937/ECDSA-LCG, and HMAC against SHA-256 length extension).
 2. **Strict Target Boundaries:**  
    All targets are published historical factorizations (RSA-896, RSA-250) or locally generated seeded keys, oracles, and fault models. None of the demonstrations break properly generated, full-entropy RSA-3072 or P-384 keys.
 3. **Bare-Metal & GPU Acceleration:**  
-   Compute-intensive primitives—Montgomery CIOS modular exponentiation (`__uint128_t`), constant-time & variable-time `pow_mod64`, OpenMP + SIMD bucketed line-sieving, P-384 Jacobian arithmetic, batched constant-time `pow_mod`, and $16\times 16$ Cayley tensor-cell kernels—are implemented in standalone C++20 and CUDA (`sm_120`) with Python `ctypes` bindings.
+   Compute-intensive primitives—Montgomery CIOS modular exponentiation (`__uint128_t`), branchless / fixed-iteration & variable-time `pow_mod64`, OpenMP + SIMD bucketed line-sieving, P-384 Jacobian arithmetic, batched fixed-iteration `pow_mod`, and $16\times 16$ Cayley tensor-cell kernels—are implemented in standalone C++20 and CUDA (`sm_120`) with Python `ctypes` bindings.
 4. **Defense-in-Depth, PQC & Formal-Proof Provenance:**  
-   Attack modules are paired with hardening reference implementations (RFC 6979 deterministic nonces, post-sign CRT verification, RSA-OAEP, low-$s$ canonicalization), byte-for-byte NIST ACVP `keyGen` verification for ML-KEM (FIPS 203) and ML-DSA (FIPS 204) in `C13` (with bundled `tests/fixtures/acvp/`), and Lean 4 formal-proof cross-references from [Stratum-Research-Group/0.LeanMathlibs_proofed](https://github.com/Stratum-Research-Group/0.LeanMathlibs_proofed).
+   Attack modules are paired with hardening reference implementations (RFC 6979 deterministic nonces, post-sign CRT verification, RSA-OAEP, low-$s$ canonicalization), byte-for-byte NIST ACVP `keyGen` verification for ML-KEM (FIPS 203) and ML-DSA (FIPS 204) in `C13` (`tests/fixtures/acvp/` holds a 3-vector subset for clean clones), and Lean 4 formal-proof cross-references from [Stratum-Research-Group/0.LeanMathlibs_proofed](https://github.com/Stratum-Research-Group/0.LeanMathlibs_proofed).
 
 ---
 
@@ -38,9 +38,9 @@ Crymeariver is designed around four core engineering principles:
 crymeariver/
 ├── assets/                          # Project branding & visual assets
 │   └── crymeariver_logo.jpg
-├── challenges/                      # Proper challenges suite (C1–C33)
+├── challenges/                      # Proper challenges suite (C1–C130)
 │   ├── run_all.py                   # Parallel master runner regenerating RESULTS.md & RESULTS.json
-│   └── c1_c2a_verify.py ... c33_coppersmith_stereotyped.sage
+│   └── c1_c2a_verify.py ... c130_hkdf_expand_equivalence.py
 ├── tests/                           # Pytest suite & bundled ACVP fixtures
 │   ├── test_all.py
 │   └── fixtures/acvp/               # Bundled FIPS 203/204 ACVP sample vectors for clean clones

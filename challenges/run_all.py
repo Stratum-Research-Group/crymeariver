@@ -142,49 +142,61 @@ CHALLENGES = [
 
 def main():
     fast = "--fast" in sys.argv
+    strict = "--strict" in sys.argv
     rows = []
     failed = False
+    skipped_any = False
     from concurrent.futures import ThreadPoolExecutor
+    from datetime import datetime, timezone
 
     def run_one(item):
         runner, script = item
         if fast and any(k in script for k in ("c7_", "c3_")):
-            return [(script, f"[SKIP] {script}: skipped in --fast mode")], False
+            return [(script, f"[SKIP] {script}: skipped in --fast mode")], False, True
         if runner == "sage" and shutil.which("sage") is None:
             line = f"[SKIP] {script}: sage not installed"
-            return [(script, line)], False
+            return [(script, line)], False, True
         cmd = [sys.executable if runner == "python3" else runner, script]
         if fast and any(k in script for k in ("c5_", "c10_", "c24_")):
             cmd.append("--fast")
         try:
             proc = subprocess.run(cmd, capture_output=True, text=True, check=True)
             out_rows = []
+            had_skip = False
             for line in proc.stdout.strip().splitlines():
                 low = line.lower()
                 if "skipped" in low:
                     tag = "SKIP"
-                elif any(k in low for k in ("pass", "recovered", "factored", "checked", "lwe_dist", "grover_p")):
+                    had_skip = True
+                elif line.rstrip().endswith("PASS") or " PASS (" in line:
                     tag = "PASS"
                 else:
-                    tag = "INFO"
+                    tag = "OK"
                 out_rows.append((script, f"[{tag}] {line}"))
-            return out_rows, False
+            return out_rows, False, had_skip
         except subprocess.CalledProcessError as exc:
             err = (exc.stderr or exc.stdout or str(exc)).strip().splitlines()[-1:] or ["error"]
-            return [(script, f"[FAIL] {err[0]}")], True
+            return [(script, f"[FAIL] {err[0]}")], True, False
 
     with ThreadPoolExecutor(max_workers=4) as pool:
-        for out_rows, is_fail in pool.map(run_one, CHALLENGES):
+        for out_rows, is_fail, is_skip in pool.map(run_one, CHALLENGES):
             if is_fail:
                 failed = True
+            if is_skip:
+                skipped_any = True
             for script, line in out_rows:
                 rows.append((script, line))
                 print(line)
 
+    try:
+        commit = subprocess.check_output(["git", "rev-parse", "--short", "HEAD"], text=True).strip()
+    except Exception:
+        commit = "unknown"
+    stamp = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
     md = [
         "# Proper Challenges Results",
         "",
-        "Generated automatically by `challenges/run_all.py`.",
+        f"Generated automatically by `challenges/run_all.py` at `{commit}` ({stamp}).",
         "",
         "| Script | Observed Output |",
         "| :--- | :--- |",
@@ -195,19 +207,19 @@ def main():
     Path("RESULTS.md").write_text("\n".join(md) + "\n")
     print("\nWrote RESULTS.md")
     if "--summary" in sys.argv:
-        counts = {"PASS": 0, "INFO": 0, "SKIP": 0, "FAIL": 0}
+        counts = {"PASS": 0, "OK": 0, "SKIP": 0, "FAIL": 0}
         for _, line in rows:
             for k in counts:
                 if line.startswith(f"[{k}]"):
                     counts[k] += 1
                     break
-        print(f"Summary: PASS={counts['PASS']} INFO={counts['INFO']} SKIP={counts['SKIP']} FAIL={counts['FAIL']} (total={len(rows)})")
+        print(f"Summary: PASS={counts['PASS']} OK={counts['OK']} SKIP={counts['SKIP']} FAIL={counts['FAIL']} (total={len(rows)})")
     if "--json" in sys.argv:
         import json
         json_rows = [{"script": s, "output": o} for s, o in rows]
         Path("RESULTS.json").write_text(json.dumps(json_rows, indent=2) + "\n")
         print("Wrote RESULTS.json")
-    if failed:
+    if failed or (strict and skipped_any):
         sys.exit(1)
 
 

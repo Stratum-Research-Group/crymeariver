@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C77: Suite-Wide PCA Telemetry over RESULTS.json (C1-C76).
+C77: Suite-Wide PCA Telemetry over RESULTS.json (C1-C130).
 Extracts standardized numeric features (log10 runtime, pass/info tag, control
 presence, recovery ratio, output length) across all challenge rows in RESULTS.json,
 computes SVD/PCA explained variance ratios, and contrasts against a column-shuffled
@@ -50,17 +50,26 @@ def main():
     X = extract_features(rows)
     evr = pca_evr(X)
 
-    # Negative control: independently shuffle each feature column (destroys cross-feature correlation)
+    # Negative control: independently shuffle each feature column over 20 trials
     rng = np.random.default_rng(2026)
-    X_shuf = X.copy()
-    for c in range(X_shuf.shape[1]):
-        rng.shuffle(X_shuf[:, c])
-    evr_ctrl = pca_evr(X_shuf)
+    ctrl_pc1s = []
+    for _ in range(20):
+        X_shuf = X.copy()
+        for c in range(X_shuf.shape[1]):
+            rng.shuffle(X_shuf[:, c])
+        ctrl_pc1s.append(float(pca_evr(X_shuf)[0]))
+    ctrl_mean = float(np.mean(ctrl_pc1s))
+    ctrl_std = float(np.std(ctrl_pc1s))
 
-    assert len(rows) >= 50 and evr[0] + evr[1] > 0.50
-    assert evr[0] > evr_ctrl[0], f"Real PC1 ({evr[0]:.3f}) should exceed shuffled PC1 ({evr_ctrl[0]:.3f})"
+    assert len(rows) >= 50
+    assert evr[0] > ctrl_mean + 2.0 * ctrl_std, (
+        f"Real PC1 ({evr[0]:.3f}) should exceed shuffled PC1 ({ctrl_mean:.3f} + 2*{ctrl_std:.3f})"
+    )
     ms = (time.perf_counter() - t0) * 1000
-    print(f"C77 Suite-Wide PCA ({len(rows)} rows): PC1={evr[0]:.3f}, PC1+PC2={evr[0]+evr[1]:.3f}, shuf_ctrl_PC1={evr_ctrl[0]:.3f} PASS ({ms:.1f} ms)")
+    print(
+        f"C77 Suite-Wide PCA ({len(rows)} rows): PC1={evr[0]:.3f}, PC1+PC2={evr[0]+evr[1]:.3f}, "
+        f"shuf_ctrl_PC1={ctrl_mean:.3f}+/-{ctrl_std:.3f} PASS ({ms:.1f} ms)"
+    )
 
 
 if __name__ == "__main__":

@@ -74,13 +74,6 @@ def test_proper_challenges_smoke():
 
 def test_pqc_acvp():
     import challenges.c13_pqc_acvp as c13
-    if not (c13.A_DIR / "ML-KEM-keyGen-FIPS203.prompt.json").exists():
-        try:
-            import pytest
-            pytest.skip("a/ ACVP vectors not present")
-        except ImportError:
-            print("SKIP: test_pqc_acvp (a/ ACVP vectors not present)")
-            return
     c13.check_ml_kem()
     c13.check_ml_dsa()
 

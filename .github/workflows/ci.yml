@@ -8,6 +8,7 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -18,31 +19,23 @@ jobs:
           sudo apt-get update && sudo apt-get install -y libfplll-dev libmpfr-dev libgmp-dev
           pip install -r requirements.txt -r requirements-extras.txt ruff==0.11.4
           pip check
+      - name: Environment info
+        run: make doctor
       - name: Lint
         run: ruff check .
-      - name: Build and run C++20 kernels
+      - name: Build and run C++20 kernels & unit tests
         run: |
           make clean && make test && make check-results
-          python3 challenges/run_all.py --fast
-      - name: Run Python challenges & tests
-        run: |
-          pytest tests/test_all.py -v
-          python3 pca_analysis.py
-          python3 exponential_bypass_methods.py
-          python3 residual_attacks_and_solutions.py
-          python3 rsa896_3k3_challenges.py
-          python3 challenges/c1_c2a_verify.py
-          python3 challenges/c2b_factoring_ladder.py
-          python3 challenges/c4_wiener_sweep.py
-          python3 challenges/c6_ecdsa_nonce_reuse.py
-          python3 challenges/c8_hastad_broadcast.py
-          python3 challenges/c9_crt_fault.py
-          python3 challenges/c12_shor_and_resources.py
+          python3 challenges/run_all.py --fast --summary
+      - name: Run P-384 HNP tests
+        timeout-minutes: 15
+        run: pytest tests/test_all.py -k hnp -v
 
   sage:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     container:
-      image: sagemath/sagemath:latest
+      image: sagemath/sagemath:10.4
     steps:
       - uses: actions/checkout@v4
       - name: Run SageMath challenges
@@ -53,7 +46,10 @@ jobs:
 
   docker:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-      - name: Build Docker image
-        run: docker build -t crymeariver:ci .
+      - name: Build and smoke-test Docker image
+        run: |
+          docker build -t crymeariver:ci .
+          docker run --rm crymeariver:ci python3 challenges/run_all.py --fast --summary

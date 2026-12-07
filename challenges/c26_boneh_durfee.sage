@@ -73,6 +73,7 @@ def boneh_durfee_recover(N, e, delta: float = 0.27, m: int = 6, t: int = 2):
 
 def boneh_durfee_test(bits: int = 512, delta: float = 0.27, trials: int = 3):
     ok = 0
+    bounds_ok = 0
     t0 = time.time()
     for _ in range(trials):
         p = next_prime(ZZ.random_element(1 << (bits // 2 - 1), 1 << (bits // 2)))
@@ -84,6 +85,11 @@ def boneh_durfee_test(bits: int = 512, delta: float = 0.27, trials: int = 3):
         while d.gcd(phi) != 1:
             d += 2
         e = inverse_mod(d, phi)
+        k_true = (e * d - 1) // phi
+        y_true = -(p + q)
+        X_bound, Y_bound = int(N**delta), int(2 * N**0.5)
+        if abs(k_true) <= X_bound and abs(y_true) <= Y_bound:
+            bounds_ok += 1
         if boneh_durfee_recover(N, e, delta=delta) == d:
             ok += 1
 
@@ -104,7 +110,7 @@ def boneh_durfee_test(bits: int = 512, delta: float = 0.27, trials: int = 3):
 
     ms = (time.time() - t0) * 1000
     assert ok == trials and ctrl_ok == 0, f"ok={ok}/{trials}, ctrl_ok={ctrl_ok}/{trials}"
-    print(f"C26 Boneh-Durfee ({bits}-bit, delta={delta:.2f}): {ok}/{trials} recovered, full_d_ctrl={ctrl_ok}/{trials} ({ms:.1f} ms)")
+    print(f"C26 Boneh-Durfee ({bits}-bit, delta={delta:.2f}, seed=2026): {ok}/{trials} recovered (bounds_contain={bounds_ok}/{trials}), full_d_ctrl={ctrl_ok}/{trials} PASS ({ms:.1f} ms)")
 
 
 boneh_durfee_test(bits=512, delta=0.27, trials=3)
