@@ -190,3 +190,9 @@
 - **`C190` (Classic DSA Nonce Reuse):** Reusing $k$ in finite-field DSA leaks $k$ and private key $x$ algebraically; use RFC 6979 deterministic nonces or Ed25519.
 - **`C191` (HMAC Equivalent Keys):** Keys longer than the hash block size or differing only in trailing zero bytes normalize to identical HMAC keys; use fixed-length 32-byte keys.
 - **`C192` (Columnar Transposition Crib Break):** Fixed-width column permutations are broken rapidly via crib-assisted permutation search; use modern authenticated encryption.
+- **`C193` (RSA Small CRT Exponent $d_p$):** Small $d_p$ allows direct brute-force factoring via $\gcd(a^{e d_p} - a, N)$; never constrain CRT exponents.
+- **`C194` (AES-CBC Tail-Truncation Forgery):** Dropping trailing CBC ciphertext blocks silently truncates plaintext without error; use AEAD (`AES-GCM`).
+- **`C195` (ECDSA Partial-Nonce Suffix Search):** Leaking the upper bits of a single ECDSA nonce allows full private key recovery; use constant-time RFC 6979.
+- **`C196` (Paillier Reused-Randomness Leak):** Reusing $r$ across Paillier encryptions leaks $(m_1 - m_2) \bmod n$ via $c_1 c_2^{-1} \bmod n^2$; always sample fresh $r \in \mathbb{Z}_n^*$.
+- **`C197` (Rail-Fence Crib Break):** Rail-fence transposition is broken instantly by enumerating rail depths; use modern authenticated ciphers.
+- **`C198` (Reduced-Round XTEA Differential):** 1-step XTEA preserves MSB differences with probability 1; always use the full 64 rounds (or AES-GCM / ChaCha20-Poly1305).

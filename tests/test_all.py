@@ -621,3 +621,24 @@ def test_c188_to_c192_smoke():
     assert r191["equiv_collided"] == 20 and r191["fixed32_ctrl"] == 0
     r192 = c192.main()
     assert r192["recovered"] == 20 and r192["chacha_ctrl"] == 0
+
+
+def test_c193_to_c198_smoke():
+    import challenges.c193_rsa_small_crt_dp as c193
+    import challenges.c194_cbc_tail_truncation_forgery as c194
+    import challenges.c195_ecdsa_partial_nonce_search as c195
+    import challenges.c196_paillier_reused_r_leak as c196
+    import challenges.c197_rail_fence_cipher_break as c197
+    import challenges.c198_xtea_reduced_round_diff as c198
+    r193 = c193.main()
+    assert r193["factored"] == 10 and r193["full_dp_ctrl"] == 0
+    r194 = c194.main()
+    assert r194["cbc_forged"] == 20 and r194["gcm_ctrl"] == 0
+    r195 = c195.main()
+    assert r195["recovered"] == 10 and r195["csprng_ctrl"] == 0
+    r196 = c196.main()
+    assert r196["recovered"] == 20 and r196["fresh_r_ctrl"] == 0
+    r197 = c197.main()
+    assert r197["recovered"] == 20 and r197["chacha_ctrl"] == 0
+    r198 = c198.main()
+    assert r198["distinguished"] == 20 and r198["full64_ctrl"] == 0

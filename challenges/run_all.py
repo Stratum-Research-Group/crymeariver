@@ -199,6 +199,12 @@ CHALLENGES = [
     ("python3", "challenges/c190_dsa_nonce_reuse_recovery.py"),
     ("python3", "challenges/c191_hmac_equivalent_keys.py"),
     ("python3", "challenges/c192_columnar_transposition_break.py"),
+    ("python3", "challenges/c193_rsa_small_crt_dp.py"),
+    ("python3", "challenges/c194_cbc_tail_truncation_forgery.py"),
+    ("python3", "challenges/c195_ecdsa_partial_nonce_search.py"),
+    ("python3", "challenges/c196_paillier_reused_r_leak.py"),
+    ("python3", "challenges/c197_rail_fence_cipher_break.py"),
+    ("python3", "challenges/c198_xtea_reduced_round_diff.py"),
 ]
 
 
