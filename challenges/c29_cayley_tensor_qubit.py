@@ -116,8 +116,30 @@ def main():
     det_err = abs(float(np.linalg.det(S)) - 1.0)
     assert symp_err < 1e-12 and det_err < 1e-12, f"Symplectic invariant failed: {symp_err}, {det_err}"
 
+    # 5. E8 Gosset 8D Lattice Quantization (HardwareFusedDequantSpec.lean: 240 roots, ||v||^2 = 2)
+    # 112 integer roots (+/-1, +/-1, 0^6) + 128 half-integer roots (+/-1/2)^8 with even # of minus signs
+    e8_roots = []
+    for i in range(8):
+        for j in range(i + 1, 8):
+            for si in (-1.0, 1.0):
+                for sj in (-1.0, 1.0):
+                    v = np.zeros(8, dtype=np.float64)
+                    v[i], v[j] = si, sj
+                    e8_roots.append(v)
+    for mask in range(256):
+        if bin(mask).count("1") % 2 == 0:
+            v = np.array([-0.5 if (mask >> b) & 1 else 0.5 for b in range(8)], dtype=np.float64)
+            e8_roots.append(v)
+    E8 = np.array(e8_roots, dtype=np.float64)  # (240, 8)
+    assert E8.shape == (240, 8) and np.allclose(np.sum(E8 ** 2, axis=1), 2.0)
+    # Fused scale distributivity: scale * (x . root) == (scale * x) . root
+    x8 = psi0[:8].real
+    idx_best = int(np.argmax(E8 @ x8))
+    scale_e8 = float(np.dot(x8, E8[idx_best])) / 2.0
+    assert abs(scale_e8 * float(np.dot(x8, E8[idx_best])) - float(np.dot(scale_e8 * x8, E8[idx_best]))) < 1e-15
+
     ms = (time.perf_counter() - t0) * 1000
-    print(f"C29 Cayley Tensor-Cell Qubit ({n_qubits}q, {backend}): unitary_err={unitary_err:.1e}, grover_p={p_target:.4f}, quant_err={quant_norm_err:.1e}, symp_err={symp_err:.1e} ({ms:.1f} ms)")
+    print(f"C29 Cayley Tensor-Cell Qubit ({n_qubits}q, {backend}): unitary_err={unitary_err:.1e}, grover_p={p_target:.4f}, quant_err={quant_norm_err:.1e}, symp_err={symp_err:.1e}, e8_roots=240 ({ms:.1f} ms)")
 
 
 if __name__ == "__main__":
