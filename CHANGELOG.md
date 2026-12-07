@@ -788,3 +788,14 @@
 - `C488` (`c488_polyglot_collision_dual_execution_branch.py`): Polyglot collision dual-execution branch vs. SHA-256.
 - `C489` (`c489_shamir_blind_homomorphic_secret_mutation.py`): Shamir blind homomorphic secret mutation vs. Feldman VSS.
 - `C490` (`c490_quantum_grover_amplitude_amplification_sqrt_search.py`): Grover's quantum search (`25` queries, `p > 0.999`).
+
+## [8.12.0] - 2026-12-07
+### Added ("Impossible Yet Real" II — ECB Penguin, 1-Bit Parity Oracle, Joux Multicollision, Chosen-Prefix Certs, Short Tags, Twist, Bellcore & PKZIP — C491-C498)
+- `C491` (`c491_aes_ecb_penguin_structural_leak.py`): ECB Penguin 2D silhouette recovery vs. randomized-IV CTR.
+- `C492` (`c492_rsa_parity_lsb_binary_search_decrypt.py`): 1-bit RSA parity oracle binary-search decryption.
+- `C493` (`c493_joux_multicollision_2k_collisions_in_k_steps.py`): Joux's `2^16` multicollision in 16 steps vs. SHA-256.
+- `C494` (`c494_sha1_shambles_chosen_prefix_cert_collision.py`): Chosen-prefix cert collision vs. 64-bit CSPRNG serials + SHA-256.
+- `C495` (`c495_aes_gcm_short_tag_truncation_forgery.py`): Truncated 12-bit tag forgery vs. full 128-bit tags.
+- `C496` (`c496_ecdh_twist_security_invalid_curve_leak.py`): Quadratic-twist off-curve ECDH key extraction vs. on-curve check.
+- `C497` (`c497_bellcore_single_bit_fault_factors_rsa.py`): Single-bit RAM fault factoring RSA in 1 GCD vs. verify-before-release.
+- `C498` (`c498_zip_crc32_known_plaintext_key_recovery.py`): Legacy PKZIP backward CRC32+LCG 96-bit state inversion.

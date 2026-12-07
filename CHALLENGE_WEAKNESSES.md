@@ -507,3 +507,11 @@
 - **C488 (`c488_polyglot_collision_dual_execution_branch.py`)**: Polyglot hash collision executing opposite payloads under the exact same weak-MD digest vs. SHA-256.
 - **C489 (`c489_shamir_blind_homomorphic_secret_mutation.py`)**: Shamir blind homomorphic share transformation mutating `S -> 2S+777` without reconstructing `S` vs. Feldman VSS.
 - **C490 (`c490_quantum_grover_amplitude_amplification_sqrt_search.py`)**: Grover's quantum amplitude amplification finding a 10-bit key in 25 queries (`p > 0.999` vs. `0.024` classical).
+- **C491 (`c491_aes_ecb_penguin_structural_leak.py`)**: The ECB Penguin leaking 64/64 silhouette pixels through unbroken AES-256 vs. randomized-IV CTR.
+- **C492 (`c492_rsa_parity_lsb_binary_search_decrypt.py`)**: 1-bit RSA parity oracle decrypting 256-bit RSA ciphertext via binary search vs. RSA-OAEP.
+- **C493 (`c493_joux_multicollision_2k_collisions_in_k_steps.py`)**: Joux's multicollision building `2^16 = 65,536` colliding messages in 16 steps vs. SHA-256.
+- **C494 (`c494_sha1_shambles_chosen_prefix_cert_collision.py`)**: Chosen-prefix certificate collision with predictable CA serials vs. 64-bit CSPRNG serials + SHA-256.
+- **C495 (`c495_aes_gcm_short_tag_truncation_forgery.py`)**: Truncated 12-bit AES-GCM tag forgery (Ferguson principle) vs. full 128-bit tags.
+- **C496 (`c496_ecdh_twist_security_invalid_curve_leak.py`)**: Quadratic-twist CRT private-key extraction using off-curve points vs. on-curve/twist-secure validation.
+- **C497 (`c497_bellcore_single_bit_fault_factors_rsa.py`)**: Single-bit RAM fault in `sq` factoring 512-bit RSA in 1 GCD (Bellcore) vs. verify-before-release.
+- **C498 (`c498_zip_crc32_known_plaintext_key_recovery.py`)**: Legacy PKZIP Biham-Kocher backward CRC32+LCG 96-bit key-state inversion from 12 known bytes.
