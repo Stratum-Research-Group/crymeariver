@@ -561,3 +561,24 @@ def test_c169_to_c175_smoke():
     assert r174["recovered"] == 20 and r174["full_order_ctrl"] == 0
     r175 = c175.main()
     assert r175["recovered"] == 20 and r175["aes_ctrl"] == 0
+
+
+def test_c176_to_c181_smoke():
+    import challenges.c176_rsa_common_prime_multi_target as c176
+    import challenges.c177_aes_cbc_chosen_iv_distinguisher as c177
+    import challenges.c178_caesar_chi_squared_break as c178
+    import challenges.c179_ecdsa_zero_sig_bypass as c179
+    import challenges.c180_rsa_degenerate_e1 as c180
+    import challenges.c181_otp_crib_drag_recovery as c181
+    r176 = c176.main()
+    assert r176["vuln_factored"] == 10 and r176["ctrl_factored"] == 0
+    r177 = c177.main()
+    assert r177["distinguished"] == 20 and r177["rand_iv_ctrl"] == 0
+    r178 = c178.main()
+    assert r178["recovered"] == 20 and r178["chacha_ctrl"] == 0
+    r179 = c179.main()
+    assert r179["buggy_forged"] == 20 and r179["strict_ctrl"] == 0
+    r180 = c180.main()
+    assert r180["e1_forged"] == 20 and r180["pss_ctrl"] == 0
+    r181 = c181.main()
+    assert r181["reused_recovered"] == 20 and r181["true_otp_ctrl"] == 0

@@ -8,8 +8,13 @@ in `C_0` flips the exact same bit in `P_0`:
 - Control: AES-128-GCM rejects the flipped ciphertext (`0/20` forged).
 """
 import os
-from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
+from cryptography.hazmat.primitives.ciphers import Cipher, algorithms
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+
+try:
+    from cryptography.hazmat.decrepit.ciphers.modes import CFB
+except ImportError:
+    from cryptography.hazmat.primitives.ciphers.modes import CFB
 
 
 def main():
@@ -23,11 +28,11 @@ def main():
     for _ in range(trials):
         key = os.urandom(16)
         iv = os.urandom(16)
-        enc = Cipher(algorithms.AES(key), modes.CFB(iv)).encryptor()
+        enc = Cipher(algorithms.AES(key), CFB(iv)).encryptor()
         ct = bytearray(enc.update(pt) + enc.finalize())
         ct[idx] ^= delta
 
-        dec = Cipher(algorithms.AES(key), modes.CFB(iv)).decryptor()
+        dec = Cipher(algorithms.AES(key), CFB(iv)).decryptor()
         if b"admin=1;" in (dec.update(bytes(ct)) + dec.finalize()):
             cfb_forged += 1
 

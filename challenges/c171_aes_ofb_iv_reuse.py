@@ -8,11 +8,16 @@ recovers `P2 = C1 ^ C2 ^ P1` (`20/20` recovered):
 - Control: Unique random IV per message defeats keystream recovery (`0/20`).
 """
 import os
-from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
+from cryptography.hazmat.primitives.ciphers import Cipher, algorithms
+
+try:
+    from cryptography.hazmat.decrepit.ciphers.modes import OFB
+except ImportError:
+    from cryptography.hazmat.primitives.ciphers.modes import OFB
 
 
 def ofb_enc(key: bytes, iv: bytes, pt: bytes) -> bytes:
-    e = Cipher(algorithms.AES(key), modes.OFB(iv)).encryptor()
+    e = Cipher(algorithms.AES(key), OFB(iv)).encryptor()
     return e.update(pt) + e.finalize()
 
 

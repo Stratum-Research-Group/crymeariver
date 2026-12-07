@@ -182,6 +182,12 @@ CHALLENGES = [
     ("python3", "challenges/c173_shamir_additive_malleability.py"),
     ("python3", "challenges/c174_elgamal_small_order_gen.py"),
     ("python3", "challenges/c175_feistel_2round_kpa_break.py"),
+    ("python3", "challenges/c176_rsa_common_prime_multi_target.py"),
+    ("python3", "challenges/c177_aes_cbc_chosen_iv_distinguisher.py"),
+    ("python3", "challenges/c178_caesar_chi_squared_break.py"),
+    ("python3", "challenges/c179_ecdsa_zero_sig_bypass.py"),
+    ("python3", "challenges/c180_rsa_degenerate_e1.py"),
+    ("python3", "challenges/c181_otp_crib_drag_recovery.py"),
 ]
 
 

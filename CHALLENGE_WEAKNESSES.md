@@ -173,3 +173,9 @@
 - **`C173` (Shamir Additive Malleability):** Unauthenticated shares can be shifted by `delta` to alter the reconstructed secret; use Feldman VSS.
 - **`C174` (ElGamal Small-Order Generator):** A generator of small order `q=256` collapses private-key security to 8 bits; use safe-prime generators.
 - **`C175` (2-Round Feistel KPA):** Insufficient rounds allow closed-form recovery of both round keys from 1 plaintext; use full-round block ciphers.
+- **`C176` (Multi-Target RSA Shared-Prime GCD):** Pairwise GCD across a corpus factors all moduli sharing a prime factor; use independent CSPRNG primes.
+- **`C177` (AES-CBC Predictable-IV BEAST):** Predictable CBC IVs allow chosen-plaintext IND-CPA distinguishing (`C2 == C1`); use unpredictable random IVs / AEAD.
+- **`C178` (Caesar / Shift Chi-Squared Break):** Monoalphabetic shift ciphers are broken without known plaintext via frequency analysis; use ChaCha20/AES.
+- **`C179` (ECDSA `r=0, s=0` Psychic Signature):** Skipping `1 <= r, s < n` allows universal signature forgery; enforce strict FIPS 186-4 range checks.
+- **`C180` (RSA Degenerate `e = 1`):** `e = 1` transmits plaintext in the clear and allows trivial `s = m` forgery; enforce `e >= 65537` + RSA-PSS.
+- **`C181` (Two-Time-Pad Crib-Dragging):** Reusing an OTP key leaks `P1 ^ P2`, allowing automated crib-dragging; never reuse one-time pads.

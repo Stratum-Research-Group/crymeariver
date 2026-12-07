@@ -294,3 +294,15 @@
 - `C174` ElGamal small-order generator ($q = 256$) key recovery (`20/20` recovered) vs full-order generator control (`0/20`)
 - `C175` 2-round Feistel cipher chosen-plaintext key recovery (`20/20` recovered) vs AES-128 control (`0/20`)
 - Regenerated `RESULTS.md` & `RESULTS.json` verbatim via `run_all.py --fast --json --summary` (194 rows, 0 FAIL)
+
+## [4.4.0] - 2026-12-07
+### Fixed
+- `C170` & `C171`: Imported `CFB`/`OFB` from `cryptography.hazmat.decrepit.ciphers.modes` (with fallback) to eliminate `CryptographyDeprecationWarning`.
+### Added (Active Cryptanalytic Attacks — `C176`–`C181`)
+- `C176` Multi-target RSA shared-prime GCD corpus attack (`10/10` vulnerable factored) vs independent-prime control (`0/15`)
+- `C177` AES-CBC predictable-IV IND-CPA distinguisher (BEAST-style, `20/20` distinguished) vs random-IV control (`0/20`)
+- `C178` Caesar / byte-shift cipher automated chi-squared break (`20/20` recovered) vs ChaCha20 control (`0/20`)
+- `C179` ECDSA `r=0, s=0` psychic-signature verification bypass (`20/20` forged) vs strict range-check control (`0/20`)
+- `C180` RSA degenerate exponent `e = 1` trivial encryption & signature forgery (`20/20` forged) vs RSA-PSS control (`0/20`)
+- `C181` Two-time-pad (OTP key reuse) automated crib-dragging recovery (`20/20` recovered) vs true OTP control (`0/20`)
+- Regenerated `RESULTS.md` & `RESULTS.json` verbatim via `run_all.py --fast --json --summary` (200 rows, 0 FAIL)

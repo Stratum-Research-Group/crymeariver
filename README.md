@@ -22,7 +22,7 @@
 Crymeariver is designed around four core engineering principles:
 
 1. **Reproducible Weaknesses, Not Hand-Waving:**  
-   Every attack (`C1`–`C175`) is a self-contained script with explicit success/failure counts and negative controls (e.g., `b=0` HNP control, RSA-OAEP against Hastad $e=3$, verify-before-release against Bellcore CRT faults, Encrypt-then-MAC against CBC padding oracle, unique-nonce control against AES-GCM/CTR/OFB, CSPRNG controls against MT19937/ECDSA-LCG/Xorshift32, Feldman VSS against Shamir malleability, and HMAC against SHA-256 length extension / CBC-MAC).
+   Every attack (`C1`–`C181`) is a self-contained script with explicit success/failure counts and negative controls (e.g., `b=0` HNP control, RSA-OAEP against Hastad $e=3$, verify-before-release against Bellcore CRT faults, Encrypt-then-MAC against CBC padding oracle, unique-nonce control against AES-GCM/CTR/OFB, CSPRNG controls against MT19937/ECDSA-LCG/Xorshift32, Feldman VSS against Shamir malleability, and HMAC against SHA-256 length extension / CBC-MAC).
 2. **Strict Target Boundaries:**  
    All targets are published historical factorizations (RSA-896, RSA-250) or locally generated seeded keys, oracles, and fault models. None of the demonstrations break properly generated, full-entropy RSA-3072 or P-384 keys.
 3. **Bare-Metal & GPU Acceleration:**  
@@ -38,9 +38,9 @@ Crymeariver is designed around four core engineering principles:
 crymeariver/
 ├── assets/                          # Project branding & visual assets
 │   └── crymeariver_logo.jpg
-├── challenges/                      # Proper challenges suite (C1–C175)
+├── challenges/                      # Proper challenges suite (C1–C181)
 │   ├── run_all.py                   # Parallel master runner (--fast, --json, --summary, --strict)
-│   └── c1_c2a_verify.py ... c175_feistel_2round_kpa_break.py
+│   └── c1_c2a_verify.py ... c181_otp_crib_drag_recovery.py
 ├── tests/                           # Pytest suite, kernel unit tests & bundled ACVP fixtures
 │   ├── test_all.py
 │   ├── test_kernels.py              # Dedicated C++20 branchless/CT kernel unit tests
@@ -127,7 +127,7 @@ python3 challenges/run_all.py
 
 ---
 
-## Challenge Index (`C1`–`C175`)
+## Challenge Index (`C1`–`C181`)
 
 | ID | Script | What It Demonstrates |
 | :--- | :--- | :--- |
@@ -307,12 +307,18 @@ python3 challenges/run_all.py
 | `C173` | `c173_shamir_additive_malleability.py` | Unauthenticated Shamir secret sharing additive malleability (`20/20` shifted) vs Feldman VSS control (`0/20`) |
 | `C174` | `c174_elgamal_small_order_gen.py` | ElGamal small-order generator ($q = 256$) key recovery (`20/20` recovered) vs full-order control (`0/20`) |
 | `C175` | `c175_feistel_2round_kpa_break.py` | 2-round Feistel cipher chosen-plaintext key recovery (`20/20` recovered) vs AES-128 control (`0/20`) |
+| `C176` | `c176_rsa_common_prime_multi_target.py` | Multi-target RSA shared-prime GCD corpus attack (`10/10` factored) vs independent-prime control (`0/15`) |
+| `C177` | `c177_aes_cbc_chosen_iv_distinguisher.py` | AES-CBC predictable-IV IND-CPA distinguisher (BEAST-style, `20/20`) vs random-IV control (`0/20`) |
+| `C178` | `c178_caesar_chi_squared_break.py` | Caesar / byte-shift cipher automated chi-squared break (`20/20` recovered) vs ChaCha20 control (`0/20`) |
+| `C179` | `c179_ecdsa_zero_sig_bypass.py` | ECDSA `r=0, s=0` psychic-signature verification bypass (`20/20` forged) vs strict range check (`0/20`) |
+| `C180` | `c180_rsa_degenerate_e1.py` | RSA degenerate exponent `e = 1` trivial forgery (`20/20` forged) vs RSA-PSS control (`0/20`) |
+| `C181` | `c181_otp_crib_drag_recovery.py` | Two-time-pad (OTP key reuse) automated crib-dragging recovery (`20/20`) vs true OTP control (`0/20`) |
 
-### Category Index (`C1`–`C175`)
-- **RSA & Factoring:** `C1`, `C2A`, `C2B`, `C3`, `C4`, `C7`, `C8`, `C9`, `C10`, `C14`, `C19`, `C20`, `C23`, `C26`, `C33`, `C34`, `C37`, `C41`, `C46`, `C53`, `C55`, `C57`, `C62`, `C68`, `C72`, `C73`, `C74`, `C75`, `C78`, `C82`, `C85`, `C86`, `C90`, `C97`, `C111`, `C116`, `C141`, `C146`, `C152`, `C154`, `C162`, `C172`
-- **ECC, ECDSA, DH, ElGamal, Schnorr & Ed25519/Ed448:** `C5`, `C6`, `C15`, `C16`, `C28`, `C32`, `C36`, `C38`, `C47`, `C48`, `C51`, `C60`, `C63`, `C69`, `C83`, `C91`, `C93`, `C97`, `C98`, `C102`, `C109`, `C115`, `C118`, `C121`, `C122`, `C134`, `C136`, `C138`, `C145`, `C157`, `C158`, `C166`, `C168`, `C174`
+### Category Index (`C1`–`C181`)
+- **RSA & Factoring:** `C1`, `C2A`, `C2B`, `C3`, `C4`, `C7`, `C8`, `C9`, `C10`, `C14`, `C19`, `C20`, `C23`, `C26`, `C33`, `C34`, `C37`, `C41`, `C46`, `C53`, `C55`, `C57`, `C62`, `C68`, `C72`, `C73`, `C74`, `C75`, `C78`, `C82`, `C85`, `C86`, `C90`, `C97`, `C111`, `C116`, `C141`, `C146`, `C152`, `C154`, `C162`, `C172`, `C176`, `C180`
+- **ECC, ECDSA, DH, ElGamal, Schnorr & Ed25519/Ed448:** `C5`, `C6`, `C15`, `C16`, `C28`, `C32`, `C36`, `C38`, `C47`, `C48`, `C51`, `C60`, `C63`, `C69`, `C83`, `C91`, `C93`, `C97`, `C98`, `C102`, `C109`, `C115`, `C118`, `C121`, `C122`, `C134`, `C136`, `C138`, `C145`, `C157`, `C158`, `C166`, `C168`, `C174`, `C179`
 - **Lattice & Post-Quantum (FIPS 203/204/205, Hash-Based & Hybrid):** `C13`, `C24`, `C30`, `C31`, `C64`, `C67`, `C99`, `C101`, `C161`
-- **Symmetric, AEAD, Hash & KDF:** `C17`, `C18`, `C21`, `C22`, `C25`, `C35`, `C39`, `C40`, `C42`, `C43`, `C45`, `C49`, `C52`, `C54`, `C58`, `C66`, `C70`, `C71`, `C79`, `C84`, `C87`, `C92`, `C94`, `C96`, `C102`, `C104`, `C105`, `C106`, `C107`, `C112`, `C113`, `C117`, `C119`, `C123`, `C124`, `C125`, `C127`, `C128`, `C129`, `C130`, `C131`, `C132`, `C135`, `C137`, `C140`, `C142`, `C143`, `C144`, `C147`, `C148`, `C149`, `C150`, `C151`, `C153`, `C155`, `C156`, `C159`, `C160`, `C163`, `C164`, `C165`, `C167`, `C169`, `C170`, `C171`, `C175`
+- **Symmetric, AEAD, Hash & KDF:** `C17`, `C18`, `C21`, `C22`, `C25`, `C35`, `C39`, `C40`, `C42`, `C43`, `C45`, `C49`, `C52`, `C54`, `C58`, `C66`, `C70`, `C71`, `C79`, `C84`, `C87`, `C92`, `C94`, `C96`, `C102`, `C104`, `C105`, `C106`, `C107`, `C112`, `C113`, `C117`, `C119`, `C123`, `C124`, `C125`, `C127`, `C128`, `C129`, `C130`, `C131`, `C132`, `C135`, `C137`, `C140`, `C142`, `C143`, `C144`, `C147`, `C148`, `C149`, `C150`, `C151`, `C153`, `C155`, `C156`, `C159`, `C160`, `C163`, `C164`, `C165`, `C167`, `C169`, `C170`, `C171`, `C175`, `C177`, `C178`, `C181`
 - **Quantum, Side-Channel, Constant-Time, PCA & Protocol/Threshold:** `C11`, `C12`, `C27`, `C29`, `C44`, `C50`, `C56`, `C59`, `C61`, `C65`, `C76`, `C77`, `C80`, `C81`, `C88`, `C89`, `C95`, `C100`, `C103`, `C108`, `C110`, `C114`, `C120`, `C126`, `C133`, `C139`, `C173`
 
 ---
