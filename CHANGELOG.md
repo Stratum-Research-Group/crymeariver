@@ -237,3 +237,15 @@
 - `C141` RSA-2048 OAEP IND-CPA randomization (`20/20` unique ciphertexts, `0/20` tamper bypass)
 - `C142` HMAC-SHA3-256 message authentication (`20/20` valid 32B tags, `0/20` message/tag tamper bypass)
 - Regenerated `RESULTS.md` & `RESULTS.json` verbatim via `run_all.py --fast --json --summary` (161 rows, 0 FAIL)
+
+## [3.8.0] - 2026-12-07
+### Fixed
+- `C27`: Switched vulnerable `hw=1` vs `hw=16` timing check to median-of-5 interleaved runs to prevent parallel-load flakes.
+### Added (Active Cryptanalytic Attacks)
+- `C143` AES-ECB byte-at-a-time chosen-plaintext oracle attack (`10/10` secrets recovered) vs AES-CBC random-IV control (`0/10`)
+- `C144` AES-CBC `IV = Key` key-recovery attack (`20/20` keys recovered) vs random-IV control (`0/20`)
+- `C145` ECDSA P-256 related-nonce attack (`k2 = k1 + delta`, `20/20` private keys recovered) vs CSPRNG control (`0/20`)
+- `C146` Textbook RSA unconstrained blind-signature forgery (`20/20` forged) vs RSA-PSS control (`0/20`)
+- `C147` RC4 Mantin-Shamir second-byte zero bias attack (`5/5` bytes recovered) vs ChaCha20 control (`0/5`)
+- `C148` Truncated 48-bit LCG (`java.util.Random`-style) state recovery (`10/10` cracked) vs CSPRNG control (`0/10`)
+- Regenerated `RESULTS.md` & `RESULTS.json` verbatim via `run_all.py --fast --json --summary` (167 rows, 0 FAIL)

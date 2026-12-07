@@ -447,3 +447,24 @@ def test_c137_to_c142_smoke():
     assert r141["unique_cts"] == 20 and r141["tamper_bypass"] == 0
     r142 = c142.main()
     assert r142["valid_ok"] == 20 and r142["msg_bypass"] == 0 and r142["tag_bypass"] == 0
+
+
+def test_c143_to_c148_smoke():
+    import challenges.c143_aes_ecb_byte_at_a_time as c143
+    import challenges.c144_aes_cbc_iv_equals_key as c144
+    import challenges.c145_ecdsa_related_nonce_offset as c145
+    import challenges.c146_rsa_blind_sig_forgery as c146
+    import challenges.c147_rc4_second_byte_bias as c147
+    import challenges.c148_truncated_lcg_crack as c148
+    r143 = c143.main()
+    assert r143["ecb_recovered"] == 10 and r143["cbc_ctrl_recovered"] == 0
+    r144 = c144.main()
+    assert r144["key_recovered"] == 20 and r144["rand_iv_ctrl"] == 0
+    r145 = c145.main()
+    assert r145["recovered"] == 20 and r145["csprng_ctrl"] == 0
+    r146 = c146.main()
+    assert r146["forged"] == 20 and r146["pss_ctrl"] == 0
+    r147 = c147.main()
+    assert r147["rc4_recovered"] == 5 and r147["chacha_recovered"] <= 1
+    r148 = c148.main()
+    assert r148["lcg_cracked"] == 10 and r148["csprng_ctrl"] == 0

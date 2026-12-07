@@ -29,18 +29,26 @@ def main():
     for b in bases[:20]:
         pow_mod_vartime(b, 0x0001, p, 16)
 
-    # Compare 0-heavy exponent (0x0001) vs 1-heavy exponent (0xFFFF)
-    t0 = time.perf_counter_ns()
-    for b in bases:
-        pow_mod_vartime(b, 0x0001, p, 16)
-    ns_low = (time.perf_counter_ns() - t0) / samples
+    # Compare 0-heavy exponent (0x0001) vs 1-heavy exponent (0xFFFF) via median of 5 interleaved runs
+    low_runs, high_runs, ratios = [], [], []
+    for _ in range(5):
+        t0 = time.perf_counter_ns()
+        for b in bases:
+            pow_mod_vartime(b, 0x0001, p, 16)
+        nl = (time.perf_counter_ns() - t0) / samples
 
-    t1 = time.perf_counter_ns()
-    for b in bases:
-        pow_mod_vartime(b, 0xFFFF, p, 16)
-    ns_high = (time.perf_counter_ns() - t1) / samples
+        t1 = time.perf_counter_ns()
+        for b in bases:
+            pow_mod_vartime(b, 0xFFFF, p, 16)
+        nh = (time.perf_counter_ns() - t1) / samples
 
-    ratio = ns_high / ns_low
+        low_runs.append(nl)
+        high_runs.append(nh)
+        ratios.append(nh / max(nl, 1.0))
+
+    ns_low = sorted(low_runs)[2]
+    ns_high = sorted(high_runs)[2]
+    ratio = sorted(ratios)[2]
     assert ratio > 1.25, f"Expected measurable timing leak, got ratio={ratio:.2f}"
 
     # Bit-by-bit timing recovery of a 16-bit secret exponent via differential prefix timing

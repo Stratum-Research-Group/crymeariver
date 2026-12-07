@@ -149,6 +149,12 @@ CHALLENGES = [
     ("python3", "challenges/c140_hkdf_sha512_ceiling.py"),
     ("python3", "challenges/c141_rsa_oaep_ind_cpa.py"),
     ("python3", "challenges/c142_hmac_sha3_256_integrity.py"),
+    ("python3", "challenges/c143_aes_ecb_byte_at_a_time.py"),
+    ("python3", "challenges/c144_aes_cbc_iv_equals_key.py"),
+    ("python3", "challenges/c145_ecdsa_related_nonce_offset.py"),
+    ("python3", "challenges/c146_rsa_blind_sig_forgery.py"),
+    ("python3", "challenges/c147_rc4_second_byte_bias.py"),
+    ("python3", "challenges/c148_truncated_lcg_crack.py"),
 ]
 
 

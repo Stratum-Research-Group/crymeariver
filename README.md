@@ -126,7 +126,7 @@ python3 challenges/run_all.py
 
 ---
 
-## Challenge Index (`C1`–`C142`)
+## Challenge Index (`C1`–`C148`)
 
 | ID | Script | What It Demonstrates |
 | :--- | :--- | :--- |
@@ -273,12 +273,18 @@ python3 challenges/run_all.py
 | `C140` | `c140_hkdf_sha512_ceiling.py` | RFC 5869 HKDF-SHA512 vs SHA-256 & `16,320B` ceiling (`20/20` distinct, `16,321B` rejected) |
 | `C141` | `c141_rsa_oaep_ind_cpa.py` | RSA-2048 OAEP IND-CPA randomization (`20/20` unique ciphertexts, `0/20` tamper bypass) |
 | `C142` | `c142_hmac_sha3_256_integrity.py` | HMAC-SHA3-256 message authentication (`20/20` valid 32B tags, `0/20` message/tag tamper bypass) |
+| `C143` | `c143_aes_ecb_byte_at_a_time.py` | AES-ECB byte-at-a-time chosen-plaintext oracle attack (`10/10` recovered) vs AES-CBC control (`0/10`) |
+| `C144` | `c144_aes_cbc_iv_equals_key.py` | AES-CBC `IV = Key` key-recovery attack (`20/20` recovered) vs random-IV control (`0/20`) |
+| `C145` | `c145_ecdsa_related_nonce_offset.py` | ECDSA P-256 related-nonce (`k2 = k1 + delta`) key recovery (`20/20`) vs CSPRNG control (`0/20`) |
+| `C146` | `c146_rsa_blind_sig_forgery.py` | Textbook RSA unconstrained blind-signature forgery (`20/20` forged) vs RSA-PSS control (`0/20`) |
+| `C147` | `c147_rc4_second_byte_bias.py` | RC4 Mantin-Shamir second-byte zero bias attack (`5/5` recovered) vs ChaCha20 control (`0/5`) |
+| `C148` | `c148_truncated_lcg_crack.py` | Truncated 48-bit LCG (`java.util.Random`-style) state recovery (`10/10` cracked) vs CSPRNG control (`0/10`) |
 
-### Category Index (`C1`–`C142`)
-- **RSA & Factoring:** `C1`, `C2A`, `C2B`, `C3`, `C4`, `C7`, `C8`, `C9`, `C10`, `C14`, `C19`, `C20`, `C23`, `C26`, `C33`, `C34`, `C37`, `C41`, `C46`, `C53`, `C55`, `C57`, `C62`, `C68`, `C72`, `C73`, `C74`, `C75`, `C78`, `C82`, `C85`, `C86`, `C90`, `C97`, `C111`, `C116`, `C141`
-- **ECC, ECDSA, DH, ElGamal, Schnorr & Ed25519/Ed448:** `C5`, `C6`, `C15`, `C16`, `C28`, `C32`, `C36`, `C38`, `C47`, `C48`, `C51`, `C60`, `C63`, `C69`, `C83`, `C91`, `C93`, `C97`, `C98`, `C102`, `C109`, `C115`, `C118`, `C121`, `C122`, `C134`, `C136`, `C138`
+### Category Index (`C1`–`C148`)
+- **RSA & Factoring:** `C1`, `C2A`, `C2B`, `C3`, `C4`, `C7`, `C8`, `C9`, `C10`, `C14`, `C19`, `C20`, `C23`, `C26`, `C33`, `C34`, `C37`, `C41`, `C46`, `C53`, `C55`, `C57`, `C62`, `C68`, `C72`, `C73`, `C74`, `C75`, `C78`, `C82`, `C85`, `C86`, `C90`, `C97`, `C111`, `C116`, `C141`, `C146`
+- **ECC, ECDSA, DH, ElGamal, Schnorr & Ed25519/Ed448:** `C5`, `C6`, `C15`, `C16`, `C28`, `C32`, `C36`, `C38`, `C47`, `C48`, `C51`, `C60`, `C63`, `C69`, `C83`, `C91`, `C93`, `C97`, `C98`, `C102`, `C109`, `C115`, `C118`, `C121`, `C122`, `C134`, `C136`, `C138`, `C145`
 - **Lattice & Post-Quantum (FIPS 203/204/205, Hash-Based & Hybrid):** `C13`, `C24`, `C30`, `C31`, `C64`, `C67`, `C99`, `C101`
-- **Symmetric, AEAD, Hash & KDF:** `C17`, `C18`, `C21`, `C22`, `C25`, `C35`, `C39`, `C40`, `C42`, `C43`, `C45`, `C49`, `C52`, `C54`, `C58`, `C66`, `C70`, `C71`, `C79`, `C84`, `C87`, `C92`, `C94`, `C96`, `C102`, `C104`, `C105`, `C106`, `C107`, `C112`, `C113`, `C117`, `C119`, `C123`, `C124`, `C125`, `C127`, `C128`, `C129`, `C130`, `C131`, `C132`, `C135`, `C137`, `C140`, `C142`
+- **Symmetric, AEAD, Hash & KDF:** `C17`, `C18`, `C21`, `C22`, `C25`, `C35`, `C39`, `C40`, `C42`, `C43`, `C45`, `C49`, `C52`, `C54`, `C58`, `C66`, `C70`, `C71`, `C79`, `C84`, `C87`, `C92`, `C94`, `C96`, `C102`, `C104`, `C105`, `C106`, `C107`, `C112`, `C113`, `C117`, `C119`, `C123`, `C124`, `C125`, `C127`, `C128`, `C129`, `C130`, `C131`, `C132`, `C135`, `C137`, `C140`, `C142`, `C143`, `C144`, `C147`, `C148`
 - **Quantum, Side-Channel, Constant-Time, PCA & Protocol/Threshold:** `C11`, `C12`, `C27`, `C29`, `C44`, `C50`, `C56`, `C59`, `C61`, `C65`, `C76`, `C77`, `C80`, `C81`, `C88`, `C89`, `C95`, `C100`, `C103`, `C108`, `C110`, `C114`, `C120`, `C126`, `C133`, `C139`
 
 ---

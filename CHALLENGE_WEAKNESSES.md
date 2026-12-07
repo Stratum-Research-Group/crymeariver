@@ -140,3 +140,9 @@
 - **`C140` (HKDF-SHA512 Ceiling):** RFC 5869 HKDF-SHA512 distinct from SHA-256 with `16,320B` (`255 * 64`) output ceiling.
 - **`C141` (RSA-2048 OAEP IND-CPA):** Randomized OAEP padding ensures distinct ciphertexts and rejects 1-bit ciphertext tampering.
 - **`C142` (HMAC-SHA3-256):** Keccak-based HMAC authenticates messages and rejects 1-bit message or tag tampering.
+- **`C143` (AES-ECB Byte-at-a-Time Oracle):** Chosen-plaintext prefix oracle recovers unknown suffixes byte-by-byte; use randomized AEAD/CBC.
+- **`C144` (AES-CBC `IV = Key`):** Reusing the AES key as IV lets a decryption oracle leak `K = P1' ^ P3'`; always use an independent random IV.
+- **`C145` (ECDSA Related-Nonce Offset):** Known additive nonce offset `k2 = k1 + delta` yields closed-form private-key recovery; use RFC 6979 or CSPRNG.
+- **`C146` (Textbook RSA Blind-Signature Forgery):** Multiplicative homomorphism lets an attacker blind forbidden messages (`m * r^e mod N`); use RSA-PSS.
+- **`C147` (RC4 Second-Byte Zero Bias):** Mantin-Shamir `Pr[Z_2 = 0] ≈ 2/256` recovers plaintext bytes across random keys; use ChaCha20/AES-GCM.
+- **`C148` (Truncated 48-Bit LCG Crack):** Exposing top 32 bits of a 48-bit LCG lets brute-force over 16 hidden bits predict all future outputs; use CSPRNG.
