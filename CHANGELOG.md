@@ -483,3 +483,15 @@
 - Added `C280` (`c280_ssh_terrapin_cve_2023_48795.py`): SSH Terrapin (CVE-2023-48795) prefix-truncation vs. strict KEX.
 - Added `C281` (`c281_rsa_partial_key_msb_d.py`): RSA partial key exposure recovering `k` from MSB half of `d`.
 - Added `C282` (`c282_gg18_mta_range_proof_extraction.py`): Threshold ECDSA (GG18/GG20) MtA missing Paillier range-proof key extraction.
+
+
+## [6.5.0] - 2026-12-07
+### FHE, Post-Quantum Code/Multivariate, TLS 1.3 & Protocol Cryptanalysis (`C283`–`C290`)
+- Added `C283` (`c283_ckks_li_micciancio_key_recovery.py`): FHE (CKKS) Li-Micciancio approximate-decryption key recovery vs. noise flooding.
+- Added `C284` (`c284_minerva_cve_2019_1547.py`): Minerva (CVE-2019-1547) ECDSA nonce bit-length timing side-channel + LLL recovery.
+- Added `C285` (`c285_double_ratchet_skip_replay.py`): Signal Double Ratchet skipped-message key exhaustion & replay desync.
+- Added `C286` (`c286_noise_kci_impersonation.py`): Static-static DH Key-Compromise Impersonation (KCI) vs. Noise IK / WireGuard.
+- Added `C287` (`c287_tls13_0rtt_early_data_replay.py`): TLS 1.3 0-RTT early-data replay vs. anti-replay strike register.
+- Added `C288` (`c288_uov_oil_subspace_linearization.py`): Multivariate Quadratic (UOV) oil-subspace linearization.
+- Added `C289` (`c289_mceliece_prange_isd.py`): Code-based cryptography (McEliece) Prange Information-Set Decoding over $\mathbb{F}_2$.
+- Added `C290` (`c290_ecvrf_cofactor_uniqueness.py`): ECVRF non-unique output grinding via cofactor torsion vs. RFC 9381 uniqueness.
