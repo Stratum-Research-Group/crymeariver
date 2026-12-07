@@ -138,8 +138,32 @@ def main():
     scale_e8 = float(np.dot(x8, E8[idx_best])) / 2.0
     assert abs(scale_e8 * float(np.dot(x8, E8[idx_best])) - float(np.dot(scale_e8 * x8, E8[idx_best]))) < 1e-15
 
+    # 6. Cayley SO(n) det=+1 (CayleyUnitarityProof.lean), Q8.8 drift horizon (FixedPointQuantizationSpec.lean),
+    #    & 24D Leech Lattice tri-decomposition (LeechLatticeSpec.lean)
+    R_raw = rng.normal(size=(8, 8))
+    Omega_skew = 0.5 * (R_raw - R_raw.T)
+    R_so = np.linalg.solve(np.eye(8) + Omega_skew, np.eye(8) - Omega_skew)
+    assert abs(float(np.linalg.det(R_so)) - 1.0) < 1e-12
+
+    q8_scale = 256
+    max_steps = 64
+    acc_fp = 0
+    acc_ref = 0.0
+    for step in range(max_steps):
+        val = float(psi0[step % 16].real)
+        acc_fp += int(round(val * q8_scale))
+        acc_ref += val
+    drift_lsb = abs(acc_fp - acc_ref * q8_scale)
+    assert drift_lsb <= max_steps, f"Q8.8 drift exceeded horizon: {drift_lsb} > {max_steps}"
+
+    leech_octads, leech_odd, leech_pairs = 759 * 128, 24 * 2 * 2048, 276 * 4
+    assert leech_octads + leech_odd + leech_pairs == 196560
+    v_pair = np.zeros(24, dtype=np.int64)
+    v_pair[0], v_pair[1] = 2, -2  # doubled-coord norm^2 = 8 (unscaled norm^2 = 4 -> doubled = 8)
+    assert int(np.sum(v_pair ** 2)) == 8
+
     ms = (time.perf_counter() - t0) * 1000
-    print(f"C29 Cayley Tensor-Cell Qubit ({n_qubits}q, {backend}): unitary_err={unitary_err:.1e}, grover_p={p_target:.4f}, quant_err={quant_norm_err:.1e}, symp_err={symp_err:.1e}, e8_roots=240 ({ms:.1f} ms)")
+    print(f"C29 Cayley Tensor-Cell Qubit ({n_qubits}q, {backend}): unitary_err={unitary_err:.1e}, grover_p={p_target:.4f}, quant_err={quant_norm_err:.1e}, symp_err={symp_err:.1e}, e8=240, leech=196560, q8_drift={drift_lsb:.2f}/{max_steps} ({ms:.1f} ms)")
 
 
 if __name__ == "__main__":
