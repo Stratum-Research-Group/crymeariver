@@ -435,3 +435,11 @@
 - **C416 (`c416_blind_rsa_unblinded_factor_oracle_forgery.py`)**: Textbook Blind RSA homomorphic multiplicative forgery `S(m1*m2)` vs. RFC 9474 RSABSSA randomized PSS encoding.
 - **C417 (`c417_aes_ocb2_minimal_block_forgery.py`)**: AES-OCB2 Inoue-Minematsu 1-block forgery (`p=1.0`) vs. OCB3 domain-separated tag.
 - **C418 (`c418_verifiable_delay_function_pietrzak_soundness_bug.py`)**: Pietrzak VDF unpinned midpoint & sign-flip forgery vs. canonical midpoint-bound Fiat-Shamir verification.
+- **C419 (`c419_chacha20_poly1305_invisible_salamanders.py`)**: AEAD non-key-committing "Invisible Salamanders" dual-key ciphertext vs. CTX key-committing tag.
+- **C420 (`c420_falcon_ggh_parallelepiped_signature_leak.py`)**: GGH/NTRUSign parallelepiped transcript covariance leak (Nguyen-Regev) vs. isotropic Gaussian rejection sampling.
+- **C421 (`c421_ring_signature_missing_key_image_double_spend.py`)**: Linkable ring signature torsion key-image double-spend vs. prime-order subgroup validation.
+- **C422 (`c422_psi_ecdh_malicious_client_set_probing.py`)**: ECDH-PSI static-key membership probing vs. ephemeral per-session server secret rotation.
+- **C423 (`c423_bike_qc_mdpc_decoding_failure_gjs_oracle.py`)**: BIKE/QC-MDPC decoding-failure distance-spectrum key recovery (GJS) vs. constant-time FO implicit rejection.
+- **C424 (`c424_hpke_export_empty_context_cross_protocol.py`)**: HPKE (RFC 9180) empty exporter context cross-protocol key collision vs. domain-separated exporter labels.
+- **C425 (`c425_webauthn_fido2_missing_rp_id_hash_phishing.py`)**: WebAuthn/FIDO2 missing `rpIdHash` & `UP` flag phishing acceptance vs. strict `rpIdHash` verification.
+- **C426 (`c426_ot_chou_orlandi_missing_sender_check.py`)**: Chou-Orlandi Simplest OT missing receiver point validation (`B=1`, `B=A`) vs. prime-subgroup exclusion check.
