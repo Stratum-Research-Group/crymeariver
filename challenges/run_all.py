@@ -71,6 +71,10 @@ CHALLENGES = [
     ("python3", "challenges/c62_manger_oracle.py"),
     ("python3", "challenges/c63_x25519_clamping.py"),
     ("python3", "challenges/c64_hybrid_x25519_mlkem.py"),
+    ("python3", "challenges/c65_ct_select_u64.py"),
+    ("python3", "challenges/c66_siv_nonce_misuse_resistant.py"),
+    ("python3", "challenges/c67_hybrid_ed25519_mldsa.py"),
+    ("python3", "challenges/c68_wiener_vs_bd_boundary.py"),
 ]
 
 

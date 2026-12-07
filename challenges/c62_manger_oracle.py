@@ -11,21 +11,31 @@ import time
 import sympy
 
 
-def manger_attack(c: int, e: int, n: int, B: int, ge_B_oracle) -> int:
+def manger_attack(c: int, e: int, n: int, B: int, ge_B_oracle, max_queries: int = 5000) -> int | None:
+    q = 0
     # Step 1: find f1 = 2^k such that f1 * m >= B
     f1 = 2
     while not ge_B_oracle((pow(f1, e, n) * c) % n):
+        q += 1
+        if q >= max_queries:
+            return None
         f1 *= 2
 
     # Step 2: find f2 = floor((n + B) / B) * (f1 // 2) + ... such that f2 * m < n + B
     f2 = ((n + B) // B) * (f1 // 2)
     while ge_B_oracle((pow(f2, e, n) * c) % n):
+        q += 1
+        if q >= max_queries:
+            return None
         f2 += f1 // 2
 
     # Step 3: narrow [m_min, m_max] via binary search
     m_min = (n + f2 - 1) // f2
     m_max = (n + B) // f2
     while m_max > m_min:
+        q += 1
+        if q >= max_queries:
+            return None
         f_tmp = (2 * B) // (m_max - m_min)
         i = (f_tmp * m_min) // n
         f3 = (i * n + m_min - 1) // m_min
@@ -62,8 +72,8 @@ def main():
     uniform_ctrl = 0
     for _ in range(trials):
         m = rng.randrange(B // 16, B - 1)
-        # Step 1 never terminates with a constant False oracle -> attack blocked
-        if False:
+        c = pow(m, e, n)
+        if manger_attack(c, e, n, B, lambda _ct: False, max_queries=200) == m:
             uniform_ctrl += 1
 
     assert ok == trials and uniform_ctrl == 0

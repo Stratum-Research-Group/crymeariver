@@ -53,3 +53,11 @@
 - **`C58` (ChaCha20 Nonce Reuse):** Reusing a 128-bit counter/nonce turns ChaCha20 into a two-time pad. Mitigation: unique per-message nonces.
 - **`C59` (Constant-Time C++20 S-Box):** Branchless 256-byte full-table scan (`c_sbox_ct_lookup`) eliminates secret-indexed cache-timing leaks.
 - **`C60` (Ed25519 Context Separation):** RFC 8032 deterministic signing with explicit domain-separation context prefixes prevents cross-context replay.
+
+## Constant-Time Primitives, Hybrid PQC & Misuse-Resistant AEAD (`C61`–`C68`)
+- **`C61` / `C65` (Constant-Time C++20 `c_memcmp_ct` & `c_select_u64_ct`):** Branchless byte comparison and conditional selection eliminate secret-dependent branches and early-exit timing leaks.
+- **`C62` (RSA-OAEP Manger `>= B` Oracle):** Distinguishing decryption errors that leak `m >= B` enables adaptive binary search plaintext recovery. Mitigation: uniform constant-time OAEP error handling.
+- **`C63` (X25519 Clamping):** RFC 7748 scalar clamping enforces cofactor-8 divisibility and fixed 255-bit MSB length.
+- **`C64` / `C67` (Hybrid PQC KEM & Signatures):** Combining X25519 + ML-KEM-768 (HKDF-SHA256) and Ed25519 + ML-DSA-65 preserves security if either classical or post-quantum primitive is broken.
+- **`C66` (SIV Nonce-Misuse Resistance):** Deriving the IV synthetically via MAC over `(nonce || pt)` prevents two-time pad keystream recovery under nonce reuse.
+- **`C68` (Wiener vs Boneh–Durfee Boundary):** Empirically confirms the $\delta=0.25$ continued-fraction limit vs the $\delta=0.292$ lattice boundary (`C26`).

@@ -236,3 +236,14 @@ def test_c61_to_c64_smoke():
     c62.main()
     c63.main()
     c64.main()
+
+
+def test_c65_to_c68_smoke():
+    import challenges.c65_ct_select_u64 as c65
+    import challenges.c66_siv_nonce_misuse_resistant as c66
+    import challenges.c67_hybrid_ed25519_mldsa as c67
+    import challenges.c68_wiener_vs_bd_boundary as c68
+    c65.main()
+    c66.main()
+    c67.main()
+    c68.main()

@@ -28,6 +28,9 @@ _lib.c_sbox_ct_lookup.restype = ctypes.c_uint8
 _lib.c_memcmp_ct.argtypes = [ctypes.POINTER(ctypes.c_uint8), ctypes.POINTER(ctypes.c_uint8), ctypes.c_int]
 _lib.c_memcmp_ct.restype = ctypes.c_int
 
+_lib.c_select_u64_ct.argtypes = [ctypes.c_uint64, ctypes.c_uint64, ctypes.c_uint64]
+_lib.c_select_u64_ct.restype = ctypes.c_uint64
+
 _lib.c_tonelli_shanks.argtypes = [ctypes.c_uint64, ctypes.c_uint64]
 _lib.c_tonelli_shanks.restype = ctypes.c_uint64
 
@@ -63,6 +66,10 @@ def memcmp_ct(a: bytes, b: bytes) -> bool:
     arr_a = (ctypes.c_uint8 * n).from_buffer_copy(a)
     arr_b = (ctypes.c_uint8 * n).from_buffer_copy(b)
     return _lib.c_memcmp_ct(arr_a, arr_b, n) == 0
+
+
+def select_u64_ct(a: int, b: int, cond: int) -> int:
+    return int(_lib.c_select_u64_ct(a, b, cond))
 
 
 def tonelli_shanks(n: int, p: int) -> int:

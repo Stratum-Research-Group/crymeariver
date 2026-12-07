@@ -22,7 +22,7 @@
 Crymeariver is designed around four core engineering principles:
 
 1. **Reproducible Weaknesses, Not Hand-Waving:**  
-   Every attack (`C1`–`C64`) is a self-contained, deterministic script with explicit success/failure counts and negative controls (e.g., `b=0` HNP control, RSA-OAEP against Hastad $e=3$, verify-before-release against Bellcore CRT faults, Encrypt-then-MAC against CBC padding oracle, unique-nonce control against AES-GCM, CSPRNG controls against MT19937/ECDSA-LCG, and HMAC against SHA-256 length extension).
+   Every attack (`C1`–`C68`) is a self-contained, deterministic script with explicit success/failure counts and negative controls (e.g., `b=0` HNP control, RSA-OAEP against Hastad $e=3$, verify-before-release against Bellcore CRT faults, Encrypt-then-MAC against CBC padding oracle, unique-nonce control against AES-GCM, CSPRNG controls against MT19937/ECDSA-LCG, and HMAC against SHA-256 length extension).
 2. **Strict Target Boundaries:**  
    All targets are published historical factorizations (RSA-896, RSA-250) or locally generated seeded keys, oracles, and fault models. None of the demonstrations break properly generated, full-entropy RSA-3072 or P-384 keys.
 3. **Bare-Metal & GPU Acceleration:**  
@@ -195,6 +195,10 @@ python3 challenges/run_all.py
 | `C62` | `c62_manger_oracle.py` | RSA-OAEP Manger's `>= B` 1-bit oracle attack (512-bit, `5/5`) + uniform-error control (`0/5`) |
 | `C63` | `c63_x25519_clamping.py` | X25519 RFC 7748 scalar clamping (`200/200` cofactor-8 & 255-bit) vs unclamped violations |
 | `C64` | `c64_hybrid_x25519_mlkem.py` | Post-quantum hybrid KEM (X25519 + ML-KEM-768 via HKDF-SHA256, `10/10`) + single-component leak control (`0/10`) |
+| `C65` | `c65_ct_select_u64.py` | Constant-time C++20 `c_select_u64_ct` conditional-select kernel (`10,000/10,000` exact) |
+| `C66` | `c66_siv_nonce_misuse_resistant.py` | Nonce-misuse-resistant Synthetic-IV (SIV, `0/20` leaks) vs raw AES-CTR nonce reuse (`20/20` leaks) |
+| `C67` | `c67_hybrid_ed25519_mldsa.py` | Post-quantum hybrid signature (Ed25519 + ML-DSA-65, `10/10` verified, `0/10` tamper bypass) |
+| `C68` | `c68_wiener_vs_bd_boundary.py` | RSA small-$d$ boundary summary: Wiener (`0.20`=`10/10`, `0.27`=`0/10`) vs Boneh-Durfee (`C26`=`3/3`) |
 
 ### Category Index (`C1`–`C64`)
 - **RSA & Factoring:** `C1`, `C2A`, `C2B`, `C3`, `C4`, `C7`, `C8`, `C9`, `C10`, `C14`, `C19`, `C20`, `C23`, `C26`, `C33`, `C34`, `C37`, `C41`, `C46`, `C53`, `C55`, `C57`, `C62`

@@ -91,3 +91,7 @@ Generated automatically by `challenges/run_all.py`.
 | `challenges/c62_manger_oracle.py` | `[PASS] C62 RSA-OAEP Manger >=B Oracle (512-bit): 5/5 recovered, uniform_err_ctrl=0/5 (1448.4 ms)` |
 | `challenges/c63_x25519_clamping.py` | `[PASS] C63 X25519 RFC 7748 Clamping: 200/200 cofactor-8 & 255-bit PASS, unclamped_violations=196/200 (0.1 ms)` |
 | `challenges/c64_hybrid_x25519_mlkem.py` | `[PASS] C64 Hybrid X25519+ML-KEM-768 KEM: 10/10 agreed PASS, single_comp_leak=0/10 (98.9 ms)` |
+| `challenges/c65_ct_select_u64.py` | `[PASS] C65 Constant-Time C++20 select_u64: 10000/10000 exact PASS (12.5 ms)` |
+| `challenges/c66_siv_nonce_misuse_resistant.py` | `[PASS] C66 Nonce-Misuse-Resistant SIV vs CTR: ctr_leaks=20/20, siv_ctrl=0/20 PASS (0.9 ms)` |
+| `challenges/c67_hybrid_ed25519_mldsa.py` | `[PASS] C67 Hybrid Ed25519+ML-DSA-65 Sig: 10/10 verified PASS, tamper_bypass=0/10 (538.1 ms)` |
+| `challenges/c68_wiener_vs_bd_boundary.py` | `[PASS] C68 Wiener vs Boneh-Durfee Boundary: wiener(0.20)=10/10, wiener(0.27)=0/10 [C26=3/3], full_d(0.45)=0/10 PASS (25.1 ms)` |

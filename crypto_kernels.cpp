@@ -315,6 +315,10 @@ int c_memcmp_ct(const uint8_t* a, const uint8_t* b, int n) {
     }
     return diff == 0 ? 0 : 1;
 }
+uint64_t c_select_u64_ct(uint64_t a, uint64_t b, uint64_t cond) {
+    uint64_t mask = -(cond & 1ULL);
+    return (a & ~mask) | (b & mask);
+}
 uint64_t c_tonelli_shanks(uint64_t n, uint64_t p) {
     return tonelli_shanks(n, p);
 }

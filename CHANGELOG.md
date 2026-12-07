@@ -85,3 +85,12 @@
 - `C63` X25519 RFC 7748 scalar clamping (`200/200` cofactor-8 & 255-bit PASS vs `196/200` unclamped violations)
 - `C64` Post-quantum hybrid KEM (X25519 + ML-KEM-768 via HKDF-SHA256, `10/10` agreed, `0/10` single-component leak)
 - Added warmup loop to `C59` (`idx0_vs_idx255_ratio=1.01x`), updated `README.md` Category Index (`C1`–`C64`), `CITATION.cff` (`1.7.0`), and synced `RESULTS.md` & `RESULTS.json` (85 rows, zero `[SKIP]`)
+
+## [1.8.0] - 2026-12-07
+### Added
+- `C65` Constant-time C++20 `c_select_u64_ct` kernel (`10,000/10,000` exact) + `kernels_ctypes.py` wrapper
+- `C66` Nonce-misuse-resistant Synthetic-IV (SIV, `0/20` leaks) vs raw AES-CTR nonce reuse (`20/20` leaks)
+- `C67` Post-quantum hybrid signature (Ed25519 + ML-DSA-65, `10/10` verified, `0/10` tamper bypass)
+- `C68` Wiener vs Boneh–Durfee boundary summary (`0.20`=10/10, `0.27`=0/10 [C26=3/3], `0.45`=0/10)
+- Replaced placeholder negative control in `C62` with bounded-query `manger_attack(..., max_queries=200)` against uniform-error oracle
+- Updated `CHALLENGE_WEAKNESSES.md` (`C61`–`C68`), `CITATION.cff` (`1.8.0`), and synced `RESULTS.md` & `RESULTS.json` (89 rows, zero `[SKIP]`)
