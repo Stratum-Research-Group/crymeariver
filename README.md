@@ -48,8 +48,8 @@ crymeariver/
 │   ├── mlkem_keycheck.py
 │   ├── slh_dsa_ref.py
 │   └── test_sidechannels.py
-├── crypto_kernels.cpp               # C++20 Montgomery CIOS, CT/vartime pow_mod64, OpenMP/SIMD sieve
-├── batch_modexp.cu                  # CUDA batched constant-time pow_mod (RTX 5060 Ti)
+├── crypto_kernels.cpp               # C++20 Montgomery CIOS, branchless/vartime pow_mod64, OpenMP/SIMD sieve
+├── batch_modexp.cu                  # CUDA batched fixed-iteration pow_mod (RTX 5060 Ti)
 ├── c29_cayley_tensor_qubit.cu       # CUDA 16x16 Cayley tensor-cell state-vector kernel
 ├── p384_hnp_challenge.py            # P-384 ECDSA Hidden Number Problem (Decimal-GSO LLL)
 ├── rsa896_3k3_challenges.py         # RSA-896 & RSA-3072 factoring / Wiener / shared-prime GCD

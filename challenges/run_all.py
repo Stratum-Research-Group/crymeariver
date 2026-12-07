@@ -164,12 +164,9 @@ def main():
             out_rows = []
             had_skip = False
             for line in proc.stdout.strip().splitlines():
-                low = line.lower()
-                if "skipped" in low:
+                if "skipped" in line.lower():
                     tag = "SKIP"
                     had_skip = True
-                elif line.rstrip().endswith("PASS") or " PASS (" in line:
-                    tag = "PASS"
                 else:
                     tag = "OK"
                 out_rows.append((script, f"[{tag}] {line}"))

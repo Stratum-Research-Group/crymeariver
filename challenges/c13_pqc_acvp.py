@@ -17,7 +17,7 @@ except ImportError:
     _HAS_PQC = False
 
 _ROOT = Path(__file__).resolve().parent.parent
-A_DIR = _ROOT / "a" if (_ROOT / "a" / "ML-KEM-keyGen-FIPS203.prompt.json").exists() else _ROOT / "tests" / "fixtures" / "acvp"
+A_DIR = _ROOT / "tests" / "fixtures" / "acvp"
 
 ML_KEM_MAP = {
     "ML-KEM-512": ML_KEM_512 if _HAS_PQC else None,

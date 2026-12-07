@@ -53,7 +53,7 @@ def main():
     ratio = sorted(ratios)[len(ratios) // 2]
     assert 0.25 < ratio < 4.0, f"CT S-Box timing ratio out of bounds: {ratio:.2f}x"
     ms = (time.perf_counter() - t0) * 1000
-    print(f"C59 Constant-Time C++20 S-Box: 256/256 exact, idx0_vs_idx255_ratio={ratio:.2f}x PASS ({ms:.1f} ms)")
+    print(f"C59 Constant-Time C++20 S-Box: 256/256 exact, timing_smoke_ratio={ratio:.2f}x PASS ({ms:.1f} ms)")
 
 
 if __name__ == "__main__":

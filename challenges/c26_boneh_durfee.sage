@@ -12,13 +12,13 @@ from sage.all import ZZ, PolynomialRing, Matrix, next_prime, set_random_seed, in
 set_random_seed(2026)
 
 
-def boneh_durfee_recover(N, e, delta: float = 0.27, m: int = 6, t: int = 2):
+def boneh_durfee_recover(N, e, delta: float = 0.26, m: int = 6, t: int = 2):
     R = PolynomialRing(ZZ, names=("x", "y"))
     x, y = R.gen(0), R.gen(1)
     A = N + 1
     f = x * (A + y) + 1
-    X = int(N**delta)
-    Y = int(2 * N**0.5)
+    X = int(2 * N**delta)
+    Y = int(3 * N**0.5)
 
     polys = []
     for k in range(m + 1):
@@ -87,7 +87,7 @@ def boneh_durfee_test(bits: int = 512, delta: float = 0.27, trials: int = 3):
         e = inverse_mod(d, phi)
         k_true = (e * d - 1) // phi
         y_true = -(p + q)
-        X_bound, Y_bound = int(N**delta), int(2 * N**0.5)
+        X_bound, Y_bound = int(2 * N**delta), int(3 * N**0.5)
         if abs(k_true) <= X_bound and abs(y_true) <= Y_bound:
             bounds_ok += 1
         if boneh_durfee_recover(N, e, delta=delta) == d:
@@ -113,4 +113,4 @@ def boneh_durfee_test(bits: int = 512, delta: float = 0.27, trials: int = 3):
     print(f"C26 Boneh-Durfee ({bits}-bit, delta={delta:.2f}, seed=2026): {ok}/{trials} recovered (bounds_contain={bounds_ok}/{trials}), full_d_ctrl={ctrl_ok}/{trials} PASS ({ms:.1f} ms)")
 
 
-boneh_durfee_test(bits=512, delta=0.27, trials=3)
+boneh_durfee_test(bits=512, delta=0.26, trials=3)

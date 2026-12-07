@@ -55,7 +55,7 @@ def main():
 
     print(
         f"c108_ct_cswap_bytes: exact={exact}/{trials}, "
-        f"cond0_vs_cond1_ratio={ratio:.2f}x PASS"
+        f"timing_smoke_ratio={ratio:.2f}x PASS"
     )
     assert exact == trials
     assert 0.25 < ratio < 4.0

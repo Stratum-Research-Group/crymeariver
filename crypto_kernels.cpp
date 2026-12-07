@@ -122,7 +122,9 @@ BigInt<K> mod_inv_mont(const BigInt<K>& a_mont, const BigInt<K>& p,
     return pow_mod_ct(a_mont, exp, one_mont, p, p0_inv);
 }
 
-// 2. Constant-Time 64-bit Montgomery Ladder
+// 2. Fixed-Iteration / Branchless 64-bit Montgomery Ladder
+// Note: mul_mod64 uses `unsigned __int128 % mod` (__umodti3), which is variable-time
+// hardware division; control flow is fixed-iteration/branchless, not hardware constant-time.
 static inline uint64_t mul_mod64(uint64_t a, uint64_t b, uint64_t mod) {
     return static_cast<uint64_t>((static_cast<unsigned __int128>(a) * b) % mod);
 }

@@ -56,10 +56,17 @@ jobs:
 
   lean-check:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-      - name: Check Lean 4 formal files for sorry/axiom placeholders
+      - uses: leanprover/lean-action@v1
+        with:
+          use-github-cache: false
+          build: false
+      - name: Check & compile Lean 4 formal files
         run: |
           ! grep -rnE '\b(sorry|admit)\b|^\s*axiom\s' pqc_and_formal/*.lean
-          echo "Lean 4 static axiom/sorry check passed"
+          for f in pqc_and_formal/*.lean; do
+            echo "Checking $f..."
+            lean "$f"
+          done
