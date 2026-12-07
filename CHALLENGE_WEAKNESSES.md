@@ -209,3 +209,10 @@
 - **`C209` (Quadratic-Twist ECDH Leak):** Non-validating short-Weierstrass ECDH leaks `d mod r_t` on the quadratic twist; validate points on-curve or use twist-secure curves (Curve25519).
 - **`C210` (Feistel/DES Weak-Key Involution):** Palindromic round subkeys make encryption its own inverse ($E_K(E_K(P)) = P$); use AES-128/256.
 - **`C211` (PBKDF2 Long-Password Equivalence):** Passwords $>64\text{ B}$ are pre-hashed by HMAC-SHA256, colliding with their SHA-256 digest; use Argon2id or scrypt.
+- **`C212` (Unpadded RSA CCA Blinding):** Textbook RSA's multiplicative homomorphism lets an attacker blind $c$ to $c \cdot 2^e$ and decrypt via oracle; always use RSA-OAEP.
+- **`C213` (AES-GCM Short Nonce Birthday Collision):** Truncating random GCM nonces to 20 bits causes rapid birthday collisions and keystream reuse; always use full 96-bit nonces.
+- **`C214` (ECDSA Public-Key Recovery Ambiguity):** Omitting parity bit `v` yields two valid candidate public keys per `(r, s)` signature; always bind `v` or use Ed25519.
+- **`C215` (ElGamal Ciphertext Malleability):** Multiplying `c2` by $\alpha$ scales the decrypted plaintext by $\alpha$ without the private key; use authenticated hybrid encryption (ECIES + AES-GCM).
+- **`C216` (XOR-of-Block-Hashes MAC Forgery):** Order-independent XOR-MACs allow block swapping and duplicate-pair injection; use HMAC-SHA256.
+- **`C217` (RC4 FMS Weak-IV Attack):** Weak IVs `(3, 255, X)` correlate the first RC4 keystream byte with `K[0]`; replace RC4 with ChaCha20.
+- **`C218` (Playfair Reverse-Digraph Symmetry):** Rectangle digraphs satisfy $E(BA) = \text{rev}(E(AB))$ with probability 1; use modern block/AEAD ciphers.

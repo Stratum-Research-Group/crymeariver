@@ -1,6 +1,6 @@
 [project]
 name = "crymeariver"
-version = "5.2.0"
+version = "5.3.0"
 requires-python = ">=3.10"
 dependencies = [
     "cryptography>=41.0.0",

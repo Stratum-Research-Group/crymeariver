@@ -218,6 +218,13 @@ CHALLENGES = [
     ("python3", "challenges/c209_ecdh_twist_security_leak.py"),
     ("python3", "challenges/c210_des_weak_key_involution.py"),
     ("python3", "challenges/c211_pbkdf2_hmac_key_wrap_equiv.py"),
+    ("python3", "challenges/c212_rsa_malleable_unpadded_multiply.py"),
+    ("python3", "challenges/c213_aes_gcm_short_nonce_collision.py"),
+    ("python3", "challenges/c214_ecdsa_pubkey_recovery_ambiguity.py"),
+    ("python3", "challenges/c215_elgamal_ciphertext_malleability.py"),
+    ("python3", "challenges/c216_sha256_xor_mac_forgery.py"),
+    ("python3", "challenges/c217_rc4_weak_iv_fms_bias.py"),
+    ("python3", "challenges/c218_playfair_digraph_symmetry_break.py"),
 ]
 
 

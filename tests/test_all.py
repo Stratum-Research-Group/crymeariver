@@ -690,3 +690,27 @@ def test_c206_to_c211_smoke():
     assert r210["involutions"] == 20 and r210["aes_ctrl"] == 0
     r211 = c211.main()
     assert r211["collided"] == 20 and r211["distinct_ctrl"] == 0
+
+
+def test_c212_to_c218_smoke():
+    import challenges.c212_rsa_malleable_unpadded_multiply as c212
+    import challenges.c213_aes_gcm_short_nonce_collision as c213
+    import challenges.c214_ecdsa_pubkey_recovery_ambiguity as c214
+    import challenges.c215_elgamal_ciphertext_malleability as c215
+    import challenges.c216_sha256_xor_mac_forgery as c216
+    import challenges.c217_rc4_weak_iv_fms_bias as c217
+    import challenges.c218_playfair_digraph_symmetry_break as c218
+    r212 = c212.main()
+    assert r212["recovered"] == 20 and r212["oaep_ctrl"] == 0
+    r213 = c213.main()
+    assert r213["collided"] == 10 and r213["nonce96_ctrl"] == 0
+    r214 = c214.main()
+    assert r214["ambiguous"] == 20 and r214["bound_v_ctrl"] == 0
+    r215 = c215.main()
+    assert r215["malleated"] == 20 and r215["gcm_ctrl"] == 0
+    r216 = c216.main()
+    assert r216["forged"] == 20 and r216["hmac_ctrl"] == 0
+    r217 = c217.main()
+    assert r217["rc4_recovered"] == 5 and r217["chacha_ctrl"] == 0
+    r218 = c218.main()
+    assert r218["distinguished"] == 20 and r218["aes_ctrl"] == 0

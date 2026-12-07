@@ -370,3 +370,14 @@
 - `C210` Feistel/DES weak-key involution property ($E_K(E_K(P)) = P$, `20/20`) vs AES-128 control (`0/20`)
 - `C211` PBKDF2-HMAC-SHA256 long-password equivalence collision ($|P| > 64\text{ B}$, `20/20`) vs distinct-password control (`0/20`)
 - Regenerated `RESULTS.md` & `RESULTS.json` verbatim via `run_all.py --fast --json --summary` (232 rows, 0 FAIL)
+
+## [5.3.0] - 2026-12-07
+### Added (Active Cryptanalytic Attacks — `C212`–`C218`)
+- `C212` Unpadded RSA chosen-ciphertext multiplicative blinding attack (`20/20`) vs RSA-OAEP control (`0/20`)
+- `C213` AES-GCM short 20-bit nonce birthday collision & keystream recovery (`10/10`) vs 96-bit nonce control (`0/10`)
+- `C214` ECDSA secp256k1 public-key recovery ambiguity without recovery ID `v` (`20/20`) vs bound `v` control (`0/20`)
+- `C215` ElGamal multiplicative ciphertext malleability forgery (`20/20`) vs AES-GCM control (`0/20`)
+- `C216` Naive XOR-of-block-hashes MAC forgery (`20/20`) vs HMAC-SHA256 control (`0/20`)
+- `C217` RC4 Fluhrer-Mantin-Shamir (FMS) weak-IV key-byte recovery (`5/5`) vs ChaCha20 control (`0/5`)
+- `C218` Playfair cipher reverse-digraph symmetry distinguisher (`20/20`) vs AES-128 control (`0/20`)
+- Regenerated `RESULTS.md` & `RESULTS.json` verbatim via `run_all.py --fast --json --summary` (239 rows, 0 FAIL)
