@@ -274,5 +274,21 @@
   {
     "script": "challenges/c48_x25519_small_order.py",
     "output": "[PASS] C48 X25519 Small-Order Torsion: 3/3 low-order points rejected (RFC 7748), valid_dh=PASS (13.1 ms)"
+  },
+  {
+    "script": "challenges/c49_merkle_second_preimage.py",
+    "output": "[PASS] C49 Merkle Second-Preimage: naive_forged=1/1 PASS, rfc6962_ctrl=0/1 (0.0 ms)"
+  },
+  {
+    "script": "challenges/c50_jwt_key_confusion.py",
+    "output": "[PASS] C50 JWT Key-Confusion: alg_none=forged, rs256_to_hs256=forged PASS, allowlist_ctrl=0/2 (15.4 ms)"
+  },
+  {
+    "script": "challenges/c51_dh_mitm_vs_signed_ecdhe.py",
+    "output": "[PASS] C51 DH MitM vs Signed ECDHE: unauth_mitm=1/1 PASS, signed_ecdhe_ctrl=0/1 (2.8 ms)"
+  },
+  {
+    "script": "challenges/c52_hkdf_domain_separation.py",
+    "output": "[PASS] C52 HKDF Domain Separation: omitted_info_collision=1/1 PASS, domain_sep_ctrl=0/1 (5.0 ms)"
   }
 ]

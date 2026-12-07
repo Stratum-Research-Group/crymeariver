@@ -30,5 +30,11 @@ bench-gpu: cuda
 	./c29_cayley_tensor_qubit
 	python3 challenges/c29_cayley_tensor_qubit.py
 
+lint:
+	ruff check .
+
+ci-local: clean all test
+	python3 challenges/run_all.py --fast --json --summary
+
 clean:
 	rm -f crypto_kernels libcrypto_kernels.so batch_modexp c29_cayley_tensor_qubit lib_c29_cuda.so

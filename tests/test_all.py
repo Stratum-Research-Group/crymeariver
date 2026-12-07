@@ -192,3 +192,14 @@ def test_c45_to_c48_smoke():
     c46.main()
     c47.main()
     c48.main()
+
+
+def test_c49_to_c52_smoke():
+    import challenges.c49_merkle_second_preimage as c49
+    import challenges.c50_jwt_key_confusion as c50
+    import challenges.c51_dh_mitm_vs_signed_ecdhe as c51
+    import challenges.c52_hkdf_domain_separation as c52
+    c49.main()
+    c50.main()
+    c51.main()
+    c52.main()

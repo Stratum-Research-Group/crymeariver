@@ -55,6 +55,10 @@ CHALLENGES = [
     ("python3", "challenges/c46_rsa_blinding.py"),
     ("python3", "challenges/c47_schnorr_rogue_key.py"),
     ("python3", "challenges/c48_x25519_small_order.py"),
+    ("python3", "challenges/c49_merkle_second_preimage.py"),
+    ("python3", "challenges/c50_jwt_key_confusion.py"),
+    ("python3", "challenges/c51_dh_mitm_vs_signed_ecdhe.py"),
+    ("python3", "challenges/c52_hkdf_domain_separation.py"),
 ]
 
 

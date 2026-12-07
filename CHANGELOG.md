@@ -50,3 +50,11 @@
 - `C48` X25519 small-order cofactor-8 torsion check (`3/3` low-order points rejected per RFC 7748)
 - `--summary` pass/info/skip/fail counter flag in `challenges/run_all.py`
 - Expanded `CHALLENGE_WEAKNESSES.md` (`C41`–`C48`), updated `CITATION.cff` (`1.3.0`), and synced `RESULTS.md` & `RESULTS.json` (69 rows, zero `[SKIP]`)
+
+## [1.4.0] - 2026-12-07
+### Added
+- `C49` Merkle tree second-preimage / leaf-node confusion (`1/1`) + RFC 6962 `0x00`/`0x01` control (`0/1`)
+- `C50` JWT `alg:none` & RS256-to-HS256 key-confusion forgery + strict allowlist control (`0/2`)
+- `C51` Unauthenticated X25519 DH MitM (`1/1`) + ECDSA-signed ephemeral ECDHE control (`0/1`)
+- `C52` HKDF-SHA256 omitted-`info` key collision (`1/1`) + domain-separation `info` control (`0/1`)
+- `Makefile` `lint` & `ci-local` targets, `README.md` Category Index (`C1`–`C52`), `CHALLENGE_WEAKNESSES.md` (`C49`–`C52`), `CITATION.cff` (`1.4.0`), and synced `RESULTS.md` & `RESULTS.json` (73 rows, zero `[SKIP]`)

@@ -75,3 +75,7 @@ Generated automatically by `challenges/run_all.py`.
 | `challenges/c46_rsa_blinding.py` | `[PASS] C46 RSA Blinding Mitigation (1024-bit): 50/50 exact unblind, unique_internal_inputs=50/50 PASS (152.9 ms)` |
 | `challenges/c47_schnorr_rogue_key.py` | `[PASS] C47 Schnorr Nonce-Reuse & Rogue-Key: reuse=20/20 recovered, rogue_forged=20/20, pop_ctrl=0/20 (0.2 ms)` |
 | `challenges/c48_x25519_small_order.py` | `[PASS] C48 X25519 Small-Order Torsion: 3/3 low-order points rejected (RFC 7748), valid_dh=PASS (13.1 ms)` |
+| `challenges/c49_merkle_second_preimage.py` | `[PASS] C49 Merkle Second-Preimage: naive_forged=1/1 PASS, rfc6962_ctrl=0/1 (0.0 ms)` |
+| `challenges/c50_jwt_key_confusion.py` | `[PASS] C50 JWT Key-Confusion: alg_none=forged, rs256_to_hs256=forged PASS, allowlist_ctrl=0/2 (15.4 ms)` |
+| `challenges/c51_dh_mitm_vs_signed_ecdhe.py` | `[PASS] C51 DH MitM vs Signed ECDHE: unauth_mitm=1/1 PASS, signed_ecdhe_ctrl=0/1 (2.8 ms)` |
+| `challenges/c52_hkdf_domain_separation.py` | `[PASS] C52 HKDF Domain Separation: omitted_info_collision=1/1 PASS, domain_sep_ctrl=0/1 (5.0 ms)` |

@@ -37,3 +37,9 @@
 - **`C46` (RSA Blinding):** Deterministic modular exponentiation leaks timing/power traces. Mitigation: multiplicative blinding $c' = c \cdot r^e \bmod N$.
 - **`C47` (Schnorr Nonce Reuse & Rogue-Key):** Reused $k$ leaks $x$ directly; naive key addition $P_1 + P_2$ allows rogue-key cancellation. Mitigation: RFC 6979 / hedged nonces + Proof-of-Possession / MuSig2.
 - **`C48` (X25519 Small-Order Torsion):** Low-order Curve25519 points collapse shared secrets to all-zero. Mitigation: RFC 7748 all-zero shared-secret rejection.
+
+## Protocol & Key-Derivation Weaknesses (`C49`–`C52`)
+- **`C49` (Merkle Second-Preimage):** Without domain separation, an internal node's concatenated child hashes can be presented as a forged leaf. Mitigation: RFC 6962 `0x00` (leaf) / `0x01` (internal) prefixing.
+- **`C50` (JWT Key Confusion):** Trusting untrusted header `alg` allows `alg: none` bypass and RS256-to-HS256 signing with the server's public PEM. Mitigation: strict server-side algorithm allowlist.
+- **`C51` (Unauthenticated DH MitM):** Ephemeral DH without identity authentication allows active key substitution. Mitigation: sign ephemeral keys with a long-term identity key (ECDHE + ECDSA/Ed25519).
+- **`C52` (HKDF Domain Separation):** Omitting `info` context causes cross-protocol key reuse collisions. Mitigation: unique protocol/purpose `info` labels.

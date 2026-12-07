@@ -22,7 +22,7 @@
 Crymeariver is designed around four core engineering principles:
 
 1. **Reproducible Weaknesses, Not Hand-Waving:**  
-   Every attack (`C1`–`C44`) is a self-contained, deterministic script with explicit success/failure counts and negative controls (e.g., `b=0` HNP control, RSA-OAEP against Hastad $e=3$, verify-before-release against Bellcore CRT faults, Encrypt-then-MAC against CBC padding oracle, unique-nonce control against AES-GCM, CSPRNG controls against MT19937/ECDSA-LCG, and HMAC against SHA-256 length extension).
+   Every attack (`C1`–`C52`) is a self-contained, deterministic script with explicit success/failure counts and negative controls (e.g., `b=0` HNP control, RSA-OAEP against Hastad $e=3$, verify-before-release against Bellcore CRT faults, Encrypt-then-MAC against CBC padding oracle, unique-nonce control against AES-GCM, CSPRNG controls against MT19937/ECDSA-LCG, and HMAC against SHA-256 length extension).
 2. **Strict Target Boundaries:**  
    All targets are published historical factorizations (RSA-896, RSA-250) or locally generated seeded keys, oracles, and fault models. None of the demonstrations break properly generated, full-entropy RSA-3072 or P-384 keys.
 3. **Bare-Metal & GPU Acceleration:**  
@@ -179,6 +179,17 @@ python3 challenges/run_all.py
 | `C46` | `c46_rsa_blinding.py` | RSA 1024-bit multiplicative blinding side-channel mitigation (`50/50` unique internal inputs) |
 | `C47` | `c47_schnorr_rogue_key.py` | Schnorr nonce-reuse key recovery (`20/20`) & multi-sig rogue-key forgery + PoP control (`0/20`) |
 | `C48` | `c48_x25519_small_order.py` | X25519 cofactor-8 small-order point torsion check (RFC 7748 all-zero rejection `3/3`) |
+| `C49` | `c49_merkle_second_preimage.py` | Merkle tree second-preimage / leaf-node confusion (`1/1`) + RFC 6962 `0x00`/`0x01` control (`0/1`) |
+| `C50` | `c50_jwt_key_confusion.py` | JWT `alg:none` & RS256-to-HS256 key-confusion forgery + strict allowlist control (`0/2`) |
+| `C51` | `c51_dh_mitm_vs_signed_ecdhe.py` | Unauthenticated X25519 DH MitM (`1/1`) + ECDSA-signed ephemeral ECDHE control (`0/1`) |
+| `C52` | `c52_hkdf_domain_separation.py` | HKDF-SHA256 omitted-`info` key collision (`1/1`) + domain-separation `info` control (`0/1`) |
+
+### Category Index (`C1`–`C52`)
+- **RSA & Factoring:** `C1`, `C2A`, `C2B`, `C3`, `C4`, `C7`, `C8`, `C9`, `C10`, `C14`, `C19`, `C20`, `C23`, `C26`, `C33`, `C34`, `C37`, `C41`, `C46`
+- **ECC, ECDSA, DH & Schnorr:** `C5`, `C6`, `C15`, `C16`, `C28`, `C32`, `C36`, `C38`, `C47`, `C48`, `C51`
+- **Lattice & Post-Quantum (FIPS 203/204/205):** `C13`, `C24`, `C30`, `C31`
+- **Symmetric, AEAD, Hash & KDF:** `C17`, `C18`, `C21`, `C22`, `C25`, `C35`, `C39`, `C40`, `C42`, `C43`, `C45`, `C49`, `C52`
+- **Quantum, Side-Channel & Protocol/Threshold:** `C11`, `C12`, `C27`, `C29`, `C44`, `C50`
 
 ---
 
