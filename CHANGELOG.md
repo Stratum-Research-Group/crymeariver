@@ -28,3 +28,16 @@
 - Full 12-qubit CUDA Grover kernel (`c_grover_run`) in `c29_cayley_tensor_qubit.cu` / `lib_c29_cuda.so`
 - `C13` FIPS 205 SLH-DSA (`SLH-DSA-SHA2-128f`) keyGen+sign+verify + tampered-message control
 - Reproducible `Dockerfile` + Docker CI job + `CONTRIBUTING.md` challenge template
+
+## [1.2.0] - 2026-12-07
+### Added
+- `C37` Hastad broadcast ($e=5$, 1024-bit RSA, `20/20` recovered, `0/20` OAEP control)
+- `C38` Diffie–Hellman small-subgroup confinement (`20/20` recovered, `0/20` safe-order control)
+- `C39` AES-CTR nonce-reuse keystream recovery (`50/50` recovered, `0/50` unique-nonce control)
+- `C40` Weak unsalted SHA-256 KDF vs PBKDF2-HMAC-SHA256 (100k iterations)
+- `C41` Weak-PRNG RSA shared-prime GCD factoring (`10/10` factored, `0/10` `os.urandom` control)
+- `C42` AES-ECB IND-CPA block-repetition distinguisher (`50/50` distinguished, `0/50` CBC control)
+- `C43` HMAC early-exit timing side-channel (`7.50x`) vs `hmac.compare_digest` (`0.94x`)
+- `C44` Shamir 3-of-5 secret sharing (`20/20`) + Feldman VSS forged-share rejection (`20/20`)
+- Device-side shared-memory CUDA Grover reduction in `c29_cayley_tensor_qubit.cu` + `make bench-gpu` target
+- Expanded `SECURITY.md`, updated `CITATION.cff` (`1.2.0`), and synced `RESULTS.md` & `RESULTS.json` (65 rows, zero `[SKIP]`)

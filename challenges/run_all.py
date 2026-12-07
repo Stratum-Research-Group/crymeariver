@@ -47,6 +47,10 @@ CHALLENGES = [
     ("python3", "challenges/c38_dh_small_subgroup.py"),
     ("python3", "challenges/c39_aes_ctr_nonce_reuse.py"),
     ("python3", "challenges/c40_weak_kdf_vs_pbkdf2.py"),
+    ("python3", "challenges/c41_weak_prng_rsa.py"),
+    ("python3", "challenges/c42_aes_ecb_distinguisher.py"),
+    ("python3", "challenges/c43_hmac_timing.py"),
+    ("python3", "challenges/c44_shamir_feldman_vss.py"),
 ]
 
 

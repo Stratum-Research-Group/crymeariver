@@ -170,3 +170,14 @@ def test_c37_to_c40_smoke():
     c38.main()
     c39.main()
     c40.main()
+
+
+def test_c41_to_c44_smoke():
+    import challenges.c41_weak_prng_rsa as c41
+    import challenges.c42_aes_ecb_distinguisher as c42
+    import challenges.c43_hmac_timing as c43
+    import challenges.c44_shamir_feldman_vss as c44
+    c41.main()
+    c42.main()
+    c43.main()
+    c44.main()

@@ -67,3 +67,7 @@ Generated automatically by `challenges/run_all.py`.
 | `challenges/c38_dh_small_subgroup.py` | `[PASS] C38 DH Small-Subgroup Confinement: 20/20 recovered, safe_order_ctrl=0/20 (0.8 ms)` |
 | `challenges/c39_aes_ctr_nonce_reuse.py` | `[PASS] C39 AES-CTR Nonce-Reuse: 50/50 recovered, unique_nonce_ctrl=0/50 (1.2 ms)` |
 | `challenges/c40_weak_kdf_vs_pbkdf2.py` | `[PASS] C40 Weak KDF vs PBKDF2: SHA-256 10k crack=0.7 ms, PBKDF2(100k) 1-guess=10.0 ms (est 10k=100s) PASS (10.8 ms)` |
+| `challenges/c41_weak_prng_rsa.py` | `[PASS] C41 Weak-PRNG RSA Shared-Prime: 10/10 factored, urandom_ctrl=0/10 (20.6 ms)` |
+| `challenges/c42_aes_ecb_distinguisher.py` | `[PASS] C42 AES-ECB IND-CPA Distinguisher: 50/50 distinguished, cbc_ctrl=0/50 PASS (0.8 ms)` |
+| `challenges/c43_hmac_timing.py` | `[PASS] C43 HMAC Timing Side-Channel: naive_eq ratio=7.50x, compare_digest_ctrl=0.94x PASS (71.0 ms)` |
+| `challenges/c44_shamir_feldman_vss.py` | `[PASS] C44 Shamir Secret Sharing + Feldman VSS (3-of-5): 20/20 recovered, forged_vss_rejected=20/20 (0.2 ms)` |

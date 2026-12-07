@@ -25,5 +25,10 @@ test: all
 full: test
 	python3 p384_hnp_challenge.py
 
+bench-gpu: cuda
+	./batch_modexp
+	./c29_cayley_tensor_qubit
+	python3 challenges/c29_cayley_tensor_qubit.py
+
 clean:
 	rm -f crypto_kernels libcrypto_kernels.so batch_modexp c29_cayley_tensor_qubit lib_c29_cuda.so

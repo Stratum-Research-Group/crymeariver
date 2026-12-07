@@ -22,7 +22,7 @@
 Crymeariver is designed around four core engineering principles:
 
 1. **Reproducible Weaknesses, Not Hand-Waving:**  
-   Every attack (`C1`–`C33`) is a self-contained, deterministic script with explicit success/failure counts and negative controls (e.g., `b=0` HNP control, RSA-OAEP against Hastad $e=3$, verify-before-release against Bellcore CRT faults, Encrypt-then-MAC against CBC padding oracle, unique-nonce control against AES-GCM, CSPRNG controls against MT19937/ECDSA-LCG, and HMAC against SHA-256 length extension).
+   Every attack (`C1`–`C44`) is a self-contained, deterministic script with explicit success/failure counts and negative controls (e.g., `b=0` HNP control, RSA-OAEP against Hastad $e=3$, verify-before-release against Bellcore CRT faults, Encrypt-then-MAC against CBC padding oracle, unique-nonce control against AES-GCM, CSPRNG controls against MT19937/ECDSA-LCG, and HMAC against SHA-256 length extension).
 2. **Strict Target Boundaries:**  
    All targets are published historical factorizations (RSA-896, RSA-250) or locally generated seeded keys, oracles, and fault models. None of the demonstrations break properly generated, full-entropy RSA-3072 or P-384 keys.
 3. **Bare-Metal & GPU Acceleration:**  
@@ -171,6 +171,10 @@ python3 challenges/run_all.py
 | `C38` | `c38_dh_small_subgroup.py` | Diffie-Hellman small-subgroup confinement (`20/20`) + safe-order check control (`0/20`) |
 | `C39` | `c39_aes_ctr_nonce_reuse.py` | AES-CTR nonce-reuse keystream recovery (`50/50`) + unique-nonce control (`0/50`) |
 | `C40` | `c40_weak_kdf_vs_pbkdf2.py` | Unsalted SHA-256 PIN crack vs PBKDF2-HMAC-SHA256 (100k iterations) stretch control |
+| `C41` | `c41_weak_prng_rsa.py` | Weak-PRNG RSA shared-prime GCD factoring (`10/10`) + `os.urandom` control (`0/10`) |
+| `C42` | `c42_aes_ecb_distinguisher.py` | AES-ECB IND-CPA block-repetition distinguisher (`50/50`) + AES-CBC random-IV control (`0/50`) |
+| `C43` | `c43_hmac_timing.py` | HMAC early-exit byte-comparison timing leak vs `hmac.compare_digest` constant-time control |
+| `C44` | `c44_shamir_feldman_vss.py` | Shamir 3-of-5 secret sharing (`20/20`) + Feldman VSS forged-share rejection (`20/20`) |
 
 ---
 

@@ -242,5 +242,21 @@
   {
     "script": "challenges/c40_weak_kdf_vs_pbkdf2.py",
     "output": "[PASS] C40 Weak KDF vs PBKDF2: SHA-256 10k crack=0.7 ms, PBKDF2(100k) 1-guess=10.0 ms (est 10k=100s) PASS (10.8 ms)"
+  },
+  {
+    "script": "challenges/c41_weak_prng_rsa.py",
+    "output": "[PASS] C41 Weak-PRNG RSA Shared-Prime: 10/10 factored, urandom_ctrl=0/10 (20.6 ms)"
+  },
+  {
+    "script": "challenges/c42_aes_ecb_distinguisher.py",
+    "output": "[PASS] C42 AES-ECB IND-CPA Distinguisher: 50/50 distinguished, cbc_ctrl=0/50 PASS (0.8 ms)"
+  },
+  {
+    "script": "challenges/c43_hmac_timing.py",
+    "output": "[PASS] C43 HMAC Timing Side-Channel: naive_eq ratio=7.50x, compare_digest_ctrl=0.94x PASS (71.0 ms)"
+  },
+  {
+    "script": "challenges/c44_shamir_feldman_vss.py",
+    "output": "[PASS] C44 Shamir Secret Sharing + Feldman VSS (3-of-5): 20/20 recovered, forged_vss_rejected=20/20 (0.2 ms)"
   }
 ]
