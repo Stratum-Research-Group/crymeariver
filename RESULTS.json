@@ -214,5 +214,17 @@
   {
     "script": "challenges/c33_coppersmith_stereotyped.sage",
     "output": "[PASS] C33 Coppersmith Stereotyped (1024-bit, e=3): 64-bit=5/5 recovered, 512-bit_ctrl=0/5 (4587.6 ms)"
+  },
+  {
+    "script": "challenges/c34_rsa_lsb_oracle.py",
+    "output": "[PASS] C34 RSA LSB Parity Oracle (1024-bit): 5/5 recovered, oaep_ctrl=0/5 (13368.6 ms)"
+  },
+  {
+    "script": "challenges/c35_cbc_bitflip.py",
+    "output": "[PASS] C35 AES-CBC Bit-Flipping: 20/20 forged, aesgcm_ctrl=0/20 (0.7 ms)"
+  },
+  {
+    "script": "challenges/c36_ecdsa_malleability.py",
+    "output": "[PASS] C36 ECDSA Malleability (P-256): 20/20 malleated-valid, low_s_ctrl=0/20 (15.6 ms)"
   }
 ]

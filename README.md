@@ -163,6 +163,9 @@ python3 challenges/run_all.py
 | `C31` | `c31_lwe_babai_cvp.py` | LWE-to-CVP reduction via Babai Nearest Plane on $q$-ary lattice $\Lambda_q(A)$ + large-noise control |
 | `C32` | `c32_bleichenbacher_fft_ecdsa.py` | Bleichenbacher Fourier bias attack on 2-bit MSB-biased ECDSA P-256 nonces + CSPRNG control |
 | `C33` | `c33_coppersmith_stereotyped.sage` | Coppersmith stereotyped-message RSA ($e=3$, 1024-bit): 64-bit suffix recovery (`5/5`) + 512-bit control (`0/5`) |
+| `C34` | `c34_rsa_lsb_oracle.py` | RSA 1024-bit LSB/parity oracle binary search (`5/5`) + RSA-OAEP negative control (`0/5`) |
+| `C35` | `c35_cbc_bitflip.py` | AES-CBC IV bit-flipping malleability (`20/20`) + AES-GCM authenticated control (`0/20`) |
+| `C36` | `c36_ecdsa_malleability.py` | ECDSA P-256 signature malleability ($s \to n - s$, `20/20`) + BIP-62 low-$s$ canonicalization control (`0/20`) |
 
 ---
 

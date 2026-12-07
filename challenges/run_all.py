@@ -40,6 +40,9 @@ CHALLENGES = [
     ("python3", "challenges/c31_lwe_babai_cvp.py"),
     ("python3", "challenges/c32_bleichenbacher_fft_ecdsa.py"),
     ("sage", "challenges/c33_coppersmith_stereotyped.sage"),
+    ("python3", "challenges/c34_rsa_lsb_oracle.py"),
+    ("python3", "challenges/c35_cbc_bitflip.py"),
+    ("python3", "challenges/c36_ecdsa_malleability.py"),
 ]
 
 

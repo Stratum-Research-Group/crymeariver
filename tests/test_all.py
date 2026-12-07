@@ -150,3 +150,12 @@ def test_c31_lwe_babai_cvp():
 def test_c32_bleichenbacher_fft_ecdsa():
     import challenges.c32_bleichenbacher_fft_ecdsa as c32
     c32.main()
+
+
+def test_c34_to_c36_smoke():
+    import challenges.c34_rsa_lsb_oracle as c34
+    import challenges.c35_cbc_bitflip as c35
+    import challenges.c36_ecdsa_malleability as c36
+    c34.main()
+    c35.main()
+    c36.main()

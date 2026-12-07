@@ -60,3 +60,6 @@ Generated automatically by `challenges/run_all.py`.
 | `challenges/c31_lwe_babai_cvp.py` | `[PASS] C31 LWE-to-CVP Babai (n=10, m=20, q=3329): 10/10 recovered, large_noise_ctrl=0/10 (100.9 ms)` |
 | `challenges/c32_bleichenbacher_fft_ecdsa.py` | `[PASS] C32 Bleichenbacher Fourier ECDSA (P-256, 2-bit bias, m=200): 8-bit key suffix recovered (peak=0.9030), csprng_ctrl=0.0352 PASS (1012.5 ms)` |
 | `challenges/c33_coppersmith_stereotyped.sage` | `[PASS] C33 Coppersmith Stereotyped (1024-bit, e=3): 64-bit=5/5 recovered, 512-bit_ctrl=0/5 (4587.6 ms)` |
+| `challenges/c34_rsa_lsb_oracle.py` | `[PASS] C34 RSA LSB Parity Oracle (1024-bit): 5/5 recovered, oaep_ctrl=0/5 (13368.6 ms)` |
+| `challenges/c35_cbc_bitflip.py` | `[PASS] C35 AES-CBC Bit-Flipping: 20/20 forged, aesgcm_ctrl=0/20 (0.7 ms)` |
+| `challenges/c36_ecdsa_malleability.py` | `[PASS] C36 ECDSA Malleability (P-256): 20/20 malleated-valid, low_s_ctrl=0/20 (15.6 ms)` |

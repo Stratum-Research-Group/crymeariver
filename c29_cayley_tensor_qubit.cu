@@ -28,6 +28,31 @@ __global__ void cayley_tile16_kernel(const double* __restrict__ U_re,
     out_im[cell * 16 + row] = si;
 }
 
+__global__ void grover_step_kernel(double* psi, int N, int target, double mean) {
+    int idx = blockIdx.x * blockDim.x + threadIdx.x;
+    if (idx < N) {
+        double v = (idx == target) ? -psi[idx] : psi[idx];
+        psi[idx] = 2.0 * mean - v;
+    }
+}
+
+extern "C" void c_grover_run(double* h_psi, int N, int target, int iters) {
+    double* d_psi;
+    cudaMalloc(&d_psi, N * sizeof(double));
+    cudaMemcpy(d_psi, h_psi, N * sizeof(double), cudaMemcpyHostToDevice);
+    int threads = 256;
+    int blocks = (N + threads - 1) / threads;
+    for (int it = 0; it < iters; ++it) {
+        cudaMemcpy(h_psi, d_psi, N * sizeof(double), cudaMemcpyDeviceToHost);
+        double sum = 0.0;
+        for (int i = 0; i < N; ++i) sum += (i == target) ? -h_psi[i] : h_psi[i];
+        grover_step_kernel<<<blocks, threads>>>(d_psi, N, target, sum / N);
+        cudaDeviceSynchronize();
+    }
+    cudaMemcpy(h_psi, d_psi, N * sizeof(double), cudaMemcpyDeviceToHost);
+    cudaFree(d_psi);
+}
+
 extern "C" void c_cayley_tile16(const double* U_re, const double* U_im,
                                 const double* in_re, const double* in_im,
                                 double* out_re, double* out_im, int num_cells) {

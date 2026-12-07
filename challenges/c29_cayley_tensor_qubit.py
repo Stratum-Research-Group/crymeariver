@@ -91,7 +91,13 @@ def main():
     except ImportError:
         torch = None
 
-    if backend == "torch-cuda":
+    if backend == "native-cuda":
+        lib_cu.c_grover_run.argtypes = [c_dp, ctypes.c_int, ctypes.c_int, ctypes.c_int]
+        psi_gpu = np.full(N, 1.0 / math.sqrt(N), dtype=np.float64)
+        lib_cu.c_grover_run(psi_gpu.ctypes.data_as(c_dp), N, target, iters)
+        p_target = float(psi_gpu[target] ** 2)
+        p_ctrl = float(psi_gpu[(target + 1) % N] ** 2)
+    elif backend == "torch-cuda":
         psi = torch.full((N,), 1.0 / math.sqrt(N), dtype=torch.complex64, device="cuda")
         # 16x16 Cayley-Hadamard tile (H^{\otimes 4}) for tensor-cell diffusion
         H2 = np.array([[1, 1], [1, -1]], dtype=np.complex64) / math.sqrt(2.0)

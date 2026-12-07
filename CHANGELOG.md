@@ -17,3 +17,14 @@
   - `C29` Cayley-unitary $16\times 16$ tensor-cell qubit simulator with native CUDA (`lib_c29_cuda.so`), OOM guard, E8/Leech lattice quantization, `Q8.8` drift horizon, symplectic invariants, and 64-qubit Clifford stabilizer tableau
   - `C30` Babai Nearest Plane CVP + LLL orthogonality defect & `C31` LWE-to-CVP reduction
 - Parallel `challenges/run_all.py` with `--json` output, whole-repo `ruff` linting, Python 3.10 + SageMath GitHub Actions CI, and Lean 4 formal-proof cross-references (`0.LeanMathlibs_proofed` & `google-deepmind/formal-papers`).
+
+## [1.1.0] - 2026-12-07
+### Added
+- `C32` Bleichenbacher Fourier ECDSA 8-bit key-suffix recovery (`peak=0.9030`, `csprng_ctrl=0.0352`)
+- `C33` Coppersmith stereotyped-message RSA $e=3$ (`5/5` 64-bit suffix recovered, `0/5` 512-bit control)
+- `C34` RSA 1024-bit LSB/parity oracle (`5/5` recovered, `0/5` OAEP control)
+- `C35` AES-CBC IV bit-flipping (`20/20` forged, `0/20` AES-GCM control)
+- `C36` ECDSA P-256 signature malleability (`20/20` malleated-valid, `0/20` low-$s$ control)
+- Full 12-qubit CUDA Grover kernel (`c_grover_run`) in `c29_cayley_tensor_qubit.cu` / `lib_c29_cuda.so`
+- `C13` FIPS 205 SLH-DSA (`SLH-DSA-SHA2-128f`) keyGen+sign+verify + tampered-message control
+- Reproducible `Dockerfile` + Docker CI job + `CONTRIBUTING.md` challenge template
