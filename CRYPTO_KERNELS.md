@@ -10,13 +10,18 @@
 6. **GF(2) Packed `uint64_t` Linear Algebra (`gf2_rank_packed`):** 64-bit word-packed Gaussian elimination over $\mathbb{F}_2$.
 7. **P-384 6-Limb Jacobian Point Representation (`JacobianP384`):** 144-byte `(X, Y, Z)` representation over `BigInt<6>` with `ec_dbl_p384_mont`.
 8. **CUDA Batch ModExp (`batch_modexp.cu`):** Warp/thread-parallel 64-bit fixed-iteration `batch_pow_mod64_ct` kernel.
-9. **Python `ctypes` Bindings (`kernels_ctypes.py`):** Exposes `c_pow_mod64_ct`, `c_tonelli_shanks`, and `c_rsa_crt_decrypt_verified` via `libcrypto_kernels.so`.
+9. **Branchless Constant-Time Primitives & In-C++ Timing Benchmarks:**
+   - Memory & buffer ops: `c_sbox_ct_lookup`, `c_memcmp_ct`, `c_ct_memzero` (`volatile uint8_t*`), `c_ct_memcpy_if`, `c_ct_cswap_bytes`.
+   - 64-bit branchless arithmetic & SWAR bit-ops: `c_select_u64_ct`, `c_ct_cswap_u64`, `c_add_mod64_ct`, `c_sub_mod64_ct`, `c_mul_mod64_ct`, `c_inv_mod64_ct`, `c_ct_eq_u64`, `c_ct_lt_u64`, `c_ct_zero_u64`, `c_ct_nonzero_u64`, `c_ct_min_u64`, `c_ct_max_u64`, `c_ct_rotl64`, `c_ct_rotr64`, `c_ct_bswap64`, `c_ct_popcount64`, `c_ct_clz64`, `c_ct_ctz64`, `c_ct_abs_diff_u64`, `c_ct_sat_sub_u64`.
+   - In-C++ timing benchmarks (eliminating Python `ctypes` overhead): `c_bench_memcmp_ct`, `c_bench_memcmp_early_exit` (leaky negative control), `c_bench_sbox_ct`.
+10. **Python `ctypes` Bindings (`kernels_ctypes.py`) & Unit Tests (`tests/test_kernels.py`):** Exposes all C ABI exports via portable `libcrypto_kernels.so` (`-march=x86-64-v2`).
 
 ## Build & Run
 ```bash
-g++ -O3 -march=native -std=c++20 -fopenmp crypto_kernels.cpp -o crypto_kernels && ./crypto_kernels
-g++ -O3 -march=native -std=c++20 -fopenmp -shared -fPIC crypto_kernels.cpp -o libcrypto_kernels.so && python3 kernels_ctypes.py
-/opt/cuda/bin/nvcc -O3 batch_modexp.cu -o batch_modexp && ./batch_modexp
+make clean && make all && ./crypto_kernels
+python3 kernels_ctypes.py
+pytest -q tests/test_kernels.py
+make doctor
 ```
 
 ## CPU vs. GPU (`pow_mod64_ct` & SHA-1) Benchmarks

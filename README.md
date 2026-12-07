@@ -22,7 +22,7 @@
 Crymeariver is designed around four core engineering principles:
 
 1. **Reproducible Weaknesses, Not Hand-Waving:**  
-   Every attack (`C1`–`C130`) is a self-contained, deterministic script with explicit success/failure counts and negative controls (e.g., `b=0` HNP control, RSA-OAEP against Hastad $e=3$, verify-before-release against Bellcore CRT faults, Encrypt-then-MAC against CBC padding oracle, unique-nonce control against AES-GCM, CSPRNG controls against MT19937/ECDSA-LCG, and HMAC against SHA-256 length extension).
+   Every attack (`C1`–`C175`) is a self-contained script with explicit success/failure counts and negative controls (e.g., `b=0` HNP control, RSA-OAEP against Hastad $e=3$, verify-before-release against Bellcore CRT faults, Encrypt-then-MAC against CBC padding oracle, unique-nonce control against AES-GCM/CTR/OFB, CSPRNG controls against MT19937/ECDSA-LCG/Xorshift32, Feldman VSS against Shamir malleability, and HMAC against SHA-256 length extension / CBC-MAC).
 2. **Strict Target Boundaries:**  
    All targets are published historical factorizations (RSA-896, RSA-250) or locally generated seeded keys, oracles, and fault models. None of the demonstrations break properly generated, full-entropy RSA-3072 or P-384 keys.
 3. **Bare-Metal & GPU Acceleration:**  
@@ -38,12 +38,13 @@ Crymeariver is designed around four core engineering principles:
 crymeariver/
 ├── assets/                          # Project branding & visual assets
 │   └── crymeariver_logo.jpg
-├── challenges/                      # Proper challenges suite (C1–C130)
-│   ├── run_all.py                   # Parallel master runner regenerating RESULTS.md & RESULTS.json
-│   └── c1_c2a_verify.py ... c130_hkdf_expand_equivalence.py
-├── tests/                           # Pytest suite & bundled ACVP fixtures
+├── challenges/                      # Proper challenges suite (C1–C175)
+│   ├── run_all.py                   # Parallel master runner (--fast, --json, --summary, --strict)
+│   └── c1_c2a_verify.py ... c175_feistel_2round_kpa_break.py
+├── tests/                           # Pytest suite, kernel unit tests & bundled ACVP fixtures
 │   ├── test_all.py
-│   └── fixtures/acvp/               # Bundled FIPS 203/204 ACVP sample vectors for clean clones
+│   ├── test_kernels.py              # Dedicated C++20 branchless/CT kernel unit tests
+│   └── fixtures/acvp/               # Bundled FIPS 203/204 ACVP 3-vector sample subset
 ├── pqc_and_formal/                  # Post-quantum & side-channel verification
 │   ├── mlkem_keycheck.py
 │   ├── slh_dsa_ref.py
