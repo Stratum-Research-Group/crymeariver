@@ -427,3 +427,11 @@
 - **C408 (`c408_argon2_zero_salt_lane_collision.py`)**: Memory-hard KDF static-salt/low-cost TMTO precomputation vs. unique 16-byte CSPRNG salts + strong scrypt cost.
 - **C409 (`c409_mls_treekem_stale_leaf_key_reuse.py`)**: MLS TreeKEM stale-path removal PCS bypass vs. fresh direct-path secret rotation.
 - **C410 (`c410_threshold_ecdsa_gg18_missing_paillier_range_proof.py`)**: Threshold ECDSA (GG18/BitForge-style) missing Paillier MtA range proof binary-search key extraction vs. strict ZK range proof.
+- **C411 (`c411_ckks_fhe_li_micciancio_key_recovery.py`)**: CKKS approximate FHE unflooded decryption exact-error linear key recovery (Li-Micciancio) vs. post-decryption flooding noise.
+- **C412 (`c412_signal_x3dh_missing_opk_replay.py`)**: Signal X3DH stripped-OPK initial handshake replay deriving identical root key vs. `(IK_A, EK_A)` replay cache.
+- **C413 (`c413_bulletproofs_unconstrained_bit_decomposition.py`)**: Bulletproofs range-proof missing Booleanity constraint `b*(b-1)=0` infinite-mint negative-amount forgery vs. full bit-wire constraint.
+- **C414 (`c414_frost_threshold_schnorr_drijvers_parallel_attack.py`)**: FROST / MuSig1 unbound parallel-session nonce linearity key extraction vs. per-participant binding factor `rho_i`.
+- **C415 (`c415_poseidon_sponge_capacity_overwrite_collision.py`)**: ZK-friendly sponge (Poseidon) capacity-lane overwrite instant collision vs. rate-only absorption.
+- **C416 (`c416_blind_rsa_unblinded_factor_oracle_forgery.py`)**: Textbook Blind RSA homomorphic multiplicative forgery `S(m1*m2)` vs. RFC 9474 RSABSSA randomized PSS encoding.
+- **C417 (`c417_aes_ocb2_minimal_block_forgery.py`)**: AES-OCB2 Inoue-Minematsu 1-block forgery (`p=1.0`) vs. OCB3 domain-separated tag.
+- **C418 (`c418_verifiable_delay_function_pietrzak_soundness_bug.py`)**: Pietrzak VDF unpinned midpoint & sign-flip forgery vs. canonical midpoint-bound Fiat-Shamir verification.
