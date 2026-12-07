@@ -246,6 +246,13 @@ CHALLENGES = [
     ("python3", "challenges/c237_tea_equivalent_keys_property.py"),
     ("python3", "challenges/c238_rot13_self_inverse_break.py"),
     ("python3", "challenges/c239_merkle_tree_odd_leaf_duplication.py"),
+    ("python3", "challenges/c240_rsa_wiener_small_d_512.py"),
+    ("python3", "challenges/c241_aes_ecb_known_block_dictionary.py"),
+    ("python3", "challenges/c242_ecdsa_low_r_grinding_distinguisher.py"),
+    ("python3", "challenges/c243_chacha20_counter_overlap_reuse.py"),
+    ("python3", "challenges/c244_pbkdf2_iter1_pin_crack.py"),
+    ("python3", "challenges/c245_polybius_square_break.py"),
+    ("python3", "challenges/c246_sha256_concat_field_confusion.py"),
 ]
 
 

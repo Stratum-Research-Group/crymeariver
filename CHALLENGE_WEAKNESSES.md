@@ -237,3 +237,10 @@
 - **`C237` (TEA Equivalent Keys):** Flipping bit 31 of `(k0, k1)` produces identical TEA ciphertexts for all inputs; use AES-128/256.
 - **`C238` (ROT13 Self-Inverse):** Keyless Caesar-13 obfuscation decrypts itself immediately; never use ROT13 for confidentiality.
 - **`C239` (Merkle Odd-Leaf Duplication, CVE-2012-2459):** Duplicating trailing odd nodes makes `[A, B, C]` and `[A, B, C, C]` share the same root; promote odd nodes and bind leaf count.
+- **`C240` (RSA Wiener Small-$d$ 512-bit):** Private exponents $d < \frac{1}{3}N^{1/4}$ are recovered via continued fractions; use standard $e = 65537$.
+- **`C241` (AES-ECB Known-Block Dictionary):** Fixed-vocabulary ECB tokens are decoded by a passive codebook; use randomized AEAD (`AES-GCM`).
+- **`C242` (ECDSA Low-$r$ Grinding Bias):** Grinding nonces for small $r$ creates a detectable bit-length bias; use unbiased RFC 6979 nonces.
+- **`C243` (ChaCha20 Counter Overlap):** Encrypting at `counter=0` and `counter=1` under the same nonce repeats keystream blocks; never reuse nonces across overlapping counter ranges.
+- **`C244` (PBKDF2 `iter=1` PIN Crack):** Single-iteration PBKDF2 allows instant offline brute force on low-entropy PINs; use high work factors (Argon2id / scrypt).
+- **`C245` (Polybius Square Encoding):** Deterministic 2-digit grid coordinates are trivially inverted without a key; use keyed modern encryption.
+- **`C246` (Flat-Concatenation Hash Ambiguity):** `SHA-256(a || b)` collides across shifted boundaries; always length-prefix or domain-separate variable-length fields.

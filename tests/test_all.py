@@ -786,3 +786,27 @@ def test_c233_to_c239_smoke():
     assert r238["recovered"] == 20 and r238["chacha_ctrl"] == 0
     r239 = c239.main()
     assert r239["collided"] == 20 and r239["safe_ctrl"] == 0
+
+
+def test_c240_to_c246_smoke():
+    import challenges.c240_rsa_wiener_small_d_512 as c240
+    import challenges.c241_aes_ecb_known_block_dictionary as c241
+    import challenges.c242_ecdsa_low_r_grinding_distinguisher as c242
+    import challenges.c243_chacha20_counter_overlap_reuse as c243
+    import challenges.c244_pbkdf2_iter1_pin_crack as c244
+    import challenges.c245_polybius_square_break as c245
+    import challenges.c246_sha256_concat_field_confusion as c246
+    r240 = c240.main()
+    assert r240["recovered"] == 20 and r240["std_ctrl"] == 0
+    r241 = c241.main()
+    assert r241["decoded"] == 20 and r241["gcm_ctrl"] == 0
+    r242 = c242.main()
+    assert r242["distinguished"] == 20 and r242["uniform_ctrl"] == 0
+    r243 = c243.main()
+    assert r243["recovered"] == 20 and r243["distinct_ctrl"] == 0
+    r244 = c244.main()
+    assert r244["cracked"] == 20 and r244["high_entropy_ctrl"] == 0
+    r245 = c245.main()
+    assert r245["recovered"] == 20 and r245["chacha_ctrl"] == 0
+    r246 = c246.main()
+    assert r246["collided"] == 20 and r246["prefixed_ctrl"] == 0

@@ -414,3 +414,14 @@
 - `C238` ROT13 self-inverse substitution automated recovery (`20/20`) vs ChaCha20 control (`0/20`)
 - `C239` Bitcoin Merkle tree odd-leaf duplication collision (CVE-2012-2459, `20/20`) vs RFC 6962 safe Merkle tree (`0/20`)
 - Regenerated `RESULTS.md` & `RESULTS.json` verbatim via `run_all.py --fast --json --summary` (260 rows, 0 FAIL)
+
+## [5.7.0] - 2026-12-07
+### Added (Active Cryptanalytic Attacks — `C240`–`C246`)
+- `C240` RSA Wiener continued-fraction recovery on 512-bit small-$d$ keys (`20/20`) vs standard $e=65537$ (`0/20`)
+- `C241` AES-ECB known-block dictionary attack on status tokens (`20/20`) vs AES-GCM control (`0/20`)
+- `C242` ECDSA low-$r$ signature grinding bias distinguisher (`20/20`) vs uniform-nonce control (`0/20`)
+- `C243` ChaCha20 overlapping block-counter keystream reuse (`20/20`) vs distinct-nonce control (`0/20`)
+- `C244` PBKDF2-HMAC-SHA256 `iter=1` low-entropy PIN crack (`20/20`) vs 128-bit secret control (`0/20`)
+- `C245` Polybius square coordinate substitution automated recovery (`20/20`) vs ChaCha20 control (`0/20`)
+- `C246` SHA-256 flat-concatenation multi-field hash ambiguity (`20/20`) vs length-prefixed control (`0/20`)
+- Regenerated `RESULTS.md` & `RESULTS.json` verbatim via `run_all.py --fast --json --summary` (267 rows, 0 FAIL)
