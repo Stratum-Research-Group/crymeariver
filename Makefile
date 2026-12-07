@@ -12,8 +12,9 @@ crypto_kernels: crypto_kernels.cpp
 libcrypto_kernels.so: crypto_kernels.cpp
 	$(CXX) $(CXXFLAGS) -shared -fPIC $< -o $@
 
-cuda: batch_modexp.cu
-	$(NVCC) -O3 $< -o batch_modexp
+cuda: batch_modexp.cu c29_cayley_tensor_qubit.cu
+	$(NVCC) -O3 batch_modexp.cu -o batch_modexp
+	$(NVCC) -O3 c29_cayley_tensor_qubit.cu -o c29_cayley_tensor_qubit
 
 test: all
 	./crypto_kernels

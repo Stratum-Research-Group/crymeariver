@@ -36,6 +36,7 @@ CHALLENGES = [
     ("python3", "challenges/c27_kocher_timing.py"),
     ("python3", "challenges/c28_ecdsa_lcg_nonces.py"),
     ("python3", "challenges/c29_cayley_tensor_qubit.py"),
+    ("python3", "challenges/c30_babai_cvp.py"),
 ]
 
 

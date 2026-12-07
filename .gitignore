@@ -9,6 +9,7 @@ nist_seed_bench
 nist_seed_bench_gpu
 crymeariver_turbo_challenges
 crymeariver_turbo_sha1
+c29_cayley_tensor_qubit
 data/
 *.h5
 *.zip

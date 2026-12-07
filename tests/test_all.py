@@ -135,3 +135,8 @@ def test_c25_space_probes():
 def test_c29_cayley_tensor_qubit():
     import challenges.c29_cayley_tensor_qubit as c29
     c29.main()
+
+
+def test_c30_babai_cvp():
+    import challenges.c30_babai_cvp as c30
+    c30.main()

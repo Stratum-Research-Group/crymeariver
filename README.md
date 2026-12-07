@@ -158,7 +158,8 @@ python3 challenges/run_all.py
 | `C26` | `c26_boneh_durfee.sage` | Boneh-Durfee small-$d$ ($d < N^{0.292}$) via Herrmann-May LLL + resultant ($\delta=0.27$, SageMath) |
 | `C27` | `c27_kocher_timing.py` | Kocher differential timing attack on variable-time modexp + constant-time `libcrypto_kernels.so` control |
 | `C28` | `c28_ecdsa_lcg_nonces.py` | ECDSA P-256 key recovery from 3 LCG-linked nonces via `fpylll` LLL + CSPRNG control (`0/10`) |
-| `C29` | `c29_cayley_tensor_qubit.py` | Cayley-unitary $16\times 16$ tensor-cell qubit sim (OOM guard, E8/Leech, Q8.8 drift, symplectic, CUDA/NumPy) |
+| `C29` | `c29_cayley_tensor_qubit.py` | Cayley-unitary $16\times 16$ tensor-cell qubit sim (OOM guard, E8/Leech, Q8.8 drift, symplectic, 64q Clifford, CUDA/NumPy) |
+| `C30` | `c30_babai_cvp.py` | Babai's Nearest Plane CVP + LLL orthogonality defect (`20/20`) + large-noise control (`0/20`) |
 
 ---
 
