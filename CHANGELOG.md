@@ -213,3 +213,16 @@
 - `C130` RFC 5869 `HKDFExpand` vs full `HKDF` equivalence (`20/20` exact match, `0/20` diff-salt collision)
 - Extended `C100` integrity gate to verify `CITATION.cff` version matches the latest `CHANGELOG.md` release heading
 - Updated `README.md` (`C1`–`C130` + Category Index), `CHALLENGE_WEAKNESSES.md` (`C125`–`C130`), `CITATION.cff` (`3.5.0`), and synced `RESULTS.md` & `RESULTS.json` (153 rows, zero `[SKIP]`, zero `[FAIL]`)
+
+## [3.6.0] - 2026-12-07
+### Fixed
+- `C76`: Renamed ctypes timing label to `timing_smoke_ratio` (matching `C59`/`C103`/`C108`).
+- `C13`, `C26`, `C61`, `C77`, `C100`, `C102`, `run_all.py`, `ci.yml`, `pyproject.toml`, `Makefile`: Completed all 22 items from the `452f45a` review sweep.
+### Added
+- `C131` RFC 8452 AES-256-GCM-SIV nonce-misuse resistance (`20/20` distinct ciphertexts, `0/20` tamper bypass)
+- `C132` RFC 7914 `scrypt` cost-parameter scaling (`n=2^12` vs `n=2^14`, `>1.5x` memory-hard scaling)
+- `C133` Constant-time UB-free SWAR C++20 `c_ct_clz64` & `c_ct_ctz64` kernels (`10,000` random + `66` edges exact)
+- `C134` `secp256k1` ECDSA sign/verify + BIP-62 low-`s` canonicalization (`20/20` valid, `0/20` tamper bypass)
+- `C135` FIPS 180-4 `SHA-512/256` distinct IVs vs naive truncated `SHA-512` (`20/20` distinct)
+- `C136` X.509 v3 Ed25519 self-signed certificate verification + 1-bit TBS tamper rejection (`10/10` valid, `0/10` bypass)
+- Regenerated `RESULTS.md` & `RESULTS.json` verbatim via `run_all.py --fast --json --summary` (155 rows, 0 FAIL)

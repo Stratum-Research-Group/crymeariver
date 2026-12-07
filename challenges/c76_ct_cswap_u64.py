@@ -49,7 +49,7 @@ def main():
     ratio = sorted(ratios)[len(ratios) // 2]
     assert 0.25 < ratio < 4.0, f"CT cswap ratio out of bounds: {ratio:.2f}x"
     ms = (time.perf_counter() - t0) * 1000
-    print(f"C76 Constant-Time C++20 cswap: {trials}/{trials} exact, cond0_vs_cond1_ratio={ratio:.2f}x PASS ({ms:.1f} ms)")
+    print(f"C76 Constant-Time C++20 cswap: {trials}/{trials} exact, timing_smoke_ratio={ratio:.2f}x PASS ({ms:.1f} ms)")
 
 
 if __name__ == "__main__":

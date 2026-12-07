@@ -405,3 +405,24 @@ def test_c125_to_c130_smoke():
     c128.main()
     c129.main()
     c130.main()
+
+
+def test_c131_to_c136_smoke():
+    import challenges.c131_aes_gcmsiv_nonce_misuse as c131
+    import challenges.c132_scrypt_cost_scaling as c132
+    import challenges.c133_ct_clz_ctz64 as c133
+    import challenges.c134_ecdsa_secp256k1_low_s as c134
+    import challenges.c135_sha512_256_distinct_iv as c135
+    import challenges.c136_x509_ed25519_cert_verify as c136
+    r131 = c131.main()
+    assert r131["distinct_cts"] == 20 and r131["tamper_bypass"] == 0
+    r132 = c132.main()
+    assert r132["ratio"] > 1.5
+    r133 = c133.main()
+    assert r133["rand_ok"] == 10000 and r133["edge_ok"] == 66
+    r134 = c134.main()
+    assert r134["valid_ok"] == 20 and r134["tamper_bypass"] == 0 and r134["low_s_ok"] == 20
+    r135 = c135.main()
+    assert r135["distinct"] == 20
+    r136 = c136.main()
+    assert r136["valid_ok"] == 10 and r136["tamper_bypass"] == 0

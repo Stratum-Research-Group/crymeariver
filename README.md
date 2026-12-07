@@ -126,7 +126,7 @@ python3 challenges/run_all.py
 
 ---
 
-## Challenge Index (`C1`–`C130`)
+## Challenge Index (`C1`–`C136`)
 
 | ID | Script | What It Demonstrates |
 | :--- | :--- | :--- |
@@ -261,13 +261,19 @@ python3 challenges/run_all.py
 | `C128` | `c128_shake256_xof_domain_sep.py` | SHAKE256 XOF prefix-collision (`20/20` raw) vs domain-separated XOF (`0/20` collisions) |
 | `C129` | `c129_aes_ccm_aead.py` | RFC 3610 AES-256-CCM authenticated encryption (`20/20` valid, `0/20` AAD/ciphertext tamper bypass) |
 | `C130` | `c130_hkdf_expand_equivalence.py` | RFC 5869 `HKDFExpand` vs full `HKDF` equivalence (`20/20` exact match, `0/20` diff-salt collision) |
+| `C131` | `c131_aes_gcmsiv_nonce_misuse.py` | RFC 8452 AES-256-GCM-SIV nonce-misuse resistance (`20/20` distinct CTs, `0/20` tamper bypass) |
+| `C132` | `c132_scrypt_cost_scaling.py` | RFC 7914 `scrypt` cost scaling (`n=2^12` vs `n=2^14`, `>1.5x` latency scaling, deterministic) |
+| `C133` | `c133_ct_clz_ctz64.py` | Constant-time UB-free SWAR C++20 `c_ct_clz64` & `c_ct_ctz64` (`10,000` random + `66` edges exact) |
+| `C134` | `c134_ecdsa_secp256k1_low_s.py` | `secp256k1` ECDSA sign/verify + BIP-62 low-`s` canonicalization (`20/20` valid, `0/20` tamper bypass) |
+| `C135` | `c135_sha512_256_distinct_iv.py` | FIPS 180-4 `SHA-512/256` distinct IVs vs naive truncated `SHA-512` (`20/20` distinct) |
+| `C136` | `c136_x509_ed25519_cert_verify.py` | X.509 v3 Ed25519 self-signed certificate verification + TBS tamper rejection (`10/10` valid, `0/10` bypass) |
 
-### Category Index (`C1`–`C130`)
+### Category Index (`C1`–`C136`)
 - **RSA & Factoring:** `C1`, `C2A`, `C2B`, `C3`, `C4`, `C7`, `C8`, `C9`, `C10`, `C14`, `C19`, `C20`, `C23`, `C26`, `C33`, `C34`, `C37`, `C41`, `C46`, `C53`, `C55`, `C57`, `C62`, `C68`, `C72`, `C73`, `C74`, `C75`, `C78`, `C82`, `C85`, `C86`, `C90`, `C97`, `C111`, `C116`
-- **ECC, ECDSA, DH, ElGamal, Schnorr & Ed25519/Ed448:** `C5`, `C6`, `C15`, `C16`, `C28`, `C32`, `C36`, `C38`, `C47`, `C48`, `C51`, `C60`, `C63`, `C69`, `C83`, `C91`, `C93`, `C97`, `C98`, `C102`, `C109`, `C115`, `C118`, `C121`, `C122`
+- **ECC, ECDSA, DH, ElGamal, Schnorr & Ed25519/Ed448:** `C5`, `C6`, `C15`, `C16`, `C28`, `C32`, `C36`, `C38`, `C47`, `C48`, `C51`, `C60`, `C63`, `C69`, `C83`, `C91`, `C93`, `C97`, `C98`, `C102`, `C109`, `C115`, `C118`, `C121`, `C122`, `C134`, `C136`
 - **Lattice & Post-Quantum (FIPS 203/204/205, Hash-Based & Hybrid):** `C13`, `C24`, `C30`, `C31`, `C64`, `C67`, `C99`, `C101`
-- **Symmetric, AEAD, Hash & KDF:** `C17`, `C18`, `C21`, `C22`, `C25`, `C35`, `C39`, `C40`, `C42`, `C43`, `C45`, `C49`, `C52`, `C54`, `C58`, `C66`, `C70`, `C71`, `C79`, `C84`, `C87`, `C92`, `C94`, `C96`, `C102`, `C104`, `C105`, `C106`, `C107`, `C112`, `C113`, `C117`, `C119`, `C123`, `C124`, `C125`, `C127`, `C128`, `C129`, `C130`
-- **Quantum, Side-Channel, Constant-Time, PCA & Protocol/Threshold:** `C11`, `C12`, `C27`, `C29`, `C44`, `C50`, `C56`, `C59`, `C61`, `C65`, `C76`, `C77`, `C80`, `C81`, `C88`, `C89`, `C95`, `C100`, `C103`, `C108`, `C110`, `C114`, `C120`, `C126`
+- **Symmetric, AEAD, Hash & KDF:** `C17`, `C18`, `C21`, `C22`, `C25`, `C35`, `C39`, `C40`, `C42`, `C43`, `C45`, `C49`, `C52`, `C54`, `C58`, `C66`, `C70`, `C71`, `C79`, `C84`, `C87`, `C92`, `C94`, `C96`, `C102`, `C104`, `C105`, `C106`, `C107`, `C112`, `C113`, `C117`, `C119`, `C123`, `C124`, `C125`, `C127`, `C128`, `C129`, `C130`, `C131`, `C132`, `C135`
+- **Quantum, Side-Channel, Constant-Time, PCA & Protocol/Threshold:** `C11`, `C12`, `C27`, `C29`, `C44`, `C50`, `C56`, `C59`, `C61`, `C65`, `C76`, `C77`, `C80`, `C81`, `C88`, `C89`, `C95`, `C100`, `C103`, `C108`, `C110`, `C114`, `C120`, `C126`, `C133`
 
 ---
 

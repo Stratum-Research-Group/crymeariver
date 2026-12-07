@@ -128,3 +128,9 @@
 - **`C128` (SHAKE256 XOF Prefix Collisions):** Unseparated XOF outputs of different lengths share prefixes; include distinct domain labels.
 - **`C129` (AES-256-CCM AEAD):** RFC 3610 CCM authenticates both AAD and ciphertext, rejecting 1-bit tampering.
 - **`C130` (HKDFExpand Equivalence):** Verifies `HKDF(salt, info)(IKM) == HKDFExpand(info)(HMAC(salt, IKM))` and salt independence.
+- **`C131` (AES-256-GCM-SIV):** RFC 8452 nonce-misuse-resistant AEAD prevents keystream XOR leakage under reused nonces.
+- **`C132` (Scrypt Cost Scaling):** Verifies RFC 7914 `n=2^12` vs `n=2^14` memory-hard cost scaling and deterministic output.
+- **`C133` (Constant-Time SWAR CLZ/CTZ):** Branchless UB-free 64-bit `c_ct_clz64` and `c_ct_ctz64` kernels (returning `64` for `0`).
+- **`C134` (secp256k1 ECDSA Low-S):** Enforces canonical low-`s` normalization (`s <= n // 2`) and rejects 1-bit message tampering.
+- **`C135` (SHA-512/256 Distinct IVs):** FIPS 180-4 distinct IVs ensure `SHA-512/256(m) != SHA-512(m)[:32]`.
+- **`C136` (X.509 v3 Ed25519 Cert Verification):** Verifies self-signed Ed25519 certificates and rejects 1-bit TBS tampering.

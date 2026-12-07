@@ -1,0 +1,39 @@
+#!/usr/bin/env python3
+"""
+C132: RFC 7914 Scrypt Cost-Parameter Scaling (n=2^12 vs n=2^14)
+===============================================================
+Verifies deterministic `hashlib.scrypt` derivation and compares latency between
+a lower cost (`n=2^12`) and a 4x higher memory-hard cost (`n=2^14`).
+"""
+import hashlib
+import os
+import time
+
+
+def main():
+    pw = b"crymeariver-scrypt-pw"
+    salt = os.urandom(16)
+
+    t0 = time.perf_counter()
+    dk_low = hashlib.scrypt(pw, salt=salt, n=1 << 12, r=8, p=1, dklen=32)
+    ms_low = (time.perf_counter() - t0) * 1000.0
+
+    t1 = time.perf_counter()
+    dk_high = hashlib.scrypt(pw, salt=salt, n=1 << 14, r=8, p=1, dklen=32)
+    ms_high = (time.perf_counter() - t1) * 1000.0
+
+    dk_high2 = hashlib.scrypt(pw, salt=salt, n=1 << 14, r=8, p=1, dklen=32)
+    assert dk_high == dk_high2
+    assert dk_low != dk_high
+
+    ratio = ms_high / max(ms_low, 0.01)
+    print(
+        f"c132_scrypt_cost_scaling: n4096={ms_low:.1f}ms, n16384={ms_high:.1f}ms "
+        f"(ratio={ratio:.2f}x), deterministic=1/1"
+    )
+    assert ratio > 1.5
+    return {"ms_low": ms_low, "ms_high": ms_high, "ratio": ratio}
+
+
+if __name__ == "__main__":
+    main()

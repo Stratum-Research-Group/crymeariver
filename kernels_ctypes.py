@@ -95,6 +95,12 @@ _lib.c_ct_bswap64.restype = ctypes.c_uint64
 _lib.c_ct_popcount64.argtypes = [ctypes.c_uint64]
 _lib.c_ct_popcount64.restype = ctypes.c_uint64
 
+_lib.c_ct_clz64.argtypes = [ctypes.c_uint64]
+_lib.c_ct_clz64.restype = ctypes.c_uint64
+
+_lib.c_ct_ctz64.argtypes = [ctypes.c_uint64]
+_lib.c_ct_ctz64.restype = ctypes.c_uint64
+
 _lib.c_bench_memcmp_ct.argtypes = [ctypes.c_char_p, ctypes.c_char_p, ctypes.c_int, ctypes.c_int]
 _lib.c_bench_memcmp_ct.restype = ctypes.c_int64
 
@@ -224,6 +230,14 @@ def ct_bswap64(x: int) -> int:
 
 def ct_popcount64(x: int) -> int:
     return _lib.c_ct_popcount64(x)
+
+
+def ct_clz64(x: int) -> int:
+    return _lib.c_ct_clz64(x)
+
+
+def ct_ctz64(x: int) -> int:
+    return _lib.c_ct_ctz64(x)
 
 
 def bench_memcmp_ct(a: bytes, b: bytes, iters: int = 200000) -> int:

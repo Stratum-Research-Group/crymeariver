@@ -408,6 +408,20 @@ uint64_t c_ct_popcount64(uint64_t x) {
     x = (x + (x >> 4)) & 0x0F0F0F0F0F0F0F0FULL;
     return (x * 0x0101010101010101ULL) >> 56;
 }
+uint64_t c_ct_clz64(uint64_t x) {
+    // Propagate highest set bit down, then count unset bits via SWAR popcount
+    x |= x >> 1;
+    x |= x >> 2;
+    x |= x >> 4;
+    x |= x >> 8;
+    x |= x >> 16;
+    x |= x >> 32;
+    return c_ct_popcount64(~x);
+}
+uint64_t c_ct_ctz64(uint64_t x) {
+    // Isolate trailing zeros as 1s: (~x) & (x - 1) has all 1s below lowest set bit (all 1s if x==0)
+    return c_ct_popcount64((~x) & (x - 1ULL));
+}
 int64_t c_bench_memcmp_ct(const uint8_t* a, const uint8_t* b, int n, int iters) {
     volatile int sink = 0;
     auto t0 = std::chrono::steady_clock::now();

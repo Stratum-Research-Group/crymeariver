@@ -137,6 +137,12 @@ CHALLENGES = [
     ("python3", "challenges/c128_shake256_xof_domain_sep.py"),
     ("python3", "challenges/c129_aes_ccm_aead.py"),
     ("python3", "challenges/c130_hkdf_expand_equivalence.py"),
+    ("python3", "challenges/c131_aes_gcmsiv_nonce_misuse.py"),
+    ("python3", "challenges/c132_scrypt_cost_scaling.py"),
+    ("python3", "challenges/c133_ct_clz_ctz64.py"),
+    ("python3", "challenges/c134_ecdsa_secp256k1_low_s.py"),
+    ("python3", "challenges/c135_sha512_256_distinct_iv.py"),
+    ("python3", "challenges/c136_x509_ed25519_cert_verify.py"),
 ]
 
 
