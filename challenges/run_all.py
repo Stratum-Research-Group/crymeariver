@@ -43,6 +43,10 @@ CHALLENGES = [
     ("python3", "challenges/c34_rsa_lsb_oracle.py"),
     ("python3", "challenges/c35_cbc_bitflip.py"),
     ("python3", "challenges/c36_ecdsa_malleability.py"),
+    ("python3", "challenges/c37_hastad_e5.py"),
+    ("python3", "challenges/c38_dh_small_subgroup.py"),
+    ("python3", "challenges/c39_aes_ctr_nonce_reuse.py"),
+    ("python3", "challenges/c40_weak_kdf_vs_pbkdf2.py"),
 ]
 
 

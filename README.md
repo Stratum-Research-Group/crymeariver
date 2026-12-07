@@ -10,6 +10,7 @@
 [![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB.svg)](https://www.python.org/)
 [![C++20](https://img.shields.io/badge/C%2B%2B-20%20%7C%20OpenMP-00599C.svg)](CRYPTO_KERNELS.md)
 [![CUDA](https://img.shields.io/badge/CUDA-sm__120-76B900.svg)](https://developer.nvidia.com/cuda-toolkit)
+[![Release](https://img.shields.io/github/v/release/Stratum-Research-Group/crymeariver?color=blue)](https://github.com/Stratum-Research-Group/crymeariver/releases)
 [![Organization](https://img.shields.io/badge/Owner-Stratum%20Research%20Group-black.svg)](https://github.com/Stratum-Research-Group/crymeariver)
 
 **Crymeariver** (*Cry Me a River*) is an open-source cryptographic research, attack-reproduction, and hardening workbench created by **Nicholas Charles Mynhardt** (**Stratum Research Group**). It pairs reproducible implementations of classical, lattice, side-channel, and protocol-level cryptographic failures with bare-metal C++20/OpenMP and CUDA execution kernels, alongside verified mitigations and post-quantum (FIPS 203/204/205) reference checks.
@@ -166,6 +167,10 @@ python3 challenges/run_all.py
 | `C34` | `c34_rsa_lsb_oracle.py` | RSA 1024-bit LSB/parity oracle binary search (`5/5`) + RSA-OAEP negative control (`0/5`) |
 | `C35` | `c35_cbc_bitflip.py` | AES-CBC IV bit-flipping malleability (`20/20`) + AES-GCM authenticated control (`0/20`) |
 | `C36` | `c36_ecdsa_malleability.py` | ECDSA P-256 signature malleability ($s \to n - s$, `20/20`) + BIP-62 low-$s$ canonicalization control (`0/20`) |
+| `C37` | `c37_hastad_e5.py` | Hastad broadcast attack ($e=5$, 1024-bit RSA, `20/20`) + RSA-OAEP negative control (`0/20`) |
+| `C38` | `c38_dh_small_subgroup.py` | Diffie-Hellman small-subgroup confinement (`20/20`) + safe-order check control (`0/20`) |
+| `C39` | `c39_aes_ctr_nonce_reuse.py` | AES-CTR nonce-reuse keystream recovery (`50/50`) + unique-nonce control (`0/50`) |
+| `C40` | `c40_weak_kdf_vs_pbkdf2.py` | Unsalted SHA-256 PIN crack vs PBKDF2-HMAC-SHA256 (100k iterations) stretch control |
 
 ---
 

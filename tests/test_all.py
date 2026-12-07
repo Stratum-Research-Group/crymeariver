@@ -159,3 +159,14 @@ def test_c34_to_c36_smoke():
     c34.main()
     c35.main()
     c36.main()
+
+
+def test_c37_to_c40_smoke():
+    import challenges.c37_hastad_e5 as c37
+    import challenges.c38_dh_small_subgroup as c38
+    import challenges.c39_aes_ctr_nonce_reuse as c39
+    import challenges.c40_weak_kdf_vs_pbkdf2 as c40
+    c37.main()
+    c38.main()
+    c39.main()
+    c40.main()

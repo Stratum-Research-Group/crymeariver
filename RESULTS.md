@@ -63,3 +63,7 @@ Generated automatically by `challenges/run_all.py`.
 | `challenges/c34_rsa_lsb_oracle.py` | `[PASS] C34 RSA LSB Parity Oracle (1024-bit): 5/5 recovered, oaep_ctrl=0/5 (13368.6 ms)` |
 | `challenges/c35_cbc_bitflip.py` | `[PASS] C35 AES-CBC Bit-Flipping: 20/20 forged, aesgcm_ctrl=0/20 (0.7 ms)` |
 | `challenges/c36_ecdsa_malleability.py` | `[PASS] C36 ECDSA Malleability (P-256): 20/20 malleated-valid, low_s_ctrl=0/20 (15.6 ms)` |
+| `challenges/c37_hastad_e5.py` | `[PASS] C37 Hastad Broadcast (e=5, 1024-bit): 20/20 recovered, oaep_ctrl=0/20 (274.6 ms)` |
+| `challenges/c38_dh_small_subgroup.py` | `[PASS] C38 DH Small-Subgroup Confinement: 20/20 recovered, safe_order_ctrl=0/20 (0.8 ms)` |
+| `challenges/c39_aes_ctr_nonce_reuse.py` | `[PASS] C39 AES-CTR Nonce-Reuse: 50/50 recovered, unique_nonce_ctrl=0/50 (1.2 ms)` |
+| `challenges/c40_weak_kdf_vs_pbkdf2.py` | `[PASS] C40 Weak KDF vs PBKDF2: SHA-256 10k crack=0.7 ms, PBKDF2(100k) 1-guess=10.0 ms (est 10k=100s) PASS (10.8 ms)` |
