@@ -603,3 +603,21 @@ def test_c182_to_c187_smoke():
     assert r186["forged"] == 20 and r186["hmac_ctrl"] == 0
     r187 = c187.main()
     assert r187["recovered"] == 20 and r187["chacha_ctrl"] == 0
+
+
+def test_c188_to_c192_smoke():
+    import challenges.c188_rsa_crt_dp_dq_mismatch as c188
+    import challenges.c189_ecb_block_reordering as c189
+    import challenges.c190_dsa_nonce_reuse_recovery as c190
+    import challenges.c191_hmac_equivalent_keys as c191
+    import challenges.c192_columnar_transposition_break as c192
+    r188 = c188.main()
+    assert r188["factored"] == 20 and r188["guarded_ctrl"] == 0
+    r189 = c189.main()
+    assert r189["ecb_forged"] == 20 and r189["gcm_ctrl"] == 0
+    r190 = c190.main()
+    assert r190["recovered"] == 20 and r190["distinct_ctrl"] == 0
+    r191 = c191.main()
+    assert r191["equiv_collided"] == 20 and r191["fixed32_ctrl"] == 0
+    r192 = c192.main()
+    assert r192["recovered"] == 20 and r192["chacha_ctrl"] == 0

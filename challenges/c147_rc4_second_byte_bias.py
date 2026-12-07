@@ -35,7 +35,7 @@ def rc4_second_byte(key: bytes) -> int:
 
 def main():
     trials = 5
-    samples = 12000
+    samples = 20000
     rc4_recovered = 0
     chacha_recovered = 0
 

@@ -194,6 +194,11 @@ CHALLENGES = [
     ("python3", "challenges/c185_dh_unauthenticated_mitm.py"),
     ("python3", "challenges/c186_cbcmac_length_extension.py"),
     ("python3", "challenges/c187_vigenere_ic_break.py"),
+    ("python3", "challenges/c188_rsa_crt_dp_dq_mismatch.py"),
+    ("python3", "challenges/c189_ecb_block_reordering.py"),
+    ("python3", "challenges/c190_dsa_nonce_reuse_recovery.py"),
+    ("python3", "challenges/c191_hmac_equivalent_keys.py"),
+    ("python3", "challenges/c192_columnar_transposition_break.py"),
 ]
 
 

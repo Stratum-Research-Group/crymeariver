@@ -319,3 +319,15 @@
 - `C186` CBC-MAC variable-length message-extension forgery (`20/20` forged) vs HMAC-SHA256 control (`0/20`)
 - `C187` Vigenère cipher Index-of-Coincidence & chi-squared automated break (`20/20` recovered) vs ChaCha20 control (`0/20`)
 - Regenerated `RESULTS.md` & `RESULTS.json` verbatim via `run_all.py --fast --json --summary` (206 rows, 0 FAIL)
+
+## [4.6.0] - 2026-12-07
+### Fixed
+- **CI (`.github/workflows/ci.yml`):** Replaced `leanprover/lean-action@v1` with direct `elan` installation for standalone `.lean` files and added `--user root` to the SageMath container job.
+- **Negative-Control Coverage (`C2B`, `C3`, `C4`, `C5`, `C7`, `C10`, `C11`, `C12`, `C27`, `C43`):** Implemented implicit-rejection control in `C10`, asserted previously print-only controls (`C4`, `C5`, `C7`, `C11`), added asserted controls to `C2B`/`C3`/`C12`, tightened `C27`/`C43` CT timing bands to `(0.5, 2.0)`, and hardened `C147` to `20,000` samples.
+### Added (Active Cryptanalytic Attacks — `C188`–`C192`)
+- `C188` RSA-CRT `dp`/`dq` fault-injection key recovery (`20/20` factored) vs post-sign verification control (`0/20`)
+- `C189` AES-ECB ciphertext block-reordering forgery (`20/20` forged) vs AES-GCM control (`0/20`)
+- `C190` Classic DSA ($\mathbb{Z}_p^*$) nonce-reuse private key recovery (`20/20` recovered) vs distinct-nonce control (`0/20`)
+- `C191` HMAC-SHA256 equivalent-key collisions ($|K| > 64\text{ B}$ and zero-pad, `20/20` collided) vs fixed-32B key control (`0/20`)
+- `C192` Columnar transposition cipher automated crib-assisted break (`20/20` recovered) vs ChaCha20 control (`0/20`)
+- Regenerated `RESULTS.md` & `RESULTS.json` verbatim via `run_all.py --fast --json --summary` (213 rows, 0 FAIL)

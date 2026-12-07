@@ -185,3 +185,8 @@
 - **`C185` (Unauthenticated DH MITM):** Unauthenticated X25519/DH allows transparent active key substitution; authenticate ephemeral keys with Ed25519/TLS certificates.
 - **`C186` (CBC-MAC Length Extension):** Raw CBC-MAC over variable-length messages allows $M_1 \parallel (M_2 \oplus T_1)$ forgery; use CMAC, length-prefixing, or HMAC.
 - **`C187` (Vigenère IC & Chi-Squared Break):** Periodic polyalphabetic shifts leak key length via Index of Coincidence and key bytes via chi-squared analysis; use modern stream/AEAD ciphers.
+- **`C188` (RSA-CRT `dp`/`dq` Fault Recovery):** A single-bit fault in `dq` leaks a prime factor via $\gcd(s - s', N)$; verify $s^e \equiv m \pmod N$ before releasing CRT signatures.
+- **`C189` (AES-ECB Block Reordering):** Independent 16-byte ECB blocks can be freely swapped/replayed without the key; use AEAD (`AES-GCM` / `ChaCha20-Poly1305`).
+- **`C190` (Classic DSA Nonce Reuse):** Reusing $k$ in finite-field DSA leaks $k$ and private key $x$ algebraically; use RFC 6979 deterministic nonces or Ed25519.
+- **`C191` (HMAC Equivalent Keys):** Keys longer than the hash block size or differing only in trailing zero bytes normalize to identical HMAC keys; use fixed-length 32-byte keys.
+- **`C192` (Columnar Transposition Crib Break):** Fixed-width column permutations are broken rapidly via crib-assisted permutation search; use modern authenticated encryption.
