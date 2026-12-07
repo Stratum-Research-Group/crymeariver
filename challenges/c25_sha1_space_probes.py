@@ -37,17 +37,28 @@ def measure_diff(hash_fn, trials: int = 200) -> float:
 
 
 def grover_10bit_sim(target_bits: int = 0b1010110011, iters: int | None = None) -> tuple[int, int, float]:
-    """Exact statevector Grover simulation on N = 1024 states."""
+    """Exact statevector Grover simulation on N = 1024 states (CUDA if available, else NumPy)."""
+    import numpy as np
     N = 1024
-    amp = [1.0 / math.sqrt(N)] * N
     if iters is None:
         iters = int(round((math.pi / 4.0) * math.sqrt(N)))
+    try:
+        import torch
+        if torch.cuda.is_available():
+            amp = torch.full((N,), 1.0 / math.sqrt(N), dtype=torch.float64, device="cuda")
+            for _ in range(iters):
+                amp[target_bits] = -amp[target_bits]
+                amp = 2.0 * amp.mean() - amp
+            best = int(torch.argmax(amp * amp).item())
+            return best, iters, float((amp[target_bits] ** 2).item())
+    except ImportError:
+        pass
+    amp = np.full(N, 1.0 / math.sqrt(N), dtype=np.float64)
     for _ in range(iters):
         amp[target_bits] = -amp[target_bits]
-        mean = sum(amp) / N
-        amp = [2.0 * mean - a for a in amp]
-    best = max(range(N), key=lambda i: amp[i] * amp[i])
-    return best, iters, amp[target_bits] ** 2
+        amp = 2.0 * np.mean(amp) - amp
+    best = int(np.argmax(amp * amp))
+    return best, iters, float(amp[target_bits] ** 2)
 
 
 def anf_degree(truth_table: list[int], n_vars: int) -> int:
