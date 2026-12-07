@@ -294,3 +294,12 @@
 - **C288 (`c288_uov_oil_subspace_linearization.py`)**: Multivariate Quadratic (UOV) oil-subspace zero-form linearization vs. non-oil full-space vectors (`10/10` vs `0/10`).
 - **C289 (`c289_mceliece_prange_isd.py`)**: Code-based cryptography (McEliece) Prange Information-Set Decoding over $\mathbb{F}_2$ vs. high-weight error control (`5/5` vs `0/5`).
 - **C290 (`c290_ecvrf_cofactor_uniqueness.py`)**: ECVRF non-unique output grinding via cofactor torsion vs. RFC 9381 prime-order subgroup uniqueness check (`20/20` vs `0/20`).
+
+- **C291 (`c291_poseidon_mimc_interpolation.py`)**: Poseidon / MiMC 2-round algebraic low-degree Lagrange interpolation attack vs. 8-round MiMC (`5/5` vs `0/5`).
+- **C292 (`c292_falcon_gaussian_skew_recovery.py`)**: Falcon / NTRU discrete-Gaussian sampler skewness side-channel key recovery vs. unbiased simulated transcript (`10/10` vs `0/10`).
+- **C293 (`c293_oprf_missing_dleq_tagging.py`)**: OPRF / PrivacyPass missing Chaum-Pedersen DLEQ proof key-mismatch tagging vs. DLEQ verification (`20/20` vs `0/20`).
+- **C294 (`c294_crime_breach_compression_oracle.py`)**: CRIME / BREACH `zlib` compression-length side-channel token recovery vs. uncompressed encryption (`10/10` vs `0/10`).
+- **C295 (`c295_paillier_evoting_ballot_stuffing.py`)**: Homomorphic Paillier e-voting ballot-stuffing via missing `0/1` validity ZK proof (`20/20` vs `0/20`).
+- **C296 (`c296_nonce_birthday_collision_bound.py`)**: Random 24-bit nonce birthday collision bound vs. 192-bit XChaCha20 extended nonces (`10/10` vs `0/10`).
+- **C297 (`c297_batch_verify_rogue_cancellation.py`)**: Schnorr / EdDSA unweighted batch-verification rogue cancellation vs. random per-signature weights (`20/20` vs `0/20`).
+- **C298 (`c298_blind_rsa_factor_reuse_link.py`)**: Blind-RSA (RFC 9474) unlinkability break on blinding-factor reuse vs. fresh CSPRNG blinding factors (`20/20` vs `0/20`).

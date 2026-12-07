@@ -495,3 +495,15 @@
 - Added `C288` (`c288_uov_oil_subspace_linearization.py`): Multivariate Quadratic (UOV) oil-subspace linearization.
 - Added `C289` (`c289_mceliece_prange_isd.py`): Code-based cryptography (McEliece) Prange Information-Set Decoding over $\mathbb{F}_2$.
 - Added `C290` (`c290_ecvrf_cofactor_uniqueness.py`): ECVRF non-unique output grinding via cofactor torsion vs. RFC 9381 uniqueness.
+
+
+## [6.6.0] - 2026-12-07
+### Algebraic ZK-Hash, PrivacyPass/OPRF, CRIME/BREACH & Blind-RSA Cryptanalysis (`C291`–`C298`)
+- Added `C291` (`c291_poseidon_mimc_interpolation.py`): Poseidon / MiMC 2-round algebraic low-degree interpolation attack.
+- Added `C292` (`c292_falcon_gaussian_skew_recovery.py`): Falcon / NTRU discrete-Gaussian sampler skewness key recovery.
+- Added `C293` (`c293_oprf_missing_dleq_tagging.py`): OPRF / PrivacyPass missing DLEQ proof key-mismatch tagging.
+- Added `C294` (`c294_crime_breach_compression_oracle.py`): CRIME / BREACH compression-length side-channel oracle.
+- Added `C295` (`c295_paillier_evoting_ballot_stuffing.py`): Homomorphic Paillier e-voting ballot-stuffing vs. `0/1` ZK proof.
+- Added `C296` (`c296_nonce_birthday_collision_bound.py`): Random nonce birthday collision bound vs. 192-bit XChaCha20 nonces.
+- Added `C297` (`c297_batch_verify_rogue_cancellation.py`): Schnorr / EdDSA unweighted batch-verification rogue cancellation.
+- Added `C298` (`c298_blind_rsa_factor_reuse_link.py`): Blind-RSA (RFC 9474) unlinkability break on blinding-factor reuse.
