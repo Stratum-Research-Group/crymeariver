@@ -258,3 +258,12 @@
 - **C256 (`c256_roca_primorial_factoring.py`)**: ROCA (CVE-2017-15361) primorial-structured RSA prime factoring vs. standard random RSA primes (`5/5` vs `0/5`).
 - **C257 (`c257_bls_rogue_key_aggregate_forgery.py`)**: BLS aggregate signature rogue-key forgery vs. Proof-of-Possession (PoP) (`20/20` vs `0/20`).
 - **C258 (`c258_noisy_robot_bleichenbacher_oracle.py`)**: Noise-resilient Bleichenbacher / ROBOT oracle (5% bit-flip noise defeated via majority-vote + exact `Fraction` interval narrowing) vs. RSA-OAEP implicit rejection (`5/5` vs `0/5`).
+
+- **C259 (`c259_smart_anomalous_ecdlp.py`)**: Smart's linear-time $p$-adic lifting attack on anomalous elliptic curves (`#E(F_p) = p`) vs. non-anomalous curve (`5/5` vs `0/5`).
+- **C260 (`c260_mov_supersingular_ecdlp.py`)**: MOV low-embedding-degree (`k = 2`) supersingular ECDLP reduction vs. high-embedding-degree secp256k1 (`5/5` vs `0/5`).
+- **C261 (`c261_mldsa_nonce_reuse_recovery.py`)**: Dilithium / ML-DSA (`q = 8380417`) masking-nonce reuse secret-key recovery vs. fresh masking vectors (`10/10` vs `0/10`).
+- **C262 (`c262_rfc6979_glitch_fault.py`)**: RFC 6979 deterministic nonce glitch fault injection vs. hedged signing (`20/20` vs `0/20`).
+- **C263 (`c263_lucky13_mte_block_oracle.py`)**: TLS 1.2 Lucky13 MAC-then-Encrypt 55-byte SHA-256 block-boundary oracle vs. Encrypt-then-MAC (`10/10` vs `0/10`).
+- **C264 (`c264_rsa_small_crt_dp_gcd.py`)**: RSA small CRT exponent `d_p` factorization via Fermat-GCD search vs. full-size `d_p` (`5/5` vs `0/5`).
+- **C265 (`c265_zksnark_underconstrained_wrap.py`)**: zk-SNARK under-constrained BN254 R1CS modular wrap-around balance minting vs. 64-bit bit-decomposition range checks (`20/20` vs `0/20`).
+- **C266 (`c266_sponge_mac_state_continuation.py`)**: Unpadded zero-capacity sponge MAC state-continuation forgery vs. keyed BLAKE2b (`20/20` vs `0/20`).

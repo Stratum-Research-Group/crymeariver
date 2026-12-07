@@ -447,3 +447,15 @@
 - Added `C256` (`c256_roca_primorial_factoring.py`): ROCA (CVE-2017-15361) primorial-structured RSA prime factoring.
 - Added `C257` (`c257_bls_rogue_key_aggregate_forgery.py`): BLS rogue-key aggregate signature forgery vs. Proof-of-Possession.
 - Added `C258` (`c258_noisy_robot_bleichenbacher_oracle.py`): Noise-resilient Bleichenbacher / ROBOT padding oracle vs. RSA-OAEP implicit rejection.
+
+
+## [6.2.0] - 2026-12-07
+### Advanced Elliptic-Curve, PQC, TLS & ZK Cryptanalysis (`C259`–`C266`)
+- Added `C259` (`c259_smart_anomalous_ecdlp.py`): Smart's $p$-adic lifting attack on anomalous elliptic curves (`#E(F_p) = p`).
+- Added `C260` (`c260_mov_supersingular_ecdlp.py`): MOV low-embedding-degree (`k = 2`) supersingular ECDLP reduction.
+- Added `C261` (`c261_mldsa_nonce_reuse_recovery.py`): ML-DSA / Dilithium masking-nonce reuse secret-key recovery.
+- Added `C262` (`c262_rfc6979_glitch_fault.py`): RFC 6979 deterministic nonce glitch fault injection vs. hedged signing.
+- Added `C263` (`c263_lucky13_mte_block_oracle.py`): TLS 1.2 Lucky13 MAC-then-Encrypt block-boundary oracle vs. Encrypt-then-MAC.
+- Added `C264` (`c264_rsa_small_crt_dp_gcd.py`): RSA small CRT exponent `d_p` factorization via Fermat-GCD search.
+- Added `C265` (`c265_zksnark_underconstrained_wrap.py`): zk-SNARK under-constrained BN254 R1CS modular wrap-around forgery vs. 64-bit range checks.
+- Added `C266` (`c266_sponge_mac_state_continuation.py`): Unpadded sponge MAC state-continuation forgery vs. keyed BLAKE2b.
