@@ -59,6 +59,10 @@ CHALLENGES = [
     ("python3", "challenges/c50_jwt_key_confusion.py"),
     ("python3", "challenges/c51_dh_mitm_vs_signed_ecdhe.py"),
     ("python3", "challenges/c52_hkdf_domain_separation.py"),
+    ("python3", "challenges/c53_crt_fault_native_guard.py"),
+    ("python3", "challenges/c54_aes_gcm_non96_iv.py"),
+    ("python3", "challenges/c55_textbook_rsa_homomorphism.py"),
+    ("python3", "challenges/c56_shamir_biased_coeff.py"),
 ]
 
 

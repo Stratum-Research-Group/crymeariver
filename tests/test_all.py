@@ -203,3 +203,14 @@ def test_c49_to_c52_smoke():
     c50.main()
     c51.main()
     c52.main()
+
+
+def test_c53_to_c56_smoke():
+    import challenges.c53_crt_fault_native_guard as c53
+    import challenges.c54_aes_gcm_non96_iv as c54
+    import challenges.c55_textbook_rsa_homomorphism as c55
+    import challenges.c56_shamir_biased_coeff as c56
+    c53.main()
+    c54.main()
+    c55.main()
+    c56.main()

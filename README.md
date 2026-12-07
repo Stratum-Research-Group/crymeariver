@@ -183,6 +183,10 @@ python3 challenges/run_all.py
 | `C50` | `c50_jwt_key_confusion.py` | JWT `alg:none` & RS256-to-HS256 key-confusion forgery + strict allowlist control (`0/2`) |
 | `C51` | `c51_dh_mitm_vs_signed_ecdhe.py` | Unauthenticated X25519 DH MitM (`1/1`) + ECDSA-signed ephemeral ECDHE control (`0/1`) |
 | `C52` | `c52_hkdf_domain_separation.py` | HKDF-SHA256 omitted-`info` key collision (`1/1`) + domain-separation `info` control (`0/1`) |
+| `C53` | `c53_crt_fault_native_guard.py` | Native C++20 `libcrypto_kernels.so` CRT fault guard (`0/100` leaks) + OpenMP 1k batched modexp |
+| `C54` | `c54_aes_gcm_non96_iv.py` | AES-GCM non-96-bit IV GHASH $J_0$ derivation + strict 96-bit IV control (`0/3`) |
+| `C55` | `c55_textbook_rsa_homomorphism.py` | Textbook RSA multiplicative existential signature forgery (`20/20`) + RSA-PSS control (`0/1`) |
+| `C56` | `c56_shamir_biased_coeff.py` | Shamir $t-1$ biased-coefficient leak (`20/20`) + full-field CSPRNG control (`0/20`) |
 
 ### Category Index (`C1`–`C52`)
 - **RSA & Factoring:** `C1`, `C2A`, `C2B`, `C3`, `C4`, `C7`, `C8`, `C9`, `C10`, `C14`, `C19`, `C20`, `C23`, `C26`, `C33`, `C34`, `C37`, `C41`, `C46`

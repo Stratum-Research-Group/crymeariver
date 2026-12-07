@@ -79,3 +79,7 @@ Generated automatically by `challenges/run_all.py`.
 | `challenges/c50_jwt_key_confusion.py` | `[PASS] C50 JWT Key-Confusion: alg_none=forged, rs256_to_hs256=forged PASS, allowlist_ctrl=0/2 (15.4 ms)` |
 | `challenges/c51_dh_mitm_vs_signed_ecdhe.py` | `[PASS] C51 DH MitM vs Signed ECDHE: unauth_mitm=1/1 PASS, signed_ecdhe_ctrl=0/1 (2.8 ms)` |
 | `challenges/c52_hkdf_domain_separation.py` | `[PASS] C52 HKDF Domain Separation: omitted_info_collision=1/1 PASS, domain_sep_ctrl=0/1 (5.0 ms)` |
+| `challenges/c53_crt_fault_native_guard.py` | `[PASS] C53 Native C++20 CRT Fault Guard + OMP Batch: valid=100/100, fault_leaks=0/100, omp_1k=PASS (4.1 ms)` |
+| `challenges/c54_aes_gcm_non96_iv.py` | `[PASS] C54 AES-GCM Non-96-bit IV GHASH: j0_derived=PASS, strict_96bit_ctrl=0/3 (0.6 ms)` |
+| `challenges/c55_textbook_rsa_homomorphism.py` | `[PASS] C55 Textbook RSA Homomorphism: 20/20 forged, rsa_pss_ctrl=0/1 PASS (102.5 ms)` |
+| `challenges/c56_shamir_biased_coeff.py` | `[PASS] C56 Shamir Biased-Coeff Leak (t-1=1): 20/20 narrowed, full_field_ctrl=0/20 PASS (0.1 ms)` |

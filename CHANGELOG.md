@@ -58,3 +58,13 @@
 - `C51` Unauthenticated X25519 DH MitM (`1/1`) + ECDSA-signed ephemeral ECDHE control (`0/1`)
 - `C52` HKDF-SHA256 omitted-`info` key collision (`1/1`) + domain-separation `info` control (`0/1`)
 - `Makefile` `lint` & `ci-local` targets, `README.md` Category Index (`C1`–`C52`), `CHALLENGE_WEAKNESSES.md` (`C49`–`C52`), `CITATION.cff` (`1.4.0`), and synced `RESULTS.md` & `RESULTS.json` (73 rows, zero `[SKIP]`)
+
+## [1.5.0] - 2026-12-07
+### Added
+- `C53` Native C++20 `libcrypto_kernels.so` RSA-CRT fault guard (`100/100` valid, `0/100` leaks) + OpenMP 1k batched modexp
+- `C54` AES-GCM non-96-bit IV GHASH $J_0$ derivation + strict 96-bit IV control (`0/3`)
+- `C55` Textbook RSA multiplicative existential signature forgery (`20/20`) + RSA-PSS control (`0/1`)
+- `C56` Shamir $t-1$ biased-coefficient leak (`20/20`) + full-field CSPRNG control (`0/20`)
+- `CUDA_CHECK` + `cudaEvent` GPU-only timing in `batch_modexp.cu` (`7.41 ms` for 1M 64-bit CT modexps)
+- Exposed `pow_mod64_vartime` and `batch_pow_mod64_omp` in `kernels_ctypes.py`
+- Synced `RESULTS.md` & `RESULTS.json` (77 rows, zero `[SKIP]`) and updated `CITATION.cff` (`1.5.0`)

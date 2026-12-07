@@ -10,6 +10,18 @@ _lib = ctypes.CDLL(str(_LIB_PATH))
 _lib.c_pow_mod64_ct.argtypes = [ctypes.c_uint64, ctypes.c_uint64, ctypes.c_uint64]
 _lib.c_pow_mod64_ct.restype = ctypes.c_uint64
 
+_lib.c_pow_mod64_vartime.argtypes = [ctypes.c_uint64, ctypes.c_uint64, ctypes.c_uint64]
+_lib.c_pow_mod64_vartime.restype = ctypes.c_uint64
+
+_lib.c_batch_pow_mod64_omp.argtypes = [
+    ctypes.POINTER(ctypes.c_uint64),
+    ctypes.POINTER(ctypes.c_uint64),
+    ctypes.c_uint64,
+    ctypes.POINTER(ctypes.c_uint64),
+    ctypes.c_int,
+]
+_lib.c_batch_pow_mod64_omp.restype = None
+
 _lib.c_tonelli_shanks.argtypes = [ctypes.c_uint64, ctypes.c_uint64]
 _lib.c_tonelli_shanks.restype = ctypes.c_uint64
 
@@ -19,6 +31,18 @@ _lib.c_rsa_crt_decrypt_verified.restype = ctypes.c_uint64
 
 def pow_mod64_ct(base: int, exp: int, mod: int) -> int:
     return _lib.c_pow_mod64_ct(base, exp, mod)
+
+
+def pow_mod64_vartime(base: int, exp: int, mod: int) -> int:
+    return _lib.c_pow_mod64_vartime(base, exp, mod)
+
+
+def batch_pow_mod64_omp(bases: list[int], exps: list[int], mod: int) -> list[int]:
+    n = len(bases)
+    arr_t = ctypes.c_uint64 * n
+    b_arr, e_arr, o_arr = arr_t(*bases), arr_t(*exps), arr_t()
+    _lib.c_batch_pow_mod64_omp(b_arr, e_arr, mod, o_arr, n)
+    return list(o_arr)
 
 
 def tonelli_shanks(n: int, p: int) -> int:
