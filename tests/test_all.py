@@ -130,3 +130,8 @@ def test_c24_to_c28_smoke():
 def test_c25_space_probes():
     import challenges.c25_sha1_space_probes as c25
     c25.main()
+
+
+def test_c29_cayley_tensor_qubit():
+    import challenges.c29_cayley_tensor_qubit as c29
+    c29.main()
