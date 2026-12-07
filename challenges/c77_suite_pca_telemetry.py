@@ -23,11 +23,11 @@ def extract_features(rows: list[dict]) -> np.ndarray:
         out = row["output"]
         m_ms = re.search(r"\(([0-9.]+) ms\)", out)
         ms = float(m_ms.group(1)) if m_ms else 1.0
-        is_pass = 1.0 if out.startswith("[PASS]") else 0.0
+        is_ok = 1.0 if out.startswith(("[OK]", "[PASS]")) else 0.0
         has_ctrl = 1.0 if "ctrl" in out.lower() else 0.0
         m_frac = re.search(r"(\d+)/(\d+)", out)
         ratio = (int(m_frac.group(1)) / max(int(m_frac.group(2)), 1)) if m_frac else 1.0
-        feats.append([math.log10(max(ms, 0.05)), is_pass, has_ctrl, ratio, len(out) / 100.0])
+        feats.append([math.log10(max(ms, 0.05)), is_ok, has_ctrl, ratio, len(out) / 100.0])
     X = np.array(feats, dtype=np.float64)
     std = np.std(X, axis=0)
     std[std == 0] = 1.0
