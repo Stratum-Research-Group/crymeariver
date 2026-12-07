@@ -22,7 +22,7 @@ def gen_merkle_hellman(n: int = 24):
         nxt = total + secrets.randbelow(16) + 1
         w.append(nxt)
         total += nxt
-    q = total + secrets.randbelow(1 << 20) + 1
+    q = total + secrets.randbelow(1 << 40) + (1 << 38)
     r = secrets.randbelow(q - 2) + 2
     while math.gcd(r, q) != 1:
         r = secrets.randbelow(q - 2) + 2
