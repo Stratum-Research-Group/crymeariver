@@ -22,7 +22,7 @@
 Crymeariver is designed around four core engineering principles:
 
 1. **Reproducible Weaknesses, Not Hand-Waving:**  
-   Every attack (`C1`–`C68`) is a self-contained, deterministic script with explicit success/failure counts and negative controls (e.g., `b=0` HNP control, RSA-OAEP against Hastad $e=3$, verify-before-release against Bellcore CRT faults, Encrypt-then-MAC against CBC padding oracle, unique-nonce control against AES-GCM, CSPRNG controls against MT19937/ECDSA-LCG, and HMAC against SHA-256 length extension).
+   Every attack (`C1`–`C72`) is a self-contained, deterministic script with explicit success/failure counts and negative controls (e.g., `b=0` HNP control, RSA-OAEP against Hastad $e=3$, verify-before-release against Bellcore CRT faults, Encrypt-then-MAC against CBC padding oracle, unique-nonce control against AES-GCM, CSPRNG controls against MT19937/ECDSA-LCG, and HMAC against SHA-256 length extension).
 2. **Strict Target Boundaries:**  
    All targets are published historical factorizations (RSA-896, RSA-250) or locally generated seeded keys, oracles, and fault models. None of the demonstrations break properly generated, full-entropy RSA-3072 or P-384 keys.
 3. **Bare-Metal & GPU Acceleration:**  
@@ -199,13 +199,17 @@ python3 challenges/run_all.py
 | `C66` | `c66_siv_nonce_misuse_resistant.py` | Nonce-misuse-resistant Synthetic-IV (SIV, `0/20` leaks) vs raw AES-CTR nonce reuse (`20/20` leaks) |
 | `C67` | `c67_hybrid_ed25519_mldsa.py` | Post-quantum hybrid signature (Ed25519 + ML-DSA-65, `10/10` verified, `0/10` tamper bypass) |
 | `C68` | `c68_wiener_vs_bd_boundary.py` | RSA small-$d$ boundary summary: Wiener (`0.20`=`10/10`, `0.27`=`0/10`) vs Boneh-Durfee (`C26`=`3/3`) |
+| `C69` | `c69_pollard_rho_dlog.py` | Pollard's Rho discrete-log attack ($O(\sqrt{q})$) + 256-bit bounded-step control (`0/3`) |
+| `C70` | `c70_birthday_collision.py` | Birthday collision attack on 32-bit truncated SHA-256 + full 256-bit control (`0`) |
+| `C71` | `c71_cbcmac_forgery.py` | CBC-MAC variable-length forgery (`20/20`) + HMAC-SHA256 control (`0/20`) |
+| `C72` | `c72_rsa_leaked_dp.py` | RSA-CRT 1024-bit factoring from leaked $d_p$ only (`10/10`) + random-$d_p$ control (`0/10`) |
 
-### Category Index (`C1`–`C64`)
-- **RSA & Factoring:** `C1`, `C2A`, `C2B`, `C3`, `C4`, `C7`, `C8`, `C9`, `C10`, `C14`, `C19`, `C20`, `C23`, `C26`, `C33`, `C34`, `C37`, `C41`, `C46`, `C53`, `C55`, `C57`, `C62`
-- **ECC, ECDSA, DH, Schnorr & Ed25519:** `C5`, `C6`, `C15`, `C16`, `C28`, `C32`, `C36`, `C38`, `C47`, `C48`, `C51`, `C60`, `C63`
-- **Lattice & Post-Quantum (FIPS 203/204/205 & Hybrid):** `C13`, `C24`, `C30`, `C31`, `C64`
-- **Symmetric, AEAD, Hash & KDF:** `C17`, `C18`, `C21`, `C22`, `C25`, `C35`, `C39`, `C40`, `C42`, `C43`, `C45`, `C49`, `C52`, `C54`, `C58`
-- **Quantum, Side-Channel, Constant-Time & Protocol/Threshold:** `C11`, `C12`, `C27`, `C29`, `C44`, `C50`, `C56`, `C59`, `C61`
+### Category Index (`C1`–`C72`)
+- **RSA & Factoring:** `C1`, `C2A`, `C2B`, `C3`, `C4`, `C7`, `C8`, `C9`, `C10`, `C14`, `C19`, `C20`, `C23`, `C26`, `C33`, `C34`, `C37`, `C41`, `C46`, `C53`, `C55`, `C57`, `C62`, `C68`, `C72`
+- **ECC, ECDSA, DH, Schnorr & Ed25519:** `C5`, `C6`, `C15`, `C16`, `C28`, `C32`, `C36`, `C38`, `C47`, `C48`, `C51`, `C60`, `C63`, `C69`
+- **Lattice & Post-Quantum (FIPS 203/204/205 & Hybrid):** `C13`, `C24`, `C30`, `C31`, `C64`, `C67`
+- **Symmetric, AEAD, Hash & KDF:** `C17`, `C18`, `C21`, `C22`, `C25`, `C35`, `C39`, `C40`, `C42`, `C43`, `C45`, `C49`, `C52`, `C54`, `C58`, `C66`, `C70`, `C71`
+- **Quantum, Side-Channel, Constant-Time & Protocol/Threshold:** `C11`, `C12`, `C27`, `C29`, `C44`, `C50`, `C56`, `C59`, `C61`, `C65`
 
 ---
 

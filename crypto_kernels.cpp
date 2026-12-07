@@ -319,6 +319,12 @@ uint64_t c_select_u64_ct(uint64_t a, uint64_t b, uint64_t cond) {
     uint64_t mask = -(cond & 1ULL);
     return (a & ~mask) | (b & mask);
 }
+void c_ct_cswap_u64(uint64_t* a, uint64_t* b, uint64_t cond) {
+    uint64_t mask = -(cond & 1ULL);
+    uint64_t t = mask & (*a ^ *b);
+    *a ^= t;
+    *b ^= t;
+}
 uint64_t c_tonelli_shanks(uint64_t n, uint64_t p) {
     return tonelli_shanks(n, p);
 }

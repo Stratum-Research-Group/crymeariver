@@ -354,5 +354,21 @@
   {
     "script": "challenges/c68_wiener_vs_bd_boundary.py",
     "output": "[PASS] C68 Wiener vs Boneh-Durfee Boundary: wiener(0.20)=10/10, wiener(0.27)=0/10 [C26=3/3], full_d(0.45)=0/10 PASS (25.1 ms)"
+  },
+  {
+    "script": "challenges/c69_pollard_rho_dlog.py",
+    "output": "[PASS] C69 Pollard Rho DLog (q=100003): 10/10 recovered, 256-bit_ctrl=0/3 (10.1 ms)"
+  },
+  {
+    "script": "challenges/c70_birthday_collision.py",
+    "output": "[PASS] C70 Birthday Collision (32-bit SHA-256): collision found in 9534 hashes PASS, full_256_ctrl=0 (5.8 ms)"
+  },
+  {
+    "script": "challenges/c71_cbcmac_forgery.py",
+    "output": "[PASS] C71 CBC-MAC Variable-Length Forgery: 20/20 forged PASS, hmac_ctrl=0/20 (0.8 ms)"
+  },
+  {
+    "script": "challenges/c72_rsa_leaked_dp.py",
+    "output": "[PASS] C72 RSA-CRT Leaked d_p Factoring (1024-bit): 10/10 factored, random_dp_ctrl=0/10 (95.9 ms)"
   }
 ]

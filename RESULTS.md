@@ -95,3 +95,7 @@ Generated automatically by `challenges/run_all.py`.
 | `challenges/c66_siv_nonce_misuse_resistant.py` | `[PASS] C66 Nonce-Misuse-Resistant SIV vs CTR: ctr_leaks=20/20, siv_ctrl=0/20 PASS (0.9 ms)` |
 | `challenges/c67_hybrid_ed25519_mldsa.py` | `[PASS] C67 Hybrid Ed25519+ML-DSA-65 Sig: 10/10 verified PASS, tamper_bypass=0/10 (538.1 ms)` |
 | `challenges/c68_wiener_vs_bd_boundary.py` | `[PASS] C68 Wiener vs Boneh-Durfee Boundary: wiener(0.20)=10/10, wiener(0.27)=0/10 [C26=3/3], full_d(0.45)=0/10 PASS (25.1 ms)` |
+| `challenges/c69_pollard_rho_dlog.py` | `[PASS] C69 Pollard Rho DLog (q=100003): 10/10 recovered, 256-bit_ctrl=0/3 (10.1 ms)` |
+| `challenges/c70_birthday_collision.py` | `[PASS] C70 Birthday Collision (32-bit SHA-256): collision found in 9534 hashes PASS, full_256_ctrl=0 (5.8 ms)` |
+| `challenges/c71_cbcmac_forgery.py` | `[PASS] C71 CBC-MAC Variable-Length Forgery: 20/20 forged PASS, hmac_ctrl=0/20 (0.8 ms)` |
+| `challenges/c72_rsa_leaked_dp.py` | `[PASS] C72 RSA-CRT Leaked d_p Factoring (1024-bit): 10/10 factored, random_dp_ctrl=0/10 (95.9 ms)` |

@@ -247,3 +247,14 @@ def test_c65_to_c68_smoke():
     c66.main()
     c67.main()
     c68.main()
+
+
+def test_c69_to_c72_smoke():
+    import challenges.c69_pollard_rho_dlog as c69
+    import challenges.c70_birthday_collision as c70
+    import challenges.c71_cbcmac_forgery as c71
+    import challenges.c72_rsa_leaked_dp as c72
+    c69.main()
+    c70.main()
+    c71.main()
+    c72.main()

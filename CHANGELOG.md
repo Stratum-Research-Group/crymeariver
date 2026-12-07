@@ -94,3 +94,12 @@
 - `C68` Wiener vs Boneh–Durfee boundary summary (`0.20`=10/10, `0.27`=0/10 [C26=3/3], `0.45`=0/10)
 - Replaced placeholder negative control in `C62` with bounded-query `manger_attack(..., max_queries=200)` against uniform-error oracle
 - Updated `CHALLENGE_WEAKNESSES.md` (`C61`–`C68`), `CITATION.cff` (`1.8.0`), and synced `RESULTS.md` & `RESULTS.json` (89 rows, zero `[SKIP]`)
+
+## [1.9.0] - 2026-12-07
+### Added
+- `C69` Pollard's Rho discrete-log attack (`10/10` recovered on `q=100003`, `0/3` 256-bit control)
+- `C70` Birthday collision attack on 32-bit truncated SHA-256 (`9534` hashes, `0` full-256 collisions)
+- `C71` CBC-MAC variable-length forgery (`20/20` forged, `0/20` HMAC-SHA256 control)
+- `C72` RSA-CRT 1024-bit factoring from leaked $d_p$ only (`10/10` factored, `0/10` random-$d_p$ control)
+- Branchless C++20 `c_ct_cswap_u64` kernel in `crypto_kernels.cpp` + `ct_cswap_u64()` in `kernels_ctypes.py`
+- Updated `README.md` (`C1`–`C72` + Category Index), `CITATION.cff` (`1.9.0`), and synced `RESULTS.md` & `RESULTS.json` (93 rows, zero `[SKIP]`)
