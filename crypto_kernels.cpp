@@ -308,6 +308,13 @@ uint8_t c_sbox_ct_lookup(const uint8_t* table, uint8_t idx) {
     }
     return acc;
 }
+int c_memcmp_ct(const uint8_t* a, const uint8_t* b, int n) {
+    uint8_t diff = 0;
+    for (int i = 0; i < n; ++i) {
+        diff |= static_cast<uint8_t>(a[i] ^ b[i]);
+    }
+    return diff == 0 ? 0 : 1;
+}
 uint64_t c_tonelli_shanks(uint64_t n, uint64_t p) {
     return tonelli_shanks(n, p);
 }

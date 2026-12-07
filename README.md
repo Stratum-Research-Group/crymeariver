@@ -22,7 +22,7 @@
 Crymeariver is designed around four core engineering principles:
 
 1. **Reproducible Weaknesses, Not Hand-Waving:**  
-   Every attack (`C1`–`C60`) is a self-contained, deterministic script with explicit success/failure counts and negative controls (e.g., `b=0` HNP control, RSA-OAEP against Hastad $e=3$, verify-before-release against Bellcore CRT faults, Encrypt-then-MAC against CBC padding oracle, unique-nonce control against AES-GCM, CSPRNG controls against MT19937/ECDSA-LCG, and HMAC against SHA-256 length extension).
+   Every attack (`C1`–`C64`) is a self-contained, deterministic script with explicit success/failure counts and negative controls (e.g., `b=0` HNP control, RSA-OAEP against Hastad $e=3$, verify-before-release against Bellcore CRT faults, Encrypt-then-MAC against CBC padding oracle, unique-nonce control against AES-GCM, CSPRNG controls against MT19937/ECDSA-LCG, and HMAC against SHA-256 length extension).
 2. **Strict Target Boundaries:**  
    All targets are published historical factorizations (RSA-896, RSA-250) or locally generated seeded keys, oracles, and fault models. None of the demonstrations break properly generated, full-entropy RSA-3072 or P-384 keys.
 3. **Bare-Metal & GPU Acceleration:**  
@@ -191,13 +191,17 @@ python3 challenges/run_all.py
 | `C58` | `c58_chacha20_nonce_reuse.py` | ChaCha20 stream-cipher nonce-reuse keystream recovery (`50/50`) + unique-nonce control (`0/50`) |
 | `C59` | `c59_ct_sbox_lookup.py` | Constant-time C++20 `c_sbox_ct_lookup` (`256/256` exact, `idx0_vs_idx255_ratio ~ 1.0x`) |
 | `C60` | `c60_ed25519_context_sep.py` | Ed25519 RFC 8032 deterministic signing + cross-context domain-separation control (`0/1`) |
+| `C61` | `c61_ct_memcmp.py` | Constant-time C++20 `c_memcmp_ct` kernel verification (`byte0_vs_byte63_ratio ~ 1.0x`) |
+| `C62` | `c62_manger_oracle.py` | RSA-OAEP Manger's `>= B` 1-bit oracle attack (512-bit, `5/5`) + uniform-error control (`0/5`) |
+| `C63` | `c63_x25519_clamping.py` | X25519 RFC 7748 scalar clamping (`200/200` cofactor-8 & 255-bit) vs unclamped violations |
+| `C64` | `c64_hybrid_x25519_mlkem.py` | Post-quantum hybrid KEM (X25519 + ML-KEM-768 via HKDF-SHA256, `10/10`) + single-component leak control (`0/10`) |
 
-### Category Index (`C1`–`C52`)
-- **RSA & Factoring:** `C1`, `C2A`, `C2B`, `C3`, `C4`, `C7`, `C8`, `C9`, `C10`, `C14`, `C19`, `C20`, `C23`, `C26`, `C33`, `C34`, `C37`, `C41`, `C46`
-- **ECC, ECDSA, DH & Schnorr:** `C5`, `C6`, `C15`, `C16`, `C28`, `C32`, `C36`, `C38`, `C47`, `C48`, `C51`
-- **Lattice & Post-Quantum (FIPS 203/204/205):** `C13`, `C24`, `C30`, `C31`
-- **Symmetric, AEAD, Hash & KDF:** `C17`, `C18`, `C21`, `C22`, `C25`, `C35`, `C39`, `C40`, `C42`, `C43`, `C45`, `C49`, `C52`
-- **Quantum, Side-Channel & Protocol/Threshold:** `C11`, `C12`, `C27`, `C29`, `C44`, `C50`
+### Category Index (`C1`–`C64`)
+- **RSA & Factoring:** `C1`, `C2A`, `C2B`, `C3`, `C4`, `C7`, `C8`, `C9`, `C10`, `C14`, `C19`, `C20`, `C23`, `C26`, `C33`, `C34`, `C37`, `C41`, `C46`, `C53`, `C55`, `C57`, `C62`
+- **ECC, ECDSA, DH, Schnorr & Ed25519:** `C5`, `C6`, `C15`, `C16`, `C28`, `C32`, `C36`, `C38`, `C47`, `C48`, `C51`, `C60`, `C63`
+- **Lattice & Post-Quantum (FIPS 203/204/205 & Hybrid):** `C13`, `C24`, `C30`, `C31`, `C64`
+- **Symmetric, AEAD, Hash & KDF:** `C17`, `C18`, `C21`, `C22`, `C25`, `C35`, `C39`, `C40`, `C42`, `C43`, `C45`, `C49`, `C52`, `C54`, `C58`
+- **Quantum, Side-Channel, Constant-Time & Protocol/Threshold:** `C11`, `C12`, `C27`, `C29`, `C44`, `C50`, `C56`, `C59`, `C61`
 
 ---
 

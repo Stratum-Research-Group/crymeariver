@@ -67,6 +67,10 @@ CHALLENGES = [
     ("python3", "challenges/c58_chacha20_nonce_reuse.py"),
     ("python3", "challenges/c59_ct_sbox_lookup.py"),
     ("python3", "challenges/c60_ed25519_context_sep.py"),
+    ("python3", "challenges/c61_ct_memcmp.py"),
+    ("python3", "challenges/c62_manger_oracle.py"),
+    ("python3", "challenges/c63_x25519_clamping.py"),
+    ("python3", "challenges/c64_hybrid_x25519_mlkem.py"),
 ]
 
 

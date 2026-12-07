@@ -225,3 +225,14 @@ def test_c57_to_c60_smoke():
     c58.main()
     c59.main()
     c60.main()
+
+
+def test_c61_to_c64_smoke():
+    import challenges.c61_ct_memcmp as c61
+    import challenges.c62_manger_oracle as c62
+    import challenges.c63_x25519_clamping as c63
+    import challenges.c64_hybrid_x25519_mlkem as c64
+    c61.main()
+    c62.main()
+    c63.main()
+    c64.main()

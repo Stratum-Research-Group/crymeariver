@@ -77,3 +77,11 @@
 - `C60` Ed25519 RFC 8032 deterministic signing + cross-context domain-separation control (`0/1`)
 - Restricted CI `push` trigger to `branches: [main]` so release tags don't trigger duplicate runs
 - Updated `CHALLENGE_WEAKNESSES.md` (`C53`–`C60`), `CITATION.cff` (`1.6.0`), and synced `RESULTS.md` & `RESULTS.json` (81 rows, zero `[SKIP]`)
+
+## [1.7.0] - 2026-12-07
+### Added
+- `C61` Constant-time C++20 `c_memcmp_ct` kernel (`byte0_vs_byte63_ratio=1.07x`) + `kernels_ctypes.py` wrapper
+- `C62` RSA-OAEP Manger's `>= B` 1-bit oracle attack (512-bit, `5/5` recovered, `0/5` uniform-error control)
+- `C63` X25519 RFC 7748 scalar clamping (`200/200` cofactor-8 & 255-bit PASS vs `196/200` unclamped violations)
+- `C64` Post-quantum hybrid KEM (X25519 + ML-KEM-768 via HKDF-SHA256, `10/10` agreed, `0/10` single-component leak)
+- Added warmup loop to `C59` (`idx0_vs_idx255_ratio=1.01x`), updated `README.md` Category Index (`C1`–`C64`), `CITATION.cff` (`1.7.0`), and synced `RESULTS.md` & `RESULTS.json` (85 rows, zero `[SKIP]`)

@@ -1,0 +1,54 @@
+#!/usr/bin/env python3
+"""
+C61: Constant-Time C++20 `c_memcmp_ct` Kernel Verification.
+Verifies the branchless byte-buffer comparison in libcrypto_kernels.so across
+matching and single-bit-flipped buffers, and checks constant-time ratio between
+byte-0 mismatch and byte-63 mismatch.
+"""
+
+import os
+import sys
+import time
+from pathlib import Path
+
+_ROOT = Path(__file__).resolve().parent.parent
+if str(_ROOT) not in sys.path:
+    sys.path.insert(0, str(_ROOT))
+
+
+def main():
+    if not (_ROOT / "libcrypto_kernels.so").exists():
+        print("C61 Constant-Time C++20 memcmp: skipped (libcrypto_kernels.so not built)")
+        return
+    from kernels_ctypes import memcmp_ct
+
+    t0 = time.perf_counter()
+    buf = os.urandom(64)
+    wrong_first = bytes([buf[0] ^ 1]) + buf[1:]
+    wrong_last = buf[:-1] + bytes([buf[-1] ^ 1])
+
+    assert memcmp_ct(buf, buf)
+    assert not memcmp_ct(buf, wrong_first)
+    assert not memcmp_ct(buf, wrong_last)
+
+    for _ in range(500):
+        memcmp_ct(buf, wrong_first)
+    iters = 5000
+    t1 = time.perf_counter_ns()
+    for _ in range(iters):
+        memcmp_ct(buf, wrong_first)
+    dt0 = time.perf_counter_ns() - t1
+
+    t2 = time.perf_counter_ns()
+    for _ in range(iters):
+        memcmp_ct(buf, wrong_last)
+    dt63 = time.perf_counter_ns() - t2
+
+    ratio = dt63 / dt0
+    assert 0.5 < ratio < 1.8, f"CT memcmp timing ratio out of bounds: {ratio:.2f}x"
+    ms = (time.perf_counter() - t0) * 1000
+    print(f"C61 Constant-Time C++20 memcmp: exact=PASS, byte0_vs_byte63_ratio={ratio:.2f}x ({ms:.1f} ms)")
+
+
+if __name__ == "__main__":
+    main()

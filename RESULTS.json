@@ -317,10 +317,26 @@
   },
   {
     "script": "challenges/c59_ct_sbox_lookup.py",
-    "output": "[PASS] C59 Constant-Time C++20 S-Box: 256/256 exact, idx0_vs_idx255_ratio=0.69x PASS (21.1 ms)"
+    "output": "[PASS] C59 Constant-Time C++20 S-Box: 256/256 exact, idx0_vs_idx255_ratio=1.01x PASS (7.4 ms)"
   },
   {
     "script": "challenges/c60_ed25519_context_sep.py",
     "output": "[PASS] C60 Ed25519 Deterministic + Context-Sep: det_match=1/1 PASS, cross_ctx_ctrl=0/1 (1.1 ms)"
+  },
+  {
+    "script": "challenges/c61_ct_memcmp.py",
+    "output": "[PASS] C61 Constant-Time C++20 memcmp: exact=PASS, byte0_vs_byte63_ratio=1.07x (18.8 ms)"
+  },
+  {
+    "script": "challenges/c62_manger_oracle.py",
+    "output": "[PASS] C62 RSA-OAEP Manger >=B Oracle (512-bit): 5/5 recovered, uniform_err_ctrl=0/5 (1448.4 ms)"
+  },
+  {
+    "script": "challenges/c63_x25519_clamping.py",
+    "output": "[PASS] C63 X25519 RFC 7748 Clamping: 200/200 cofactor-8 & 255-bit PASS, unclamped_violations=196/200 (0.1 ms)"
+  },
+  {
+    "script": "challenges/c64_hybrid_x25519_mlkem.py",
+    "output": "[PASS] C64 Hybrid X25519+ML-KEM-768 KEM: 10/10 agreed PASS, single_comp_leak=0/10 (98.9 ms)"
   }
 ]

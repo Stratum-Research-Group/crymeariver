@@ -85,5 +85,9 @@ Generated automatically by `challenges/run_all.py`.
 | `challenges/c56_shamir_biased_coeff.py` | `[PASS] C56 Shamir Biased-Coeff Leak (t-1=1): 20/20 narrowed, full_field_ctrl=0/20 PASS (0.1 ms)` |
 | `challenges/c57_rsa_pss_vs_pkcs1v15.py` | `[PASS] C57 RSA-PSS vs PKCS#1 v1.5: pkcs1v15_unique=1/20, rsa_pss_unique=20/20 PASS (8.1 ms)` |
 | `challenges/c58_chacha20_nonce_reuse.py` | `[PASS] C58 ChaCha20 Nonce-Reuse: 50/50 recovered, unique_nonce_ctrl=0/50 (5.5 ms)` |
-| `challenges/c59_ct_sbox_lookup.py` | `[PASS] C59 Constant-Time C++20 S-Box: 256/256 exact, idx0_vs_idx255_ratio=0.69x PASS (21.1 ms)` |
+| `challenges/c59_ct_sbox_lookup.py` | `[PASS] C59 Constant-Time C++20 S-Box: 256/256 exact, idx0_vs_idx255_ratio=1.01x PASS (7.4 ms)` |
 | `challenges/c60_ed25519_context_sep.py` | `[PASS] C60 Ed25519 Deterministic + Context-Sep: det_match=1/1 PASS, cross_ctx_ctrl=0/1 (1.1 ms)` |
+| `challenges/c61_ct_memcmp.py` | `[PASS] C61 Constant-Time C++20 memcmp: exact=PASS, byte0_vs_byte63_ratio=1.07x (18.8 ms)` |
+| `challenges/c62_manger_oracle.py` | `[PASS] C62 RSA-OAEP Manger >=B Oracle (512-bit): 5/5 recovered, uniform_err_ctrl=0/5 (1448.4 ms)` |
+| `challenges/c63_x25519_clamping.py` | `[PASS] C63 X25519 RFC 7748 Clamping: 200/200 cofactor-8 & 255-bit PASS, unclamped_violations=196/200 (0.1 ms)` |
+| `challenges/c64_hybrid_x25519_mlkem.py` | `[PASS] C64 Hybrid X25519+ML-KEM-768 KEM: 10/10 agreed PASS, single_comp_leak=0/10 (98.9 ms)` |
