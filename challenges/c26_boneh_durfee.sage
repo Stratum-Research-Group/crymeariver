@@ -17,8 +17,8 @@ def boneh_durfee_recover(N, e, delta: float = 0.27, m: int = 6, t: int = 2):
     x, y = R.gen(0), R.gen(1)
     A = N + 1
     f = x * (A + y) + 1
-    X = int(2 * N**delta)
-    Y = int(3 * N**0.5)
+    X = int(N**delta)
+    Y = int(2 * N**0.5)
 
     polys = []
     for k in range(m + 1):
@@ -103,7 +103,7 @@ def boneh_durfee_test(bits: int = 512, delta: float = 0.27, trials: int = 3):
             ctrl_ok += 1
 
     ms = (time.time() - t0) * 1000
-    assert ok >= trials - 1 and ctrl_ok == 0, f"ok={ok}/{trials}, ctrl_ok={ctrl_ok}/{trials}"
+    assert ok == trials and ctrl_ok == 0, f"ok={ok}/{trials}, ctrl_ok={ctrl_ok}/{trials}"
     print(f"C26 Boneh-Durfee ({bits}-bit, delta={delta:.2f}): {ok}/{trials} recovered, full_d_ctrl={ctrl_ok}/{trials} ({ms:.1f} ms)")
 
 

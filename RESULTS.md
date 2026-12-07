@@ -31,8 +31,8 @@ Generated automatically by `challenges/run_all.py`.
 | `challenges/c12_shor_and_resources.py` | `[PASS] C12 Shor Sim (N=35, a=2): 7/20 runs factored (58.6 ms)` |
 | `challenges/c12_shor_and_resources.py` | `[PASS] C12 Shor State-Vector QFT (N=143, Q=1024): factored 11 x 13 (1.8 ms)` |
 | `challenges/c12_shor_and_resources.py` | `[INFO] RSA-2048 Resource Estimate (Gidney & Ekerå, Quantum 5, 433, 2021): ~20M noisy qubits, ~8 hours.` |
-| `challenges/c13_pqc_acvp.py` | `[INFO] C13 ML-KEM (FIPS 203 keyGen ACVP): 75/75 computed-and-matched (430.2 ms)` |
-| `challenges/c13_pqc_acvp.py` | `[INFO] C13 ML-DSA (FIPS 204 keyGen ACVP): 75/75 computed-and-matched (1789.9 ms)` |
+| `challenges/c13_pqc_acvp.py` | `[INFO] C13 ML-KEM (FIPS 203 keyGen ACVP, src=a): 75/75 computed-and-matched (204.5 ms) [tests/fixtures/acvp: 3/3]` |
+| `challenges/c13_pqc_acvp.py` | `[INFO] C13 ML-DSA (FIPS 204 keyGen ACVP, src=a): 75/75 computed-and-matched (627.0 ms) [tests/fixtures/acvp: 3/3]` |
 | `challenges/c14_common_modulus.py` | `[PASS] C14 RSA Common Modulus (2048-bit, e1=65537, e2=17): 200/200 recovered, diffmod_ctrl=0/200 (364.2 ms)` |
 | `challenges/c15_pohlig_hellman.py` | `[PASS] C15 Pohlig-Hellman (57-bit smooth p): 50/50 recovered, safeprime_ctrl=0/50 (30.0 ms)` |
 | `challenges/c16_invalid_curve_ecdh.py` | `[PASS] C16 Invalid-Curve ECDH (5 primes, 15-bit): 10/10 recovered, valid_ctrl=0/10 (1.8 ms)` |
@@ -47,7 +47,7 @@ Generated automatically by `challenges/run_all.py`.
 | `challenges/c24_lwe_bkz_ladder.py` | `[PASS] C24 LWE Large-Noise Control (n=20, sigma=200): 0/5 recovered (1018.5 ms)` |
 | `challenges/c24_lwe_bkz_ladder.py` | `[INFO] C24 LWE Dual Attack (n=12, m=24, q=3329): lwe_dist=50/50, unif_ctrl=14/50 (769.8 ms)` |
 | `challenges/c25_sha1_space_probes.py` | `[INFO] C25 Space Probes: diff(1r=2.9/32, 80r=80.4/160) | ANF deg(1r=6, 4r=8/8) | Grover(N=1024)=25 iters, p=0.999, ctrl_p=0.0010 (133.1 ms)` |
-| `challenges/c26_boneh_durfee.sage` | `[PASS] C26 Boneh-Durfee (512-bit, delta=0.27): 2/3 recovered, full_d_ctrl=0/3 (41153.7 ms)` |
+| `challenges/c26_boneh_durfee.sage` | `[PASS] C26 Boneh-Durfee (512-bit, delta=0.27): 3/3 recovered, full_d_ctrl=0/3 (21973.9 ms)` |
 | `challenges/c27_kocher_timing.py` | `[PASS] C27 Kocher Timing (521-bit modexp): hw=1=1270 ns vs hw=16=35336 ns (ratio=27.82x), 9/16 bits recovered, ct_kernel_ratio=0.94x` |
 | `challenges/c28_ecdsa_lcg_nonces.py` | `[PASS] C28 ECDSA LCG Nonces (P-256, 3 sigs): 10/10 recovered, csprng_ctrl=0/10 (96.2 ms)` |
 | `challenges/c29_cayley_tensor_qubit.py` | `[INFO] C29 Cayley Tensor-Cell Qubit (12q, numpy-cpu): unitary_err=6.7e-16, grover_p=0.9999, quant_err=9.4e-04, symp_err=0.0e+00, e8=240, leech=196560, q8_drift=3.80/64 (24.3 ms)` |

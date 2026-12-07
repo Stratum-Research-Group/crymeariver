@@ -47,7 +47,8 @@ def check_ml_kem():
             assert ek == bytes.fromhex(et["ek"]) and dk == bytes.fromhex(et["dk"])
             count += 1
     ms = (time.perf_counter() - t0) * 1000
-    print(f"C13 ML-KEM (FIPS 203 keyGen ACVP): {count}/{count} computed-and-matched ({ms:.1f} ms)")
+    src = A_DIR.relative_to(_ROOT)
+    print(f"C13 ML-KEM (FIPS 203 keyGen ACVP, src={src}): {count}/{count} computed-and-matched ({ms:.1f} ms)")
 
 
 def check_ml_dsa():
@@ -64,7 +65,8 @@ def check_ml_dsa():
             assert pk == bytes.fromhex(et["pk"]) and sk == bytes.fromhex(et["sk"])
             count += 1
     ms = (time.perf_counter() - t0) * 1000
-    print(f"C13 ML-DSA (FIPS 204 keyGen ACVP): {count}/{count} computed-and-matched ({ms:.1f} ms)")
+    src = A_DIR.relative_to(_ROOT)
+    print(f"C13 ML-DSA (FIPS 204 keyGen ACVP, src={src}): {count}/{count} computed-and-matched ({ms:.1f} ms)")
 
 
 def main():
