@@ -46,3 +46,11 @@ jobs:
         run: |
           sage challenges/c7_coppersmith.sage
           sage challenges/c26_boneh_durfee.sage
+          sage challenges/c33_coppersmith_stereotyped.sage
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build Docker image
+        run: docker build -t crymeariver:ci .

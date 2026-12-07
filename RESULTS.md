@@ -36,7 +36,8 @@ Generated automatically by `challenges/run_all.py`.
 | `challenges/c12_shor_and_resources.py` | `[PASS] C12 Shor State-Vector QFT (N=143, Q=1024): factored 11 x 13 (12.0 ms)` |
 | `challenges/c12_shor_and_resources.py` | `[INFO] RSA-2048 Resource Estimate (Gidney & Ekerå, Quantum 5, 433, 2021): ~20M noisy qubits, ~8 hours.` |
 | `challenges/c13_pqc_acvp.py` | `[INFO] C13 ML-KEM (FIPS 203 keyGen ACVP, src=a): 75/75 computed-and-matched (262.9 ms)` |
-| `challenges/c13_pqc_acvp.py` | `[INFO] C13 ML-DSA (FIPS 204 keyGen ACVP, src=a): 75/75 computed-and-matched (721.7 ms)` |
+| `challenges/c13_pqc_acvp.py` | `[INFO] C13 ML-DSA (FIPS 204 keyGen ACVP, src=a): 75/75 computed-and-matched (668.9 ms) [tests/fixtures/acvp: 3/3]` |
+| `challenges/c13_pqc_acvp.py` | `[PASS] C13 SLH-DSA (FIPS 205 SHA2-128f): keyGen+sign+verify PASS, tampered_ctrl=rejected (281.6 ms)` |
 | `challenges/c14_common_modulus.py` | `[PASS] C14 RSA Common Modulus (2048-bit, e1=65537, e2=17): 200/200 recovered, diffmod_ctrl=0/200 (198.7 ms)` |
 | `challenges/c15_pohlig_hellman.py` | `[PASS] C15 Pohlig-Hellman (57-bit smooth p): 50/50 recovered, safeprime_ctrl=0/50 (10.1 ms)` |
 | `challenges/c16_invalid_curve_ecdh.py` | `[PASS] C16 Invalid-Curve ECDH (5 primes, 15-bit): 10/10 recovered, valid_ctrl=0/10 (1.0 ms)` |
@@ -57,4 +58,5 @@ Generated automatically by `challenges/run_all.py`.
 | `challenges/c29_cayley_tensor_qubit.py` | `[PASS] C29 Cayley Tensor-Cell Qubit (12q, native-cuda): unitary_err=6.7e-16, grover_p=0.9999, quant_err=9.4e-04, symp_err=0.0e+00, e8=240, leech=196560, q8_drift=3.80/64, clifford_ghz=64q (232.4 ms)` |
 | `challenges/c30_babai_cvp.py` | `[PASS] C30 Babai CVP (n=12): 20/20 recovered, large_noise_ctrl=0/20, log10_defect=7.3->0.00 (25.7 ms)` |
 | `challenges/c31_lwe_babai_cvp.py` | `[PASS] C31 LWE-to-CVP Babai (n=10, m=20, q=3329): 10/10 recovered, large_noise_ctrl=0/10 (100.9 ms)` |
-| `challenges/c32_bleichenbacher_fft_ecdsa.py` | `[PASS] C32 Bleichenbacher Fourier ECDSA (P-256, 2-bit bias, m=200): bias_true=0.9030, wrong_key=0.0684, csprng_ctrl=0.0659 PASS (22.5 ms)` |
+| `challenges/c32_bleichenbacher_fft_ecdsa.py` | `[PASS] C32 Bleichenbacher Fourier ECDSA (P-256, 2-bit bias, m=200): 8-bit key suffix recovered (peak=0.9030), csprng_ctrl=0.0352 PASS (1012.5 ms)` |
+| `challenges/c33_coppersmith_stereotyped.sage` | `[PASS] C33 Coppersmith Stereotyped (1024-bit, e=3): 64-bit=5/5 recovered, 512-bit_ctrl=0/5 (4587.6 ms)` |

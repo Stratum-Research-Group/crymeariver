@@ -21,7 +21,7 @@
 Crymeariver is designed around four core engineering principles:
 
 1. **Reproducible Weaknesses, Not Hand-Waving:**  
-   Every attack (`C1`–`C29`) is a self-contained, deterministic script with explicit success/failure counts and negative controls (e.g., `b=0` HNP control, RSA-OAEP against Hastad $e=3$, verify-before-release against Bellcore CRT faults, Encrypt-then-MAC against CBC padding oracle, unique-nonce control against AES-GCM, CSPRNG controls against MT19937/ECDSA-LCG, and HMAC against SHA-256 length extension).
+   Every attack (`C1`–`C33`) is a self-contained, deterministic script with explicit success/failure counts and negative controls (e.g., `b=0` HNP control, RSA-OAEP against Hastad $e=3$, verify-before-release against Bellcore CRT faults, Encrypt-then-MAC against CBC padding oracle, unique-nonce control against AES-GCM, CSPRNG controls against MT19937/ECDSA-LCG, and HMAC against SHA-256 length extension).
 2. **Strict Target Boundaries:**  
    All targets are published historical factorizations (RSA-896, RSA-250) or locally generated seeded keys, oracles, and fault models. None of the demonstrations break properly generated, full-entropy RSA-3072 or P-384 keys.
 3. **Bare-Metal & GPU Acceleration:**  
@@ -37,9 +37,9 @@ Crymeariver is designed around four core engineering principles:
 crymeariver/
 ├── assets/                          # Project branding & visual assets
 │   └── crymeariver_logo.jpg
-├── challenges/                      # Proper challenges suite (C1–C29)
+├── challenges/                      # Proper challenges suite (C1–C33)
 │   ├── run_all.py                   # Parallel master runner regenerating RESULTS.md & RESULTS.json
-│   └── c1_c2a_verify.py ... c29_cayley_tensor_qubit.py
+│   └── c1_c2a_verify.py ... c33_coppersmith_stereotyped.sage
 ├── tests/                           # Pytest suite & bundled ACVP fixtures
 │   ├── test_all.py
 │   └── fixtures/acvp/               # Bundled FIPS 203/204 ACVP sample vectors for clean clones
@@ -162,6 +162,7 @@ python3 challenges/run_all.py
 | `C30` | `c30_babai_cvp.py` | Babai's Nearest Plane CVP + LLL orthogonality defect (`20/20`) + large-noise control (`0/20`) |
 | `C31` | `c31_lwe_babai_cvp.py` | LWE-to-CVP reduction via Babai Nearest Plane on $q$-ary lattice $\Lambda_q(A)$ + large-noise control |
 | `C32` | `c32_bleichenbacher_fft_ecdsa.py` | Bleichenbacher Fourier bias attack on 2-bit MSB-biased ECDSA P-256 nonces + CSPRNG control |
+| `C33` | `c33_coppersmith_stereotyped.sage` | Coppersmith stereotyped-message RSA ($e=3$, 1024-bit): 64-bit suffix recovery (`5/5`) + 512-bit control (`0/5`) |
 
 ---
 

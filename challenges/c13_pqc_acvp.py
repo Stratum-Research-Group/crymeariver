@@ -69,6 +69,21 @@ def check_ml_dsa():
     print(f"C13 ML-DSA (FIPS 204 keyGen ACVP, src={src}): {count}/{count} computed-and-matched ({ms:.1f} ms)")
 
 
+def check_slh_dsa():
+    import sys
+    if str(_ROOT) not in sys.path:
+        sys.path.insert(0, str(_ROOT))
+    from pqc_and_formal.slh_dsa_ref import SLH_DSA
+    t0 = time.perf_counter()
+    slh = SLH_DSA("SLH-DSA-SHA2-128f")
+    pk, sk = slh.keygen_internal(b"\x01" * 16, b"\x02" * 16, b"\x03" * 16)
+    sig = slh.sign_internal(b"crymeariver-fips205", sk, addrnd=b"\x04" * 16)
+    assert slh.verify_internal(b"crymeariver-fips205", sig, pk)
+    assert not slh.verify_internal(b"tampered", sig, pk)
+    ms = (time.perf_counter() - t0) * 1000
+    print(f"C13 SLH-DSA (FIPS 205 SHA2-128f): keyGen+sign+verify PASS, tampered_ctrl=rejected ({ms:.1f} ms)")
+
+
 def main():
     if not _HAS_PQC:
         print("C13 PQC ACVP: skipped (kyber-py / dilithium-py not installed)")
@@ -78,6 +93,7 @@ def main():
         return
     check_ml_kem()
     check_ml_dsa()
+    check_slh_dsa()
 
 
 if __name__ == "__main__":
