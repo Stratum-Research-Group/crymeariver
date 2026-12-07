@@ -180,3 +180,14 @@
 - `C112` RFC 5869 HKDF-SHA256 output ceiling (`8,160` bytes OK, `8,161` bytes rejected with `ValueError`)
 - Extended `C100` integrity gate to verify every script registered in `challenges/run_all.py` exists on disk (`missing_runner=0`)
 - Updated `README.md` (`C1`–`C112` + Category Index), `CHALLENGE_WEAKNESSES.md` (`C107`–`C112`), `CITATION.cff` (`3.2.0`), and synced `RESULTS.md` & `RESULTS.json` (135 rows, zero `[SKIP]`, zero `[FAIL]`)
+
+## [3.3.0] - 2026-12-07
+### Added
+- `C113` AES-GCM fixed/zero-IV deterministic ciphertext equality leak (`1/20` unique) vs random 96-bit nonce (`20/20` unique)
+- `C114` Constant-time C++20 `c_ct_min_u64` & `c_ct_max_u64` kernels (`10,000` random + `36` boundary pairs exact)
+- `C115` Ed25519 RFC 8032 canonical `S < L` malleability rejection (`20/20` valid, `0/20` `S + L` accepted)
+- `C116` RSA-OAEP label context binding (`20/20` valid with `ctx-A`, `0/40` wrong-label bypass)
+- `C117` 8-bit truncated HMAC-SHA512 blind forgery (`1/1`) vs full 512-bit HMAC-SHA512 (`0/256`)
+- `C118` NIST P-256 ECDH off-curve public key point rejection (`20/20` valid, `20/20` off-curve rejected)
+- Added `make sync-results` target in `Makefile` to sync `RESULTS.json` from `RESULTS.md` and run `make check-results`
+- Updated `README.md` (`C1`–`C118` + Category Index), `CHALLENGE_WEAKNESSES.md` (`C113`–`C118`), `CITATION.cff` (`3.3.0`), and synced `RESULTS.md` & `RESULTS.json` (141 rows, zero `[SKIP]`, zero `[FAIL]`)

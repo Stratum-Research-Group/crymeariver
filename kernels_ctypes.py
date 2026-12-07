@@ -77,6 +77,12 @@ _lib.c_ct_cswap_bytes.argtypes = [
 ]
 _lib.c_ct_cswap_bytes.restype = None
 
+_lib.c_ct_min_u64.argtypes = [ctypes.c_uint64, ctypes.c_uint64]
+_lib.c_ct_min_u64.restype = ctypes.c_uint64
+
+_lib.c_ct_max_u64.argtypes = [ctypes.c_uint64, ctypes.c_uint64]
+_lib.c_ct_max_u64.restype = ctypes.c_uint64
+
 _lib.c_tonelli_shanks.argtypes = [ctypes.c_uint64, ctypes.c_uint64]
 _lib.c_tonelli_shanks.restype = ctypes.c_uint64
 
@@ -176,6 +182,14 @@ def ct_cswap_bytes(a: bytearray, b: bytearray, cond: int) -> None:
     a_arr = (ctypes.c_uint8 * n).from_buffer(a)
     b_arr = (ctypes.c_uint8 * n).from_buffer(b)
     _lib.c_ct_cswap_bytes(a_arr, b_arr, n, cond & 1)
+
+
+def ct_min_u64(a: int, b: int) -> int:
+    return _lib.c_ct_min_u64(a, b)
+
+
+def ct_max_u64(a: int, b: int) -> int:
+    return _lib.c_ct_max_u64(a, b)
 
 
 def tonelli_shanks(n: int, p: int) -> int:

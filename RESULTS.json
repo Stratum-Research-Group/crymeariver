@@ -538,5 +538,29 @@
   {
     "script": "challenges/c112_hkdf_expand_limit.py",
     "output": "[PASS] c112_hkdf_expand_limit: max_8160B_ok=1/1, over_8161B_rejected=1/1"
+  },
+  {
+    "script": "challenges/c113_aes_gcm_zero_iv_leak.py",
+    "output": "[PASS] c113_aes_gcm_zero_iv_leak: zero_iv_unique=1/20, random_iv_unique=20/20"
+  },
+  {
+    "script": "challenges/c114_ct_minmax_u64.py",
+    "output": "[PASS] c114_ct_minmax_u64: random=10000/10000, edges=36/36 PASS"
+  },
+  {
+    "script": "challenges/c115_ed25519_canonical_s_check.py",
+    "output": "[PASS] c115_ed25519_canonical_s_check: valid=20/20, malleated_s_plus_L_accepted=0/20"
+  },
+  {
+    "script": "challenges/c116_rsa_oaep_label_binding.py",
+    "output": "[PASS] c116_rsa_oaep_label_binding: valid=20/20, wrong_label_bypass=0/40"
+  },
+  {
+    "script": "challenges/c117_hmac_truncation_forgery.py",
+    "output": "[PASS] c117_hmac_truncation_forgery: 8bit_forged=1/1 (attempts=127), 512bit_forged=0/256"
+  },
+  {
+    "script": "challenges/c118_p256_offcurve_point_rejection.py",
+    "output": "[PASS] c118_p256_offcurve_point_rejection: valid=20/20, offcurve_rejected=20/20"
   }
 ]

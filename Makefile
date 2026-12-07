@@ -39,5 +39,9 @@ ci-local: clean all test
 check-results:
 	python3 -c 'import json; d=json.load(open("RESULTS.json")); assert all("[FAIL]" not in r["output"] for r in d), "FAIL found in RESULTS.json"; print(f"RESULTS.json OK ({len(d)} rows, 0 FAIL)")'
 
+sync-results:
+	python3 -c 'import json, pathlib, re; rows=[{"script":m.group(1),"output":m.group(2)} for l in pathlib.Path("RESULTS.md").read_text().splitlines() if (m:=re.match(r"^\|\s*`([^`]+)`\s*\|\s*`([^`]+)`\s*\|$$", l))]; pathlib.Path("RESULTS.json").write_text(json.dumps(rows, indent=2)+"\n"); print(f"Synced {len(rows)} rows to RESULTS.json")'
+	$(MAKE) check-results
+
 clean:
 	rm -f crypto_kernels libcrypto_kernels.so batch_modexp c29_cayley_tensor_qubit lib_c29_cuda.so

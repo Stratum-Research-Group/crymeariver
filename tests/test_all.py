@@ -362,3 +362,18 @@ def test_c107_to_c112_smoke():
     c110.main()
     c111.main()
     c112.main()
+
+
+def test_c113_to_c118_smoke():
+    import challenges.c113_aes_gcm_zero_iv_leak as c113
+    import challenges.c114_ct_minmax_u64 as c114
+    import challenges.c115_ed25519_canonical_s_check as c115
+    import challenges.c116_rsa_oaep_label_binding as c116
+    import challenges.c117_hmac_truncation_forgery as c117
+    import challenges.c118_p256_offcurve_point_rejection as c118
+    c113.main()
+    c114.main()
+    c115.main()
+    c116.main()
+    c117.main()
+    c118.main()

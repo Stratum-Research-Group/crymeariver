@@ -110,3 +110,9 @@
 - **`C110` (Shamir Share Refresh):** Adding a zero-constant polynomial `g(0)=0` refreshes threshold shares so old-epoch shares cannot combine with new-epoch shares.
 - **`C111` (RSA-PSS Salt Length):** `salt_length=0` yields deterministic signatures; use `PSS.MAX_LENGTH` for full probabilistic security.
 - **`C112` (HKDF-Expand Length Limit):** RFC 5869 caps HKDF-Expand at `255 * HashLen` (`8,160` bytes for SHA-256) to prevent 1-byte counter wrap-around.
+- **`C113` (AES-GCM Zero-IV Leak):** Reusing a fixed/zero IV with AES-GCM leaks plaintext equality; always use a unique 96-bit nonce.
+- **`C114` (Constant-Time min/max):** Branchless `c_ct_min_u64` and `c_ct_max_u64` in `crypto_kernels.cpp` compute unsigned min/max without secret-dependent branches.
+- **`C115` (Ed25519 Canonical S):** RFC 8032 requires `S < L`; adding `L` to `S` is rejected to prevent signature malleability.
+- **`C116` (RSA-OAEP Label Binding):** Binding a protocol context string in the OAEP `label` prevents cross-context ciphertext decryption.
+- **`C117` (HMAC Tag Truncation):** Truncating HMAC-SHA512 to 8 bits allows blind forgery in `<= 256` tries; retain full tag length.
+- **`C118` (P-256 Off-Curve Point Rejection):** Validate received ECDH public keys lie on the curve to prevent invalid-curve attacks.

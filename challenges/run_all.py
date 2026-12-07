@@ -119,6 +119,12 @@ CHALLENGES = [
     ("python3", "challenges/c110_shamir_share_refresh.py"),
     ("python3", "challenges/c111_rsa_pss_salt_length.py"),
     ("python3", "challenges/c112_hkdf_expand_limit.py"),
+    ("python3", "challenges/c113_aes_gcm_zero_iv_leak.py"),
+    ("python3", "challenges/c114_ct_minmax_u64.py"),
+    ("python3", "challenges/c115_ed25519_canonical_s_check.py"),
+    ("python3", "challenges/c116_rsa_oaep_label_binding.py"),
+    ("python3", "challenges/c117_hmac_truncation_forgery.py"),
+    ("python3", "challenges/c118_p256_offcurve_point_rejection.py"),
 ]
 
 

@@ -139,3 +139,9 @@ Generated automatically by `challenges/run_all.py`.
 | `challenges/c110_shamir_share_refresh.py` | `[PASS] c110_shamir_share_refresh: refreshed_ok=20/20, mixed_epoch_leak=0/20` |
 | `challenges/c111_rsa_pss_salt_length.py` | `[PASS] c111_rsa_pss_salt_length: salt0_unique=1/20, max_salt_unique=20/20` |
 | `challenges/c112_hkdf_expand_limit.py` | `[PASS] c112_hkdf_expand_limit: max_8160B_ok=1/1, over_8161B_rejected=1/1` |
+| `challenges/c113_aes_gcm_zero_iv_leak.py` | `[PASS] c113_aes_gcm_zero_iv_leak: zero_iv_unique=1/20, random_iv_unique=20/20` |
+| `challenges/c114_ct_minmax_u64.py` | `[PASS] c114_ct_minmax_u64: random=10000/10000, edges=36/36 PASS` |
+| `challenges/c115_ed25519_canonical_s_check.py` | `[PASS] c115_ed25519_canonical_s_check: valid=20/20, malleated_s_plus_L_accepted=0/20` |
+| `challenges/c116_rsa_oaep_label_binding.py` | `[PASS] c116_rsa_oaep_label_binding: valid=20/20, wrong_label_bypass=0/40` |
+| `challenges/c117_hmac_truncation_forgery.py` | `[PASS] c117_hmac_truncation_forgery: 8bit_forged=1/1 (attempts=127), 512bit_forged=0/256` |
+| `challenges/c118_p256_offcurve_point_rejection.py` | `[PASS] c118_p256_offcurve_point_rejection: valid=20/20, offcurve_rejected=20/20` |

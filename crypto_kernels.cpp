@@ -377,6 +377,16 @@ void c_ct_cswap_bytes(uint8_t* a, uint8_t* b, int n, uint8_t cond) {
         b[i] ^= t;
     }
 }
+uint64_t c_ct_min_u64(uint64_t a, uint64_t b) {
+    uint64_t lt = c_ct_lt_u64(a, b);
+    uint64_t mask = -lt;
+    return (b & ~mask) | (a & mask);
+}
+uint64_t c_ct_max_u64(uint64_t a, uint64_t b) {
+    uint64_t lt = c_ct_lt_u64(a, b);
+    uint64_t mask = -lt;
+    return (a & ~mask) | (b & mask);
+}
 uint64_t c_tonelli_shanks(uint64_t n, uint64_t p) {
     return tonelli_shanks(n, p);
 }
