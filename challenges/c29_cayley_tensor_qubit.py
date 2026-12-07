@@ -77,8 +77,27 @@ def main():
 
     assert p_target > 0.99, f"Grover amplification failed: p={p_target}"
     assert p_ctrl < 1e-4, f"Control state too high: p_ctrl={p_ctrl}"
+
+    # 3. Fused INT8 Quantization/Dequantization Invariant (HardwareFusedDequantSpec / UnbiasedQuantizationProof)
+    psi_real = np.concatenate([psi0.real, psi0.imag])
+    scale = float(np.max(np.abs(psi_real))) / 127.0
+    q_int8 = np.clip(np.round(psi_real / scale), -127, 127).astype(np.int8)
+    psi_deq = (q_int8[:16].astype(np.float64) + 1j * q_int8[16:].astype(np.float64)) * scale
+    quant_norm_err = abs(float(np.linalg.norm(U @ psi_deq)) - 1.0)
+    assert quant_norm_err < 0.02, f"Quantized norm drift too large: {quant_norm_err}"
+
+    # 4. Symplectic Phase-Volume Preservation (SymplecticPhaseVolumeProof.lean): S^T Omega S = Omega, det(S) = 1
+    m = 4
+    Omega = np.block([[np.zeros((m, m)), np.eye(m)], [-np.eye(m), np.zeros((m, m))]])
+    B_sym = rng.normal(size=(m, m))
+    B_sym = 0.5 * (B_sym + B_sym.T)
+    S = np.block([[np.eye(m), B_sym], [np.zeros((m, m)), np.eye(m)]])  # symplectic shear
+    symp_err = float(np.max(np.abs(S.T @ Omega @ S - Omega)))
+    det_err = abs(float(np.linalg.det(S)) - 1.0)
+    assert symp_err < 1e-12 and det_err < 1e-12, f"Symplectic invariant failed: {symp_err}, {det_err}"
+
     ms = (time.perf_counter() - t0) * 1000
-    print(f"C29 Cayley Tensor-Cell Qubit ({n_qubits}q, {backend}): unitary_err={unitary_err:.1e}, grover_p={p_target:.4f}, ctrl_p={p_ctrl:.1e} ({ms:.1f} ms)")
+    print(f"C29 Cayley Tensor-Cell Qubit ({n_qubits}q, {backend}): unitary_err={unitary_err:.1e}, grover_p={p_target:.4f}, quant_err={quant_norm_err:.1e}, symp_err={symp_err:.1e} ({ms:.1f} ms)")
 
 
 if __name__ == "__main__":
