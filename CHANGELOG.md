@@ -459,3 +459,15 @@
 - Added `C264` (`c264_rsa_small_crt_dp_gcd.py`): RSA small CRT exponent `d_p` factorization via Fermat-GCD search.
 - Added `C265` (`c265_zksnark_underconstrained_wrap.py`): zk-SNARK under-constrained BN254 R1CS modular wrap-around forgery vs. 64-bit range checks.
 - Added `C266` (`c266_sponge_mac_state_continuation.py`): Unpadded sponge MAC state-continuation forgery vs. keyed BLAKE2b.
+
+
+## [6.3.0] - 2026-12-07
+### Frontier Cryptanalysis Expansion (`C267`–`C274`)
+- Added `C267` (`c267_kzg_toxic_waste_forgery.py`): KZG polynomial commitment trusted-setup toxic-waste ($\tau$) forgery.
+- Added `C268` (`c268_aes_gcm_gf2_128_root_recovery.py`): AES-GCM Forbidden Attack exact $\text{GF}(2^{128})$ GHASH key recovery.
+- Added `C269` (`c269_sphincs_fors_fts_degradation.py`): SPHINCS+ / FORS few-time signature multi-signature degradation.
+- Added `C270` (`c270_ed25519_cofactor_malleability.py`): Ed25519 cofactor ($h = 8$) torsion-component signature malleability.
+- Added `C271` (`c271_chacha20_2round_diff.py`): ChaCha20 2-round MSB ARX differential distinguisher vs. full 20-round ChaCha20.
+- Added `C272` (`c272_shamir_tompa_woll_cheating.py`): Shamir Tompa-Woll active share-modification attack vs. Feldman VSS.
+- Added `C273` (`c273_rsa_e3_bleichenbacher_suffix.py`): RSA $e=3$ Bleichenbacher'06 cube-root forgery with trailing garbage.
+- Added `C274` (`c274_dh_subgroup_pohlig_crt.py`): Diffie-Hellman small-subgroup confinement + Pohlig-Hellman CRT key recovery.

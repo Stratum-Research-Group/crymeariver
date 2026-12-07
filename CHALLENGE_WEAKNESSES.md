@@ -267,3 +267,12 @@
 - **C264 (`c264_rsa_small_crt_dp_gcd.py`)**: RSA small CRT exponent `d_p` factorization via Fermat-GCD search vs. full-size `d_p` (`5/5` vs `0/5`).
 - **C265 (`c265_zksnark_underconstrained_wrap.py`)**: zk-SNARK under-constrained BN254 R1CS modular wrap-around balance minting vs. 64-bit bit-decomposition range checks (`20/20` vs `0/20`).
 - **C266 (`c266_sponge_mac_state_continuation.py`)**: Unpadded zero-capacity sponge MAC state-continuation forgery vs. keyed BLAKE2b (`20/20` vs `0/20`).
+
+- **C267 (`c267_kzg_toxic_waste_forgery.py`)**: KZG polynomial commitment trusted-setup toxic-waste ($\tau$) false-evaluation forgery vs. honest ceremony without $\tau$ (`20/20` vs `0/20`).
+- **C268 (`c268_aes_gcm_gf2_128_root_recovery.py`)**: AES-GCM Forbidden Attack exact $\text{GF}(2^{128})$ Frobenius square-root GHASH key $H$ recovery vs. unique nonces (`10/10` vs `0/10`).
+- **C269 (`c269_sphincs_fors_fts_degradation.py`)**: SPHINCS+ / FORS few-time signature multi-signature key degradation vs. single-use tree selection (`10/10` vs `0/10`).
+- **C270 (`c270_ed25519_cofactor_malleability.py`)**: Ed25519 cofactor ($h = 8$) torsion-component signature malleability vs. strict un-cofactored verification (`20/20` vs `0/20`).
+- **C271 (`c271_chacha20_2round_diff.py`)**: ChaCha20 2-round MSB ARX differential distinguisher vs. full 20-round ChaCha20 (`5/5` vs `0/5`).
+- **C272 (`c272_shamir_tompa_woll_cheating.py`)**: Shamir secret sharing Tompa-Woll active share-modification attack vs. Feldman VSS (`20/20` vs `0/20`).
+- **C273 (`c273_rsa_e3_bleichenbacher_suffix.py`)**: RSA $e=3$ Bleichenbacher'06 cube-root forgery with trailing garbage vs. strict right-aligned PKCS#1 v1.5 parser (`10/10` vs `0/10`).
+- **C274 (`c274_dh_subgroup_pohlig_crt.py`)**: Diffie-Hellman small-subgroup confinement + Pohlig-Hellman CRT private key recovery vs. safe prime validation (`5/5` vs `0/5`).
