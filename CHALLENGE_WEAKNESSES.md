@@ -104,3 +104,9 @@
 - **`C104` (Weak HMAC Key):** Short 16-bit HMAC keys are trivially brute-forced offline; use >= 128–256-bit CSPRNG keys.
 - **`C105` (PBKDF2 Salt Reuse):** Reusing a fixed salt leaks duplicate passwords across users; generate a unique 128-bit random salt per password.
 - **`C106` (Merkle Inclusion Proofs):** RFC 6962 `0x00`/`0x01` domain-separated inclusion proofs catch tampered siblings and wrong leaves.
+- **`C107` (AEAD Key Commitment):** Standard AES-GCM is not key-committing; binding a `SHA-256("kc-v1" || key || nonce)` commitment tag rejects cross-key decryption.
+- **`C108` (Constant-Time Conditional Swap):** Branchless `c_ct_cswap_bytes` in `crypto_kernels.cpp` swaps byte buffers without secret-dependent branches.
+- **`C109` (RFC 6979 Deterministic ECDSA):** HMAC-DRBG nonce derivation eliminates runtime RNG-failure nonce reuse while keeping distinct messages' nonces independent.
+- **`C110` (Shamir Share Refresh):** Adding a zero-constant polynomial `g(0)=0` refreshes threshold shares so old-epoch shares cannot combine with new-epoch shares.
+- **`C111` (RSA-PSS Salt Length):** `salt_length=0` yields deterministic signatures; use `PSS.MAX_LENGTH` for full probabilistic security.
+- **`C112` (HKDF-Expand Length Limit):** RFC 5869 caps HKDF-Expand at `255 * HashLen` (`8,160` bytes for SHA-256) to prevent 1-byte counter wrap-around.

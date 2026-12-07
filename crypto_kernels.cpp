@@ -369,6 +369,14 @@ void c_ct_memcpy_if(uint8_t* dst, const uint8_t* src, int n, uint8_t cond) {
         dst[i] = static_cast<uint8_t>((dst[i] & ~mask) | (src[i] & mask));
     }
 }
+void c_ct_cswap_bytes(uint8_t* a, uint8_t* b, int n, uint8_t cond) {
+    uint8_t mask = static_cast<uint8_t>(-(cond & 1U));
+    for (int i = 0; i < n; ++i) {
+        uint8_t t = static_cast<uint8_t>(mask & (a[i] ^ b[i]));
+        a[i] ^= t;
+        b[i] ^= t;
+    }
+}
 uint64_t c_tonelli_shanks(uint64_t n, uint64_t p) {
     return tonelli_shanks(n, p);
 }

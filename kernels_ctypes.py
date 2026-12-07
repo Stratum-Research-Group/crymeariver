@@ -69,6 +69,14 @@ _lib.c_ct_memcpy_if.argtypes = [
 ]
 _lib.c_ct_memcpy_if.restype = None
 
+_lib.c_ct_cswap_bytes.argtypes = [
+    ctypes.POINTER(ctypes.c_uint8),
+    ctypes.POINTER(ctypes.c_uint8),
+    ctypes.c_int,
+    ctypes.c_uint8,
+]
+_lib.c_ct_cswap_bytes.restype = None
+
 _lib.c_tonelli_shanks.argtypes = [ctypes.c_uint64, ctypes.c_uint64]
 _lib.c_tonelli_shanks.restype = ctypes.c_uint64
 
@@ -160,6 +168,14 @@ def ct_memcpy_if(dst: bytearray, src: bytes, cond: int) -> None:
     dst_arr = (ctypes.c_uint8 * n).from_buffer(dst)
     src_arr = (ctypes.c_uint8 * n).from_buffer_copy(src)
     _lib.c_ct_memcpy_if(dst_arr, src_arr, n, cond & 1)
+
+
+def ct_cswap_bytes(a: bytearray, b: bytearray, cond: int) -> None:
+    n = len(a)
+    assert len(b) == n
+    a_arr = (ctypes.c_uint8 * n).from_buffer(a)
+    b_arr = (ctypes.c_uint8 * n).from_buffer(b)
+    _lib.c_ct_cswap_bytes(a_arr, b_arr, n, cond & 1)
 
 
 def tonelli_shanks(n: int, p: int) -> int:

@@ -169,3 +169,14 @@
 - `C105` PBKDF2-HMAC-SHA256 fixed-salt collision (`1/20` unique) vs per-user 128-bit random salt (`20/20` unique)
 - `C106` RFC 6962 domain-separated 16-leaf Merkle inclusion proofs (`16/16` valid, `0/16` tampered-sibling, `0/16` wrong-leaf)
 - Updated `README.md` (`C1`–`C106` + Category Index), `CHALLENGE_WEAKNESSES.md` (`C101`–`C106`), `CITATION.cff` (`3.1.0`), and synced `RESULTS.md` & `RESULTS.json` (129 rows, zero `[SKIP]`, zero `[FAIL]`)
+
+## [3.2.0] - 2026-12-07
+### Added
+- `C107` AEAD key commitment (`SHA-256("kc-v1" || key || nonce)`, `20/20` valid, `0/20` cross-key bypass)
+- `C108` Constant-time C++20 `c_ct_cswap_bytes` conditional byte-buffer swap (`1000/1000` exact, `cond0_vs_cond1_ratio=1.01x`)
+- `C109` RFC 6979 deterministic ECDSA nonce derivation (HMAC-DRBG, `20/20` repeat match, `20/20` distinct-message unique)
+- `C110` Proactive Secret Sharing (Shamir 3-of-5 zero-constant share refresh, `20/20` refreshed, `0/20` mixed-epoch leak)
+- `C111` RSA-PSS salt length (`salt_length=0` deterministic `1/20` vs `PSS.MAX_LENGTH` `20/20` unique)
+- `C112` RFC 5869 HKDF-SHA256 output ceiling (`8,160` bytes OK, `8,161` bytes rejected with `ValueError`)
+- Extended `C100` integrity gate to verify every script registered in `challenges/run_all.py` exists on disk (`missing_runner=0`)
+- Updated `README.md` (`C1`–`C112` + Category Index), `CHALLENGE_WEAKNESSES.md` (`C107`–`C112`), `CITATION.cff` (`3.2.0`), and synced `RESULTS.md` & `RESULTS.json` (135 rows, zero `[SKIP]`, zero `[FAIL]`)

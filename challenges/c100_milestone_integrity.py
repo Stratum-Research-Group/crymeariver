@@ -35,14 +35,25 @@ def main():
     fails = sum(1 for r in rows if "[FAIL]" in str(r.get("status", "")))
     skips = sum(1 for r in rows if "[SKIP]" in str(r.get("status", "")))
 
+    # Also verify every script listed in challenges/run_all.py exists on disk
+    run_all_path = os.path.join(root, "challenges", "run_all.py")
+    missing_runner = []
+    with open(run_all_path, "r", encoding="utf-8") as fh:
+        for line in fh:
+            if '"challenges/' in line:
+                rel = line.split('"challenges/', 1)[1].split('"', 1)[0]
+                if not os.path.exists(os.path.join(root, "challenges", rel)):
+                    missing_runner.append(rel)
+
     print(
         f"c100_milestone_integrity: challenge_files={total_files} "
         f"(py={len(py_files)}, sage={len(sage_files)}), "
-        f"missing_docstrings={len(missing_docs)}, "
+        f"missing_docstrings={len(missing_docs)}, missing_runner={len(missing_runner)}, "
         f"results_rows={len(rows)}, fails={fails}, skips={skips}"
     )
     assert total_files >= 100, f"expected >=100 challenge files, got {total_files}"
     assert len(missing_docs) == 0, f"missing docstrings: {missing_docs}"
+    assert len(missing_runner) == 0, f"missing runner scripts: {missing_runner}"
     assert fails == 0 and skips == 0
 
 

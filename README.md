@@ -126,7 +126,7 @@ python3 challenges/run_all.py
 
 ---
 
-## Challenge Index (`C1`–`C106`)
+## Challenge Index (`C1`–`C112`)
 
 | ID | Script | What It Demonstrates |
 | :--- | :--- | :--- |
@@ -237,13 +237,19 @@ python3 challenges/run_all.py
 | `C104` | `c104_hmac_short_key_bruteforce.py` | Weak 16-bit HMAC-SHA256 key exhaustive search (`1/1`) vs 256-bit key control (`0/256`) |
 | `C105` | `c105_pbkdf2_salt_reuse.py` | PBKDF2-HMAC-SHA256 fixed-salt collision (`1/20` unique) vs per-user 128-bit random salt (`20/20`) |
 | `C106` | `c106_merkle_inclusion_proof.py` | RFC 6962 domain-separated 16-leaf Merkle inclusion proofs (`16/16` valid, `0/16` bypasses) |
+| `C107` | `c107_aead_key_commitment.py` | AEAD key commitment (`SHA-256("kc-v1" \|\| key \|\| nonce)`, `20/20` valid, `0/20` cross-key bypass) |
+| `C108` | `c108_ct_cswap_bytes.py` | Constant-time C++20 `c_ct_cswap_bytes` conditional byte-buffer swap (`1000/1000` exact, `ratio ~ 1.0x`) |
+| `C109` | `c109_ecdsa_rfc6979_determinism.py` | RFC 6979 deterministic ECDSA nonce derivation (`20/20` repeat match, `20/20` distinct-msg unique) |
+| `C110` | `c110_shamir_share_refresh.py` | Proactive Secret Sharing (Shamir 3-of-5 zero-constant share refresh, `20/20` ok, `0/20` mixed leak) |
+| `C111` | `c111_rsa_pss_salt_length.py` | RSA-PSS salt length (`salt_length=0` deterministic `1/20` vs `PSS.MAX_LENGTH` `20/20` unique) |
+| `C112` | `c112_hkdf_expand_limit.py` | RFC 5869 HKDF-SHA256 output ceiling (`8,160` bytes OK, `8,161` bytes rejected with `ValueError`) |
 
-### Category Index (`C1`–`C106`)
-- **RSA & Factoring:** `C1`, `C2A`, `C2B`, `C3`, `C4`, `C7`, `C8`, `C9`, `C10`, `C14`, `C19`, `C20`, `C23`, `C26`, `C33`, `C34`, `C37`, `C41`, `C46`, `C53`, `C55`, `C57`, `C62`, `C68`, `C72`, `C73`, `C74`, `C75`, `C78`, `C82`, `C85`, `C86`, `C90`, `C97`
-- **ECC, ECDSA, DH, ElGamal, Schnorr & Ed25519:** `C5`, `C6`, `C15`, `C16`, `C28`, `C32`, `C36`, `C38`, `C47`, `C48`, `C51`, `C60`, `C63`, `C69`, `C83`, `C91`, `C93`, `C97`, `C98`, `C102`
+### Category Index (`C1`–`C112`)
+- **RSA & Factoring:** `C1`, `C2A`, `C2B`, `C3`, `C4`, `C7`, `C8`, `C9`, `C10`, `C14`, `C19`, `C20`, `C23`, `C26`, `C33`, `C34`, `C37`, `C41`, `C46`, `C53`, `C55`, `C57`, `C62`, `C68`, `C72`, `C73`, `C74`, `C75`, `C78`, `C82`, `C85`, `C86`, `C90`, `C97`, `C111`
+- **ECC, ECDSA, DH, ElGamal, Schnorr & Ed25519:** `C5`, `C6`, `C15`, `C16`, `C28`, `C32`, `C36`, `C38`, `C47`, `C48`, `C51`, `C60`, `C63`, `C69`, `C83`, `C91`, `C93`, `C97`, `C98`, `C102`, `C109`
 - **Lattice & Post-Quantum (FIPS 203/204/205, Hash-Based & Hybrid):** `C13`, `C24`, `C30`, `C31`, `C64`, `C67`, `C99`, `C101`
-- **Symmetric, AEAD, Hash & KDF:** `C17`, `C18`, `C21`, `C22`, `C25`, `C35`, `C39`, `C40`, `C42`, `C43`, `C45`, `C49`, `C52`, `C54`, `C58`, `C66`, `C70`, `C71`, `C79`, `C84`, `C87`, `C92`, `C94`, `C96`, `C102`, `C104`, `C105`, `C106`
-- **Quantum, Side-Channel, Constant-Time, PCA & Protocol/Threshold:** `C11`, `C12`, `C27`, `C29`, `C44`, `C50`, `C56`, `C59`, `C61`, `C65`, `C76`, `C77`, `C80`, `C81`, `C88`, `C89`, `C95`, `C100`, `C103`
+- **Symmetric, AEAD, Hash & KDF:** `C17`, `C18`, `C21`, `C22`, `C25`, `C35`, `C39`, `C40`, `C42`, `C43`, `C45`, `C49`, `C52`, `C54`, `C58`, `C66`, `C70`, `C71`, `C79`, `C84`, `C87`, `C92`, `C94`, `C96`, `C102`, `C104`, `C105`, `C106`, `C107`, `C112`
+- **Quantum, Side-Channel, Constant-Time, PCA & Protocol/Threshold:** `C11`, `C12`, `C27`, `C29`, `C44`, `C50`, `C56`, `C59`, `C61`, `C65`, `C76`, `C77`, `C80`, `C81`, `C88`, `C89`, `C95`, `C100`, `C103`, `C108`, `C110`
 
 ---
 

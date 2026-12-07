@@ -113,6 +113,12 @@ CHALLENGES = [
     ("python3", "challenges/c104_hmac_short_key_bruteforce.py"),
     ("python3", "challenges/c105_pbkdf2_salt_reuse.py"),
     ("python3", "challenges/c106_merkle_inclusion_proof.py"),
+    ("python3", "challenges/c107_aead_key_commitment.py"),
+    ("python3", "challenges/c108_ct_cswap_bytes.py"),
+    ("python3", "challenges/c109_ecdsa_rfc6979_determinism.py"),
+    ("python3", "challenges/c110_shamir_share_refresh.py"),
+    ("python3", "challenges/c111_rsa_pss_salt_length.py"),
+    ("python3", "challenges/c112_hkdf_expand_limit.py"),
 ]
 
 

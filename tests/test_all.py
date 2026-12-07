@@ -347,3 +347,18 @@ def test_c101_to_c106_smoke():
     c104.main()
     c105.main()
     c106.main()
+
+
+def test_c107_to_c112_smoke():
+    import challenges.c107_aead_key_commitment as c107
+    import challenges.c108_ct_cswap_bytes as c108
+    import challenges.c109_ecdsa_rfc6979_determinism as c109
+    import challenges.c110_shamir_share_refresh as c110
+    import challenges.c111_rsa_pss_salt_length as c111
+    import challenges.c112_hkdf_expand_limit as c112
+    c107.main()
+    c108.main()
+    c109.main()
+    c110.main()
+    c111.main()
+    c112.main()

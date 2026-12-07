@@ -133,3 +133,9 @@ Generated automatically by `challenges/run_all.py`.
 | `challenges/c104_hmac_short_key_bruteforce.py` | `[PASS] c104_hmac_short_key_bruteforce: weak16_recovered=1/1 (attempts=39914), strong256_hits=0/256` |
 | `challenges/c105_pbkdf2_salt_reuse.py` | `[PASS] c105_pbkdf2_salt_reuse: fixed_salt_unique=1/20, random_salt_unique=20/20` |
 | `challenges/c106_merkle_inclusion_proof.py` | `[PASS] c106_merkle_inclusion_proof: valid=16/16, tampered_sib_bypass=0/16, wrong_leaf_bypass=0/16` |
+| `challenges/c107_aead_key_commitment.py` | `[PASS] c107_aead_key_commitment: valid=20/20, wrong_key_bypass=0/20` |
+| `challenges/c108_ct_cswap_bytes.py` | `[PASS] c108_ct_cswap_bytes: exact=1000/1000, cond0_vs_cond1_ratio=1.01x PASS` |
+| `challenges/c109_ecdsa_rfc6979_determinism.py` | `[PASS] c109_ecdsa_rfc6979_determinism: repeat_match=20/20, distinct_msgs_unique_k=20/20` |
+| `challenges/c110_shamir_share_refresh.py` | `[PASS] c110_shamir_share_refresh: refreshed_ok=20/20, mixed_epoch_leak=0/20` |
+| `challenges/c111_rsa_pss_salt_length.py` | `[PASS] c111_rsa_pss_salt_length: salt0_unique=1/20, max_salt_unique=20/20` |
+| `challenges/c112_hkdf_expand_limit.py` | `[PASS] c112_hkdf_expand_limit: max_8160B_ok=1/1, over_8161B_rejected=1/1` |
