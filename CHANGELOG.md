@@ -145,3 +145,15 @@
 - `C93` Ed25519 batch verification + single-corrupted-signature detection (`20/20` caught)
 - `C94` HKDF-SHA256 entropy extraction from biased IKM (`100/100` unique PRKs, `mean_byte=128.4/255`)
 - Updated `README.md` (`C1`–`C94` + Category Index), `CHALLENGE_WEAKNESSES.md` (`C89`–`C94`), `CITATION.cff` (`2.4.0`), and synced `RESULTS.md` & `RESULTS.json` (115 rows, zero `[SKIP]`, zero `[FAIL]`)
+
+## [3.0.0] - 2026-12-07
+### Fixed
+- `C27` & `C59`: Applied median-of-5 interleaved timing to eliminate shared-runner CPU-noise flakes (matching `C43`/`C61`/`C76`).
+### Added
+- `C95` Volatile C++20 secure memory zeroization (`c_ct_memzero` in `crypto_kernels.cpp`, `256/256` buffer sizes wiped)
+- `C96` AES-GCM 8-bit tag truncation blind forgery (`1/1` in <=256 tries) vs full 128-bit tag (`0/256`)
+- `C97` Signature size & verification benchmark: RSA-1024 PSS (`128B`) vs P-256 ECDSA (`~71B`) vs Ed25519 (`64B`)
+- `C98` Diffie-Hellman malicious peer public key (`pub=1` / `pub=p-1`) shared-secret collapse vs strict safe-prime validation (`4/4` bad rejected)
+- `C99` Hash-based Lamport One-Time Signature (OTS) 2-message key-reuse exposure (~50% private preimages leaked) vs stateful one-time-use control
+- `C100` Suite-wide milestone integrity gate verifying `C1`–`C100` challenge files, docstrings, and zero `[FAIL]`/`[SKIP]` rows in `RESULTS.json`
+- Updated `README.md` (`C1`–`C100` + Category Index), `CHALLENGE_WEAKNESSES.md` (`C95`–`C100`), `CITATION.cff` (`3.0.0`), and synced `RESULTS.md` & `RESULTS.json` (121 rows, zero `[SKIP]`, zero `[FAIL]`)

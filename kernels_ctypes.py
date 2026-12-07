@@ -58,6 +58,9 @@ _lib.c_ct_zero_u64.restype = ctypes.c_uint64
 _lib.c_ct_nonzero_u64.argtypes = [ctypes.c_uint64]
 _lib.c_ct_nonzero_u64.restype = ctypes.c_uint64
 
+_lib.c_ct_memzero.argtypes = [ctypes.POINTER(ctypes.c_uint8), ctypes.c_int]
+_lib.c_ct_memzero.restype = None
+
 _lib.c_tonelli_shanks.argtypes = [ctypes.c_uint64, ctypes.c_uint64]
 _lib.c_tonelli_shanks.restype = ctypes.c_uint64
 
@@ -135,6 +138,12 @@ def ct_zero_u64(a: int) -> int:
 
 def ct_nonzero_u64(a: int) -> int:
     return int(_lib.c_ct_nonzero_u64(a))
+
+
+def ct_memzero(buf: bytearray) -> None:
+    n = len(buf)
+    arr = (ctypes.c_uint8 * n).from_buffer(buf)
+    _lib.c_ct_memzero(arr, n)
 
 
 def tonelli_shanks(n: int, p: int) -> int:

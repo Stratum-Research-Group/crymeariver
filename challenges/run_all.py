@@ -101,6 +101,12 @@ CHALLENGES = [
     ("python3", "challenges/c92_chacha20_aad_tag_integrity.py"),
     ("python3", "challenges/c93_ed25519_batch_verify.py"),
     ("python3", "challenges/c94_hkdf_entropy_extract.py"),
+    ("python3", "challenges/c95_ct_memzero.py"),
+    ("python3", "challenges/c96_aes_gcm_tag_truncation.py"),
+    ("python3", "challenges/c97_sig_size_speed_bench.py"),
+    ("python3", "challenges/c98_dh_generator_validation.py"),
+    ("python3", "challenges/c99_lamport_ots_reuse.py"),
+    ("python3", "challenges/c100_milestone_integrity.py"),
 ]
 
 

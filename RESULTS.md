@@ -121,3 +121,9 @@ Generated automatically by `challenges/run_all.py`.
 | `challenges/c92_chacha20_aad_tag_integrity.py` | `[PASS] C92 ChaCha20-Poly1305 AAD/Tag Integrity: valid=50/50, aad_bypass=0/50, tag_bypass=0/50 PASS (1.0 ms)` |
 | `challenges/c93_ed25519_batch_verify.py` | `[PASS] C93 Ed25519 Batch Verification: valid_batch=PASS, single_corrupt_caught=20/20 (19.2 ms)` |
 | `challenges/c94_hkdf_entropy_extract.py` | `[PASS] C94 HKDF Entropy Extraction: 100/100 unique PRKs, mean_byte=128.4/255 PASS (0.5 ms)` |
+| `challenges/c95_ct_memzero.py` | `[PASS] c95_ct_memzero: nonzero_before=64/64, nonzero_after=0/64, sizes_wiped=256/256` |
+| `challenges/c96_aes_gcm_tag_truncation.py` | `[PASS] c96_aes_gcm_tag_truncation: 8bit_forged=1/1 (attempts=100), 128bit_forged=0/256, orig_tag_len=16B` |
+| `challenges/c97_sig_size_speed_bench.py` | `[PASS] c97_sig_size_speed_bench: RSA1024=128B (0.41ms/50v), P256=71B (2.24ms/50v), Ed25519=64B (3.66ms/50v)` |
+| `challenges/c98_dh_generator_validation.py` | `[PASS] c98_dh_generator_validation: collapse=1/1 (s1=1, spm1_in_order2=True), bad_rejected=4/4, good_accepted=1/1` |
+| `challenges/c99_lamport_ots_reuse.py` | `[PASS] c99_lamport_ots_reuse: verify=2/2, both_preimages_leaked=115/256 (44.9%), ots_reuse_blocked=1/1` |
+| `challenges/c100_milestone_integrity.py` | `[PASS] c100_milestone_integrity: challenge_files=101 (py=98, sage=3), missing_docstrings=0, results_rows=121, fails=0, skips=0` |

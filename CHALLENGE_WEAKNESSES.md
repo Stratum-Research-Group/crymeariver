@@ -92,3 +92,9 @@
 - **`C92` (ChaCha20-Poly1305 AAD/Tag Integrity):** Single-bit AAD or tag tampering is rejected `50/50` times.
 - **`C93` (Ed25519 Batch Verification):** Confirms any single corrupted signature in a 20-signature batch is caught (`20/20`).
 - **`C94` (HKDF Entropy Extraction):** Salted HKDF-SHA256 extracts uniform pseudorandom keys from biased IKM.
+- **`C95` (Volatile Secure Memory Zeroization):** Plain `memset` on dead stack buffers can be elided by optimizing compilers; `c_ct_memzero` uses `volatile uint8_t*` writes that cannot be optimized away.
+- **`C96` (AES-GCM Tag Truncation):** Truncating GCM tags (e.g., to 8 bits) allows blind forgery in `<= 256` attempts; enforce full 128-bit tags.
+- **`C97` (Signature Size & Speed):** Compares RSA-1024 PSS (128B), ECDSA P-256 (~71B), and Ed25519 (64B) signature sizes and verification throughput.
+- **`C98` (DH Generator / Peer Public Key Validation):** Unvalidated `pub=1` or `pub=p-1` collapses DH shared secrets to `{1, p-1}`; enforce `2 <= pub <= p-2` and subgroup order checks.
+- **`C99` (Lamport OTS Key Reuse):** Reusing a hash-based Lamport OTS keypair across two messages exposes ~50% of the remaining private preimages; enforce strict one-time-use state.
+- **`C100` (Milestone Integrity Gate):** Automated suite-wide check verifying `C1`–`C100` script presence, module docstrings, and zero `[FAIL]`/`[SKIP]` entries in `RESULTS.json`.

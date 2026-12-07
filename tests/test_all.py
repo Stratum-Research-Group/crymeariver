@@ -317,3 +317,18 @@ def test_c89_to_c94_smoke():
     c92.main()
     c93.main()
     c94.main()
+
+
+def test_c95_to_c100_smoke():
+    import challenges.c95_ct_memzero as c95
+    import challenges.c96_aes_gcm_tag_truncation as c96
+    import challenges.c97_sig_size_speed_bench as c97
+    import challenges.c98_dh_generator_validation as c98
+    import challenges.c99_lamport_ots_reuse as c99
+    import challenges.c100_milestone_integrity as c100
+    c95.main()
+    c96.main()
+    c97.main()
+    c98.main()
+    c99.main()
+    c100.main()

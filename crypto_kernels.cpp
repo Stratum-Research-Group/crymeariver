@@ -357,6 +357,12 @@ uint64_t c_ct_zero_u64(uint64_t a) {
 uint64_t c_ct_nonzero_u64(uint64_t a) {
     return (a | (~a + 1ULL)) >> 63;
 }
+void c_ct_memzero(uint8_t* buf, int n) {
+    volatile uint8_t* p = buf;
+    for (int i = 0; i < n; ++i) {
+        p[i] = 0;
+    }
+}
 uint64_t c_tonelli_shanks(uint64_t n, uint64_t p) {
     return tonelli_shanks(n, p);
 }
