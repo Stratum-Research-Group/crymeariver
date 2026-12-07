@@ -507,3 +507,15 @@
 - Added `C296` (`c296_nonce_birthday_collision_bound.py`): Random nonce birthday collision bound vs. 192-bit XChaCha20 nonces.
 - Added `C297` (`c297_batch_verify_rogue_cancellation.py`): Schnorr / EdDSA unweighted batch-verification rogue cancellation.
 - Added `C298` (`c298_blind_rsa_factor_reuse_link.py`): Blind-RSA (RFC 9474) unlinkability break on blinding-factor reuse.
+
+
+## [7.0.0] - 2026-12-07
+### Tricentennial Milestone (`C1`–`C306`)
+- Added `C299` (`c299_sidh_torsion_aux_attack.py`): SIDH / isogeny torsion-point auxiliary-information attack (Castryck-Decru model).
+- Added `C300` (`c300_tricentennial_milestone_gate.py`): Tricentennial Milestone integrity gate (`>= 300` challenges, registry, version sync, `RESULTS.json` 0 FAIL).
+- Added `C301` (`c301_bip32_nonhardened_key_escalation.py`): BIP-32 HD wallet non-hardened child key escalation to master key.
+- Added `C302` (`c302_pedersen_trapdoor_equivocation.py`): Pedersen commitment binding break via known discrete-log trapdoor.
+- Added `C303` (`c303_jwe_invalid_curve_cve_2017_11424.py`): JWE ECDH-ES invalid-curve CRT key recovery (CVE-2017-11424).
+- Added `C304` (`c304_rainbow_table_vs_salted_scrypt.py`): Unsalted fast-hash rainbow-table cracking vs. salted memory-hard `scrypt`.
+- Added `C305` (`c305_cross_chain_replay_eip155.py`): Cross-chain transaction signature replay vs. EIP-155 `chain_id` domain binding.
+- Added `C306` (`c306_aead_partitioning_oracle.py`): AEAD multi-key partitioning-oracle key recovery vs. key-committing AEAD.

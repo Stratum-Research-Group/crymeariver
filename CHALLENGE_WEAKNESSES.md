@@ -303,3 +303,12 @@
 - **C296 (`c296_nonce_birthday_collision_bound.py`)**: Random 24-bit nonce birthday collision bound vs. 192-bit XChaCha20 extended nonces (`10/10` vs `0/10`).
 - **C297 (`c297_batch_verify_rogue_cancellation.py`)**: Schnorr / EdDSA unweighted batch-verification rogue cancellation vs. random per-signature weights (`20/20` vs `0/20`).
 - **C298 (`c298_blind_rsa_factor_reuse_link.py`)**: Blind-RSA (RFC 9474) unlinkability break on blinding-factor reuse vs. fresh CSPRNG blinding factors (`20/20` vs `0/20`).
+
+- **C299 (`c299_sidh_torsion_aux_attack.py`)**: SIDH / isogeny torsion-point auxiliary-information 2-adic bit recovery (Castryck-Decru model) vs. CSIDH/SQIsign without auxiliary torsion images (`10/10` vs `0/10`).
+- **C300 (`c300_tricentennial_milestone_gate.py`)**: Tricentennial Milestone integrity gate (`>= 300` challenge files, docstrings, registry, version sync, `RESULTS.json` 0 FAIL).
+- **C301 (`c301_bip32_nonhardened_key_escalation.py`)**: BIP-32 HD wallet non-hardened child private-key escalation to master key vs. hardened derivation (`20/20` vs `0/20`).
+- **C302 (`c302_pedersen_trapdoor_equivocation.py`)**: Pedersen commitment binding break via known discrete-log trapdoor `h = g^alpha` vs. NUMS generator (`20/20` vs `0/20`).
+- **C303 (`c303_jwe_invalid_curve_cve_2017_11424.py`)**: JWE ECDH-ES invalid-curve CRT key recovery (CVE-2017-11424) vs. on-curve validation (`5/5` vs `0/5`).
+- **C304 (`c304_rainbow_table_vs_salted_scrypt.py`)**: Unsalted fast-hash rainbow-table O(1) cracking vs. per-user salted memory-hard `scrypt` (`20/20` vs `0/20`).
+- **C305 (`c305_cross_chain_replay_eip155.py`)**: Cross-chain transaction signature replay vs. EIP-155 `chain_id` domain separation (`20/20` vs `0/20`).
+- **C306 (`c306_aead_partitioning_oracle.py`)**: AEAD multi-key partitioning-oracle key recovery in `O(log2 |S|)` queries vs. key-committing AEAD (`10/10` vs `0/10`).
