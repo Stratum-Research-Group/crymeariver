@@ -162,8 +162,24 @@ def main():
     v_pair[0], v_pair[1] = 2, -2  # doubled-coord norm^2 = 8 (unscaled norm^2 = 4 -> doubled = 8)
     assert int(np.sum(v_pair ** 2)) == 8
 
+    # 7. 64-qubit Clifford Stabilizer Tableau (PaperLib: CliffordStabilizer.lean — Gottesman-Knill in P)
+    # Symplectic binary tableau [X | Z] for a 64-qubit GHZ state: H(0), CNOT(0->1..63)
+    n_stab = 64
+    X_tab = np.zeros((n_stab, n_stab), dtype=np.uint8)
+    Z_tab = np.eye(n_stab, dtype=np.uint8)
+    # Hadamard on qubit 0: swap X[:,0] and Z[:,0]
+    X_tab[:, 0], Z_tab[:, 0] = Z_tab[:, 0].copy(), X_tab[:, 0].copy()
+    # CNOT(0 -> j): X[:,j] ^= X[:,0], Z[:,0] ^= Z[:,j]
+    for j in range(1, n_stab):
+        X_tab[:, j] ^= X_tab[:, 0]
+        Z_tab[:, 0] ^= Z_tab[:, j]
+    # Verify stabilizer commutativity (symplectic inner product X Z^T + Z X^T == 0 mod 2)
+    comm = (X_tab @ Z_tab.T + Z_tab @ X_tab.T) % 2
+    assert int(np.max(comm)) == 0, "Clifford stabilizer tableau non-commuting"
+    assert int(X_tab[0].sum()) == n_stab  # X_0 X_1 ... X_63 stabilizer of 64-qubit GHZ
+
     ms = (time.perf_counter() - t0) * 1000
-    print(f"C29 Cayley Tensor-Cell Qubit ({n_qubits}q, {backend}): unitary_err={unitary_err:.1e}, grover_p={p_target:.4f}, quant_err={quant_norm_err:.1e}, symp_err={symp_err:.1e}, e8=240, leech=196560, q8_drift={drift_lsb:.2f}/{max_steps} ({ms:.1f} ms)")
+    print(f"C29 Cayley Tensor-Cell Qubit ({n_qubits}q, {backend}): unitary_err={unitary_err:.1e}, grover_p={p_target:.4f}, quant_err={quant_norm_err:.1e}, symp_err={symp_err:.1e}, e8=240, leech=196560, q8_drift={drift_lsb:.2f}/{max_steps}, clifford_ghz={n_stab}q ({ms:.1f} ms)")
 
 
 if __name__ == "__main__":
