@@ -62,7 +62,7 @@ def main():
                 low = line.lower()
                 if "skipped" in low:
                     tag = "SKIP"
-                elif any(k in low for k in ("pass", "recovered", "factored", "checked")):
+                elif any(k in low for k in ("pass", "recovered", "factored", "checked", "lwe_dist", "grover_p")):
                     tag = "PASS"
                 else:
                     tag = "INFO"

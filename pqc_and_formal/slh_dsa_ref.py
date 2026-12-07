@@ -10,7 +10,8 @@ Byte-exact validated against the NIST ACVP server vectors by
 FIPS 205 ACVP test vectors. Reference code: clarity over speed; not
 constant-time.
 """
-import hashlib, hmac as _hmac
+import hashlib
+import hmac as _hmac
 
 # ---- Table 2: n, h, d, h', a, k, lg_w, m -----------------------------------
 _PARAMS = {

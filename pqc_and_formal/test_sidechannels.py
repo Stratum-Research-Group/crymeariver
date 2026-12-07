@@ -15,8 +15,10 @@ native code.
 
 Sample size: SIDE_N env var (default 800 per class).
 """
-import gc, os, random, time
-import pytest
+import gc
+import os
+import random
+import time
 from kyber_py.ml_kem import ML_KEM_768
 from dilithium_py.ml_dsa import ML_DSA_65
 

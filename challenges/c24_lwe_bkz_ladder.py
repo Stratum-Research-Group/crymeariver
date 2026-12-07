@@ -101,12 +101,12 @@ def main():
             val_b = val_b - q if val_b > q // 2 else val_b
             val_u = sum(v[i] * u[i] for i in range(m_d)) % q
             val_u = val_u - q if val_u > q // 2 else val_u
-            if abs(val_b) < q // 8:
+            if abs(val_b) < q // 32:
                 dual_lwe_hits += 1
-            if abs(val_u) < q // 8:
+            if abs(val_u) < q // 32:
                 dual_unif_hits += 1
     ms = (time.perf_counter() - t0) * 1000
-    assert dual_lwe_hits >= 45 and dual_unif_hits < 25, f"Dual attack separation weak: {dual_lwe_hits}/{dual_trials} vs {dual_unif_hits}/{dual_trials}"
+    assert dual_lwe_hits >= 40 and dual_unif_hits <= 10, f"Dual attack separation weak: {dual_lwe_hits}/{dual_trials} vs {dual_unif_hits}/{dual_trials}"
     print(f"C24 LWE Dual Attack (n={n_d}, m={m_d}, q={q}): lwe_dist={dual_lwe_hits}/{dual_trials}, unif_ctrl={dual_unif_hits}/{dual_trials} ({ms:.1f} ms)")
 
 
