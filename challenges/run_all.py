@@ -63,6 +63,10 @@ CHALLENGES = [
     ("python3", "challenges/c54_aes_gcm_non96_iv.py"),
     ("python3", "challenges/c55_textbook_rsa_homomorphism.py"),
     ("python3", "challenges/c56_shamir_biased_coeff.py"),
+    ("python3", "challenges/c57_rsa_pss_vs_pkcs1v15.py"),
+    ("python3", "challenges/c58_chacha20_nonce_reuse.py"),
+    ("python3", "challenges/c59_ct_sbox_lookup.py"),
+    ("python3", "challenges/c60_ed25519_context_sep.py"),
 ]
 
 

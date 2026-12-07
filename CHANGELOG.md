@@ -68,3 +68,12 @@
 - `CUDA_CHECK` + `cudaEvent` GPU-only timing in `batch_modexp.cu` (`7.41 ms` for 1M 64-bit CT modexps)
 - Exposed `pow_mod64_vartime` and `batch_pow_mod64_omp` in `kernels_ctypes.py`
 - Synced `RESULTS.md` & `RESULTS.json` (77 rows, zero `[SKIP]`) and updated `CITATION.cff` (`1.5.0`)
+
+## [1.6.0] - 2026-12-07
+### Added
+- `C57` RSA-PSS randomized salt (`20/20` unique) vs PKCS#1 v1.5 deterministic signatures (`1/20`)
+- `C58` ChaCha20 stream-cipher nonce-reuse keystream recovery (`50/50`) + unique-nonce control (`0/50`)
+- `C59` Constant-time C++20 `c_sbox_ct_lookup` (`256/256` exact, branchless full-table scan)
+- `C60` Ed25519 RFC 8032 deterministic signing + cross-context domain-separation control (`0/1`)
+- Restricted CI `push` trigger to `branches: [main]` so release tags don't trigger duplicate runs
+- Updated `CHALLENGE_WEAKNESSES.md` (`C53`–`C60`), `CITATION.cff` (`1.6.0`), and synced `RESULTS.md` & `RESULTS.json` (81 rows, zero `[SKIP]`)

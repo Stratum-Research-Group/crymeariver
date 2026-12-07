@@ -214,3 +214,14 @@ def test_c53_to_c56_smoke():
     c54.main()
     c55.main()
     c56.main()
+
+
+def test_c57_to_c60_smoke():
+    import challenges.c57_rsa_pss_vs_pkcs1v15 as c57
+    import challenges.c58_chacha20_nonce_reuse as c58
+    import challenges.c59_ct_sbox_lookup as c59
+    import challenges.c60_ed25519_context_sep as c60
+    c57.main()
+    c58.main()
+    c59.main()
+    c60.main()

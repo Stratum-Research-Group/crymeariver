@@ -43,3 +43,13 @@
 - **`C50` (JWT Key Confusion):** Trusting untrusted header `alg` allows `alg: none` bypass and RS256-to-HS256 signing with the server's public PEM. Mitigation: strict server-side algorithm allowlist.
 - **`C51` (Unauthenticated DH MitM):** Ephemeral DH without identity authentication allows active key substitution. Mitigation: sign ephemeral keys with a long-term identity key (ECDHE + ECDSA/Ed25519).
 - **`C52` (HKDF Domain Separation):** Omitting `info` context causes cross-protocol key reuse collisions. Mitigation: unique protocol/purpose `info` labels.
+
+## Native Kernels, Stream Ciphers & Constant-Time Controls (`C53`–`C60`)
+- **`C53` (Native C++20 CRT Fault Guard):** Verifies `c_rsa_crt_decrypt_verified` rejects `100/100` faulted decryptions (`0` leaks) and verifies `c_batch_pow_mod64_omp`.
+- **`C54` (AES-GCM Non-96-bit IV):** Non-96-bit IVs route through GHASH $J_0$ derivation; strict 96-bit IV enforcement eliminates GHASH-IV collisions.
+- **`C55` (Textbook RSA Homomorphism):** Unpadded RSA is multiplicatively homomorphic ($s(m_1 m_2)=s(m_1)s(m_2)$). Mitigation: RSA-PSS.
+- **`C56` (Shamir Biased Coefficients):** Narrow polynomial slopes leak secrets from $t-1$ shares. Mitigation: uniform full-field `secrets.randbelow(P)`.
+- **`C57` (RSA-PSS vs PKCS#1 v1.5):** Randomized PSS salts eliminate deterministic signature correlation and lax-parser forgery.
+- **`C58` (ChaCha20 Nonce Reuse):** Reusing a 128-bit counter/nonce turns ChaCha20 into a two-time pad. Mitigation: unique per-message nonces.
+- **`C59` (Constant-Time C++20 S-Box):** Branchless 256-byte full-table scan (`c_sbox_ct_lookup`) eliminates secret-indexed cache-timing leaks.
+- **`C60` (Ed25519 Context Separation):** RFC 8032 deterministic signing with explicit domain-separation context prefixes prevents cross-context replay.

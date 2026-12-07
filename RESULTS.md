@@ -83,3 +83,7 @@ Generated automatically by `challenges/run_all.py`.
 | `challenges/c54_aes_gcm_non96_iv.py` | `[PASS] C54 AES-GCM Non-96-bit IV GHASH: j0_derived=PASS, strict_96bit_ctrl=0/3 (0.6 ms)` |
 | `challenges/c55_textbook_rsa_homomorphism.py` | `[PASS] C55 Textbook RSA Homomorphism: 20/20 forged, rsa_pss_ctrl=0/1 PASS (102.5 ms)` |
 | `challenges/c56_shamir_biased_coeff.py` | `[PASS] C56 Shamir Biased-Coeff Leak (t-1=1): 20/20 narrowed, full_field_ctrl=0/20 PASS (0.1 ms)` |
+| `challenges/c57_rsa_pss_vs_pkcs1v15.py` | `[PASS] C57 RSA-PSS vs PKCS#1 v1.5: pkcs1v15_unique=1/20, rsa_pss_unique=20/20 PASS (8.1 ms)` |
+| `challenges/c58_chacha20_nonce_reuse.py` | `[PASS] C58 ChaCha20 Nonce-Reuse: 50/50 recovered, unique_nonce_ctrl=0/50 (5.5 ms)` |
+| `challenges/c59_ct_sbox_lookup.py` | `[PASS] C59 Constant-Time C++20 S-Box: 256/256 exact, idx0_vs_idx255_ratio=0.69x PASS (21.1 ms)` |
+| `challenges/c60_ed25519_context_sep.py` | `[PASS] C60 Ed25519 Deterministic + Context-Sep: det_match=1/1 PASS, cross_ctx_ctrl=0/1 (1.1 ms)` |

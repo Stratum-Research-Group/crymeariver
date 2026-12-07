@@ -22,7 +22,7 @@
 Crymeariver is designed around four core engineering principles:
 
 1. **Reproducible Weaknesses, Not Hand-Waving:**  
-   Every attack (`C1`–`C52`) is a self-contained, deterministic script with explicit success/failure counts and negative controls (e.g., `b=0` HNP control, RSA-OAEP against Hastad $e=3$, verify-before-release against Bellcore CRT faults, Encrypt-then-MAC against CBC padding oracle, unique-nonce control against AES-GCM, CSPRNG controls against MT19937/ECDSA-LCG, and HMAC against SHA-256 length extension).
+   Every attack (`C1`–`C60`) is a self-contained, deterministic script with explicit success/failure counts and negative controls (e.g., `b=0` HNP control, RSA-OAEP against Hastad $e=3$, verify-before-release against Bellcore CRT faults, Encrypt-then-MAC against CBC padding oracle, unique-nonce control against AES-GCM, CSPRNG controls against MT19937/ECDSA-LCG, and HMAC against SHA-256 length extension).
 2. **Strict Target Boundaries:**  
    All targets are published historical factorizations (RSA-896, RSA-250) or locally generated seeded keys, oracles, and fault models. None of the demonstrations break properly generated, full-entropy RSA-3072 or P-384 keys.
 3. **Bare-Metal & GPU Acceleration:**  
@@ -187,6 +187,10 @@ python3 challenges/run_all.py
 | `C54` | `c54_aes_gcm_non96_iv.py` | AES-GCM non-96-bit IV GHASH $J_0$ derivation + strict 96-bit IV control (`0/3`) |
 | `C55` | `c55_textbook_rsa_homomorphism.py` | Textbook RSA multiplicative existential signature forgery (`20/20`) + RSA-PSS control (`0/1`) |
 | `C56` | `c56_shamir_biased_coeff.py` | Shamir $t-1$ biased-coefficient leak (`20/20`) + full-field CSPRNG control (`0/20`) |
+| `C57` | `c57_rsa_pss_vs_pkcs1v15.py` | RSA-PSS randomized salt (`20/20` unique) vs PKCS#1 v1.5 deterministic signatures (`1/20`) |
+| `C58` | `c58_chacha20_nonce_reuse.py` | ChaCha20 stream-cipher nonce-reuse keystream recovery (`50/50`) + unique-nonce control (`0/50`) |
+| `C59` | `c59_ct_sbox_lookup.py` | Constant-time C++20 `c_sbox_ct_lookup` (`256/256` exact, `idx0_vs_idx255_ratio ~ 1.0x`) |
+| `C60` | `c60_ed25519_context_sep.py` | Ed25519 RFC 8032 deterministic signing + cross-context domain-separation control (`0/1`) |
 
 ### Category Index (`C1`–`C52`)
 - **RSA & Factoring:** `C1`, `C2A`, `C2B`, `C3`, `C4`, `C7`, `C8`, `C9`, `C10`, `C14`, `C19`, `C20`, `C23`, `C26`, `C33`, `C34`, `C37`, `C41`, `C46`

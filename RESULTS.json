@@ -306,5 +306,21 @@
   {
     "script": "challenges/c56_shamir_biased_coeff.py",
     "output": "[PASS] C56 Shamir Biased-Coeff Leak (t-1=1): 20/20 narrowed, full_field_ctrl=0/20 PASS (0.1 ms)"
+  },
+  {
+    "script": "challenges/c57_rsa_pss_vs_pkcs1v15.py",
+    "output": "[PASS] C57 RSA-PSS vs PKCS#1 v1.5: pkcs1v15_unique=1/20, rsa_pss_unique=20/20 PASS (8.1 ms)"
+  },
+  {
+    "script": "challenges/c58_chacha20_nonce_reuse.py",
+    "output": "[PASS] C58 ChaCha20 Nonce-Reuse: 50/50 recovered, unique_nonce_ctrl=0/50 (5.5 ms)"
+  },
+  {
+    "script": "challenges/c59_ct_sbox_lookup.py",
+    "output": "[PASS] C59 Constant-Time C++20 S-Box: 256/256 exact, idx0_vs_idx255_ratio=0.69x PASS (21.1 ms)"
+  },
+  {
+    "script": "challenges/c60_ed25519_context_sep.py",
+    "output": "[PASS] C60 Ed25519 Deterministic + Context-Sep: det_match=1/1 PASS, cross_ctx_ctrl=0/1 (1.1 ms)"
   }
 ]

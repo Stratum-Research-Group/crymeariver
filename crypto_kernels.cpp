@@ -297,6 +297,17 @@ void c_batch_pow_mod64_omp(const uint64_t* bases, const uint64_t* exps, uint64_t
         out[i] = pow_mod64_ct(bases[i], exps[i], mod);
     }
 }
+uint8_t c_sbox_ct_lookup(const uint8_t* table, uint8_t idx) {
+    uint8_t acc = 0;
+    for (int i = 0; i < 256; ++i) {
+        uint8_t diff = static_cast<uint8_t>(i ^ idx);
+        // mask = 0xFF if diff == 0 else 0x00 (branchless)
+        uint8_t nz = static_cast<uint8_t>((diff | static_cast<uint8_t>(-diff)) >> 7);
+        uint8_t mask = static_cast<uint8_t>(nz - 1);
+        acc |= static_cast<uint8_t>(table[i] & mask);
+    }
+    return acc;
+}
 uint64_t c_tonelli_shanks(uint64_t n, uint64_t p) {
     return tonelli_shanks(n, p);
 }

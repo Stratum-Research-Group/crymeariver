@@ -22,6 +22,9 @@ _lib.c_batch_pow_mod64_omp.argtypes = [
 ]
 _lib.c_batch_pow_mod64_omp.restype = None
 
+_lib.c_sbox_ct_lookup.argtypes = [ctypes.POINTER(ctypes.c_uint8), ctypes.c_uint8]
+_lib.c_sbox_ct_lookup.restype = ctypes.c_uint8
+
 _lib.c_tonelli_shanks.argtypes = [ctypes.c_uint64, ctypes.c_uint64]
 _lib.c_tonelli_shanks.restype = ctypes.c_uint64
 
@@ -43,6 +46,11 @@ def batch_pow_mod64_omp(bases: list[int], exps: list[int], mod: int) -> list[int
     b_arr, e_arr, o_arr = arr_t(*bases), arr_t(*exps), arr_t()
     _lib.c_batch_pow_mod64_omp(b_arr, e_arr, mod, o_arr, n)
     return list(o_arr)
+
+
+def sbox_ct_lookup(table: bytes, idx: int) -> int:
+    arr = (ctypes.c_uint8 * 256).from_buffer_copy(table)
+    return int(_lib.c_sbox_ct_lookup(arr, idx))
 
 
 def tonelli_shanks(n: int, p: int) -> int:
