@@ -48,7 +48,7 @@ def boneh_durfee_recover(N, e, delta: float = 0.27, m: int = 6, t: int = 2):
                 expr += (row[c] // ((X**dx) * (Y**dy))) * mon
         return expr
 
-    rows_poly = [row_to_poly(B[r]) for r in range(min(5, B.nrows()))]
+    rows_poly = [row_to_poly(B[r]) for r in range(min(7, B.nrows()))]
     for i in range(len(rows_poly)):
         p1 = rows_poly[i]
         for j in range(i + 1, len(rows_poly)):

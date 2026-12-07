@@ -14,3 +14,10 @@
 | `C23` | $e=3$ Signature Forgery | Lax PKCS#1 v1.5 verifier ignores trailing bytes | Use **RSA-PSS** or strict PKCS#1 v1.5 parsing + $e = 65537$ |
 | `C24` | Low-Noise LWE | Small dimension/noise ($n \le 40, \sigma=1$) falls to BKZ-20 | Use standardized **ML-KEM** ($n \ge 512$, module-LWE) |
 | NIST Seeds | Unverifiable Curve Seeds | SHA-1 preimages of P-192..P-521 seeds are undisclosed | Prefer **Curve25519 / Ed25519** or **Brainpool** |
+
+## Formal-Proof Cross-References (`Stratum-Research-Group/0.LeanMathlibs_proofed`)
+- **`C24` (LWE Primal BKZ + Dual Attack):** `formal-math/lattices/PaperDefs/P03.lean` (converse of the dual attack and quantum SIVP/LWE equivalence at small noise rates) and `P01.lean` (asymptotic quasi-polynomial quantum Module-LWE, explicitly not practical for concrete ML-KEM/ML-DSA parameters).
+- **`C29` (Cayley Tensor-Cell Qubit Simulator):**
+  - `SRG/CayleyUnitarityProof.lean` & `CayleyNormPreservation.lean`: $\det(R)=+1$ and norm preservation for rational Cayley maps $R=(I-\Omega)(I+\Omega)^{-1}$.
+  - `SRG/IMF/HardwareFusedDequantSpec.lean` & `LeechLatticeSpec.lean`: 240 E8 Gosset minimal roots ($\|v\|^2=2$), 196,560 24D Leech minimal roots (`759*128 + 24*2*2048 + 276*4`), and fused scale distributivity (`scale * (x · root) = (scale * x) · root`).
+  - `SRG/IMF/FixedPointQuantizationSpec.lean`: `Q8.8` (`scale=256`) cascaded drift horizon bound (`drift <= max_steps`).

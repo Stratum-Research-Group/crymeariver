@@ -45,18 +45,6 @@ def main():
     p = 65521
     a, b = 2, 3
 
-    # Precomputed points on invalid curves (b' != b) with small prime orders
-    invalid_points = [
-        (3, (1, 2)),
-        (5, (2, 1)),
-        (7, (4, 3)),
-        (11, (5, 2)),
-        (13, (6, 4)),
-        (17, (7, 1)),
-        (19, (8, 5)),
-        (23, (9, 3)),
-    ]
-
     # Find actual small-order points on invalid curves y^2 = x^3 + a*x + b' mod p
     probes = []
     for target_q in (3, 5, 7, 11, 13, 17, 19, 23, 29, 31):

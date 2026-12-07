@@ -73,8 +73,9 @@ def main():
     t0 = time.perf_counter()
     rng_d = random.Random(4040)
     n_d, m_d = 12, 24
+    dual_trials = 50
     dual_lwe_hits, dual_unif_hits = 0, 0
-    for _ in range(10):
+    for _ in range(dual_trials):
         A = [[rng_d.randrange(q) for _ in range(n_d)] for _ in range(m_d)]
         s = [rng_d.randrange(q) for _ in range(n_d)]
         e = [rng_d.choice([-1, 0, 1]) for _ in range(m_d)]
@@ -100,13 +101,13 @@ def main():
             val_b = val_b - q if val_b > q // 2 else val_b
             val_u = sum(v[i] * u[i] for i in range(m_d)) % q
             val_u = val_u - q if val_u > q // 2 else val_u
-            if abs(val_b) < q // 4:
+            if abs(val_b) < q // 8:
                 dual_lwe_hits += 1
-            if abs(val_u) < q // 4:
+            if abs(val_u) < q // 8:
                 dual_unif_hits += 1
     ms = (time.perf_counter() - t0) * 1000
-    assert dual_lwe_hits >= 9, f"Dual attack LWE hits too low: {dual_lwe_hits}/10"
-    print(f"C24 LWE Dual Attack (n={n_d}, m={m_d}, q={q}): lwe_dist={dual_lwe_hits}/10, unif_ctrl={dual_unif_hits}/10 ({ms:.1f} ms)")
+    assert dual_lwe_hits >= 45 and dual_unif_hits < 25, f"Dual attack separation weak: {dual_lwe_hits}/{dual_trials} vs {dual_unif_hits}/{dual_trials}"
+    print(f"C24 LWE Dual Attack (n={n_d}, m={m_d}, q={q}): lwe_dist={dual_lwe_hits}/{dual_trials}, unif_ctrl={dual_unif_hits}/{dual_trials} ({ms:.1f} ms)")
 
 
 if __name__ == "__main__":

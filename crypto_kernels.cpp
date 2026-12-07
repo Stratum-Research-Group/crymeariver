@@ -281,6 +281,16 @@ extern "C" {
 uint64_t c_pow_mod64_ct(uint64_t base, uint64_t exp, uint64_t mod) {
     return pow_mod64_ct(base, exp, mod);
 }
+uint64_t c_pow_mod64_vartime(uint64_t base, uint64_t exp, uint64_t mod) {
+    uint64_t res = 1;
+    uint64_t b = base % mod;
+    while (exp > 0) {
+        if (exp & 1ULL) res = (uint64_t)((__uint128_t)res * b % mod);
+        b = (uint64_t)((__uint128_t)b * b % mod);
+        exp >>= 1;
+    }
+    return res;
+}
 uint64_t c_tonelli_shanks(uint64_t n, uint64_t p) {
     return tonelli_shanks(n, p);
 }

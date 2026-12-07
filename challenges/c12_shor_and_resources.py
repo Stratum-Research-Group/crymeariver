@@ -60,6 +60,28 @@ def main():
                 ok += 1
         ms = (time.perf_counter() - t0) * 1000
         print(f"C12 Shor Sim (N={N}, a={a}): {ok}/20 runs factored ({ms:.1f} ms)")
+    # State-vector QFT (FFT) period-finding for N=143 (11 x 13), a=2 (order r=60)
+    from fractions import Fraction
+    import numpy as np
+    t0 = time.perf_counter()
+    Q = 1024
+    N_qft, a_qft = 143, 2
+    vals = np.array([pow(a_qft, x, N_qft) for x in range(Q)])
+    target_val = vals[0]
+    psi = (vals == target_val).astype(np.complex128)
+    psi /= np.linalg.norm(psi)
+    probs = np.abs(np.fft.fft(psi) / np.sqrt(Q)) ** 2
+    f1, f2 = 1, 1
+    for peak in np.argsort(probs[1:])[::-1][:20] + 1:
+        r_est = Fraction(int(peak), Q).limit_denominator(N_qft).denominator
+        if r_est % 2 == 0 and pow(a_qft, r_est, N_qft) == 1:
+            g = math.gcd(pow(a_qft, r_est // 2, N_qft) - 1, N_qft)
+            if 1 < g < N_qft:
+                f1, f2 = min(g, N_qft // g), max(g, N_qft // g)
+                break
+    assert f1 * f2 == N_qft and f1 > 1 and f2 > 1
+    ms = (time.perf_counter() - t0) * 1000
+    print(f"C12 Shor State-Vector QFT (N={N_qft}, Q={Q}): factored {f1} x {f2} ({ms:.1f} ms)")
     print("RSA-2048 Resource Estimate (Gidney & Ekerå, Quantum 5, 433, 2021): ~20M noisy qubits, ~8 hours.")
 
 
