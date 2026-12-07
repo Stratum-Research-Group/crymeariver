@@ -282,10 +282,16 @@ def rsa_crt_decrypt_verified(ct: int, p: int, q: int, dp: int, dq: int, qinv: in
 
 _lib.c_dudect_pow_mod64_t.argtypes = [ctypes.c_uint32]
 _lib.c_dudect_pow_mod64_t.restype = ctypes.c_double
+_lib.c_dudect_memcmp_t.argtypes = [ctypes.c_uint32]
+_lib.c_dudect_memcmp_t.restype = ctypes.c_double
 
 
 def dudect_pow_mod64_t(samples: int = 1000) -> float:
     return float(_lib.c_dudect_pow_mod64_t(samples))
+
+
+def dudect_memcmp_t(samples: int = 1000) -> float:
+    return float(_lib.c_dudect_memcmp_t(samples))
 
 
 if __name__ == "__main__":

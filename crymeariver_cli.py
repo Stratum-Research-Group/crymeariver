@@ -29,6 +29,11 @@ def _verify_ct_asm() -> int:
         "c_ct_max_u64",
         "c_ct_abs_diff_u64",
         "c_ct_sat_sub_u64",
+        "c_ct_cswap_u64",
+        "c_ct_add_mod64",
+        "c_ct_sub_mod64",
+        "c_ct_rotl64",
+        "c_ct_rotr64",
     ]
     jcc = re.compile(r"\t(j[a-z]{1,3})\s")
     bad = []
@@ -58,7 +63,6 @@ def _profile(top: int = 15, max_s: float | None = None) -> int:
         print("RESULTS.json not found. Run `crymeariver run --fast --json` first.", file=sys.stderr)
         return 1
     rows = json.loads(res_path.read_text(encoding="utf-8"))
-    # Deduplicate by script (some challenges emit multiple output lines with the same elapsed_s)
     by_script: dict[str, dict] = {}
     for r in rows:
         s = r.get("script", "")
@@ -82,6 +86,53 @@ def _profile(top: int = 15, max_s: float | None = None) -> int:
     return 0
 
 
+def _diff_results(base_path: str, head_path: str, slowdown: float = 2.0, min_s: float = 0.25) -> int:
+    base_rows = json.loads(Path(base_path).read_text(encoding="utf-8"))
+    head_rows = json.loads(Path(head_path).read_text(encoding="utf-8"))
+    base_map = {r["script"]: r for r in base_rows if "script" in r}
+    head_map = {r["script"]: r for r in head_rows if "script" in r}
+
+    status_regressions = []
+    perf_regressions = []
+    for script, hr in sorted(head_map.items()):
+        br = base_map.get(script)
+        if not br:
+            continue
+        b_st = br.get("status", "OK")
+        h_st = hr.get("status", "OK")
+        if b_st == "OK" and h_st != "OK":
+            status_regressions.append((script, b_st, h_st))
+        b_t = float(br.get("elapsed_s", 0.0))
+        h_t = float(hr.get("elapsed_s", 0.0))
+        if b_t >= min_s and h_t > b_t * slowdown:
+            perf_regressions.append((script, b_t, h_t, h_t / b_t))
+
+    print(f"=== Results Diff: {base_path} -> {head_path} ===")
+    print(f"Scripts compared : {len(set(base_map) & set(head_map))}")
+    print(f"Status regressions: {len(status_regressions)}")
+    for s, b_st, h_st in status_regressions:
+        print(f"  [STATUS] {s}: {b_st} -> {h_st}")
+    print(f"Perf regressions (>{slowdown}x, base>={min_s}s): {len(perf_regressions)}")
+    for s, bt, ht, ratio in perf_regressions:
+        print(f"  [SLOW]   {s}: {bt:.3f}s -> {ht:.3f}s ({ratio:.2f}x)")
+    return 1 if status_regressions else 0
+
+
+def _sync_docs() -> int:
+    from challenges.registry import discover_challenges
+
+    entries = discover_challenges(ROOT / "challenges")
+    by_cat: dict[str, int] = {}
+    for e in entries:
+        by_cat[e.category] = by_cat.get(e.category, 0) + 1
+    print(f"Registry Summary: {len(entries)} challenges (C1..{entries[-1].id})")
+    print("| Category | Count |")
+    print("| :--- | :---: |")
+    for cat, cnt in sorted(by_cat.items(), key=lambda kv: (-kv[1], kv[0])):
+        print(f"| `{cat}` | {cnt} |")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         prog="crymeariver",
@@ -99,6 +150,12 @@ def main(argv: list[str] | None = None) -> int:
     p_prof.add_argument("--top", type=int, default=15, help="Number of slowest challenges to display")
     p_prof.add_argument("--max-s", type=float, default=None, help="Fail if slowest challenge exceeds this many seconds")
 
+    p_diff = sub.add_parser("diff-results", help="Compare two RESULTS.json files for status and timing regressions")
+    p_diff.add_argument("base", help="Baseline RESULTS.json path")
+    p_diff.add_argument("head", help="Candidate RESULTS.json path")
+    p_diff.add_argument("--slowdown", type=float, default=2.0, help="Slowdown factor threshold (default: 2.0)")
+
+    sub.add_parser("sync-docs", help="Print registry category summary for README/docs")
     sub.add_parser("verify-ct-asm", help="Verify scalar c_ct_* symbols in libcrypto_kernels.so are branchless (0 jcc)")
     sub.add_parser("doctor", help="Check Python, C++, SageMath, and CUDA toolchain availability")
     sub.add_parser("bench-kernels", help="Build and run C++20 constant-time + dudect kernels")
@@ -122,13 +179,19 @@ def main(argv: list[str] | None = None) -> int:
     if args.command == "profile":
         return _profile(top=args.top, max_s=args.max_s)
 
+    if args.command == "diff-results":
+        return _diff_results(args.base, args.head, slowdown=args.slowdown)
+
+    if args.command == "sync-docs":
+        return _sync_docs()
+
     if args.command == "verify-ct-asm":
         return _verify_ct_asm()
 
     if args.command == "doctor":
         print("=== Crymeariver Doctor ===")
         print(f"Python : {sys.version.split()[0]}")
-        for tool in ("g++", "sage", "nvcc", "objdump", "ruff", "pytest"):
+        for tool in ("g++", "sage", "nvcc", "objdump", "ruff", "mypy", "pytest"):
             path = shutil.which(tool)
             print(f"{tool:7s}: {path or 'not installed'}")
         return 0

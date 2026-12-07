@@ -1,0 +1,40 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*.*.*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+      - name: Verify RESULTS.json gate
+        run: make check-results
+      - name: Extract release notes from CHANGELOG.md
+        id: notes
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          VER="${TAG#v}"
+          python3 -c '
+          import re, sys
+          ver = sys.argv[1]
+          txt = open("CHANGELOG.md", encoding="utf-8").read()
+          m = re.search(rf"^## \[{re.escape(ver)}\].*?(?=^## \[|\Z)", txt, re.M | re.S)
+          body = m.group(0).strip() if m else f"Release {ver}"
+          open("RELEASE_NOTES.md", "w", encoding="utf-8").write(body + "\n")
+          ' "$VER"
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          body_path: RELEASE_NOTES.md
+          files: |
+            RESULTS.md
+            RESULTS.json

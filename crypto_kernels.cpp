@@ -548,6 +548,74 @@ double c_dudect_pow_mod64_t(uint32_t samples) {
     double denom = std::sqrt((v0 / static_cast<double>(n0)) + (v1 / static_cast<double>(n1)));
     return (denom > 0.0) ? ((m0 - m1) / denom) : 0.0;
 }
+
+__attribute__((noinline))
+static uint8_t ct_memcmp_noinline(const uint8_t* a, const uint8_t* b, size_t n) {
+    uint8_t diff = 0;
+    for (size_t i = 0; i < n; ++i) diff |= (a[i] ^ b[i]);
+    return diff;
+}
+
+double c_dudect_memcmp_t(uint32_t samples) {
+    if (samples < 64) samples = 64;
+    std::array<uint8_t, 64> ref{};
+    std::array<uint8_t, 64> mismatch_first{};
+    std::array<uint8_t, 64> mismatch_last{};
+    for (size_t i = 0; i < 64; ++i) {
+        ref[i] = static_cast<uint8_t>(i * 7 + 3);
+        mismatch_first[i] = ref[i];
+        mismatch_last[i] = ref[i];
+    }
+    mismatch_first[0] ^= 0xFF;
+    mismatch_last[63] ^= 0xFF;
+    volatile uint8_t sink = 0;
+
+    for (uint32_t i = 0; i < 64; ++i) {
+        sink ^= ct_memcmp_noinline(ref.data(), mismatch_first.data(), 64);
+        sink ^= ct_memcmp_noinline(ref.data(), mismatch_last.data(), 64);
+    }
+    std::vector<double> t_a, t_b;
+    t_a.reserve(samples);
+    t_b.reserve(samples);
+    for (uint32_t i = 0; i < samples; ++i) {
+        if ((i & 1U) == 0U) {
+            auto a0 = std::chrono::steady_clock::now();
+            sink ^= ct_memcmp_noinline(ref.data(), mismatch_first.data(), 64);
+            auto a1 = std::chrono::steady_clock::now();
+            sink ^= ct_memcmp_noinline(ref.data(), mismatch_last.data(), 64);
+            auto a2 = std::chrono::steady_clock::now();
+            t_a.push_back(static_cast<double>(std::chrono::duration_cast<std::chrono::nanoseconds>(a1 - a0).count()));
+            t_b.push_back(static_cast<double>(std::chrono::duration_cast<std::chrono::nanoseconds>(a2 - a1).count()));
+        } else {
+            auto a0 = std::chrono::steady_clock::now();
+            sink ^= ct_memcmp_noinline(ref.data(), mismatch_last.data(), 64);
+            auto a1 = std::chrono::steady_clock::now();
+            sink ^= ct_memcmp_noinline(ref.data(), mismatch_first.data(), 64);
+            auto a2 = std::chrono::steady_clock::now();
+            t_b.push_back(static_cast<double>(std::chrono::duration_cast<std::chrono::nanoseconds>(a1 - a0).count()));
+            t_a.push_back(static_cast<double>(std::chrono::duration_cast<std::chrono::nanoseconds>(a2 - a1).count()));
+        }
+    }
+    (void)sink;
+    auto trimmed = [](std::vector<double>& v, double& mean, double& var, size_t& n) {
+        std::sort(v.begin(), v.end());
+        size_t cut = v.size() / 20;
+        size_t lo = cut, hi = v.size() - cut;
+        n = hi - lo;
+        double sum = 0.0;
+        for (size_t i = lo; i < hi; ++i) sum += v[i];
+        mean = sum / static_cast<double>(n);
+        double sq = 0.0;
+        for (size_t i = lo; i < hi; ++i) { double d = v[i] - mean; sq += d * d; }
+        var = (n > 1) ? (sq / static_cast<double>(n - 1)) : 0.0;
+    };
+    double m0 = 0.0, v0 = 0.0, m1 = 0.0, v1 = 0.0;
+    size_t n0 = 0, n1 = 0;
+    trimmed(t_a, m0, v0, n0);
+    trimmed(t_b, m1, v1, n1);
+    double denom = std::sqrt((v0 / static_cast<double>(n0)) + (v1 / static_cast<double>(n1)));
+    return (denom > 0.0) ? ((m0 - m1) / denom) : 0.0;
+}
 }
 
 int main() {

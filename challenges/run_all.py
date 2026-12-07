@@ -43,6 +43,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--filter", "-k", dest="pattern", default=None, help="Regex/substring filter on challenge script path or ID.")
     parser.add_argument("--category", default=None, help="Filter by challenge category (e.g. rsa_factoring, ecc_dlog, pqc_lattice).")
     parser.add_argument("--seed", type=int, default=None, help="Propagate deterministic CRYMEARIVER_SEED to all challenge subprocesses.")
+    parser.add_argument("--timeout", type=int, default=60, help="Per-challenge subprocess timeout in seconds (default: 60).")
     parser.add_argument("--fail-fast", action="store_true", help="Stop printing/recording after first failure (still exits non-zero).")
     parser.add_argument("--no-write", action="store_true", help="Do not overwrite RESULTS.md or RESULTS.json (auto-enabled when filtering).")
     return parser
@@ -89,7 +90,7 @@ def main(argv: list[str] | None = None) -> int:
         if args.fast and entry.supports_fast_flag:
             cmd.append("--fast")
         try:
-            proc = subprocess.run(cmd, capture_output=True, text=True, check=True, cwd=ROOT, env=env)
+            proc = subprocess.run(cmd, capture_output=True, text=True, check=True, cwd=ROOT, env=env, timeout=args.timeout)
             elapsed = round(time.perf_counter() - t0, 4)
             out_rows = []
             had_skip = False
@@ -102,6 +103,9 @@ def main(argv: list[str] | None = None) -> int:
                     tag = "OK"
                 out_rows.append((entry, tag, 0, elapsed, f"[{tag}] {line}"))
             return out_rows, False, had_skip
+        except subprocess.TimeoutExpired:
+            elapsed = round(time.perf_counter() - t0, 4)
+            return [(entry, "FAIL", 124, elapsed, f"[FAIL] TIMEOUT (>{args.timeout}s)")], True, False
         except subprocess.CalledProcessError as exc:
             elapsed = round(time.perf_counter() - t0, 4)
             err = (exc.stderr or exc.stdout or str(exc)).strip().splitlines()[-1:] or ["error"]

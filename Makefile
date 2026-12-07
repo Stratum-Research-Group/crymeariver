@@ -34,6 +34,9 @@ bench-gpu: cuda
 lint:
 	ruff check .
 
+typecheck:
+	mypy
+
 ci-local: clean all test
 	python3 challenges/run_all.py --fast --json --summary
 

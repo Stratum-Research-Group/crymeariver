@@ -41,3 +41,10 @@ markers = [
 
 [tool.ruff.lint]
 ignore = ["EXE001", "I001", "E402", "E501", "E701", "E702", "E741"]
+
+[tool.mypy]
+python_version = "3.10"
+ignore_missing_imports = true
+warn_unused_ignores = true
+check_untyped_defs = true
+files = ["crymeariver_cli.py", "challenges/_common.py", "challenges/registry.py", "challenges/run_all.py"]
