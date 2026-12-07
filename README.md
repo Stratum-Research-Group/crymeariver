@@ -21,13 +21,13 @@
 Crymeariver is designed around four core engineering principles:
 
 1. **Reproducible Weaknesses, Not Hand-Waving:**  
-   Every attack (`C1`–`C24`) is a self-contained, deterministic script with explicit success/failure counts and negative controls (e.g., `b=0` HNP control, RSA-OAEP against Hastad $e=3$, verify-before-release against Bellcore CRT faults, HMAC against SHA-256 length extension).
+   Every attack (`C1`–`C29`) is a self-contained, deterministic script with explicit success/failure counts and negative controls (e.g., `b=0` HNP control, RSA-OAEP against Hastad $e=3$, verify-before-release against Bellcore CRT faults, Encrypt-then-MAC against CBC padding oracle, unique-nonce control against AES-GCM, CSPRNG controls against MT19937/ECDSA-LCG, and HMAC against SHA-256 length extension).
 2. **Strict Target Boundaries:**  
    All targets are published historical factorizations (RSA-896, RSA-250) or locally generated seeded keys, oracles, and fault models. None of the demonstrations break properly generated, full-entropy RSA-3072 or P-384 keys.
 3. **Bare-Metal & GPU Acceleration:**  
-   Compute-intensive primitives—Montgomery CIOS modular exponentiation (`__uint128_t`), OpenMP + SIMD bucketed line-sieving, P-384 Jacobian arithmetic, and batched constant-time `pow_mod`—are implemented in standalone C++20 and CUDA (`sm_120`) with Python `ctypes` bindings.
-4. **Defense-in-Depth & PQC Verification:**  
-   Attack modules are paired with hardening reference implementations (RFC 6979 deterministic nonces, post-sign CRT verification, RSA-OAEP, low-$s$ canonicalization) and NIST ACVP vector length checks for ML-KEM (FIPS 203) and ML-DSA (FIPS 204) in `C13`.
+   Compute-intensive primitives—Montgomery CIOS modular exponentiation (`__uint128_t`), constant-time & variable-time `pow_mod64`, OpenMP + SIMD bucketed line-sieving, P-384 Jacobian arithmetic, batched constant-time `pow_mod`, and $16\times 16$ Cayley tensor-cell kernels—are implemented in standalone C++20 and CUDA (`sm_120`) with Python `ctypes` bindings.
+4. **Defense-in-Depth, PQC & Formal-Proof Provenance:**  
+   Attack modules are paired with hardening reference implementations (RFC 6979 deterministic nonces, post-sign CRT verification, RSA-OAEP, low-$s$ canonicalization), byte-for-byte NIST ACVP `keyGen` verification for ML-KEM (FIPS 203) and ML-DSA (FIPS 204) in `C13` (with bundled `tests/fixtures/acvp/`), and Lean 4 formal-proof cross-references from [Stratum-Research-Group/0.LeanMathlibs_proofed](https://github.com/Stratum-Research-Group/0.LeanMathlibs_proofed).
 
 ---
 
@@ -37,21 +37,25 @@ Crymeariver is designed around four core engineering principles:
 crymeariver/
 ├── assets/                          # Project branding & visual assets
 │   └── crymeariver_logo.jpg
-├── challenges/                      # Proper challenges suite (C1–C24)
-│   ├── run_all.py                   # Master runner regenerating RESULTS.md
-│   └── c1_c2a_verify.py ... c24_lwe_bkz_ladder.py
+├── challenges/                      # Proper challenges suite (C1–C29)
+│   ├── run_all.py                   # Parallel master runner regenerating RESULTS.md & RESULTS.json
+│   └── c1_c2a_verify.py ... c29_cayley_tensor_qubit.py
+├── tests/                           # Pytest suite & bundled ACVP fixtures
+│   ├── test_all.py
+│   └── fixtures/acvp/               # Bundled FIPS 203/204 ACVP sample vectors for clean clones
 ├── pqc_and_formal/                  # Post-quantum & side-channel verification
 │   ├── mlkem_keycheck.py
 │   ├── slh_dsa_ref.py
 │   └── test_sidechannels.py
-├── crypto_kernels.cpp               # C++20 Montgomery CIOS, OpenMP/SIMD sieve, P-384 Jacobian
+├── crypto_kernels.cpp               # C++20 Montgomery CIOS, CT/vartime pow_mod64, OpenMP/SIMD sieve
 ├── batch_modexp.cu                  # CUDA batched constant-time pow_mod (RTX 5060 Ti)
+├── c29_cayley_tensor_qubit.cu       # CUDA 16x16 Cayley tensor-cell state-vector kernel
 ├── p384_hnp_challenge.py            # P-384 ECDSA Hidden Number Problem (Decimal-GSO LLL)
 ├── rsa896_3k3_challenges.py         # RSA-896 & RSA-3072 factoring / Wiener / shared-prime GCD
 ├── residual_attacks_and_solutions.py# Residual attack vectors & hardening controls
 ├── pca_analysis.py                  # Synthetic / simulated PCA side-channel demo
 ├── exponential_bypass_methods.py    # Shor QFT (N=15) & 35-bit smooth-relation sieve
-├── RESULTS.md                       # Generated challenge suite output
+├── RESULTS.md / RESULTS.json        # Generated challenge suite output (Markdown + JSON)
 ├── CRYPTO_KERNELS.md                # C++20 & CUDA kernel architecture and benchmarks
 └── README.md
 ```
@@ -137,29 +141,47 @@ python3 challenges/run_all.py
 | `C9` | `c9_crt_fault.py` | Bellcore 2048-bit CRT fault (`1000/1000`) + verify-before-release control |
 | `C10` | `c10_bleichenbacher.py` | Bleichenbacher 1998 PKCS#1 v1.5 padding oracle (1024-bit) |
 | `C11` | `c11_ascad_pca.py` | Real `ASCAD.h5` 1st-order CPA + 50-subset PCA-Template + shuffled control |
-| `C12` | `c12_shor_and_resources.py` | Shor QFT simulator (`N=15, 21, 35`) + RSA-2048 resource estimate |
-| `C13` | `c13_pqc_acvp.py` | FIPS 203 ML-KEM & FIPS 204 ML-DSA ACVP vector checks |
-| `C14` | `c14_common_modulus.py` | RSA common-modulus Extended GCD (`200/200`) |
-| `C15` | `c15_pohlig_hellman.py` | Pohlig-Hellman + BSGS discrete log on smooth-order group (`50/50`) |
+| `C12` | `c12_shor_and_resources.py` | Shor simulator (`N=15, 21, 35`) + state-vector FFT QFT (`N=143`) + RSA-2048 estimate |
+| `C13` | `c13_pqc_acvp.py` | Byte-for-byte FIPS 203 ML-KEM & FIPS 204 ML-DSA `keyGen` ACVP (`kyber-py`/`dilithium-py`) |
+| `C14` | `c14_common_modulus.py` | RSA common-modulus Extended GCD (`200/200`) + different-modulus control |
+| `C15` | `c15_pohlig_hellman.py` | Pohlig-Hellman + BSGS discrete log on smooth-order group (`50/50`) + safe-prime control |
 | `C16` | `c16_invalid_curve_ecdh.py` | Invalid-curve ECDH attack (`10/10`) + validating-server control |
-| `C17` | `c17_aes_gcm_nonce_reuse.py` | AES-GCM nonce-reuse GHASH key $H$ recovery & tag forgery |
-| `C18` | `c18_cbc_padding_oracle.py` | AES-CBC PKCS#7 padding oracle (`10/10`) |
-| `C19` | `c19_fermat_close_primes.py` | Fermat close-prime 2048-bit RSA factoring (`10/10`) |
-| `C20` | `c20_franklin_reiter.py` | Franklin-Reiter $e=3$ related-message polynomial GCD (`50/50`) |
-| `C21` | `c21_mt19937_clone.py` | MT19937 state cloning (`100/100` future outputs predicted) |
-| `C22` | `c22_hash_length_extension.py` | SHA-256 length-extension forgery (`20/20`) + HMAC control |
+| `C17` | `c17_aes_gcm_nonce_reuse.py` | AES-GCM nonce-reuse GHASH key $H$ recovery & tag forgery + unique-nonce control (`0/10`) |
+| `C18` | `c18_cbc_padding_oracle.py` | AES-CBC PKCS#7 padding oracle (`10/10`) + Encrypt-then-MAC oracle control (`0/10`) |
+| `C19` | `c19_fermat_close_primes.py` | Fermat close-prime 2048-bit RSA factoring (`10/10`) + random-prime control |
+| `C20` | `c20_franklin_reiter.py` | Franklin-Reiter $e=3$ related-message polynomial GCD (`50/50`) + unrelated control |
+| `C21` | `c21_mt19937_clone.py` | MT19937 state cloning (`100/100`) + `secrets.randbits(32)` CSPRNG control (`0/100`) |
+| `C22` | `c22_hash_length_extension.py` | SHA-256 length-extension forgery (`20/20`) + HMAC control (`0/20`) |
 | `C23` | `c23_e3_sig_forgery.py` | Bleichenbacher $e=3$ signature forgery (`20/20` lax, `0/20` strict) |
-| `C24` | `c24_lwe_bkz_ladder.py` | LWE primal uSVP `fpylll` BKZ-20 ladder (`n=20, 30, 40`) + noise control |
-| `C25` | `c25_sha1_space_probes.py` | Differential, $\mathbb{F}_2$ ANF degree, and Grover ($N=1024$) space probes |
+| `C24` | `c24_lwe_bkz_ladder.py` | LWE primal uSVP BKZ-20 ladder + Paper 3 LWE Dual Attack (`50/50` vs `14/50` uniform) |
+| `C25` | `c25_sha1_space_probes.py` | Differential, $\mathbb{F}_2$ ANF degree, and CUDA/NumPy Grover ($N=1024$) space probes |
 | `C26` | `c26_boneh_durfee.sage` | Boneh-Durfee small-$d$ ($d < N^{0.292}$) via Herrmann-May LLL + resultant ($\delta=0.27$, SageMath) |
 | `C27` | `c27_kocher_timing.py` | Kocher differential timing attack on variable-time modexp + constant-time `libcrypto_kernels.so` control |
-| `C28` | `c28_ecdsa_lcg_nonces.py` | ECDSA P-256 key recovery from 3 LCG-linked nonces via `fpylll` LLL + CSPRNG negative control |
-| `C29` | `c29_cayley_tensor_qubit.py` | Cayley-unitary $16\times 16$ tensor-cell qubit simulator (GPU-ready CUDA/NumPy) + 12-qubit Grover |
+| `C28` | `c28_ecdsa_lcg_nonces.py` | ECDSA P-256 key recovery from 3 LCG-linked nonces via `fpylll` LLL + CSPRNG control (`0/10`) |
+| `C29` | `c29_cayley_tensor_qubit.py` | Cayley-unitary $16\times 16$ tensor-cell qubit sim (OOM guard, E8/Leech, Q8.8 drift, symplectic, CUDA/NumPy) |
+
+---
+
+## Quick Start & CI
+
+```bash
+# Build C++20 kernels & run unit tests
+make clean && make test
+
+# Run the parallelized fast challenge suite & regenerate RESULTS.md + RESULTS.json
+python3 challenges/run_all.py --fast --json
+
+# Run SageMath lattice challenges (requires SageMath)
+sage challenges/c7_coppersmith.sage
+sage challenges/c26_boneh_durfee.sage
+```
+
+GitHub Actions (`.github/workflows/ci.yml`) runs Python 3.10 dependency checks (`pip check`), `ruff` linting, C++20 kernel builds, `pytest`, `challenges/run_all.py --fast`, and a dedicated `sagemath/sagemath:latest` container job.
 
 ---
 
 ## Documentation & Metadata
 - [CRYPTO_KERNELS.md](CRYPTO_KERNELS.md) — C++20 & CUDA kernel architecture and benchmarks
 - [PCA_REPORT.md](PCA_REPORT.md) — Synthetic PCA & real `ASCAD.h5` side-channel evaluation report
-- [CHALLENGE_WEAKNESSES.md](CHALLENGE_WEAKNESSES.md) — Weaknesses & remediations for `C14`–`C24` and NIST curve seeds
-- [RESULTS.md](RESULTS.md) — Generated challenge suite results
+- [CHALLENGE_WEAKNESSES.md](CHALLENGE_WEAKNESSES.md) — Weaknesses, remediations, and Lean 4 formal-proof cross-references (`0.LeanMathlibs_proofed`)
+- [RESULTS.md](RESULTS.md) / [RESULTS.json](RESULTS.json) — Generated challenge suite results
