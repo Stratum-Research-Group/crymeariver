@@ -384,3 +384,12 @@
 - **C368 (`c368_aes_gcm_forged_tag_from_h.py`)**: AES-GCM arbitrary tag forgery after nonce-reuse GHASH key `H` recovery vs. fresh unique nonce (`20/20` vs `0/20`).
 - **C369 (`c369_x509_basic_constraints_ca_false.py`)**: X.509 certificate chain `BasicConstraints(CA:FALSE)` leaf-as-CA bypass vs. strict CA check (`20/20` vs `0/20`).
 - **C370 (`c370_lamport_ots_complement_extraction.py`)**: Lamport OTS chosen-message 2-signature (`M, ~M`) complete private-key extraction vs. one-time key deletion (`20/20` vs `0/20`).
+
+- **C371 (`c371_aes_cbc_zero_iv_prefix_leak.py`)**: AES-CBC static zero-IV multi-message prefix equality leak vs. fresh random 128-bit IV (`20/20` vs `0/20`).
+- **C372 (`c372_rsa_imbalanced_prime_rho.py`)**: Imbalanced RSA primes (`p << q`) fast Pollard-rho factoring vs. balanced primes (`10/10` vs `0/10`).
+- **C373 (`c373_ed25519_noncanonical_r_encoding.py`)**: Ed25519 / Schnorr non-canonical field encoding (`x + p`) malleability vs. RFC 8032 canonical check (`20/20` vs `0/20`).
+- **C374 (`c374_wesolowski_vdf_prover_prime.py`)**: Wesolowski VDF missing Fiat-Shamir prime check (prover-chosen `l = 2` shortcut) vs. verifier-derived prime (`20/20` vs `0/20`).
+- **C375 (`c375_ring_lwe_cyclic_eval_leak.py`)**: Ring-LWE cyclic (`X^n - 1`) `X = 1` evaluation leak vs. negacyclic (`X^n + 1`) ring (`10/10` vs `0/10`).
+- **C376 (`c376_ecb_cookie_block_splicing.py`)**: Unauthenticated AES-ECB session-cookie block-splicing privilege escalation vs. AES-GCM (`20/20` vs `0/20`).
+- **C377 (`c377_multisig_duplicate_signer_quorum.py`)**: Multisig / threshold quorum duplicate-signer bypass vs. unique-signer set deduplication (`20/20` vs `0/20`).
+- **C378 (`c378_merkle_unpinned_root_forgery.py`)**: Merkle inclusion proof unpinned self-signed root forgery vs. pinned trusted root (`20/20` vs `0/20`).

@@ -615,3 +615,15 @@
 - Added `C368` (`c368_aes_gcm_forged_tag_from_h.py`): AES-GCM arbitrary tag forgery after `H` recovery vs. fresh nonce.
 - Added `C369` (`c369_x509_basic_constraints_ca_false.py`): X.509 `BasicConstraints(CA:FALSE)` leaf-as-CA bypass.
 - Added `C370` (`c370_lamport_ots_complement_extraction.py`): Lamport OTS 2-signature (`M, ~M`) complete key extraction.
+
+
+## [7.9.0] - 2026-12-07
+### Wesolowski VDF, Cyclic Ring-LWE, Non-Canonical Ed25519 & Multisig Quorum (`C371`–`C378`)
+- Added `C371` (`c371_aes_cbc_zero_iv_prefix_leak.py`): AES-CBC static zero-IV multi-message prefix equality leak.
+- Added `C372` (`c372_rsa_imbalanced_prime_rho.py`): Imbalanced RSA primes (`p << q`) fast Pollard-rho factoring.
+- Added `C373` (`c373_ed25519_noncanonical_r_encoding.py`): Ed25519 non-canonical field encoding (`x + p`) malleability.
+- Added `C374` (`c374_wesolowski_vdf_prover_prime.py`): Wesolowski VDF missing Fiat-Shamir prime check forgery.
+- Added `C375` (`c375_ring_lwe_cyclic_eval_leak.py`): Ring-LWE cyclic (`X^n - 1`) vs. negacyclic (`X^n + 1`) evaluation leak.
+- Added `C376` (`c376_ecb_cookie_block_splicing.py`): Unauthenticated AES-ECB session-cookie block-splicing vs. AES-GCM.
+- Added `C377` (`c377_multisig_duplicate_signer_quorum.py`): Multisig duplicate-signer quorum bypass vs. unique-signer set.
+- Added `C378` (`c378_merkle_unpinned_root_forgery.py`): Merkle inclusion proof unpinned self-signed root forgery.
