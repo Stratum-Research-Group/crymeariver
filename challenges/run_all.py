@@ -162,6 +162,13 @@ CHALLENGES = [
     ("python3", "challenges/c153_xorshift32_state_inversion.py"),
     ("python3", "challenges/c154_rabin_cca_factoring.py"),
     ("python3", "challenges/c155_aes_ecb_random_prefix_oracle.py"),
+    ("python3", "challenges/c156_ctr_many_time_pad_crack.py"),
+    ("python3", "challenges/c157_srp_zero_key_bypass.py"),
+    ("python3", "challenges/c158_ecdsa_small_k_bruteforce.py"),
+    ("python3", "challenges/c159_cbc_mac_iv_forgery.py"),
+    ("python3", "challenges/c160_joux_multicollision.py"),
+    ("python3", "challenges/c161_knapsack_lll_break.py"),
+    ("python3", "challenges/c162_rsa_leaked_phi_factoring.py"),
 ]
 
 

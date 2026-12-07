@@ -153,3 +153,10 @@
 - **`C153` (Xorshift32 State Inversion):** Non-cryptographic GF(2)-linear PRNGs are bijectively invertible from a single output; use CSPRNG.
 - **`C154` (Rabin CCA Factoring):** Unpadded Rabin (`e=2`) decryption oracles factor `N` in ~2 queries via `gcd(r - x, N)`; enforce redundancy/OAEP.
 - **`C155` (AES-ECB Random-Prefix Oracle):** Twin-block alignment detects unknown prefix lengths in ECB mode and recovers secret suffixes byte-by-byte.
+- **`C156` (AES-CTR Many-Time-Pad):** Reusing a CTR nonce across English plaintexts leaks the keystream via column frequency analysis; use unique nonces.
+- **`C157` (SRP-6a Zero-Key Bypass):** Accepting `A = 0 mod N` forces `S = 0` and bypasses password auth; enforce RFC 5054 `A % N != 0`.
+- **`C158` (ECDSA Small-`k` Brute-Force):** Drawing ECDSA nonces from a 16-bit range allows single-signature private-key recovery; use full 256-bit CSPRNG/RFC 6979.
+- **`C159` (CBC-MAC Attacker-Controlled IV):** Letting the caller choose the CBC-MAC IV allows trivial first-block forgery (`P1' ^ IV' = P1 ^ IV`); use HMAC.
+- **`C160` (Joux's Multicollision):** Iterated Merkle-Damgård hashes allow `2^k` multicollisions in `k * O(2^{n/2})` work; use wide-pipe/sponge hashes.
+- **`C161` (Merkle-Hellman Knapsack LLL):** Low-density subset-sum public keys are broken directly by `fpylll` LLL without the superincreasing trapdoor.
+- **`C162` (RSA Leaked `phi(N)` Factoring):** Knowing `(N, phi(N))` factors 2048-bit `N` in `< 1 ms` via the quadratic formula.

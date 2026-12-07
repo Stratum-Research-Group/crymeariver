@@ -492,3 +492,27 @@ def test_c149_to_c155_smoke():
     assert r154["factored"] == 20 and r154["padded_ctrl"] == 0
     r155 = c155.main()
     assert r155["ecb_recovered"] == 10 and r155["cbc_ctrl"] == 0
+
+
+def test_c156_to_c162_smoke():
+    import challenges.c156_ctr_many_time_pad_crack as c156
+    import challenges.c157_srp_zero_key_bypass as c157
+    import challenges.c158_ecdsa_small_k_bruteforce as c158
+    import challenges.c159_cbc_mac_iv_forgery as c159
+    import challenges.c160_joux_multicollision as c160
+    import challenges.c161_knapsack_lll_break as c161
+    import challenges.c162_rsa_leaked_phi_factoring as c162
+    r156 = c156.main()
+    assert r156["reused_recovered"] == 10 and r156["unique_ctrl"] == 0
+    r157 = c157.main()
+    assert r157["bypassed"] == 20 and r157["validated_ctrl"] == 0
+    r158 = c158.main()
+    assert r158["recovered"] == 10 and r158["csprng_ctrl"] == 0
+    r159 = c159.main()
+    assert r159["forged"] == 20 and r159["hmac_ctrl"] == 0
+    r160 = c160.main()
+    assert r160["multicollisions"] == 10 and r160["sha256_ctrl"] == 0
+    r161 = c161.main()
+    assert r161["recovered"] == 10 and r161["high_density_ctrl"] == 0
+    r162 = c162.main()
+    assert r162["factored"] == 20 and r162["wrong_phi_ctrl"] == 0

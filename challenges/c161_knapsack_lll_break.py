@@ -1,0 +1,85 @@
+#!/usr/bin/env python3
+"""
+C161: Merkle-Hellman Knapsack Cryptosystem Break via fpylll LLL
+===============================================================
+Constructs a 24-bit Merkle-Hellman public knapsack `a_i = (r * w_i) mod q`
+from a superincreasing sequence `w` and breaks ciphertext `S = sum(m_i * a_i)`
+WITHOUT the private trapdoor `(r, q, w)` using `fpylll` LLL on the
+Lagarias-Odlyzko lattice:
+- Attack: `10/10` 24-bit plaintexts recovered directly from `(a, S)`.
+- Control: High-density random subset-sum (`a_i in [1, 2^12]`) yields `0/10`
+  unique recoveries via the same low-density LLL reduction.
+"""
+import math
+import secrets
+from fpylll import IntegerMatrix, LLL
+
+
+def gen_merkle_hellman(n: int = 24):
+    w = []
+    total = 0
+    for _ in range(n):
+        nxt = total + secrets.randbelow(16) + 1
+        w.append(nxt)
+        total += nxt
+    q = total + secrets.randbelow(1 << 20) + 1
+    r = secrets.randbelow(q - 2) + 2
+    while math.gcd(r, q) != 1:
+        r = secrets.randbelow(q - 2) + 2
+    pub = [(r * wi) % q for wi in w]
+    return pub
+
+
+def lll_knapsack_solve(pub: list[int], target: int) -> list[int] | None:
+    n = len(pub)
+    # Coster et al. / Lagarias-Odlyzko basis: rows 0..n-1 have 2*I and pub[i], last row has -1.. and -target
+    M = IntegerMatrix(n + 1, n + 1)
+    for i in range(n):
+        M[i, i] = 2
+        M[i, n] = pub[i]
+    for i in range(n):
+        M[n, i] = 1
+    M[n, n] = target
+    LLL.reduction(M)
+    for r in range(n + 1):
+        if M[r, n] == 0:
+            row = [M[r, c] for c in range(n)]
+            if all(v in (-1, 1) for v in row):
+                cand1 = [0 if v == 1 else 1 for v in row]
+                cand2 = [1 if v == 1 else 0 for v in row]
+                for cand in (cand1, cand2):
+                    if sum(c * a for c, a in zip(cand, pub)) == target:
+                        return cand
+    return None
+
+
+def main():
+    trials = 10
+    n = 24
+    recovered = 0
+    high_density_ctrl = 0
+
+    for _ in range(trials):
+        pub = gen_merkle_hellman(n)
+        msg = [secrets.randbits(1) for _ in range(n)]
+        target = sum(m * a for m, a in zip(msg, pub))
+        if lll_knapsack_solve(pub, target) == msg:
+            recovered += 1
+
+        # Control: high-density random weights (density d = n / log2(max) = 24 / 12 = 2.0 >> 0.94)
+        hd_pub = [secrets.randbelow(1 << 12) + 1 for _ in range(n)]
+        hd_target = sum(m * a for m, a in zip(msg, hd_pub))
+        if lll_knapsack_solve(hd_pub, hd_target) == msg:
+            high_density_ctrl += 1
+
+    print(
+        f"c161_knapsack_lll_break: mh24_recovered={recovered}/{trials}, "
+        f"high_density_ctrl={high_density_ctrl}/{trials}"
+    )
+    assert recovered == trials
+    assert high_density_ctrl == 0
+    return {"recovered": recovered, "high_density_ctrl": high_density_ctrl}
+
+
+if __name__ == "__main__":
+    main()

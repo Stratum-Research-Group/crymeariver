@@ -260,3 +260,14 @@
 - `C154` Rabin (`e = 2`) chosen-ciphertext factoring attack (`20/20` 1024-bit factored) vs padded-oracle control (`0/20`)
 - `C155` AES-ECB byte-at-a-time with unknown random prefix (`10/10` recovered) vs AES-CBC random-IV control (`0/10`)
 - Regenerated `RESULTS.md` & `RESULTS.json` verbatim via `run_all.py --fast --json --summary` (174 rows, 0 FAIL)
+
+## [4.1.0] - 2026-12-07
+### Added (Active Cryptanalytic Attacks — `C156`–`C162`)
+- `C156` AES-CTR fixed-nonce many-time-pad frequency attack (`10/10` recovered) vs unique-nonce control (`0/10`)
+- `C157` SRP-6a zero-client-key (`A = 0 mod N`) login bypass (`20/20` bypassed) vs RFC 5054 `A % N != 0` control (`0/20`)
+- `C158` ECDSA P-256 16-bit nonce (`k < 65536`) single-signature key recovery (`10/10` recovered) vs CSPRNG control (`0/10`)
+- `C159` CBC-MAC attacker-controlled IV forgery (`20/20` forged) vs HMAC-SHA256 control (`0/20`)
+- `C160` Joux's Merkle-Damgård `2^k` multicollision attack (`10/10` 16-way multicollisions) vs SHA-256 control (`0/10`)
+- `C161` Merkle-Hellman knapsack break via `fpylll` LLL (`10/10` 24-bit plaintexts recovered) vs high-density control (`0/10`)
+- `C162` RSA-2048 closed-form factoring from leaked `phi(N)` (`20/20` factored) vs wrong-`phi` control (`0/20`)
+- Regenerated `RESULTS.md` & `RESULTS.json` verbatim via `run_all.py --fast --json --summary` (181 rows, 0 FAIL)
