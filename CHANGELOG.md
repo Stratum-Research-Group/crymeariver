@@ -695,3 +695,14 @@
 - `C424` (`c424_hpke_export_empty_context_cross_protocol.py`): HPKE (RFC 9180) unbound exporter context key collision vs. domain-separated labels.
 - `C425` (`c425_webauthn_fido2_missing_rp_id_hash_phishing.py`): WebAuthn/FIDO2 missing `rpIdHash` verification phishing vs. strict `rpIdHash` + `UP` check.
 - `C426` (`c426_ot_chou_orlandi_missing_sender_check.py`): Chou-Orlandi Simplest OT missing receiver point validation vs. subgroup + `{1, A}` exclusion.
+
+## [8.4.0] - 2026-12-07
+### Added (KZG, TPM 2.0, UOV, SSE, SSH Terrapin, Threshold DLEQ, SPAKE2 & Batch Verify — C427-C434)
+- `C427` (`c427_kzg_missing_trusted_setup_tau_leak.py`): KZG toxic-waste `tau` trapdoor forgery vs. MPC Powers-of-Tau.
+- `C428` (`c428_tpm_ek_ak_missing_aik_quote_nonce_replay.py`): TPM 2.0 quote replay without nonce check vs. strict `extraData`+PCR verification.
+- `C429` (`c429_uov_multivariate_oil_subspace_linear_leak.py`): Balanced OV (`v=o`) Kipnis-Shamir oil-subspace leak vs. unbalanced UOV (`v=2o`).
+- `C430` (`c430_sse_deterministic_trapdoor_frequency_inference.py`): Deterministic SSE frequency-analysis leakage vs. uniform-bucket padding.
+- `C431` (`c431_ssh_terrapin_prefix_truncation_cve_2023_48795.py`): SSH Terrapin (CVE-2023-48795) prefix truncation vs. `strict kex`.
+- `C432` (`c432_paillier_threshold_missing_zero_share_check.py`): Threshold decryption corrupted share bias vs. Chaum-Pedersen DLEQ proof.
+- `C433` (`c433_spake2_missing_identity_transcript_ukc.py`): SPAKE2 missing identity transcript binding (UKS) vs. RFC 9382 canonical transcript.
+- `C434` (`c434_eddsa_batch_verify_small_weight_cancellation.py`): EdDSA/Schnorr unit-weight batch verification cancellation vs. random weights.
