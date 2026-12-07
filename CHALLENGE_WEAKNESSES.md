@@ -515,3 +515,105 @@
 - **C496 (`c496_ecdh_twist_security_invalid_curve_leak.py`)**: Quadratic-twist CRT private-key extraction using off-curve points vs. on-curve/twist-secure validation.
 - **C497 (`c497_bellcore_single_bit_fault_factors_rsa.py`)**: Single-bit RAM fault in `sq` factoring 512-bit RSA in 1 GCD (Bellcore) vs. verify-before-release.
 - **C498 (`c498_zip_crc32_known_plaintext_key_recovery.py`)**: Legacy PKZIP Biham-Kocher backward CRC32+LCG 96-bit key-state inversion from 12 known bytes.
+- **C499 (`c499_rsa_coppersmith_franklin_reiter_affine_gcd.py`)**: Franklin-Reiter Related-Message RSA Recovery via Polynomial GCD.
+- **C500 (`c500_quincentennial_milestone_gate.py`)**: Quincentennial Milestone Integrity & Coverage Gate (C1-C500).
+- **C501 (`c501_fhe_bgv_noise_flooding_overflow_wrap.py`)**: BGV/BFV FHE Noise-Budget Overflow Wraparound Decryption Corruption.
+- **C502 (`c502_zk_snark_underconstrained_iszero_gadget.py`)**: ZK-SNARK Underconstrained IsZero Gadget Witness Forgery.
+- **C503 (`c503_zk_stark_fri_low_degree_grinding_weak_pow.py`)**: STARK FRI Low-Degree Proof Grinding Without PoW Nonce.
+- **C504 (`c504_pairing_bls12_381_subgroup_check_missing.py`)**: Pairing-Based BLS12-381 Missing G2 Subgroup Check Forgery.
+- **C505 (`c505_ecdsa_sighash_single_bug_bitcoin_zero_hash.py`)**: Bitcoin SIGHASH_SINGLE Out-of-Range Index Hash=1 Bug.
+- **C506 (`c506_rsa_roca_coppersmith_primorial_fingerprint.py`)**: ROCA (CVE-2017-15361) Infineon Primorial Prime Fingerprinting.
+- **C507 (`c507_aes_cbc_lucky13_mac_then_encrypt_timing.py`)**: Lucky13 MAC-then-Encrypt Padding-Length Compression-Block Timing.
+- **C508 (`c508_tls_drown_sslv2_bleichenbacher_cross_protocol.py`)**: DROWN Cross-Protocol SSLv2 Bleichenbacher Key Reuse Attack.
+- **C509 (`c509_tls_logjam_512bit_export_dh_downgrade.py`)**: Logjam (CVE-2015-4000) 512-bit Export DH Downgrade & Precomputation.
+- **C510 (`c510_tls_freak_export_rsa_512_factoring.py`)**: FREAK (CVE-2015-0204) Export RSA-512 Key-Exchange Downgrade.
+- **C511 (`c511_jwt_kid_sql_injection_key_confusion.py`)**: JWT `kid` Header Path-Traversal / SQLi Key Confusion.
+- **C512 (`c512_jwt_jku_untrusted_jwks_ssrf_forgery.py`)**: JWT `jku` Untrusted JWKS URL Forgery.
+- **C513 (`c513_pgp_efail_cfb_malleability_exfiltration.py`)**: EFAIL OpenPGP CFB Gadget Malleability Exfiltration.
+- **C514 (`c514_ssh_cbc_plaintext_recovery_cpni_2008.py`)**: SSH-CBC Plaintext Recovery via Encrypted Packet-Length Oracle.
+- **C515 (`c515_hmac_truncated_1byte_timing_oracle.py`)**: 8-Bit Truncated MAC Online Forgery (1/256 Success).
+- **C516 (`c516_x509_null_byte_cn_spoofing_moxie.py`)**: X.509 Null-Byte CommonName Spoofing (`bank.com .evil.com`).
+- **C517 (`c517_ecdsa_minerva_bitlength_timing_hnp.py`)**: Minerva (CVE-2019-1547) ECDSA Nonce Bit-Length Timing Leak.
+- **C518 (`c518_tpm_fail_ecdsa_timing_leak.py`)**: TPM-Fail (CVE-2019-16863) Leading-Zero Nonce Timing Side-Channel.
+- **C519 (`c519_kyber_slash_division_timing_oracle.py`)**: KyberSlash Variable-Time Division in ML-KEM Decapsulation.
+- **C520 (`c520_rsa_marvin_pkcs1_v15_timing_oracle.py`)**: Marvin Attack (CVE-2023-46218) Constant-Time PKCS#1 v1.5 Bleichenbacher Regression.
+- **C521 (`c521_aes_xts_sector_tweak_reuse_malleability.py`)**: Disk Encryption AES-XTS Snapshot-Diff Malleability.
+- **C522 (`c522_ecdsa_secp256k1_endomorphism_glv_check.py`)**: secp256k1 GLV Endomorphism Cube-Root-of-Unity Verification.
+- **C523 (`c523_ed25519_zip215_cofactor_ambiguity_split.py`)**: Ed25519 ZIP-215 vs. Strict Consensus Chain-Split Edge Case.
+- **C524 (`c524_schnorr_taproot_tweak_missing_even_y.py`)**: BIP-340 / Taproot Odd-Y Point Negation Key-Tweak Mismatch.
+- **C525 (`c525_post_quantum_hybrid_combiner_downgrade.py`)**: Hybrid PQ+Classical KEM Combiner Missing Transcript Binding.
+- **C526 (`c526_rsa_bleichenbacher_million_msg_interval_shrink.py`)**: Bleichenbacher Million-Message Interval Shrinkage.
+- **C527 (`c527_ecdsa_ladderleak_1bit_nonce_fourier.py`)**: ECDSA LadderLeak Sub-1-Bit Nonce Bias Fourier Recovery.
+- **C528 (`c528_chacha20_poly1305_r_clamp_verification.py`)**: RFC 8439 Poly1305 Key-Clamping Bitmask Verification.
+- **C529 (`c529_x25519_all_zero_shared_secret_check.py`)**: RFC 7748 X25519 All-Zero Low-Order Shared Secret Rejection.
+- **C530 (`c530_ed448_goldilocks_cofactor_4_validation.py`)**: Ed448-Goldilocks Cofactor-4 Low-Order Point Rejection.
+- **C531 (`c531_secp256r1_invalid_point_infinity_bypass.py`)**: NIST P-256 Point-at-Infinity Public Key Verification Bypass.
+- **C532 (`c532_tls13_0rtt_replay_anti_replay_cache.py`)**: TLS 1.3 0-RTT Early-Data Replay Attack vs. Single-Use Ticket Cache.
+- **C533 (`c533_quic_initial_packet_amplification_3x_cap.py`)**: QUIC (RFC 9000) Anti-Amplification 3x Limit Bypass.
+- **C534 (`c534_dtls_cookie_exchange_stateless_dos.py`)**: DTLS 1.3 Stateless HelloRetryRequest Cookie DoS Protection.
+- **C535 (`c535_http3_qpack_compression_breach_sidechannel.py`)**: HTTP/3 QPACK Dynamic-Table Compression Side-Channel.
+- **C536 (`c536_grpc_mtls_missing_san_uri_verification.py`)**: mTLS / SPIFFE Missing SAN URI Identity Verification.
+- **C537 (`c537_ocsp_stapling_expired_response_replay.py`)**: OCSP Stapling Expired `nextUpdate` Revoked-Cert Replay.
+- **C538 (`c538_crl_missing_crl_number_rollback.py`)**: X.509 CRL Rollback Attack via Ignored `cRLNumber`.
+- **C539 (`c539_ct_gossip_split_view_sth_equivocation.py`)**: Certificate Transparency Split-View STH Equivocation Detection.
+- **C540 (`c540_sigstore_fulcio_rekor_missing_inclusion.py`)**: Sigstore / Rekor Missing Transparency-Log Inclusion Proof.
+- **C541 (`c541_tuf_freeze_attack_missing_timestamp_exp.py`)**: TUF Software-Update Freeze Attack via Ignored Timestamp Expiry.
+- **C542 (`c542_tuf_mix_and_match_snapshot_mismatch.py`)**: TUF Mix-and-Match Attack Without Snapshot Metadata Binding.
+- **C543 (`c543_slsa_provenance_unpinned_builder_id.py`)**: SLSA Build Provenance Unpinned `builder.id` Spoofing.
+- **C544 (`c544_cosign_keyless_missing_oidc_issuer_pin.py`)**: Keyless Cosign Missing OIDC Issuer & Subject Pinning.
+- **C545 (`c545_hsm_pkcs11_cka_extractable_wrap_leak.py`)**: PKCS#11 HSM `CKA_WRAP` + `CKA_DECRYPT` Key-Extraction Conflict.
+- **C546 (`c546_sgx_enclave_missing_mrenclave_check.py`)**: TEE / SGX Remote Attestation Missing `MRENCLAVE` Pinning.
+- **C547 (`c547_amd_sev_snp_missing_tcb_version_check.py`)**: AMD SEV-SNP Attestation Missing Minimum `TCB_VERSION` Check.
+- **C548 (`c548_smartcard_emv_pin_verify_mitm_bypass.py`)**: EMV Chip-and-PIN No-CVM Downgrade / PIN-Verify Spoofing.
+- **C549 (`c549_bluetooth_ble_knob_entropy_downgrade.py`)**: Bluetooth KNOB (CVE-2019-9506) 1-Byte Key-Entropy Negotiation Downgrade.
+- **C550 (`c550_milestone_integrity_gate.py`)**: 550-Challenge Milestone Integrity & Coverage Gate (C1-C550).
+- **C551 (`c551_wpa3_dragonblood_timing_sidechannel.py`)**: WPA3 Dragonblood (CVE-2019-9494) SAE Hunt-and-Peck Timing Leak.
+- **C552 (`c552_wpa2_krack_ptk_nonce_reinstall_zero.py`)**: WPA2 KRACK (CVE-2017-13077) 4-Way Handshake Message-3 Nonce Reset.
+- **C553 (`c553_macsec_pn_exhaustion_sak_rotation.py`)**: MACsec (802.1AE) 32-Bit Packet-Number Exhaustion Without XPN/SAK Rotation.
+- **C554 (`c554_ipsec_ikev2_null_auth_downgrade.py`)**: IPsec IKEv2 Missing `AUTH` Payload Method Pinning.
+- **C555 (`c555_bgpsec_rpki_roa_missing_maxlength.py`)**: RPKI ROA `maxLength` Sub-Prefix Hijack Validation.
+- **C556 (`c556_tor_onion_v3_key_blinding_unlinkability.py`)**: Tor v3 Onion Service Periodic Key Blinding Unlinkability.
+- **C557 (`c557_zcash_sapling_diversified_base_check.py`)**: Zcash Sapling Diversified Generator Non-Identity Check.
+- **C558 (`c558_monero_bulletproof_plus_transcript_sep.py`)**: Monero Bulletproofs+ Multi-Output Transcript Domain Separation.
+- **C559 (`c559_ethereum_ecrecover_zero_address_bypass.py`)**: Ethereum `ecrecover` Returning `0x0` Address Bypass.
+- **C560 (`c560_eip712_missing_chainid_cross_chain_replay.py`)**: EIP-712 Typed-Data Signature Missing `chainId` Cross-Chain Replay.
+- **C561 (`c561_erc2612_permit_missing_nonce_replay.py`)**: ERC-2612 `permit()` Missing Nonce Increment Replay.
+- **C562 (`c562_solana_ed25519_sysvar_missing_program_id.py`)**: Solana Ed25519 Precompile Missing Instruction Program-ID Check.
+- **C563 (`c563_cosmos_ibc_light_client_untrusted_header.py`)**: IBC Light Client Missing Trust-Period Expiry Check.
+- **C564 (`c564_starknet_cairo_pedersen_shift_point.py`)**: Cairo / StarkNet Pedersen Hash Shift-Point Non-Zero Binding.
+- **C565 (`c565_circom_eddsa_babyjubjub_cofactor_8.py`)**: BabyJubjub Cofactor-8 Subgroup Check in Circom EdDSA.
+- **C566 (`c566_halo2_ipa_missing_blind_zero_knowledge.py`)**: Halo2 / IPA Polynomial Commitment Missing Blinding Factor.
+- **C567 (`c567_nova_folding_missing_cross_term_commit.py`)**: Nova IVC Folding Scheme Missing Cross-Term `T` Commitment.
+- **C568 (`c568_groth16_malleability_r_s_rescaling.py`)**: Groth16 Proof Malleability via `(A*alpha, B/alpha)` Rescaling.
+- **C569 (`c569_plonk_permutation_copy_constraint_missing.py`)**: PLONK Missing Copy-Constraint Wiring Forgery.
+- **C570 (`c570_lookup_plookup_missing_table_commitment.py`)**: Plookup / Caulk Missing Preprocessed Table Commitment Binding.
+- **C571 (`c571_dilithium_mldsa_hint_weight_overflow.py`)**: ML-DSA (FIPS 204) Signature Hint-Vector Weight Overflow Forgery.
+- **C572 (`c572_falcon_ffsampling_floating_point_drift.py`)**: Falcon NTRU Signature Cross-Platform IEEE-754 Rounding Drift.
+- **C573 (`c573_sphincs_slh_dsa_fors_few_time_reuse.py`)**: SLH-DSA (FIPS 205) FORS Few-Time Signature Index Reuse.
+- **C574 (`c574_xmss_stateful_ots_index_rollback_vm.py`)**: XMSS / LMS Stateful Hash-Based Signature VM-Snapshot Index Rollback.
+- **C575 (`c575_classic_mceliece_goppa_support_leak.py`)**: Classic McEliece Secret Goppa Support Permutation Leakage.
+- **C576 (`c576_hqc_decryption_failure_amplification.py`)**: HQC Code-Based KEM Multi-Ciphertext Decoding Failure Check.
+- **C577 (`c577_sqisign_isogeny_backtracking_leak.py`)**: SQIsign Isogeny Signature Backtracking-Step Leakage.
+- **C578 (`c578_fhe_tfhe_bootstrapping_lut_noise.py`)**: TFHE Programmable Bootstrapping Test-Polynomial Rounding Margin.
+- **C579 (`c579_mpc_spdz_missing_mac_check_active_cheat.py`)**: SPDZ Dishonest-Majority MPC Missing Global MAC Check.
+- **C580 (`c580_garbled_circuits_free_xor_delta_lsb.py`)**: Yao Garbled Circuits Free-XOR Global `Delta` LSB=1 Requirement.
+- **C581 (`c581_oblivious_ram_path_oram_stash_overflow.py`)**: Path ORAM Stash-Size Side-Channel Leakage.
+- **C582 (`c582_differential_privacy_laplace_float_snap.py`)**: Differential Privacy Naive Floating-Point Laplace LSB Leakage (Mironov).
+- **C583 (`c583_federated_learning_gradient_inversion_dlg.py`)**: Federated Learning Deep Leakage from Gradients (Single-Batch Inversion).
+- **C584 (`c584_blind_ecdsa_ros_concurrent_sessions.py`)**: Blind Schnorr / Okamoto-Schnorr ROS Attack (Concurrent Sessions).
+- **C585 (`c585_vdf_wesolowski_small_order_element_forgery.py`)**: Wesolowski VDF Low-Order Element (`x = -1`) Instant Forgery.
+- **C586 (`c586_accumulators_rsa_missing_coprime_poe.py`)**: RSA Cryptographic Accumulator Missing Proof-of-Exponentiation Check.
+- **C587 (`c587_verifiable_encryption_missing_dleq_binding.py`)**: Verifiable Encryption Missing Ciphertext-to-Commitment Binding.
+- **C588 (`c588_group_signature_revocation_list_bypass.py`)**: Group Signature Missing Revocation-List Check.
+- **C589 (`c589_attribute_based_encryption_collusion_test.py`)**: ABE (CP-ABE) User Collusion Resistance Randomization Check.
+- **C590 (`c590_proxy_reencryption_bidirectional_abuse.py`)**: Proxy Re-Encryption (PRE) Unintended Bidirectional Key Reversal.
+- **C591 (`c591_timelock_puzzle_rsw_missing_phi_wipe.py`)**: RSW Time-Lock Puzzle Leaked `phi(N)` Trapdoor Bypass.
+- **C592 (`c592_commit_reveal_front_running_missing_salt.py`)**: Commit-Reveal Auction Front-Running Without High-Entropy Salt.
+- **C593 (`c593_sealed_bid_auction_missing_deposit_abort.py`)**: Sealed-Bid Commit-Reveal Free-Option Abort Attack.
+- **C594 (`c594_randomness_beacon_last_revealer_bias.py`)**: Commit-Reveal Randomness Beacon Last-Revealer 1-Bit Bias.
+- **C595 (`c595_threshold_bls_dkg_missing_complaint_phase.py`)**: Threshold BLS DKG Missing Complaint / Qualification Phase.
+- **C596 (`c596_secret_sharing_proactive_refresh_zero_poly.py`)**: Proactive Secret Sharing Non-Zero Constant-Term Refresh Bug.
+- **C597 (`c597_hw_aes_cache_evict_reload_t_table.py`)**: AES T-Table Cache-Timing Side-Channel vs. Constant-Time Bit-Sliced / AES-NI.
+- **C598 (`c598_spectre_v1_bounds_check_bypass_mask.py`)**: Spectre-v1 Speculative Bounds-Check Bypass vs. Constant-Time Index Masking.
+- **C599 (`c599_quantum_shor_period_finding_modular_order.py`)**: Shor's Algorithm Exact Modular Order Finding (`a^r == 1 mod N`) & Factoring.
+- **C600 (`c600_sexcentennial_milestone_gate.py`)**: Sexcentennial Milestone Integrity & Coverage Gate (C1-C600).
