@@ -402,3 +402,12 @@
 - **C384 (`c384_hmac_long_key_equivalence.py`)**: HMAC-SHA256 long-key (`len(K) > 64`) equivalence to `SHA256(K)` vs. fixed 32-byte key (`20/20` vs `0/20`).
 - **C385 (`c385_cached_ephemeral_dh_leak.py`)**: Cached server ephemeral DH key compromise vs. true per-session ephemeral keys (`20/20` vs `0/20`).
 - **C386 (`c386_shamir_degenerate_zero_slope.py`)**: Shamir secret sharing degenerate zero-slope (`a_1 = 0`) single-share leak vs. uniform random coefficient (`20/20` vs `0/20`).
+
+- **C387 (`c387_export_key_truncation_bruteforce.py`)**: Export-grade symmetric key-length truncation (12-bit key brute-force) vs. full 128-bit AES (`10/10` vs `0/10`).
+- **C388 (`c388_rsa_common_modulus_bezout.py`)**: RSA multi-recipient common-modulus Bezout recovery (`gcd(e_1, e_2) = 1`) vs. distinct moduli (`20/20` vs `0/20`).
+- **C389 (`c389_ntru_noninvertible_f_ntt.py`)**: NTRU / Falcon non-invertible secret polynomial `f` NTT-zero fault vs. strict invertibility check (`10/10` vs `0/10`).
+- **C390 (`c390_zk_public_nullifier_linkability.py`)**: ZK privacy-pool public-only nullifier linkability vs. secret-bound nullifier (`20/20` vs `0/20`).
+- **C391 (`c391_truncated_kdf_key_collision.py`)**: Truncated 16-bit KDF output multi-user key collision vs. full 256-bit HKDF (`5/5` vs `0/5`).
+- **C392 (`c392_schnorr_identity_point_bypass.py`)**: Schnorr / EdDSA missing identity-point rejection (`R = O`, `pk = O`, `s = 0`) vs. strict check (`20/20` vs `0/20`).
+- **C393 (`c393_ct_sct_unpinned_log_forgery.py`)**: Certificate Transparency (CT) missing pinned log-key SCT forgery vs. pinned CT log keys (`20/20` vs `0/20`).
+- **C394 (`c394_wots_missing_checksum_forgery.py`)**: WOTS+ missing checksum-chain verification forward-hash forgery vs. full checksum chains (`20/20` vs `0/20`).

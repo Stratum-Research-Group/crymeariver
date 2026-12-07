@@ -639,3 +639,15 @@
 - Added `C384` (`c384_hmac_long_key_equivalence.py`): HMAC-SHA256 long-key (`len(K) > 64`) equivalence to `SHA256(K)`.
 - Added `C385` (`c385_cached_ephemeral_dh_leak.py`): Cached server ephemeral DH key compromise vs. per-session ephemeral.
 - Added `C386` (`c386_shamir_degenerate_zero_slope.py`): Shamir degenerate zero-slope (`a_1 = 0`) single-share leak.
+
+
+## [7.11.0] - 2026-12-07
+### NTRU NTT Invertibility, CT SCT, WOTS+ Checksum & ZK Nullifiers (`C387`–`C394`)
+- Added `C387` (`c387_export_key_truncation_bruteforce.py`): Export-grade symmetric key-length truncation vs. 128-bit AES.
+- Added `C388` (`c388_rsa_common_modulus_bezout.py`): RSA multi-recipient common-modulus Bezout recovery.
+- Added `C389` (`c389_ntru_noninvertible_f_ntt.py`): NTRU / Falcon non-invertible `f` NTT-zero fault.
+- Added `C390` (`c390_zk_public_nullifier_linkability.py`): ZK privacy-pool public-only nullifier linkability.
+- Added `C391` (`c391_truncated_kdf_key_collision.py`): Truncated KDF output multi-user key collision vs. 256-bit HKDF.
+- Added `C392` (`c392_schnorr_identity_point_bypass.py`): Schnorr / EdDSA missing identity-point rejection bypass.
+- Added `C393` (`c393_ct_sct_unpinned_log_forgery.py`): Certificate Transparency missing pinned log-key SCT forgery.
+- Added `C394` (`c394_wots_missing_checksum_forgery.py`): WOTS+ missing checksum-chain forward-hash forgery.
