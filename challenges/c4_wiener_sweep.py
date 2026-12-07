@@ -60,6 +60,10 @@ def main():
                 ok += 1
         ms = (time.perf_counter() - t0) * 1000
         print(f"C4 Wiener (1024-bit, delta={delta:.2f}): {ok}/{trials} recovered ({ms:.1f} ms)")
+        if delta <= 0.20:
+            assert ok == trials, f"Expected full Wiener recovery at delta={delta}, got {ok}/{trials}"
+        elif delta >= 0.28:
+            assert ok == 0, f"Expected 0 Wiener recoveries above bound at delta={delta}, got {ok}/{trials}"
 
 
 if __name__ == "__main__":

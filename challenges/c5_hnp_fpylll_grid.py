@@ -65,6 +65,10 @@ def run_cell(name: str, curve, bits: int, n: int, b: int, m: int, trials: int = 
             ok += 1
     ms = (time.perf_counter() - t0) * 1000
     print(f"C5 {name} (b={b:2d}, m={m:3d}): {ok}/{trials} recovered ({ms:.1f} ms)")
+    if b >= 32:
+        assert ok == trials, f"Expected full HNP recovery at b={b}, got {ok}/{trials}"
+    elif b == 0:
+        assert ok == 0, f"Expected 0 HNP recoveries on uniform-nonce control (b=0), got {ok}/{trials}"
 
 
 def main():

@@ -53,9 +53,24 @@ def run_corpus(N_keys: int = 1000, K_planted: int = 20, bits: int = 512, seed: i
     print(f"C3 Batch GCD (N={N_keys}, K={K_planted}, {bits}-bit): found={len(planted_idx)}/{K_planted} planted (gcd={gcd_ms:.1f} ms, gen={gen_ms:.1f} ms)")
 
 
+def run_unplanted_control(N_keys: int = 100, bits: int = 128, seed: int = 99):
+    from sympy import nextprime
+    rng = random.Random(seed)
+    moduli = []
+    for _ in range(N_keys):
+        p = int(nextprime(rng.getrandbits(bits // 2) | (1 << (bits // 2 - 1))))
+        q = int(nextprime(rng.getrandbits(bits // 2) | (1 << (bits // 2 - 1))))
+        moduli.append(p * q)
+    gcds = batch_gcd(moduli)
+    found = [i for i, g in enumerate(gcds) if g > 1]
+    assert len(found) == 0, f"False positives on unplanted corpus: {len(found)}"
+    print(f"C3 Batch GCD unplanted control (N={N_keys}, K=0, {bits}-bit): false_positives={len(found)}/{N_keys} PASS")
+
+
 def main():
     run_corpus(N_keys=1000, K_planted=20, bits=512, seed=42)
     run_corpus(N_keys=10000, K_planted=20, bits=512, seed=43)
+    run_unplanted_control(N_keys=100, bits=128, seed=99)
 
 
 if __name__ == "__main__":

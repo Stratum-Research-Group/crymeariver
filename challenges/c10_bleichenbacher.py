@@ -14,54 +14,61 @@ def ceil_div(a: int, b: int) -> int:
     return (a + b - 1) // b
 
 
-def bleichenbacher_attack(oracle, e: int, n: int, c0: int, k: int) -> tuple[int, int]:
+def bleichenbacher_attack(
+    oracle, e: int, n: int, c0: int, k: int, max_queries: int | None = None
+) -> tuple[int | None, int]:
     B = 1 << (8 * (k - 2))
     M = [(2 * B, 3 * B - 1)]
     queries = 0
 
     def query(c: int) -> bool:
         nonlocal queries
+        if max_queries is not None and queries >= max_queries:
+            raise StopIteration
         queries += 1
         return oracle(c)
 
-    # Step 2a: find smallest s1 >= ceil(n / 3B)
-    s = ceil_div(n, 3 * B)
-    while not query((c0 * pow(s, e, n)) % n):
-        s += 1
-
-    while True:
-        # Step 3: narrow intervals
-        new_M = []
-        for a, b in M:
-            r_min = ceil_div(a * s - 3 * B + 1, n)
-            r_max = (b * s - 2 * B) // n
-            for r in range(r_min, r_max + 1):
-                lo = max(a, ceil_div(2 * B + r * n, s))
-                hi = min(b, (3 * B - 1 + r * n) // s)
-                if lo <= hi:
-                    new_M.append((lo, hi))
-        M = new_M
-        if len(M) == 1 and M[0][0] == M[0][1]:
-            return M[0][0], queries
-
-        # Step 2b/2c
-        if len(M) > 1:
+    try:
+        # Step 2a: find smallest s1 >= ceil(n / 3B)
+        s = ceil_div(n, 3 * B)
+        while not query((c0 * pow(s, e, n)) % n):
             s += 1
-            while not query((c0 * pow(s, e, n)) % n):
+
+        while True:
+            # Step 3: narrow intervals
+            new_M = []
+            for a, b in M:
+                r_min = ceil_div(a * s - 3 * B + 1, n)
+                r_max = (b * s - 2 * B) // n
+                for r in range(r_min, r_max + 1):
+                    lo = max(a, ceil_div(2 * B + r * n, s))
+                    hi = min(b, (3 * B - 1 + r * n) // s)
+                    if lo <= hi:
+                        new_M.append((lo, hi))
+            M = new_M
+            if len(M) == 1 and M[0][0] == M[0][1]:
+                return M[0][0], queries
+
+            # Step 2b/2c
+            if len(M) > 1:
                 s += 1
-        else:
-            a, b = M[0]
-            r = ceil_div(2 * (b * s - 2 * B), n)
-            found = False
-            while not found:
-                s_min = ceil_div(2 * B + r * n, b)
-                s_max = (3 * B - 1 + r * n) // a
-                for s_cand in range(s_min, s_max + 1):
-                    if query((c0 * pow(s_cand, e, n)) % n):
-                        s = s_cand
-                        found = True
-                        break
-                r += 1
+                while not query((c0 * pow(s, e, n)) % n):
+                    s += 1
+            else:
+                a, b = M[0]
+                r = ceil_div(2 * (b * s - 2 * B), n)
+                found = False
+                while not found:
+                    s_min = ceil_div(2 * B + r * n, b)
+                    s_max = (3 * B - 1 + r * n) // a
+                    for s_cand in range(s_min, s_max + 1):
+                        if query((c0 * pow(s_cand, e, n)) % n):
+                            s = s_cand
+                            found = True
+                            break
+                    r += 1
+    except StopIteration:
+        return None, queries
 
 
 def main():
@@ -90,6 +97,7 @@ def main():
     trials = 1 if fast else 5
     q_counts = []
     t0 = time.perf_counter()
+    ctrl_recovered = 0
     for i in range(trials):
         msg = rng.getrandbits(128).to_bytes(16, "big")
         pad = b"\x00\x02" + b"\x11" * (k - 3 - len(msg)) + b"\x00" + msg
@@ -99,9 +107,18 @@ def main():
         assert m_rec == m_int
         q_counts.append(q)
 
+        # Negative control: implicit-rejection oracle leaks no PKCS#1 validity bit
+        ctrl_rec, _ = bleichenbacher_attack(lambda _c: False, e, n, c0, k, max_queries=2000)
+        if ctrl_rec == m_int:
+            ctrl_recovered += 1
+
+    assert ctrl_recovered == 0
     ms = (time.perf_counter() - t0) * 1000
     q_counts.sort()
-    print(f"C10 Bleichenbacher ({key_bits}-bit): {trials}/{trials} recovered | queries median={q_counts[len(q_counts)//2]}, max={max(q_counts)} ({ms:.1f} ms)")
+    print(
+        f"C10 Bleichenbacher ({key_bits}-bit): {trials}/{trials} recovered, "
+        f"implicit_reject_ctrl={ctrl_recovered}/{trials} | queries median={q_counts[len(q_counts)//2]}, max={max(q_counts)} ({ms:.1f} ms)"
+    )
 
 
 if __name__ == "__main__":

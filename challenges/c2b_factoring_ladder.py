@@ -9,10 +9,11 @@ import random
 import time
 
 
-def pollard_rho_brent(n: int, seed: int = 1) -> int:
+def pollard_rho_brent(n: int, seed: int = 1, max_iters: int | None = None) -> int | None:
     if n % 2 == 0:
         return 2
     rng = random.Random(seed)
+    steps = 0
     while True:
         y = rng.randrange(1, n)
         c = rng.randrange(1, n)
@@ -22,12 +23,18 @@ def pollard_rho_brent(n: int, seed: int = 1) -> int:
             x = y
             for _ in range(r):
                 y = (y * y + c) % n
+                steps += 1
+                if max_iters is not None and steps >= max_iters:
+                    return None
             k = 0
             while k < r and g == 1:
                 ys = y
                 for _ in range(min(m, r - k)):
                     y = (y * y + c) % n
                     q = (q * abs(x - y)) % n
+                    steps += 1
+                    if max_iters is not None and steps >= max_iters:
+                        return None
                 g = math.gcd(q, n)
                 k += m
             r *= 2
@@ -52,8 +59,15 @@ def main():
         t0 = time.perf_counter()
         f = pollard_rho_brent(N, seed=42)
         ms = (time.perf_counter() - t0) * 1000
-        assert N % f == 0 and 1 < f < N
+        assert f is not None and N % f == 0 and 1 < f < N
         print(f"C2B {label} ({len(str(N))} digits): {N} -> {f} x {N // f} ({ms:.2f} ms)")
+
+    # Negative control: 128-bit RSA semiprime resists bounded Pollard-rho budget
+    p_ctrl = 18446744073709551557
+    q_ctrl = 18446744073709551533
+    ctrl_f = pollard_rho_brent(p_ctrl * q_ctrl, seed=42, max_iters=2000)
+    assert ctrl_f is None, f"Unexpectedly factored 128-bit control: {ctrl_f}"
+    print("C2B 128-bit control (bounded budget=2000): factored=0/1 PASS")
 
 
 if __name__ == "__main__":

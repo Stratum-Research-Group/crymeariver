@@ -63,7 +63,7 @@ def main():
     ct_ratio = sorted(ct_ratios)[len(ct_ratios) // 2]
 
     assert naive_ratio > 1.5, f"Expected early-exit timing leak, got {naive_ratio:.2f}x"
-    assert 0.25 < ct_ratio < 4.0, f"compare_digest leaked timing: {ct_ratio:.2f}x"
+    assert 0.5 < ct_ratio < 2.0, f"compare_digest leaked timing: {ct_ratio:.2f}x"
     ms = (time.perf_counter() - t0) * 1000
     print(f"C43 HMAC Timing Side-Channel: naive_eq ratio={naive_ratio:.2f}x, compare_digest_ctrl={ct_ratio:.2f}x PASS ({ms:.1f} ms)")
 

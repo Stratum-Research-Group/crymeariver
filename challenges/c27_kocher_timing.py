@@ -98,7 +98,7 @@ def main():
             ct_high = time.perf_counter_ns() - t_ct1
             ct_ratios.append(ct_high / max(ct_low, 1))
         ct_ratio = sorted(ct_ratios)[len(ct_ratios) // 2]
-        assert 0.25 < ct_ratio < 4.0, f"CT kernel leaked timing: ratio={ct_ratio:.2f}"
+        assert 0.5 < ct_ratio < 2.0, f"CT kernel leaked timing: ratio={ct_ratio:.2f}"
         ct_msg = f"ct_kernel_ratio={ct_ratio:.2f}x"
 
     print(f"C27 Kocher Timing (521-bit modexp): hw=1={ns_low:.0f} ns vs hw=16={ns_high:.0f} ns (ratio={ratio:.2f}x), {bits_matched}/16 bits recovered, {ct_msg}")

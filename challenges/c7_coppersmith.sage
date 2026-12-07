@@ -26,6 +26,10 @@ def test_fraction(frac, trials=10):
             ok += 1
     ms = (time.time() - t0) * 1000
     print(f"C7 Coppersmith (1024-bit, known={int(frac*100)}% of p): {ok}/{trials} factored ({ms:.1f} ms)")
+    if frac <= 0.45:
+        assert ok == 0, f"Expected 0 factored below Coppersmith bound (frac={frac}), got {ok}/{trials}"
+    elif frac >= 0.55:
+        assert ok == trials, f"Expected full Coppersmith factoring at frac={frac}, got {ok}/{trials}"
 
 for frac in (0.45, 0.50, 0.55, 0.60):
     test_fraction(frac, trials=10)
