@@ -406,6 +406,34 @@ uint64_t c_ct_popcount64(uint64_t x) {
     x = (x + (x >> 4)) & 0x0F0F0F0F0F0F0F0FULL;
     return (x * 0x0101010101010101ULL) >> 56;
 }
+int64_t c_bench_memcmp_ct(const uint8_t* a, const uint8_t* b, int n, int iters) {
+    volatile int sink = 0;
+    auto t0 = std::chrono::steady_clock::now();
+    for (int k = 0; k < iters; ++k) {
+        uint8_t diff = 0;
+        for (int i = 0; i < n; ++i) {
+            diff |= static_cast<uint8_t>(a[i] ^ b[i]);
+        }
+        sink ^= (diff == 0 ? 0 : 1);
+    }
+    auto t1 = std::chrono::steady_clock::now();
+    (void)sink;
+    return std::chrono::duration_cast<std::chrono::nanoseconds>(t1 - t0).count();
+}
+int64_t c_bench_memcmp_early_exit(const uint8_t* a, const uint8_t* b, int n, int iters) {
+    volatile int sink = 0;
+    auto t0 = std::chrono::steady_clock::now();
+    for (int k = 0; k < iters; ++k) {
+        int res = 0;
+        for (int i = 0; i < n; ++i) {
+            if (a[i] != b[i]) { res = 1; break; }
+        }
+        sink ^= res;
+    }
+    auto t1 = std::chrono::steady_clock::now();
+    (void)sink;
+    return std::chrono::duration_cast<std::chrono::nanoseconds>(t1 - t0).count();
+}
 uint64_t c_tonelli_shanks(uint64_t n, uint64_t p) {
     return tonelli_shanks(n, p);
 }

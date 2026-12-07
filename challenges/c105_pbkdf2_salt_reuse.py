@@ -35,6 +35,7 @@ def main():
     )
     assert len(fixed_digests) == 1
     assert len(salted_digests) == users
+    return {"fixed_unique": len(fixed_digests), "salted_unique": len(salted_digests), "users": users}
 
 
 if __name__ == "__main__":

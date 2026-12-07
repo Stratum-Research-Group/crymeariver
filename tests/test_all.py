@@ -334,12 +334,17 @@ def test_c101_to_c106_smoke():
     import challenges.c104_hmac_short_key_bruteforce as c104
     import challenges.c105_pbkdf2_salt_reuse as c105
     import challenges.c106_merkle_inclusion_proof as c106
-    c101.main()
-    c102.main()
+    r101 = c101.main()
+    assert r101["forged_no_csum"] == r101["trials"] and r101["forged_with_csum"] == 0
+    r102 = c102.main()
+    assert r102["bound_valid"] == 10 and r102["bound_replays"] == 0
     c103.main()
-    c104.main()
-    c105.main()
-    c106.main()
+    r104 = c104.main()
+    assert r104["recovered"] is True and r104["strong_hits"] == 0
+    r105 = c105.main()
+    assert r105["fixed_unique"] == 1 and r105["salted_unique"] == r105["users"]
+    r106 = c106.main()
+    assert r106["valid_ok"] == r106["n"] and r106["tampered_sib_ok"] == 0 and r106["wrong_leaf_ok"] == 0
 
 
 def test_c107_to_c112_smoke():

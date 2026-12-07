@@ -57,7 +57,7 @@ def main():
     r1 = verify_rsa("C1: RSA-896", RSA_896_N, RSA_896_P, RSA_896_Q, 896)
     r2 = verify_rsa("C2A: RSA-250", RSA_250_N, RSA_250_P, RSA_250_Q, 829)
     for r in (r1, r2):
-        print(f"{r['challenge']} ({r['bits']} bits): {r['status']} ({r['time_ms']} ms)")
+        print(f"{r['challenge']} ({r['bits']} bits, verify published factorisation): {r['status']} ({r['time_ms']} ms)")
 
 
 if __name__ == "__main__":

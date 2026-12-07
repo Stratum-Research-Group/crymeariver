@@ -42,6 +42,7 @@ def main():
     )
     assert recovered == weak_key
     assert strong_hits == 0
+    return {"recovered": recovered == weak_key, "attempts": attempts, "strong_hits": strong_hits}
 
 
 if __name__ == "__main__":

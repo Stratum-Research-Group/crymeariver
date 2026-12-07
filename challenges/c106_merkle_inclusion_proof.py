@@ -78,6 +78,7 @@ def main():
     assert valid_ok == n
     assert tampered_sib_ok == 0
     assert wrong_leaf_ok == 0
+    return {"valid_ok": valid_ok, "tampered_sib_ok": tampered_sib_ok, "wrong_leaf_ok": wrong_leaf_ok, "n": n}
 
 
 if __name__ == "__main__":

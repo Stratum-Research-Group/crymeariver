@@ -69,6 +69,7 @@ def main():
     assert unbound_replays == trials
     assert bound_valid == trials
     assert bound_replays == 0
+    return {"unbound_replays": unbound_replays, "bound_valid": bound_valid, "bound_replays": bound_replays}
 
 
 if __name__ == "__main__":

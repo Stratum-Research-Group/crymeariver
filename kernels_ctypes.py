@@ -95,6 +95,12 @@ _lib.c_ct_bswap64.restype = ctypes.c_uint64
 _lib.c_ct_popcount64.argtypes = [ctypes.c_uint64]
 _lib.c_ct_popcount64.restype = ctypes.c_uint64
 
+_lib.c_bench_memcmp_ct.argtypes = [ctypes.c_char_p, ctypes.c_char_p, ctypes.c_int, ctypes.c_int]
+_lib.c_bench_memcmp_ct.restype = ctypes.c_int64
+
+_lib.c_bench_memcmp_early_exit.argtypes = [ctypes.c_char_p, ctypes.c_char_p, ctypes.c_int, ctypes.c_int]
+_lib.c_bench_memcmp_early_exit.restype = ctypes.c_int64
+
 _lib.c_tonelli_shanks.argtypes = [ctypes.c_uint64, ctypes.c_uint64]
 _lib.c_tonelli_shanks.restype = ctypes.c_uint64
 
@@ -218,6 +224,16 @@ def ct_bswap64(x: int) -> int:
 
 def ct_popcount64(x: int) -> int:
     return _lib.c_ct_popcount64(x)
+
+
+def bench_memcmp_ct(a: bytes, b: bytes, iters: int = 200000) -> int:
+    assert len(a) == len(b)
+    return int(_lib.c_bench_memcmp_ct(a, b, len(a), iters))
+
+
+def bench_memcmp_early_exit(a: bytes, b: bytes, iters: int = 200000) -> int:
+    assert len(a) == len(b)
+    return int(_lib.c_bench_memcmp_early_exit(a, b, len(a), iters))
 
 
 def tonelli_shanks(n: int, p: int) -> int:

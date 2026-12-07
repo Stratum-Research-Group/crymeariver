@@ -75,6 +75,7 @@ def main():
     )
     assert forged_no_csum == trials
     assert forged_with_csum == 0
+    return {"forged_no_csum": forged_no_csum, "forged_with_csum": forged_with_csum, "trials": trials}
 
 
 if __name__ == "__main__":
