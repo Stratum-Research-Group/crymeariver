@@ -339,3 +339,12 @@
 - **C328 (`c328_lagrange_duplicate_x_dos.py`)**: Threshold Lagrange interpolation duplicate-`x` zero-division DoS vs. pre-interpolation uniqueness validation (`20/20` vs `0/20`).
 - **C329 (`c329_lwe_cpa_bitflip_vs_fo_cca.py`)**: Raw LWE / Kyber IND-CPA PKE ciphertext bit-flipping vs. Fujisaki-Okamoto CCA transform (`20/20` vs `0/20`).
 - **C330 (`c330_enclave_attestation_replay.py`)**: Hardware enclave remote-attestation quote replay vs. fresh 256-bit verifier nonce binding (`20/20` vs `0/20`).
+
+- **C331 (`c331_saml_xsw_signature_wrapping.py`)**: SAML XML Signature Wrapping (XSW) signed-element detachment bypass vs. strict `ref_id` node binding (`20/20` vs `0/20`).
+- **C332 (`c332_dh_logjam_precomputation.py`)**: Diffie-Hellman Logjam (CVE-2015-4000) shared-prime BSGS precomputation vs. 256-bit group (`10/10` vs `0/10`).
+- **C333 (`c333_rsa_sign_decrypt_key_reuse.py`)**: RSA key reuse across signing & decryption blinding decryption oracle vs. strict key separation (`20/20` vs `0/20`).
+- **C334 (`c334_stark_fri_query_soundness.py`)**: ZK-STARK / FRI insufficient-query (`q = 1`) soundness bypass vs. 80-query verification (`20/20` vs `0/20`).
+- **C335 (`c335_aead_counter_wrap_rekey.py`)**: AEAD transport 16-bit sequence-counter nonce wrap-around vs. strict rekey limit (`20/20` vs `0/20`).
+- **C336 (`c336_dkg_missing_complaint_bias.py`)**: Threshold DKG missing complaint phase share-withholding key bias vs. Feldman-VSS complaint check (`20/20` vs `0/20`).
+- **C337 (`c337_hqc_syndrome_timing_oracle.py`)**: Code-based (HQC / McEliece) early-exit syndrome-weight timing oracle vs. constant-time full-iteration decoder (`20/20` vs `0/20`).
+- **C338 (`c338_jwt_kid_path_traversal.py`)**: JWT `kid` path-traversal empty-key (`/dev/null`) HMAC forgery vs. strict allowlist lookup (`20/20` vs `0/20`).

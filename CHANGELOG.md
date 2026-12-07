@@ -555,3 +555,15 @@
 - Added `C328` (`c328_lagrange_duplicate_x_dos.py`): Threshold Lagrange duplicate-`x` zero-division DoS vs. validation.
 - Added `C329` (`c329_lwe_cpa_bitflip_vs_fo_cca.py`): Raw LWE / Kyber IND-CPA PKE bit-flipping vs. FO-CCA transform.
 - Added `C330` (`c330_enclave_attestation_replay.py`): Hardware enclave remote-attestation quote replay vs. fresh nonce binding.
+
+
+## [7.4.0] - 2026-12-07
+### SAML XSW, Logjam DH, STARK FRI, DKG & JWT `kid` Cryptanalysis (`C331`–`C338`)
+- Added `C331` (`c331_saml_xsw_signature_wrapping.py`): SAML XML Signature Wrapping (XSW) bypass vs. strict `ref_id` binding.
+- Added `C332` (`c332_dh_logjam_precomputation.py`): Diffie-Hellman Logjam (CVE-2015-4000) shared-prime precomputation.
+- Added `C333` (`c333_rsa_sign_decrypt_key_reuse.py`): RSA key reuse across signing & decryption blinding oracle.
+- Added `C334` (`c334_stark_fri_query_soundness.py`): ZK-STARK / FRI insufficient-query soundness bypass vs. 80-query check.
+- Added `C335` (`c335_aead_counter_wrap_rekey.py`): AEAD transport 16-bit sequence-counter nonce wrap-around vs. rekey limit.
+- Added `C336` (`c336_dkg_missing_complaint_bias.py`): Threshold DKG missing complaint phase key bias vs. Feldman-VSS.
+- Added `C337` (`c337_hqc_syndrome_timing_oracle.py`): Code-based (HQC / McEliece) early-exit syndrome-weight timing oracle.
+- Added `C338` (`c338_jwt_kid_path_traversal.py`): JWT `kid` path-traversal `/dev/null` empty-key HMAC forgery vs. allowlist.
