@@ -207,6 +207,11 @@ CHALLENGES = [
     ("python3", "challenges/c198_xtea_reduced_round_diff.py"),
     ("python3", "challenges/c199_schnorr_nonce_reuse_recovery.py"),
     ("python3", "challenges/c200_bicentennial_milestone_gate.py"),
+    ("python3", "challenges/c201_aes_gcm_siv_vs_gcm_nonce_reuse.py"),
+    ("python3", "challenges/c202_rsa_pkcs1v15_bleichenbacher_06_cube.py"),
+    ("python3", "challenges/c203_ecdsa_sighash_single_bug.py"),
+    ("python3", "challenges/c204_md_chosen_prefix_collision.py"),
+    ("python3", "challenges/c205_substitution_cipher_bigram_break.py"),
 ]
 
 

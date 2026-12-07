@@ -651,3 +651,21 @@ def test_c199_to_c200_smoke():
     assert r199["recovered"] == 20 and r199["distinct_ctrl"] == 0
     r200 = c200.main()
     assert r200["files"] >= 200 and r200["fails"] == 0
+
+
+def test_c201_to_c205_smoke():
+    import challenges.c201_aes_gcm_siv_vs_gcm_nonce_reuse as c201
+    import challenges.c202_rsa_pkcs1v15_bleichenbacher_06_cube as c202
+    import challenges.c203_ecdsa_sighash_single_bug as c203
+    import challenges.c204_md_chosen_prefix_collision as c204
+    import challenges.c205_substitution_cipher_bigram_break as c205
+    r201 = c201.main()
+    assert r201["gcm_recovered"] == 20 and r201["gcmsiv_ctrl"] == 0
+    r202 = c202.main()
+    assert r202["naive_forged"] == 20 and r202["strict_ctrl"] == 0
+    r203 = c203.main()
+    assert r203["replayed"] == 20 and r203["bound_ctrl"] == 0
+    r204 = c204.main()
+    assert r204["collided"] == 10 and r204["sha256_ctrl"] == 0
+    r205 = c205.main()
+    assert r205["recovered"] == 5 and r205["chacha_ctrl"] == 0

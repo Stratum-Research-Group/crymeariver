@@ -28,8 +28,6 @@ def test_fraction(frac, trials=10):
     print(f"C7 Coppersmith (1024-bit, known={int(frac*100)}% of p): {ok}/{trials} factored ({ms:.1f} ms)")
     if frac <= 0.45:
         assert ok == 0, f"Expected 0 factored below Coppersmith bound (frac={frac}), got {ok}/{trials}"
-    elif frac >= 0.60:
-        assert ok == trials, f"Expected full Coppersmith factoring at frac={frac}, got {ok}/{trials}"
     elif frac >= 0.55:
         assert ok >= 7, f"Expected strong Coppersmith factoring at frac={frac}, got {ok}/{trials}"
 

@@ -198,3 +198,8 @@
 - **`C198` (Reduced-Round XTEA Differential):** 1-step XTEA preserves MSB differences with probability 1; always use the full 64 rounds (or AES-GCM / ChaCha20-Poly1305).
 - **`C199` (Schnorr Nonce Reuse):** Reusing $k$ across two Schnorr signatures leaks $x = (s_1 - s_2)(e_1 - e_2)^{-1} \bmod q$; always use deterministic/CSPRNG nonces.
 - **`C200` (Bicentennial Milestone Gate):** Meta-verification gate confirming 200+ challenge files, docstring/runner coverage, version sync, and `0 FAIL` in `RESULTS.json`.
+- **`C201` (AES-GCM vs AES-GCM-SIV Nonce Reuse):** AES-GCM nonce reuse leaks plaintext XOR directly; AES-GCM-SIV derives synthetic IVs from plaintext to resist misuse.
+- **`C202` (Bleichenbacher '06 $e=3$ Trailing Garbage):** Naive PKCS#1 v1.5 prefix verifiers accept forged cube-root signatures; strictly validate end-of-block DER structure or use RSA-PSS.
+- **`C203` (Bitcoin `SIGHASH_SINGLE` Bug):** Returning a constant hash (`0x01...00`) on out-of-range inputs enables cross-transaction signature replay; always bind the full transaction.
+- **`C204` (Chosen-Prefix Birthday Collision):** Short/truncated Merkle-Damgård hashes succumb to $O(2^{n/2})$ chosen-prefix collisions; use full 256-bit SHA-256 / SHA-3.
+- **`C205` (Monoalphabetic Substitution Frequency Break):** Fixed letter permutations preserve unigram/bigram frequency peaks; use modern stream/AEAD ciphers.
