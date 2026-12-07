@@ -27,7 +27,7 @@ def extract_features(rows: list[dict]) -> np.ndarray:
         has_ctrl = 1.0 if "ctrl" in out.lower() else 0.0
         m_frac = re.search(r"(\d+)/(\d+)", out)
         ratio = (int(m_frac.group(1)) / max(int(m_frac.group(2)), 1)) if m_frac else 1.0
-        feats.append([math.log10(max(ms, 0.05)), is_ok, has_ctrl, ratio, len(out) / 100.0])
+        feats.append([math.log10(max(ms, 0.05)), is_ok, has_ctrl, ratio, len(out) / 100.0, len(out.split()) / 10.0])
     X = np.array(feats, dtype=np.float64)
     std = np.std(X, axis=0)
     std[std == 0] = 1.0
