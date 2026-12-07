@@ -321,3 +321,12 @@
 - **C312 (`c312_merkle_leaf_node_confusion.py`)**: Merkle tree internal-node / leaf domain-confusion second-preimage forgery vs. RFC 6962 `0x00`/`0x01` prefixing (`20/20` vs `0/20`).
 - **C313 (`c313_elgamal_cca_blinding_oracle.py`)**: ElGamal multiplicative homomorphism IND-CCA2 blinding oracle vs. KEM-DEM authenticated encryption (`20/20` vs `0/20`).
 - **C314 (`c314_xmss_stateful_index_reuse.py`)**: XMSS / LMS stateful WOTS+ index-reuse forgery on VM rollback vs. monotonic index counter (`10/10` vs `0/10`).
+
+- **C315 (`c315_oauth2_pkce_code_interception.py`)**: OAuth 2.0 / OIDC missing PKCE `code_verifier` authorization-code interception vs. RFC 7636 PKCE `S256` (`20/20` vs `0/20`).
+- **C316 (`c316_drown_cross_protocol_rsa.py`)**: TLS 1.2 DROWN cross-protocol shared-RSA-key oracle decryption vs. ephemeral ECDHE key separation (`5/5` vs `0/5`).
+- **C317 (`c317_bulletproofs_zero_challenge.py`)**: Bulletproofs / IPA zero-challenge soundness break (`x = 0` folding collapse) vs. strict `x != 0` check (`20/20` vs `0/20`).
+- **C318 (`c318_noisy_manger_oaep_oracle.py`)**: RSA-OAEP Manger's attack with 5%-noise `>= B` timing oracle + majority-vote denoising vs. constant-time unified error (`5/5` vs `0/5`).
+- **C319 (`c319_aead_stream_reorder_truncation.py`)**: Streaming AEAD chunk reordering & truncation vs. STREAM `(chunk_index, is_final)` AAD binding (`20/20` vs `0/20`).
+- **C320 (`c320_mldsa_norm_check_forgery.py`)**: ML-DSA (FIPS 204) missing `||z||_inf < gamma_1 - beta` norm-check Gaussian-elimination forgery vs. strict norm bound (`10/10` vs `0/10`).
+- **C321 (`c321_reflection_attack_role_sep.py`)**: Symmetric challenge-response reflection attack vs. role-separated `"C2S"`/`"S2C"` MAC labels (`20/20` vs `0/20`).
+- **C322 (`c322_pss_zero_constant_refresh.py`)**: Proactive Secret Sharing (PSS) missing `C_0 == 1` zero-constant refresh check vs. Feldman VSS `C_0 == 1` verification (`20/20` vs `0/20`).

@@ -531,3 +531,15 @@
 - Added `C312` (`c312_merkle_leaf_node_confusion.py`): Merkle tree internal-node / leaf domain-confusion second-preimage forgery.
 - Added `C313` (`c313_elgamal_cca_blinding_oracle.py`): ElGamal multiplicative homomorphism IND-CCA2 blinding oracle vs. KEM-DEM.
 - Added `C314` (`c314_xmss_stateful_index_reuse.py`): XMSS / LMS stateful WOTS+ index-reuse forgery vs. monotonic index counter.
+
+
+## [7.2.0] - 2026-12-07
+### OAuth2 PKCE, DROWN, Bulletproofs, Streaming AEAD & ML-DSA Norm Cryptanalysis (`C315`–`C322`)
+- Added `C315` (`c315_oauth2_pkce_code_interception.py`): OAuth 2.0 / OIDC missing PKCE `code_verifier` interception vs. RFC 7636 `S256`.
+- Added `C316` (`c316_drown_cross_protocol_rsa.py`): TLS 1.2 DROWN cross-protocol shared-RSA-key oracle decryption vs. ECDHE.
+- Added `C317` (`c317_bulletproofs_zero_challenge.py`): Bulletproofs / IPA zero-challenge soundness break (`x = 0`).
+- Added `C318` (`c318_noisy_manger_oaep_oracle.py`): RSA-OAEP Manger's attack with 5%-noise `>= B` oracle + majority-vote denoising.
+- Added `C319` (`c319_aead_stream_reorder_truncation.py`): Streaming AEAD chunk reordering & truncation vs. STREAM AAD binding.
+- Added `C320` (`c320_mldsa_norm_check_forgery.py`): ML-DSA (FIPS 204) missing `||z||_inf` norm-check linear-algebra forgery.
+- Added `C321` (`c321_reflection_attack_role_sep.py`): Symmetric challenge-response reflection attack vs. role-separated MAC labels.
+- Added `C322` (`c322_pss_zero_constant_refresh.py`): Proactive Secret Sharing missing `C_0 == 1` zero-constant refresh check.
