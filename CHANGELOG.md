@@ -127,3 +127,11 @@
 - `C83` ElGamal ciphertext malleability (`20/20`) & signature nonce-reuse recovery (`20/20`) + unique-nonce control (`0/20`)
 - `C84` SHA3-256 Keccak sponge length-extension immunity (`0/20` forged)
 - Updated `README.md` (`C1`–`C84` + Category Index), `CHALLENGE_WEAKNESSES.md` (`C77`–`C84`), `CITATION.cff` (`2.2.0`), and synced `RESULTS.md` & `RESULTS.json` (105 rows, zero `[SKIP]`, zero `[FAIL]`)
+
+## [2.3.0] - 2026-12-07
+### Added
+- `C85` Paillier additive homomorphic malleability (`20/20` forged) + HMAC control (`0/20`)
+- `C86` Unguarded RSA-CRT fault factoring (`100/100`) vs native C++20 `c_rsa_crt_decrypt_verified` (`0/100` leaks)
+- `C87` Salted memory-hard `scrypt` (`5/5` unique, `avg=28.3 ms`) vs unsalted SHA-256 (`1/20`)
+- `C88` Constant-time C++20 `c_ct_eq_u64` & `c_ct_lt_u64` kernels (`10,000` random + 36 boundary pairs exact)
+- Updated `README.md` (`C1`–`C88` + Category Index), `CHALLENGE_WEAKNESSES.md` (`C85`–`C88`), `CITATION.cff` (`2.3.0`), and synced `RESULTS.md` & `RESULTS.json` (109 rows, zero `[SKIP]`, zero `[FAIL]`)

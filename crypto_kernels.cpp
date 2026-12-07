@@ -344,6 +344,13 @@ uint64_t c_mul_mod64_ct(uint64_t a, uint64_t b, uint64_t mod) {
 uint64_t c_inv_mod64_ct(uint64_t a, uint64_t prime_mod) {
     return pow_mod64_ct(a, prime_mod - 2ULL, prime_mod);
 }
+uint64_t c_ct_eq_u64(uint64_t a, uint64_t b) {
+    uint64_t d = a ^ b;
+    return 1ULL ^ ((d | (~d + 1ULL)) >> 63);
+}
+uint64_t c_ct_lt_u64(uint64_t a, uint64_t b) {
+    return ((a ^ ((a ^ b) | ((a - b) ^ b))) >> 63) & 1ULL;
+}
 uint64_t c_tonelli_shanks(uint64_t n, uint64_t p) {
     return tonelli_shanks(n, p);
 }

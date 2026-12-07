@@ -46,6 +46,12 @@ _lib.c_mul_mod64_ct.restype = ctypes.c_uint64
 _lib.c_inv_mod64_ct.argtypes = [ctypes.c_uint64, ctypes.c_uint64]
 _lib.c_inv_mod64_ct.restype = ctypes.c_uint64
 
+_lib.c_ct_eq_u64.argtypes = [ctypes.c_uint64, ctypes.c_uint64]
+_lib.c_ct_eq_u64.restype = ctypes.c_uint64
+
+_lib.c_ct_lt_u64.argtypes = [ctypes.c_uint64, ctypes.c_uint64]
+_lib.c_ct_lt_u64.restype = ctypes.c_uint64
+
 _lib.c_tonelli_shanks.argtypes = [ctypes.c_uint64, ctypes.c_uint64]
 _lib.c_tonelli_shanks.restype = ctypes.c_uint64
 
@@ -107,6 +113,14 @@ def mul_mod64_ct(a: int, b: int, mod: int) -> int:
 
 def inv_mod64_ct(a: int, prime_mod: int) -> int:
     return int(_lib.c_inv_mod64_ct(a, prime_mod))
+
+
+def ct_eq_u64(a: int, b: int) -> int:
+    return int(_lib.c_ct_eq_u64(a, b))
+
+
+def ct_lt_u64(a: int, b: int) -> int:
+    return int(_lib.c_ct_lt_u64(a, b))
 
 
 def tonelli_shanks(n: int, p: int) -> int:

@@ -91,6 +91,10 @@ CHALLENGES = [
     ("python3", "challenges/c82_rsa_cross_mode_confusion.py"),
     ("python3", "challenges/c83_elgamal_malleability_reuse.py"),
     ("python3", "challenges/c84_sha3_sponge_immunity.py"),
+    ("python3", "challenges/c85_paillier_malleability.py"),
+    ("python3", "challenges/c86_crt_fault_vs_native.py"),
+    ("python3", "challenges/c87_scrypt_vs_sha256.py"),
+    ("python3", "challenges/c88_ct_eq_lt_u64.py"),
 ]
 
 

@@ -418,5 +418,21 @@
   {
     "script": "challenges/c84_sha3_sponge_immunity.py",
     "output": "[PASS] C84 SHA3-256 Sponge Length-Extension Immunity: forged=0/20 PASS (0.0 ms)"
+  },
+  {
+    "script": "challenges/c85_paillier_malleability.py",
+    "output": "[PASS] C85 Paillier Additive Malleability: 20/20 forged E(m1+m2), hmac_ctrl=0/20 PASS (11.3 ms)"
+  },
+  {
+    "script": "challenges/c86_crt_fault_vs_native.py",
+    "output": "[PASS] C86 RSA-CRT Fault vs Native Guard: unguarded=100/100 factored, guarded_leaks=0/100 PASS (0.6 ms)"
+  },
+  {
+    "script": "challenges/c87_scrypt_vs_sha256.py",
+    "output": "[PASS] C87 Scrypt Memory-Hard vs SHA-256: unsalted_unique=1/20, scrypt_unique=5/5 (avg=28.3 ms) PASS (141.7 ms)"
+  },
+  {
+    "script": "challenges/c88_ct_eq_lt_u64.py",
+    "output": "[PASS] C88 Constant-Time C++20 eq/lt_u64: 10000/10000 + 36 edges exact PASS (10.0 ms)"
   }
 ]

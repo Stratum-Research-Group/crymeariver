@@ -111,3 +111,7 @@ Generated automatically by `challenges/run_all.py`.
 | `challenges/c82_rsa_cross_mode_confusion.py` | `[PASS] C82 RSA Cross-Mode Padding Confusion: shared_key_forged=1/1 PASS, key_sep_ctrl=0/1 (11.0 ms)` |
 | `challenges/c83_elgamal_malleability_reuse.py` | `[PASS] C83 ElGamal Malleability & Nonce-Reuse: mall=20/20, reuse=20/20, unique_ctrl=0/20 PASS (0.1 ms)` |
 | `challenges/c84_sha3_sponge_immunity.py` | `[PASS] C84 SHA3-256 Sponge Length-Extension Immunity: forged=0/20 PASS (0.0 ms)` |
+| `challenges/c85_paillier_malleability.py` | `[PASS] C85 Paillier Additive Malleability: 20/20 forged E(m1+m2), hmac_ctrl=0/20 PASS (11.3 ms)` |
+| `challenges/c86_crt_fault_vs_native.py` | `[PASS] C86 RSA-CRT Fault vs Native Guard: unguarded=100/100 factored, guarded_leaks=0/100 PASS (0.6 ms)` |
+| `challenges/c87_scrypt_vs_sha256.py` | `[PASS] C87 Scrypt Memory-Hard vs SHA-256: unsalted_unique=1/20, scrypt_unique=5/5 (avg=28.3 ms) PASS (141.7 ms)` |
+| `challenges/c88_ct_eq_lt_u64.py` | `[PASS] C88 Constant-Time C++20 eq/lt_u64: 10000/10000 + 36 edges exact PASS (10.0 ms)` |

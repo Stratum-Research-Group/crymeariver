@@ -291,3 +291,14 @@ def test_c81_to_c84_smoke():
     c82.main()
     c83.main()
     c84.main()
+
+
+def test_c85_to_c88_smoke():
+    import challenges.c85_paillier_malleability as c85
+    import challenges.c86_crt_fault_vs_native as c86
+    import challenges.c87_scrypt_vs_sha256 as c87
+    import challenges.c88_ct_eq_lt_u64 as c88
+    c85.main()
+    c86.main()
+    c87.main()
+    c88.main()

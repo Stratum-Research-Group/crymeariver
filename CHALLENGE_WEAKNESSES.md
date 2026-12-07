@@ -78,3 +78,9 @@
 - **`C82` (RSA Cross-Mode Confusion):** Reusing one RSA key for both decryption and raw signing allows a decryption oracle to forge signatures. Mitigation: strict key-usage separation.
 - **`C83` (ElGamal Malleability & Nonce Reuse):** Textbook ElGamal is multiplicatively malleable and leaks $k$ on nonce reuse. Mitigation: hybrid CCA2 encryption + unique nonces.
 - **`C84` (SHA3-256 Sponge Immunity):** Keccak's hidden capacity prevents Merkle–Damgård length-extension attacks (`0/20` forged).
+
+## Homomorphic Malleability, Memory-Hard KDF & Constant-Time Comparisons (`C85`–`C88`)
+- **`C85` (Paillier Additive Malleability):** Textbook Paillier allows forging $E(m_1 + m_2) = E(m_1) E(m_2) \bmod n^2$ without the private key. Mitigation: authenticate ciphertexts (HMAC/AEAD).
+- **`C86` (RSA-CRT Fault vs Native Guard):** Unguarded CRT leaks $p$ in `100/100` faults; `c_rsa_crt_decrypt_verified` catches `100/100` (`0` leaks).
+- **`C87` (Scrypt vs Unsalted SHA-256):** Unsalted SHA-256 is trivially precomputable; salted memory-hard `scrypt` defeats rainbow tables and GPU cracking.
+- **`C88` (Constant-Time C++20 `c_ct_eq_u64` & `c_ct_lt_u64`):** Branchless 64-bit equality and unsigned less-than comparisons verified across 10,000 random + 36 boundary pairs.
