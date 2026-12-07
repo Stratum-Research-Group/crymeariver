@@ -276,3 +276,12 @@
 - **C272 (`c272_shamir_tompa_woll_cheating.py`)**: Shamir secret sharing Tompa-Woll active share-modification attack vs. Feldman VSS (`20/20` vs `0/20`).
 - **C273 (`c273_rsa_e3_bleichenbacher_suffix.py`)**: RSA $e=3$ Bleichenbacher'06 cube-root forgery with trailing garbage vs. strict right-aligned PKCS#1 v1.5 parser (`10/10` vs `0/10`).
 - **C274 (`c274_dh_subgroup_pohlig_crt.py`)**: Diffie-Hellman small-subgroup confinement + Pohlig-Hellman CRT private key recovery vs. safe prime validation (`5/5` vs `0/5`).
+
+- **C275 (`c275_curveball_cve_2020_0601.py`)**: Curveball (CVE-2020-0601) ECC custom-generator CA spoofing vs. canonical named-curve generator (`20/20` vs `0/20`).
+- **C276 (`c276_psychic_signatures_cve_2022_21449.py`)**: Psychic Signatures (CVE-2022-21449) ECDSA `(r=0, s=0)` verification bypass vs. FIPS 186-5 bounds check (`20/20` vs `0/20`).
+- **C277 (`c277_plonk_fiat_shamir_last_challenge.py`)**: Plonk / Halo2 Fiat-Shamir missing-commitment last-challenge forgery vs. full transcript binding (`20/20` vs `0/20`).
+- **C278 (`c278_ntru_odlyzko_mitm_sparse.py`)**: NTRU / lattice Odlyzko Meet-in-the-Middle sparse ternary key recovery vs. dense full-weight key (`5/5` vs `0/5`).
+- **C279 (`c279_aes_cbcr_arbitrary_forgery.py`)**: AES-CBC-R arbitrary plaintext block ciphertext forgery via PKCS#7 padding oracle vs. AES-GCM (`5/5` vs `0/5`).
+- **C280 (`c280_ssh_terrapin_cve_2023_48795.py`)**: SSH Terrapin (CVE-2023-48795) prefix-truncation sequence-number manipulation vs. strict KEX (`20/20` vs `0/20`).
+- **C281 (`c281_rsa_partial_key_msb_d.py`)**: RSA partial key exposure recovering `k` from top-half MSB bits of `d` (`e=3`) vs. zero-leak `e=65537` (`10/10` vs `0/10`).
+- **C282 (`c282_gg18_mta_range_proof_extraction.py`)**: Threshold ECDSA (GG18/GG20) MtA missing Paillier range-proof CRT key extraction vs. range-proof verification (`10/10` vs `0/10`).

@@ -471,3 +471,15 @@
 - Added `C272` (`c272_shamir_tompa_woll_cheating.py`): Shamir Tompa-Woll active share-modification attack vs. Feldman VSS.
 - Added `C273` (`c273_rsa_e3_bleichenbacher_suffix.py`): RSA $e=3$ Bleichenbacher'06 cube-root forgery with trailing garbage.
 - Added `C274` (`c274_dh_subgroup_pohlig_crt.py`): Diffie-Hellman small-subgroup confinement + Pohlig-Hellman CRT key recovery.
+
+
+## [6.4.0] - 2026-12-07
+### Landmark CVEs, Threshold MPC, ZK & Symmetric Cryptanalysis (`C275`–`C282`)
+- Added `C275` (`c275_curveball_cve_2020_0601.py`): Curveball (CVE-2020-0601) ECC custom-generator CA spoofing.
+- Added `C276` (`c276_psychic_signatures_cve_2022_21449.py`): Psychic Signatures (CVE-2022-21449) ECDSA `(r=0, s=0)` bypass.
+- Added `C277` (`c277_plonk_fiat_shamir_last_challenge.py`): Plonk / Halo2 Fiat-Shamir missing-commitment last-challenge forgery.
+- Added `C278` (`c278_ntru_odlyzko_mitm_sparse.py`): NTRU / lattice Odlyzko Meet-in-the-Middle sparse ternary key recovery.
+- Added `C279` (`c279_aes_cbcr_arbitrary_forgery.py`): AES-CBC-R arbitrary plaintext block forgery via padding oracle vs. AES-GCM.
+- Added `C280` (`c280_ssh_terrapin_cve_2023_48795.py`): SSH Terrapin (CVE-2023-48795) prefix-truncation vs. strict KEX.
+- Added `C281` (`c281_rsa_partial_key_msb_d.py`): RSA partial key exposure recovering `k` from MSB half of `d`.
+- Added `C282` (`c282_gg18_mta_range_proof_extraction.py`): Threshold ECDSA (GG18/GG20) MtA missing Paillier range-proof key extraction.

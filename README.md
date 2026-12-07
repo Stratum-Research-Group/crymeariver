@@ -22,7 +22,7 @@
 Crymeariver is designed around four core engineering principles:
 
 1. **Reproducible Weaknesses, Not Hand-Waving:**  
-   Every attack script (`C1`–`C274`) is paired with an asserted negative control or is itself an asserted mitigation/conformance test (alongside CT-kernel correctness, `dudect` Welch's *t*-test / `objdump` branchless checks, benchmarks, and suite integrity gates; e.g., `b=0` HNP control, RSA-OAEP against Hastad $e=3$, verify-before-release against Bellcore CRT faults, Encrypt-then-MAC against CBC padding oracle, unique-nonce control against AES-GCM/CTR/OFB, CSPRNG controls against MT19937/ECDSA-LCG/Xorshift32, Feldman VSS against Shamir malleability, and HMAC against SHA-256 length extension / CBC-MAC).
+   Every attack script (`C1`–`C282`) is paired with an asserted negative control or is itself an asserted mitigation/conformance test (alongside CT-kernel correctness, `dudect` Welch's *t*-test / `objdump` branchless checks, benchmarks, and suite integrity gates; e.g., `b=0` HNP control, RSA-OAEP against Hastad $e=3$, verify-before-release against Bellcore CRT faults, Encrypt-then-MAC against CBC padding oracle, unique-nonce control against AES-GCM/CTR/OFB, CSPRNG controls against MT19937/ECDSA-LCG/Xorshift32, Feldman VSS against Shamir malleability, and HMAC against SHA-256 length extension / CBC-MAC).
 2. **Strict Target Boundaries:**  
    All targets are published historical factorizations (RSA-896, RSA-250) or locally generated seeded keys, oracles, and fault models. None of the demonstrations break properly generated, full-entropy RSA-3072 or P-384 keys.
 3. **Bare-Metal & GPU Acceleration:**  
