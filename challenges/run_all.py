@@ -83,6 +83,10 @@ CHALLENGES = [
     ("python3", "challenges/c74_williams_p_plus_1.py"),
     ("python3", "challenges/c75_lenstra_ecm.py"),
     ("python3", "challenges/c76_ct_cswap_u64.py"),
+    ("python3", "challenges/c77_suite_pca_telemetry.py"),
+    ("python3", "challenges/c78_hastad_linear_scale.py"),
+    ("python3", "challenges/c79_aes_gcm_multiblock_aad.py"),
+    ("python3", "challenges/c80_ct_add_sub_mod64.py"),
 ]
 
 

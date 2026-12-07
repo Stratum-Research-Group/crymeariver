@@ -22,7 +22,7 @@
 Crymeariver is designed around four core engineering principles:
 
 1. **Reproducible Weaknesses, Not Hand-Waving:**  
-   Every attack (`C1`–`C76`) is a self-contained, deterministic script with explicit success/failure counts and negative controls (e.g., `b=0` HNP control, RSA-OAEP against Hastad $e=3$, verify-before-release against Bellcore CRT faults, Encrypt-then-MAC against CBC padding oracle, unique-nonce control against AES-GCM, CSPRNG controls against MT19937/ECDSA-LCG, and HMAC against SHA-256 length extension).
+   Every attack (`C1`–`C80`) is a self-contained, deterministic script with explicit success/failure counts and negative controls (e.g., `b=0` HNP control, RSA-OAEP against Hastad $e=3$, verify-before-release against Bellcore CRT faults, Encrypt-then-MAC against CBC padding oracle, unique-nonce control against AES-GCM, CSPRNG controls against MT19937/ECDSA-LCG, and HMAC against SHA-256 length extension).
 2. **Strict Target Boundaries:**  
    All targets are published historical factorizations (RSA-896, RSA-250) or locally generated seeded keys, oracles, and fault models. None of the demonstrations break properly generated, full-entropy RSA-3072 or P-384 keys.
 3. **Bare-Metal & GPU Acceleration:**  
@@ -207,6 +207,10 @@ python3 challenges/run_all.py
 | `C74` | `c74_williams_p_plus_1.py` | Williams' $p + 1$ Lucas-sequence 512-bit RSA factoring (`3/3`) + random-prime control (`0/3`) |
 | `C75` | `c75_lenstra_ecm.py` | Lenstra ECM small-factor extraction (20-bit factor in 120-bit $N$) + prime-modulus control (`0/5`) |
 | `C76` | `c76_ct_cswap_u64.py` | Constant-time C++20 `c_ct_cswap_u64` conditional-swap kernel (`10,000/10,000` exact) |
+| `C77` | `c77_suite_pca_telemetry.py` | Suite-wide SVD/PCA telemetry across `RESULTS.json` (`C1`–`C76`) + column-shuffled control |
+| `C78` | `c78_hastad_linear_scale.py` | Hastad broadcast with known linear scaling ($m_i = a_i m$, $e=3$, `20/20`) + RSA-OAEP control (`0/20`) |
+| `C79` | `c79_aes_gcm_multiblock_aad.py` | AES-GCM 3-block (48B) + non-empty AAD GHASH tag forgery + unique-nonce control (`0/10`) |
+| `C80` | `c80_ct_add_sub_mod64.py` | Constant-time C++20 `c_add_mod64_ct` & `c_sub_mod64_ct` kernels (`10,000/10,000` exact) |
 
 ### Category Index (`C1`–`C76`)
 - **RSA & Factoring:** `C1`, `C2A`, `C2B`, `C3`, `C4`, `C7`, `C8`, `C9`, `C10`, `C14`, `C19`, `C20`, `C23`, `C26`, `C33`, `C34`, `C37`, `C41`, `C46`, `C53`, `C55`, `C57`, `C62`, `C68`, `C72`, `C73`, `C74`, `C75`

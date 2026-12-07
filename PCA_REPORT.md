@@ -45,3 +45,7 @@
 - **`crypto_kernels.cpp`:** `200,000` 64-bit CT `pow_mod` in `68.64 ms`; 1M-element OpenMP+SIMD sieve in `2.49–9.04 ms`.
 - **`crymeariver_turbo_challenges.cu` (`sm_120`):** `1,048,576` 64-bit CT `pow_mod` in **`4.98 ms`** (~`210M ops/sec`); 60-bit parallel Pollard's rho in **`44.23 ms`**.
 - **`nist_seed_bench.cu` / `crymeariver_turbo_sha1.cu` (`sm_120` + `LOP3.B32`):** `4,294,967,296` SHA-1 hashes in **`0.342–0.352 s`** (**`12.19–12.55 GH/s`**).
+
+## Suite-Wide PCA Telemetry (`C77`, `RESULTS.json` 97 rows)
+- **Features:** Standardized `[log10(ms), is_pass, has_ctrl, recovery_ratio, output_len]` across all 97 verified rows in `RESULTS.json`.
+- **Observed Explained Variance:** `PC1 = 0.294`, `PC1 + PC2 = 0.521`, strictly exceeding the column-shuffled negative control (`shuf_ctrl_PC1 = 0.232`), confirming structured correlation between challenge category/control presence and runtime profile.

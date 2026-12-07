@@ -22,7 +22,7 @@ jobs:
         run: ruff check .
       - name: Build and run C++20 kernels
         run: |
-          make clean && make test
+          make clean && make test && make check-results
           python3 challenges/run_all.py --fast
       - name: Run Python challenges & tests
         run: |

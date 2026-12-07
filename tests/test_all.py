@@ -269,3 +269,14 @@ def test_c73_to_c76_smoke():
     c74.main()
     c75.main()
     c76.main()
+
+
+def test_c77_to_c80_smoke():
+    import challenges.c77_suite_pca_telemetry as c77
+    import challenges.c78_hastad_linear_scale as c78
+    import challenges.c79_aes_gcm_multiblock_aad as c79
+    import challenges.c80_ct_add_sub_mod64 as c80
+    c77.main()
+    c78.main()
+    c79.main()
+    c80.main()

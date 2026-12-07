@@ -34,6 +34,12 @@ _lib.c_select_u64_ct.restype = ctypes.c_uint64
 _lib.c_ct_cswap_u64.argtypes = [ctypes.POINTER(ctypes.c_uint64), ctypes.POINTER(ctypes.c_uint64), ctypes.c_uint64]
 _lib.c_ct_cswap_u64.restype = None
 
+_lib.c_add_mod64_ct.argtypes = [ctypes.c_uint64, ctypes.c_uint64, ctypes.c_uint64]
+_lib.c_add_mod64_ct.restype = ctypes.c_uint64
+
+_lib.c_sub_mod64_ct.argtypes = [ctypes.c_uint64, ctypes.c_uint64, ctypes.c_uint64]
+_lib.c_sub_mod64_ct.restype = ctypes.c_uint64
+
 _lib.c_tonelli_shanks.argtypes = [ctypes.c_uint64, ctypes.c_uint64]
 _lib.c_tonelli_shanks.restype = ctypes.c_uint64
 
@@ -79,6 +85,14 @@ def ct_cswap_u64(a: int, b: int, cond: int) -> tuple[int, int]:
     ca, cb = ctypes.c_uint64(a), ctypes.c_uint64(b)
     _lib.c_ct_cswap_u64(ctypes.byref(ca), ctypes.byref(cb), cond)
     return int(ca.value), int(cb.value)
+
+
+def add_mod64_ct(a: int, b: int, mod: int) -> int:
+    return int(_lib.c_add_mod64_ct(a, b, mod))
+
+
+def sub_mod64_ct(a: int, b: int, mod: int) -> int:
+    return int(_lib.c_sub_mod64_ct(a, b, mod))
 
 
 def tonelli_shanks(n: int, p: int) -> int:

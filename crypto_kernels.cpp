@@ -325,6 +325,19 @@ void c_ct_cswap_u64(uint64_t* a, uint64_t* b, uint64_t cond) {
     *a ^= t;
     *b ^= t;
 }
+uint64_t c_add_mod64_ct(uint64_t a, uint64_t b, uint64_t mod) {
+    __uint128_t s = static_cast<__uint128_t>(a) + b;
+    __uint128_t d = s - mod;
+    uint64_t borrow = static_cast<uint64_t>(d >> 127);
+    uint64_t mask = -borrow;
+    return static_cast<uint64_t>((d & ~static_cast<__uint128_t>(mask)) | (s & static_cast<__uint128_t>(mask)));
+}
+uint64_t c_sub_mod64_ct(uint64_t a, uint64_t b, uint64_t mod) {
+    __uint128_t d = static_cast<__uint128_t>(a) - b;
+    uint64_t borrow = static_cast<uint64_t>(d >> 127);
+    uint64_t mask = -borrow;
+    return static_cast<uint64_t>(d + (static_cast<__uint128_t>(mod) & static_cast<__uint128_t>(mask)));
+}
 uint64_t c_tonelli_shanks(uint64_t n, uint64_t p) {
     return tonelli_shanks(n, p);
 }

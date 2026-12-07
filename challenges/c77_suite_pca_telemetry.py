@@ -1,0 +1,67 @@
+#!/usr/bin/env python3
+"""
+C77: Suite-Wide PCA Telemetry over RESULTS.json (C1-C76).
+Extracts standardized numeric features (log10 runtime, pass/info tag, control
+presence, recovery ratio, output length) across all challenge rows in RESULTS.json,
+computes SVD/PCA explained variance ratios, and contrasts against a column-shuffled
+negative control.
+"""
+
+import json
+import math
+import re
+import time
+from pathlib import Path
+import numpy as np
+
+_ROOT = Path(__file__).resolve().parent.parent
+
+
+def extract_features(rows: list[dict]) -> np.ndarray:
+    feats = []
+    for row in rows:
+        out = row["output"]
+        m_ms = re.search(r"\(([0-9.]+) ms\)", out)
+        ms = float(m_ms.group(1)) if m_ms else 1.0
+        is_pass = 1.0 if out.startswith("[PASS]") else 0.0
+        has_ctrl = 1.0 if "ctrl" in out.lower() else 0.0
+        m_frac = re.search(r"(\d+)/(\d+)", out)
+        ratio = (int(m_frac.group(1)) / max(int(m_frac.group(2)), 1)) if m_frac else 1.0
+        feats.append([math.log10(max(ms, 0.05)), is_pass, has_ctrl, ratio, len(out) / 100.0])
+    X = np.array(feats, dtype=np.float64)
+    std = np.std(X, axis=0)
+    std[std == 0] = 1.0
+    return (X - np.mean(X, axis=0)) / std
+
+
+def pca_evr(X: np.ndarray) -> np.ndarray:
+    _, s, _ = np.linalg.svd(X, full_matrices=False)
+    var = (s ** 2) / max(X.shape[0] - 1, 1)
+    return var / np.sum(var)
+
+
+def main():
+    res_path = _ROOT / "RESULTS.json"
+    if not res_path.exists():
+        print("C77 Suite-Wide PCA Telemetry: skipped (RESULTS.json not found)")
+        return
+    t0 = time.perf_counter()
+    rows = json.loads(res_path.read_text())
+    X = extract_features(rows)
+    evr = pca_evr(X)
+
+    # Negative control: independently shuffle each feature column (destroys cross-feature correlation)
+    rng = np.random.default_rng(2026)
+    X_shuf = X.copy()
+    for c in range(X_shuf.shape[1]):
+        rng.shuffle(X_shuf[:, c])
+    evr_ctrl = pca_evr(X_shuf)
+
+    assert len(rows) >= 50 and evr[0] + evr[1] > 0.50
+    assert evr[0] > evr_ctrl[0], f"Real PC1 ({evr[0]:.3f}) should exceed shuffled PC1 ({evr_ctrl[0]:.3f})"
+    ms = (time.perf_counter() - t0) * 1000
+    print(f"C77 Suite-Wide PCA ({len(rows)} rows): PC1={evr[0]:.3f}, PC1+PC2={evr[0]+evr[1]:.3f}, shuf_ctrl_PC1={evr_ctrl[0]:.3f} PASS ({ms:.1f} ms)")
+
+
+if __name__ == "__main__":
+    main()

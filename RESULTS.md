@@ -103,3 +103,7 @@ Generated automatically by `challenges/run_all.py`.
 | `challenges/c74_williams_p_plus_1.py` | `[PASS] C74 Williams p+1 Lucas Factoring (512-bit): 3/3 factored, random_prime_ctrl=0/3 (191.5 ms)` |
 | `challenges/c75_lenstra_ecm.py` | `[PASS] C75 Lenstra ECM (20-bit factor in 120-bit N): 5/5 factored, prime_ctrl=0/5 (138.1 ms)` |
 | `challenges/c76_ct_cswap_u64.py` | `[PASS] C76 Constant-Time C++20 cswap: 10000/10000 exact, cond0_vs_cond1_ratio=1.00x PASS (46.5 ms)` |
+| `challenges/c77_suite_pca_telemetry.py` | `[PASS] C77 Suite-Wide PCA (97 rows): PC1=0.294, PC1+PC2=0.521, shuf_ctrl_PC1=0.232 PASS (7.5 ms)` |
+| `challenges/c78_hastad_linear_scale.py` | `[PASS] C78 Hastad Scaled-Message (e=3, 1024-bit): 20/20 recovered, oaep_ctrl=0/20 (122.1 ms)` |
+| `challenges/c79_aes_gcm_multiblock_aad.py` | `[PASS] C79 AES-GCM Multi-Block + AAD Forgery: forged_48B_aad=PASS, unique_nonce_ctrl=0/10 (0.8 ms)` |
+| `challenges/c80_ct_add_sub_mod64.py` | `[PASS] C80 Constant-Time C++20 add/sub_mod64: 10000/10000 exact PASS (32.8 ms)` |

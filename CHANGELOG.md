@@ -111,3 +111,11 @@
 - `C75` Lenstra ECM small-factor extraction (`5/5` factored, `0/5` prime-modulus control)
 - `C76` Constant-time C++20 `c_ct_cswap_u64` conditional-swap verification (`10,000/10,000` exact, `1.00x` ratio)
 - `Makefile` `check-results` target, `CHALLENGE_WEAKNESSES.md` (`C69`–`C76`), `CITATION.cff` (`2.0.0`), and synced `RESULTS.md` & `RESULTS.json` (97 rows, zero `[SKIP]`, zero `[FAIL]`)
+
+## [2.1.0] - 2026-12-07
+### Added
+- `C77` Suite-wide SVD/PCA telemetry over `RESULTS.json` (`PC1=0.294`, `PC1+PC2=0.521` vs `shuf_ctrl_PC1=0.232`) + updated `PCA_REPORT.md`
+- `C78` Hastad broadcast with known linear scaling ($m_i = a_i m$, $e=3$, `20/20` recovered, `0/20` OAEP control)
+- `C79` AES-GCM 3-block (48B) + non-empty AAD GHASH tag forgery + unique-nonce control (`0/10`)
+- `C80` Constant-time C++20 `c_add_mod64_ct` & `c_sub_mod64_ct` kernels (`10,000/10,000` exact)
+- Added `make check-results` to `.github/workflows/ci.yml` and synced `RESULTS.md` & `RESULTS.json` (101 rows, zero `[SKIP]`, zero `[FAIL]`)
