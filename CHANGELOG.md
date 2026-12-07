@@ -435,3 +435,15 @@
 - Added `C250` (`c250_quarter_millennium_milestone_gate.py`): Quarter-Millennium integrity gate (`>= 250` files, registry, version sync, `RESULTS.json`).
 - Added phased runner (`run_all.py`): parallel pool + serial timing-sensitive isolation + post-sweep meta-gates (`C100`, `C200`, `C250`).
 - Added `make verify-ct-asm` (`objdump` 0-`jcc` branchless check), `make test-sanitizers` (ASan+UBSan), `dudect` Welch's *t*-test in `crypto_kernels.cpp`, `crymeariver` CLI (`run`, `list`, `profile`, `verify-ct-asm`, `doctor`, `bench-kernels`), and `tests/test_registry_suite.py`.
+
+
+## [6.1.0] - 2026-12-07
+### Research-Grade Cryptanalysis Expansion (`C251`–`C258`)
+- Added `C251` (`c251_frozen_heart_fiat_shamir.py`): Frozen Heart Fiat-Shamir weak transcript forgery vs. full transcript binding.
+- Added `C252` (`c252_rlwe_decryption_failure_reaction.py`): Ring-LWE decryption-failure reaction key-recovery attack.
+- Added `C253` (`c253_ecdsa_ladderleak_hnp_lll.py`): ECDSA LadderLeak sub-byte MSB biased nonce HNP recovery via LLL.
+- Added `C254` (`c254_frost_ros_concurrent_forgery.py`): Concurrent threshold Schnorr ROS forgery vs. FROST binding.
+- Added `C255` (`c255_aes128_4round_square_attack.py`): AES-128 4-round Square / Integral full round-key recovery vs. 10-round AES-128.
+- Added `C256` (`c256_roca_primorial_factoring.py`): ROCA (CVE-2017-15361) primorial-structured RSA prime factoring.
+- Added `C257` (`c257_bls_rogue_key_aggregate_forgery.py`): BLS rogue-key aggregate signature forgery vs. Proof-of-Possession.
+- Added `C258` (`c258_noisy_robot_bleichenbacher_oracle.py`): Noise-resilient Bleichenbacher / ROBOT padding oracle vs. RSA-OAEP implicit rejection.

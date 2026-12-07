@@ -249,3 +249,12 @@
 - **C248 (`c248_ed25519ph_domain_confusion.py`)**: Pure Ed25519 vs. Ed25519ph cross-mode forgery without RFC 8032 `dom2` domain separation (`20/20` vs `0/20`).
 - **C249 (`c249_aead_invisible_salamander_commitment.py`)**: Multi-key polynomial MAC collision vs. committing HMAC-SHA256 AEAD tag binding (`20/20` vs `0/20`).
 - **C250 (`c250_quarter_millennium_milestone_gate.py`)**: Quarter-Millennium Milestone integrity gate (`>= 250` challenges, registry, version sync, `RESULTS.json` 0 FAIL).
+
+- **C251 (`c251_frozen_heart_fiat_shamir.py`)**: Frozen Heart Fiat-Shamir weak transcript forgery in Schnorr ZK proofs vs. full domain-separated transcript binding (`20/20` vs `0/20`).
+- **C252 (`c252_rlwe_decryption_failure_reaction.py`)**: Ring-LWE / NTRU decryption-failure reaction key-recovery attack vs. properly parameterized modulus (`10/10` vs `0` failures).
+- **C253 (`c253_ecdsa_ladderleak_hnp_lll.py`)**: ECDSA LadderLeak 4-bit MSB biased nonce HNP recovery via Kannan embedding + LLL vs. full-entropy nonces (`5/5` vs `0/5`).
+- **C254 (`c254_frost_ros_concurrent_forgery.py`)**: Concurrent-session Schnorr ROS forgery vs. FROST per-session binding factors (`10/10` vs `0/10`).
+- **C255 (`c255_aes128_4round_square_attack.py`)**: AES-128 4-round Square / Integral full 16-byte round-key recovery vs. 10-round AES-128 (`5/5` vs `0/5`).
+- **C256 (`c256_roca_primorial_factoring.py`)**: ROCA (CVE-2017-15361) primorial-structured RSA prime factoring vs. standard random RSA primes (`5/5` vs `0/5`).
+- **C257 (`c257_bls_rogue_key_aggregate_forgery.py`)**: BLS aggregate signature rogue-key forgery vs. Proof-of-Possession (PoP) (`20/20` vs `0/20`).
+- **C258 (`c258_noisy_robot_bleichenbacher_oracle.py`)**: Noise-resilient Bleichenbacher / ROBOT oracle (5% bit-flip noise defeated via majority-vote + exact `Fraction` interval narrowing) vs. RSA-OAEP implicit rejection (`5/5` vs `0/5`).
