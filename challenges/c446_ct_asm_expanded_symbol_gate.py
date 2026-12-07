@@ -20,9 +20,9 @@ def main():
         cwd=ROOT,
         text=True,
     ).strip()
-    assert "CT ASM GATE PASS: 24 scalar c_ct_* symbols verified branchless (0 jcc)" in out, out
+    assert "CT ASM GATE PASS: 28 scalar c_ct_* symbols verified branchless (0 jcc)" in out, out
     print(f"c446_ct_asm_expanded_symbol_gate: {out}")
-    return {"verified_symbols": 24, "jcc": 0}
+    return {"verified_symbols": 28, "jcc": 0}
 
 
 if __name__ == "__main__":

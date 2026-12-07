@@ -314,6 +314,14 @@ _lib.c_ct_parity_u64.argtypes = [ctypes.c_uint64]
 _lib.c_ct_parity_u64.restype = ctypes.c_uint64
 _lib.c_ct_abs_i64.argtypes = [ctypes.c_int64]
 _lib.c_ct_abs_i64.restype = ctypes.c_int64
+_lib.c_ct_sha256_round_step.argtypes = [ctypes.POINTER(ctypes.c_uint32), ctypes.c_uint32, ctypes.c_uint32]
+_lib.c_ct_sha256_round_step.restype = None
+_lib.c_ct_keccak_chi_row.argtypes = [ctypes.POINTER(ctypes.c_uint64)]
+_lib.c_ct_keccak_chi_row.restype = None
+_lib.c_ct_bitrev64.argtypes = [ctypes.c_uint64]
+_lib.c_ct_bitrev64.restype = ctypes.c_uint64
+_lib.c_ct_cneg_mod64.argtypes = [ctypes.c_uint64, ctypes.c_uint64, ctypes.c_uint64]
+_lib.c_ct_cneg_mod64.restype = ctypes.c_uint64
 
 
 def dudect_pow_mod64_t(samples: int = 1000) -> float:
@@ -395,6 +403,28 @@ def ct_parity_u64(x: int) -> int:
 
 def ct_abs_i64(x: int) -> int:
     return int(_lib.c_ct_abs_i64(x))
+
+
+def ct_sha256_round_step(state: list[int], k_i: int, w_i: int) -> list[int]:
+    assert len(state) == 8
+    arr = (ctypes.c_uint32 * 8)(*(x & 0xFFFFFFFF for x in state))
+    _lib.c_ct_sha256_round_step(arr, k_i & 0xFFFFFFFF, w_i & 0xFFFFFFFF)
+    return [int(arr[i]) for i in range(8)]
+
+
+def ct_keccak_chi_row(row: list[int]) -> list[int]:
+    assert len(row) == 5
+    arr = (ctypes.c_uint64 * 5)(*(x & 0xFFFFFFFFFFFFFFFF for x in row))
+    _lib.c_ct_keccak_chi_row(arr)
+    return [int(arr[i]) for i in range(5)]
+
+
+def ct_bitrev64(x: int) -> int:
+    return int(_lib.c_ct_bitrev64(x & 0xFFFFFFFFFFFFFFFF))
+
+
+def ct_cneg_mod64(a: int, mod: int, cond: int) -> int:
+    return int(_lib.c_ct_cneg_mod64(a & 0xFFFFFFFFFFFFFFFF, mod & 0xFFFFFFFFFFFFFFFF, cond & 1))
 
 
 if __name__ == "__main__":

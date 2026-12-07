@@ -743,3 +743,15 @@
 - `C456` (`c456_oauth2_pkce_downgrade_bypass.py`): OAuth 2.0 PKCE `plain` downgrade vs. strict `S256`.
 - `C457` (`c457_bip32_nonhardened_parent_key_recovery.py`): BIP-32 non-hardened child-to-parent key recovery vs. hardened derivation.
 - `C458` (`c458_acme_http01_missing_key_auth_thumbprint.py`): ACME HTTP-01 missing JWK thumbprint vs. RFC 8555 key authorization.
+
+## [8.8.0] - 2026-12-07
+### Added (28-Symbol CT-ASM Gate, SHA-256/Keccak/bitrev/cneg Kernels + Lagrange, Age, WebAuthn & NTLM CBT — C459-C466)
+- `crypto_kernels.cpp`, `kernels_ctypes.py`, `crymeariver_cli.py`: Added 4 new branchless C++20 CT kernels (`c_ct_sha256_round_step`, `c_ct_keccak_chi_row`, `c_ct_bitrev64`, `c_ct_cneg_mod64`) and expanded `verify-ct-asm` from 24 to **28** branchless (`0 jcc`) symbols.
+- `C459` (`c459_ct_sha256_round_step.py`): Branchless C++20 FIPS 180-4 SHA-256 round step verification.
+- `C460` (`c460_ct_keccak_chi_row.py`): Branchless C++20 FIPS 202 Keccak Chi row step verification.
+- `C461` (`c461_ct_bitrev_bswap64.py`): Branchless C++20 64-bit bit-reversal & involution verification.
+- `C462` (`c462_ct_cneg_mod64.py`): Branchless C++20 conditional modular negation verification.
+- `C463` (`c463_lagrange_duplicate_index_zero_div.py`): Threshold Lagrange duplicate-index crash vs. distinct-index validation.
+- `C464` (`c464_age_stanza_file_key_reuse_cross_file.py`): `age`-style file-key reuse chunk-0 leak vs. per-file CSPRNG keys.
+- `C465` (`c465_webauthn_signcount_rollback_clone.py`): WebAuthn `signCount` rollback clone bypass vs. monotonic counter check.
+- `C466` (`c466_ntlm_relay_missing_mic_channel_binding.py`): NTLMv2 relay without CBT vs. EPA channel-binding fix.

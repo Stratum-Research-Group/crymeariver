@@ -475,3 +475,11 @@
 - **C456 (`c456_oauth2_pkce_downgrade_bypass.py`)**: OAuth 2.0 PKCE `plain` downgrade & missing verifier bypass vs. strict `S256` enforcement.
 - **C457 (`c457_bip32_nonhardened_parent_key_recovery.py`)**: BIP-32 HD wallet non-hardened child-to-parent master key recovery vs. hardened derivation (`i >= 2^31`).
 - **C458 (`c458_acme_http01_missing_key_auth_thumbprint.py`)**: ACME (RFC 8555) HTTP-01 missing JWK thumbprint binding hijack vs. full key-authorization verification.
+- **C459 (`c459_ct_sha256_round_step.py`)**: Branchless C++20 FIPS 180-4 SHA-256 round step (`c_ct_sha256_round_step`, `5,000` random states).
+- **C460 (`c460_ct_keccak_chi_row.py`)**: Branchless C++20 FIPS 202 Keccak-f[1600] Chi row step (`c_ct_keccak_chi_row`, `10,000` 320-bit rows).
+- **C461 (`c461_ct_bitrev_bswap64.py`)**: Branchless C++20 64-bit bit-reversal (`c_ct_bitrev64`, `10,006` exact & involution checks).
+- **C462 (`c462_ct_cneg_mod64.py`)**: Branchless C++20 conditional modular negation (`c_ct_cneg_mod64`, `10,010` checks; `verify-ct-asm` expanded to 28 `0 jcc` symbols).
+- **C463 (`c463_lagrange_duplicate_index_zero_div.py`)**: Threshold Lagrange duplicate-index combiner crash vs. distinct non-zero index validation.
+- **C464 (`c464_age_stanza_file_key_reuse_cross_file.py`)**: Hybrid file-encryption (`age`-style) reused `file_key`+nonce chunk-0 leak vs. per-file CSPRNG keys.
+- **C465 (`c465_webauthn_signcount_rollback_clone.py`)**: WebAuthn / Passkey `signCount` rollback clone bypass vs. strict monotonic counter enforcement.
+- **C466 (`c466_ntlm_relay_missing_mic_channel_binding.py`)**: NTLMv2 relay across TLS sessions without CBT vs. EPA TLS Channel-Binding Token verification.

@@ -898,6 +898,61 @@ int64_t c_ct_abs_i64(int64_t x) {
     int64_t m = x >> 63;
     return (x ^ m) - m;
 }
+
+// Branchless FIPS 180-4 SHA-256 compression round step (0 jcc)
+__attribute__((noinline))
+void c_ct_sha256_round_step(uint32_t st[8], uint32_t k_i, uint32_t w_i) {
+    auto rotr32 = [](uint32_t x, unsigned n) -> uint32_t {
+        return (x >> n) | (x << (32U - n));
+    };
+    uint32_t a = st[0], b = st[1], c = st[2], d = st[3];
+    uint32_t e = st[4], f = st[5], g = st[6], h = st[7];
+    uint32_t S1 = rotr32(e, 6) ^ rotr32(e, 11) ^ rotr32(e, 25);
+    uint32_t ch = (e & f) ^ ((~e) & g);
+    uint32_t temp1 = h + S1 + ch + k_i + w_i;
+    uint32_t S0 = rotr32(a, 2) ^ rotr32(a, 13) ^ rotr32(a, 22);
+    uint32_t maj = (a & b) ^ (a & c) ^ (b & c);
+    uint32_t temp2 = S0 + maj;
+    st[7] = g;
+    st[6] = f;
+    st[5] = e;
+    st[4] = d + temp1;
+    st[3] = c;
+    st[2] = b;
+    st[1] = a;
+    st[0] = temp1 + temp2;
+}
+
+// Branchless FIPS 202 Keccak-f[1600] Chi nonlinear 5-lane row step (0 jcc)
+__attribute__((noinline))
+void c_ct_keccak_chi_row(uint64_t row[5]) {
+    uint64_t r0 = row[0], r1 = row[1], r2 = row[2], r3 = row[3], r4 = row[4];
+    row[0] = r0 ^ ((~r1) & r2);
+    row[1] = r1 ^ ((~r2) & r3);
+    row[2] = r2 ^ ((~r3) & r4);
+    row[3] = r3 ^ ((~r4) & r0);
+    row[4] = r4 ^ ((~r0) & r1);
+}
+
+// Branchless 64-bit bit-reversal (0 jcc, for NTT index permutations)
+__attribute__((noinline))
+uint64_t c_ct_bitrev64(uint64_t x) {
+    x = ((x & 0x5555555555555555ULL) << 1) | ((x >> 1) & 0x5555555555555555ULL);
+    x = ((x & 0x3333333333333333ULL) << 2) | ((x >> 2) & 0x3333333333333333ULL);
+    x = ((x & 0x0F0F0F0F0F0F0F0FULL) << 4) | ((x >> 4) & 0x0F0F0F0F0F0F0F0FULL);
+    x = ((x & 0x00FF00FF00FF00FFULL) << 8) | ((x >> 8) & 0x00FF00FF00FF00FFULL);
+    x = ((x & 0x0000FFFF0000FFFFULL) << 16) | ((x >> 16) & 0x0000FFFF0000FFFFULL);
+    return (x << 32) | (x >> 32);
+}
+
+// Branchless conditional negation mod m: returns (m - a) % m if cond==1 else a (0 jcc)
+__attribute__((noinline))
+uint64_t c_ct_cneg_mod64(uint64_t a, uint64_t mod, uint64_t cond) {
+    uint64_t nz = (a | (~a + 1ULL)) >> 63;        // 1 if a != 0 else 0
+    uint64_t neg = (mod - a) & (0ULL - nz);       // (mod - a) if a != 0 else 0
+    uint64_t mask = 0ULL - (cond & 1ULL);         // all-1s if cond==1 else 0
+    return (neg & mask) | (a & ~mask);
+}
 }
 
 int main() {
