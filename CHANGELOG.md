@@ -567,3 +567,15 @@
 - Added `C336` (`c336_dkg_missing_complaint_bias.py`): Threshold DKG missing complaint phase key bias vs. Feldman-VSS.
 - Added `C337` (`c337_hqc_syndrome_timing_oracle.py`): Code-based (HQC / McEliece) early-exit syndrome-weight timing oracle.
 - Added `C338` (`c338_jwt_kid_path_traversal.py`): JWT `kid` path-traversal `/dev/null` empty-key HMAC forgery vs. allowlist.
+
+
+## [7.5.0] - 2026-12-07
+### Twist-ECDH, IoT Batch-GCD, TLS 1.3 KeyUpdate, Groth16 & FIPS 205 ADRS (`C339`–`C346`)
+- Added `C339` (`c339_aead_tag_truncation_amp.py`): AEAD tag-truncation forgery amplification vs. full 128-bit tag.
+- Added `C340` (`c340_ecdh_twist_confinement.py`): x-Only ECDH quadratic-twist confinement vs. twist-secure Curve25519.
+- Added `C341` (`c341_iot_batch_gcd_shared_prime.py`): Embedded IoT shared-entropy RSA batch-GCD recovery vs. CSPRNG.
+- Added `C342` (`c342_hkdf_low_entropy_pin_misuse.py`): HKDF-Extract low-entropy PIN misuse vs. high-entropy IKM.
+- Added `C343` (`c343_tls13_keyupdate_seq_reset.py`): TLS 1.3 KeyUpdate non-atomic sequence-reset nonce reuse vs. RFC 8446.
+- Added `C344` (`c344_groth16_proof_malleability.py`): Groth16 zk-SNARK proof malleability vs. public nullifier deduplication.
+- Added `C345` (`c345_ed25519_unclamped_identity_key.py`): Ed25519 unclamped identity-key forgery vs. small-order rejection.
+- Added `C346` (`c346_merkle_ots_missing_adrs.py`): Merkle hash-based OTS missing leaf-index (`ADRS`) binding swap attack.
