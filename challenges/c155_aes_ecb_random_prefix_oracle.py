@@ -32,10 +32,10 @@ def cbc_enc_rand_iv(key: bytes, data: bytes) -> bytes:
 
 def find_prefix_alignment(oracle) -> tuple[int, int] | None:
     for pad in range(16):
-        ct = oracle(b"X" * pad + b"A" * 32)
+        ct = oracle(b"X" * pad + b"A" * 48)
         blocks = [ct[i : i + 16] for i in range(0, len(ct), 16)]
-        for idx in range(len(blocks) - 1):
-            if blocks[idx] == blocks[idx + 1]:
+        for idx in range(len(blocks) - 2):
+            if blocks[idx] == blocks[idx + 1] == blocks[idx + 2]:
                 return pad, idx * 16
     return None
 
