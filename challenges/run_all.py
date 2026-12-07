@@ -212,6 +212,12 @@ CHALLENGES = [
     ("python3", "challenges/c203_ecdsa_sighash_single_bug.py"),
     ("python3", "challenges/c204_md_chosen_prefix_collision.py"),
     ("python3", "challenges/c205_substitution_cipher_bigram_break.py"),
+    ("python3", "challenges/c206_rsa_small_e_coppersmith_pad.py"),
+    ("python3", "challenges/c207_chacha20_poly1305_poly_key_reuse.py"),
+    ("python3", "challenges/c208_jwt_alg_none_bypass.py"),
+    ("python3", "challenges/c209_ecdh_twist_security_leak.py"),
+    ("python3", "challenges/c210_des_weak_key_involution.py"),
+    ("python3", "challenges/c211_pbkdf2_hmac_key_wrap_equiv.py"),
 ]
 
 

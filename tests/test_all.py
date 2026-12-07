@@ -669,3 +669,24 @@ def test_c201_to_c205_smoke():
     assert r204["collided"] == 10 and r204["sha256_ctrl"] == 0
     r205 = c205.main()
     assert r205["recovered"] == 5 and r205["chacha_ctrl"] == 0
+
+
+def test_c206_to_c211_smoke():
+    import challenges.c206_rsa_small_e_coppersmith_pad as c206
+    import challenges.c207_chacha20_poly1305_poly_key_reuse as c207
+    import challenges.c208_jwt_alg_none_bypass as c208
+    import challenges.c209_ecdh_twist_security_leak as c209
+    import challenges.c210_des_weak_key_involution as c210
+    import challenges.c211_pbkdf2_hmac_key_wrap_equiv as c211
+    r206 = c206.main()
+    assert r206["recovered"] == 20 and r206["oaep_ctrl"] == 0
+    r207 = c207.main()
+    assert r207["forged"] == 20 and r207["unique_ctrl"] == 0
+    r208 = c208.main()
+    assert r208["bypassed"] == 20 and r208["strict_ctrl"] == 0
+    r209 = c209.main()
+    assert r209["recovered"] == 10 and r209["validated_ctrl"] == 0
+    r210 = c210.main()
+    assert r210["involutions"] == 20 and r210["aes_ctrl"] == 0
+    r211 = c211.main()
+    assert r211["collided"] == 20 and r211["distinct_ctrl"] == 0

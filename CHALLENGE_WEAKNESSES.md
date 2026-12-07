@@ -203,3 +203,9 @@
 - **`C203` (Bitcoin `SIGHASH_SINGLE` Bug):** Returning a constant hash (`0x01...00`) on out-of-range inputs enables cross-transaction signature replay; always bind the full transaction.
 - **`C204` (Chosen-Prefix Birthday Collision):** Short/truncated Merkle-Damgård hashes succumb to $O(2^{n/2})$ chosen-prefix collisions; use full 256-bit SHA-256 / SHA-3.
 - **`C205` (Monoalphabetic Substitution Frequency Break):** Fixed letter permutations preserve unigram/bigram frequency peaks; use modern stream/AEAD ciphers.
+- **`C206` (RSA $e=3$ Known-Prefix Short-Suffix Recovery):** Deterministic textbook RSA allows offline exhaustive verification of small suffixes; always use RSA-OAEP.
+- **`C207` (Poly1305 One-Time Key Reuse):** Reusing `(r, s)` across two Poly1305 tags leaks `r` and enables universal MAC forgery; derive fresh one-time keys per nonce.
+- **`C208` (JWT `alg: none` Bypass):** Trusting the untrusted `alg` header allows signature stripping; enforce a server-side algorithm allowlist.
+- **`C209` (Quadratic-Twist ECDH Leak):** Non-validating short-Weierstrass ECDH leaks `d mod r_t` on the quadratic twist; validate points on-curve or use twist-secure curves (Curve25519).
+- **`C210` (Feistel/DES Weak-Key Involution):** Palindromic round subkeys make encryption its own inverse ($E_K(E_K(P)) = P$); use AES-128/256.
+- **`C211` (PBKDF2 Long-Password Equivalence):** Passwords $>64\text{ B}$ are pre-hashed by HMAC-SHA256, colliding with their SHA-256 digest; use Argon2id or scrypt.

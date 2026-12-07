@@ -360,3 +360,13 @@
 - `C204` Toy 24-bit Merkle-Damgård chosen-prefix collision (`10/10`) vs SHA-256 control (`0/10`)
 - `C205` Monoalphabetic substitution cipher frequency-order break (`5/5`) vs ChaCha20 control (`0/5`)
 - Regenerated `RESULTS.md` & `RESULTS.json` verbatim via `run_all.py --fast --json --summary` (226 rows, 0 FAIL)
+
+## [5.2.0] - 2026-12-07
+### Added (Active Cryptanalytic Attacks — `C206`–`C211`)
+- `C206` RSA $e=3$ known-prefix short-suffix recovery (`20/20`) vs RSA-OAEP control (`0/20`)
+- `C207` Poly1305 one-time key reuse MAC forgery (`20/20`) vs unique-key control (`0/20`)
+- `C208` JWT `alg: none` signature-stripping authentication bypass (`20/20`) vs strict allowlist verifier (`0/20`)
+- `C209` Elliptic curve quadratic-twist ECDH small-subgroup key-bit leak (`10/10`) vs on-curve validation control (`0/10`)
+- `C210` Feistel/DES weak-key involution property ($E_K(E_K(P)) = P$, `20/20`) vs AES-128 control (`0/20`)
+- `C211` PBKDF2-HMAC-SHA256 long-password equivalence collision ($|P| > 64\text{ B}$, `20/20`) vs distinct-password control (`0/20`)
+- Regenerated `RESULTS.md` & `RESULTS.json` verbatim via `run_all.py --fast --json --summary` (232 rows, 0 FAIL)
