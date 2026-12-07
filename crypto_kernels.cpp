@@ -395,6 +395,17 @@ uint64_t c_ct_rotr64(uint64_t x, uint32_t r) {
     uint32_t s = r & 63U;
     return (x >> s) | (x << ((-s) & 63U));
 }
+uint64_t c_ct_bswap64(uint64_t x) {
+    x = ((x & 0x00FF00FF00FF00FFULL) << 8) | ((x & 0xFF00FF00FF00FF00ULL) >> 8);
+    x = ((x & 0x0000FFFF0000FFFFULL) << 16) | ((x & 0xFFFF0000FFFF0000ULL) >> 16);
+    return (x << 32) | (x >> 32);
+}
+uint64_t c_ct_popcount64(uint64_t x) {
+    x = x - ((x >> 1) & 0x5555555555555555ULL);
+    x = (x & 0x3333333333333333ULL) + ((x >> 2) & 0x3333333333333333ULL);
+    x = (x + (x >> 4)) & 0x0F0F0F0F0F0F0F0FULL;
+    return (x * 0x0101010101010101ULL) >> 56;
+}
 uint64_t c_tonelli_shanks(uint64_t n, uint64_t p) {
     return tonelli_shanks(n, p);
 }

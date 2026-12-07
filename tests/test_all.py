@@ -392,3 +392,18 @@ def test_c119_to_c124_smoke():
     c122.main()
     c123.main()
     c124.main()
+
+
+def test_c125_to_c130_smoke():
+    import challenges.c125_aes_key_wrap_with_padding as c125
+    import challenges.c126_ct_bswap_popcount64 as c126
+    import challenges.c127_blake2b_keyed_mac as c127
+    import challenges.c128_shake256_xof_domain_sep as c128
+    import challenges.c129_aes_ccm_aead as c129
+    import challenges.c130_hkdf_expand_equivalence as c130
+    c125.main()
+    c126.main()
+    c127.main()
+    c128.main()
+    c129.main()
+    c130.main()

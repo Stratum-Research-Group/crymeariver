@@ -45,15 +45,31 @@ def main():
                 if not os.path.exists(os.path.join(root, "challenges", rel)):
                     missing_runner.append(rel)
 
+    # Verify CITATION.cff version matches the latest ## [x.y.z] heading in CHANGELOG.md
+    cff_ver = None
+    with open(os.path.join(root, "CITATION.cff"), "r", encoding="utf-8") as fh:
+        for line in fh:
+            if line.startswith("version:"):
+                cff_ver = line.split(":", 1)[1].strip().strip('"').strip("'")
+                break
+    changelog_vers = []
+    with open(os.path.join(root, "CHANGELOG.md"), "r", encoding="utf-8") as fh:
+        for line in fh:
+            if line.startswith("## [") and "]" in line:
+                changelog_vers.append(line.split("## [", 1)[1].split("]", 1)[0])
+    latest_cl_ver = changelog_vers[-1] if changelog_vers else None
+
     print(
         f"c100_milestone_integrity: challenge_files={total_files} "
         f"(py={len(py_files)}, sage={len(sage_files)}), "
         f"missing_docstrings={len(missing_docs)}, missing_runner={len(missing_runner)}, "
+        f"version_sync={cff_ver == latest_cl_ver} ({cff_ver}), "
         f"results_rows={len(rows)}, fails={fails}, skips={skips}"
     )
     assert total_files >= 100, f"expected >=100 challenge files, got {total_files}"
     assert len(missing_docs) == 0, f"missing docstrings: {missing_docs}"
     assert len(missing_runner) == 0, f"missing runner scripts: {missing_runner}"
+    assert cff_ver is not None and cff_ver == latest_cl_ver, f"version drift: cff={cff_ver} vs changelog={latest_cl_ver}"
     assert fails == 0 and skips == 0
 
 

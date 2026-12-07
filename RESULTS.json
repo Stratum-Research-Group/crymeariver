@@ -586,5 +586,29 @@
   {
     "script": "challenges/c124_poly1305_mac_standalone.py",
     "output": "[PASS] c124_poly1305_mac_standalone: valid=20/20 (16B), msg_tamper_bypass=0/20, tag_tamper_bypass=0/20"
+  },
+  {
+    "script": "challenges/c125_aes_key_wrap_with_padding.py",
+    "output": "[PASS] c125_aes_key_wrap_with_padding: valid=20/20, tamper_bypass=0/20"
+  },
+  {
+    "script": "challenges/c126_ct_bswap_popcount64.py",
+    "output": "[PASS] c126_ct_bswap_popcount64: random=10000/10000, edges=7/7 PASS"
+  },
+  {
+    "script": "challenges/c127_blake2b_keyed_mac.py",
+    "output": "[PASS] c127_blake2b_keyed_mac: valid=20/20, cross_person_eq=0/20, tamper_bypass=0/20"
+  },
+  {
+    "script": "challenges/c128_shake256_xof_domain_sep.py",
+    "output": "[PASS] c128_shake256_xof_domain_sep: raw_prefix_collision=20/20, domain_sep_collision=0/20"
+  },
+  {
+    "script": "challenges/c129_aes_ccm_aead.py",
+    "output": "[PASS] c129_aes_ccm_aead: valid=20/20, aad_bypass=0/20, ct_bypass=0/20"
+  },
+  {
+    "script": "challenges/c130_hkdf_expand_equivalence.py",
+    "output": "[PASS] c130_hkdf_expand_equivalence: exact_match=20/20, diff_salt_collision=0/20"
   }
 ]

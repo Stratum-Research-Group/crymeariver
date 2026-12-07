@@ -202,3 +202,14 @@
 - `C124` Standalone Poly1305 one-time MAC (`20/20` valid 16B tags, `0/20` message/tag tamper bypass)
 - Updated `.PHONY` in `Makefile` to include all utility targets
 - Updated `README.md` (`C1`–`C124` + Category Index), `CHALLENGE_WEAKNESSES.md` (`C119`–`C124`), `CITATION.cff` (`3.4.0`), and synced `RESULTS.md` & `RESULTS.json` (147 rows, zero `[SKIP]`, zero `[FAIL]`)
+
+## [3.5.0] - 2026-12-07
+### Added
+- `C125` RFC 5649 AES Key Wrap with Padding (`20/20` non-aligned lengths `1..20B`, `0/20` tamper bypass)
+- `C126` Constant-time SWAR C++20 `c_ct_bswap64` & `c_ct_popcount64` kernels (`10,000` random + `7` edges exact)
+- `C127` BLAKE2b keyed MAC + `person` domain separation (`20/20` valid, `0/20` cross-person, `0/20` tamper bypass)
+- `C128` SHAKE256 XOF prefix-collision (`20/20` raw) vs domain-separated XOF (`0/20` collisions)
+- `C129` RFC 3610 AES-256-CCM authenticated encryption (`20/20` valid, `0/20` AAD/ciphertext tamper bypass)
+- `C130` RFC 5869 `HKDFExpand` vs full `HKDF` equivalence (`20/20` exact match, `0/20` diff-salt collision)
+- Extended `C100` integrity gate to verify `CITATION.cff` version matches the latest `CHANGELOG.md` release heading
+- Updated `README.md` (`C1`–`C130` + Category Index), `CHALLENGE_WEAKNESSES.md` (`C125`–`C130`), `CITATION.cff` (`3.5.0`), and synced `RESULTS.md` & `RESULTS.json` (153 rows, zero `[SKIP]`, zero `[FAIL]`)

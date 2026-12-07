@@ -151,3 +151,9 @@ Generated automatically by `challenges/run_all.py`.
 | `challenges/c122_ed448_sign_verify.py` | `[PASS] c122_ed448_sign_verify: valid=20/20 (114B), msg_tamper_bypass=0/20, sig_tamper_bypass=0/20` |
 | `challenges/c123_aes_key_wrap_rfc3394.py` | `[PASS] c123_aes_key_wrap_rfc3394: valid=20/20 (40B), tamper_bypass=0/20` |
 | `challenges/c124_poly1305_mac_standalone.py` | `[PASS] c124_poly1305_mac_standalone: valid=20/20 (16B), msg_tamper_bypass=0/20, tag_tamper_bypass=0/20` |
+| `challenges/c125_aes_key_wrap_with_padding.py` | `[PASS] c125_aes_key_wrap_with_padding: valid=20/20, tamper_bypass=0/20` |
+| `challenges/c126_ct_bswap_popcount64.py` | `[PASS] c126_ct_bswap_popcount64: random=10000/10000, edges=7/7 PASS` |
+| `challenges/c127_blake2b_keyed_mac.py` | `[PASS] c127_blake2b_keyed_mac: valid=20/20, cross_person_eq=0/20, tamper_bypass=0/20` |
+| `challenges/c128_shake256_xof_domain_sep.py` | `[PASS] c128_shake256_xof_domain_sep: raw_prefix_collision=20/20, domain_sep_collision=0/20` |
+| `challenges/c129_aes_ccm_aead.py` | `[PASS] c129_aes_ccm_aead: valid=20/20, aad_bypass=0/20, ct_bypass=0/20` |
+| `challenges/c130_hkdf_expand_equivalence.py` | `[PASS] c130_hkdf_expand_equivalence: exact_match=20/20, diff_salt_collision=0/20` |

@@ -131,6 +131,12 @@ CHALLENGES = [
     ("python3", "challenges/c122_ed448_sign_verify.py"),
     ("python3", "challenges/c123_aes_key_wrap_rfc3394.py"),
     ("python3", "challenges/c124_poly1305_mac_standalone.py"),
+    ("python3", "challenges/c125_aes_key_wrap_with_padding.py"),
+    ("python3", "challenges/c126_ct_bswap_popcount64.py"),
+    ("python3", "challenges/c127_blake2b_keyed_mac.py"),
+    ("python3", "challenges/c128_shake256_xof_domain_sep.py"),
+    ("python3", "challenges/c129_aes_ccm_aead.py"),
+    ("python3", "challenges/c130_hkdf_expand_equivalence.py"),
 ]
 
 

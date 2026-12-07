@@ -122,3 +122,9 @@
 - **`C122` (Ed448 Signatures):** RFC 8032 Ed448 114-byte deterministic signatures reject 1-bit message and signature tampering.
 - **`C123` (RFC 3394 AES Key Wrap):** Authenticated key wrapping detects 1-bit wrapped-key tampering via `InvalidUnwrap`.
 - **`C124` (Standalone Poly1305 MAC):** Fresh per-message 32-byte keys produce 16-byte tags rejecting message and tag tampering.
+- **`C125` (RFC 5649 AES Key Wrap w/ Padding):** Safely wraps non-8-byte-aligned key material and rejects 1-bit tampering via `InvalidUnwrap`.
+- **`C126` (Constant-Time SWAR bswap64/popcount64):** Branchless 64-bit byte-swap and Hamming-weight kernels in `crypto_kernels.cpp`.
+- **`C127` (BLAKE2b Keyed MAC):** Built-in `person` parameter separates MAC domains without manual prefixing.
+- **`C128` (SHAKE256 XOF Prefix Collisions):** Unseparated XOF outputs of different lengths share prefixes; include distinct domain labels.
+- **`C129` (AES-256-CCM AEAD):** RFC 3610 CCM authenticates both AAD and ciphertext, rejecting 1-bit tampering.
+- **`C130` (HKDFExpand Equivalence):** Verifies `HKDF(salt, info)(IKM) == HKDFExpand(info)(HMAC(salt, IKM))` and salt independence.

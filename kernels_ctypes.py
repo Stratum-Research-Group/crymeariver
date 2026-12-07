@@ -89,6 +89,12 @@ _lib.c_ct_rotl64.restype = ctypes.c_uint64
 _lib.c_ct_rotr64.argtypes = [ctypes.c_uint64, ctypes.c_uint32]
 _lib.c_ct_rotr64.restype = ctypes.c_uint64
 
+_lib.c_ct_bswap64.argtypes = [ctypes.c_uint64]
+_lib.c_ct_bswap64.restype = ctypes.c_uint64
+
+_lib.c_ct_popcount64.argtypes = [ctypes.c_uint64]
+_lib.c_ct_popcount64.restype = ctypes.c_uint64
+
 _lib.c_tonelli_shanks.argtypes = [ctypes.c_uint64, ctypes.c_uint64]
 _lib.c_tonelli_shanks.restype = ctypes.c_uint64
 
@@ -204,6 +210,14 @@ def ct_rotl64(x: int, r: int) -> int:
 
 def ct_rotr64(x: int, r: int) -> int:
     return _lib.c_ct_rotr64(x, r)
+
+
+def ct_bswap64(x: int) -> int:
+    return _lib.c_ct_bswap64(x)
+
+
+def ct_popcount64(x: int) -> int:
+    return _lib.c_ct_popcount64(x)
 
 
 def tonelli_shanks(n: int, p: int) -> int:
