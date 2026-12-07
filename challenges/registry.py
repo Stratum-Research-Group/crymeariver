@@ -1,0 +1,89 @@
+#!/usr/bin/env python3
+"""Single-source-of-truth auto-discovery registry for Crymeariver challenges."""
+
+from __future__ import annotations
+
+import re
+from dataclasses import dataclass
+from pathlib import Path
+
+CHALLENGE_RE = re.compile(r"^c(\d+)([a-z]?)_(.+)\.(py|sage)$")
+
+FAST_SKIP_PREFIXES = ("c7_", "c3_")
+FAST_FLAG_PREFIXES = ("c5_", "c10_", "c24_")
+
+
+@dataclass(frozen=True)
+class ChallengeEntry:
+    id: str
+    number: int
+    suffix: str
+    runner: str
+    script: str
+    category: str
+    skip_in_fast: bool
+    supports_fast_flag: bool
+
+
+def infer_category(name: str) -> str:
+    """Infer cryptographic category from challenge filename."""
+    n = name.lower()
+    if any(k in n for k in ("_ct_", "ct_", "kocher", "timing", "blinding", "ascad", "pca")):
+        return "ct_sidechannel"
+    if any(k in n for k in ("lwe", "pqc", "mlkem", "mldsa", "babai", "bkz", "wots", "dilithium", "kyber", "ntru", "lattice", "sis")):
+        return "pqc_lattice"
+    if any(k in n for k in ("rsa", "wiener", "coppersmith", "hastad", "fermat", "franklin", "bleichenbacher", "boneh", "manger", "pollard", "williams", "ecm", "factoring", "batch_gcd", "crt_fault", "common_modulus", "e3_sig", "leaked_dp")):
+        return "rsa_factoring"
+    if any(k in n for k in ("ecdsa", "ecc", "ecdh", "ed25519", "x25519", "schnorr", "dh_", "pohlig", "dlog", "invalid_curve", "hnp")):
+        return "ecc_dlog"
+    if any(k in n for k in ("aes", "gcm", "cbc", "ctr", "ecb", "chacha", "poly1305", "siv", "rc4", "xor", "hmac", "sha", "md5", "hkdf", "pbkdf2", "kdf", "aead", "merkle", "jwt", "mac", "vigenere", "caesar", "playfair", "rail", "affine", "polybius", "scytale", "bacon", "hill", "autokey", "beaufort", "atbash", "enigma", "des", "feistel", "speck", "tea", "xtea", "blowfish", "salsa")):
+        return "symmetric_hash"
+    if any(k in n for k in ("shamir", "feldman", "threshold", "mpc", "zk", "pedersen", "paillier", "elgamal", "hpke", "tls", "ssh", "ot_", "oblivious")):
+        return "protocols_mpc"
+    return "general"
+
+
+def discover_challenges(challenges_dir: Path | str = "challenges") -> list[ChallengeEntry]:
+    """Auto-discover all c<N>_*.py and c<N>_*.sage files sorted numerically."""
+    root = Path(challenges_dir)
+    found: list[ChallengeEntry] = []
+    for path in root.iterdir():
+        if not path.is_file():
+            continue
+        m = CHALLENGE_RE.match(path.name)
+        if not m:
+            continue
+        num = int(m.group(1))
+        suffix = m.group(2)
+        ext = m.group(4)
+        runner = "sage" if ext == "sage" else "python3"
+        rel_script = f"challenges/{path.name}"
+        found.append(
+            ChallengeEntry(
+                id=f"C{num}{suffix.upper()}",
+                number=num,
+                suffix=suffix,
+                runner=runner,
+                script=rel_script,
+                category=infer_category(path.name),
+                skip_in_fast=any(k in path.name for k in FAST_SKIP_PREFIXES),
+                supports_fast_flag=any(k in path.name for k in FAST_FLAG_PREFIXES),
+            )
+        )
+    found.sort(key=lambda e: (e.number, e.suffix, e.script))
+    return found
+
+
+def as_runner_tuples(challenges_dir: Path | str = "challenges") -> list[tuple[str, str]]:
+    """Backward-compatible (runner, script) list for run_all.py."""
+    return [(e.runner, e.script) for e in discover_challenges(challenges_dir)]
+
+
+if __name__ == "__main__":
+    entries = discover_challenges()
+    by_cat: dict[str, int] = {}
+    for e in entries:
+        by_cat[e.category] = by_cat.get(e.category, 0) + 1
+    print(f"Discovered {len(entries)} challenges across {len(by_cat)} categories:")
+    for cat, count in sorted(by_cat.items(), key=lambda kv: (-kv[1], kv[0])):
+        print(f"  {cat:18s}: {count}")

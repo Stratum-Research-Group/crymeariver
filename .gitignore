@@ -14,3 +14,7 @@ lib_c29_cuda.so
 data/
 *.h5
 *.zip
+*.o
+*.egg-info/
+build/
+dist/

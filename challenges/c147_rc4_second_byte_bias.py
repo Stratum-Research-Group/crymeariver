@@ -12,8 +12,19 @@ Demonstrates the classic Mantin-Shamir (2001) RC4 keystream bias:
   bias (`0/5` expected; verified `< 2/5` / uniform).
 """
 import os
+import sys
 from collections import Counter
+from pathlib import Path
 from cryptography.hazmat.primitives.ciphers import Cipher, algorithms
+
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+from challenges._common import seeded_rng
+
+
+def _randbytes(n: int, rng) -> bytes:
+    return rng.randbytes(n) if rng is not None else os.urandom(n)
 
 
 def rc4_second_byte(key: bytes) -> int:
@@ -34,6 +45,7 @@ def rc4_second_byte(key: bytes) -> int:
 
 
 def main():
+    rng = seeded_rng() if os.environ.get("CRYMEARIVER_SEED") else None
     trials = 5
     samples = 20000
     rc4_recovered = 0
@@ -45,7 +57,7 @@ def main():
         # Attack on RC4: majority vote on C_2 recovers secret_byte
         counts = Counter()
         for _ in range(samples):
-            z2 = rc4_second_byte(os.urandom(16))
+            z2 = rc4_second_byte(_randbytes(16, rng))
             counts[secret_byte ^ z2] += 1
         if counts.most_common(1)[0][0] == secret_byte:
             rc4_recovered += 1
@@ -54,7 +66,7 @@ def main():
         c_counts = Counter()
         nonce = b"\x00" * 16
         for _ in range(samples):
-            ks = Cipher(algorithms.ChaCha20(os.urandom(32), nonce), mode=None).encryptor().update(b"\x00\x00")
+            ks = Cipher(algorithms.ChaCha20(_randbytes(32, rng), nonce), mode=None).encryptor().update(b"\x00\x00")
             c_counts[secret_byte ^ ks[1]] += 1
         if c_counts.most_common(1)[0][0] == secret_byte:
             chacha_recovered += 1

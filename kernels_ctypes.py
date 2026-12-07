@@ -280,6 +280,14 @@ def rsa_crt_decrypt_verified(ct: int, p: int, q: int, dp: int, dq: int, qinv: in
     return _lib.c_rsa_crt_decrypt_verified(ct, p, q, dp, dq, qinv, e)
 
 
+_lib.c_dudect_pow_mod64_t.argtypes = [ctypes.c_uint32]
+_lib.c_dudect_pow_mod64_t.restype = ctypes.c_double
+
+
+def dudect_pow_mod64_t(samples: int = 1000) -> float:
+    return float(_lib.c_dudect_pow_mod64_t(samples))
+
+
 if __name__ == "__main__":
     assert pow_mod64_ct(7, 4, 15) == 1
     assert tonelli_shanks(10, 13) in (6, 7)
@@ -289,4 +297,6 @@ if __name__ == "__main__":
     ct = pow_mod64_ct(pt, e, p * q)
     assert rsa_crt_decrypt_verified(ct, p, q, dp, dq, qinv, e) == pt
     assert rsa_crt_decrypt_verified(ct, p, q, dp ^ 1, dq, qinv, e) == 0
-    print("SUCCESS: Python ctypes bindings (valid decrypt + fault guard) verified.")
+    t_val = dudect_pow_mod64_t(1000)
+    assert abs(t_val) < 6.0, f"dudect |t|={abs(t_val):.3f} exceeded threshold"
+    print(f"SUCCESS: Python ctypes bindings (valid decrypt + fault guard + dudect |t|={abs(t_val):.3f}) verified.")

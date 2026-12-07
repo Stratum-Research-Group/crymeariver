@@ -12,9 +12,13 @@ Meta-verification gate confirming the 200-challenge milestone:
 import ast
 import json
 import re
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+from challenges.run_all import CHALLENGES
 
 
 def main():
@@ -31,8 +35,8 @@ def main():
             missing_docs.append(p.name)
     assert not missing_docs, f"Missing docstrings: {missing_docs}"
 
-    runner_src = (ch_dir / "run_all.py").read_text(encoding="utf-8")
-    missing_runner = [p.name for p in py_files + sage_files if p.name not in runner_src]
+    registered = {Path(script).name for _, script in CHALLENGES}
+    missing_runner = [p.name for p in py_files + sage_files if p.name not in registered]
     assert not missing_runner, f"Unregistered in run_all.py: {missing_runner}"
 
     cit_m = re.search(r'^version:\s*"([^"]+)"', (ROOT / "CITATION.cff").read_text(), re.M)

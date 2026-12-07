@@ -48,4 +48,5 @@ doctor:
 	@command -v nvcc >/dev/null && nvcc --version | tail -n 1 || echo "nvcc: not installed"
 
 clean:
-	rm -f crypto_kernels libcrypto_kernels.so batch_modexp c29_cayley_tensor_qubit lib_c29_cuda.so
+	rm -f crypto_kernels libcrypto_kernels.so batch_modexp c29_cayley_tensor_qubit lib_c29_cuda.so \
+	      crymeariver_turbo_challenges crymeariver_turbo_sha1 nist_seed_bench nist_seed_bench_gpu

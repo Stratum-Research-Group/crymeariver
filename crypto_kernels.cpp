@@ -479,6 +479,75 @@ uint64_t c_rsa_crt_decrypt_verified(uint64_t ct, uint64_t p, uint64_t q,
                                     uint64_t dp, uint64_t dq, uint64_t qinv, uint64_t e) {
     return rsa_crt_decrypt_verified(ct, p, q, dp, dq, qinv, e);
 }
+__attribute__((noinline))
+static uint64_t pow_mod64_ct_noinline(uint64_t base, uint64_t exp, uint64_t mod) {
+    return pow_mod64_ct(base, exp, mod);
+}
+
+double c_dudect_pow_mod64_t(uint32_t samples) {
+    if (samples < 64) samples = 64;
+    const uint64_t mod = 0xFFFFFFFFFFFFFFC5ULL;
+    const uint64_t base = 0x123456789ABCDEF1ULL;
+    volatile uint64_t exp_lo = 0x8000000000000001ULL;  // Low Hamming weight (2)
+    volatile uint64_t exp_hi = 0xFFFFFFFFFFFFFFFFULL;  // High Hamming weight (64)
+    volatile uint64_t sink = 0;
+
+    // Warmup
+    for (uint32_t i = 0; i < 64; ++i) {
+        sink ^= pow_mod64_ct_noinline(base, exp_lo, mod);
+        sink ^= pow_mod64_ct_noinline(base, exp_hi, mod);
+    }
+
+    std::vector<double> t_lo;
+    std::vector<double> t_hi;
+    t_lo.reserve(samples);
+    t_hi.reserve(samples);
+
+    for (uint32_t i = 0; i < samples; ++i) {
+        if ((i & 1U) == 0U) {
+            auto a0 = std::chrono::steady_clock::now();
+            sink ^= pow_mod64_ct_noinline(base, exp_lo, mod);
+            auto a1 = std::chrono::steady_clock::now();
+            sink ^= pow_mod64_ct_noinline(base, exp_hi, mod);
+            auto a2 = std::chrono::steady_clock::now();
+            t_lo.push_back(static_cast<double>(std::chrono::duration_cast<std::chrono::nanoseconds>(a1 - a0).count()));
+            t_hi.push_back(static_cast<double>(std::chrono::duration_cast<std::chrono::nanoseconds>(a2 - a1).count()));
+        } else {
+            auto a0 = std::chrono::steady_clock::now();
+            sink ^= pow_mod64_ct_noinline(base, exp_hi, mod);
+            auto a1 = std::chrono::steady_clock::now();
+            sink ^= pow_mod64_ct_noinline(base, exp_lo, mod);
+            auto a2 = std::chrono::steady_clock::now();
+            t_hi.push_back(static_cast<double>(std::chrono::duration_cast<std::chrono::nanoseconds>(a1 - a0).count()));
+            t_lo.push_back(static_cast<double>(std::chrono::duration_cast<std::chrono::nanoseconds>(a2 - a1).count()));
+        }
+    }
+    (void)sink;
+
+    // Trim top/bottom 5% to suppress OS scheduling spikes (standard dudect cropping)
+    auto trimmed_stats = [](std::vector<double>& v, double& mean, double& var, size_t& n) {
+        std::sort(v.begin(), v.end());
+        size_t cut = v.size() / 20;
+        size_t lo = cut, hi = v.size() - cut;
+        n = hi - lo;
+        double sum = 0.0;
+        for (size_t i = lo; i < hi; ++i) sum += v[i];
+        mean = sum / static_cast<double>(n);
+        double sq = 0.0;
+        for (size_t i = lo; i < hi; ++i) {
+            double d = v[i] - mean;
+            sq += d * d;
+        }
+        var = (n > 1) ? (sq / static_cast<double>(n - 1)) : 0.0;
+    };
+
+    double m0 = 0.0, v0 = 0.0, m1 = 0.0, v1 = 0.0;
+    size_t n0 = 0, n1 = 0;
+    trimmed_stats(t_lo, m0, v0, n0);
+    trimmed_stats(t_hi, m1, v1, n1);
+    double denom = std::sqrt((v0 / static_cast<double>(n0)) + (v1 / static_cast<double>(n1)));
+    return (denom > 0.0) ? ((m0 - m1) / denom) : 0.0;
+}
 }
 
 int main() {
@@ -488,6 +557,9 @@ int main() {
     assert(rsa_crt_decrypt_verified(12345, 1000000007ULL, 1000000009ULL, 123, 456, 500000004ULL, 65537ULL) == 0);
     std::vector<uint64_t> gf2_rows = {0b1011, 0b0110, 0b1101};
     assert(gf2_rank_packed(gf2_rows) == 2);
+
+    double dudect_t = c_dudect_pow_mod64_t(1000);
+    assert(std::abs(dudect_t) < 6.0);
 
     BigInt<14> one14{}, base14{}, exp14{}, n14{};
     one14.d[0] = 1; base14.d[0] = 3; exp14.d[0] = 5; n14.d[0] = 0xFFFFFFFFFFFFFFC5ULL; n14.d[13] = 1ULL << 63;
@@ -504,6 +576,7 @@ int main() {
     double ms_omp = std::chrono::duration<double, std::milli>(std::chrono::high_resolution_clock::now() - t1).count();
 
     std::cout << "ALL 8 KERNEL FEATURES & UNIT TESTS PASSED (896-bit pow_mod_ct limb0="
-              << res14.d[0] << ", OMP+SIMD 1M sieve=" << ms_omp << " ms, hits=" << hits << ")\n";
+              << res14.d[0] << ", dudect |t|=" << std::abs(dudect_t)
+              << ", OMP+SIMD 1M sieve=" << ms_omp << " ms, hits=" << hits << ")\n";
     return 0;
 }
