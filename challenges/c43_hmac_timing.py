@@ -32,16 +32,20 @@ def main():
     for _ in range(2000):
         naive_eq(tag, wrong_first)
 
-    t1 = time.perf_counter_ns()
-    for _ in range(iters):
-        naive_eq(tag, wrong_first)
-    dt_first = time.perf_counter_ns() - t1
+    # Interleaved median of 5 rounds to suppress CPU scheduling jitter
+    naive_ratios = []
+    for _ in range(5):
+        t1 = time.perf_counter_ns()
+        for _ in range(iters // 5):
+            naive_eq(tag, wrong_first)
+        dt_first = time.perf_counter_ns() - t1
 
-    t2 = time.perf_counter_ns()
-    for _ in range(iters):
-        naive_eq(tag, wrong_last)
-    dt_last = time.perf_counter_ns() - t2
-    naive_ratio = dt_last / dt_first
+        t2 = time.perf_counter_ns()
+        for _ in range(iters // 5):
+            naive_eq(tag, wrong_last)
+        dt_last = time.perf_counter_ns() - t2
+        naive_ratios.append(dt_last / max(dt_first, 1))
+    naive_ratio = sorted(naive_ratios)[len(naive_ratios) // 2]
 
     # Negative control: constant-time hmac.compare_digest (median of 5 interleaved rounds)
     ct_ratios = []

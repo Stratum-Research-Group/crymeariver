@@ -582,3 +582,24 @@ def test_c176_to_c181_smoke():
     assert r180["e1_forged"] == 20 and r180["pss_ctrl"] == 0
     r181 = c181.main()
     assert r181["reused_recovered"] == 20 and r181["true_otp_ctrl"] == 0
+
+
+def test_c182_to_c187_smoke():
+    import challenges.c182_pollard_pm1_factoring as c182
+    import challenges.c183_pollard_rho_dlog as c183
+    import challenges.c184_rsa_small_m_cuberoot as c184
+    import challenges.c185_dh_unauthenticated_mitm as c185
+    import challenges.c186_cbcmac_length_extension as c186
+    import challenges.c187_vigenere_ic_break as c187
+    r182 = c182.main()
+    assert r182["factored"] == 10 and r182["safe_ctrl"] == 0
+    r183 = c183.main()
+    assert r183["recovered"] == 10 and r183["large_ctrl"] == 0
+    r184 = c184.main()
+    assert r184["recovered"] == 20 and r184["oaep_ctrl"] == 0
+    r185 = c185.main()
+    assert r185["mitm_intercepted"] == 20 and r185["auth_ctrl"] == 0
+    r186 = c186.main()
+    assert r186["forged"] == 20 and r186["hmac_ctrl"] == 0
+    r187 = c187.main()
+    assert r187["recovered"] == 20 and r187["chacha_ctrl"] == 0

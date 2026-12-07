@@ -179,3 +179,9 @@
 - **`C179` (ECDSA `r=0, s=0` Psychic Signature):** Skipping `1 <= r, s < n` allows universal signature forgery; enforce strict FIPS 186-4 range checks.
 - **`C180` (RSA Degenerate `e = 1`):** `e = 1` transmits plaintext in the clear and allows trivial `s = m` forgery; enforce `e >= 65537` + RSA-PSS.
 - **`C181` (Two-Time-Pad Crib-Dragging):** Reusing an OTP key leaks `P1 ^ P2`, allowing automated crib-dragging; never reuse one-time pads.
+- **`C182` (Pollard's $p-1$ Factoring):** RSA primes with $B$-smooth $p-1$ are factored rapidly via $a^M - 1 \bmod N$; generate random or safe primes.
+- **`C183` (Pollard's Rho Discrete Log):** Small prime-order subgroups succumb to $O(\sqrt{q})$ memoryless cycle-finding; use $\ge 256$-bit prime-order groups.
+- **`C184` (RSA $e=3$ Cube-Root Recovery):** Unpadded small messages with $m^3 < N$ never wrap modulo $N$; always use RSA-OAEP.
+- **`C185` (Unauthenticated DH MITM):** Unauthenticated X25519/DH allows transparent active key substitution; authenticate ephemeral keys with Ed25519/TLS certificates.
+- **`C186` (CBC-MAC Length Extension):** Raw CBC-MAC over variable-length messages allows $M_1 \parallel (M_2 \oplus T_1)$ forgery; use CMAC, length-prefixing, or HMAC.
+- **`C187` (Vigenère IC & Chi-Squared Break):** Periodic polyalphabetic shifts leak key length via Index of Coincidence and key bytes via chi-squared analysis; use modern stream/AEAD ciphers.

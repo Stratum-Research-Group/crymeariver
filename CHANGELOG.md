@@ -306,3 +306,16 @@
 - `C180` RSA degenerate exponent `e = 1` trivial encryption & signature forgery (`20/20` forged) vs RSA-PSS control (`0/20`)
 - `C181` Two-time-pad (OTP key reuse) automated crib-dragging recovery (`20/20` recovered) vs true OTP control (`0/20`)
 - Regenerated `RESULTS.md` & `RESULTS.json` verbatim via `run_all.py --fast --json --summary` (200 rows, 0 FAIL)
+
+## [4.5.0] - 2026-12-07
+### Fixed
+- `C43` (`c43_hmac_timing.py`): Used interleaved median of 5 rounds for `naive_eq` to suppress CPU scheduling jitter.
+- `C151` (`c151_repeating_key_xor_crack.py`): Refined English letter-frequency weighting to eliminate rare case-flip ties.
+### Added (Active Cryptanalytic Attacks — `C182`–`C187`)
+- `C182` Pollard's $p-1$ factoring on $B$-smooth RSA primes (`10/10` factored) vs safe-prime control (`0/10`)
+- `C183` Pollard's Rho discrete logarithm with Floyd cycle detection (`10/10` 22-bit $q$ recovered) vs 64-bit subgroup control (`0/10`)
+- `C184` RSA $e=3$ unpadded small-message cube-root recovery (`20/20` recovered) vs RSA-OAEP control (`0/20`)
+- `C185` Unauthenticated X25519 Diffie-Hellman active MITM key substitution (`20/20` intercepted) vs Ed25519-authenticated DH control (`0/20`)
+- `C186` CBC-MAC variable-length message-extension forgery (`20/20` forged) vs HMAC-SHA256 control (`0/20`)
+- `C187` Vigenère cipher Index-of-Coincidence & chi-squared automated break (`20/20` recovered) vs ChaCha20 control (`0/20`)
+- Regenerated `RESULTS.md` & `RESULTS.json` verbatim via `run_all.py --fast --json --summary` (206 rows, 0 FAIL)

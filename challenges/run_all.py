@@ -188,6 +188,12 @@ CHALLENGES = [
     ("python3", "challenges/c179_ecdsa_zero_sig_bypass.py"),
     ("python3", "challenges/c180_rsa_degenerate_e1.py"),
     ("python3", "challenges/c181_otp_crib_drag_recovery.py"),
+    ("python3", "challenges/c182_pollard_pm1_factoring.py"),
+    ("python3", "challenges/c183_pollard_rho_dlog.py"),
+    ("python3", "challenges/c184_rsa_small_m_cuberoot.py"),
+    ("python3", "challenges/c185_dh_unauthenticated_mitm.py"),
+    ("python3", "challenges/c186_cbcmac_length_extension.py"),
+    ("python3", "challenges/c187_vigenere_ic_break.py"),
 ]
 
 

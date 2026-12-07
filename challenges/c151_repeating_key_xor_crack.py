@@ -19,7 +19,17 @@ SAMPLE_TEXT = (
 
 
 def score_english(bs: bytes) -> float:
-    return sum(2.0 if c in ENGLISH_FREQ[:13] else (1.0 if c in ENGLISH_FREQ else -3.0) for c in bs)
+    score = 0.0
+    for c in bs:
+        if c in b" etaoinshrdlc":
+            score += 2.5
+        elif 97 <= c <= 122 or c in b".,'":
+            score += 1.5
+        elif 65 <= c <= 90 or 48 <= c <= 57:
+            score += 0.5
+        else:
+            score -= 4.0
+    return score
 
 
 def hamming(a: bytes, b: bytes) -> int:
