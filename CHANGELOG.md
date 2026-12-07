@@ -543,3 +543,15 @@
 - Added `C320` (`c320_mldsa_norm_check_forgery.py`): ML-DSA (FIPS 204) missing `||z||_inf` norm-check linear-algebra forgery.
 - Added `C321` (`c321_reflection_attack_role_sep.py`): Symmetric challenge-response reflection attack vs. role-separated MAC labels.
 - Added `C322` (`c322_pss_zero_constant_refresh.py`): Proactive Secret Sharing missing `C_0 == 1` zero-constant refresh check.
+
+
+## [7.3.0] - 2026-12-07
+### OpenPGP EFAIL, QUIC, MLS TreeKEM, LWE-CPA & Enclave Attestation (`C323`–`C330`)
+- Added `C323` (`c323_openpgp_efail_cfb_malleability.py`): OpenPGP EFAIL (CVE-2017-17688) CFB malleability vs. SEIPD v2 AEAD.
+- Added `C324` (`c324_quic_retry_token_forgery.py`): QUIC Retry-token address-validation forgery vs. AEAD-bound token.
+- Added `C325` (`c325_mls_treekem_confirmation_fork.py`): MLS (RFC 9420) TreeKEM epoch-forking via missing `confirmation_tag`.
+- Added `C326` (`c326_aes128_related_key_1r.py`): AES-128 1-round related-key cancellation vs. 10-round key schedule.
+- Added `C327` (`c327_rsa_pss_zero_salt_fault.py`): RSA-PSS zero-salt deterministic-EM CRT fault vs. randomized salt.
+- Added `C328` (`c328_lagrange_duplicate_x_dos.py`): Threshold Lagrange duplicate-`x` zero-division DoS vs. validation.
+- Added `C329` (`c329_lwe_cpa_bitflip_vs_fo_cca.py`): Raw LWE / Kyber IND-CPA PKE bit-flipping vs. FO-CCA transform.
+- Added `C330` (`c330_enclave_attestation_replay.py`): Hardware enclave remote-attestation quote replay vs. fresh nonce binding.
