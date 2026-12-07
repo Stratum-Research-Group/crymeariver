@@ -41,3 +41,12 @@
 - `C44` Shamir 3-of-5 secret sharing (`20/20`) + Feldman VSS forged-share rejection (`20/20`)
 - Device-side shared-memory CUDA Grover reduction in `c29_cayley_tensor_qubit.cu` + `make bench-gpu` target
 - Expanded `SECURITY.md`, updated `CITATION.cff` (`1.2.0`), and synced `RESULTS.md` & `RESULTS.json` (65 rows, zero `[SKIP]`)
+
+## [1.3.0] - 2026-12-07
+### Added
+- `C45` ChaCha20-Poly1305 nonce-reuse $(r, s)$ key recovery & tag forgery (`PASS`, `unique_nonce_ctrl=0/10`)
+- `C46` RSA 1024-bit multiplicative blinding side-channel mitigation (`50/50` exact unblind, `50/50` unique internal inputs)
+- `C47` Schnorr nonce-reuse key recovery (`20/20`) & multi-sig rogue-key forgery (`20/20`, `pop_ctrl=0/20`)
+- `C48` X25519 small-order cofactor-8 torsion check (`3/3` low-order points rejected per RFC 7748)
+- `--summary` pass/info/skip/fail counter flag in `challenges/run_all.py`
+- Expanded `CHALLENGE_WEAKNESSES.md` (`C41`–`C48`), updated `CITATION.cff` (`1.3.0`), and synced `RESULTS.md` & `RESULTS.json` (69 rows, zero `[SKIP]`)

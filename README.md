@@ -175,6 +175,10 @@ python3 challenges/run_all.py
 | `C42` | `c42_aes_ecb_distinguisher.py` | AES-ECB IND-CPA block-repetition distinguisher (`50/50`) + AES-CBC random-IV control (`0/50`) |
 | `C43` | `c43_hmac_timing.py` | HMAC early-exit byte-comparison timing leak vs `hmac.compare_digest` constant-time control |
 | `C44` | `c44_shamir_feldman_vss.py` | Shamir 3-of-5 secret sharing (`20/20`) + Feldman VSS forged-share rejection (`20/20`) |
+| `C45` | `c45_chacha20_poly1305_nonce_reuse.py` | ChaCha20-Poly1305 nonce-reuse $(r, s)$ key recovery & forgery + unique-nonce control (`0/10`) |
+| `C46` | `c46_rsa_blinding.py` | RSA 1024-bit multiplicative blinding side-channel mitigation (`50/50` unique internal inputs) |
+| `C47` | `c47_schnorr_rogue_key.py` | Schnorr nonce-reuse key recovery (`20/20`) & multi-sig rogue-key forgery + PoP control (`0/20`) |
+| `C48` | `c48_x25519_small_order.py` | X25519 cofactor-8 small-order point torsion check (RFC 7748 all-zero rejection `3/3`) |
 
 ---
 

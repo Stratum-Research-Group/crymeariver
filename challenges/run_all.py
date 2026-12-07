@@ -51,6 +51,10 @@ CHALLENGES = [
     ("python3", "challenges/c42_aes_ecb_distinguisher.py"),
     ("python3", "challenges/c43_hmac_timing.py"),
     ("python3", "challenges/c44_shamir_feldman_vss.py"),
+    ("python3", "challenges/c45_chacha20_poly1305_nonce_reuse.py"),
+    ("python3", "challenges/c46_rsa_blinding.py"),
+    ("python3", "challenges/c47_schnorr_rogue_key.py"),
+    ("python3", "challenges/c48_x25519_small_order.py"),
 ]
 
 
@@ -108,6 +112,14 @@ def main():
 
     Path("RESULTS.md").write_text("\n".join(md) + "\n")
     print("\nWrote RESULTS.md")
+    if "--summary" in sys.argv:
+        counts = {"PASS": 0, "INFO": 0, "SKIP": 0, "FAIL": 0}
+        for _, line in rows:
+            for k in counts:
+                if line.startswith(f"[{k}]"):
+                    counts[k] += 1
+                    break
+        print(f"Summary: PASS={counts['PASS']} INFO={counts['INFO']} SKIP={counts['SKIP']} FAIL={counts['FAIL']} (total={len(rows)})")
     if "--json" in sys.argv:
         import json
         json_rows = [{"script": s, "output": o} for s, o in rows]

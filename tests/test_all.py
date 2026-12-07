@@ -181,3 +181,14 @@ def test_c41_to_c44_smoke():
     c42.main()
     c43.main()
     c44.main()
+
+
+def test_c45_to_c48_smoke():
+    import challenges.c45_chacha20_poly1305_nonce_reuse as c45
+    import challenges.c46_rsa_blinding as c46
+    import challenges.c47_schnorr_rogue_key as c47
+    import challenges.c48_x25519_small_order as c48
+    c45.main()
+    c46.main()
+    c47.main()
+    c48.main()

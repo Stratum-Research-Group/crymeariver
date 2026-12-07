@@ -27,3 +27,13 @@
 - **`C5` / `C7` / `C24` / `C26` / `C28`:** `PaperLib/NumberTheory/GeometryOfNumbers/` (`LLLReduction.lean`, `LLLApprox.lean`, `BabaiBasis.lean`, `BanaszczykTransference.lean`, `OrthogonalityDefect.lean`, `SymplecticLattice.lean`).
 - **`C13`:** `PaperLib/NumberTheory/TwoPowerCyclotomic`.
 - **`C29`:** `PaperLib/LinearAlgebra/QuantumInformation/` (`CliffordStabilizer.lean`, `CliffordGroup.lean`, `BlockEncoding.lean`, `LinearCombinationUnitaries.lean`) — 64-qubit Clifford GHZ stabilizer tableau simulated in polynomial time (`P`) alongside 12-qubit non-Clifford Cayley tensor-cell Grover.
+
+## Protocol, PRNG & Threshold Weaknesses (`C41`–`C48`)
+- **`C41` (Weak-PRNG RSA):** Colliding PRNG seeds produce shared prime factors factored in $O(1)$ via $\gcd(N_1, N_2)$. Mitigation: OS CSPRNG (`os.urandom`).
+- **`C42` (AES-ECB):** Deterministic block cipher leaks identical 16-byte blocks (IND-CPA failure). Mitigation: randomized IV/nonce modes (AES-GCM, ChaCha20-Poly1305).
+- **`C43` (HMAC Timing):** Early-exit byte comparison leaks prefix match length (`7.50x`). Mitigation: constant-time `hmac.compare_digest`.
+- **`C44` (Shamir + Feldman VSS):** Corrupted shares silently corrupt Lagrange reconstruction without commitments. Mitigation: Feldman VSS homomorphic commitments.
+- **`C45` (ChaCha20-Poly1305 Nonce Reuse):** Reusing a 96-bit nonce exposes Poly1305 key $(r, s) \pmod{2^{130}-5}$, enabling universal tag forgery. Mitigation: unique per-message nonces (or XChaCha20-Poly1305).
+- **`C46` (RSA Blinding):** Deterministic modular exponentiation leaks timing/power traces. Mitigation: multiplicative blinding $c' = c \cdot r^e \bmod N$.
+- **`C47` (Schnorr Nonce Reuse & Rogue-Key):** Reused $k$ leaks $x$ directly; naive key addition $P_1 + P_2$ allows rogue-key cancellation. Mitigation: RFC 6979 / hedged nonces + Proof-of-Possession / MuSig2.
+- **`C48` (X25519 Small-Order Torsion):** Low-order Curve25519 points collapse shared secrets to all-zero. Mitigation: RFC 7748 all-zero shared-secret rejection.

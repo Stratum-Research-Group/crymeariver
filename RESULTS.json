@@ -258,5 +258,21 @@
   {
     "script": "challenges/c44_shamir_feldman_vss.py",
     "output": "[PASS] C44 Shamir Secret Sharing + Feldman VSS (3-of-5): 20/20 recovered, forged_vss_rejected=20/20 (0.2 ms)"
+  },
+  {
+    "script": "challenges/c45_chacha20_poly1305_nonce_reuse.py",
+    "output": "[PASS] C45 ChaCha20-Poly1305 Nonce-Reuse: recovered (r, s) & forged valid tag PASS, unique_nonce_ctrl=0/10 (0.7 ms)"
+  },
+  {
+    "script": "challenges/c46_rsa_blinding.py",
+    "output": "[PASS] C46 RSA Blinding Mitigation (1024-bit): 50/50 exact unblind, unique_internal_inputs=50/50 PASS (152.9 ms)"
+  },
+  {
+    "script": "challenges/c47_schnorr_rogue_key.py",
+    "output": "[PASS] C47 Schnorr Nonce-Reuse & Rogue-Key: reuse=20/20 recovered, rogue_forged=20/20, pop_ctrl=0/20 (0.2 ms)"
+  },
+  {
+    "script": "challenges/c48_x25519_small_order.py",
+    "output": "[PASS] C48 X25519 Small-Order Torsion: 3/3 low-order points rejected (RFC 7748), valid_dh=PASS (13.1 ms)"
   }
 ]

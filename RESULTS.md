@@ -71,3 +71,7 @@ Generated automatically by `challenges/run_all.py`.
 | `challenges/c42_aes_ecb_distinguisher.py` | `[PASS] C42 AES-ECB IND-CPA Distinguisher: 50/50 distinguished, cbc_ctrl=0/50 PASS (0.8 ms)` |
 | `challenges/c43_hmac_timing.py` | `[PASS] C43 HMAC Timing Side-Channel: naive_eq ratio=7.50x, compare_digest_ctrl=0.94x PASS (71.0 ms)` |
 | `challenges/c44_shamir_feldman_vss.py` | `[PASS] C44 Shamir Secret Sharing + Feldman VSS (3-of-5): 20/20 recovered, forged_vss_rejected=20/20 (0.2 ms)` |
+| `challenges/c45_chacha20_poly1305_nonce_reuse.py` | `[PASS] C45 ChaCha20-Poly1305 Nonce-Reuse: recovered (r, s) & forged valid tag PASS, unique_nonce_ctrl=0/10 (0.7 ms)` |
+| `challenges/c46_rsa_blinding.py` | `[PASS] C46 RSA Blinding Mitigation (1024-bit): 50/50 exact unblind, unique_internal_inputs=50/50 PASS (152.9 ms)` |
+| `challenges/c47_schnorr_rogue_key.py` | `[PASS] C47 Schnorr Nonce-Reuse & Rogue-Key: reuse=20/20 recovered, rogue_forged=20/20, pop_ctrl=0/20 (0.2 ms)` |
+| `challenges/c48_x25519_small_order.py` | `[PASS] C48 X25519 Small-Order Torsion: 3/3 low-order points rejected (RFC 7748), valid_dh=PASS (13.1 ms)` |
