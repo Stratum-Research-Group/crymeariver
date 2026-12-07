@@ -755,3 +755,14 @@
 - `C464` (`c464_age_stanza_file_key_reuse_cross_file.py`): `age`-style file-key reuse chunk-0 leak vs. per-file CSPRNG keys.
 - `C465` (`c465_webauthn_signcount_rollback_clone.py`): WebAuthn `signCount` rollback clone bypass vs. monotonic counter check.
 - `C466` (`c466_ntlm_relay_missing_mic_channel_binding.py`): NTLMv2 relay without CBT vs. EPA channel-binding fix.
+
+## [8.9.0] - 2026-12-07
+### Added (Cryptanalysis Suite: Smart's Anomalous Curve, Merkle-Hellman, BDF Partial Key Exposure, Polynonce, AES MDS, Salsa20, Wiener & Pedersen — C467-C474)
+- `C467` (`c467_smart_anomalous_curve_padic_dlog.py`): Smart's p-adic Hensel-lift ECDLP attack on anomalous curves (`#E(F_p) = p`).
+- `C468` (`c468_merkle_hellman_knapsack_lll_recovery.py`): Merkle-Hellman low-density superincreasing knapsack break.
+- `C469` (`c469_rsa_boneh_glenn_partial_key_exposure_lsb.py`): RSA partial key exposure (known LSBs of `d` factor `N`).
+- `C470` (`c470_ecdsa_polynonce_quadratic_relation_recovery.py`): ECDSA affine/polynonce recurrence key recovery vs. RFC 6979.
+- `C471` (`c471_aes_impossible_differential_4round_distinguisher.py`): Reduced-round AES MDS impossible-differential distinguisher.
+- `C472` (`c472_salsa20_differential_bias_3round_distinguisher.py`): Reduced-round Salsa20/1 differential bias vs. Salsa20/20.
+- `C473` (`c473_rsa_wiener_large_e_continued_fractions.py`): Small-`d` 1024-bit RSA continued-fraction factoring vs. `e=65537`.
+- `C474` (`c474_pedersen_commitment_discrete_log_trapdoor_break.py`): Pedersen commitment known-trapdoor equivocation vs. NUMS generator.

@@ -483,3 +483,11 @@
 - **C464 (`c464_age_stanza_file_key_reuse_cross_file.py`)**: Hybrid file-encryption (`age`-style) reused `file_key`+nonce chunk-0 leak vs. per-file CSPRNG keys.
 - **C465 (`c465_webauthn_signcount_rollback_clone.py`)**: WebAuthn / Passkey `signCount` rollback clone bypass vs. strict monotonic counter enforcement.
 - **C466 (`c466_ntlm_relay_missing_mic_channel_binding.py`)**: NTLMv2 relay across TLS sessions without CBT vs. EPA TLS Channel-Binding Token verification.
+- **C467 (`c467_smart_anomalous_curve_padic_dlog.py`)**: Smart's p-adic Hensel-lift attack solving ECDLP in O(log p) on anomalous curves (`#E(F_p) = p`) vs. non-anomalous validation.
+- **C468 (`c468_merkle_hellman_knapsack_lll_recovery.py`)**: Merkle-Hellman low-density (`d < 0.941`) superincreasing knapsack inversion vs. modern lattice KEMs.
+- **C469 (`c469_rsa_boneh_glenn_partial_key_exposure_lsb.py`)**: RSA partial key exposure (known LSBs of `d` factoring `N` via Boneh-Durfee-Frankel relation).
+- **C470 (`c470_ecdsa_polynonce_quadratic_relation_recovery.py`)**: ECDSA affine/polynonce recurrence algebraic key recovery vs. RFC 6979 deterministic nonces.
+- **C471 (`c471_aes_impossible_differential_4round_distinguisher.py`)**: Reduced-round AES MDS impossible-zero differential distinguisher vs. random/full-round AES.
+- **C472 (`c472_salsa20_differential_bias_3round_distinguisher.py`)**: Reduced-round Salsa20/1 differential bias distinguisher (`200/200`) vs. full Salsa20/20 (`0/200`).
+- **C473 (`c473_rsa_wiener_large_e_continued_fractions.py`)**: Small-`d` 1024-bit RSA continued-fraction factoring (Wiener) vs. standard `e=65537`.
+- **C474 (`c474_pedersen_commitment_discrete_log_trapdoor_break.py`)**: Pedersen commitment known `log_g(h)` trapdoor equivocation vs. NUMS hash-to-group generator.
