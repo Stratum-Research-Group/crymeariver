@@ -21,8 +21,11 @@ jobs:
           pip check
       - name: Environment info
         run: make doctor
-      - name: Lint
-        run: ruff check .
+      - name: Lint & Repo Hygiene
+        run: |
+          ruff check .
+          python3 crymeariver_cli.py audit-repo
+          python3 crymeariver_cli.py check-docs
       - name: Build and run C++20 kernels, CT asm gate, sanitizers & unit tests
         run: |
           make clean && make test && make verify-ct-asm && make test-sanitizers && make check-results

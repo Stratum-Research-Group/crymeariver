@@ -6,6 +6,9 @@
 #include <cstdint>
 #include <iostream>
 #include <vector>
+#if defined(__AVX2__)
+#include <immintrin.h>
+#endif
 
 template <size_t K>
 struct BigInt {
@@ -591,6 +594,157 @@ double c_dudect_memcmp_t(uint32_t samples) {
             sink ^= ct_memcmp_noinline(ref.data(), mismatch_last.data(), 64);
             auto a1 = std::chrono::steady_clock::now();
             sink ^= ct_memcmp_noinline(ref.data(), mismatch_first.data(), 64);
+            auto a2 = std::chrono::steady_clock::now();
+            t_b.push_back(static_cast<double>(std::chrono::duration_cast<std::chrono::nanoseconds>(a1 - a0).count()));
+            t_a.push_back(static_cast<double>(std::chrono::duration_cast<std::chrono::nanoseconds>(a2 - a1).count()));
+        }
+    }
+    (void)sink;
+    auto trimmed = [](std::vector<double>& v, double& mean, double& var, size_t& n) {
+        std::sort(v.begin(), v.end());
+        size_t cut = v.size() / 20;
+        size_t lo = cut, hi = v.size() - cut;
+        n = hi - lo;
+        double sum = 0.0;
+        for (size_t i = lo; i < hi; ++i) sum += v[i];
+        mean = sum / static_cast<double>(n);
+        double sq = 0.0;
+        for (size_t i = lo; i < hi; ++i) { double d = v[i] - mean; sq += d * d; }
+        var = (n > 1) ? (sq / static_cast<double>(n - 1)) : 0.0;
+    };
+    double m0 = 0.0, v0 = 0.0, m1 = 0.0, v1 = 0.0;
+    size_t n0 = 0, n1 = 0;
+    trimmed(t_a, m0, v0, n0);
+    trimmed(t_b, m1, v1, n1);
+    double denom = std::sqrt((v0 / static_cast<double>(n0)) + (v1 / static_cast<double>(n1)));
+    return (denom > 0.0) ? ((m0 - m1) / denom) : 0.0;
+}
+
+__attribute__((noinline))
+uint8_t c_ct_sbox_lookup_simd(const uint8_t table[256], uint8_t idx) {
+#if defined(__AVX2__)
+    __m256i target = _mm256_set1_epi8(static_cast<char>(idx));
+    __m256i acc = _mm256_setzero_si256();
+    alignas(32) static const uint8_t ramp[32] = {
+        0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,
+        16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31
+    };
+    __m256i base = _mm256_load_si256(reinterpret_cast<const __m256i*>(ramp));
+    for (int offset = 0; offset < 256; offset += 32) {
+        __m256i indices = _mm256_add_epi8(base, _mm256_set1_epi8(static_cast<char>(offset)));
+        __m256i eq = _mm256_cmpeq_epi8(indices, target);
+        __m256i vals = _mm256_loadu_si256(reinterpret_cast<const __m256i*>(table + offset));
+        acc = _mm256_or_si256(acc, _mm256_and_si256(eq, vals));
+    }
+    alignas(32) uint8_t lanes[32];
+    _mm256_store_si256(reinterpret_cast<__m256i*>(lanes), acc);
+    uint8_t out = 0;
+    for (int i = 0; i < 32; ++i) out |= lanes[i];
+    return out;
+#else
+    uint8_t out = 0;
+    for (int i = 0; i < 256; ++i) {
+        uint8_t diff = static_cast<uint8_t>(i ^ idx);
+        uint8_t is_zero = static_cast<uint8_t>(1U ^ ((diff | static_cast<uint8_t>(-diff)) >> 7));
+        uint8_t mask = static_cast<uint8_t>(-is_zero);
+        out |= static_cast<uint8_t>(table[i] & mask);
+    }
+    return out;
+#endif
+}
+
+double c_dudect_sbox_t(uint32_t samples) {
+    if (samples < 64) samples = 64;
+    alignas(32) uint8_t table[256];
+    for (int i = 0; i < 256; ++i) table[i] = static_cast<uint8_t>((i * 131 + 17) & 0xFF);
+    volatile uint8_t idx0 = 0;
+    volatile uint8_t idx1 = 255;
+    volatile uint8_t sink = 0;
+    for (uint32_t i = 0; i < 64; ++i) {
+        sink ^= c_ct_sbox_lookup_simd(table, idx0);
+        sink ^= c_ct_sbox_lookup_simd(table, idx1);
+    }
+    std::vector<double> t_a, t_b;
+    t_a.reserve(samples);
+    t_b.reserve(samples);
+    for (uint32_t i = 0; i < samples; ++i) {
+        if ((i & 1U) == 0U) {
+            auto a0 = std::chrono::steady_clock::now();
+            sink ^= c_ct_sbox_lookup_simd(table, idx0);
+            auto a1 = std::chrono::steady_clock::now();
+            sink ^= c_ct_sbox_lookup_simd(table, idx1);
+            auto a2 = std::chrono::steady_clock::now();
+            t_a.push_back(static_cast<double>(std::chrono::duration_cast<std::chrono::nanoseconds>(a1 - a0).count()));
+            t_b.push_back(static_cast<double>(std::chrono::duration_cast<std::chrono::nanoseconds>(a2 - a1).count()));
+        } else {
+            auto a0 = std::chrono::steady_clock::now();
+            sink ^= c_ct_sbox_lookup_simd(table, idx1);
+            auto a1 = std::chrono::steady_clock::now();
+            sink ^= c_ct_sbox_lookup_simd(table, idx0);
+            auto a2 = std::chrono::steady_clock::now();
+            t_b.push_back(static_cast<double>(std::chrono::duration_cast<std::chrono::nanoseconds>(a1 - a0).count()));
+            t_a.push_back(static_cast<double>(std::chrono::duration_cast<std::chrono::nanoseconds>(a2 - a1).count()));
+        }
+    }
+    (void)sink;
+    auto trimmed = [](std::vector<double>& v, double& mean, double& var, size_t& n) {
+        std::sort(v.begin(), v.end());
+        size_t cut = v.size() / 20;
+        size_t lo = cut, hi = v.size() - cut;
+        n = hi - lo;
+        double sum = 0.0;
+        for (size_t i = lo; i < hi; ++i) sum += v[i];
+        mean = sum / static_cast<double>(n);
+        double sq = 0.0;
+        for (size_t i = lo; i < hi; ++i) { double d = v[i] - mean; sq += d * d; }
+        var = (n > 1) ? (sq / static_cast<double>(n - 1)) : 0.0;
+    };
+    double m0 = 0.0, v0 = 0.0, m1 = 0.0, v1 = 0.0;
+    size_t n0 = 0, n1 = 0;
+    trimmed(t_a, m0, v0, n0);
+    trimmed(t_b, m1, v1, n1);
+    double denom = std::sqrt((v0 / static_cast<double>(n0)) + (v1 / static_cast<double>(n1)));
+    return (denom > 0.0) ? ((m0 - m1) / denom) : 0.0;
+}
+
+__attribute__((noinline))
+static uint64_t pow_mod896_ct_noinline(const BigInt<14>& base, const BigInt<14>& exp,
+                                       const BigInt<14>& one, const BigInt<14>& mod) {
+    return pow_mod_ct<14>(base, exp, one, mod, 1ULL).d[0];
+}
+
+double c_dudect_pow_mod896_t(uint32_t samples) {
+    if (samples < 32) samples = 32;
+    BigInt<14> one{}, base{}, exp_lo{}, exp_hi{}, mod{};
+    one.d[0] = 1ULL;
+    base.d[0] = 0x123456789ABCDEF1ULL;
+    mod.d[0] = 0xFFFFFFFFFFFFFFC5ULL;
+    mod.d[13] = 1ULL << 63;
+    exp_lo.d[0] = 1ULL;
+    exp_lo.d[13] = 1ULL << 63;
+    for (size_t i = 0; i < 14; ++i) exp_hi.d[i] = 0xFFFFFFFFFFFFFFFFULL;
+    volatile uint64_t sink = 0;
+    for (uint32_t i = 0; i < 8; ++i) {
+        sink ^= pow_mod896_ct_noinline(base, exp_lo, one, mod);
+        sink ^= pow_mod896_ct_noinline(base, exp_hi, one, mod);
+    }
+    std::vector<double> t_a, t_b;
+    t_a.reserve(samples);
+    t_b.reserve(samples);
+    for (uint32_t i = 0; i < samples; ++i) {
+        if ((i & 1U) == 0U) {
+            auto a0 = std::chrono::steady_clock::now();
+            sink ^= pow_mod896_ct_noinline(base, exp_lo, one, mod);
+            auto a1 = std::chrono::steady_clock::now();
+            sink ^= pow_mod896_ct_noinline(base, exp_hi, one, mod);
+            auto a2 = std::chrono::steady_clock::now();
+            t_a.push_back(static_cast<double>(std::chrono::duration_cast<std::chrono::nanoseconds>(a1 - a0).count()));
+            t_b.push_back(static_cast<double>(std::chrono::duration_cast<std::chrono::nanoseconds>(a2 - a1).count()));
+        } else {
+            auto a0 = std::chrono::steady_clock::now();
+            sink ^= pow_mod896_ct_noinline(base, exp_hi, one, mod);
+            auto a1 = std::chrono::steady_clock::now();
+            sink ^= pow_mod896_ct_noinline(base, exp_lo, one, mod);
             auto a2 = std::chrono::steady_clock::now();
             t_b.push_back(static_cast<double>(std::chrono::duration_cast<std::chrono::nanoseconds>(a1 - a0).count()));
             t_a.push_back(static_cast<double>(std::chrono::duration_cast<std::chrono::nanoseconds>(a2 - a1).count()));

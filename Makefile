@@ -3,7 +3,7 @@ CXXFLAGS = -O3 -march=native -std=c++20 -fopenmp -Wall -Wextra
 SO_CXXFLAGS = -O3 -march=x86-64-v2 -std=c++20 -fopenmp -Wall -Wextra
 NVCC ?= $(shell command -v nvcc || echo /usr/local/cuda/bin/nvcc)
 
-.PHONY: all cuda test full bench-gpu lint ci-local check-results verify-ct-asm test-sanitizers doctor clean
+.PHONY: all cuda test test-cuda full bench-gpu lint typecheck ci-local check-results verify-ct-asm test-sanitizers doctor clean
 
 all: crypto_kernels libcrypto_kernels.so
 
@@ -30,6 +30,12 @@ bench-gpu: cuda
 	./batch_modexp
 	./c29_cayley_tensor_qubit
 	python3 challenges/c29_cayley_tensor_qubit.py
+
+test-cuda: cuda all
+	./batch_modexp
+	./c29_cayley_tensor_qubit
+	python3 challenges/c29_cayley_tensor_qubit.py
+	@echo "CUDA PARITY & THROUGHPUT GATE PASS"
 
 lint:
 	ruff check .

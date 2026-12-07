@@ -133,6 +133,56 @@ def _sync_docs() -> int:
     return 0
 
 
+def _audit_repo() -> int:
+    """Scan tracked files for accidental secret tokens or live private keys outside fixtures."""
+    tracked = subprocess.check_output(["git", "ls-files"], cwd=ROOT, text=True).splitlines()
+    patterns = [
+        ("aws_key", re.compile(r"AKIA[0-9A-Z]{16}")),
+        ("github_pat", re.compile(r"gh[pousr]_[A-Za-z0-9_]{36,}")),
+        ("openai_key", re.compile(r"sk-[A-Za-z0-9]{32,}")),
+        ("pem_private_key", re.compile(r"-----BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY-----")),
+    ]
+    findings = []
+    for rel in tracked:
+        if rel.startswith("tests/fixtures/"):
+            continue
+        p = ROOT / rel
+        if not p.is_file() or p.suffix.lower() in {".png", ".jpg", ".jpeg", ".h5", ".so", ".zip", ".pdf"}:
+            continue
+        try:
+            txt = p.read_text(encoding="utf-8", errors="ignore")
+        except Exception:
+            continue
+        for name, rx in patterns:
+            if rx.search(txt):
+                findings.append((rel, name))
+    if findings:
+        print(f"AUDIT-REPO FAIL: {len(findings)} potential secret(s) found:", file=sys.stderr)
+        for rel, name in findings:
+            print(f"  {rel}: {name}", file=sys.stderr)
+        return 1
+    print(f"AUDIT-REPO PASS: {len(tracked)} tracked files scanned, 0 secret/PEM leaks found.")
+    return 0
+
+
+def _check_docs() -> int:
+    """Cross-check registry challenge IDs against CHALLENGE_WEAKNESSES.md + README.md."""
+    from challenges.registry import discover_challenges
+
+    entries = discover_challenges(ROOT / "challenges")
+    txt = ""
+    for doc_name in ("CHALLENGE_WEAKNESSES.md", "README.md"):
+        p = ROOT / doc_name
+        if p.exists():
+            txt += "\n" + p.read_text(encoding="utf-8")
+    missing = [e.id for e in entries if re.search(rf"\b{re.escape(e.id)}\b", txt) is None]
+    if missing:
+        print(f"CHECK-DOCS WARN: {len(missing)} challenge IDs not referenced in docs: {missing[:15]}")
+        return 1
+    print(f"CHECK-DOCS PASS: all {len(entries)} challenge IDs referenced in README.md / CHALLENGE_WEAKNESSES.md.")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         prog="crymeariver",
@@ -156,6 +206,8 @@ def main(argv: list[str] | None = None) -> int:
     p_diff.add_argument("--slowdown", type=float, default=2.0, help="Slowdown factor threshold (default: 2.0)")
 
     sub.add_parser("sync-docs", help="Print registry category summary for README/docs")
+    sub.add_parser("audit-repo", help="Scan tracked files for accidental secrets/private keys")
+    sub.add_parser("check-docs", help="Verify all registry challenge IDs appear in CHALLENGE_WEAKNESSES.md")
     sub.add_parser("verify-ct-asm", help="Verify scalar c_ct_* symbols in libcrypto_kernels.so are branchless (0 jcc)")
     sub.add_parser("doctor", help="Check Python, C++, SageMath, and CUDA toolchain availability")
     sub.add_parser("bench-kernels", help="Build and run C++20 constant-time + dudect kernels")
@@ -184,6 +236,12 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.command == "sync-docs":
         return _sync_docs()
+
+    if args.command == "audit-repo":
+        return _audit_repo()
+
+    if args.command == "check-docs":
+        return _check_docs()
 
     if args.command == "verify-ct-asm":
         return _verify_ct_asm()

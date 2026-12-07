@@ -4,6 +4,9 @@
 from __future__ import annotations
 
 import argparse
+import contextlib
+import importlib.util
+import io
 import json
 import os
 import re
@@ -11,9 +14,10 @@ import shutil
 import subprocess
 import sys
 import time
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
+from xml.etree import ElementTree as ET
 
 ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
@@ -23,6 +27,96 @@ from challenges.registry import ChallengeEntry, as_runner_tuples, discover_chall
 
 # Backward-compatible export for tests/tools that inspect run_all.CHALLENGES
 CHALLENGES = as_runner_tuples(ROOT / "challenges")
+
+
+def _run_in_process_worker(args_tuple: tuple[str, str, bool, int | None]):
+    """Run a Python challenge inside a persistent worker process (no interpreter startup overhead)."""
+    script_rel, entry_id, fast_flag, seed = args_tuple
+    if seed is not None:
+        os.environ["CRYMEARIVER_SEED"] = str(seed)
+    t0 = time.perf_counter()
+    buf = io.StringIO()
+    old_argv = sys.argv[:]
+    try:
+        sys.argv = [script_rel] + (["--fast"] if fast_flag else [])
+        mod_path = ROOT / script_rel
+        spec = importlib.util.spec_from_file_location(f"_cry_worker_{entry_id}", mod_path)
+        if spec is None or spec.loader is None:
+            raise RuntimeError(f"Cannot load {script_rel}")
+        mod = importlib.util.module_from_spec(spec)
+        with contextlib.redirect_stdout(buf):
+            spec.loader.exec_module(mod)
+            if hasattr(mod, "main") and callable(mod.main):
+                mod.main()
+        elapsed = round(time.perf_counter() - t0, 4)
+        lines = buf.getvalue().strip().splitlines() or [f"{entry_id}: OK"]
+        return ("OK", 0, elapsed, lines)
+    except BaseException as exc:
+        elapsed = round(time.perf_counter() - t0, 4)
+        msg = f"{type(exc).__name__}: {exc}" if str(exc) else type(exc).__name__
+        return ("FAIL", 1, elapsed, [msg])
+    finally:
+        sys.argv = old_argv
+
+
+def _write_junit(path: Path, rows: list[tuple[ChallengeEntry, str, int, float, str]], wall_s: float) -> None:
+    by_script: dict[str, tuple[ChallengeEntry, str, int, float, list[str]]] = {}
+    for entry, status, rc, el, line in rows:
+        if entry.script not in by_script:
+            by_script[entry.script] = (entry, status, rc, el, [line])
+        else:
+            by_script[entry.script][4].append(line)
+    fails = sum(1 for _, st, _, _, _ in by_script.values() if st == "FAIL")
+    skips = sum(1 for _, st, _, _, _ in by_script.values() if st == "SKIP")
+    suite = ET.Element(
+        "testsuite",
+        name="crymeariver",
+        tests=str(len(by_script)),
+        failures=str(fails),
+        skipped=str(skips),
+        time=f"{wall_s:.3f}",
+    )
+    for entry, status, _rc, el, lines in by_script.values():
+        tc = ET.SubElement(suite, "testcase", classname=entry.category, name=entry.id, time=f"{el:.4f}")
+        if status == "FAIL":
+            f = ET.SubElement(tc, "failure", message=lines[0])
+            f.text = "\n".join(lines)
+        elif status == "SKIP":
+            ET.SubElement(tc, "skipped", message=lines[0])
+    path.parent.mkdir(parents=True, exist_ok=True)
+    ET.ElementTree(suite).write(path, encoding="utf-8", xml_declaration=True)
+
+
+def _write_sarif(path: Path, rows: list[tuple[ChallengeEntry, str, int, float, str]]) -> None:
+    results = []
+    for entry, status, _rc, _el, line in rows:
+        if status != "FAIL":
+            continue
+        results.append(
+            {
+                "ruleId": entry.id,
+                "level": "error",
+                "message": {"text": line},
+                "locations": [{"physicalLocation": {"artifactLocation": {"uri": entry.script}}}],
+            }
+        )
+    sarif = {
+        "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+        "version": "2.1.0",
+        "runs": [
+            {
+                "tool": {
+                    "driver": {
+                        "name": "crymeariver",
+                        "informationUri": "https://github.com/Stratum-Research-Group/crymeariver",
+                    }
+                },
+                "results": results,
+            }
+        ],
+    }
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(sarif, indent=2) + "\n", encoding="utf-8")
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -44,6 +138,9 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--category", default=None, help="Filter by challenge category (e.g. rsa_factoring, ecc_dlog, pqc_lattice).")
     parser.add_argument("--seed", type=int, default=None, help="Propagate deterministic CRYMEARIVER_SEED to all challenge subprocesses.")
     parser.add_argument("--timeout", type=int, default=60, help="Per-challenge subprocess timeout in seconds (default: 60).")
+    parser.add_argument("--in-process", action="store_true", help="Run Python challenges in persistent worker processes (faster startup).")
+    parser.add_argument("--junit", default=None, help="Write JUnit XML report to the given path.")
+    parser.add_argument("--sarif", default=None, help="Write SARIF 2.1.0 report to the given path.")
     parser.add_argument("--fail-fast", action="store_true", help="Stop printing/recording after first failure (still exits non-zero).")
     parser.add_argument("--no-write", action="store_true", help="Do not overwrite RESULTS.md or RESULTS.json (auto-enabled when filtering).")
     return parser
@@ -131,11 +228,36 @@ def main(argv: list[str] | None = None) -> int:
             print(rec[4])
 
     workers = max(1, args.jobs)
-    with ThreadPoolExecutor(max_workers=workers) as pool:
-        for entry, (out_rows, is_fail, is_skip) in zip(parallel_entries, pool.map(run_one, parallel_entries)):
-            _record(entry.script, out_rows, is_fail, is_skip)
-            if args.fail_fast and failed:
-                break
+    if args.in_process:
+        py_parallel = [e for e in parallel_entries if e.runner == "python3" and not (args.fast and e.skip_in_fast)]
+        other_parallel = [e for e in parallel_entries if e not in py_parallel]
+        if py_parallel:
+            tasks = [(e.script, e.id, args.fast and e.supports_fast_flag, args.seed) for e in py_parallel]
+            with ProcessPoolExecutor(max_workers=workers) as ppool:
+                for entry, (st, rc, el, lines) in zip(py_parallel, ppool.map(_run_in_process_worker, tasks)):
+                    if st == "FAIL":
+                        _record(entry.script, [(entry, "FAIL", rc, el, f"[FAIL] {lines[0]}")], True, False)
+                    else:
+                        had_skip = any("skipped" in ln.lower() for ln in lines)
+                        out_rows = [
+                            (entry, "SKIP" if "skipped" in ln.lower() else "OK", 0, el, f"[{'SKIP' if 'skipped' in ln.lower() else 'OK'}] {ln}")
+                            for ln in lines
+                        ]
+                        _record(entry.script, out_rows, False, had_skip)
+                    if args.fail_fast and failed:
+                        break
+        if other_parallel and not (args.fail_fast and failed):
+            with ThreadPoolExecutor(max_workers=workers) as pool:
+                for entry, (out_rows, is_fail, is_skip) in zip(other_parallel, pool.map(run_one, other_parallel)):
+                    _record(entry.script, out_rows, is_fail, is_skip)
+                    if args.fail_fast and failed:
+                        break
+    else:
+        with ThreadPoolExecutor(max_workers=workers) as pool:
+            for entry, (out_rows, is_fail, is_skip) in zip(parallel_entries, pool.map(run_one, parallel_entries)):
+                _record(entry.script, out_rows, is_fail, is_skip)
+                if args.fail_fast and failed:
+                    break
 
     if not (args.fail_fast and failed):
         for entry in timing_entries:
@@ -215,6 +337,14 @@ def main(argv: list[str] | None = None) -> int:
     if args.json and should_write:
         _write_json(rows)
         print("Wrote RESULTS.json")
+
+    if args.junit:
+        _write_junit(Path(args.junit), rows, wall_elapsed)
+        print(f"Wrote JUnit XML: {args.junit}")
+
+    if args.sarif:
+        _write_sarif(Path(args.sarif), rows)
+        print(f"Wrote SARIF 2.1.0: {args.sarif}")
 
     if failed or (args.strict and skipped_any):
         return 1

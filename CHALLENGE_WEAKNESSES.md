@@ -244,3 +244,8 @@
 - **`C244` (PBKDF2 `iter=1` PIN Crack):** Single-iteration PBKDF2 allows instant offline brute force on low-entropy PINs; use high work factors (Argon2id / scrypt).
 - **`C245` (Polybius Square Encoding):** Deterministic 2-digit grid coordinates are trivially inverted without a key; use keyed modern encryption.
 - **`C246` (Flat-Concatenation Hash Ambiguity):** `SHA-256(a || b)` collides across shifted boundaries; always length-prefix or domain-separate variable-length fields.
+
+- **C247 (`c247_mlkem_fo_implicit_rejection.py`)**: ML-KEM Fujisaki-Okamoto explicit-rejection CCA oracle vs. implicit pseudorandom fallback (`20/20` vs `0/20`).
+- **C248 (`c248_ed25519ph_domain_confusion.py`)**: Pure Ed25519 vs. Ed25519ph cross-mode forgery without RFC 8032 `dom2` domain separation (`20/20` vs `0/20`).
+- **C249 (`c249_aead_invisible_salamander_commitment.py`)**: Multi-key polynomial MAC collision vs. committing HMAC-SHA256 AEAD tag binding (`20/20` vs `0/20`).
+- **C250 (`c250_quarter_millennium_milestone_gate.py`)**: Quarter-Millennium Milestone integrity gate (`>= 250` challenges, registry, version sync, `RESULTS.json` 0 FAIL).

@@ -284,6 +284,12 @@ _lib.c_dudect_pow_mod64_t.argtypes = [ctypes.c_uint32]
 _lib.c_dudect_pow_mod64_t.restype = ctypes.c_double
 _lib.c_dudect_memcmp_t.argtypes = [ctypes.c_uint32]
 _lib.c_dudect_memcmp_t.restype = ctypes.c_double
+_lib.c_dudect_sbox_t.argtypes = [ctypes.c_uint32]
+_lib.c_dudect_sbox_t.restype = ctypes.c_double
+_lib.c_dudect_pow_mod896_t.argtypes = [ctypes.c_uint32]
+_lib.c_dudect_pow_mod896_t.restype = ctypes.c_double
+_lib.c_ct_sbox_lookup_simd.argtypes = [ctypes.c_char_p, ctypes.c_uint8]
+_lib.c_ct_sbox_lookup_simd.restype = ctypes.c_uint8
 
 
 def dudect_pow_mod64_t(samples: int = 1000) -> float:
@@ -292,6 +298,19 @@ def dudect_pow_mod64_t(samples: int = 1000) -> float:
 
 def dudect_memcmp_t(samples: int = 1000) -> float:
     return float(_lib.c_dudect_memcmp_t(samples))
+
+
+def dudect_sbox_t(samples: int = 1000) -> float:
+    return float(_lib.c_dudect_sbox_t(samples))
+
+
+def dudect_pow_mod896_t(samples: int = 64) -> float:
+    return float(_lib.c_dudect_pow_mod896_t(samples))
+
+
+def ct_sbox_lookup_simd(table: bytes, idx: int) -> int:
+    assert len(table) == 256
+    return int(_lib.c_ct_sbox_lookup_simd(table, idx & 0xFF))
 
 
 if __name__ == "__main__":
