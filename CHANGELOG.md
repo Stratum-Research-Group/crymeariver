@@ -392,3 +392,14 @@
 - `C224` Identical-round-key Feistel slide-attack distinguisher (`20/20`) vs distinct-round-key control (`0/20`)
 - `C225` AES-CTR 8-bit counter wraparound keystream reuse (`10/10`) vs 128-bit AES-CTR control (`0/10`)
 - Regenerated `RESULTS.md` & `RESULTS.json` verbatim via `run_all.py --fast --json --summary` (246 rows, 0 FAIL)
+
+## [5.5.0] - 2026-12-07
+### Added (Active Cryptanalytic Attacks — `C226`–`C232`)
+- `C226` Generalized Fermat factoring on small-ratio primes ($p \approx 3q$, `10/10`) vs random-ratio control (`0/10`)
+- `C227` AES-GCM zero GHASH subkey ($H = 0$) universal tag forgery (`20/20`) vs standard AES-GCM control (`0/20`)
+- `C228` ECDSA raw-message truncation confusion forgery (`20/20`) vs SHA-256 ECDSA control (`0/20`)
+- `C229` Shamir $(3, 5)$ secret sharing threshold boundary (`20/20` at $t$ shares) vs `0/20` at $t-1$ shares
+- `C230` Reduced-round (1-round) Speck32/64 differential distinguisher (`20/20`) vs full 22-round Speck32/64 (`0/20`)
+- `C231` CRC-16/CCITT linearity forgery via GF(2) payload patching (`20/20`) vs SHA-256 control (`0/20`)
+- `C232` Atbash fixed-involution cipher automated recovery (`20/20`) vs ChaCha20 control (`0/20`)
+- Regenerated `RESULTS.md` & `RESULTS.json` verbatim via `run_all.py --fast --json --summary` (253 rows, 0 FAIL)

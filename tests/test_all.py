@@ -738,3 +738,27 @@ def test_c219_to_c225_smoke():
     assert r224["slid_hits"] == 20 and r224["distinct_ctrl"] == 0
     r225 = c225.main()
     assert r225["wrapped_recovered"] == 10 and r225["ctr128_ctrl"] == 0
+
+
+def test_c226_to_c232_smoke():
+    import challenges.c226_rsa_fermat_imbalanced_shift as c226
+    import challenges.c227_aes_gcm_zero_ghash_key_forgery as c227
+    import challenges.c228_ecdsa_hash_truncation_confusion as c228
+    import challenges.c229_shamir_threshold_boundary as c229
+    import challenges.c230_speck_reduced_round_diff as c230
+    import challenges.c231_crc16_linearity_patch as c231
+    import challenges.c232_atbash_involution_break as c232
+    r226 = c226.main()
+    assert r226["factored"] == 10 and r226["random_ctrl"] == 0
+    r227 = c227.main()
+    assert r227["forged"] == 20 and r227["gcm_ctrl"] == 0
+    r228 = c228.main()
+    assert r228["forged"] == 20 and r228["sha256_ctrl"] == 0
+    r229 = c229.main()
+    assert r229["t_recovered"] == 20 and r229["tm1_ctrl"] == 0
+    r230 = c230.main()
+    assert r230["distinguished"] == 20 and r230["full22_ctrl"] == 0
+    r231 = c231.main()
+    assert r231["forged"] == 20 and r231["sha256_ctrl"] == 0
+    r232 = c232.main()
+    assert r232["recovered"] == 20 and r232["chacha_ctrl"] == 0

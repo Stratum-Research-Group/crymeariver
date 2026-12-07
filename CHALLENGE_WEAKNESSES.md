@@ -223,3 +223,10 @@
 - **`C223` (HMAC Prefix-Length Oracle Forgery):** Early-exit tag comparison leaks mismatch index and reduces forgery from $2^{64}$ to $8 \times 256$; always use `hmac.compare_digest`.
 - **`C224` (Feistel Slide-Attack Distinguisher):** Identical round keys without round constants satisfy $E(F(P)) = F(E(P))$ for any round count; use distinct round subkeys.
 - **`C225` (AES-CTR Counter Wraparound):** Narrow CTR counters wrap and repeat keystream; use full 64/128-bit counters and rotate keys well before wraparound.
+- **`C226` (Generalized Fermat $p \approx k q$):** Primes near a small integer ratio $k$ are factored rapidly via Fermat on $k N$; generate independent random primes.
+- **`C227` (AES-GCM Zero GHASH Key $H = 0$):** Uninitialized $H = 0$ collapses GHASH to 0, making tags independent of ciphertext; derive $H = E_K(0^{128})$.
+- **`C228` (ECDSA Raw-Message Truncation):** Signing raw 32-byte prefixes without hashing allows arbitrary suffix extension; always hash full messages with SHA-256.
+- **`C229` (Shamir Threshold Boundary):** Any $t$ shares reconstruct $f(0)$ via Lagrange interpolation, while $t-1$ shares leak zero information.
+- **`C230` (Reduced-Round Speck32/64 Differential):** 1-round Speck32/64 propagates `(0x0040, 0x0000)` to `(0x8000, 0x8000)` with probability 1; use full 22 rounds or AES-GCM.
+- **`C231` (CRC-16/CCITT Linearity Patching):** GF(2) linearity lets an attacker append a 2-byte patch to preserve CRC-16 across edits; use HMAC-SHA256.
+- **`C232` (Atbash Fixed Involution):** Keyless involutions decrypt themselves immediately ($E(E(P)) = P$); use keyed modern AEAD ciphers.

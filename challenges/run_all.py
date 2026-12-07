@@ -232,6 +232,13 @@ CHALLENGES = [
     ("python3", "challenges/c223_hmac_prefix_oracle_forgery.py"),
     ("python3", "challenges/c224_feistel_slide_attack_distinguisher.py"),
     ("python3", "challenges/c225_aes_ctr_counter_wrap_reuse.py"),
+    ("python3", "challenges/c226_rsa_fermat_imbalanced_shift.py"),
+    ("python3", "challenges/c227_aes_gcm_zero_ghash_key_forgery.py"),
+    ("python3", "challenges/c228_ecdsa_hash_truncation_confusion.py"),
+    ("python3", "challenges/c229_shamir_threshold_boundary.py"),
+    ("python3", "challenges/c230_speck_reduced_round_diff.py"),
+    ("python3", "challenges/c231_crc16_linearity_patch.py"),
+    ("python3", "challenges/c232_atbash_involution_break.py"),
 ]
 
 
