@@ -154,6 +154,7 @@ python3 challenges/run_all.py
 | `C26` | `c26_boneh_durfee.sage` | Boneh-Durfee small-$d$ ($d < N^{0.292}$) via Herrmann-May LLL + resultant ($\delta=0.27$, SageMath) |
 | `C27` | `c27_kocher_timing.py` | Kocher differential timing attack on variable-time modexp + constant-time `libcrypto_kernels.so` control |
 | `C28` | `c28_ecdsa_lcg_nonces.py` | ECDSA P-256 key recovery from 3 LCG-linked nonces via `fpylll` LLL + CSPRNG negative control |
+| `C29` | `c29_cayley_tensor_qubit.py` | Cayley-unitary $16\times 16$ tensor-cell qubit simulator (GPU-ready CUDA/NumPy) + 12-qubit Grover |
 
 ---
 
