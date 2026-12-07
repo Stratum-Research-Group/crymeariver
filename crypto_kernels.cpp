@@ -770,6 +770,57 @@ double c_dudect_pow_mod896_t(uint32_t samples) {
     double denom = std::sqrt((v0 / static_cast<double>(n0)) + (v1 / static_cast<double>(n1)));
     return (denom > 0.0) ? ((m0 - m1) / denom) : 0.0;
 }
+
+// Constant-time Kyber/ML-KEM (q=3329) Barrett reduction normalized to [0, 3328] (0 jcc)
+__attribute__((noinline))
+int32_t c_ct_barrett_reduce_q3329(int32_t a) {
+    constexpr int32_t Q = 3329;
+    int64_t t = (static_cast<int64_t>(a) * 20159LL + (1LL << 25)) >> 26;
+    int32_t r = a - static_cast<int32_t>(t) * Q;
+    // Branchless normalize into [0, Q-1]
+    r += Q & (r >> 31);
+    int32_t d = r - Q;
+    r = d + (Q & (d >> 31));
+    return r;
+}
+
+// Compiler-safe secure zeroization (volatile + memory barrier prevents DSE)
+__attribute__((noinline))
+void c_ct_secure_zeroize(uint8_t* buf, size_t len) {
+    volatile uint8_t* p = buf;
+    for (size_t i = 0; i < len; ++i) {
+        p[i] = 0;
+    }
+    asm volatile("" ::: "memory");
+}
+
+// Branchless 64-bit constant-time unsigned >= comparator (returns 1 if a>=b else 0, 0 jcc)
+__attribute__((noinline))
+uint64_t c_ct_ge_u64(uint64_t a, uint64_t b) {
+    uint64_t x = a ^ ((a ^ b) | ((a - b) ^ b));
+    return 1ULL - ((x >> 63) & 1ULL);
+}
+
+// Branchless 64-bit constant-time unsigned clamp(x, lo, hi) (0 jcc)
+__attribute__((noinline))
+uint64_t c_ct_clamp_u64(uint64_t x, uint64_t lo, uint64_t hi) {
+    uint64_t lt_lo = ((x ^ ((x ^ lo) | ((x - lo) ^ lo))) >> 63) & 1ULL;
+    uint64_t m_lo = 0ULL - lt_lo;
+    uint64_t y = (lo & m_lo) | (x & ~m_lo);
+    uint64_t gt_hi = ((hi ^ ((hi ^ y) | ((hi - y) ^ y))) >> 63) & 1ULL;
+    uint64_t m_hi = 0ULL - gt_hi;
+    return (hi & m_hi) | (y & ~m_hi);
+}
+
+// Branchless in-place Kyber/ML-KEM Cooley-Tukey NTT butterfly mod q=3329 (0 jcc)
+__attribute__((noinline))
+void c_ct_kyber_ntt_butterfly(int16_t* a, int16_t* b, int16_t zeta) {
+    int32_t av = static_cast<int32_t>(*a);
+    int32_t bv = static_cast<int32_t>(*b);
+    int32_t prod = c_ct_barrett_reduce_q3329(bv * static_cast<int32_t>(zeta));
+    *a = static_cast<int16_t>(c_ct_barrett_reduce_q3329(av + prod));
+    *b = static_cast<int16_t>(c_ct_barrett_reduce_q3329(av - prod));
+}
 }
 
 int main() {

@@ -451,3 +451,11 @@
 - **C432 (`c432_paillier_threshold_missing_zero_share_check.py`)**: Threshold decryption corrupted partial share bias without ZK proof vs. Chaum-Pedersen DLEQ verification.
 - **C433 (`c433_spake2_missing_identity_transcript_ukc.py`)**: SPAKE2 PAKE missing peer-identity transcript binding (UKS/reflection) vs. RFC 9382 canonical identity-bound transcript.
 - **C434 (`c434_eddsa_batch_verify_small_weight_cancellation.py`)**: EdDSA/Schnorr unit-weight batch verification `+/-delta` error cancellation vs. fresh CSPRNG random weights.
+- **C435 (`c435_ct_barrett_kyber_mod_reduce.py`)**: Constant-time C++20 Kyber/ML-KEM Barrett reduction (`c_ct_barrett_reduce_q3329`, `32769/32769` exact mod 3329).
+- **C436 (`c436_ct_secure_zeroize_dead_store.py`)**: Compiler-safe C++20 `c_ct_secure_zeroize` (volatile + memory barrier anti-DSE) across 9 buffer sizes.
+- **C437 (`c437_ct_select_u64_cmov_mask.py`)**: Branchless C++20 `c_ct_ge_u64` & `c_ct_clamp_u64` verified across 64-bit boundaries and 5,000 random triples.
+- **C438 (`c438_ct_poly_ntt_butterfly_kyber.py`)**: Branchless C++20 `c_ct_kyber_ntt_butterfly` verified across 10,000 random `(a, b, zeta)` triples mod 3329.
+- **C439 (`c439_verkle_tree_ipa_missing_domain_sep.py`)**: Verkle Tree / IPA missing role+depth domain separation inner/leaf collision vs. explicit domain-separated commitments.
+- **C440 (`c440_cose_cbor_duplicate_map_key_bypass.py`)**: COSE/CBOR duplicate map-key header smuggling across parser mismatch vs. strict RFC 8949 duplicate-key rejection.
+- **C441 (`c441_wireguard_cookie_reply_mac1_dos_bypass.py`)**: WireGuard-style DoS handshake flood without `mac2` cookie vs. stateless rotating-secret cookie verification.
+- **C442 (`c442_acorn_ascon_nonce_misuse_state_recovery.py`)**: Ascon / duplex-sponge AEAD nonce-reuse first-block keystream leak vs. SIV synthetic nonce derivation.

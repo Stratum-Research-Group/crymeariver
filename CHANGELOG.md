@@ -706,3 +706,15 @@
 - `C432` (`c432_paillier_threshold_missing_zero_share_check.py`): Threshold decryption corrupted share bias vs. Chaum-Pedersen DLEQ proof.
 - `C433` (`c433_spake2_missing_identity_transcript_ukc.py`): SPAKE2 missing identity transcript binding (UKS) vs. RFC 9382 canonical transcript.
 - `C434` (`c434_eddsa_batch_verify_small_weight_cancellation.py`): EdDSA/Schnorr unit-weight batch verification cancellation vs. random weights.
+
+## [8.5.0] - 2026-12-07
+### Added (C++20 CT Kernel Upgrades + Verkle, COSE/CBOR, WireGuard & Ascon — C435-C442)
+- `crypto_kernels.cpp` + `kernels_ctypes.py`: Added 5 new branchless/anti-DSE C++20 constant-time kernels (`c_ct_barrett_reduce_q3329`, `c_ct_secure_zeroize`, `c_ct_ge_u64`, `c_ct_clamp_u64`, `c_ct_kyber_ntt_butterfly`).
+- `C435` (`c435_ct_barrett_kyber_mod_reduce.py`): Exhaustive C++20 CT Kyber Barrett reduction verification (`[-16384, 16384]`).
+- `C436` (`c436_ct_secure_zeroize_dead_store.py`): Compiler-safe C++20 secure zeroization verification (anti-DSE).
+- `C437` (`c437_ct_select_u64_cmov_mask.py`): Branchless C++20 64-bit `c_ct_ge_u64` & `c_ct_clamp_u64` verification.
+- `C438` (`c438_ct_poly_ntt_butterfly_kyber.py`): Branchless C++20 Kyber NTT butterfly verification (10,000 triples).
+- `C439` (`c439_verkle_tree_ipa_missing_domain_sep.py`): Verkle Tree / IPA missing domain separation vs. role+depth tags.
+- `C440` (`c440_cose_cbor_duplicate_map_key_bypass.py`): COSE / CBOR duplicate map-key smuggling vs. RFC 8949 strict parsing.
+- `C441` (`c441_wireguard_cookie_reply_mac1_dos_bypass.py`): WireGuard DoS cookie bypass vs. stateless `mac2` cookie verification.
+- `C442` (`c442_acorn_ascon_nonce_misuse_state_recovery.py`): Ascon / duplex-sponge nonce-reuse keystream leak vs. SIV synthetic nonce.

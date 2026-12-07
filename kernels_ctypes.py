@@ -290,6 +290,16 @@ _lib.c_dudect_pow_mod896_t.argtypes = [ctypes.c_uint32]
 _lib.c_dudect_pow_mod896_t.restype = ctypes.c_double
 _lib.c_ct_sbox_lookup_simd.argtypes = [ctypes.c_char_p, ctypes.c_uint8]
 _lib.c_ct_sbox_lookup_simd.restype = ctypes.c_uint8
+_lib.c_ct_barrett_reduce_q3329.argtypes = [ctypes.c_int32]
+_lib.c_ct_barrett_reduce_q3329.restype = ctypes.c_int32
+_lib.c_ct_secure_zeroize.argtypes = [ctypes.c_void_p, ctypes.c_size_t]
+_lib.c_ct_secure_zeroize.restype = None
+_lib.c_ct_ge_u64.argtypes = [ctypes.c_uint64, ctypes.c_uint64]
+_lib.c_ct_ge_u64.restype = ctypes.c_uint64
+_lib.c_ct_clamp_u64.argtypes = [ctypes.c_uint64, ctypes.c_uint64, ctypes.c_uint64]
+_lib.c_ct_clamp_u64.restype = ctypes.c_uint64
+_lib.c_ct_kyber_ntt_butterfly.argtypes = [ctypes.POINTER(ctypes.c_int16), ctypes.POINTER(ctypes.c_int16), ctypes.c_int16]
+_lib.c_ct_kyber_ntt_butterfly.restype = None
 
 
 def dudect_pow_mod64_t(samples: int = 1000) -> float:
@@ -311,6 +321,30 @@ def dudect_pow_mod896_t(samples: int = 64) -> float:
 def ct_sbox_lookup_simd(table: bytes, idx: int) -> int:
     assert len(table) == 256
     return int(_lib.c_ct_sbox_lookup_simd(table, idx & 0xFF))
+
+
+def ct_barrett_reduce_q3329(a: int) -> int:
+    return int(_lib.c_ct_barrett_reduce_q3329(a))
+
+
+def ct_secure_zeroize(buf: bytearray) -> None:
+    arr = (ctypes.c_uint8 * len(buf)).from_buffer(buf)
+    _lib.c_ct_secure_zeroize(ctypes.byref(arr), len(buf))
+
+
+def ct_ge_u64(a: int, b: int) -> int:
+    return int(_lib.c_ct_ge_u64(a & 0xFFFFFFFFFFFFFFFF, b & 0xFFFFFFFFFFFFFFFF))
+
+
+def ct_clamp_u64(x: int, lo: int, hi: int) -> int:
+    return int(_lib.c_ct_clamp_u64(x & 0xFFFFFFFFFFFFFFFF, lo & 0xFFFFFFFFFFFFFFFF, hi & 0xFFFFFFFFFFFFFFFF))
+
+
+def ct_kyber_ntt_butterfly(a: int, b: int, zeta: int) -> tuple[int, int]:
+    ca = ctypes.c_int16(a)
+    cb = ctypes.c_int16(b)
+    _lib.c_ct_kyber_ntt_butterfly(ctypes.byref(ca), ctypes.byref(cb), ctypes.c_int16(zeta))
+    return int(ca.value), int(cb.value)
 
 
 if __name__ == "__main__":
