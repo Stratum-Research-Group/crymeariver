@@ -126,7 +126,7 @@ python3 challenges/run_all.py
 
 ---
 
-## Challenge Index (`C1`–`C168`)
+## Challenge Index (`C1`–`C175`)
 
 | ID | Script | What It Demonstrates |
 | :--- | :--- | :--- |
@@ -299,13 +299,20 @@ python3 challenges/run_all.py
 | `C166` | `c166_bsgs_dlog_32bit.py` | Baby-Step Giant-Step ($O(\sqrt{q})$) discrete-log attack (`10/10` recovered) vs large-exponent control (`0/10`) |
 | `C167` | `c167_crc32_linearity_forgery.py` | CRC32 linearity / 4-byte GF(2) patch forgery (`20/20` forged) vs SHA-256 control (`0/20`) |
 | `C168` | `c168_ecdsa_cross_user_nonce_reuse.py` | ECDSA cross-user nonce reuse attack (`20/20` Bob keys recovered) vs per-user CSPRNG control (`0/20`) |
+| `C169` | `c169_affine_cipher_kpa_break.py` | Affine cipher ($C = aP + b \bmod 256$) known-plaintext break (`20/20` recovered) vs AES-128 control (`0/20`) |
+| `C170` | `c170_aes_cfb_bitflip_forgery.py` | AES-128-CFB unauthenticated bit-flipping forgery (`20/20` forged) vs AES-GCM control (`0/20`) |
+| `C171` | `c171_aes_ofb_iv_reuse.py` | AES-128-OFB IV-reuse keystream recovery (`20/20` recovered) vs unique-IV control (`0/20`) |
+| `C172` | `c172_dixon_random_squares.py` | Dixon's random squares factoring attack (`10/10` 28-bit factored) vs prime-modulus control (`0/10`) |
+| `C173` | `c173_shamir_additive_malleability.py` | Unauthenticated Shamir secret sharing additive malleability (`20/20` shifted) vs Feldman VSS control (`0/20`) |
+| `C174` | `c174_elgamal_small_order_gen.py` | ElGamal small-order generator ($q = 256$) key recovery (`20/20` recovered) vs full-order control (`0/20`) |
+| `C175` | `c175_feistel_2round_kpa_break.py` | 2-round Feistel cipher chosen-plaintext key recovery (`20/20` recovered) vs AES-128 control (`0/20`) |
 
-### Category Index (`C1`–`C168`)
-- **RSA & Factoring:** `C1`, `C2A`, `C2B`, `C3`, `C4`, `C7`, `C8`, `C9`, `C10`, `C14`, `C19`, `C20`, `C23`, `C26`, `C33`, `C34`, `C37`, `C41`, `C46`, `C53`, `C55`, `C57`, `C62`, `C68`, `C72`, `C73`, `C74`, `C75`, `C78`, `C82`, `C85`, `C86`, `C90`, `C97`, `C111`, `C116`, `C141`, `C146`, `C152`, `C154`, `C162`
-- **ECC, ECDSA, DH, ElGamal, Schnorr & Ed25519/Ed448:** `C5`, `C6`, `C15`, `C16`, `C28`, `C32`, `C36`, `C38`, `C47`, `C48`, `C51`, `C60`, `C63`, `C69`, `C83`, `C91`, `C93`, `C97`, `C98`, `C102`, `C109`, `C115`, `C118`, `C121`, `C122`, `C134`, `C136`, `C138`, `C145`, `C157`, `C158`, `C166`, `C168`
+### Category Index (`C1`–`C175`)
+- **RSA & Factoring:** `C1`, `C2A`, `C2B`, `C3`, `C4`, `C7`, `C8`, `C9`, `C10`, `C14`, `C19`, `C20`, `C23`, `C26`, `C33`, `C34`, `C37`, `C41`, `C46`, `C53`, `C55`, `C57`, `C62`, `C68`, `C72`, `C73`, `C74`, `C75`, `C78`, `C82`, `C85`, `C86`, `C90`, `C97`, `C111`, `C116`, `C141`, `C146`, `C152`, `C154`, `C162`, `C172`
+- **ECC, ECDSA, DH, ElGamal, Schnorr & Ed25519/Ed448:** `C5`, `C6`, `C15`, `C16`, `C28`, `C32`, `C36`, `C38`, `C47`, `C48`, `C51`, `C60`, `C63`, `C69`, `C83`, `C91`, `C93`, `C97`, `C98`, `C102`, `C109`, `C115`, `C118`, `C121`, `C122`, `C134`, `C136`, `C138`, `C145`, `C157`, `C158`, `C166`, `C168`, `C174`
 - **Lattice & Post-Quantum (FIPS 203/204/205, Hash-Based & Hybrid):** `C13`, `C24`, `C30`, `C31`, `C64`, `C67`, `C99`, `C101`, `C161`
-- **Symmetric, AEAD, Hash & KDF:** `C17`, `C18`, `C21`, `C22`, `C25`, `C35`, `C39`, `C40`, `C42`, `C43`, `C45`, `C49`, `C52`, `C54`, `C58`, `C66`, `C70`, `C71`, `C79`, `C84`, `C87`, `C92`, `C94`, `C96`, `C102`, `C104`, `C105`, `C106`, `C107`, `C112`, `C113`, `C117`, `C119`, `C123`, `C124`, `C125`, `C127`, `C128`, `C129`, `C130`, `C131`, `C132`, `C135`, `C137`, `C140`, `C142`, `C143`, `C144`, `C147`, `C148`, `C149`, `C150`, `C151`, `C153`, `C155`, `C156`, `C159`, `C160`, `C163`, `C164`, `C165`, `C167`
-- **Quantum, Side-Channel, Constant-Time, PCA & Protocol/Threshold:** `C11`, `C12`, `C27`, `C29`, `C44`, `C50`, `C56`, `C59`, `C61`, `C65`, `C76`, `C77`, `C80`, `C81`, `C88`, `C89`, `C95`, `C100`, `C103`, `C108`, `C110`, `C114`, `C120`, `C126`, `C133`, `C139`
+- **Symmetric, AEAD, Hash & KDF:** `C17`, `C18`, `C21`, `C22`, `C25`, `C35`, `C39`, `C40`, `C42`, `C43`, `C45`, `C49`, `C52`, `C54`, `C58`, `C66`, `C70`, `C71`, `C79`, `C84`, `C87`, `C92`, `C94`, `C96`, `C102`, `C104`, `C105`, `C106`, `C107`, `C112`, `C113`, `C117`, `C119`, `C123`, `C124`, `C125`, `C127`, `C128`, `C129`, `C130`, `C131`, `C132`, `C135`, `C137`, `C140`, `C142`, `C143`, `C144`, `C147`, `C148`, `C149`, `C150`, `C151`, `C153`, `C155`, `C156`, `C159`, `C160`, `C163`, `C164`, `C165`, `C167`, `C169`, `C170`, `C171`, `C175`
+- **Quantum, Side-Channel, Constant-Time, PCA & Protocol/Threshold:** `C11`, `C12`, `C27`, `C29`, `C44`, `C50`, `C56`, `C59`, `C61`, `C65`, `C76`, `C77`, `C80`, `C81`, `C88`, `C89`, `C95`, `C100`, `C103`, `C108`, `C110`, `C114`, `C120`, `C126`, `C133`, `C139`, `C173`
 
 ---
 

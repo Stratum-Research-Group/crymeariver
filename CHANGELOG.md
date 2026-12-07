@@ -283,3 +283,14 @@
 - `C167` CRC32 linearity / 4-byte GF(2) patch forgery (`20/20` forged) vs SHA-256 control (`0/20`)
 - `C168` ECDSA cross-user nonce reuse attack (`20/20` Bob private keys recovered) vs per-user CSPRNG control (`0/20`)
 - Regenerated `RESULTS.md` & `RESULTS.json` verbatim via `run_all.py --fast --json --summary` (187 rows, 0 FAIL)
+
+## [4.3.0] - 2026-12-07
+### Added (Active Cryptanalytic Attacks — `C169`–`C175`)
+- `C169` Affine cipher ($C = aP + b \bmod 256$) known-plaintext break (`20/20` recovered) vs AES-128 control (`0/20`)
+- `C170` AES-128-CFB unauthenticated bit-flipping forgery (`20/20` forged) vs AES-GCM control (`0/20`)
+- `C171` AES-128-OFB IV-reuse keystream recovery (`20/20` recovered) vs unique-IV control (`0/20`)
+- `C172` Dixon's random squares factoring attack (`10/10` 28-bit semiprimes factored) vs prime-modulus control (`0/10`)
+- `C173` Unauthenticated Shamir secret sharing additive malleability (`20/20` shifted) vs Feldman VSS control (`0/20`)
+- `C174` ElGamal small-order generator ($q = 256$) key recovery (`20/20` recovered) vs full-order generator control (`0/20`)
+- `C175` 2-round Feistel cipher chosen-plaintext key recovery (`20/20` recovered) vs AES-128 control (`0/20`)
+- Regenerated `RESULTS.md` & `RESULTS.json` verbatim via `run_all.py --fast --json --summary` (194 rows, 0 FAIL)

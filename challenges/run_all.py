@@ -175,6 +175,13 @@ CHALLENGES = [
     ("python3", "challenges/c166_bsgs_dlog_32bit.py"),
     ("python3", "challenges/c167_crc32_linearity_forgery.py"),
     ("python3", "challenges/c168_ecdsa_cross_user_nonce_reuse.py"),
+    ("python3", "challenges/c169_affine_cipher_kpa_break.py"),
+    ("python3", "challenges/c170_aes_cfb_bitflip_forgery.py"),
+    ("python3", "challenges/c171_aes_ofb_iv_reuse.py"),
+    ("python3", "challenges/c172_dixon_random_squares.py"),
+    ("python3", "challenges/c173_shamir_additive_malleability.py"),
+    ("python3", "challenges/c174_elgamal_small_order_gen.py"),
+    ("python3", "challenges/c175_feistel_2round_kpa_break.py"),
 ]
 
 

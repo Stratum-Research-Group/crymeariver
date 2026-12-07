@@ -537,3 +537,27 @@ def test_c163_to_c168_smoke():
     assert r167["forged"] == 20 and r167["sha256_ctrl"] == 0
     r168 = c168.main()
     assert r168["recovered"] == 20 and r168["csprng_ctrl"] == 0
+
+
+def test_c169_to_c175_smoke():
+    import challenges.c169_affine_cipher_kpa_break as c169
+    import challenges.c170_aes_cfb_bitflip_forgery as c170
+    import challenges.c171_aes_ofb_iv_reuse as c171
+    import challenges.c172_dixon_random_squares as c172
+    import challenges.c173_shamir_additive_malleability as c173
+    import challenges.c174_elgamal_small_order_gen as c174
+    import challenges.c175_feistel_2round_kpa_break as c175
+    r169 = c169.main()
+    assert r169["affine_recovered"] == 20 and r169["aes_ctrl"] == 0
+    r170 = c170.main()
+    assert r170["cfb_forged"] == 20 and r170["gcm_ctrl"] == 0
+    r171 = c171.main()
+    assert r171["reused_recovered"] == 20 and r171["unique_ctrl"] == 0
+    r172 = c172.main()
+    assert r172["factored"] == 10 and r172["prime_ctrl"] == 0
+    r173 = c173.main()
+    assert r173["shifted_ok"] == 20 and r173["vss_bypass"] == 0
+    r174 = c174.main()
+    assert r174["recovered"] == 20 and r174["full_order_ctrl"] == 0
+    r175 = c175.main()
+    assert r175["recovered"] == 20 and r175["aes_ctrl"] == 0

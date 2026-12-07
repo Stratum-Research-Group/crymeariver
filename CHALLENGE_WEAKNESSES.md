@@ -166,3 +166,10 @@
 - **`C166` (BSGS Discrete Log):** Small-exponent discrete log is broken in $O(\sqrt{q})$ via Baby-Step Giant-Step; use 256-bit exponents.
 - **`C167` (CRC32 Linearity Forgery):** Unkeyed GF(2)-linear checksums allow trivial 4-byte patch collisions; use SHA-256/HMAC.
 - **`C168` (ECDSA Cross-User Nonce Reuse):** Reusing a nonce across two users lets one user extract the other's private key; use RFC 6979 / CSPRNG.
+- **`C169` (Affine Cipher KPA):** Byte-wise affine encryption is broken from 2 known plaintext bytes; use non-linear ciphers (AES).
+- **`C170` (AES-CFB Bit-Flipping):** Unauthenticated CFB mode allows deterministic bit-flipping in block 0; use AES-GCM.
+- **`C171` (AES-OFB IV Reuse):** Reusing an OFB IV turns it into a two-time pad (`P2 = C1 ^ C2 ^ P1`); use unique nonces + AEAD.
+- **`C172` (Dixon's Random Squares):** B-smooth congruences + GF(2) elimination factor small semiprimes (`X^2 ≡ Y^2 mod N`).
+- **`C173` (Shamir Additive Malleability):** Unauthenticated shares can be shifted by `delta` to alter the reconstructed secret; use Feldman VSS.
+- **`C174` (ElGamal Small-Order Generator):** A generator of small order `q=256` collapses private-key security to 8 bits; use safe-prime generators.
+- **`C175` (2-Round Feistel KPA):** Insufficient rounds allow closed-form recovery of both round keys from 1 plaintext; use full-round block ciphers.
