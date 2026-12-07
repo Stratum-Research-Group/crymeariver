@@ -591,3 +591,15 @@
 - Added `C352` (`c352_threshold_partial_sig_sabotage.py`): Threshold Schnorr unverified partial-signature sabotage.
 - Added `C353` (`c353_lattice_sis_small_modulus_collision.py`): Post-quantum lattice SIS collision on small modulus vs. SHA-256.
 - Added `C354` (`c354_jwt_jwk_header_injection.py`): JWT embedded `jwk` header key injection (CVE-2018-0114) vs. pinned JWKS.
+
+
+## [7.7.0] - 2026-12-07
+### TLS 1.2 EMS, LWR Rounding, ZK Root History & RFC 6125 Cryptanalysis (`C355`–`C362`)
+- Added `C355` (`c355_tls12_triple_handshake_ems.py`): TLS 1.2 triple-handshake bind vs. RFC 7627 Extended Master Secret.
+- Added `C356` (`c356_bidirectional_aead_nonce_clash.py`): Bidirectional AEAD shared-key counter nonce clash vs. directional HKDF.
+- Added `C357` (`c357_rsa_d_to_pq_miller_rabin.py`): RSA factoring `(N, e, d) -> (p, q)` via Miller-Rabin square-root extraction.
+- Added `C358` (`c358_zk_pool_unvalidated_root.py`): ZK privacy-pool unvalidated Merkle-root forgery vs. root history check.
+- Added `C359` (`c359_lwr_rounding_noise_recovery.py`): Learning With Rounding (LWR / Saber) insufficient rounding-noise recovery.
+- Added `C360` (`c360_ecdsa_public_only_nonce.py`): ECDSA public-input-only nonce (`k = H(msg)`) key recovery vs. RFC 6979.
+- Added `C361` (`c361_aead_aad_omission_replay.py`): AEAD unauthenticated AAD omission cross-tenant replay vs. AAD binding.
+- Added `C362` (`c362_tls_wildcard_rfc6125.py`): TLS hostname wildcard verification bypass vs. RFC 6125 single-label check.

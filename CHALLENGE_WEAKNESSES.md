@@ -366,3 +366,12 @@
 - **C352 (`c352_threshold_partial_sig_sabotage.py`)**: Threshold Schnorr unverified partial-signature sabotage vs. per-share verification (`20/20` vs `0/20`).
 - **C353 (`c353_lattice_sis_small_modulus_collision.py`)**: Post-quantum lattice SIS collision on small modulus (`q = 257`) vs. SHA-256 (`5/5` vs `0/5`).
 - **C354 (`c354_jwt_jwk_header_injection.py`)**: JWT embedded `jwk` header self-signed key injection (CVE-2018-0114) vs. pinned server-side JWKS (`20/20` vs `0/20`).
+
+- **C355 (`c355_tls12_triple_handshake_ems.py`)**: TLS 1.2 triple-handshake session-resumption bind vs. RFC 7627 Extended Master Secret (`20/20` vs `0/20`).
+- **C356 (`c356_bidirectional_aead_nonce_clash.py`)**: Bidirectional AEAD shared-key counter nonce clash vs. directional HKDF keys (`20/20` vs `0/20`).
+- **C357 (`c357_rsa_d_to_pq_miller_rabin.py`)**: RSA factoring `(N, e, d) -> (p, q)` via Miller-Rabin square-root extraction vs. public-only (`10/10` vs `0/10`).
+- **C358 (`c358_zk_pool_unvalidated_root.py`)**: ZK privacy-pool unvalidated Merkle-root forgery vs. on-chain root history ring-buffer (`20/20` vs `0/20`).
+- **C359 (`c359_lwr_rounding_noise_recovery.py`)**: Learning With Rounding (LWR / Saber) insufficient rounding-noise recovery vs. proper LWR ratio (`10/10` vs `0/10`).
+- **C360 (`c360_ecdsa_public_only_nonce.py`)**: ECDSA public-input-only nonce (`k = H(msg)`) total key recovery vs. RFC 6979 (`20/20` vs `0/20`).
+- **C361 (`c361_aead_aad_omission_replay.py`)**: AEAD unauthenticated AAD omission cross-tenant replay vs. tenant-bound AAD (`20/20` vs `0/20`).
+- **C362 (`c362_tls_wildcard_rfc6125.py`)**: TLS hostname wildcard verification bypass vs. RFC 6125 single-label wildcard check (`20/20` vs `0/20`).
