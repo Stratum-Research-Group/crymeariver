@@ -11,6 +11,12 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import kernels_ctypes
 
+try:
+    import pytest
+    pytestmark = pytest.mark.ct_kernels
+except ImportError:
+    pass
+
 MASK64 = (1 << 64) - 1
 EDGES_U64 = [0, 1, 2, (1 << 63) - 1, 1 << 63, MASK64 - 1, MASK64]
 

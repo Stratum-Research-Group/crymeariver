@@ -19,6 +19,13 @@ extras = [
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+markers = [
+    "rsa: RSA and factoring challenges",
+    "ecc: ECC, ECDSA, DH, and EdDSA challenges",
+    "symmetric: Symmetric, AEAD, hash, and KDF challenges",
+    "pqc: Lattice and post-quantum challenges",
+    "ct_kernels: C++20 branchless/constant-time kernel tests",
+]
 
 [tool.ruff.lint]
 ignore = ["EXE001", "I001", "E402", "E501", "E701", "E702", "E741"]
