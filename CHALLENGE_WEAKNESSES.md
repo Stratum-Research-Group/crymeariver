@@ -312,3 +312,12 @@
 - **C304 (`c304_rainbow_table_vs_salted_scrypt.py`)**: Unsalted fast-hash rainbow-table O(1) cracking vs. per-user salted memory-hard `scrypt` (`20/20` vs `0/20`).
 - **C305 (`c305_cross_chain_replay_eip155.py`)**: Cross-chain transaction signature replay vs. EIP-155 `chain_id` domain separation (`20/20` vs `0/20`).
 - **C306 (`c306_aead_partitioning_oracle.py`)**: AEAD multi-key partitioning-oracle key recovery in `O(log2 |S|)` queries vs. key-committing AEAD (`10/10` vs `0/10`).
+
+- **C307 (`c307_webauthn_rpid_relay.py`)**: WebAuthn / Passkey missing `rpIdHash` & `origin` phishing relay attack vs. strict `rpIdHash`/`origin`/`UP+UV` validation (`20/20` vs `0/20`).
+- **C308 (`c308_aes128_2r_structural_diff.py`)**: AES-128 2-round structural zero-difference distinguisher vs. full 10-round AES-128 (`5/5` vs `0/5`).
+- **C309 (`c309_rsa_crt_fault_unknown_msg.py`)**: RSA-CRT fault attack with unknown message (`gcd(s - s', N)`) vs. verify-before-release (`10/10` vs `0/10`).
+- **C310 (`c310_musig1_ksum_vs_musig2.py`)**: MuSig1 2-round concurrent $k$-sum forgery vs. MuSig2 nonce-list binding (`10/10` vs `0/10`).
+- **C311 (`c311_mlkem_fips203_modulus_check.py`)**: ML-KEM (FIPS 203) encapsulation-key modulus-overflow validation bypass (`c >= 3329`) vs. strict FIPS 203 check (`20/20` vs `0/20`).
+- **C312 (`c312_merkle_leaf_node_confusion.py`)**: Merkle tree internal-node / leaf domain-confusion second-preimage forgery vs. RFC 6962 `0x00`/`0x01` prefixing (`20/20` vs `0/20`).
+- **C313 (`c313_elgamal_cca_blinding_oracle.py`)**: ElGamal multiplicative homomorphism IND-CCA2 blinding oracle vs. KEM-DEM authenticated encryption (`20/20` vs `0/20`).
+- **C314 (`c314_xmss_stateful_index_reuse.py`)**: XMSS / LMS stateful WOTS+ index-reuse forgery on VM rollback vs. monotonic index counter (`10/10` vs `0/10`).

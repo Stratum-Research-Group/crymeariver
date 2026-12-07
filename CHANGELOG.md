@@ -519,3 +519,15 @@
 - Added `C304` (`c304_rainbow_table_vs_salted_scrypt.py`): Unsalted fast-hash rainbow-table cracking vs. salted memory-hard `scrypt`.
 - Added `C305` (`c305_cross_chain_replay_eip155.py`): Cross-chain transaction signature replay vs. EIP-155 `chain_id` domain binding.
 - Added `C306` (`c306_aead_partitioning_oracle.py`): AEAD multi-key partitioning-oracle key recovery vs. key-committing AEAD.
+
+
+## [7.1.0] - 2026-12-07
+### WebAuthn, MuSig2, FIPS 203 ML-KEM & Stateful Hash-Based Cryptanalysis (`C307`–`C314`)
+- Added `C307` (`c307_webauthn_rpid_relay.py`): WebAuthn / Passkey missing `rpIdHash` & `origin` phishing relay attack.
+- Added `C308` (`c308_aes128_2r_structural_diff.py`): AES-128 2-round structural zero-difference distinguisher vs. 10-round AES-128.
+- Added `C309` (`c309_rsa_crt_fault_unknown_msg.py`): RSA-CRT fault attack with unknown message vs. verify-before-release.
+- Added `C310` (`c310_musig1_ksum_vs_musig2.py`): MuSig1 2-round concurrent $k$-sum forgery vs. MuSig2 nonce binding.
+- Added `C311` (`c311_mlkem_fips203_modulus_check.py`): ML-KEM (FIPS 203) encapsulation-key modulus-overflow validation bypass.
+- Added `C312` (`c312_merkle_leaf_node_confusion.py`): Merkle tree internal-node / leaf domain-confusion second-preimage forgery.
+- Added `C313` (`c313_elgamal_cca_blinding_oracle.py`): ElGamal multiplicative homomorphism IND-CCA2 blinding oracle vs. KEM-DEM.
+- Added `C314` (`c314_xmss_stateful_index_reuse.py`): XMSS / LMS stateful WOTS+ index-reuse forgery vs. monotonic index counter.

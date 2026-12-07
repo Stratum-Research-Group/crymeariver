@@ -5,10 +5,10 @@
     "category": "general",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.0929,
-    "commit": "57d6af7",
+    "elapsed_s": 0.1236,
+    "commit": "33f3835",
     "seed": 1337,
-    "output": "[OK] C1: RSA-896 (896 bits, verify published factorisation): PASS (26.27 ms)"
+    "output": "[OK] C1: RSA-896 (896 bits, verify published factorisation): PASS (75.82 ms)"
   },
   {
     "id": "C1",
@@ -16,10 +16,10 @@
     "category": "general",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.0929,
-    "commit": "57d6af7",
+    "elapsed_s": 0.1236,
+    "commit": "33f3835",
     "seed": 1337,
-    "output": "[OK] C2A: RSA-250 (829 bits, verify published factorisation): PASS (45.81 ms)"
+    "output": "[OK] C2A: RSA-250 (829 bits, verify published factorisation): PASS (24.19 ms)"
   },
   {
     "id": "C2B",
@@ -27,10 +27,10 @@
     "category": "rsa_factoring",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.0291,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0266,
+    "commit": "33f3835",
     "seed": 1337,
-    "output": "[OK] C2B 35-bit (11 digits): 17183539171 -> 131101 x 131071 (0.30 ms)"
+    "output": "[OK] C2B 35-bit (11 digits): 17183539171 -> 131101 x 131071 (0.25 ms)"
   },
   {
     "id": "C2B",
@@ -38,10 +38,10 @@
     "category": "rsa_factoring",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.0291,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0266,
+    "commit": "33f3835",
     "seed": 1337,
-    "output": "[OK] C2B 48-bit (15 digits): 281475647799167 -> 16777259 x 16777213 (0.65 ms)"
+    "output": "[OK] C2B 48-bit (15 digits): 281475647799167 -> 16777259 x 16777213 (0.58 ms)"
   },
   {
     "id": "C2B",
@@ -49,10 +49,10 @@
     "category": "rsa_factoring",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.0291,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0266,
+    "commit": "33f3835",
     "seed": 1337,
-    "output": "[OK] C2B 60-bit (19 digits): 1152921470247108503 -> 1073741827 x 1073741789 (7.43 ms)"
+    "output": "[OK] C2B 60-bit (19 digits): 1152921470247108503 -> 1073741827 x 1073741789 (5.16 ms)"
   },
   {
     "id": "C2B",
@@ -60,8 +60,8 @@
     "category": "rsa_factoring",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.0291,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0266,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] C2B 128-bit control (bounded budget=2000): factored=0/1 PASS"
   },
@@ -72,7 +72,7 @@
     "status": "SKIP",
     "returncode": 0,
     "elapsed_s": 0.0,
-    "commit": "57d6af7",
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[SKIP] challenges/c3_batch_gcd.py: skipped in --fast mode"
   },
@@ -82,10 +82,10 @@
     "category": "rsa_factoring",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.2287,
-    "commit": "57d6af7",
+    "elapsed_s": 0.3127,
+    "commit": "33f3835",
     "seed": 1337,
-    "output": "[OK] C4 Wiener (1024-bit, delta=0.20): 20/20 recovered (4.2 ms)"
+    "output": "[OK] C4 Wiener (1024-bit, delta=0.20): 20/20 recovered (4.0 ms)"
   },
   {
     "id": "C4",
@@ -93,10 +93,10 @@
     "category": "rsa_factoring",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.2287,
-    "commit": "57d6af7",
+    "elapsed_s": 0.3127,
+    "commit": "33f3835",
     "seed": 1337,
-    "output": "[OK] C4 Wiener (1024-bit, delta=0.25): 9/20 recovered (19.1 ms)"
+    "output": "[OK] C4 Wiener (1024-bit, delta=0.25): 9/20 recovered (23.9 ms)"
   },
   {
     "id": "C4",
@@ -104,10 +104,10 @@
     "category": "rsa_factoring",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.2287,
-    "commit": "57d6af7",
+    "elapsed_s": 0.3127,
+    "commit": "33f3835",
     "seed": 1337,
-    "output": "[OK] C4 Wiener (1024-bit, delta=0.28): 0/20 recovered (22.8 ms)"
+    "output": "[OK] C4 Wiener (1024-bit, delta=0.28): 0/20 recovered (55.5 ms)"
   },
   {
     "id": "C4",
@@ -115,10 +115,10 @@
     "category": "rsa_factoring",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.2287,
-    "commit": "57d6af7",
+    "elapsed_s": 0.3127,
+    "commit": "33f3835",
     "seed": 1337,
-    "output": "[OK] C4 Wiener (1024-bit, delta=0.30): 0/20 recovered (28.8 ms)"
+    "output": "[OK] C4 Wiener (1024-bit, delta=0.30): 0/20 recovered (35.8 ms)"
   },
   {
     "id": "C4",
@@ -126,10 +126,10 @@
     "category": "rsa_factoring",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.2287,
-    "commit": "57d6af7",
+    "elapsed_s": 0.3127,
+    "commit": "33f3835",
     "seed": 1337,
-    "output": "[OK] C4 Wiener (1024-bit, delta=0.33): 0/20 recovered (31.8 ms)"
+    "output": "[OK] C4 Wiener (1024-bit, delta=0.33): 0/20 recovered (64.4 ms)"
   },
   {
     "id": "C4",
@@ -137,10 +137,10 @@
     "category": "rsa_factoring",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.2287,
-    "commit": "57d6af7",
+    "elapsed_s": 0.3127,
+    "commit": "33f3835",
     "seed": 1337,
-    "output": "[OK] C4 Wiener (1024-bit, delta=0.40): 0/20 recovered (24.3 ms)"
+    "output": "[OK] C4 Wiener (1024-bit, delta=0.40): 0/20 recovered (27.6 ms)"
   },
   {
     "id": "C5",
@@ -148,10 +148,10 @@
     "category": "ecc_dlog",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 6.6313,
-    "commit": "57d6af7",
+    "elapsed_s": 5.6344,
+    "commit": "33f3835",
     "seed": 1337,
-    "output": "[OK] C5 P-256 (b=32, m= 14): 10/10 recovered (114.4 ms)"
+    "output": "[OK] C5 P-256 (b=32, m= 14): 10/10 recovered (87.7 ms)"
   },
   {
     "id": "C5",
@@ -159,10 +159,10 @@
     "category": "ecc_dlog",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 6.6313,
-    "commit": "57d6af7",
+    "elapsed_s": 5.6344,
+    "commit": "33f3835",
     "seed": 1337,
-    "output": "[OK] C5 P-256 (b= 0, m= 50): 0/10 recovered (5509.7 ms)"
+    "output": "[OK] C5 P-256 (b= 0, m= 50): 0/10 recovered (5143.2 ms)"
   },
   {
     "id": "C6",
@@ -170,10 +170,10 @@
     "category": "ecc_dlog",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 5.1241,
-    "commit": "57d6af7",
+    "elapsed_s": 4.7719,
+    "commit": "33f3835",
     "seed": 1337,
-    "output": "[OK] C6 P-256: recovered=1000/1000, neg_ctrl=0/1000 (482.4 ms)"
+    "output": "[OK] C6 P-256: recovered=1000/1000, neg_ctrl=0/1000 (543.9 ms)"
   },
   {
     "id": "C6",
@@ -181,10 +181,10 @@
     "category": "ecc_dlog",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 5.1241,
-    "commit": "57d6af7",
+    "elapsed_s": 4.7719,
+    "commit": "33f3835",
     "seed": 1337,
-    "output": "[OK] C6 P-384: recovered=1000/1000, neg_ctrl=0/1000 (4613.3 ms)"
+    "output": "[OK] C6 P-384: recovered=1000/1000, neg_ctrl=0/1000 (4168.0 ms)"
   },
   {
     "id": "C7",
@@ -193,7 +193,7 @@
     "status": "SKIP",
     "returncode": 0,
     "elapsed_s": 0.0,
-    "commit": "57d6af7",
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[SKIP] challenges/c7_coppersmith.sage: skipped in --fast mode"
   },
@@ -203,10 +203,10 @@
     "category": "rsa_factoring",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 8.8207,
-    "commit": "57d6af7",
+    "elapsed_s": 8.1147,
+    "commit": "33f3835",
     "seed": 1337,
-    "output": "[OK] C8 Hastad (e=3, 2048-bit): unpadded=200/200, oaep_ctrl=0/200 (8784.9 ms)"
+    "output": "[OK] C8 Hastad (e=3, 2048-bit): unpadded=200/200, oaep_ctrl=0/200 (8059.5 ms)"
   },
   {
     "id": "C9",
@@ -214,10 +214,10 @@
     "category": "rsa_factoring",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 10.4416,
-    "commit": "57d6af7",
+    "elapsed_s": 9.6739,
+    "commit": "33f3835",
     "seed": 1337,
-    "output": "[OK] C9 Bellcore CRT Fault (2048-bit): recovered=1000/1000, guarded_ctrl=0/1000 (10406.2 ms)"
+    "output": "[OK] C9 Bellcore CRT Fault (2048-bit): recovered=1000/1000, guarded_ctrl=0/1000 (9635.7 ms)"
   },
   {
     "id": "C10",
@@ -225,10 +225,10 @@
     "category": "rsa_factoring",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 3.8705,
-    "commit": "57d6af7",
+    "elapsed_s": 5.3964,
+    "commit": "33f3835",
     "seed": 1337,
-    "output": "[OK] C10 Bleichenbacher (256-bit): 1/1 recovered, implicit_reject_ctrl=0/1 | queries median=16767, max=16767 (3220.2 ms)"
+    "output": "[OK] C10 Bleichenbacher (256-bit): 1/1 recovered, implicit_reject_ctrl=0/1 | queries median=24018, max=24018 (4822.3 ms)"
   },
   {
     "id": "C11",
@@ -236,8 +236,8 @@
     "category": "ct_sidechannel",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 19.5953,
-    "commit": "57d6af7",
+    "elapsed_s": 18.0057,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] C11 ASCAD 1st-Order CPA (2000 traces, byte=2): key_rank=97/256"
   },
@@ -247,8 +247,8 @@
     "category": "ct_sidechannel",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 19.5953,
-    "commit": "57d6af7",
+    "elapsed_s": 18.0057,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] C11 ASCAD PCA-Template (50x2000 subsets): median_rank=186.0/256, shuffled_ctrl=144.5/256"
   },
@@ -258,10 +258,10 @@
     "category": "general",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.4966,
-    "commit": "57d6af7",
+    "elapsed_s": 0.5856,
+    "commit": "33f3835",
     "seed": 1337,
-    "output": "[OK] C12 Shor Sim (N=15, a=7): 7/20 runs factored (171.2 ms)"
+    "output": "[OK] C12 Shor Sim (N=15, a=7): 7/20 runs factored (199.7 ms)"
   },
   {
     "id": "C12",
@@ -269,10 +269,10 @@
     "category": "general",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.4966,
-    "commit": "57d6af7",
+    "elapsed_s": 0.5856,
+    "commit": "33f3835",
     "seed": 1337,
-    "output": "[OK] C12 Shor Sim (N=21, a=2): 6/20 runs factored (86.9 ms)"
+    "output": "[OK] C12 Shor Sim (N=21, a=2): 6/20 runs factored (106.3 ms)"
   },
   {
     "id": "C12",
@@ -280,10 +280,10 @@
     "category": "general",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.4966,
-    "commit": "57d6af7",
+    "elapsed_s": 0.5856,
+    "commit": "33f3835",
     "seed": 1337,
-    "output": "[OK] C12 Shor Sim (N=35, a=2): 7/20 runs factored (49.2 ms)"
+    "output": "[OK] C12 Shor Sim (N=35, a=2): 7/20 runs factored (37.2 ms)"
   },
   {
     "id": "C12",
@@ -291,8 +291,8 @@
     "category": "general",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.4966,
-    "commit": "57d6af7",
+    "elapsed_s": 0.5856,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] C12 Shor Sim prime control (N=17, a=3): 0/20 factored PASS"
   },
@@ -302,10 +302,10 @@
     "category": "general",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.4966,
-    "commit": "57d6af7",
+    "elapsed_s": 0.5856,
+    "commit": "33f3835",
     "seed": 1337,
-    "output": "[OK] C12 Shor State-Vector QFT (N=143, Q=1024): factored 11 x 13 (33.6 ms)"
+    "output": "[OK] C12 Shor State-Vector QFT (N=143, Q=1024): factored 11 x 13 (1.5 ms)"
   },
   {
     "id": "C12",
@@ -313,8 +313,8 @@
     "category": "general",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.4966,
-    "commit": "57d6af7",
+    "elapsed_s": 0.5856,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] RSA-2048 Resource Estimate (Gidney & Eker\u00e5, Quantum 5, 433, 2021): ~20M noisy qubits, ~8 hours."
   },
@@ -324,10 +324,10 @@
     "category": "pqc_lattice",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.4992,
-    "commit": "57d6af7",
+    "elapsed_s": 0.4722,
+    "commit": "33f3835",
     "seed": 1337,
-    "output": "[OK] C13 ML-KEM (FIPS 203 keyGen ACVP, src=tests/fixtures/acvp): 3/3 computed-and-matched (20.0 ms)"
+    "output": "[OK] C13 ML-KEM (FIPS 203 keyGen ACVP, src=tests/fixtures/acvp): 3/3 computed-and-matched (17.5 ms)"
   },
   {
     "id": "C13",
@@ -335,10 +335,10 @@
     "category": "pqc_lattice",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.4992,
-    "commit": "57d6af7",
+    "elapsed_s": 0.4722,
+    "commit": "33f3835",
     "seed": 1337,
-    "output": "[OK] C13 ML-DSA (FIPS 204 keyGen ACVP, src=tests/fixtures/acvp): 3/3 computed-and-matched (46.0 ms)"
+    "output": "[OK] C13 ML-DSA (FIPS 204 keyGen ACVP, src=tests/fixtures/acvp): 3/3 computed-and-matched (34.3 ms)"
   },
   {
     "id": "C13",
@@ -346,10 +346,10 @@
     "category": "pqc_lattice",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.4992,
-    "commit": "57d6af7",
+    "elapsed_s": 0.4722,
+    "commit": "33f3835",
     "seed": 1337,
-    "output": "[OK] C13 SLH-DSA (FIPS 205 SHA2-128f): keyGen+sign+verify PASS, tampered_ctrl=rejected (342.1 ms)"
+    "output": "[OK] C13 SLH-DSA (FIPS 205 SHA2-128f): keyGen+sign+verify PASS, tampered_ctrl=rejected (346.8 ms)"
   },
   {
     "id": "C14",
@@ -357,10 +357,10 @@
     "category": "rsa_factoring",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.8218,
-    "commit": "57d6af7",
+    "elapsed_s": 0.8253,
+    "commit": "33f3835",
     "seed": 1337,
-    "output": "[OK] C14 RSA Common Modulus (2048-bit, e1=65537, e2=17): 200/200 recovered, diffmod_ctrl=0/200 (379.9 ms)"
+    "output": "[OK] C14 RSA Common Modulus (2048-bit, e1=65537, e2=17): 200/200 recovered, diffmod_ctrl=0/200 (429.4 ms)"
   },
   {
     "id": "C15",
@@ -368,10 +368,10 @@
     "category": "ecc_dlog",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.0559,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0468,
+    "commit": "33f3835",
     "seed": 1337,
-    "output": "[OK] C15 Pohlig-Hellman (57-bit smooth p): 50/50 recovered, safeprime_ctrl=0/50 (33.1 ms)"
+    "output": "[OK] C15 Pohlig-Hellman (57-bit smooth p): 50/50 recovered, safeprime_ctrl=0/50 (22.1 ms)"
   },
   {
     "id": "C16",
@@ -379,10 +379,10 @@
     "category": "ecc_dlog",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 3.4283,
-    "commit": "57d6af7",
+    "elapsed_s": 2.8794,
+    "commit": "33f3835",
     "seed": 1337,
-    "output": "[OK] C16 Invalid-Curve ECDH (5 primes, 15-bit): 10/10 recovered, valid_ctrl=0/10 (1.8 ms)"
+    "output": "[OK] C16 Invalid-Curve ECDH (5 primes, 15-bit): 10/10 recovered, valid_ctrl=0/10 (1.9 ms)"
   },
   {
     "id": "C17",
@@ -390,10 +390,10 @@
     "category": "symmetric_hash",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.0679,
-    "commit": "57d6af7",
+    "elapsed_s": 0.074,
+    "commit": "33f3835",
     "seed": 1337,
-    "output": "[OK] C17 AES-GCM Nonce-Reuse: recovered GHASH H & forged valid tag, unique_nonce_ctrl=0/10 (18.3 ms)"
+    "output": "[OK] C17 AES-GCM Nonce-Reuse: recovered GHASH H & forged valid tag, unique_nonce_ctrl=0/10 (11.7 ms)"
   },
   {
     "id": "C18",
@@ -401,10 +401,10 @@
     "category": "symmetric_hash",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.5312,
-    "commit": "57d6af7",
+    "elapsed_s": 0.6049,
+    "commit": "33f3835",
     "seed": 1337,
-    "output": "[OK] C18 AES-CBC Padding Oracle: 10/10 recovered, etm_ctrl=0/10 (334.6 ms)"
+    "output": "[OK] C18 AES-CBC Padding Oracle: 10/10 recovered, etm_ctrl=0/10 (376.1 ms)"
   },
   {
     "id": "C19",
@@ -412,10 +412,10 @@
     "category": "rsa_factoring",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 19.796,
-    "commit": "57d6af7",
+    "elapsed_s": 19.3995,
+    "commit": "33f3835",
     "seed": 1337,
-    "output": "[OK] C19 Fermat Close-Prime (2048-bit): 10/10 factored, random_ctrl=0/10 (9201.3 ms)"
+    "output": "[OK] C19 Fermat Close-Prime (2048-bit): 10/10 factored, random_ctrl=0/10 (9372.5 ms)"
   },
   {
     "id": "C20",
@@ -423,10 +423,10 @@
     "category": "rsa_factoring",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.7226,
-    "commit": "57d6af7",
+    "elapsed_s": 0.401,
+    "commit": "33f3835",
     "seed": 1337,
-    "output": "[OK] C20 Franklin-Reiter (2048-bit, e=3): 50/50 recovered, unrelated_ctrl=0/50 (111.0 ms)"
+    "output": "[OK] C20 Franklin-Reiter (2048-bit, e=3): 50/50 recovered, unrelated_ctrl=0/50 (66.2 ms)"
   },
   {
     "id": "C21",
@@ -434,10 +434,10 @@
     "category": "general",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.0217,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0874,
+    "commit": "33f3835",
     "seed": 1337,
-    "output": "[OK] C21 MT19937 State Clone: 100/100 future 32-bit outputs predicted, csprng_ctrl=0/100 (4.10 ms)"
+    "output": "[OK] C21 MT19937 State Clone: 100/100 future 32-bit outputs predicted, csprng_ctrl=0/100 (15.50 ms)"
   },
   {
     "id": "C22",
@@ -445,10 +445,10 @@
     "category": "general",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.081,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0358,
+    "commit": "33f3835",
     "seed": 1337,
-    "output": "[OK] C22 SHA-256 Length-Extension: 20/20 forged, hmac_ctrl=0/20 (24.25 ms)"
+    "output": "[OK] C22 SHA-256 Length-Extension: 20/20 forged, hmac_ctrl=0/20 (8.34 ms)"
   },
   {
     "id": "C23",
@@ -456,10 +456,10 @@
     "category": "rsa_factoring",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.5861,
-    "commit": "57d6af7",
+    "elapsed_s": 0.1728,
+    "commit": "33f3835",
     "seed": 1337,
-    "output": "[OK] C23 e=3 Sig Forgery (2048-bit): lax=20/20, strict_ctrl=0/20 (537.5 ms)"
+    "output": "[OK] C23 e=3 Sig Forgery (2048-bit): lax=20/20, strict_ctrl=0/20 (95.1 ms)"
   },
   {
     "id": "C24",
@@ -467,10 +467,10 @@
     "category": "pqc_lattice",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 2.8106,
-    "commit": "57d6af7",
+    "elapsed_s": 2.5021,
+    "commit": "33f3835",
     "seed": 1337,
-    "output": "[OK] C24 LWE BKZ-20 (n=20, q=3329, sigma=1): 5/5 recovered (735.3 ms)"
+    "output": "[OK] C24 LWE BKZ-20 (n=20, q=3329, sigma=1): 5/5 recovered (723.8 ms)"
   },
   {
     "id": "C24",
@@ -478,10 +478,10 @@
     "category": "pqc_lattice",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 2.8106,
-    "commit": "57d6af7",
+    "elapsed_s": 2.5021,
+    "commit": "33f3835",
     "seed": 1337,
-    "output": "[OK] C24 LWE Large-Noise Control (n=20, sigma=200): 0/5 recovered (993.9 ms)"
+    "output": "[OK] C24 LWE Large-Noise Control (n=20, sigma=200): 0/5 recovered (761.8 ms)"
   },
   {
     "id": "C24",
@@ -489,10 +489,10 @@
     "category": "pqc_lattice",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 2.8106,
-    "commit": "57d6af7",
+    "elapsed_s": 2.5021,
+    "commit": "33f3835",
     "seed": 1337,
-    "output": "[OK] C24 LWE Dual Attack (n=12, m=24, q=3329): lwe_dist=43/50, unif_ctrl=4/50 (656.3 ms)"
+    "output": "[OK] C24 LWE Dual Attack (n=12, m=24, q=3329): lwe_dist=43/50, unif_ctrl=4/50 (539.4 ms)"
   },
   {
     "id": "C25",
@@ -500,10 +500,10 @@
     "category": "symmetric_hash",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.1153,
-    "commit": "57d6af7",
+    "elapsed_s": 0.1294,
+    "commit": "33f3835",
     "seed": 1337,
-    "output": "[OK] C25 Space Probes: diff(1r=2.9/32, 80r=80.4/160) | ANF deg(1r=6, 4r=8/8) | Grover(N=1024)=25 iters, p=0.999, ctrl_p=0.0010 (66.8 ms)"
+    "output": "[OK] C25 Space Probes: diff(1r=2.9/32, 80r=80.4/160) | ANF deg(1r=6, 4r=8/8) | Grover(N=1024)=25 iters, p=0.999, ctrl_p=0.0010 (94.7 ms)"
   },
   {
     "id": "C26",
@@ -511,10 +511,10 @@
     "category": "rsa_factoring",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 40.9961,
-    "commit": "57d6af7",
+    "elapsed_s": 34.2957,
+    "commit": "33f3835",
     "seed": 1337,
-    "output": "[OK] C26 Boneh-Durfee (512-bit, delta=0.26, seed=2026): 3/3 recovered (bounds_contain=3/3), full_d_ctrl=0/3 PASS (33097.2 ms)"
+    "output": "[OK] C26 Boneh-Durfee (512-bit, delta=0.26, seed=2026): 3/3 recovered (bounds_contain=3/3), full_d_ctrl=0/3 PASS (32767.6 ms)"
   },
   {
     "id": "C27",
@@ -522,10 +522,10 @@
     "category": "ct_sidechannel",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 5.7029,
-    "commit": "57d6af7",
+    "elapsed_s": 6.333,
+    "commit": "33f3835",
     "seed": 1337,
-    "output": "[OK] C27 Kocher Timing (521-bit modexp): hw=1=1122 ns vs hw=16=30441 ns (ratio=26.93x), 13/16 bits recovered, ct_kernel_ratio=0.95x"
+    "output": "[OK] C27 Kocher Timing (521-bit modexp): hw=1=638 ns vs hw=16=20222 ns (ratio=32.75x), 13/16 bits recovered, ct_kernel_ratio=1.05x"
   },
   {
     "id": "C28",
@@ -533,10 +533,10 @@
     "category": "ecc_dlog",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.7546,
-    "commit": "57d6af7",
+    "elapsed_s": 0.5589,
+    "commit": "33f3835",
     "seed": 1337,
-    "output": "[OK] C28 ECDSA LCG Nonces (P-256, 3 sigs): 10/10 recovered, csprng_ctrl=0/10 (270.6 ms)"
+    "output": "[OK] C28 ECDSA LCG Nonces (P-256, 3 sigs): 10/10 recovered, csprng_ctrl=0/10 (80.6 ms)"
   },
   {
     "id": "C29",
@@ -544,10 +544,10 @@
     "category": "general",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.2531,
-    "commit": "57d6af7",
+    "elapsed_s": 0.1751,
+    "commit": "33f3835",
     "seed": 1337,
-    "output": "[OK] C29 Cayley Tensor-Cell Qubit (12q, numpy-cpu): unitary_err=6.7e-16, grover_p=0.9999, quant_err=9.4e-04, symp_err=0.0e+00, e8=240, leech=196560, q8_drift=3.80/64, clifford_ghz=64q (86.9 ms)"
+    "output": "[OK] C29 Cayley Tensor-Cell Qubit (12q, numpy-cpu): unitary_err=6.7e-16, grover_p=0.9999, quant_err=9.4e-04, symp_err=0.0e+00, e8=240, leech=196560, q8_drift=3.80/64, clifford_ghz=64q (23.4 ms)"
   },
   {
     "id": "C30",
@@ -555,10 +555,10 @@
     "category": "pqc_lattice",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.6183,
-    "commit": "57d6af7",
+    "elapsed_s": 0.4038,
+    "commit": "33f3835",
     "seed": 1337,
-    "output": "[OK] C30 Babai CVP (n=12): 20/20 recovered, large_noise_ctrl=0/20, log10_defect=7.3->0.00 (55.0 ms)"
+    "output": "[OK] C30 Babai CVP (n=12): 20/20 recovered, large_noise_ctrl=0/20, log10_defect=7.3->0.00 (24.9 ms)"
   },
   {
     "id": "C31",
@@ -566,10 +566,10 @@
     "category": "pqc_lattice",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.5256,
-    "commit": "57d6af7",
+    "elapsed_s": 0.6517,
+    "commit": "33f3835",
     "seed": 1337,
-    "output": "[OK] C31 LWE-to-CVP Babai (n=10, m=20, q=3329): 10/10 recovered, large_noise_ctrl=0/10 (169.9 ms)"
+    "output": "[OK] C31 LWE-to-CVP Babai (n=10, m=20, q=3329): 10/10 recovered, large_noise_ctrl=0/10 (208.9 ms)"
   },
   {
     "id": "C32",
@@ -577,10 +577,10 @@
     "category": "rsa_factoring",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 1.7723,
-    "commit": "57d6af7",
+    "elapsed_s": 1.8691,
+    "commit": "33f3835",
     "seed": 1337,
-    "output": "[OK] C32 Bleichenbacher Fourier ECDSA (P-256, 2-bit bias, m=200): 8-bit key suffix recovered (peak=0.9030), csprng_ctrl=0.0498 PASS (1624.0 ms)"
+    "output": "[OK] C32 Bleichenbacher Fourier ECDSA (P-256, 2-bit bias, m=200): 8-bit key suffix recovered (peak=0.9030), csprng_ctrl=0.0968 PASS (1628.7 ms)"
   },
   {
     "id": "C33",
@@ -588,10 +588,10 @@
     "category": "rsa_factoring",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 15.2046,
-    "commit": "57d6af7",
+    "elapsed_s": 10.2926,
+    "commit": "33f3835",
     "seed": 1337,
-    "output": "[OK] C33 Coppersmith Stereotyped (1024-bit, e=3): 64-bit=5/5 recovered, 512-bit_ctrl=0/5 (9178.5 ms)"
+    "output": "[OK] C33 Coppersmith Stereotyped (1024-bit, e=3): 64-bit=5/5 recovered, 512-bit_ctrl=0/5 (7698.4 ms)"
   },
   {
     "id": "C34",
@@ -599,10 +599,10 @@
     "category": "rsa_factoring",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 23.385,
-    "commit": "57d6af7",
+    "elapsed_s": 21.9948,
+    "commit": "33f3835",
     "seed": 1337,
-    "output": "[OK] C34 RSA LSB Parity Oracle (1024-bit): 5/5 recovered, oaep_ctrl=0/5 (23352.4 ms)"
+    "output": "[OK] C34 RSA LSB Parity Oracle (1024-bit): 5/5 recovered, oaep_ctrl=0/5 (21941.3 ms)"
   },
   {
     "id": "C35",
@@ -610,10 +610,10 @@
     "category": "symmetric_hash",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.0864,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0726,
+    "commit": "33f3835",
     "seed": 1337,
-    "output": "[OK] C35 AES-CBC Bit-Flipping: 20/20 forged, aesgcm_ctrl=0/20 (1.4 ms)"
+    "output": "[OK] C35 AES-CBC Bit-Flipping: 20/20 forged, aesgcm_ctrl=0/20 (7.3 ms)"
   },
   {
     "id": "C36",
@@ -621,10 +621,10 @@
     "category": "ecc_dlog",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.1086,
-    "commit": "57d6af7",
+    "elapsed_s": 0.1031,
+    "commit": "33f3835",
     "seed": 1337,
-    "output": "[OK] C36 ECDSA Malleability (P-256): 20/20 malleated-valid, low_s_ctrl=0/20 (22.9 ms)"
+    "output": "[OK] C36 ECDSA Malleability (P-256): 20/20 malleated-valid, low_s_ctrl=0/20 (29.8 ms)"
   },
   {
     "id": "C37",
@@ -632,10 +632,10 @@
     "category": "rsa_factoring",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.9555,
-    "commit": "57d6af7",
+    "elapsed_s": 1.1957,
+    "commit": "33f3835",
     "seed": 1337,
-    "output": "[OK] C37 Hastad Broadcast (e=5, 1024-bit): 20/20 recovered, oaep_ctrl=0/20 (367.4 ms)"
+    "output": "[OK] C37 Hastad Broadcast (e=5, 1024-bit): 20/20 recovered, oaep_ctrl=0/20 (500.2 ms)"
   },
   {
     "id": "C38",
@@ -643,10 +643,10 @@
     "category": "ecc_dlog",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.0233,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0616,
+    "commit": "33f3835",
     "seed": 1337,
-    "output": "[OK] C38 DH Small-Subgroup Confinement: 20/20 recovered, safe_order_ctrl=0/20 (1.5 ms)"
+    "output": "[OK] C38 DH Small-Subgroup Confinement: 20/20 recovered, safe_order_ctrl=0/20 (1.1 ms)"
   },
   {
     "id": "C39",
@@ -654,10 +654,10 @@
     "category": "symmetric_hash",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.0735,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0555,
+    "commit": "33f3835",
     "seed": 1337,
-    "output": "[OK] C39 AES-CTR Nonce-Reuse: 50/50 recovered, unique_nonce_ctrl=0/50 (2.1 ms)"
+    "output": "[OK] C39 AES-CTR Nonce-Reuse: 50/50 recovered, unique_nonce_ctrl=0/50 (2.2 ms)"
   },
   {
     "id": "C40",
@@ -665,10 +665,10 @@
     "category": "symmetric_hash",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.0624,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0632,
+    "commit": "33f3835",
     "seed": 1337,
-    "output": "[OK] C40 Weak KDF vs PBKDF2: SHA-256 10k crack=1.5 ms, PBKDF2(100k) 1-guess=31.8 ms (est 10k=318s) PASS (33.4 ms)"
+    "output": "[OK] C40 Weak KDF vs PBKDF2: SHA-256 10k crack=4.8 ms, PBKDF2(100k) 1-guess=24.0 ms (est 10k=240s) PASS (28.9 ms)"
   },
   {
     "id": "C41",
@@ -676,10 +676,10 @@
     "category": "rsa_factoring",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.6223,
-    "commit": "57d6af7",
+    "elapsed_s": 0.5751,
+    "commit": "33f3835",
     "seed": 1337,
-    "output": "[OK] C41 Weak-PRNG RSA Shared-Prime: 10/10 factored, urandom_ctrl=0/10 (25.5 ms)"
+    "output": "[OK] C41 Weak-PRNG RSA Shared-Prime: 10/10 factored, urandom_ctrl=0/10 (30.5 ms)"
   },
   {
     "id": "C42",
@@ -687,10 +687,10 @@
     "category": "symmetric_hash",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.0524,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0324,
+    "commit": "33f3835",
     "seed": 1337,
-    "output": "[OK] C42 AES-ECB IND-CPA Distinguisher: 50/50 distinguished, cbc_ctrl=0/50 PASS (1.7 ms)"
+    "output": "[OK] C42 AES-ECB IND-CPA Distinguisher: 50/50 distinguished, cbc_ctrl=0/50 PASS (1.4 ms)"
   },
   {
     "id": "C43",
@@ -698,10 +698,10 @@
     "category": "ct_sidechannel",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.0712,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0822,
+    "commit": "33f3835",
     "seed": 1337,
-    "output": "[OK] C43 HMAC Timing Side-Channel: naive_eq ratio=4.06x, compare_digest_ctrl=0.99x PASS (58.7 ms)"
+    "output": "[OK] C43 HMAC Timing Side-Channel: naive_eq ratio=4.23x, compare_digest_ctrl=1.00x PASS (69.7 ms)"
   },
   {
     "id": "C44",
@@ -709,10 +709,10 @@
     "category": "symmetric_hash",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.0386,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0413,
+    "commit": "33f3835",
     "seed": 1337,
-    "output": "[OK] C44 Shamir Secret Sharing + Feldman VSS (3-of-5): 20/20 recovered, forged_vss_rejected=20/20 (0.4 ms)"
+    "output": "[OK] C44 Shamir Secret Sharing + Feldman VSS (3-of-5): 20/20 recovered, forged_vss_rejected=20/20 (3.4 ms)"
   },
   {
     "id": "C45",
@@ -720,10 +720,10 @@
     "category": "symmetric_hash",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.0327,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0528,
+    "commit": "33f3835",
     "seed": 1337,
-    "output": "[OK] C45 ChaCha20-Poly1305 Nonce-Reuse: recovered (r, s) & forged valid tag PASS, unique_nonce_ctrl=0/10 (0.8 ms)"
+    "output": "[OK] C45 ChaCha20-Poly1305 Nonce-Reuse: recovered (r, s) & forged valid tag PASS, unique_nonce_ctrl=0/10 (1.2 ms)"
   },
   {
     "id": "C46",
@@ -731,10 +731,10 @@
     "category": "ct_sidechannel",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.2847,
-    "commit": "57d6af7",
+    "elapsed_s": 0.377,
+    "commit": "33f3835",
     "seed": 1337,
-    "output": "[OK] C46 RSA Blinding Mitigation (1024-bit): 50/50 exact unblind, unique_internal_inputs=50/50 PASS (244.0 ms)"
+    "output": "[OK] C46 RSA Blinding Mitigation (1024-bit): 50/50 exact unblind, unique_internal_inputs=50/50 PASS (293.3 ms)"
   },
   {
     "id": "C47",
@@ -742,10 +742,10 @@
     "category": "ecc_dlog",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.0144,
-    "commit": "57d6af7",
+    "elapsed_s": 0.032,
+    "commit": "33f3835",
     "seed": 1337,
-    "output": "[OK] C47 Schnorr Nonce-Reuse & Rogue-Key: reuse=20/20 recovered, rogue_forged=20/20, pop_ctrl=0/20 (0.2 ms)"
+    "output": "[OK] C47 Schnorr Nonce-Reuse & Rogue-Key: reuse=20/20 recovered, rogue_forged=20/20, pop_ctrl=0/20 (0.3 ms)"
   },
   {
     "id": "C48",
@@ -753,10 +753,10 @@
     "category": "ecc_dlog",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.0428,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0588,
+    "commit": "33f3835",
     "seed": 1337,
-    "output": "[OK] C48 X25519 Small-Order Torsion: 3/3 low-order points rejected (RFC 7748), valid_dh=PASS (11.0 ms)"
+    "output": "[OK] C48 X25519 Small-Order Torsion: 3/3 low-order points rejected (RFC 7748), valid_dh=PASS (11.2 ms)"
   },
   {
     "id": "C49",
@@ -764,10 +764,10 @@
     "category": "symmetric_hash",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.0384,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0392,
+    "commit": "33f3835",
     "seed": 1337,
-    "output": "[OK] C49 Merkle Second-Preimage: naive_forged=1/1 PASS, rfc6962_ctrl=0/1 (0.0 ms)"
+    "output": "[OK] C49 Merkle Second-Preimage: naive_forged=1/1 PASS, rfc6962_ctrl=0/1 (2.4 ms)"
   },
   {
     "id": "C50",
@@ -775,10 +775,10 @@
     "category": "symmetric_hash",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.1128,
-    "commit": "57d6af7",
+    "elapsed_s": 0.1129,
+    "commit": "33f3835",
     "seed": 1337,
-    "output": "[OK] C50 JWT Key-Confusion: alg_none=forged, rs256_to_hs256=forged PASS, allowlist_ctrl=0/2 (34.4 ms)"
+    "output": "[OK] C50 JWT Key-Confusion: alg_none=forged, rs256_to_hs256=forged PASS, allowlist_ctrl=0/2 (19.6 ms)"
   },
   {
     "id": "C51",
@@ -786,10 +786,10 @@
     "category": "ecc_dlog",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.0976,
-    "commit": "57d6af7",
+    "elapsed_s": 0.1153,
+    "commit": "33f3835",
     "seed": 1337,
-    "output": "[OK] C51 DH MitM vs Signed ECDHE: unauth_mitm=1/1 PASS, signed_ecdhe_ctrl=0/1 (7.6 ms)"
+    "output": "[OK] C51 DH MitM vs Signed ECDHE: unauth_mitm=1/1 PASS, signed_ecdhe_ctrl=0/1 (14.2 ms)"
   },
   {
     "id": "C52",
@@ -797,8 +797,8 @@
     "category": "symmetric_hash",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.0411,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0314,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] C52 HKDF Domain Separation: omitted_info_collision=1/1 PASS, domain_sep_ctrl=0/1 (0.4 ms)"
   },
@@ -808,10 +808,10 @@
     "category": "rsa_factoring",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.0788,
-    "commit": "57d6af7",
+    "elapsed_s": 0.1008,
+    "commit": "33f3835",
     "seed": 1337,
-    "output": "[OK] C53 Native C++20 CRT Fault Guard + OMP Batch: valid=100/100, fault_leaks=0/100, omp_1k=PASS (22.5 ms)"
+    "output": "[OK] C53 Native C++20 CRT Fault Guard + OMP Batch: valid=100/100, fault_leaks=0/100, omp_1k=PASS (38.9 ms)"
   },
   {
     "id": "C54",
@@ -819,10 +819,10 @@
     "category": "symmetric_hash",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.063,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0848,
+    "commit": "33f3835",
     "seed": 1337,
-    "output": "[OK] C54 AES-GCM Non-96-bit IV GHASH: j0_derived=PASS, strict_96bit_ctrl=0/3 (1.2 ms)"
+    "output": "[OK] C54 AES-GCM Non-96-bit IV GHASH: j0_derived=PASS, strict_96bit_ctrl=0/3 (1.3 ms)"
   },
   {
     "id": "C55",
@@ -830,10 +830,10 @@
     "category": "rsa_factoring",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.2163,
-    "commit": "57d6af7",
+    "elapsed_s": 0.2468,
+    "commit": "33f3835",
     "seed": 1337,
-    "output": "[OK] C55 Textbook RSA Homomorphism: 20/20 forged, rsa_pss_ctrl=0/1 PASS (169.1 ms)"
+    "output": "[OK] C55 Textbook RSA Homomorphism: 20/20 forged, rsa_pss_ctrl=0/1 PASS (204.7 ms)"
   },
   {
     "id": "C56",
@@ -841,10 +841,10 @@
     "category": "symmetric_hash",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.0273,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0388,
+    "commit": "33f3835",
     "seed": 1337,
-    "output": "[OK] C56 Shamir Biased-Coeff Leak (t-1=1): 20/20 narrowed, full_field_ctrl=0/20 PASS (0.1 ms)"
+    "output": "[OK] C56 Shamir Biased-Coeff Leak (t-1=1): 20/20 narrowed, full_field_ctrl=0/20 PASS (0.8 ms)"
   },
   {
     "id": "C57",
@@ -852,10 +852,10 @@
     "category": "rsa_factoring",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.0934,
-    "commit": "57d6af7",
+    "elapsed_s": 0.1028,
+    "commit": "33f3835",
     "seed": 1337,
-    "output": "[OK] C57 RSA-PSS vs PKCS#1 v1.5: pkcs1v15_unique=1/20, rsa_pss_unique=20/20 PASS (37.9 ms)"
+    "output": "[OK] C57 RSA-PSS vs PKCS#1 v1.5: pkcs1v15_unique=1/20, rsa_pss_unique=20/20 PASS (22.5 ms)"
   },
   {
     "id": "C58",
@@ -863,8 +863,8 @@
     "category": "symmetric_hash",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.0326,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0572,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] C58 ChaCha20 Nonce-Reuse: 50/50 recovered, unique_nonce_ctrl=0/50 (1.9 ms)"
   },
@@ -874,10 +874,10 @@
     "category": "ct_sidechannel",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.1207,
-    "commit": "57d6af7",
+    "elapsed_s": 0.131,
+    "commit": "33f3835",
     "seed": 1337,
-    "output": "[OK] C59 Constant-Time C++20 S-Box: 256/256 exact, idx0_vs_idx255_ratio=0.97x PASS (9.4 ms)"
+    "output": "[OK] C59 Constant-Time C++20 S-Box: 256/256 exact, idx0_vs_idx255_ratio=1.00x PASS (9.9 ms)"
   },
   {
     "id": "C60",
@@ -885,10 +885,10 @@
     "category": "ecc_dlog",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.0802,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0672,
+    "commit": "33f3835",
     "seed": 1337,
-    "output": "[OK] C60 Ed25519 Deterministic + Context-Sep: det_match=1/1 PASS, cross_ctx_ctrl=0/1 (1.8 ms)"
+    "output": "[OK] C60 Ed25519 Deterministic + Context-Sep: det_match=1/1 PASS, cross_ctx_ctrl=0/1 (10.8 ms)"
   },
   {
     "id": "C61",
@@ -896,10 +896,10 @@
     "category": "ct_sidechannel",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.0743,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0682,
+    "commit": "33f3835",
     "seed": 1337,
-    "output": "[OK] C61 Constant-Time C++20 memcmp (seed=deterministic): exact=PASS, ct_ratio=1.02x, leaky_ctrl_ratio=4.51x PASS (53.5 ms)"
+    "output": "[OK] C61 Constant-Time C++20 memcmp (seed=deterministic): exact=PASS, ct_ratio=0.97x, leaky_ctrl_ratio=3.52x PASS (36.9 ms)"
   },
   {
     "id": "C62",
@@ -907,10 +907,10 @@
     "category": "rsa_factoring",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 2.7418,
-    "commit": "57d6af7",
+    "elapsed_s": 3.564,
+    "commit": "33f3835",
     "seed": 1337,
-    "output": "[OK] C62 RSA-OAEP Manger >=B Oracle (512-bit): 5/5 recovered, uniform_err_ctrl=0/5 (2174.7 ms)"
+    "output": "[OK] C62 RSA-OAEP Manger >=B Oracle (512-bit): 5/5 recovered, uniform_err_ctrl=0/5 (2770.0 ms)"
   },
   {
     "id": "C63",
@@ -918,10 +918,10 @@
     "category": "ecc_dlog",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.0284,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0265,
+    "commit": "33f3835",
     "seed": 1337,
-    "output": "[OK] C63 X25519 RFC 7748 Clamping: 200/200 cofactor-8 & 255-bit PASS, unclamped_violations=192/200 (0.2 ms)"
+    "output": "[OK] C63 X25519 RFC 7748 Clamping: 200/200 cofactor-8 & 255-bit PASS, unclamped_violations=197/200 (0.2 ms)"
   },
   {
     "id": "C64",
@@ -929,10 +929,10 @@
     "category": "pqc_lattice",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.2952,
-    "commit": "57d6af7",
+    "elapsed_s": 0.3069,
+    "commit": "33f3835",
     "seed": 1337,
-    "output": "[OK] C64 Hybrid X25519+ML-KEM-768 KEM: 10/10 agreed PASS, single_comp_leak=0/10 (220.4 ms)"
+    "output": "[OK] C64 Hybrid X25519+ML-KEM-768 KEM: 10/10 agreed PASS, single_comp_leak=0/10 (245.3 ms)"
   },
   {
     "id": "C65",
@@ -940,10 +940,10 @@
     "category": "ct_sidechannel",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.1311,
-    "commit": "57d6af7",
+    "elapsed_s": 0.1327,
+    "commit": "33f3835",
     "seed": 1337,
-    "output": "[OK] C65 Constant-Time C++20 select_u64: 10000/10000 exact PASS (29.5 ms)"
+    "output": "[OK] C65 Constant-Time C++20 select_u64: 10000/10000 exact PASS (36.7 ms)"
   },
   {
     "id": "C66",
@@ -951,10 +951,10 @@
     "category": "pqc_lattice",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.065,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0413,
+    "commit": "33f3835",
     "seed": 1337,
-    "output": "[OK] C66 Nonce-Misuse-Resistant SIV vs CTR: ctr_leaks=20/20, siv_ctrl=0/20 PASS (1.2 ms)"
+    "output": "[OK] C66 Nonce-Misuse-Resistant SIV vs CTR: ctr_leaks=20/20, siv_ctrl=0/20 PASS (1.6 ms)"
   },
   {
     "id": "C67",
@@ -962,10 +962,10 @@
     "category": "pqc_lattice",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 1.467,
-    "commit": "57d6af7",
+    "elapsed_s": 1.1311,
+    "commit": "33f3835",
     "seed": 1337,
-    "output": "[OK] C67 Hybrid Ed25519+ML-DSA-65 Sig: 10/10 verified PASS, tamper_bypass=0/10 (1405.0 ms)"
+    "output": "[OK] C67 Hybrid Ed25519+ML-DSA-65 Sig: 10/10 verified PASS, tamper_bypass=0/10 (1036.1 ms)"
   },
   {
     "id": "C68",
@@ -973,10 +973,10 @@
     "category": "rsa_factoring",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.6243,
-    "commit": "57d6af7",
+    "elapsed_s": 0.4678,
+    "commit": "33f3835",
     "seed": 1337,
-    "output": "[OK] C68 Wiener vs Boneh-Durfee Boundary: wiener(0.20)=10/10, wiener(0.27)=0/10 [C26=3/3], full_d(0.45)=0/10 PASS (51.3 ms)"
+    "output": "[OK] C68 Wiener vs Boneh-Durfee Boundary: wiener(0.20)=10/10, wiener(0.27)=0/10 [C26=3/3], full_d(0.45)=0/10 PASS (44.8 ms)"
   },
   {
     "id": "C69",
@@ -984,10 +984,10 @@
     "category": "rsa_factoring",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.0405,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0391,
+    "commit": "33f3835",
     "seed": 1337,
-    "output": "[OK] C69 Pollard Rho DLog (q=100003): 10/10 recovered, 256-bit_ctrl=0/3 (11.2 ms)"
+    "output": "[OK] C69 Pollard Rho DLog (q=100003): 10/10 recovered, 256-bit_ctrl=0/3 (16.8 ms)"
   },
   {
     "id": "C70",
@@ -995,10 +995,10 @@
     "category": "general",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.0234,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0618,
+    "commit": "33f3835",
     "seed": 1337,
-    "output": "[OK] C70 Birthday Collision (32-bit SHA-256): collision found in 9534 hashes PASS, full_256_ctrl=0 (7.1 ms)"
+    "output": "[OK] C70 Birthday Collision (32-bit SHA-256): collision found in 9534 hashes PASS, full_256_ctrl=0 (31.9 ms)"
   },
   {
     "id": "C71",
@@ -1006,10 +1006,10 @@
     "category": "symmetric_hash",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.0782,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0474,
+    "commit": "33f3835",
     "seed": 1337,
-    "output": "[OK] C71 CBC-MAC Variable-Length Forgery: 20/20 forged PASS, hmac_ctrl=0/20 (1.7 ms)"
+    "output": "[OK] C71 CBC-MAC Variable-Length Forgery: 20/20 forged PASS, hmac_ctrl=0/20 (1.4 ms)"
   },
   {
     "id": "C72",
@@ -1017,10 +1017,10 @@
     "category": "rsa_factoring",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.1933,
-    "commit": "57d6af7",
+    "elapsed_s": 0.2464,
+    "commit": "33f3835",
     "seed": 1337,
-    "output": "[OK] C72 RSA-CRT Leaked d_p Factoring (1024-bit): 10/10 factored, random_dp_ctrl=0/10 (161.6 ms)"
+    "output": "[OK] C72 RSA-CRT Leaked d_p Factoring (1024-bit): 10/10 factored, random_dp_ctrl=0/10 (184.3 ms)"
   },
   {
     "id": "C73",
@@ -1028,10 +1028,10 @@
     "category": "rsa_factoring",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.5993,
-    "commit": "57d6af7",
+    "elapsed_s": 0.7708,
+    "commit": "33f3835",
     "seed": 1337,
-    "output": "[OK] C73 Pollard p-1 Smooth-Prime (512-bit): 5/5 factored, random_prime_ctrl=0/5 (63.2 ms)"
+    "output": "[OK] C73 Pollard p-1 Smooth-Prime (512-bit): 5/5 factored, random_prime_ctrl=0/5 (74.1 ms)"
   },
   {
     "id": "C74",
@@ -1039,10 +1039,10 @@
     "category": "rsa_factoring",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.8189,
-    "commit": "57d6af7",
+    "elapsed_s": 0.7775,
+    "commit": "33f3835",
     "seed": 1337,
-    "output": "[OK] C74 Williams p+1 Lucas Factoring (512-bit): 3/3 factored, random_prime_ctrl=0/3 (280.1 ms)"
+    "output": "[OK] C74 Williams p+1 Lucas Factoring (512-bit): 3/3 factored, random_prime_ctrl=0/3 (304.9 ms)"
   },
   {
     "id": "C75",
@@ -1050,10 +1050,10 @@
     "category": "rsa_factoring",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.6527,
-    "commit": "57d6af7",
+    "elapsed_s": 0.8124,
+    "commit": "33f3835",
     "seed": 1337,
-    "output": "[OK] C75 Lenstra ECM (20-bit factor in 120-bit N): 5/5 factored, prime_ctrl=0/5 (236.0 ms)"
+    "output": "[OK] C75 Lenstra ECM (20-bit factor in 120-bit N): 5/5 factored, prime_ctrl=0/5 (193.4 ms)"
   },
   {
     "id": "C76",
@@ -1061,10 +1061,10 @@
     "category": "ct_sidechannel",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.0742,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0852,
+    "commit": "33f3835",
     "seed": 1337,
-    "output": "[OK] C76 Constant-Time C++20 cswap: 10000/10000 exact, timing_smoke_ratio=1.08x PASS (46.7 ms)"
+    "output": "[OK] C76 Constant-Time C++20 cswap: 10000/10000 exact, timing_smoke_ratio=3.72x PASS (51.2 ms)"
   },
   {
     "id": "C77",
@@ -1072,10 +1072,10 @@
     "category": "ct_sidechannel",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.2798,
-    "commit": "57d6af7",
+    "elapsed_s": 0.1266,
+    "commit": "33f3835",
     "seed": 1337,
-    "output": "[OK] C77 Suite-Wide PCA (319 rows): PC1=0.355, PC1+PC2=0.558, shuf_ctrl_PC1=0.196+/-0.008 PASS (32.7 ms)"
+    "output": "[OK] C77 Suite-Wide PCA (327 rows): PC1=0.358, PC1+PC2=0.561, shuf_ctrl_PC1=0.198+/-0.007 PASS (14.7 ms)"
   },
   {
     "id": "C78",
@@ -1083,10 +1083,10 @@
     "category": "rsa_factoring",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 1.1188,
-    "commit": "57d6af7",
+    "elapsed_s": 0.8811,
+    "commit": "33f3835",
     "seed": 1337,
-    "output": "[OK] C78 Hastad Scaled-Message (e=3, 1024-bit): 20/20 recovered, oaep_ctrl=0/20 (185.5 ms)"
+    "output": "[OK] C78 Hastad Scaled-Message (e=3, 1024-bit): 20/20 recovered, oaep_ctrl=0/20 (190.6 ms)"
   },
   {
     "id": "C79",
@@ -1094,10 +1094,10 @@
     "category": "symmetric_hash",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.1071,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0614,
+    "commit": "33f3835",
     "seed": 1337,
-    "output": "[OK] C79 AES-GCM Multi-Block + AAD Forgery: forged_48B_aad=PASS, unique_nonce_ctrl=0/10 (7.6 ms)"
+    "output": "[OK] C79 AES-GCM Multi-Block + AAD Forgery: forged_48B_aad=PASS, unique_nonce_ctrl=0/10 (1.0 ms)"
   },
   {
     "id": "C80",
@@ -1105,10 +1105,10 @@
     "category": "ct_sidechannel",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.094,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0731,
+    "commit": "33f3835",
     "seed": 1337,
-    "output": "[OK] C80 Constant-Time C++20 add/sub_mod64: 10000/10000 exact PASS (43.8 ms)"
+    "output": "[OK] C80 Constant-Time C++20 add/sub_mod64: 10000/10000 exact PASS (42.1 ms)"
   },
   {
     "id": "C81",
@@ -1116,10 +1116,10 @@
     "category": "ct_sidechannel",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.1781,
-    "commit": "57d6af7",
+    "elapsed_s": 0.1056,
+    "commit": "33f3835",
     "seed": 1337,
-    "output": "[OK] C81 Constant-Time C++20 mul/inv_mod64: 5000/5000 exact PASS (59.3 ms)"
+    "output": "[OK] C81 Constant-Time C++20 mul/inv_mod64: 5000/5000 exact PASS (42.7 ms)"
   },
   {
     "id": "C82",
@@ -1127,10 +1127,10 @@
     "category": "rsa_factoring",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.1347,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0795,
+    "commit": "33f3835",
     "seed": 1337,
-    "output": "[OK] C82 RSA Cross-Mode Padding Confusion: shared_key_forged=1/1 PASS, key_sep_ctrl=0/1 (24.4 ms)"
+    "output": "[OK] C82 RSA Cross-Mode Padding Confusion: shared_key_forged=1/1 PASS, key_sep_ctrl=0/1 (22.8 ms)"
   },
   {
     "id": "C83",
@@ -1138,10 +1138,10 @@
     "category": "protocols_mpc",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.0411,
-    "commit": "57d6af7",
+    "elapsed_s": 0.038,
+    "commit": "33f3835",
     "seed": 1337,
-    "output": "[OK] C83 ElGamal Malleability & Nonce-Reuse: mall=20/20, reuse=20/20, unique_ctrl=0/20 PASS (0.2 ms)"
+    "output": "[OK] C83 ElGamal Malleability & Nonce-Reuse: mall=20/20, reuse=20/20, unique_ctrl=0/20 PASS (0.4 ms)"
   },
   {
     "id": "C84",
@@ -1149,8 +1149,8 @@
     "category": "symmetric_hash",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.0609,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0204,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] C84 SHA3-256 Sponge Length-Extension Immunity: forged=0/20 PASS (0.1 ms)"
   },
@@ -1160,10 +1160,10 @@
     "category": "protocols_mpc",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.6082,
-    "commit": "57d6af7",
+    "elapsed_s": 0.9685,
+    "commit": "33f3835",
     "seed": 1337,
-    "output": "[OK] C85 Paillier Additive Malleability: 20/20 forged E(m1+m2), hmac_ctrl=0/20 PASS (25.6 ms)"
+    "output": "[OK] C85 Paillier Additive Malleability: 20/20 forged E(m1+m2), hmac_ctrl=0/20 PASS (20.9 ms)"
   },
   {
     "id": "C86",
@@ -1171,10 +1171,10 @@
     "category": "rsa_factoring",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.0773,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0548,
+    "commit": "33f3835",
     "seed": 1337,
-    "output": "[OK] C86 RSA-CRT Fault vs Native Guard: unguarded=100/100 factored, guarded_leaks=0/100 PASS (0.9 ms)"
+    "output": "[OK] C86 RSA-CRT Fault vs Native Guard: unguarded=100/100 factored, guarded_leaks=0/100 PASS (1.0 ms)"
   },
   {
     "id": "C87",
@@ -1182,10 +1182,10 @@
     "category": "symmetric_hash",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.3367,
-    "commit": "57d6af7",
+    "elapsed_s": 0.4426,
+    "commit": "33f3835",
     "seed": 1337,
-    "output": "[OK] C87 Scrypt Memory-Hard vs SHA-256: unsalted_unique=1/20, scrypt_unique=5/5 (avg=62.7 ms) PASS (313.6 ms)"
+    "output": "[OK] C87 Scrypt Memory-Hard vs SHA-256: unsalted_unique=1/20, scrypt_unique=5/5 (avg=81.4 ms) PASS (406.9 ms)"
   },
   {
     "id": "C88",
@@ -1193,10 +1193,10 @@
     "category": "ct_sidechannel",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.0939,
-    "commit": "57d6af7",
+    "elapsed_s": 0.1201,
+    "commit": "33f3835",
     "seed": 1337,
-    "output": "[OK] C88 Constant-Time C++20 eq/lt_u64: 10000/10000 + 36 edges exact PASS (20.1 ms)"
+    "output": "[OK] C88 Constant-Time C++20 eq/lt_u64: 10000/10000 + 36 edges exact PASS (41.0 ms)"
   },
   {
     "id": "C89",
@@ -1204,10 +1204,10 @@
     "category": "ct_sidechannel",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.0503,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0985,
+    "commit": "33f3835",
     "seed": 1337,
-    "output": "[OK] C89 Constant-Time C++20 zero/nonzero: 10000/10000 + 6 edges exact PASS (14.1 ms)"
+    "output": "[OK] C89 Constant-Time C++20 zero/nonzero: 10000/10000 + 6 edges exact PASS (28.0 ms)"
   },
   {
     "id": "C90",
@@ -1215,10 +1215,10 @@
     "category": "rsa_factoring",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.6293,
-    "commit": "57d6af7",
+    "elapsed_s": 0.7442,
+    "commit": "33f3835",
     "seed": 1337,
-    "output": "[OK] C90 RSA e=3 Low-Message Cube-Root: 20/20 recovered, oaep_ctrl=0/20 (25.5 ms)"
+    "output": "[OK] C90 RSA e=3 Low-Message Cube-Root: 20/20 recovered, oaep_ctrl=0/20 (32.5 ms)"
   },
   {
     "id": "C91",
@@ -1226,10 +1226,10 @@
     "category": "ecc_dlog",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.076,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0428,
+    "commit": "33f3835",
     "seed": 1337,
-    "output": "[OK] C91 Static DH vs Ephemeral ECDHE Forward Secrecy: static_exposed=10/10, ecdhe_ctrl=0/10 PASS (15.6 ms)"
+    "output": "[OK] C91 Static DH vs Ephemeral ECDHE Forward Secrecy: static_exposed=10/10, ecdhe_ctrl=0/10 PASS (11.3 ms)"
   },
   {
     "id": "C92",
@@ -1237,10 +1237,10 @@
     "category": "symmetric_hash",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.0651,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0538,
+    "commit": "33f3835",
     "seed": 1337,
-    "output": "[OK] C92 ChaCha20-Poly1305 AAD/Tag Integrity: valid=50/50, aad_bypass=0/50, tag_bypass=0/50 PASS (1.4 ms)"
+    "output": "[OK] C92 ChaCha20-Poly1305 AAD/Tag Integrity: valid=50/50, aad_bypass=0/50, tag_bypass=0/50 PASS (1.3 ms)"
   },
   {
     "id": "C93",
@@ -1248,10 +1248,10 @@
     "category": "ecc_dlog",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.1264,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0657,
+    "commit": "33f3835",
     "seed": 1337,
-    "output": "[OK] C93 Ed25519 Batch Verification: valid_batch=PASS, single_corrupt_caught=20/20 (50.0 ms)"
+    "output": "[OK] C93 Ed25519 Batch Verification: valid_batch=PASS, single_corrupt_caught=20/20 (29.3 ms)"
   },
   {
     "id": "C94",
@@ -1259,10 +1259,10 @@
     "category": "symmetric_hash",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.0394,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0456,
+    "commit": "33f3835",
     "seed": 1337,
-    "output": "[OK] C94 HKDF Entropy Extraction: 100/100 unique PRKs, mean_byte=127.3/255 PASS (1.0 ms)"
+    "output": "[OK] C94 HKDF Entropy Extraction: 100/100 unique PRKs, mean_byte=126.4/255 PASS (1.1 ms)"
   },
   {
     "id": "C95",
@@ -1270,10 +1270,10 @@
     "category": "ct_sidechannel",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.0753,
-    "commit": "57d6af7",
+    "elapsed_s": 0.072,
+    "commit": "33f3835",
     "seed": 1337,
-    "output": "[OK] c95_ct_memzero: nonzero_before=63/64, nonzero_after=0/64, sizes_wiped=256/256"
+    "output": "[OK] c95_ct_memzero: nonzero_before=64/64, nonzero_after=0/64, sizes_wiped=256/256"
   },
   {
     "id": "C96",
@@ -1281,10 +1281,10 @@
     "category": "symmetric_hash",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.0461,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0508,
+    "commit": "33f3835",
     "seed": 1337,
-    "output": "[OK] c96_aes_gcm_tag_truncation: 8bit_forged=1/1 (attempts=16), 128bit_forged=0/256, orig_tag_len=16B"
+    "output": "[OK] c96_aes_gcm_tag_truncation: 8bit_forged=1/1 (attempts=108), 128bit_forged=0/256, orig_tag_len=16B"
   },
   {
     "id": "C97",
@@ -1292,10 +1292,10 @@
     "category": "general",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.1285,
-    "commit": "57d6af7",
+    "elapsed_s": 0.1259,
+    "commit": "33f3835",
     "seed": 1337,
-    "output": "[OK] c97_sig_size_speed_bench: RSA1024=128B (0.75ms/50v), P256=70B (3.49ms/50v), Ed25519=64B (5.79ms/50v)"
+    "output": "[OK] c97_sig_size_speed_bench: RSA1024=128B (0.77ms/50v), P256=71B (5.04ms/50v), Ed25519=64B (12.55ms/50v)"
   },
   {
     "id": "C98",
@@ -1303,8 +1303,8 @@
     "category": "ecc_dlog",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.0543,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0274,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c98_dh_generator_validation: collapse=1/1 (s1=1, spm1_in_order2=True), bad_rejected=4/4, good_accepted=1/1"
   },
@@ -1314,8 +1314,8 @@
     "category": "general",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.0335,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0407,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c99_lamport_ots_reuse: verify=2/2, both_preimages_leaked=115/256 (44.9%), ots_reuse_blocked=1/1"
   },
@@ -1325,10 +1325,10 @@
     "category": "general",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.1431,
-    "commit": "57d6af7",
+    "elapsed_s": 0.134,
+    "commit": "33f3835",
     "seed": 1337,
-    "output": "[OK] c100_milestone_integrity: challenge_files=306 (py=303, sage=3), missing_docstrings=0, missing_runner=0, version_sync=True (7.0.0), results_rows=323, fails=0, skips=2 PASS"
+    "output": "[OK] c100_milestone_integrity: challenge_files=314 (py=311, sage=3), missing_docstrings=0, missing_runner=0, version_sync=True (7.1.0), results_rows=331, fails=0, skips=2 PASS"
   },
   {
     "id": "C101",
@@ -1336,8 +1336,8 @@
     "category": "pqc_lattice",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.0284,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0333,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c101_wots_checksum_forgery: no_csum_forged=20/20, with_csum_forged=0/20"
   },
@@ -1347,8 +1347,8 @@
     "category": "protocols_mpc",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.1363,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0601,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c102_hpke_context_binding: unbound_replay=10/10, bound_valid=10/10, bound_replay=0/10"
   },
@@ -1358,10 +1358,10 @@
     "category": "ct_sidechannel",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.3062,
-    "commit": "57d6af7",
+    "elapsed_s": 0.2147,
+    "commit": "33f3835",
     "seed": 1337,
-    "output": "[OK] c103_ct_memcpy_if: exact=1000/1000, timing_smoke_ratio=1.24x PASS"
+    "output": "[OK] c103_ct_memcpy_if: exact=1000/1000, timing_smoke_ratio=0.82x PASS"
   },
   {
     "id": "C104",
@@ -1369,10 +1369,10 @@
     "category": "symmetric_hash",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.2565,
-    "commit": "57d6af7",
+    "elapsed_s": 0.1056,
+    "commit": "33f3835",
     "seed": 1337,
-    "output": "[OK] c104_hmac_short_key_bruteforce: weak16_recovered=1/1 (attempts=44140), strong256_hits=0/256"
+    "output": "[OK] c104_hmac_short_key_bruteforce: weak16_recovered=1/1 (attempts=20429), strong256_hits=0/256"
   },
   {
     "id": "C105",
@@ -1380,8 +1380,8 @@
     "category": "symmetric_hash",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.0364,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0695,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c105_pbkdf2_salt_reuse: fixed_salt_unique=1/20, random_salt_unique=20/20"
   },
@@ -1391,8 +1391,8 @@
     "category": "symmetric_hash",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.0506,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0323,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c106_merkle_inclusion_proof: valid=16/16, tampered_sib_bypass=0/16, wrong_leaf_bypass=0/16"
   },
@@ -1402,8 +1402,8 @@
     "category": "symmetric_hash",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.0654,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0546,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c107_aead_key_commitment: valid=20/20, wrong_key_bypass=0/20"
   },
@@ -1413,10 +1413,10 @@
     "category": "ct_sidechannel",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.2981,
-    "commit": "57d6af7",
+    "elapsed_s": 0.2589,
+    "commit": "33f3835",
     "seed": 1337,
-    "output": "[OK] c108_ct_cswap_bytes: exact=1000/1000, timing_smoke_ratio=1.01x PASS"
+    "output": "[OK] c108_ct_cswap_bytes: exact=1000/1000, timing_smoke_ratio=1.39x PASS"
   },
   {
     "id": "C109",
@@ -1424,8 +1424,8 @@
     "category": "ecc_dlog",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.0722,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0155,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c109_ecdsa_rfc6979_determinism: repeat_match=20/20, distinct_msgs_unique_k=20/20"
   },
@@ -1435,8 +1435,8 @@
     "category": "symmetric_hash",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.072,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0565,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c110_shamir_share_refresh: refreshed_ok=20/20, mixed_epoch_leak=0/20"
   },
@@ -1446,8 +1446,8 @@
     "category": "rsa_factoring",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.1088,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0652,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c111_rsa_pss_salt_length: salt0_unique=1/20, max_salt_unique=20/20"
   },
@@ -1457,8 +1457,8 @@
     "category": "symmetric_hash",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.0778,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0341,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c112_hkdf_expand_limit: max_8160B_ok=1/1, over_8161B_rejected=1/1"
   },
@@ -1468,8 +1468,8 @@
     "category": "symmetric_hash",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.0394,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0635,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c113_aes_gcm_zero_iv_leak: zero_iv_unique=1/20, random_iv_unique=20/20"
   },
@@ -1479,8 +1479,8 @@
     "category": "ct_sidechannel",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.0747,
-    "commit": "57d6af7",
+    "elapsed_s": 0.1,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c114_ct_minmax_u64: random=10000/10000, edges=36/36 PASS"
   },
@@ -1490,8 +1490,8 @@
     "category": "ecc_dlog",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.0943,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0399,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c115_ed25519_canonical_s_check: valid=20/20, malleated_s_plus_L_accepted=0/20"
   },
@@ -1501,8 +1501,8 @@
     "category": "rsa_factoring",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.1143,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0784,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c116_rsa_oaep_label_binding: valid=20/20, wrong_label_bypass=0/40"
   },
@@ -1512,10 +1512,10 @@
     "category": "symmetric_hash",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.0253,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0238,
+    "commit": "33f3835",
     "seed": 1337,
-    "output": "[OK] c117_hmac_truncation_forgery: 8bit_forged=1/1 (attempts=66), 512bit_forged=0/256"
+    "output": "[OK] c117_hmac_truncation_forgery: 8bit_forged=1/1 (attempts=176), 512bit_forged=0/256"
   },
   {
     "id": "C118",
@@ -1523,8 +1523,8 @@
     "category": "general",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.1003,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0717,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c118_p256_offcurve_point_rejection: valid=20/20, offcurve_rejected=20/20"
   },
@@ -1534,8 +1534,8 @@
     "category": "symmetric_hash",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.0333,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0461,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c119_aes_gmac_aad_only: valid=20/20, aad_tamper_bypass=0/20"
   },
@@ -1545,8 +1545,8 @@
     "category": "ct_sidechannel",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.0678,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0997,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c120_ct_rotate_u64: random=10000/10000, edges=40/40 PASS"
   },
@@ -1556,8 +1556,8 @@
     "category": "general",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.101,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0884,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c121_x448_key_agreement: matched=20/20 (56B), wrong_peer_match=0/20"
   },
@@ -1567,8 +1567,8 @@
     "category": "general",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.0874,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0648,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c122_ed448_sign_verify: valid=20/20 (114B), msg_tamper_bypass=0/20, sig_tamper_bypass=0/20"
   },
@@ -1578,8 +1578,8 @@
     "category": "symmetric_hash",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.0227,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0268,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c123_aes_key_wrap_rfc3394: valid=20/20 (40B), tamper_bypass=0/20"
   },
@@ -1589,8 +1589,8 @@
     "category": "symmetric_hash",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.0523,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0259,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c124_poly1305_mac_standalone: valid=20/20 (16B), msg_tamper_bypass=0/20, tag_tamper_bypass=0/20"
   },
@@ -1600,8 +1600,8 @@
     "category": "symmetric_hash",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.0211,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0155,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c125_aes_key_wrap_with_padding: valid=20/20, tamper_bypass=0/20"
   },
@@ -1611,8 +1611,8 @@
     "category": "ct_sidechannel",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.09,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0832,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c126_ct_bswap_popcount64: random=10000/10000, edges=7/7 PASS"
   },
@@ -1622,8 +1622,8 @@
     "category": "symmetric_hash",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.0168,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0134,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c127_blake2b_keyed_mac: valid=20/20, cross_person_eq=0/20, tamper_bypass=0/20"
   },
@@ -1633,8 +1633,8 @@
     "category": "symmetric_hash",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.0187,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0239,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c128_shake256_xof_domain_sep: raw_prefix_collision=20/20, domain_sep_collision=0/20"
   },
@@ -1644,8 +1644,8 @@
     "category": "symmetric_hash",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.0723,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0683,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c129_aes_ccm_aead: valid=20/20, aad_bypass=0/20, ct_bypass=0/20"
   },
@@ -1655,8 +1655,8 @@
     "category": "symmetric_hash",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.0785,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0585,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c130_hkdf_expand_equivalence: exact_match=20/20, diff_salt_collision=0/20"
   },
@@ -1666,8 +1666,8 @@
     "category": "symmetric_hash",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.0429,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0291,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c131_aes_gcmsiv_nonce_misuse: distinct_cts=20/20, valid=20/20, tamper_bypass=0/20"
   },
@@ -1677,10 +1677,10 @@
     "category": "general",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.1771,
-    "commit": "57d6af7",
+    "elapsed_s": 0.1758,
+    "commit": "33f3835",
     "seed": 1337,
-    "output": "[OK] c132_scrypt_cost_scaling: n4096=11.3ms, n16384=64.9ms (ratio=5.75x), deterministic=1/1"
+    "output": "[OK] c132_scrypt_cost_scaling: n4096=13.0ms, n16384=73.6ms (ratio=5.65x), deterministic=1/1"
   },
   {
     "id": "C133",
@@ -1688,8 +1688,8 @@
     "category": "ct_sidechannel",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.1001,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0919,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c133_ct_clz_ctz64: random=10000/10000, edges=66/66 PASS"
   },
@@ -1699,8 +1699,8 @@
     "category": "ecc_dlog",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.1522,
-    "commit": "57d6af7",
+    "elapsed_s": 0.1093,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c134_ecdsa_secp256k1_low_s: valid=20/20, tamper_bypass=0/20, low_s_valid=20/20"
   },
@@ -1710,8 +1710,8 @@
     "category": "ct_sidechannel",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.0257,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0178,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c135_sha512_256_distinct_iv: distinct_from_trunc_sha512=20/20"
   },
@@ -1721,8 +1721,8 @@
     "category": "ecc_dlog",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.1784,
-    "commit": "57d6af7",
+    "elapsed_s": 0.1108,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c136_x509_ed25519_cert_verify: valid=10/10, tbs_tamper_bypass=0/10"
   },
@@ -1732,8 +1732,8 @@
     "category": "symmetric_hash",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.0615,
-    "commit": "57d6af7",
+    "elapsed_s": 0.071,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c137_aes_ocb3_aead: valid=20/20, aad_bypass=0/20, ct_bypass=0/20"
   },
@@ -1743,8 +1743,8 @@
     "category": "general",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.1385,
-    "commit": "57d6af7",
+    "elapsed_s": 0.1488,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c138_x509_ca_chain_verify: valid_leaf=10/10, rogue_ca_accepted=0/10"
   },
@@ -1754,8 +1754,8 @@
     "category": "ct_sidechannel",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.097,
-    "commit": "57d6af7",
+    "elapsed_s": 0.1042,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c139_ct_absdiff_satsub_u64: random=10000/10000, edges=36/36 PASS"
   },
@@ -1765,8 +1765,8 @@
     "category": "symmetric_hash",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.0527,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0712,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c140_hkdf_sha512_ceiling: distinct_from_sha256=20/20, max_16320B_ok=1/1, over_16321B_rejected=1/1"
   },
@@ -1776,8 +1776,8 @@
     "category": "rsa_factoring",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.1083,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0969,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c141_rsa_oaep_ind_cpa: unique_cts=20/20, tamper_bypass=0/20"
   },
@@ -1787,8 +1787,8 @@
     "category": "symmetric_hash",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.021,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0191,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c142_hmac_sha3_256_integrity: valid=20/20 (32B), msg_bypass=0/20, tag_bypass=0/20"
   },
@@ -1798,8 +1798,8 @@
     "category": "symmetric_hash",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.2786,
-    "commit": "57d6af7",
+    "elapsed_s": 0.2638,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c143_aes_ecb_byte_at_a_time: ecb_recovered=10/10, cbc_rand_iv_ctrl=0/10"
   },
@@ -1809,8 +1809,8 @@
     "category": "symmetric_hash",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.0531,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0774,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c144_aes_cbc_iv_equals_key: key_recovered=20/20, rand_iv_ctrl=0/20"
   },
@@ -1820,8 +1820,8 @@
     "category": "ecc_dlog",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.0243,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0247,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c145_ecdsa_related_nonce_offset: recovered=20/20, csprng_ctrl=0/20"
   },
@@ -1831,8 +1831,8 @@
     "category": "rsa_factoring",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.199,
-    "commit": "57d6af7",
+    "elapsed_s": 0.1634,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c146_rsa_blind_sig_forgery: textbook_forged=20/20, rsa_pss_ctrl=0/20"
   },
@@ -1842,8 +1842,8 @@
     "category": "symmetric_hash",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 5.3316,
-    "commit": "57d6af7",
+    "elapsed_s": 4.772,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c147_rc4_second_byte_bias: rc4_recovered=5/5 (samples=20000), chacha20_ctrl=0/5"
   },
@@ -1853,8 +1853,8 @@
     "category": "general",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.4302,
-    "commit": "57d6af7",
+    "elapsed_s": 0.4344,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c148_truncated_lcg_crack: lcg48_cracked=10/10, csprng_ctrl=0/10"
   },
@@ -1864,8 +1864,8 @@
     "category": "symmetric_hash",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.0764,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0721,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c149_aes_ecb_cut_and_paste: ecb_forged=20/20, aesgcm_ctrl=0/20"
   },
@@ -1875,8 +1875,8 @@
     "category": "symmetric_hash",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.0462,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0606,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c150_aes_ctr_bitflip_privilege: ctr_forged=20/20, aesgcm_ctrl=0/20"
   },
@@ -1886,8 +1886,8 @@
     "category": "symmetric_hash",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 1.2763,
-    "commit": "57d6af7",
+    "elapsed_s": 0.9085,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c151_repeating_key_xor_crack: xor_recovered=10/10, chacha20_ctrl=0/10"
   },
@@ -1897,8 +1897,8 @@
     "category": "rsa_factoring",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.9162,
-    "commit": "57d6af7",
+    "elapsed_s": 0.8125,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c152_rsa_leaked_d_factoring: factored=20/20 (1024-bit), wrong_d_ctrl=0/20"
   },
@@ -1908,8 +1908,8 @@
     "category": "symmetric_hash",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.045,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0452,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c153_xorshift32_state_inversion: cracked=20/20, csprng_ctrl=0/20"
   },
@@ -1919,8 +1919,8 @@
     "category": "rsa_factoring",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.2094,
-    "commit": "57d6af7",
+    "elapsed_s": 0.2446,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c154_rabin_cca_factoring: factored=20/20 (1024-bit), padded_oracle_ctrl=0/20"
   },
@@ -1930,8 +1930,8 @@
     "category": "symmetric_hash",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.2865,
-    "commit": "57d6af7",
+    "elapsed_s": 0.1979,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c155_aes_ecb_random_prefix_oracle: ecb_recovered=10/10, cbc_rand_iv_ctrl=0/10"
   },
@@ -1941,8 +1941,8 @@
     "category": "symmetric_hash",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 1.5859,
-    "commit": "57d6af7",
+    "elapsed_s": 1.3587,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c156_ctr_many_time_pad_crack: reused_nonce_recovered=10/10, unique_nonce_ctrl=0/10"
   },
@@ -1952,8 +1952,8 @@
     "category": "general",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.0973,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0919,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c157_srp_zero_key_bypass: unvalidated_bypassed=20/20, rfc5054_ctrl=0/20"
   },
@@ -1963,8 +1963,8 @@
     "category": "ecc_dlog",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.5136,
-    "commit": "57d6af7",
+    "elapsed_s": 0.3442,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c158_ecdsa_small_k_bruteforce: recovered=10/10, csprng_ctrl=0/10"
   },
@@ -1974,8 +1974,8 @@
     "category": "symmetric_hash",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.1859,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0428,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c159_cbc_mac_iv_forgery: cbcmac_forged=20/20, hmac_ctrl=0/20"
   },
@@ -1985,8 +1985,8 @@
     "category": "general",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.0709,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0615,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c160_joux_multicollision: 16way_multicollisions=10/10, sha256_ctrl=0/10"
   },
@@ -1996,8 +1996,8 @@
     "category": "general",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.7113,
-    "commit": "57d6af7",
+    "elapsed_s": 0.4508,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c161_knapsack_lll_break: mh24_recovered=10/10, high_density_ctrl=0/10"
   },
@@ -2007,8 +2007,8 @@
     "category": "rsa_factoring",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 1.6761,
-    "commit": "57d6af7",
+    "elapsed_s": 1.4993,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c162_rsa_leaked_phi_factoring: factored=20/20 (2048-bit), wrong_phi_ctrl=0/20"
   },
@@ -2018,8 +2018,8 @@
     "category": "symmetric_hash",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.0493,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0566,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c163_hill_cipher_kpa_break: hill_recovered=20/20, aes128_ctrl=0/20"
   },
@@ -2029,8 +2029,8 @@
     "category": "symmetric_hash",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.4284,
-    "commit": "57d6af7",
+    "elapsed_s": 0.6391,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c164_mitm_double_aes: mitm_recovered=10/10 (2x12-bit), aes128_ctrl=0/10"
   },
@@ -2040,8 +2040,8 @@
     "category": "general",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.0706,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0704,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c165_lfsr_berlekamp_massey: lfsr32_cracked=20/20, chacha20_ctrl=0/20"
   },
@@ -2051,8 +2051,8 @@
     "category": "ecc_dlog",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.0482,
-    "commit": "57d6af7",
+    "elapsed_s": 0.1407,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c166_bsgs_dlog_32bit: bsgs24_recovered=10/10, large_exp_ctrl=0/10"
   },
@@ -2062,8 +2062,8 @@
     "category": "general",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.027,
-    "commit": "57d6af7",
+    "elapsed_s": 0.029,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c167_crc32_linearity_forgery: crc32_forged=20/20, sha256_ctrl=0/20"
   },
@@ -2073,8 +2073,8 @@
     "category": "ecc_dlog",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.0205,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0779,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c168_ecdsa_cross_user_nonce_reuse: bob_key_recovered=20/20, csprng_ctrl=0/20"
   },
@@ -2084,8 +2084,8 @@
     "category": "symmetric_hash",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.06,
-    "commit": "57d6af7",
+    "elapsed_s": 0.068,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c169_affine_cipher_kpa_break: affine_recovered=20/20, aes128_ctrl=0/20"
   },
@@ -2095,8 +2095,8 @@
     "category": "symmetric_hash",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.0364,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0597,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c170_aes_cfb_bitflip_forgery: cfb_forged=20/20, aesgcm_ctrl=0/20"
   },
@@ -2106,8 +2106,8 @@
     "category": "symmetric_hash",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.054,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0366,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c171_aes_ofb_iv_reuse: reused_iv_recovered=20/20, unique_iv_ctrl=0/20"
   },
@@ -2117,8 +2117,8 @@
     "category": "general",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.2479,
-    "commit": "57d6af7",
+    "elapsed_s": 0.2499,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c172_dixon_random_squares: factored=10/10 (28-bit), prime_ctrl=0/10"
   },
@@ -2128,8 +2128,8 @@
     "category": "symmetric_hash",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.1865,
-    "commit": "57d6af7",
+    "elapsed_s": 0.2557,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c173_shamir_additive_malleability: shifted=20/20, feldman_vss_ctrl=0/20"
   },
@@ -2139,8 +2139,8 @@
     "category": "protocols_mpc",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.0335,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0433,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c174_elgamal_small_order_gen: recovered=20/20 (q=256), full_order_ctrl=0/20"
   },
@@ -2150,8 +2150,8 @@
     "category": "symmetric_hash",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.0718,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0873,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c175_feistel_2round_kpa_break: feistel2_recovered=20/20, aes128_ctrl=0/20"
   },
@@ -2161,8 +2161,8 @@
     "category": "rsa_factoring",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.5711,
-    "commit": "57d6af7",
+    "elapsed_s": 0.5055,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c176_rsa_common_prime_multi_target: vuln_factored=10/10, indep_ctrl=0/15"
   },
@@ -2172,8 +2172,8 @@
     "category": "symmetric_hash",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.0332,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0428,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c177_aes_cbc_chosen_iv_distinguisher: distinguished=20/20, rand_iv_ctrl=0/20"
   },
@@ -2183,8 +2183,8 @@
     "category": "symmetric_hash",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.4855,
-    "commit": "57d6af7",
+    "elapsed_s": 0.4111,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c178_caesar_chi_squared_break: shift_recovered=20/20, chacha20_ctrl=0/20"
   },
@@ -2194,8 +2194,8 @@
     "category": "ecc_dlog",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.0126,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0277,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c179_ecdsa_zero_sig_bypass: buggy_forged=20/20, strict_range_ctrl=0/20"
   },
@@ -2205,8 +2205,8 @@
     "category": "rsa_factoring",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.0851,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0659,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c180_rsa_degenerate_e1: e1_forged=20/20, rsa_pss_ctrl=0/20"
   },
@@ -2216,8 +2216,8 @@
     "category": "general",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.0307,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0665,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c181_otp_crib_drag_recovery: reused_recovered=20/20, true_otp_ctrl=0/20"
   },
@@ -2227,8 +2227,8 @@
     "category": "rsa_factoring",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.5548,
-    "commit": "57d6af7",
+    "elapsed_s": 0.6389,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c182_pollard_pm1_factoring: factored=10/10, safe_prime_ctrl=0/10"
   },
@@ -2238,8 +2238,8 @@
     "category": "rsa_factoring",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.7185,
-    "commit": "57d6af7",
+    "elapsed_s": 0.7402,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c183_pollard_rho_dlog: recovered=10/10 (22-bit q), large_order_ctrl=0/10"
   },
@@ -2249,8 +2249,8 @@
     "category": "rsa_factoring",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.2332,
-    "commit": "57d6af7",
+    "elapsed_s": 0.1684,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c184_rsa_small_m_cuberoot: recovered=20/20, oaep_ctrl=0/20"
   },
@@ -2260,8 +2260,8 @@
     "category": "ecc_dlog",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.1092,
-    "commit": "57d6af7",
+    "elapsed_s": 0.1324,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c185_dh_unauthenticated_mitm: mitm_intercepted=20/20, ed25519_auth_ctrl=0/20"
   },
@@ -2271,8 +2271,8 @@
     "category": "symmetric_hash",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.0499,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0663,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c186_cbcmac_length_extension: forged=20/20, hmac_ctrl=0/20"
   },
@@ -2282,8 +2282,8 @@
     "category": "symmetric_hash",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 1.7391,
-    "commit": "57d6af7",
+    "elapsed_s": 1.9509,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c187_vigenere_ic_break: recovered=20/20, chacha20_ctrl=0/20"
   },
@@ -2293,8 +2293,8 @@
     "category": "rsa_factoring",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.3593,
-    "commit": "57d6af7",
+    "elapsed_s": 0.3953,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c188_rsa_crt_dp_dq_mismatch: factored=20/20 (1024-bit), guarded_ctrl=0/20"
   },
@@ -2304,8 +2304,8 @@
     "category": "symmetric_hash",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.043,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0676,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c189_ecb_block_reordering: ecb_forged=20/20, aesgcm_ctrl=0/20"
   },
@@ -2315,8 +2315,8 @@
     "category": "general",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.5877,
-    "commit": "57d6af7",
+    "elapsed_s": 0.5302,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c190_dsa_nonce_reuse_recovery: recovered=20/20, distinct_nonce_ctrl=0/20"
   },
@@ -2326,8 +2326,8 @@
     "category": "symmetric_hash",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.0213,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0195,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c191_hmac_equivalent_keys: equiv_collided=20/20, fixed32_ctrl=0/20"
   },
@@ -2337,8 +2337,8 @@
     "category": "general",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.1763,
-    "commit": "57d6af7",
+    "elapsed_s": 0.1541,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c192_columnar_transposition_break: recovered=20/20, chacha20_ctrl=0/20"
   },
@@ -2348,8 +2348,8 @@
     "category": "rsa_factoring",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 1.1652,
-    "commit": "57d6af7",
+    "elapsed_s": 0.8693,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c193_rsa_small_crt_dp: factored=10/10, full_dp_ctrl=0/10"
   },
@@ -2359,8 +2359,8 @@
     "category": "symmetric_hash",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.083,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0501,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c194_cbc_tail_truncation_forgery: cbc_forged=20/20, aesgcm_ctrl=0/20"
   },
@@ -2370,8 +2370,8 @@
     "category": "ecc_dlog",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.3227,
-    "commit": "57d6af7",
+    "elapsed_s": 0.2627,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c195_ecdsa_partial_nonce_search: recovered=10/10 (8-bit suffix), csprng_ctrl=0/10"
   },
@@ -2381,8 +2381,8 @@
     "category": "protocols_mpc",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.8181,
-    "commit": "57d6af7",
+    "elapsed_s": 0.5592,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c196_paillier_reused_r_leak: recovered=20/20, fresh_r_ctrl=0/20"
   },
@@ -2392,8 +2392,8 @@
     "category": "symmetric_hash",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.0567,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0533,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c197_rail_fence_cipher_break: recovered=20/20, chacha20_ctrl=0/20"
   },
@@ -2403,8 +2403,8 @@
     "category": "symmetric_hash",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.0271,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0172,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c198_xtea_reduced_round_diff: distinguished=20/20, full64_ctrl=0/20"
   },
@@ -2414,8 +2414,8 @@
     "category": "ecc_dlog",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.913,
-    "commit": "57d6af7",
+    "elapsed_s": 0.5984,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c199_schnorr_nonce_reuse_recovery: recovered=20/20, distinct_nonce_ctrl=0/20"
   },
@@ -2425,10 +2425,10 @@
     "category": "general",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.1923,
-    "commit": "57d6af7",
+    "elapsed_s": 0.1955,
+    "commit": "33f3835",
     "seed": 1337,
-    "output": "[OK] c200_bicentennial_milestone_gate: files=306 (py=303, sage=3), version_sync=7.0.0, results_rows=323, fails=0 PASS"
+    "output": "[OK] c200_bicentennial_milestone_gate: files=314 (py=311, sage=3), version_sync=7.1.0, results_rows=331, fails=0 PASS"
   },
   {
     "id": "C201",
@@ -2436,8 +2436,8 @@
     "category": "symmetric_hash",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.0944,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0773,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c201_aes_gcm_siv_vs_gcm_nonce_reuse: gcm_recovered=20/20, aesgcmsiv_ctrl=0/20"
   },
@@ -2447,8 +2447,8 @@
     "category": "rsa_factoring",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.1882,
-    "commit": "57d6af7",
+    "elapsed_s": 0.4809,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c202_rsa_pkcs1v15_bleichenbacher_06_cube: naive_forged=20/20, strict_der_ctrl=0/20"
   },
@@ -2458,8 +2458,8 @@
     "category": "ecc_dlog",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.1468,
-    "commit": "57d6af7",
+    "elapsed_s": 0.1038,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c203_ecdsa_sighash_single_bug: replayed=20/20, bound_sighash_ctrl=0/20"
   },
@@ -2469,8 +2469,8 @@
     "category": "general",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.2743,
-    "commit": "57d6af7",
+    "elapsed_s": 0.1988,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c204_md_chosen_prefix_collision: collided=10/10 (24-bit), sha256_ctrl=0/10"
   },
@@ -2480,8 +2480,8 @@
     "category": "general",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.0734,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0897,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c205_substitution_cipher_bigram_break: recovered=5/5, chacha20_ctrl=0/5"
   },
@@ -2491,8 +2491,8 @@
     "category": "rsa_factoring",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.1271,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0802,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c206_rsa_small_e_coppersmith_pad: recovered=20/20, oaep_ctrl=0/20"
   },
@@ -2502,8 +2502,8 @@
     "category": "symmetric_hash",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.034,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0235,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c207_chacha20_poly1305_poly_key_reuse: forged=20/20, unique_key_ctrl=0/20"
   },
@@ -2513,8 +2513,8 @@
     "category": "symmetric_hash",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.1117,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0365,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c208_jwt_alg_none_bypass: bypassed=20/20, strict_allowlist_ctrl=0/20"
   },
@@ -2524,8 +2524,8 @@
     "category": "ecc_dlog",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.0479,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0152,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c209_ecdh_twist_security_leak: recovered=10/10 (r_t=16), on_curve_ctrl=0/10"
   },
@@ -2535,8 +2535,8 @@
     "category": "symmetric_hash",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.109,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0852,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c210_des_weak_key_involution: involutions=20/20, aes128_ctrl=0/20"
   },
@@ -2546,8 +2546,8 @@
     "category": "symmetric_hash",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.0659,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0413,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c211_pbkdf2_hmac_key_wrap_equiv: collided=20/20, distinct_pw_ctrl=0/20"
   },
@@ -2557,8 +2557,8 @@
     "category": "rsa_factoring",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.3124,
-    "commit": "57d6af7",
+    "elapsed_s": 0.1557,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c212_rsa_malleable_unpadded_multiply: recovered=20/20, oaep_ctrl=0/20"
   },
@@ -2568,8 +2568,8 @@
     "category": "symmetric_hash",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.1445,
-    "commit": "57d6af7",
+    "elapsed_s": 0.1022,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c213_aes_gcm_short_nonce_collision: collided=10/10 (20-bit), nonce96_ctrl=0/10"
   },
@@ -2579,8 +2579,8 @@
     "category": "ecc_dlog",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 1.7391,
-    "commit": "57d6af7",
+    "elapsed_s": 1.9213,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c214_ecdsa_pubkey_recovery_ambiguity: ambiguous=20/20, bound_v_ctrl=0/20"
   },
@@ -2590,8 +2590,8 @@
     "category": "protocols_mpc",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.9233,
-    "commit": "57d6af7",
+    "elapsed_s": 0.8587,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c215_elgamal_ciphertext_malleability: malleated=20/20, aesgcm_ctrl=0/20"
   },
@@ -2601,8 +2601,8 @@
     "category": "symmetric_hash",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.0959,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0288,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c216_sha256_xor_mac_forgery: forged=20/20, hmac_ctrl=0/20"
   },
@@ -2612,8 +2612,8 @@
     "category": "symmetric_hash",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.1595,
-    "commit": "57d6af7",
+    "elapsed_s": 0.1137,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c217_rc4_weak_iv_fms_bias: rc4_recovered=5/5, chacha20_ctrl=0/5"
   },
@@ -2623,8 +2623,8 @@
     "category": "symmetric_hash",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.1045,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0691,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c218_playfair_digraph_symmetry_break: distinguished=20/20, aes128_ctrl=0/20"
   },
@@ -2634,8 +2634,8 @@
     "category": "rsa_factoring",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.9262,
-    "commit": "57d6af7",
+    "elapsed_s": 0.5613,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c219_rsa_multi_prime_shared_factor: shared_factored=10/10, indep_ctrl=0/10"
   },
@@ -2645,8 +2645,8 @@
     "category": "symmetric_hash",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.1315,
-    "commit": "57d6af7",
+    "elapsed_s": 0.1006,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c220_aes_cbc_iv_first_block_forge: cbc_forged=20/20, aesgcm_ctrl=0/20"
   },
@@ -2656,8 +2656,8 @@
     "category": "ecc_dlog",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.0444,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0565,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c221_ed25519_small_order_pubkey_bypass: naive_forged=20/20, strict_ctrl=0/20"
   },
@@ -2667,8 +2667,8 @@
     "category": "ecc_dlog",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.8829,
-    "commit": "57d6af7",
+    "elapsed_s": 0.5416,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c222_dh_composite_modulus_crt: recovered=10/10, safe_prime_ctrl=0/10"
   },
@@ -2678,8 +2678,8 @@
     "category": "symmetric_hash",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.0572,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0776,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c223_hmac_prefix_oracle_forgery: forged=20/20, compare_digest_ctrl=0/20"
   },
@@ -2689,8 +2689,8 @@
     "category": "symmetric_hash",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.1136,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0471,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c224_feistel_slide_attack_distinguisher: slid_hits=20/20, distinct_rk_ctrl=0/20"
   },
@@ -2700,8 +2700,8 @@
     "category": "symmetric_hash",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.0557,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0791,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c225_aes_ctr_counter_wrap_reuse: wrapped_recovered=10/10, ctr128_ctrl=0/10"
   },
@@ -2711,8 +2711,8 @@
     "category": "rsa_factoring",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.8105,
-    "commit": "57d6af7",
+    "elapsed_s": 0.7269,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c226_rsa_fermat_imbalanced_shift: factored=10/10 (k=3), random_ratio_ctrl=0/10"
   },
@@ -2722,8 +2722,8 @@
     "category": "symmetric_hash",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.0581,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0598,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c227_aes_gcm_zero_ghash_key_forgery: forged=20/20, aesgcm_ctrl=0/20"
   },
@@ -2733,8 +2733,8 @@
     "category": "ecc_dlog",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.0845,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0738,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c228_ecdsa_hash_truncation_confusion: forged=20/20, sha256_ctrl=0/20"
   },
@@ -2744,8 +2744,8 @@
     "category": "symmetric_hash",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.053,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0351,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c229_shamir_threshold_boundary: t3_recovered=20/20, tm1_ctrl=0/20"
   },
@@ -2755,8 +2755,8 @@
     "category": "symmetric_hash",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.0333,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0315,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c230_speck_reduced_round_diff: distinguished=20/20, full22_ctrl=0/20"
   },
@@ -2766,8 +2766,8 @@
     "category": "general",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.0487,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0301,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c231_crc16_linearity_patch: forged=20/20, sha256_ctrl=0/20"
   },
@@ -2777,8 +2777,8 @@
     "category": "symmetric_hash",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.0689,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0579,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c232_atbash_involution_break: recovered=20/20, chacha20_ctrl=0/20"
   },
@@ -2788,8 +2788,8 @@
     "category": "rsa_factoring",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.6577,
-    "commit": "57d6af7",
+    "elapsed_s": 0.823,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c233_rsa_reused_prime_different_e: recovered=20/20, indep_ctrl=0/20"
   },
@@ -2799,8 +2799,8 @@
     "category": "symmetric_hash",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.036,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0868,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c234_aes_cbc_iv_reuse_prefix_leak: distinguished=20/20, rand_iv_ctrl=0/20"
   },
@@ -2810,8 +2810,8 @@
     "category": "ecc_dlog",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.0451,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0888,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c235_ecdsa_cross_domain_k_reuse: recovered=20/20, domain_sep_ctrl=0/20"
   },
@@ -2821,8 +2821,8 @@
     "category": "symmetric_hash",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.0465,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0536,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c236_hkdf_salt_zero_vs_empty: equiv_collided=20/20, rand_salt_ctrl=0/20"
   },
@@ -2832,8 +2832,8 @@
     "category": "symmetric_hash",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.0588,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0463,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c237_tea_equivalent_keys_property: collided=20/20, aes128_ctrl=0/20"
   },
@@ -2843,8 +2843,8 @@
     "category": "general",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.0539,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0509,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c238_rot13_self_inverse_break: recovered=20/20, chacha20_ctrl=0/20"
   },
@@ -2854,8 +2854,8 @@
     "category": "symmetric_hash",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.0279,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0197,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c239_merkle_tree_odd_leaf_duplication: collided=20/20, safe_merkle_ctrl=0/20"
   },
@@ -2865,8 +2865,8 @@
     "category": "rsa_factoring",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.5497,
-    "commit": "57d6af7",
+    "elapsed_s": 0.7096,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c240_rsa_wiener_small_d_512: recovered=20/20, std_e65537_ctrl=0/20"
   },
@@ -2876,8 +2876,8 @@
     "category": "symmetric_hash",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.0268,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0675,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c241_aes_ecb_known_block_dictionary: decoded=20/20, aesgcm_ctrl=0/20"
   },
@@ -2887,8 +2887,8 @@
     "category": "ecc_dlog",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.105,
-    "commit": "57d6af7",
+    "elapsed_s": 0.1214,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c242_ecdsa_low_r_grinding_distinguisher: distinguished=20/20, uniform_ctrl=0/20"
   },
@@ -2898,8 +2898,8 @@
     "category": "symmetric_hash",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.035,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0996,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c243_chacha20_counter_overlap_reuse: recovered=20/20, distinct_nonce_ctrl=0/20"
   },
@@ -2909,8 +2909,8 @@
     "category": "symmetric_hash",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.0879,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0881,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c244_pbkdf2_iter1_pin_crack: cracked=20/20, high_entropy_ctrl=0/20"
   },
@@ -2920,8 +2920,8 @@
     "category": "symmetric_hash",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.0478,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0916,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c245_polybius_square_break: recovered=20/20, chacha20_ctrl=0/20"
   },
@@ -2931,8 +2931,8 @@
     "category": "symmetric_hash",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.0258,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0421,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c246_sha256_concat_field_confusion: collided=20/20, len_prefix_ctrl=0/20"
   },
@@ -2942,8 +2942,8 @@
     "category": "pqc_lattice",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.084,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0922,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c247_mlkem_fo_implicit_rejection: explicit_oracle=20/20, implicit_ctrl=0/20"
   },
@@ -2953,8 +2953,8 @@
     "category": "ecc_dlog",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.089,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0984,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c248_ed25519ph_domain_confusion: cross_mode_forged=20/20, dom2_ctrl=0/20"
   },
@@ -2964,8 +2964,8 @@
     "category": "symmetric_hash",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.0686,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0819,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c249_aead_invisible_salamander_commitment: collided=20/20, committing_ctrl=0/20"
   },
@@ -2975,10 +2975,10 @@
     "category": "general",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.1374,
-    "commit": "57d6af7",
+    "elapsed_s": 0.168,
+    "commit": "33f3835",
     "seed": 1337,
-    "output": "[OK] c250_quarter_millennium_milestone_gate: files=306 (py=303, sage=3), version_sync=7.0.0, results_rows=323, fails=0 PASS"
+    "output": "[OK] c250_quarter_millennium_milestone_gate: files=314 (py=311, sage=3), version_sync=7.1.0, results_rows=331, fails=0 PASS"
   },
   {
     "id": "C251",
@@ -2986,8 +2986,8 @@
     "category": "symmetric_hash",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.0501,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0599,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c251_frozen_heart_fiat_shamir: forged=20/20, bound_transcript_ctrl=0/20"
   },
@@ -2997,8 +2997,8 @@
     "category": "pqc_lattice",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.1438,
-    "commit": "57d6af7",
+    "elapsed_s": 0.104,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c252_rlwe_decryption_failure_reaction: recovered=10/10, safe_q_failures=0"
   },
@@ -3008,8 +3008,8 @@
     "category": "ecc_dlog",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 29.2382,
-    "commit": "57d6af7",
+    "elapsed_s": 25.4153,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c253_ecdsa_ladderleak_hnp_lll: recovered=5/5, unbiased_ctrl=0/5"
   },
@@ -3019,8 +3019,8 @@
     "category": "general",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.1255,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0575,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c254_frost_ros_concurrent_forgery: ros_forged=10/10, frost_binding_ctrl=0/10"
   },
@@ -3030,8 +3030,8 @@
     "category": "symmetric_hash",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.5961,
-    "commit": "57d6af7",
+    "elapsed_s": 0.6921,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c255_aes128_4round_square_attack: recovered_4r=5/5, aes128_10r_ctrl=0/5"
   },
@@ -3041,8 +3041,8 @@
     "category": "rsa_factoring",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.1434,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0954,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c256_roca_primorial_factoring: roca_factored=5/5, random_rsa_ctrl=0/5"
   },
@@ -3052,8 +3052,8 @@
     "category": "general",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.1203,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0572,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c257_bls_rogue_key_aggregate_forgery: forged=20/20, pop_ctrl=0/20"
   },
@@ -3063,8 +3063,8 @@
     "category": "rsa_factoring",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.1003,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0882,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c258_noisy_robot_bleichenbacher_oracle: recovered=5/5, oaep_implicit_ctrl=0/5"
   },
@@ -3074,8 +3074,8 @@
     "category": "general",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.0448,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0774,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c259_smart_anomalous_ecdlp: recovered=5/5, non_anomalous_ctrl=0/5"
   },
@@ -3085,8 +3085,8 @@
     "category": "general",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.047,
-    "commit": "57d6af7",
+    "elapsed_s": 0.055,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c260_mov_supersingular_ecdlp: recovered=5/5, high_embed_ctrl=0/5"
   },
@@ -3096,8 +3096,8 @@
     "category": "pqc_lattice",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.0501,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0489,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c261_mldsa_nonce_reuse_recovery: recovered=10/10, fresh_mask_ctrl=0/10"
   },
@@ -3108,7 +3108,7 @@
     "status": "OK",
     "returncode": 0,
     "elapsed_s": 0.0522,
-    "commit": "57d6af7",
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c262_rfc6979_glitch_fault: recovered=20/20, hedged_ctrl=0/20"
   },
@@ -3118,8 +3118,8 @@
     "category": "general",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.0306,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0405,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c263_lucky13_mte_block_oracle: distinguished=10/10, etm_ctrl=0/10"
   },
@@ -3129,8 +3129,8 @@
     "category": "rsa_factoring",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.1055,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0989,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c264_rsa_small_crt_dp_gcd: factored=5/5, full_dp_ctrl=0/5"
   },
@@ -3140,8 +3140,8 @@
     "category": "protocols_mpc",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.0569,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0586,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c265_zksnark_underconstrained_wrap: forged=20/20, range_checked_ctrl=0/20"
   },
@@ -3151,8 +3151,8 @@
     "category": "symmetric_hash",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.0796,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0599,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c266_sponge_mac_state_continuation: forged=20/20, blake2b_keyed_ctrl=0/20"
   },
@@ -3162,8 +3162,8 @@
     "category": "general",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.0365,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0466,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c267_kzg_toxic_waste_forgery: forged_with_tau=20/20, no_tau_ctrl=0/20"
   },
@@ -3173,8 +3173,8 @@
     "category": "symmetric_hash",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.3455,
-    "commit": "57d6af7",
+    "elapsed_s": 0.4251,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c268_aes_gcm_gf2_128_root_recovery: recovered=10/10, unique_nonce_ctrl=0/10"
   },
@@ -3184,8 +3184,8 @@
     "category": "general",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.0415,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0543,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c269_sphincs_fors_fts_degradation: forged_degraded=10/10, single_use_ctrl=0/10"
   },
@@ -3195,8 +3195,8 @@
     "category": "ecc_dlog",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.0699,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0492,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c270_ed25519_cofactor_malleability: cofactored_malleable=20/20, strict_ctrl=0/20"
   },
@@ -3206,8 +3206,8 @@
     "category": "symmetric_hash",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.9334,
-    "commit": "57d6af7",
+    "elapsed_s": 1.0654,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c271_chacha20_2round_diff: distinguished_2r=5/5, full_20r_ctrl=0/5"
   },
@@ -3217,8 +3217,8 @@
     "category": "symmetric_hash",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.0709,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0491,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c272_shamir_tompa_woll_cheating: silent_corrupt=20/20, feldman_vss_ctrl=0/20"
   },
@@ -3228,8 +3228,8 @@
     "category": "rsa_factoring",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.0625,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0601,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c273_rsa_e3_bleichenbacher_suffix: forged_sloppy=10/10, strict_parser_ctrl=0/10"
   },
@@ -3239,8 +3239,8 @@
     "category": "ecc_dlog",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.0432,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0693,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c274_dh_subgroup_pohlig_crt: recovered=5/5, safe_prime_ctrl=0/5"
   },
@@ -3250,8 +3250,8 @@
     "category": "general",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.0644,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0749,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c275_curveball_cve_2020_0601: spoofed_custom_g=20/20, canon_g_ctrl=0/20"
   },
@@ -3261,8 +3261,8 @@
     "category": "general",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.0755,
-    "commit": "57d6af7",
+    "elapsed_s": 0.049,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c276_psychic_signatures_cve_2022_21449: forged=20/20, strict_bounds_ctrl=0/20"
   },
@@ -3272,8 +3272,8 @@
     "category": "symmetric_hash",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.0424,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0493,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c277_plonk_fiat_shamir_last_challenge: forged_weak=20/20, bound_z_ctrl=0/20"
   },
@@ -3283,8 +3283,8 @@
     "category": "pqc_lattice",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.0552,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0957,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c278_ntru_odlyzko_mitm_sparse: recovered=5/5, dense_key_ctrl=0/5"
   },
@@ -3294,8 +3294,8 @@
     "category": "symmetric_hash",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.1045,
-    "commit": "57d6af7",
+    "elapsed_s": 0.2302,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c279_aes_cbcr_arbitrary_forgery: forged=5/5, aesgcm_ctrl=0/5"
   },
@@ -3305,8 +3305,8 @@
     "category": "protocols_mpc",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.0789,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0909,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c280_ssh_terrapin_cve_2023_48795: truncated=20/20, strict_kex_ctrl=0/20"
   },
@@ -3316,8 +3316,8 @@
     "category": "rsa_factoring",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.0555,
-    "commit": "57d6af7",
+    "elapsed_s": 0.1135,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c281_rsa_partial_key_msb_d: recovered_k=10/10, no_leak_ctrl=0/10"
   },
@@ -3327,8 +3327,8 @@
     "category": "general",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.0568,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0587,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c282_gg18_mta_range_proof_extraction: extracted=10/10, range_proof_ctrl=0/10"
   },
@@ -3338,8 +3338,8 @@
     "category": "general",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.0546,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0929,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c283_ckks_li_micciancio_key_recovery: recovered=10/10, noise_flood_ctrl=0/10"
   },
@@ -3349,8 +3349,8 @@
     "category": "general",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 28.7932,
-    "commit": "57d6af7",
+    "elapsed_s": 25.2355,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c284_minerva_cve_2019_1547: recovered=5/5, fixed_len_ctrl=0/5"
   },
@@ -3360,8 +3360,8 @@
     "category": "general",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.0676,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0819,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c285_double_ratchet_skip_replay: replayed_buggy=20/20, safe_ratchet_ctrl=0/20"
   },
@@ -3371,8 +3371,8 @@
     "category": "general",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.0664,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0743,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c286_noise_kci_impersonation: kci_impersonated=20/20, noise_ik_ctrl=0/20"
   },
@@ -3382,8 +3382,8 @@
     "category": "protocols_mpc",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.044,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0904,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c287_tls13_0rtt_early_data_replay: replayed=20/20, strike_register_ctrl=0/20"
   },
@@ -3393,8 +3393,8 @@
     "category": "general",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.0335,
-    "commit": "57d6af7",
+    "elapsed_s": 0.1343,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c288_uov_oil_subspace_linearization: oil_zero_form=10/10, non_oil_ctrl=0/10"
   },
@@ -3404,8 +3404,8 @@
     "category": "general",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.0854,
-    "commit": "57d6af7",
+    "elapsed_s": 0.1735,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c289_mceliece_prange_isd: decoded=5/5, high_weight_ctrl=0/5"
   },
@@ -3415,8 +3415,8 @@
     "category": "general",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.0845,
-    "commit": "57d6af7",
+    "elapsed_s": 0.1879,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c290_ecvrf_cofactor_uniqueness: grinded=20/20, rfc9381_ctrl=0/20"
   },
@@ -3426,8 +3426,8 @@
     "category": "general",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.0775,
-    "commit": "57d6af7",
+    "elapsed_s": 0.1785,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c291_poseidon_mimc_interpolation: predicted_2r=5/5, full_8r_ctrl=0/5"
   },
@@ -3437,8 +3437,8 @@
     "category": "general",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.2,
-    "commit": "57d6af7",
+    "elapsed_s": 0.3532,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c292_falcon_gaussian_skew_recovery: recovered=10/10, unbiased_sim_ctrl=0/10"
   },
@@ -3448,8 +3448,8 @@
     "category": "general",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.0638,
-    "commit": "57d6af7",
+    "elapsed_s": 0.2247,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c293_oprf_missing_dleq_tagging: tagged_no_dleq=20/20, dleq_ctrl=0/20"
   },
@@ -3459,8 +3459,8 @@
     "category": "general",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.0607,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0685,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c294_crime_breach_compression_oracle: recovered=10/10, no_compression_ctrl=0/10"
   },
@@ -3470,8 +3470,8 @@
     "category": "protocols_mpc",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.0478,
-    "commit": "57d6af7",
+    "elapsed_s": 0.1013,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c295_paillier_evoting_ballot_stuffing: stuffed=20/20, zk_01_ctrl=0/20"
   },
@@ -3481,8 +3481,8 @@
     "category": "general",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.1355,
-    "commit": "57d6af7",
+    "elapsed_s": 0.1227,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c296_nonce_birthday_collision_bound: collided_24bit=10/10, xchacha_192bit_ctrl=0/10"
   },
@@ -3492,8 +3492,8 @@
     "category": "general",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.0873,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0782,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c297_batch_verify_rogue_cancellation: unweighted_forged=20/20, random_weights_ctrl=0/20"
   },
@@ -3503,8 +3503,8 @@
     "category": "rsa_factoring",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.0444,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0459,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c298_blind_rsa_factor_reuse_link: linked_reused=20/20, fresh_r_ctrl=0/20"
   },
@@ -3514,8 +3514,8 @@
     "category": "ecc_dlog",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.042,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0391,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c299_sidh_torsion_aux_attack: recovered=10/10, no_aux_torsion_ctrl=0/10"
   },
@@ -3525,10 +3525,10 @@
     "category": "general",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.1552,
-    "commit": "57d6af7",
+    "elapsed_s": 0.1378,
+    "commit": "33f3835",
     "seed": 1337,
-    "output": "[OK] c300_tricentennial_milestone_gate: files=306 (py=303, sage=3), version_sync=7.0.0, results_rows=323, fails=0 PASS"
+    "output": "[OK] c300_tricentennial_milestone_gate: files=314 (py=311, sage=3), version_sync=7.1.0, results_rows=331, fails=0 PASS"
   },
   {
     "id": "C301",
@@ -3536,8 +3536,8 @@
     "category": "general",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.0583,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0769,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c301_bip32_nonhardened_key_escalation: escalated=20/20, hardened_ctrl=0/20"
   },
@@ -3547,8 +3547,8 @@
     "category": "protocols_mpc",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.0701,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0641,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c302_pedersen_trapdoor_equivocation: equivocated=20/20, nums_ctrl=0/20"
   },
@@ -3558,8 +3558,8 @@
     "category": "ecc_dlog",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.1054,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0867,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c303_jwe_invalid_curve_cve_2017_11424: recovered=5/5, on_curve_ctrl=0/5"
   },
@@ -3569,8 +3569,8 @@
     "category": "general",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.1461,
-    "commit": "57d6af7",
+    "elapsed_s": 0.1504,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c304_rainbow_table_vs_salted_scrypt: cracked_unsalted=20/20, salted_scrypt_ctrl=0/20"
   },
@@ -3580,8 +3580,8 @@
     "category": "general",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.0857,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0647,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c305_cross_chain_replay_eip155: replayed=20/20, eip155_ctrl=0/20"
   },
@@ -3591,9 +3591,97 @@
     "category": "symmetric_hash",
     "status": "OK",
     "returncode": 0,
-    "elapsed_s": 0.0569,
-    "commit": "57d6af7",
+    "elapsed_s": 0.0295,
+    "commit": "33f3835",
     "seed": 1337,
     "output": "[OK] c306_aead_partitioning_oracle: recovered_8q=10/10, committing_ctrl=0/10"
+  },
+  {
+    "id": "C307",
+    "script": "challenges/c307_webauthn_rpid_relay.py",
+    "category": "general",
+    "status": "OK",
+    "returncode": 0,
+    "elapsed_s": 0.0528,
+    "commit": "33f3835",
+    "seed": 1337,
+    "output": "[OK] c307_webauthn_rpid_relay: relayed_buggy=20/20, strict_rpid_ctrl=0/20"
+  },
+  {
+    "id": "C308",
+    "script": "challenges/c308_aes128_2r_structural_diff.py",
+    "category": "symmetric_hash",
+    "status": "OK",
+    "returncode": 0,
+    "elapsed_s": 0.0758,
+    "commit": "33f3835",
+    "seed": 1337,
+    "output": "[OK] c308_aes128_2r_structural_diff: distinguished_2r=5/5, aes128_10r_ctrl=0/5"
+  },
+  {
+    "id": "C309",
+    "script": "challenges/c309_rsa_crt_fault_unknown_msg.py",
+    "category": "rsa_factoring",
+    "status": "OK",
+    "returncode": 0,
+    "elapsed_s": 0.0563,
+    "commit": "33f3835",
+    "seed": 1337,
+    "output": "[OK] c309_rsa_crt_fault_unknown_msg: factored=10/10, verify_before_release_ctrl=0/10"
+  },
+  {
+    "id": "C310",
+    "script": "challenges/c310_musig1_ksum_vs_musig2.py",
+    "category": "general",
+    "status": "OK",
+    "returncode": 0,
+    "elapsed_s": 0.0449,
+    "commit": "33f3835",
+    "seed": 1337,
+    "output": "[OK] c310_musig1_ksum_vs_musig2: forged_musig1=10/10, musig2_ctrl=0/10"
+  },
+  {
+    "id": "C311",
+    "script": "challenges/c311_mlkem_fips203_modulus_check.py",
+    "category": "pqc_lattice",
+    "status": "OK",
+    "returncode": 0,
+    "elapsed_s": 0.0287,
+    "commit": "33f3835",
+    "seed": 1337,
+    "output": "[OK] c311_mlkem_fips203_modulus_check: unchecked_accepted=20/20, fips203_ctrl=0/20"
+  },
+  {
+    "id": "C312",
+    "script": "challenges/c312_merkle_leaf_node_confusion.py",
+    "category": "symmetric_hash",
+    "status": "OK",
+    "returncode": 0,
+    "elapsed_s": 0.0368,
+    "commit": "33f3835",
+    "seed": 1337,
+    "output": "[OK] c312_merkle_leaf_node_confusion: forged_raw=20/20, rfc6962_ctrl=0/20"
+  },
+  {
+    "id": "C313",
+    "script": "challenges/c313_elgamal_cca_blinding_oracle.py",
+    "category": "ct_sidechannel",
+    "status": "OK",
+    "returncode": 0,
+    "elapsed_s": 0.0388,
+    "commit": "33f3835",
+    "seed": 1337,
+    "output": "[OK] c313_elgamal_cca_blinding_oracle: recovered=20/20, kem_dem_ctrl=0/20"
+  },
+  {
+    "id": "C314",
+    "script": "challenges/c314_xmss_stateful_index_reuse.py",
+    "category": "general",
+    "status": "OK",
+    "returncode": 0,
+    "elapsed_s": 0.0411,
+    "commit": "33f3835",
+    "seed": 1337,
+    "output": "[OK] c314_xmss_stateful_index_reuse: forged=10/10, monotonic_idx_ctrl=0/10"
   }
 ]
