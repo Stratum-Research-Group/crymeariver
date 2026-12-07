@@ -1,0 +1,58 @@
+#!/usr/bin/env python3
+"""
+C200: Bicentennial Milestone Integrity & Coverage Gate (C1-C200)
+================================================================
+Meta-verification gate confirming the 200-challenge milestone:
+- At least 200 challenge files exist in `challenges/` (`c*.py` + `c*.sage`).
+- Every Python challenge has a non-empty module docstring and is registered in
+  `challenges/run_all.py`.
+- `CITATION.cff`, `pyproject.toml`, and `CHANGELOG.md` versions are in sync.
+- `RESULTS.json` has `>= 200` rows and `0` `[FAIL]` rows.
+"""
+import ast
+import json
+import re
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+
+
+def main():
+    ch_dir = ROOT / "challenges"
+    py_files = sorted(ch_dir.glob("c*.py"))
+    sage_files = sorted(ch_dir.glob("c*.sage"))
+    total_files = len(py_files) + len(sage_files)
+    assert total_files >= 200, f"Expected >= 200 challenge files, found {total_files}"
+
+    missing_docs = []
+    for p in py_files:
+        tree = ast.parse(p.read_text(encoding="utf-8"))
+        if not ast.get_docstring(tree):
+            missing_docs.append(p.name)
+    assert not missing_docs, f"Missing docstrings: {missing_docs}"
+
+    runner_src = (ch_dir / "run_all.py").read_text(encoding="utf-8")
+    missing_runner = [p.name for p in py_files + sage_files if p.name not in runner_src]
+    assert not missing_runner, f"Unregistered in run_all.py: {missing_runner}"
+
+    cit_m = re.search(r'^version:\s*"([^"]+)"', (ROOT / "CITATION.cff").read_text(), re.M)
+    pyp_m = re.search(r'^version\s*=\s*"([^"]+)"', (ROOT / "pyproject.toml").read_text(), re.M)
+    chg_m = re.findall(r"^## \[([0-9]+\.[0-9]+\.[0-9]+)\]", (ROOT / "CHANGELOG.md").read_text(), re.M)
+    assert cit_m and pyp_m and chg_m
+    v_cit, v_pyp, v_chg = cit_m.group(1), pyp_m.group(1), chg_m[-1]
+    assert v_cit == v_pyp == v_chg, f"Version mismatch: CITATION={v_cit}, pyproject={v_pyp}, CHANGELOG={v_chg}"
+
+    res_path = ROOT / "RESULTS.json"
+    rows = json.loads(res_path.read_text()) if res_path.exists() else []
+    fails = sum(1 for r in rows if "[FAIL]" in r.get("output", ""))
+    assert len(rows) >= 200 and fails == 0, f"RESULTS.json check failed: rows={len(rows)}, fails={fails}"
+
+    print(
+        f"c200_bicentennial_milestone_gate: files={total_files} (py={len(py_files)}, sage={len(sage_files)}), "
+        f"version_sync={v_cit}, results_rows={len(rows)}, fails={fails} PASS"
+    )
+    return {"files": total_files, "version": v_cit, "fails": fails}
+
+
+if __name__ == "__main__":
+    main()

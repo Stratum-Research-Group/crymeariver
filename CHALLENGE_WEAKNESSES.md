@@ -196,3 +196,5 @@
 - **`C196` (Paillier Reused-Randomness Leak):** Reusing $r$ across Paillier encryptions leaks $(m_1 - m_2) \bmod n$ via $c_1 c_2^{-1} \bmod n^2$; always sample fresh $r \in \mathbb{Z}_n^*$.
 - **`C197` (Rail-Fence Crib Break):** Rail-fence transposition is broken instantly by enumerating rail depths; use modern authenticated ciphers.
 - **`C198` (Reduced-Round XTEA Differential):** 1-step XTEA preserves MSB differences with probability 1; always use the full 64 rounds (or AES-GCM / ChaCha20-Poly1305).
+- **`C199` (Schnorr Nonce Reuse):** Reusing $k$ across two Schnorr signatures leaks $x = (s_1 - s_2)(e_1 - e_2)^{-1} \bmod q$; always use deterministic/CSPRNG nonces.
+- **`C200` (Bicentennial Milestone Gate):** Meta-verification gate confirming 200+ challenge files, docstring/runner coverage, version sync, and `0 FAIL` in `RESULTS.json`.

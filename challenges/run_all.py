@@ -205,6 +205,8 @@ CHALLENGES = [
     ("python3", "challenges/c196_paillier_reused_r_leak.py"),
     ("python3", "challenges/c197_rail_fence_cipher_break.py"),
     ("python3", "challenges/c198_xtea_reduced_round_diff.py"),
+    ("python3", "challenges/c199_schnorr_nonce_reuse_recovery.py"),
+    ("python3", "challenges/c200_bicentennial_milestone_gate.py"),
 ]
 
 

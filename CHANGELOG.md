@@ -343,3 +343,9 @@
 - `C197` Rail-Fence transposition cipher automated crib break (`20/20` recovered) vs ChaCha20 control (`0/20`)
 - `C198` Reduced-round XTEA differential distinguisher (`20/20` distinguished) vs full 64-round XTEA control (`0/20`)
 - Regenerated `RESULTS.md` & `RESULTS.json` verbatim via `run_all.py --fast --json --summary` (219 rows, 0 FAIL)
+
+## [5.0.0] - 2026-12-07
+### Added (Bicentennial Milestone — `C199`–`C200`)
+- `C199` Schnorr signature nonce-reuse private key recovery (`20/20` recovered) vs distinct-nonce control (`0/20`)
+- `C200` Bicentennial milestone integrity & coverage gate (`200` challenge files, `0` missing docstrings, `0` unregistered scripts, version sync `5.0.0`, `0 FAIL`)
+- Regenerated `RESULTS.md` & `RESULTS.json` verbatim via `run_all.py --fast --json --summary` (221 rows, 0 FAIL)

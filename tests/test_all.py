@@ -642,3 +642,12 @@ def test_c193_to_c198_smoke():
     assert r197["recovered"] == 20 and r197["chacha_ctrl"] == 0
     r198 = c198.main()
     assert r198["distinguished"] == 20 and r198["full64_ctrl"] == 0
+
+
+def test_c199_to_c200_smoke():
+    import challenges.c199_schnorr_nonce_reuse_recovery as c199
+    import challenges.c200_bicentennial_milestone_gate as c200
+    r199 = c199.main()
+    assert r199["recovered"] == 20 and r199["distinct_ctrl"] == 0
+    r200 = c200.main()
+    assert r200["files"] >= 200 and r200["fails"] == 0
