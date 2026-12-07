@@ -777,3 +777,14 @@
 - `C480` (`c480_elgamal_malleable_ciphertext_homomorphism.py`): ElGamal multiplicative malleability & CCA decryption vs. ECIES.
 - `C481` (`c481_rsa_rabin_chosen_ciphertext_root_factoring.py`): Rabin CCA square-root factoring.
 - `C482` (`c482_ecdsa_lattice_biased_msb_hnp_2d.py`): ECDSA HNP 2D Gauss lattice reduction key recovery.
+
+## [8.11.0] - 2026-12-07
+### Added ("Impossible Yet Real" Paradoxical Attacks — Psychic Signatures, Cube-Root Forge, CRIME, DSKS, Nostradamus, Polyglot, Blind Shamir & Grover — C483-C490)
+- `C483` (`c483_ecdsa_psychic_signature_zero_r_cve_2022_21449.py`): Java Psychic Signatures (CVE-2022-21449) `(0, 0)` forgery vs. `1 <= r, s < n`.
+- `C484` (`c484_rsa_bleichenbacher_06_cube_root_forge.py`): Bleichenbacher '06 RSA-2048 cube-root signature forgery vs. strict PKCS#1.
+- `C485` (`c485_crime_breach_compression_oracle_secret_recovery.py`): CRIME/BREACH length-only AES-256-GCM secret recovery.
+- `C486` (`c486_dsks_ecdsa_public_key_recovery_claim.py`): DSKS ECDSA signature ownership theft vs. `H(pk || m)` binding.
+- `C487` (`c487_merkle_damgard_herding_nostradamus_attack.py`): Kelsey-Kohno Nostradamus/Herding diamond-tree attack.
+- `C488` (`c488_polyglot_collision_dual_execution_branch.py`): Polyglot collision dual-execution branch vs. SHA-256.
+- `C489` (`c489_shamir_blind_homomorphic_secret_mutation.py`): Shamir blind homomorphic secret mutation vs. Feldman VSS.
+- `C490` (`c490_quantum_grover_amplitude_amplification_sqrt_search.py`): Grover's quantum search (`25` queries, `p > 0.999`).

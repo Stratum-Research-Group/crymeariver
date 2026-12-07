@@ -499,3 +499,11 @@
 - **C480 (`c480_elgamal_malleable_ciphertext_homomorphism.py`)**: ElGamal multiplicative ciphertext malleability CCA decryption vs. ECIES MAC authentication.
 - **C481 (`c481_rsa_rabin_chosen_ciphertext_root_factoring.py`)**: Rabin cryptosystem CCA square-root factoring via `gcd(r - s, N)` vs. Rabin-OAEP padding.
 - **C482 (`c482_ecdsa_lattice_biased_msb_hnp_2d.py`)**: ECDSA Hidden Number Problem (HNP) 2D Lagrange-Gauss lattice reduction key recovery from MSB-biased nonces.
+- **C483 (`c483_ecdsa_psychic_signature_zero_r_cve_2022_21449.py`)**: Java Psychic Signatures (CVE-2022-21449) forging ANY ECDSA signature with `(0, 0)` vs. strict `1 <= r, s < n`.
+- **C484 (`c484_rsa_bleichenbacher_06_cube_root_forge.py`)**: Bleichenbacher '06 forging RSA-2048 `e=3` signatures via integer cube root (zero key knowledge) vs. strict PKCS#1 v1.5.
+- **C485 (`c485_crime_breach_compression_oracle_secret_recovery.py`)**: CRIME / BREACH decrypting AES-256-GCM traffic byte-by-byte via ciphertext length alone vs. disabling compression.
+- **C486 (`c486_dsks_ecdsa_public_key_recovery_claim.py`)**: Duplicate-Signature Key Selection (DSKS) crafting `pk_bob != pk_alice` verifying Alice's exact `(r, s)` vs. `H(pk || m)`.
+- **C487 (`c487_merkle_damgard_herding_nostradamus_attack.py`)**: Kelsey-Kohno Nostradamus/Herding attack funneling post-event prefix into a pre-committed hash via 16-leaf diamond.
+- **C488 (`c488_polyglot_collision_dual_execution_branch.py`)**: Polyglot hash collision executing opposite payloads under the exact same weak-MD digest vs. SHA-256.
+- **C489 (`c489_shamir_blind_homomorphic_secret_mutation.py`)**: Shamir blind homomorphic share transformation mutating `S -> 2S+777` without reconstructing `S` vs. Feldman VSS.
+- **C490 (`c490_quantum_grover_amplitude_amplification_sqrt_search.py`)**: Grover's quantum amplitude amplification finding a 10-bit key in 25 queries (`p > 0.999` vs. `0.024` classical).
