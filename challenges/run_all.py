@@ -169,6 +169,12 @@ CHALLENGES = [
     ("python3", "challenges/c160_joux_multicollision.py"),
     ("python3", "challenges/c161_knapsack_lll_break.py"),
     ("python3", "challenges/c162_rsa_leaked_phi_factoring.py"),
+    ("python3", "challenges/c163_hill_cipher_kpa_break.py"),
+    ("python3", "challenges/c164_mitm_double_aes.py"),
+    ("python3", "challenges/c165_lfsr_berlekamp_massey.py"),
+    ("python3", "challenges/c166_bsgs_dlog_32bit.py"),
+    ("python3", "challenges/c167_crc32_linearity_forgery.py"),
+    ("python3", "challenges/c168_ecdsa_cross_user_nonce_reuse.py"),
 ]
 
 

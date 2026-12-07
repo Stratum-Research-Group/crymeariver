@@ -462,6 +462,16 @@ int64_t c_bench_memcmp_early_exit(const uint8_t* a, const uint8_t* b, int n, int
     (void)sink;
     return std::chrono::duration_cast<std::chrono::nanoseconds>(t1 - t0).count();
 }
+int64_t c_bench_sbox_ct(const uint8_t* table, uint8_t idx, int iters) {
+    volatile uint8_t sink = 0;
+    auto t0 = std::chrono::steady_clock::now();
+    for (int k = 0; k < iters; ++k) {
+        sink ^= c_sbox_ct_lookup(table, idx);
+    }
+    auto t1 = std::chrono::steady_clock::now();
+    (void)sink;
+    return std::chrono::duration_cast<std::chrono::nanoseconds>(t1 - t0).count();
+}
 uint64_t c_tonelli_shanks(uint64_t n, uint64_t p) {
     return tonelli_shanks(n, p);
 }

@@ -160,3 +160,9 @@
 - **`C160` (Joux's Multicollision):** Iterated Merkle-Damgård hashes allow `2^k` multicollisions in `k * O(2^{n/2})` work; use wide-pipe/sponge hashes.
 - **`C161` (Merkle-Hellman Knapsack LLL):** Low-density subset-sum public keys are broken directly by `fpylll` LLL without the superincreasing trapdoor.
 - **`C162` (RSA Leaked `phi(N)` Factoring):** Knowing `(N, phi(N))` factors 2048-bit `N` in `< 1 ms` via the quadratic formula.
+- **`C163` (Hill Cipher KPA Matrix Inversion):** Linear block ciphers over $\mathbb{Z}_{251}$ leak the exact key matrix via $K = C \cdot P^{-1}$; use non-linear ciphers (AES).
+- **`C164` (Meet-in-the-Middle Double-AES):** Double encryption $E_{K_2}(E_{K_1}(P))$ only adds 1 bit of security against MitM; use a single wide key (AES-256).
+- **`C165` (LFSR Berlekamp-Massey):** Linear feedback shift registers are completely broken from $2L$ output bits; use ChaCha20/AES-CTR.
+- **`C166` (BSGS Discrete Log):** Small-exponent discrete log is broken in $O(\sqrt{q})$ via Baby-Step Giant-Step; use 256-bit exponents.
+- **`C167` (CRC32 Linearity Forgery):** Unkeyed GF(2)-linear checksums allow trivial 4-byte patch collisions; use SHA-256/HMAC.
+- **`C168` (ECDSA Cross-User Nonce Reuse):** Reusing a nonce across two users lets one user extract the other's private key; use RFC 6979 / CSPRNG.

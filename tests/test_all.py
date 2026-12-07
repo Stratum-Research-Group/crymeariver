@@ -516,3 +516,24 @@ def test_c156_to_c162_smoke():
     assert r161["recovered"] == 10 and r161["high_density_ctrl"] == 0
     r162 = c162.main()
     assert r162["factored"] == 20 and r162["wrong_phi_ctrl"] == 0
+
+
+def test_c163_to_c168_smoke():
+    import challenges.c163_hill_cipher_kpa_break as c163
+    import challenges.c164_mitm_double_aes as c164
+    import challenges.c165_lfsr_berlekamp_massey as c165
+    import challenges.c166_bsgs_dlog_32bit as c166
+    import challenges.c167_crc32_linearity_forgery as c167
+    import challenges.c168_ecdsa_cross_user_nonce_reuse as c168
+    r163 = c163.main()
+    assert r163["hill_recovered"] == 20 and r163["aes_ctrl"] == 0
+    r164 = c164.main()
+    assert r164["recovered"] == 10 and r164["aes128_ctrl"] == 0
+    r165 = c165.main()
+    assert r165["lfsr_cracked"] == 20 and r165["chacha_ctrl"] == 0
+    r166 = c166.main()
+    assert r166["recovered"] == 10 and r166["large_exp_ctrl"] == 0
+    r167 = c167.main()
+    assert r167["forged"] == 20 and r167["sha256_ctrl"] == 0
+    r168 = c168.main()
+    assert r168["recovered"] == 20 and r168["csprng_ctrl"] == 0

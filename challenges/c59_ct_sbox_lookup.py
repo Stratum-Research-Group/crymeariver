@@ -24,7 +24,7 @@ def main():
     if not (_ROOT / "libcrypto_kernels.so").exists():
         print("C59 Constant-Time S-Box: skipped (libcrypto_kernels.so not built)")
         return
-    from kernels_ctypes import sbox_ct_lookup
+    from kernels_ctypes import bench_sbox_ct, sbox_ct_lookup
 
     t0 = time.perf_counter()
     sbox_bytes = bytes(int(x) for x in AES_SBOX)
@@ -34,26 +34,19 @@ def main():
     for idx in range(256):
         assert sbox_ct_lookup(sbox_bytes, idx) == sbox_bytes[idx]
 
-    # Warmup + timing check: idx=0 vs idx=255
-    for _ in range(500):
-        sbox_ct_lookup(sbox_bytes, 0)
+    # In-C++ timing check: idx=0 vs idx=255 over 9 interleaved runs
+    bench_sbox_ct(sbox_bytes, 0, 5000)
     ratios = []
-    for _ in range(5):
-        t1 = time.perf_counter_ns()
-        for _ in range(1000):
-            sbox_ct_lookup(sbox_bytes, 0)
-        dt0 = time.perf_counter_ns() - t1
-
-        t2 = time.perf_counter_ns()
-        for _ in range(1000):
-            sbox_ct_lookup(sbox_bytes, 255)
-        dt255 = time.perf_counter_ns() - t2
+    iters = 50000
+    for _ in range(9):
+        dt0 = bench_sbox_ct(sbox_bytes, 0, iters)
+        dt255 = bench_sbox_ct(sbox_bytes, 255, iters)
         ratios.append(dt255 / max(dt0, 1))
 
     ratio = sorted(ratios)[len(ratios) // 2]
-    assert 0.25 < ratio < 4.0, f"CT S-Box timing ratio out of bounds: {ratio:.2f}x"
+    assert 0.75 < ratio < 1.35, f"CT S-Box timing ratio out of bounds: {ratio:.2f}x"
     ms = (time.perf_counter() - t0) * 1000
-    print(f"C59 Constant-Time C++20 S-Box: 256/256 exact, timing_smoke_ratio={ratio:.2f}x PASS ({ms:.1f} ms)")
+    print(f"C59 Constant-Time C++20 S-Box: 256/256 exact, idx0_vs_idx255_ratio={ratio:.2f}x PASS ({ms:.1f} ms)")
 
 
 if __name__ == "__main__":

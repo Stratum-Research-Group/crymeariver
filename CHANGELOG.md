@@ -271,3 +271,15 @@
 - `C161` Merkle-Hellman knapsack break via `fpylll` LLL (`10/10` 24-bit plaintexts recovered) vs high-density control (`0/10`)
 - `C162` RSA-2048 closed-form factoring from leaked `phi(N)` (`20/20` factored) vs wrong-`phi` control (`0/20`)
 - Regenerated `RESULTS.md` & `RESULTS.json` verbatim via `run_all.py --fast --json --summary` (181 rows, 0 FAIL)
+
+## [4.2.0] - 2026-12-07
+### Fixed
+- `C59`: Added in-C++ `c_bench_sbox_ct` timing loop over 9 interleaved runs (`idx0_vs_idx255_ratio=1.00x`, `0.75–1.35` bound) to eliminate ctypes overhead and parallel-load flakes.
+### Added (Active Cryptanalytic Attacks — `C163`–`C168`)
+- `C163` Hill cipher ($4 \times 4$ mod 251) known-plaintext matrix inversion (`20/20` recovered) vs AES-128 control (`0/20`)
+- `C164` Meet-in-the-middle attack on double-AES (`2x12-bit`, `10/10` key pairs recovered) vs 128-bit AES control (`0/10`)
+- `C165` LFSR stream cipher break via Berlekamp-Massey (`20/20` 32-bit streams cracked) vs ChaCha20 control (`0/20`)
+- `C166` Baby-Step Giant-Step ($O(\sqrt{q})$) discrete-log attack (`10/10` 24-bit exponents recovered) vs large-exponent control (`0/10`)
+- `C167` CRC32 linearity / 4-byte GF(2) patch forgery (`20/20` forged) vs SHA-256 control (`0/20`)
+- `C168` ECDSA cross-user nonce reuse attack (`20/20` Bob private keys recovered) vs per-user CSPRNG control (`0/20`)
+- Regenerated `RESULTS.md` & `RESULTS.json` verbatim via `run_all.py --fast --json --summary` (187 rows, 0 FAIL)
