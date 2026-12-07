@@ -20,6 +20,25 @@ def cayley_unitary(A: np.ndarray) -> np.ndarray:
     return np.linalg.solve(I + A, I - A)
 
 
+def check_oom_budget(n_qubits: int, bytes_per_amp: int = 8, max_fraction: float = 0.5) -> int:
+    """Enforce OOM memory budget before allocating state vector."""
+    needed = (1 << n_qubits) * bytes_per_amp
+    try:
+        import torch
+        if torch.cuda.is_available():
+            free_b, _ = torch.cuda.mem_get_info()
+            if needed > int(free_b * max_fraction):
+                raise MemoryError(f"OOM guard: {needed} B exceeds {max_fraction:.0%} of {free_b} B free VRAM")
+            return needed
+    except ImportError:
+        pass
+    import os
+    avail = os.sysconf("SC_AVPHYS_PAGES") * os.sysconf("SC_PAGE_SIZE")
+    if needed > int(avail * max_fraction):
+        raise MemoryError(f"OOM guard: {needed} B exceeds {max_fraction:.0%} of {avail} B free RAM")
+    return needed
+
+
 def main():
     t0 = time.perf_counter()
     rng = np.random.default_rng(2026)
@@ -36,9 +55,10 @@ def main():
     norm_drift = abs(float(np.linalg.norm(U @ psi0)) - 1.0)
     assert norm_drift < 1e-12, f"Norm drift: {norm_drift}"
 
-    # 2. 12-qubit (N = 4096 = 256 x 16) Grover search using 16x16 tensor-cell tiles
+    # 2. 12-qubit (N = 4096 = 256 x 16) Grover search using 16x16 tensor-cell tiles + OOM guard
     n_qubits = 12
     N = 1 << n_qubits
+    check_oom_budget(n_qubits, bytes_per_amp=8)
     target = 1337
     iters = int(round((math.pi / 4.0) * math.sqrt(N)))
 
