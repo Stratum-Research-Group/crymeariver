@@ -393,3 +393,12 @@
 - **C376 (`c376_ecb_cookie_block_splicing.py`)**: Unauthenticated AES-ECB session-cookie block-splicing privilege escalation vs. AES-GCM (`20/20` vs `0/20`).
 - **C377 (`c377_multisig_duplicate_signer_quorum.py`)**: Multisig / threshold quorum duplicate-signer bypass vs. unique-signer set deduplication (`20/20` vs `0/20`).
 - **C378 (`c378_merkle_unpinned_root_forgery.py`)**: Merkle inclusion proof unpinned self-signed root forgery vs. pinned trusted root (`20/20` vs `0/20`).
+
+- **C379 (`c379_aead_multimsg_crib_drag.py`)**: Multi-message AEAD nonce-reuse keystream crib-dragging recovery vs. unique nonces (`20/20` vs `0/20`).
+- **C380 (`c380_rsa_pkcs1_short_ps_check.py`)**: RSA-PKCS#1 v1.5 missing minimum padding-length check (`len(PS) >= 8`) vs. strict RFC 8017 (`20/20` vs `0/20`).
+- **C381 (`c381_mldsa_missing_ctilde_check.py`)**: ML-DSA (Dilithium) missing `c_tilde` challenge-hash recomputation forgery vs. strict `c_tilde` check (`20/20` vs `0/20`).
+- **C382 (`c382_groth16_public_input_aliasing.py`)**: Groth16 / zk-SNARK public-input field aliasing (`x + P_BN254`) double-spend vs. canonical `< P_BN254` check (`20/20` vs `0/20`).
+- **C383 (`c383_tls_static_stekey_fs_break.py`)**: TLS session-ticket static encryption key (`STEKey`) forward-secrecy break vs. rotated `STEKey` (`20/20` vs `0/20`).
+- **C384 (`c384_hmac_long_key_equivalence.py`)**: HMAC-SHA256 long-key (`len(K) > 64`) equivalence to `SHA256(K)` vs. fixed 32-byte key (`20/20` vs `0/20`).
+- **C385 (`c385_cached_ephemeral_dh_leak.py`)**: Cached server ephemeral DH key compromise vs. true per-session ephemeral keys (`20/20` vs `0/20`).
+- **C386 (`c386_shamir_degenerate_zero_slope.py`)**: Shamir secret sharing degenerate zero-slope (`a_1 = 0`) single-share leak vs. uniform random coefficient (`20/20` vs `0/20`).

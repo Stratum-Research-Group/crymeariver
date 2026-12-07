@@ -627,3 +627,15 @@
 - Added `C376` (`c376_ecb_cookie_block_splicing.py`): Unauthenticated AES-ECB session-cookie block-splicing vs. AES-GCM.
 - Added `C377` (`c377_multisig_duplicate_signer_quorum.py`): Multisig duplicate-signer quorum bypass vs. unique-signer set.
 - Added `C378` (`c378_merkle_unpinned_root_forgery.py`): Merkle inclusion proof unpinned self-signed root forgery.
+
+
+## [7.10.0] - 2026-12-07
+### Groth16 Aliasing, ML-DSA `c_tilde`, TLS `STEKey` & Multi-Message Crib-Drag (`C379`–`C386`)
+- Added `C379` (`c379_aead_multimsg_crib_drag.py`): Multi-message AEAD nonce-reuse keystream crib-dragging recovery.
+- Added `C380` (`c380_rsa_pkcs1_short_ps_check.py`): RSA-PKCS#1 v1.5 missing `len(PS) >= 8` check vs. strict RFC 8017.
+- Added `C381` (`c381_mldsa_missing_ctilde_check.py`): ML-DSA missing `c_tilde` challenge-hash recomputation forgery.
+- Added `C382` (`c382_groth16_public_input_aliasing.py`): Groth16 public-input field aliasing (`x + P_BN254`) double-spend.
+- Added `C383` (`c383_tls_static_stekey_fs_break.py`): TLS session-ticket static `STEKey` forward-secrecy break.
+- Added `C384` (`c384_hmac_long_key_equivalence.py`): HMAC-SHA256 long-key (`len(K) > 64`) equivalence to `SHA256(K)`.
+- Added `C385` (`c385_cached_ephemeral_dh_leak.py`): Cached server ephemeral DH key compromise vs. per-session ephemeral.
+- Added `C386` (`c386_shamir_degenerate_zero_slope.py`): Shamir degenerate zero-slope (`a_1 = 0`) single-share leak.
