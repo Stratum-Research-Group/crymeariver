@@ -579,3 +579,15 @@
 - Added `C344` (`c344_groth16_proof_malleability.py`): Groth16 zk-SNARK proof malleability vs. public nullifier deduplication.
 - Added `C345` (`c345_ed25519_unclamped_identity_key.py`): Ed25519 unclamped identity-key forgery vs. small-order rejection.
 - Added `C346` (`c346_merkle_ots_missing_adrs.py`): Merkle hash-based OTS missing leaf-index (`ADRS`) binding swap attack.
+
+
+## [7.6.0] - 2026-12-07
+### 350+ Milestone: DNSSEC, AES-XTS, Lattice SIS & JWT `jwk` Cryptanalysis (`C347`–`C354`)
+- Added `C347` (`c347_dnssec_nsec_zone_walking.py`): DNSSEC NSEC cleartext zone-walking vs. NSEC3 salted hashes.
+- Added `C348` (`c348_bleichenbacher_si_narrowing.py`): RSA-PKCS#1 v1.5 Bleichenbacher adaptive `s_i` interval narrowing.
+- Added `C349` (`c349_handshake_transcript_downgrade.py`): TLS / SSH cipher-suite downgrade via missing transcript hash.
+- Added `C350` (`c350_milestone_integrity_gate.py`): 350-challenge milestone integrity gate.
+- Added `C351` (`c351_aes_xts_sector_swap_malleability.py`): AES-XTS disk-encryption sector-swapping malleability vs. AEAD.
+- Added `C352` (`c352_threshold_partial_sig_sabotage.py`): Threshold Schnorr unverified partial-signature sabotage.
+- Added `C353` (`c353_lattice_sis_small_modulus_collision.py`): Post-quantum lattice SIS collision on small modulus vs. SHA-256.
+- Added `C354` (`c354_jwt_jwk_header_injection.py`): JWT embedded `jwk` header key injection (CVE-2018-0114) vs. pinned JWKS.

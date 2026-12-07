@@ -357,3 +357,12 @@
 - **C344 (`c344_groth16_proof_malleability.py`)**: Groth16 zk-SNARK proof malleability (scalar re-randomization) vs. public nullifier deduplication (`20/20` vs `0/20`).
 - **C345 (`c345_ed25519_unclamped_identity_key.py`)**: Ed25519 / Schnorr unclamped order-multiple scalar identity-key forgery vs. small-order rejection (`20/20` vs `0/20`).
 - **C346 (`c346_merkle_ots_missing_adrs.py`)**: Merkle hash-based OTS missing leaf-index (`ADRS`) binding swap attack vs. FIPS 205 `ADRS` binding (`20/20` vs `0/20`).
+
+- **C347 (`c347_dnssec_nsec_zone_walking.py`)**: DNSSEC NSEC cleartext zone-walking enumeration vs. NSEC3 salted-hash chain (`10/10` vs `0/10`).
+- **C348 (`c348_bleichenbacher_si_narrowing.py`)**: RSA-PKCS#1 v1.5 Bleichenbacher adaptive `s_i` interval-narrowing (`> 99%` reduction) vs. implicit-rejection RSA-KEM (`5/5` vs `0/5`).
+- **C349 (`c349_handshake_transcript_downgrade.py`)**: TLS / SSH cipher-suite downgrade via missing handshake transcript hash vs. full transcript signing (`20/20` vs `0/20`).
+- **C350 (`c350_milestone_integrity_gate.py`)**: 350-challenge milestone integrity gate (`>= 350` files, docstrings, registry, version sync, `RESULTS.json` 0 FAIL).
+- **C351 (`c351_aes_xts_sector_swap_malleability.py`)**: AES-XTS disk-encryption tweak-reuse sector-swapping malleability vs. AEAD sector-ID AAD (`20/20` vs `0/20`).
+- **C352 (`c352_threshold_partial_sig_sabotage.py`)**: Threshold Schnorr unverified partial-signature sabotage vs. per-share verification (`20/20` vs `0/20`).
+- **C353 (`c353_lattice_sis_small_modulus_collision.py`)**: Post-quantum lattice SIS collision on small modulus (`q = 257`) vs. SHA-256 (`5/5` vs `0/5`).
+- **C354 (`c354_jwt_jwk_header_injection.py`)**: JWT embedded `jwk` header self-signed key injection (CVE-2018-0114) vs. pinned server-side JWKS (`20/20` vs `0/20`).
