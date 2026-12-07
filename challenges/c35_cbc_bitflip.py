@@ -34,7 +34,7 @@ def main():
         nonce = os.urandom(12)
         aesgcm = AESGCM(key)
         ct_gcm = aesgcm.encrypt(nonce, pt, b"")
-        tampered_gcm = bytes([ct_gcm[5] ^ 1]) + ct_gcm[1:]
+        tampered_gcm = ct_gcm[:5] + bytes([ct_gcm[5] ^ 1]) + ct_gcm[6:]
         try:
             aesgcm.decrypt(nonce, tampered_gcm, b"")
             gcm_ctrl += 1
