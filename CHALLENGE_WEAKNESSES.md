@@ -491,3 +491,11 @@
 - **C472 (`c472_salsa20_differential_bias_3round_distinguisher.py`)**: Reduced-round Salsa20/1 differential bias distinguisher (`200/200`) vs. full Salsa20/20 (`0/200`).
 - **C473 (`c473_rsa_wiener_large_e_continued_fractions.py`)**: Small-`d` 1024-bit RSA continued-fraction factoring (Wiener) vs. standard `e=65537`.
 - **C474 (`c474_pedersen_commitment_discrete_log_trapdoor_break.py`)**: Pedersen commitment known `log_g(h)` trapdoor equivocation vs. NUMS hash-to-group generator.
+- **C475 (`c475_pollard_kangaroo_bounded_dlog.py`)**: Pollard's Kangaroo (Lambda) bounded-range DLOG recovery in `O(sqrt(W))` vs. full-range 256-bit scalars.
+- **C476 (`c476_babystep_giantstep_ecdlp_small_subgroup.py`)**: Shanks Baby-Step Giant-Step (BSGS) exact ECDLP solver on `E(F_65537)` vs. 256-bit curves.
+- **C477 (`c477_williams_p_plus_1_lucas_factoring.py`)**: Williams' `p+1` Lucas-sequence factoring of RSA modulus with smooth `p+1` vs. strong primes.
+- **C478 (`c478_berlekamp_massey_lfsr_keystream_recovery.py`)**: Berlekamp-Massey exact degree-16 LFSR synthesis from `2L` bits predicting `100/100` future bits.
+- **C479 (`c479_rc4_fluhrer_mantin_shamir_key_bias.py`)**: RC4 Mantin-Shamir second-byte bias (`P(Z_2=0) ~ 2/256`) distinguisher vs. uniform stream.
+- **C480 (`c480_elgamal_malleable_ciphertext_homomorphism.py`)**: ElGamal multiplicative ciphertext malleability CCA decryption vs. ECIES MAC authentication.
+- **C481 (`c481_rsa_rabin_chosen_ciphertext_root_factoring.py`)**: Rabin cryptosystem CCA square-root factoring via `gcd(r - s, N)` vs. Rabin-OAEP padding.
+- **C482 (`c482_ecdsa_lattice_biased_msb_hnp_2d.py`)**: ECDSA Hidden Number Problem (HNP) 2D Lagrange-Gauss lattice reduction key recovery from MSB-biased nonces.

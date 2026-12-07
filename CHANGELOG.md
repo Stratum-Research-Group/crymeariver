@@ -766,3 +766,14 @@
 - `C472` (`c472_salsa20_differential_bias_3round_distinguisher.py`): Reduced-round Salsa20/1 differential bias vs. Salsa20/20.
 - `C473` (`c473_rsa_wiener_large_e_continued_fractions.py`): Small-`d` 1024-bit RSA continued-fraction factoring vs. `e=65537`.
 - `C474` (`c474_pedersen_commitment_discrete_log_trapdoor_break.py`): Pedersen commitment known-trapdoor equivocation vs. NUMS generator.
+
+## [8.10.0] - 2026-12-07
+### Added (Cryptanalysis Suite II: Pollard Kangaroo, BSGS, Williams p+1, Berlekamp-Massey, RC4, ElGamal CCA, Rabin & 2D HNP — C475-C482)
+- `C475` (`c475_pollard_kangaroo_bounded_dlog.py`): Pollard's Kangaroo bounded-range DLOG in `O(sqrt(W))`.
+- `C476` (`c476_babystep_giantstep_ecdlp_small_subgroup.py`): Shanks BSGS exact ECDLP solver.
+- `C477` (`c477_williams_p_plus_1_lucas_factoring.py`): Williams' `p+1` Lucas-sequence factoring.
+- `C478` (`c478_berlekamp_massey_lfsr_keystream_recovery.py`): Berlekamp-Massey exact LFSR synthesis & prediction.
+- `C479` (`c479_rc4_fluhrer_mantin_shamir_key_bias.py`): RC4 Mantin-Shamir second-byte bias distinguisher.
+- `C480` (`c480_elgamal_malleable_ciphertext_homomorphism.py`): ElGamal multiplicative malleability & CCA decryption vs. ECIES.
+- `C481` (`c481_rsa_rabin_chosen_ciphertext_root_factoring.py`): Rabin CCA square-root factoring.
+- `C482` (`c482_ecdsa_lattice_biased_msb_hnp_2d.py`): ECDSA HNP 2D Gauss lattice reduction key recovery.
