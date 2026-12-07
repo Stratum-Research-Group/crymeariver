@@ -57,3 +57,4 @@ Generated automatically by `challenges/run_all.py`.
 | `challenges/c29_cayley_tensor_qubit.py` | `[PASS] C29 Cayley Tensor-Cell Qubit (12q, native-cuda): unitary_err=6.7e-16, grover_p=0.9999, quant_err=9.4e-04, symp_err=0.0e+00, e8=240, leech=196560, q8_drift=3.80/64, clifford_ghz=64q (232.4 ms)` |
 | `challenges/c30_babai_cvp.py` | `[PASS] C30 Babai CVP (n=12): 20/20 recovered, large_noise_ctrl=0/20, log10_defect=7.3->0.00 (25.7 ms)` |
 | `challenges/c31_lwe_babai_cvp.py` | `[PASS] C31 LWE-to-CVP Babai (n=10, m=20, q=3329): 10/10 recovered, large_noise_ctrl=0/10 (100.9 ms)` |
+| `challenges/c32_bleichenbacher_fft_ecdsa.py` | `[PASS] C32 Bleichenbacher Fourier ECDSA (P-256, 2-bit bias, m=200): bias_true=0.9030, wrong_key=0.0684, csprng_ctrl=0.0659 PASS (22.5 ms)` |
