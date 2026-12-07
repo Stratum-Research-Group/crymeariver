@@ -161,6 +161,7 @@ python3 challenges/run_all.py
 | `C29` | `c29_cayley_tensor_qubit.py` | Cayley-unitary $16\times 16$ tensor-cell qubit sim (OOM guard, E8/Leech, Q8.8 drift, symplectic, 64q Clifford, CUDA/NumPy) |
 | `C30` | `c30_babai_cvp.py` | Babai's Nearest Plane CVP + LLL orthogonality defect (`20/20`) + large-noise control (`0/20`) |
 | `C31` | `c31_lwe_babai_cvp.py` | LWE-to-CVP reduction via Babai Nearest Plane on $q$-ary lattice $\Lambda_q(A)$ + large-noise control |
+| `C32` | `c32_bleichenbacher_fft_ecdsa.py` | Bleichenbacher Fourier bias attack on 2-bit MSB-biased ECDSA P-256 nonces + CSPRNG control |
 
 ---
 

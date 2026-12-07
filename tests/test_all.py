@@ -145,3 +145,8 @@ def test_c30_babai_cvp():
 def test_c31_lwe_babai_cvp():
     import challenges.c31_lwe_babai_cvp as c31
     c31.main()
+
+
+def test_c32_bleichenbacher_fft_ecdsa():
+    import challenges.c32_bleichenbacher_fft_ecdsa as c32
+    c32.main()
