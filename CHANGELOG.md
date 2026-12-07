@@ -157,3 +157,15 @@
 - `C99` Hash-based Lamport One-Time Signature (OTS) 2-message key-reuse exposure (~50% private preimages leaked) vs stateful one-time-use control
 - `C100` Suite-wide milestone integrity gate verifying `C1`–`C100` challenge files, docstrings, and zero `[FAIL]`/`[SKIP]` rows in `RESULTS.json`
 - Updated `README.md` (`C1`–`C100` + Category Index), `CHALLENGE_WEAKNESSES.md` (`C95`–`C100`), `CITATION.cff` (`3.0.0`), and synced `RESULTS.md` & `RESULTS.json` (121 rows, zero `[SKIP]`, zero `[FAIL]`)
+
+## [3.1.0] - 2026-12-07
+### Fixed
+- `README.md`: Updated stale `## Challenge Index (C1–C24)` heading to `## Challenge Index (C1–C106)`.
+### Added
+- `C101` Winternitz OTS (WOTS) checksum omission chain-forwarding forgery (`20/20` forged) vs checksum control (`0/20`)
+- `C102` HPKE (X25519 + HKDF-SHA256 + AES-256-GCM) context binding (`10/10` unbound replay vs `0/10` bound replay)
+- `C103` Constant-time C++20 `c_ct_memcpy_if` conditional buffer copy (`1000/1000` exact, `cond0_vs_cond1_ratio=0.98x`)
+- `C104` Weak 16-bit HMAC-SHA256 key exhaustive search (`1/1` recovered) vs 256-bit key control (`0/256`)
+- `C105` PBKDF2-HMAC-SHA256 fixed-salt collision (`1/20` unique) vs per-user 128-bit random salt (`20/20` unique)
+- `C106` RFC 6962 domain-separated 16-leaf Merkle inclusion proofs (`16/16` valid, `0/16` tampered-sibling, `0/16` wrong-leaf)
+- Updated `README.md` (`C1`–`C106` + Category Index), `CHALLENGE_WEAKNESSES.md` (`C101`–`C106`), `CITATION.cff` (`3.1.0`), and synced `RESULTS.md` & `RESULTS.json` (129 rows, zero `[SKIP]`, zero `[FAIL]`)

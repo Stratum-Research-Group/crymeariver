@@ -490,5 +490,29 @@
   {
     "script": "challenges/c100_milestone_integrity.py",
     "output": "[PASS] c100_milestone_integrity: challenge_files=101 (py=98, sage=3), missing_docstrings=0, results_rows=121, fails=0, skips=0"
+  },
+  {
+    "script": "challenges/c101_wots_checksum_forgery.py",
+    "output": "[PASS] c101_wots_checksum_forgery: no_csum_forged=20/20, with_csum_forged=0/20"
+  },
+  {
+    "script": "challenges/c102_hpke_context_binding.py",
+    "output": "[PASS] c102_hpke_context_binding: unbound_replay=10/10, bound_valid=10/10, bound_replay=0/10"
+  },
+  {
+    "script": "challenges/c103_ct_memcpy_if.py",
+    "output": "[PASS] c103_ct_memcpy_if: exact=1000/1000, cond0_vs_cond1_ratio=0.98x PASS"
+  },
+  {
+    "script": "challenges/c104_hmac_short_key_bruteforce.py",
+    "output": "[PASS] c104_hmac_short_key_bruteforce: weak16_recovered=1/1 (attempts=39914), strong256_hits=0/256"
+  },
+  {
+    "script": "challenges/c105_pbkdf2_salt_reuse.py",
+    "output": "[PASS] c105_pbkdf2_salt_reuse: fixed_salt_unique=1/20, random_salt_unique=20/20"
+  },
+  {
+    "script": "challenges/c106_merkle_inclusion_proof.py",
+    "output": "[PASS] c106_merkle_inclusion_proof: valid=16/16, tampered_sib_bypass=0/16, wrong_leaf_bypass=0/16"
   }
 ]

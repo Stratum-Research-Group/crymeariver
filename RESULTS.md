@@ -127,3 +127,9 @@ Generated automatically by `challenges/run_all.py`.
 | `challenges/c98_dh_generator_validation.py` | `[PASS] c98_dh_generator_validation: collapse=1/1 (s1=1, spm1_in_order2=True), bad_rejected=4/4, good_accepted=1/1` |
 | `challenges/c99_lamport_ots_reuse.py` | `[PASS] c99_lamport_ots_reuse: verify=2/2, both_preimages_leaked=115/256 (44.9%), ots_reuse_blocked=1/1` |
 | `challenges/c100_milestone_integrity.py` | `[PASS] c100_milestone_integrity: challenge_files=101 (py=98, sage=3), missing_docstrings=0, results_rows=121, fails=0, skips=0` |
+| `challenges/c101_wots_checksum_forgery.py` | `[PASS] c101_wots_checksum_forgery: no_csum_forged=20/20, with_csum_forged=0/20` |
+| `challenges/c102_hpke_context_binding.py` | `[PASS] c102_hpke_context_binding: unbound_replay=10/10, bound_valid=10/10, bound_replay=0/10` |
+| `challenges/c103_ct_memcpy_if.py` | `[PASS] c103_ct_memcpy_if: exact=1000/1000, cond0_vs_cond1_ratio=0.98x PASS` |
+| `challenges/c104_hmac_short_key_bruteforce.py` | `[PASS] c104_hmac_short_key_bruteforce: weak16_recovered=1/1 (attempts=39914), strong256_hits=0/256` |
+| `challenges/c105_pbkdf2_salt_reuse.py` | `[PASS] c105_pbkdf2_salt_reuse: fixed_salt_unique=1/20, random_salt_unique=20/20` |
+| `challenges/c106_merkle_inclusion_proof.py` | `[PASS] c106_merkle_inclusion_proof: valid=16/16, tampered_sib_bypass=0/16, wrong_leaf_bypass=0/16` |

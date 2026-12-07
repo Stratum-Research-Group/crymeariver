@@ -363,6 +363,12 @@ void c_ct_memzero(uint8_t* buf, int n) {
         p[i] = 0;
     }
 }
+void c_ct_memcpy_if(uint8_t* dst, const uint8_t* src, int n, uint8_t cond) {
+    uint8_t mask = static_cast<uint8_t>(-(cond & 1U));
+    for (int i = 0; i < n; ++i) {
+        dst[i] = static_cast<uint8_t>((dst[i] & ~mask) | (src[i] & mask));
+    }
+}
 uint64_t c_tonelli_shanks(uint64_t n, uint64_t p) {
     return tonelli_shanks(n, p);
 }

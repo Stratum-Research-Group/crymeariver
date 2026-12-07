@@ -98,3 +98,9 @@
 - **`C98` (DH Generator / Peer Public Key Validation):** Unvalidated `pub=1` or `pub=p-1` collapses DH shared secrets to `{1, p-1}`; enforce `2 <= pub <= p-2` and subgroup order checks.
 - **`C99` (Lamport OTS Key Reuse):** Reusing a hash-based Lamport OTS keypair across two messages exposes ~50% of the remaining private preimages; enforce strict one-time-use state.
 - **`C100` (Milestone Integrity Gate):** Automated suite-wide check verifying `C1`–`C100` script presence, module docstrings, and zero `[FAIL]`/`[SKIP]` entries in `RESULTS.json`.
+- **`C101` (WOTS Checksum Omission):** Without a checksum chain, Winternitz OTS allows forward-hashing forgery on higher digits; include the standard WOTS checksum.
+- **`C102` (HPKE Context Binding):** Omitting `info`/AAD in HPKE allows cross-context ciphertext replay; bind service context into both HKDF `info` and AEAD AAD.
+- **`C103` (Constant-Time Conditional Copy):** Branchless `c_ct_memcpy_if` in `crypto_kernels.cpp` copies buffers without secret-dependent branches.
+- **`C104` (Weak HMAC Key):** Short 16-bit HMAC keys are trivially brute-forced offline; use >= 128–256-bit CSPRNG keys.
+- **`C105` (PBKDF2 Salt Reuse):** Reusing a fixed salt leaks duplicate passwords across users; generate a unique 128-bit random salt per password.
+- **`C106` (Merkle Inclusion Proofs):** RFC 6962 `0x00`/`0x01` domain-separated inclusion proofs catch tampered siblings and wrong leaves.

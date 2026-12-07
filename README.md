@@ -126,7 +126,7 @@ python3 challenges/run_all.py
 
 ---
 
-## Challenge Index (`C1`–`C24`)
+## Challenge Index (`C1`–`C106`)
 
 | ID | Script | What It Demonstrates |
 | :--- | :--- | :--- |
@@ -231,13 +231,19 @@ python3 challenges/run_all.py
 | `C98` | `c98_dh_generator_validation.py` | DH malicious peer `pub=1` / `pub=p-1` shared-secret collapse vs strict validation (`4/4` rejected) |
 | `C99` | `c99_lamport_ots_reuse.py` | Hash-based Lamport OTS 2-message key-reuse leak (~50% private key exposed) vs OTS control |
 | `C100` | `c100_milestone_integrity.py` | Suite-wide integrity gate verifying `C1`–`C100` scripts, docstrings, and `RESULTS.json` health |
+| `C101` | `c101_wots_checksum_forgery.py` | Winternitz OTS checksum omission chain-forwarding forgery (`20/20`) vs checksum control (`0/20`) |
+| `C102` | `c102_hpke_context_binding.py` | HPKE (X25519 + HKDF-SHA256 + AES-256-GCM) context binding (`10/10` unbound vs `0/10` bound replay) |
+| `C103` | `c103_ct_memcpy_if.py` | Constant-time C++20 `c_ct_memcpy_if` conditional buffer copy (`1000/1000` exact, `ratio ~ 1.0x`) |
+| `C104` | `c104_hmac_short_key_bruteforce.py` | Weak 16-bit HMAC-SHA256 key exhaustive search (`1/1`) vs 256-bit key control (`0/256`) |
+| `C105` | `c105_pbkdf2_salt_reuse.py` | PBKDF2-HMAC-SHA256 fixed-salt collision (`1/20` unique) vs per-user 128-bit random salt (`20/20`) |
+| `C106` | `c106_merkle_inclusion_proof.py` | RFC 6962 domain-separated 16-leaf Merkle inclusion proofs (`16/16` valid, `0/16` bypasses) |
 
-### Category Index (`C1`–`C100`)
+### Category Index (`C1`–`C106`)
 - **RSA & Factoring:** `C1`, `C2A`, `C2B`, `C3`, `C4`, `C7`, `C8`, `C9`, `C10`, `C14`, `C19`, `C20`, `C23`, `C26`, `C33`, `C34`, `C37`, `C41`, `C46`, `C53`, `C55`, `C57`, `C62`, `C68`, `C72`, `C73`, `C74`, `C75`, `C78`, `C82`, `C85`, `C86`, `C90`, `C97`
-- **ECC, ECDSA, DH, ElGamal, Schnorr & Ed25519:** `C5`, `C6`, `C15`, `C16`, `C28`, `C32`, `C36`, `C38`, `C47`, `C48`, `C51`, `C60`, `C63`, `C69`, `C83`, `C91`, `C93`, `C97`, `C98`
-- **Lattice & Post-Quantum (FIPS 203/204/205, Hash-Based & Hybrid):** `C13`, `C24`, `C30`, `C31`, `C64`, `C67`, `C99`
-- **Symmetric, AEAD, Hash & KDF:** `C17`, `C18`, `C21`, `C22`, `C25`, `C35`, `C39`, `C40`, `C42`, `C43`, `C45`, `C49`, `C52`, `C54`, `C58`, `C66`, `C70`, `C71`, `C79`, `C84`, `C87`, `C92`, `C94`, `C96`
-- **Quantum, Side-Channel, Constant-Time, PCA & Protocol/Threshold:** `C11`, `C12`, `C27`, `C29`, `C44`, `C50`, `C56`, `C59`, `C61`, `C65`, `C76`, `C77`, `C80`, `C81`, `C88`, `C89`, `C95`, `C100`
+- **ECC, ECDSA, DH, ElGamal, Schnorr & Ed25519:** `C5`, `C6`, `C15`, `C16`, `C28`, `C32`, `C36`, `C38`, `C47`, `C48`, `C51`, `C60`, `C63`, `C69`, `C83`, `C91`, `C93`, `C97`, `C98`, `C102`
+- **Lattice & Post-Quantum (FIPS 203/204/205, Hash-Based & Hybrid):** `C13`, `C24`, `C30`, `C31`, `C64`, `C67`, `C99`, `C101`
+- **Symmetric, AEAD, Hash & KDF:** `C17`, `C18`, `C21`, `C22`, `C25`, `C35`, `C39`, `C40`, `C42`, `C43`, `C45`, `C49`, `C52`, `C54`, `C58`, `C66`, `C70`, `C71`, `C79`, `C84`, `C87`, `C92`, `C94`, `C96`, `C102`, `C104`, `C105`, `C106`
+- **Quantum, Side-Channel, Constant-Time, PCA & Protocol/Threshold:** `C11`, `C12`, `C27`, `C29`, `C44`, `C50`, `C56`, `C59`, `C61`, `C65`, `C76`, `C77`, `C80`, `C81`, `C88`, `C89`, `C95`, `C100`, `C103`
 
 ---
 

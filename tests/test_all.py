@@ -332,3 +332,18 @@ def test_c95_to_c100_smoke():
     c98.main()
     c99.main()
     c100.main()
+
+
+def test_c101_to_c106_smoke():
+    import challenges.c101_wots_checksum_forgery as c101
+    import challenges.c102_hpke_context_binding as c102
+    import challenges.c103_ct_memcpy_if as c103
+    import challenges.c104_hmac_short_key_bruteforce as c104
+    import challenges.c105_pbkdf2_salt_reuse as c105
+    import challenges.c106_merkle_inclusion_proof as c106
+    c101.main()
+    c102.main()
+    c103.main()
+    c104.main()
+    c105.main()
+    c106.main()

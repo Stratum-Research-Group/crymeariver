@@ -107,6 +107,12 @@ CHALLENGES = [
     ("python3", "challenges/c98_dh_generator_validation.py"),
     ("python3", "challenges/c99_lamport_ots_reuse.py"),
     ("python3", "challenges/c100_milestone_integrity.py"),
+    ("python3", "challenges/c101_wots_checksum_forgery.py"),
+    ("python3", "challenges/c102_hpke_context_binding.py"),
+    ("python3", "challenges/c103_ct_memcpy_if.py"),
+    ("python3", "challenges/c104_hmac_short_key_bruteforce.py"),
+    ("python3", "challenges/c105_pbkdf2_salt_reuse.py"),
+    ("python3", "challenges/c106_merkle_inclusion_proof.py"),
 ]
 
 
