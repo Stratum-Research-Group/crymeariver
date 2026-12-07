@@ -651,3 +651,14 @@
 - Added `C392` (`c392_schnorr_identity_point_bypass.py`): Schnorr / EdDSA missing identity-point rejection bypass.
 - Added `C393` (`c393_ct_sct_unpinned_log_forgery.py`): Certificate Transparency missing pinned log-key SCT forgery.
 - Added `C394` (`c394_wots_missing_checksum_forgery.py`): WOTS+ missing checksum-chain forward-hash forgery.
+
+## [8.0.0] - 2026-12-07
+### Added (Quadricentennial Milestone — C395-C402)
+- `C395` (`c395_elgamal_small_subgroup_confinement.py`): ElGamal / DH small-subgroup confinement & CRT key recovery vs. prime-order subgroup validation.
+- `C396` (`c396_aes_gcm_siv_polyval_key_reuse_forgery.py`): AES-GCM-SIV / POLYVAL auth-key recovery & forgery over GF(2^128) vs. per-nonce KDF isolation.
+- `C397` (`c397_bls_rogue_key_pop_missing.py`): BLS aggregate signature rogue-key attack vs. Proof-of-Possession (PoP) registration verification.
+- `C398` (`c398_shamir_unverified_share_cheating.py`): Shamir Secret Sharing Tompa-Woll cheater attack vs. Feldman VSS commitment verification.
+- `C399` (`c399_kyber_fo_implicit_rejection_oracle.py`): ML-KEM / Kyber FO explicit-rejection decapsulation oracle vs. constant-time implicit rejection.
+- `C400` (`c400_quadricentennial_milestone_gate.py`): Quadricentennial milestone integrity & coverage meta-gate (`>= 400` challenges, `0` failures, version sync).
+- `C401` (`c401_plonk_fiat_shamir_missing_public_inputs.py`): PLONK Fiat-Shamir missing public-input binding (Frozen Heart) vs. full-transcript binding.
+- `C402` (`c402_hkdf_expand_info_ambiguity_confusion.py`): HKDF-Expand `info` concatenation ambiguity vs. canonical length-prefixed encoding.

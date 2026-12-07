@@ -411,3 +411,11 @@
 - **C392 (`c392_schnorr_identity_point_bypass.py`)**: Schnorr / EdDSA missing identity-point rejection (`R = O`, `pk = O`, `s = 0`) vs. strict check (`20/20` vs `0/20`).
 - **C393 (`c393_ct_sct_unpinned_log_forgery.py`)**: Certificate Transparency (CT) missing pinned log-key SCT forgery vs. pinned CT log keys (`20/20` vs `0/20`).
 - **C394 (`c394_wots_missing_checksum_forgery.py`)**: WOTS+ missing checksum-chain verification forward-hash forgery vs. full checksum chains (`20/20` vs `0/20`).
+- **C395 (`c395_elgamal_small_subgroup_confinement.py`)**: ElGamal/DH small-subgroup confinement CRT private-key recovery vs. prime-order subgroup validation (`y^q == 1`).
+- **C396 (`c396_aes_gcm_siv_polyval_key_reuse_forgery.py`)**: AES-GCM-SIV/POLYVAL auth-key `H` recovery and tag forgery under nonce/subkey reuse vs. per-nonce KDF isolation.
+- **C397 (`c397_bls_rogue_key_pop_missing.py`)**: BLS aggregate signature rogue-key cancellation forgery vs. Proof-of-Possession (PoP) registration verification.
+- **C398 (`c398_shamir_unverified_share_cheating.py`)**: Shamir Secret Sharing Tompa-Woll cheater delta bias vs. Feldman VSS commitment verification.
+- **C399 (`c399_kyber_fo_implicit_rejection_oracle.py`)**: ML-KEM/Kyber FO explicit-rejection decapsulation oracle secret recovery vs. constant-time implicit rejection.
+- **C400 (`c400_quadricentennial_milestone_gate.py`)**: Quadricentennial milestone meta-gate enforcing `>= 400` challenges, `0` failures, and version sync.
+- **C401 (`c401_plonk_fiat_shamir_missing_public_inputs.py`)**: PLONK Fiat-Shamir missing public-input binding (Frozen Heart) forgery vs. full-transcript domain-separated binding.
+- **C402 (`c402_hkdf_expand_info_ambiguity_confusion.py`)**: HKDF-Expand raw `info` concatenation cross-context key collision vs. canonical length-prefixed encoding.
