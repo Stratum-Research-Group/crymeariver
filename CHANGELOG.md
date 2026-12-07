@@ -662,3 +662,14 @@
 - `C400` (`c400_quadricentennial_milestone_gate.py`): Quadricentennial milestone integrity & coverage meta-gate (`>= 400` challenges, `0` failures, version sync).
 - `C401` (`c401_plonk_fiat_shamir_missing_public_inputs.py`): PLONK Fiat-Shamir missing public-input binding (Frozen Heart) vs. full-transcript binding.
 - `C402` (`c402_hkdf_expand_info_ambiguity_confusion.py`): HKDF-Expand `info` concatenation ambiguity vs. canonical length-prefixed encoding.
+
+## [8.1.0] - 2026-12-07
+### Added (Fringe & Specialized Cryptographic Protocols — C403-C410)
+- `C403` (`c403_siphash_key_recovery_short_rounds.py`): Reduced-round SipHash differential bias & HashDoS collisions vs. SipHash-2-4.
+- `C404` (`c404_format_preserving_ff1_small_domain_cycle.py`): Small-domain FPE static-tweak codebook attack vs. per-record high-entropy tweaks.
+- `C405` (`c405_opaque_pake_unmasked_oprf_offline_dict.py`): OPAQUE/OPRF unblinded client offline dictionary & linkability vs. blinded OPRF.
+- `C406` (`c406_vrf_ecvrf_nonunique_cofactor_grinding.py`): ECVRF non-unique output grinding via low-order torsion point vs. prime-subgroup check.
+- `C407` (`c407_noise_protocol_rekey_nonce_wraparound.py`): Noise Protocol nonce-counter wraparound keystream reuse vs. automatic `Rekey()`.
+- `C408` (`c408_argon2_zero_salt_lane_collision.py`): Memory-hard KDF static-salt TMTO precomputation vs. unique 16-byte CSPRNG salts.
+- `C409` (`c409_mls_treekem_stale_leaf_key_reuse.py`): MLS TreeKEM stale-path removal PCS bypass vs. direct-path secret rotation.
+- `C410` (`c410_threshold_ecdsa_gg18_missing_paillier_range_proof.py`): Threshold ECDSA (GG18/BitForge) missing Paillier MtA range proof key extraction vs. ZK range proof.
