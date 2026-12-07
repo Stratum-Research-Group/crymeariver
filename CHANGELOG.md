@@ -603,3 +603,15 @@
 - Added `C360` (`c360_ecdsa_public_only_nonce.py`): ECDSA public-input-only nonce (`k = H(msg)`) key recovery vs. RFC 6979.
 - Added `C361` (`c361_aead_aad_omission_replay.py`): AEAD unauthenticated AAD omission cross-tenant replay vs. AAD binding.
 - Added `C362` (`c362_tls_wildcard_rfc6125.py`): TLS hostname wildcard verification bypass vs. RFC 6125 single-label check.
+
+
+## [7.8.0] - 2026-12-07
+### Kerberos AS-REP, VM-Fork PRNG, ML-KEM CBD & X.509 CA:FALSE (`C363`–`C370`)
+- Added `C363` (`c363_kerberos_asrep_roasting.py`): Kerberos AS-REP roasting vs. Pre-Auth + AES-256.
+- Added `C364` (`c364_rsa_oaep_label_confusion.py`): RSA-OAEP ignored `lHash` cross-context confusion.
+- Added `C365` (`c365_vm_fork_prng_ecdsa_reuse.py`): Forked-VM PRNG state reuse ECDSA nonce collision.
+- Added `C366` (`c366_range_proof_missing_lower_bound.py`): Range-proof missing lower-bound negative-transfer forgery.
+- Added `C367` (`c367_mlkem_cbd_noise_bias.py`): ML-KEM biased noise sampler distinguisher vs. `CBD_2`.
+- Added `C368` (`c368_aes_gcm_forged_tag_from_h.py`): AES-GCM arbitrary tag forgery after `H` recovery vs. fresh nonce.
+- Added `C369` (`c369_x509_basic_constraints_ca_false.py`): X.509 `BasicConstraints(CA:FALSE)` leaf-as-CA bypass.
+- Added `C370` (`c370_lamport_ots_complement_extraction.py`): Lamport OTS 2-signature (`M, ~M`) complete key extraction.
