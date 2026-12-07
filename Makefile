@@ -3,7 +3,7 @@ CXXFLAGS = -O3 -march=native -std=c++20 -fopenmp -Wall -Wextra
 SO_CXXFLAGS = -O3 -march=x86-64-v2 -std=c++20 -fopenmp -Wall -Wextra
 NVCC ?= $(shell command -v nvcc || echo /usr/local/cuda/bin/nvcc)
 
-.PHONY: all cuda test full bench-gpu lint ci-local check-results doctor clean
+.PHONY: all cuda test full bench-gpu lint ci-local check-results verify-ct-asm test-sanitizers doctor clean
 
 all: crypto_kernels libcrypto_kernels.so
 
@@ -39,6 +39,14 @@ ci-local: clean all test
 
 check-results:
 	python3 -c 'import json; d=json.load(open("RESULTS.json")); assert all("[FAIL]" not in r["output"] for r in d), "FAIL found in RESULTS.json"; print(f"RESULTS.json OK ({len(d)} rows, 0 FAIL)")'
+
+verify-ct-asm: libcrypto_kernels.so
+	python3 crymeariver_cli.py verify-ct-asm
+
+test-sanitizers: crypto_kernels.cpp
+	$(CXX) -O1 -g -std=c++20 -fopenmp -fsanitize=address,undefined -fno-omit-frame-pointer -Wall -Wextra $< -o crypto_kernels_san
+	./crypto_kernels_san
+	rm -f crypto_kernels_san
 
 doctor:
 	@echo "=== Crymeariver Environment ==="

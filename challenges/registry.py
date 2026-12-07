@@ -11,6 +11,8 @@ CHALLENGE_RE = re.compile(r"^c(\d+)([a-z]?)_(.+)\.(py|sage)$")
 
 FAST_SKIP_PREFIXES = ("c7_", "c3_")
 FAST_FLAG_PREFIXES = ("c5_", "c10_", "c24_")
+TIMING_SENSITIVE_PREFIXES = ("c27_", "c43_", "c59_", "c61_")
+META_GATE_PREFIXES = ("c100_", "c200_", "c250_")
 
 
 @dataclass(frozen=True)
@@ -23,6 +25,8 @@ class ChallengeEntry:
     category: str
     skip_in_fast: bool
     supports_fast_flag: bool
+    timing_sensitive: bool = False
+    is_meta_gate: bool = False
 
 
 def infer_category(name: str) -> str:
@@ -68,6 +72,8 @@ def discover_challenges(challenges_dir: Path | str = "challenges") -> list[Chall
                 category=infer_category(path.name),
                 skip_in_fast=any(k in path.name for k in FAST_SKIP_PREFIXES),
                 supports_fast_flag=any(k in path.name for k in FAST_FLAG_PREFIXES),
+                timing_sensitive=any(path.name.startswith(k) for k in TIMING_SENSITIVE_PREFIXES),
+                is_meta_gate=any(path.name.startswith(k) for k in META_GATE_PREFIXES),
             )
         )
     found.sort(key=lambda e: (e.number, e.suffix, e.script))

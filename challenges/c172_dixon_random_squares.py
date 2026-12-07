@@ -10,8 +10,15 @@ relations into `X^2 ≡ Y^2 (mod N)`, and extracts non-trivial factors via
 - Control: Prime moduli yield `0/10` non-trivial factors.
 """
 import math
-import secrets
+import sys
+from pathlib import Path
 
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+from challenges._common import seeded_rng
+
+_RNG = seeded_rng(172)
 FACTOR_BASE = [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61]
 
 
@@ -42,7 +49,7 @@ def is_prime_small(n: int) -> bool:
 
 def rand_prime(bits: int) -> int:
     while True:
-        c = secrets.randbits(bits) | (1 << (bits - 1)) | 1
+        c = _RNG.getrandbits(bits) | (1 << (bits - 1)) | 1
         if is_prime_small(c):
             return c
 
@@ -65,7 +72,7 @@ def dixon_factor(n: int, max_rels: int = 24) -> tuple[int, int] | None:
     rels = []
     start = math.isqrt(n) + 1
     x = start
-    while len(rels) < max_rels and x < start + 20000:
+    while len(rels) < max_rels and x < start + 40000:
         r = (x * x) % n
         exps = trial_smooth(r)
         if exps is not None:

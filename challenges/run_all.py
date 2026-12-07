@@ -107,27 +107,79 @@ def main(argv: list[str] | None = None) -> int:
             err = (exc.stderr or exc.stdout or str(exc)).strip().splitlines()[-1:] or ["error"]
             return [(entry, "FAIL", exc.returncode, elapsed, f"[FAIL] {err[0]}")], True, False
 
-    rows: list[tuple[ChallengeEntry, str, int, float, str]] = []
+    results_by_script: dict[str, list[tuple[ChallengeEntry, str, int, float, str]]] = {}
     failed = False
     skipped_any = False
     wall_t0 = time.perf_counter()
 
+    parallel_entries = [e for e in entries if not e.timing_sensitive and not e.is_meta_gate]
+    timing_entries = [e for e in entries if e.timing_sensitive and not e.is_meta_gate]
+    meta_entries = [e for e in entries if e.is_meta_gate]
+
+    def _record(entry_script: str, out_rows, is_fail: bool, is_skip: bool):
+        nonlocal failed, skipped_any
+        if is_fail:
+            failed = True
+        if is_skip:
+            skipped_any = True
+        results_by_script[entry_script] = out_rows
+        for rec in out_rows:
+            print(rec[4])
+
     workers = max(1, args.jobs)
     with ThreadPoolExecutor(max_workers=workers) as pool:
-        for out_rows, is_fail, is_skip in pool.map(run_one, entries):
-            if is_fail:
-                failed = True
-            if is_skip:
-                skipped_any = True
-            for rec in out_rows:
-                rows.append(rec)
-                print(rec[4])
+        for entry, (out_rows, is_fail, is_skip) in zip(parallel_entries, pool.map(run_one, parallel_entries)):
+            _record(entry.script, out_rows, is_fail, is_skip)
             if args.fail_fast and failed:
                 break
 
-    wall_elapsed = round(time.perf_counter() - wall_t0, 2)
+    if not (args.fail_fast and failed):
+        for entry in timing_entries:
+            out_rows, is_fail, is_skip = run_one(entry)
+            _record(entry.script, out_rows, is_fail, is_skip)
+            if args.fail_fast and failed:
+                break
 
     should_write = not args.no_write and not filtered
+
+    def _collect_rows() -> list[tuple[ChallengeEntry, str, int, float, str]]:
+        ordered: list[tuple[ChallengeEntry, str, int, float, str]] = []
+        for e in entries:
+            ordered.extend(results_by_script.get(e.script, []))
+        return ordered
+
+    def _write_json(cur_rows):
+        json_rows = [
+            {
+                "id": entry.id,
+                "script": entry.script,
+                "category": entry.category,
+                "status": status,
+                "returncode": rc,
+                "elapsed_s": el,
+                "commit": commit,
+                "seed": args.seed,
+                "output": line,
+            }
+            for entry, status, rc, el, line in cur_rows
+        ]
+        (ROOT / "RESULTS.json").write_text(json.dumps(json_rows, indent=2) + "\n")
+
+    # Write interim RESULTS.json before running meta-gates (C100/C200/C250) so they
+    # validate the current run instead of stale disk state.
+    if meta_entries and should_write and args.json and not (args.fail_fast and failed):
+        _write_json(_collect_rows())
+
+    if not (args.fail_fast and failed):
+        for entry in meta_entries:
+            out_rows, is_fail, is_skip = run_one(entry)
+            _record(entry.script, out_rows, is_fail, is_skip)
+            if args.fail_fast and failed:
+                break
+
+    rows = _collect_rows()
+    wall_elapsed = round(time.perf_counter() - wall_t0, 2)
+
     if should_write:
         stamp = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
         md = [
@@ -157,21 +209,7 @@ def main(argv: list[str] | None = None) -> int:
         )
 
     if args.json and should_write:
-        json_rows = [
-            {
-                "id": entry.id,
-                "script": entry.script,
-                "category": entry.category,
-                "status": status,
-                "returncode": rc,
-                "elapsed_s": el,
-                "commit": commit,
-                "seed": args.seed,
-                "output": line,
-            }
-            for entry, status, rc, el, line in rows
-        ]
-        (ROOT / "RESULTS.json").write_text(json.dumps(json_rows, indent=2) + "\n")
+        _write_json(rows)
         print("Wrote RESULTS.json")
 
     if failed or (args.strict and skipped_any):

@@ -23,10 +23,11 @@ jobs:
         run: make doctor
       - name: Lint
         run: ruff check .
-      - name: Build and run C++20 kernels & unit tests
+      - name: Build and run C++20 kernels, CT asm gate, sanitizers & unit tests
         run: |
-          make clean && make test && make check-results
-          python3 challenges/run_all.py --fast --summary
+          make clean && make test && make verify-ct-asm && make test-sanitizers && make check-results
+          python3 challenges/run_all.py --fast --json --summary --jobs 4 --seed 1337
+          python3 crymeariver_cli.py profile --top 10
       - name: Run P-384 HNP tests
         timeout-minutes: 15
         run: pytest tests/test_all.py -k hnp -v

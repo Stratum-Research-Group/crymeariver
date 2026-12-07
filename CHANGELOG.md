@@ -425,3 +425,13 @@
 - `C245` Polybius square coordinate substitution automated recovery (`20/20`) vs ChaCha20 control (`0/20`)
 - `C246` SHA-256 flat-concatenation multi-field hash ambiguity (`20/20`) vs length-prefixed control (`0/20`)
 - Regenerated `RESULTS.md` & `RESULTS.json` verbatim via `run_all.py --fast --json --summary` (267 rows, 0 FAIL)
+
+
+## [6.0.0] - 2026-12-07
+### Quarter-Millennium Milestone (C1–C250) & Engineering Hardening
+- Added `C247` (`c247_mlkem_fo_implicit_rejection.py`): ML-KEM Fujisaki-Okamoto explicit vs. implicit rejection CCA oracle.
+- Added `C248` (`c248_ed25519ph_domain_confusion.py`): Pure Ed25519 vs. Ed25519ph RFC 8032 `dom2` domain-separation confusion.
+- Added `C249` (`c249_aead_invisible_salamander_commitment.py`): Multi-key polynomial MAC collision vs. committing AEAD tag binding.
+- Added `C250` (`c250_quarter_millennium_milestone_gate.py`): Quarter-Millennium integrity gate (`>= 250` files, registry, version sync, `RESULTS.json`).
+- Added phased runner (`run_all.py`): parallel pool + serial timing-sensitive isolation + post-sweep meta-gates (`C100`, `C200`, `C250`).
+- Added `make verify-ct-asm` (`objdump` 0-`jcc` branchless check), `make test-sanitizers` (ASan+UBSan), `dudect` Welch's *t*-test in `crypto_kernels.cpp`, `crymeariver` CLI (`run`, `list`, `profile`, `verify-ct-asm`, `doctor`, `bench-kernels`), and `tests/test_registry_suite.py`.

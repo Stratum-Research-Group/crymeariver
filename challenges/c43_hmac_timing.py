@@ -47,16 +47,16 @@ def main():
         naive_ratios.append(dt_last / max(dt_first, 1))
     naive_ratio = sorted(naive_ratios)[len(naive_ratios) // 2]
 
-    # Negative control: constant-time hmac.compare_digest (median of 5 interleaved rounds)
+    # Negative control: constant-time hmac.compare_digest (median of 11 interleaved rounds)
     ct_ratios = []
-    for _ in range(5):
+    for _ in range(11):
         t3 = time.perf_counter_ns()
-        for _ in range(iters // 5):
+        for _ in range(iters // 11):
             hmac.compare_digest(tag, wrong_first)
         ct_first = time.perf_counter_ns() - t3
 
         t4 = time.perf_counter_ns()
-        for _ in range(iters // 5):
+        for _ in range(iters // 11):
             hmac.compare_digest(tag, wrong_last)
         ct_last = time.perf_counter_ns() - t4
         ct_ratios.append(ct_last / max(ct_first, 1))
