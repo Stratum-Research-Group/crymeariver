@@ -107,3 +107,7 @@ Generated automatically by `challenges/run_all.py`.
 | `challenges/c78_hastad_linear_scale.py` | `[PASS] C78 Hastad Scaled-Message (e=3, 1024-bit): 20/20 recovered, oaep_ctrl=0/20 (122.1 ms)` |
 | `challenges/c79_aes_gcm_multiblock_aad.py` | `[PASS] C79 AES-GCM Multi-Block + AAD Forgery: forged_48B_aad=PASS, unique_nonce_ctrl=0/10 (0.8 ms)` |
 | `challenges/c80_ct_add_sub_mod64.py` | `[PASS] C80 Constant-Time C++20 add/sub_mod64: 10000/10000 exact PASS (32.8 ms)` |
+| `challenges/c81_ct_mul_inv_mod64.py` | `[PASS] C81 Constant-Time C++20 mul/inv_mod64: 5000/5000 exact PASS (13.2 ms)` |
+| `challenges/c82_rsa_cross_mode_confusion.py` | `[PASS] C82 RSA Cross-Mode Padding Confusion: shared_key_forged=1/1 PASS, key_sep_ctrl=0/1 (11.0 ms)` |
+| `challenges/c83_elgamal_malleability_reuse.py` | `[PASS] C83 ElGamal Malleability & Nonce-Reuse: mall=20/20, reuse=20/20, unique_ctrl=0/20 PASS (0.1 ms)` |
+| `challenges/c84_sha3_sponge_immunity.py` | `[PASS] C84 SHA3-256 Sponge Length-Extension Immunity: forged=0/20 PASS (0.0 ms)` |

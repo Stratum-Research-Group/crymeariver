@@ -338,6 +338,12 @@ uint64_t c_sub_mod64_ct(uint64_t a, uint64_t b, uint64_t mod) {
     uint64_t mask = -borrow;
     return static_cast<uint64_t>(d + (static_cast<__uint128_t>(mod) & static_cast<__uint128_t>(mask)));
 }
+uint64_t c_mul_mod64_ct(uint64_t a, uint64_t b, uint64_t mod) {
+    return static_cast<uint64_t>((static_cast<__uint128_t>(a) * b) % mod);
+}
+uint64_t c_inv_mod64_ct(uint64_t a, uint64_t prime_mod) {
+    return pow_mod64_ct(a, prime_mod - 2ULL, prime_mod);
+}
 uint64_t c_tonelli_shanks(uint64_t n, uint64_t p) {
     return tonelli_shanks(n, p);
 }

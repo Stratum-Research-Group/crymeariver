@@ -280,3 +280,14 @@ def test_c77_to_c80_smoke():
     c78.main()
     c79.main()
     c80.main()
+
+
+def test_c81_to_c84_smoke():
+    import challenges.c81_ct_mul_inv_mod64 as c81
+    import challenges.c82_rsa_cross_mode_confusion as c82
+    import challenges.c83_elgamal_malleability_reuse as c83
+    import challenges.c84_sha3_sponge_immunity as c84
+    c81.main()
+    c82.main()
+    c83.main()
+    c84.main()

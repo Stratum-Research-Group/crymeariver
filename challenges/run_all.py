@@ -87,6 +87,10 @@ CHALLENGES = [
     ("python3", "challenges/c78_hastad_linear_scale.py"),
     ("python3", "challenges/c79_aes_gcm_multiblock_aad.py"),
     ("python3", "challenges/c80_ct_add_sub_mod64.py"),
+    ("python3", "challenges/c81_ct_mul_inv_mod64.py"),
+    ("python3", "challenges/c82_rsa_cross_mode_confusion.py"),
+    ("python3", "challenges/c83_elgamal_malleability_reuse.py"),
+    ("python3", "challenges/c84_sha3_sponge_immunity.py"),
 ]
 
 

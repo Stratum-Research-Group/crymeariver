@@ -22,7 +22,7 @@
 Crymeariver is designed around four core engineering principles:
 
 1. **Reproducible Weaknesses, Not Hand-Waving:**  
-   Every attack (`C1`–`C80`) is a self-contained, deterministic script with explicit success/failure counts and negative controls (e.g., `b=0` HNP control, RSA-OAEP against Hastad $e=3$, verify-before-release against Bellcore CRT faults, Encrypt-then-MAC against CBC padding oracle, unique-nonce control against AES-GCM, CSPRNG controls against MT19937/ECDSA-LCG, and HMAC against SHA-256 length extension).
+   Every attack (`C1`–`C84`) is a self-contained, deterministic script with explicit success/failure counts and negative controls (e.g., `b=0` HNP control, RSA-OAEP against Hastad $e=3$, verify-before-release against Bellcore CRT faults, Encrypt-then-MAC against CBC padding oracle, unique-nonce control against AES-GCM, CSPRNG controls against MT19937/ECDSA-LCG, and HMAC against SHA-256 length extension).
 2. **Strict Target Boundaries:**  
    All targets are published historical factorizations (RSA-896, RSA-250) or locally generated seeded keys, oracles, and fault models. None of the demonstrations break properly generated, full-entropy RSA-3072 or P-384 keys.
 3. **Bare-Metal & GPU Acceleration:**  
@@ -211,13 +211,17 @@ python3 challenges/run_all.py
 | `C78` | `c78_hastad_linear_scale.py` | Hastad broadcast with known linear scaling ($m_i = a_i m$, $e=3$, `20/20`) + RSA-OAEP control (`0/20`) |
 | `C79` | `c79_aes_gcm_multiblock_aad.py` | AES-GCM 3-block (48B) + non-empty AAD GHASH tag forgery + unique-nonce control (`0/10`) |
 | `C80` | `c80_ct_add_sub_mod64.py` | Constant-time C++20 `c_add_mod64_ct` & `c_sub_mod64_ct` kernels (`10,000/10,000` exact) |
+| `C81` | `c81_ct_mul_inv_mod64.py` | Constant-time C++20 `c_mul_mod64_ct` & `c_inv_mod64_ct` (Fermat inversion, `5,000/5,000` exact) |
+| `C82` | `c82_rsa_cross_mode_confusion.py` | RSA PKCS#1 v1.5 cross-mode padding confusion (`0x00 0x02` vs `0x00 0x01`) + key-separation control (`0/1`) |
+| `C83` | `c83_elgamal_malleability_reuse.py` | ElGamal ciphertext malleability (`20/20`) & signature nonce-reuse recovery + unique-nonce control (`0/20`) |
+| `C84` | `c84_sha3_sponge_immunity.py` | SHA3-256 Keccak sponge length-extension immunity (`0/20` forged) vs SHA-256 (`C22`) |
 
-### Category Index (`C1`–`C76`)
-- **RSA & Factoring:** `C1`, `C2A`, `C2B`, `C3`, `C4`, `C7`, `C8`, `C9`, `C10`, `C14`, `C19`, `C20`, `C23`, `C26`, `C33`, `C34`, `C37`, `C41`, `C46`, `C53`, `C55`, `C57`, `C62`, `C68`, `C72`, `C73`, `C74`, `C75`
-- **ECC, ECDSA, DH, Schnorr & Ed25519:** `C5`, `C6`, `C15`, `C16`, `C28`, `C32`, `C36`, `C38`, `C47`, `C48`, `C51`, `C60`, `C63`, `C69`
+### Category Index (`C1`–`C84`)
+- **RSA & Factoring:** `C1`, `C2A`, `C2B`, `C3`, `C4`, `C7`, `C8`, `C9`, `C10`, `C14`, `C19`, `C20`, `C23`, `C26`, `C33`, `C34`, `C37`, `C41`, `C46`, `C53`, `C55`, `C57`, `C62`, `C68`, `C72`, `C73`, `C74`, `C75`, `C78`, `C82`
+- **ECC, ECDSA, DH, ElGamal, Schnorr & Ed25519:** `C5`, `C6`, `C15`, `C16`, `C28`, `C32`, `C36`, `C38`, `C47`, `C48`, `C51`, `C60`, `C63`, `C69`, `C83`
 - **Lattice & Post-Quantum (FIPS 203/204/205 & Hybrid):** `C13`, `C24`, `C30`, `C31`, `C64`, `C67`
-- **Symmetric, AEAD, Hash & KDF:** `C17`, `C18`, `C21`, `C22`, `C25`, `C35`, `C39`, `C40`, `C42`, `C43`, `C45`, `C49`, `C52`, `C54`, `C58`, `C66`, `C70`, `C71`
-- **Quantum, Side-Channel, Constant-Time & Protocol/Threshold:** `C11`, `C12`, `C27`, `C29`, `C44`, `C50`, `C56`, `C59`, `C61`, `C65`, `C76`
+- **Symmetric, AEAD, Hash & KDF:** `C17`, `C18`, `C21`, `C22`, `C25`, `C35`, `C39`, `C40`, `C42`, `C43`, `C45`, `C49`, `C52`, `C54`, `C58`, `C66`, `C70`, `C71`, `C79`, `C84`
+- **Quantum, Side-Channel, Constant-Time, PCA & Protocol/Threshold:** `C11`, `C12`, `C27`, `C29`, `C44`, `C50`, `C56`, `C59`, `C61`, `C65`, `C76`, `C77`, `C80`, `C81`
 
 ---
 

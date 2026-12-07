@@ -69,3 +69,12 @@
 - **`C72` (RSA-CRT Leaked $d_p$):** Leaking $d_p = d \bmod (p-1)$ alone immediately factors $N$ via $\gcd(a^{e d_p - 1} - 1, N) = p$. Mitigation: protect all CRT components equally.
 - **`C73` / `C74` / `C75` (Pollard $p-1$, Williams $p+1$, Lenstra ECM):** Primes with smooth $p-1$, smooth $p+1$, or small prime factors are factored rapidly. Mitigation: random full-size ($\ge 1024$-bit) primes.
 - **`C76` (Constant-Time C++20 `c_ct_cswap_u64`):** Branchless XOR-mask conditional swap eliminates secret-dependent branches in Montgomery ladders.
+
+## Suite-Wide PCA, Constant-Time Modular Arithmetic & Sponge Immunity (`C77`–`C84`)
+- **`C77` (Suite-Wide PCA Telemetry):** SVD/PCA over `RESULTS.json` shows `PC1=0.294` vs shuffled control `0.232`, capturing structured runtime/control variance.
+- **`C78` (Hastad Scaled-Message):** Known linear scaling $m_i = a_i m$ still reduces to $e=3$ CRT cube-root after dividing out $a_i^3 \bmod N_i$. Mitigation: RSA-OAEP.
+- **`C79` (AES-GCM Multi-Block + AAD Forgery):** Once GHASH key $H$ is leaked via nonce reuse, arbitrary multi-block ciphertexts and modified AAD headers can be forged. Mitigation: unique nonces.
+- **`C80` / `C81` (Constant-Time C++20 `c_add/sub/mul/inv_mod64_ct`):** Branchless modular arithmetic and Fermat inversion ($a^{p-2} \bmod p$) eliminate secret-dependent control flow.
+- **`C82` (RSA Cross-Mode Confusion):** Reusing one RSA key for both decryption and raw signing allows a decryption oracle to forge signatures. Mitigation: strict key-usage separation.
+- **`C83` (ElGamal Malleability & Nonce Reuse):** Textbook ElGamal is multiplicatively malleable and leaks $k$ on nonce reuse. Mitigation: hybrid CCA2 encryption + unique nonces.
+- **`C84` (SHA3-256 Sponge Immunity):** Keccak's hidden capacity prevents Merkle–Damgård length-extension attacks (`0/20` forged).

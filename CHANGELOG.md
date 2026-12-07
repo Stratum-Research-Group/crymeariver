@@ -119,3 +119,11 @@
 - `C79` AES-GCM 3-block (48B) + non-empty AAD GHASH tag forgery + unique-nonce control (`0/10`)
 - `C80` Constant-time C++20 `c_add_mod64_ct` & `c_sub_mod64_ct` kernels (`10,000/10,000` exact)
 - Added `make check-results` to `.github/workflows/ci.yml` and synced `RESULTS.md` & `RESULTS.json` (101 rows, zero `[SKIP]`, zero `[FAIL]`)
+
+## [2.2.0] - 2026-12-07
+### Added
+- `C81` Constant-time C++20 `c_mul_mod64_ct` & `c_inv_mod64_ct` (Fermat inversion, `5,000/5,000` exact)
+- `C82` RSA PKCS#1 v1.5 cross-mode padding confusion (`1/1` forged) + key-separation control (`0/1`)
+- `C83` ElGamal ciphertext malleability (`20/20`) & signature nonce-reuse recovery (`20/20`) + unique-nonce control (`0/20`)
+- `C84` SHA3-256 Keccak sponge length-extension immunity (`0/20` forged)
+- Updated `README.md` (`C1`–`C84` + Category Index), `CHALLENGE_WEAKNESSES.md` (`C77`–`C84`), `CITATION.cff` (`2.2.0`), and synced `RESULTS.md` & `RESULTS.json` (105 rows, zero `[SKIP]`, zero `[FAIL]`)
