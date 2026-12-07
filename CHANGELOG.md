@@ -226,3 +226,14 @@
 - `C135` FIPS 180-4 `SHA-512/256` distinct IVs vs naive truncated `SHA-512` (`20/20` distinct)
 - `C136` X.509 v3 Ed25519 self-signed certificate verification + 1-bit TBS tamper rejection (`10/10` valid, `0/10` bypass)
 - Regenerated `RESULTS.md` & `RESULTS.json` verbatim via `run_all.py --fast --json --summary` (155 rows, 0 FAIL)
+
+## [3.7.0] - 2026-12-07
+### Added
+- Extended `tests/test_kernels.py` with unit tests for `c_ct_clz64`, `c_ct_ctz64`, `c_ct_abs_diff_u64`, `c_ct_sat_sub_u64`, `c_bench_memcmp_ct`, and `c_bench_memcmp_early_exit`
+- `C137` RFC 7253 AES-256-OCB3 authenticated encryption (`20/20` valid, `0/20` AAD/ciphertext tamper bypass)
+- `C138` 2-level X.509 v3 Root CA -> Leaf Ed25519 certificate chain verification (`10/10` valid, `0/10` rogue CA accepted)
+- `C139` Constant-time C++20 `c_ct_abs_diff_u64` & `c_ct_sat_sub_u64` kernels (`10,000` random + `36` edges exact)
+- `C140` RFC 5869 HKDF-SHA512 vs HKDF-SHA256 & `16,320B` ceiling (`20/20` distinct, `16,321B` rejected)
+- `C141` RSA-2048 OAEP IND-CPA randomization (`20/20` unique ciphertexts, `0/20` tamper bypass)
+- `C142` HMAC-SHA3-256 message authentication (`20/20` valid 32B tags, `0/20` message/tag tamper bypass)
+- Regenerated `RESULTS.md` & `RESULTS.json` verbatim via `run_all.py --fast --json --summary` (161 rows, 0 FAIL)

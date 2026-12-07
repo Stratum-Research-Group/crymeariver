@@ -422,6 +422,18 @@ uint64_t c_ct_ctz64(uint64_t x) {
     // Isolate trailing zeros as 1s: (~x) & (x - 1) has all 1s below lowest set bit (all 1s if x==0)
     return c_ct_popcount64((~x) & (x - 1ULL));
 }
+uint64_t c_ct_abs_diff_u64(uint64_t a, uint64_t b) {
+    uint64_t lt = c_ct_lt_u64(a, b);
+    uint64_t mask = -lt;
+    uint64_t hi = (a & ~mask) | (b & mask);
+    uint64_t lo = (b & ~mask) | (a & mask);
+    return hi - lo;
+}
+uint64_t c_ct_sat_sub_u64(uint64_t a, uint64_t b) {
+    uint64_t lt = c_ct_lt_u64(a, b);
+    uint64_t mask = -lt;
+    return (a - b) & ~mask;
+}
 int64_t c_bench_memcmp_ct(const uint8_t* a, const uint8_t* b, int n, int iters) {
     volatile int sink = 0;
     auto t0 = std::chrono::steady_clock::now();

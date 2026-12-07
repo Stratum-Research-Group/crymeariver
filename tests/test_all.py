@@ -426,3 +426,24 @@ def test_c131_to_c136_smoke():
     assert r135["distinct"] == 20
     r136 = c136.main()
     assert r136["valid_ok"] == 10 and r136["tamper_bypass"] == 0
+
+
+def test_c137_to_c142_smoke():
+    import challenges.c137_aes_ocb3_aead as c137
+    import challenges.c138_x509_ca_chain_verify as c138
+    import challenges.c139_ct_absdiff_satsub_u64 as c139
+    import challenges.c140_hkdf_sha512_ceiling as c140
+    import challenges.c141_rsa_oaep_ind_cpa as c141
+    import challenges.c142_hmac_sha3_256_integrity as c142
+    r137 = c137.main()
+    assert r137["valid_ok"] == 20 and r137["aad_bypass"] == 0 and r137["ct_bypass"] == 0
+    r138 = c138.main()
+    assert r138["valid_ok"] == 10 and r138["rogue_accepted"] == 0
+    r139 = c139.main()
+    assert r139["rand_ok"] == 10000 and r139["edge_ok"] == 36
+    r140 = c140.main()
+    assert r140["distinct"] == 20 and r140["max_ok"] is True and r140["over_rejected"] is True
+    r141 = c141.main()
+    assert r141["unique_cts"] == 20 and r141["tamper_bypass"] == 0
+    r142 = c142.main()
+    assert r142["valid_ok"] == 20 and r142["msg_bypass"] == 0 and r142["tag_bypass"] == 0

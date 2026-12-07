@@ -143,6 +143,12 @@ CHALLENGES = [
     ("python3", "challenges/c134_ecdsa_secp256k1_low_s.py"),
     ("python3", "challenges/c135_sha512_256_distinct_iv.py"),
     ("python3", "challenges/c136_x509_ed25519_cert_verify.py"),
+    ("python3", "challenges/c137_aes_ocb3_aead.py"),
+    ("python3", "challenges/c138_x509_ca_chain_verify.py"),
+    ("python3", "challenges/c139_ct_absdiff_satsub_u64.py"),
+    ("python3", "challenges/c140_hkdf_sha512_ceiling.py"),
+    ("python3", "challenges/c141_rsa_oaep_ind_cpa.py"),
+    ("python3", "challenges/c142_hmac_sha3_256_integrity.py"),
 ]
 
 

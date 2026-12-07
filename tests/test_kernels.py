@@ -70,3 +70,16 @@ def test_ct_memzero_and_memcmp():
     b = bytes([a[0] ^ 1]) + a[1:]
     assert kernels_ctypes.memcmp_ct(a, a) is True
     assert kernels_ctypes.memcmp_ct(a, b) is False
+    assert kernels_ctypes.bench_memcmp_ct(a, b, 1000) >= 0
+    assert kernels_ctypes.bench_memcmp_early_exit(a, b, 1000) >= 0
+
+
+def test_ct_clz_ctz_absdiff_satsub():
+    for x in EDGES_U64 + [1 << k for k in (0, 1, 31, 32, 62, 63)]:
+        assert kernels_ctypes.ct_clz64(x) == 64 - x.bit_length()
+        exp_ctz = 64 if x == 0 else (x & -x).bit_length() - 1
+        assert kernels_ctypes.ct_ctz64(x) == exp_ctz
+    for a in EDGES_U64:
+        for b in EDGES_U64:
+            assert kernels_ctypes.ct_abs_diff_u64(a, b) == abs(a - b)
+            assert kernels_ctypes.ct_sat_sub_u64(a, b) == max(0, a - b)

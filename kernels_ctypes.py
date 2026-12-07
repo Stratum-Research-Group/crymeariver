@@ -101,6 +101,12 @@ _lib.c_ct_clz64.restype = ctypes.c_uint64
 _lib.c_ct_ctz64.argtypes = [ctypes.c_uint64]
 _lib.c_ct_ctz64.restype = ctypes.c_uint64
 
+_lib.c_ct_abs_diff_u64.argtypes = [ctypes.c_uint64, ctypes.c_uint64]
+_lib.c_ct_abs_diff_u64.restype = ctypes.c_uint64
+
+_lib.c_ct_sat_sub_u64.argtypes = [ctypes.c_uint64, ctypes.c_uint64]
+_lib.c_ct_sat_sub_u64.restype = ctypes.c_uint64
+
 _lib.c_bench_memcmp_ct.argtypes = [ctypes.c_char_p, ctypes.c_char_p, ctypes.c_int, ctypes.c_int]
 _lib.c_bench_memcmp_ct.restype = ctypes.c_int64
 
@@ -238,6 +244,14 @@ def ct_clz64(x: int) -> int:
 
 def ct_ctz64(x: int) -> int:
     return _lib.c_ct_ctz64(x)
+
+
+def ct_abs_diff_u64(a: int, b: int) -> int:
+    return _lib.c_ct_abs_diff_u64(a, b)
+
+
+def ct_sat_sub_u64(a: int, b: int) -> int:
+    return _lib.c_ct_sat_sub_u64(a, b)
 
 
 def bench_memcmp_ct(a: bytes, b: bytes, iters: int = 200000) -> int:

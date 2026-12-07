@@ -134,3 +134,9 @@
 - **`C134` (secp256k1 ECDSA Low-S):** Enforces canonical low-`s` normalization (`s <= n // 2`) and rejects 1-bit message tampering.
 - **`C135` (SHA-512/256 Distinct IVs):** FIPS 180-4 distinct IVs ensure `SHA-512/256(m) != SHA-512(m)[:32]`.
 - **`C136` (X.509 v3 Ed25519 Cert Verification):** Verifies self-signed Ed25519 certificates and rejects 1-bit TBS tampering.
+- **`C137` (AES-256-OCB3 AEAD):** RFC 7253 single-pass authenticated encryption rejecting 1-bit AAD and ciphertext tampering.
+- **`C138` (X.509 v3 CA Chain Verification):** Verifies Root CA -> Leaf Ed25519 chains and rejects leaf certs signed by an untrusted Rogue CA.
+- **`C139` (Constant-Time abs_diff/sat_sub):** Branchless 64-bit `c_ct_abs_diff_u64` and `c_ct_sat_sub_u64` kernels in `crypto_kernels.cpp`.
+- **`C140` (HKDF-SHA512 Ceiling):** RFC 5869 HKDF-SHA512 distinct from SHA-256 with `16,320B` (`255 * 64`) output ceiling.
+- **`C141` (RSA-2048 OAEP IND-CPA):** Randomized OAEP padding ensures distinct ciphertexts and rejects 1-bit ciphertext tampering.
+- **`C142` (HMAC-SHA3-256):** Keccak-based HMAC authenticates messages and rejects 1-bit message or tag tampering.
