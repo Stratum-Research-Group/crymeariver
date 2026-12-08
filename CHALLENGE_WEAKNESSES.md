@@ -637,3 +637,23 @@
 | **C613** | `c613_openpgp_efail_cfb_malleability_gadget.py` | Crypto Eng | Unauthenticated OpenPGP CFB allows known-plaintext XOR gadget injection | Mandate AEAD or strict MDC verification |
 | **C614** | `c614_dual_ec_drbg_backdoor_state_recovery.py` | Crypto Eng | Kleptographic `P = e * Q` trapdoor recovers next Dual_EC_DRBG state from `r0` | Use NIST SP 800-90A `CTR_DRBG` or `Hash_DRBG` |
 | **C615** | `c615_pkcs11_hsm_wrap_key_attribute_oracle.py` | Crypto Eng | `CKA_EXTRACTABLE=True` + untrusted `CKA_WRAP` key leaks `CKA_SENSITIVE` key | Set `CKA_EXTRACTABLE=False` or `CKA_WRAP_WITH_TRUSTED=True` |
+
+## Frontier Wave 2: Hardware/Silicon, MPC/Threshold/FHE & E2EE/Identity (`C616`–`C630`)
+
+| ID | Challenge | Domain | Root Cause | Remediation |
+|---|---|---|---|---|
+| **C616** | `c616_hw_aes_dfa_piret_quisquater_last_round_fault.py` | Hardware / Silicon | Last-round AES byte fault collapses 256 key candidates to unique byte | Redundant computation / fault-detection before output |
+| **C617** | `c617_hw_ed25519_deterministic_nonce_fault_recovery.py` | Hardware / Silicon | Single fault on Ed25519 hash `h` with deterministic `r` leaks scalar `a` | Verify-after-sign (`S*B == R + h*A`) before release |
+| **C618** | `c618_hw_hertzbleed_dvfs_frequency_throttling_leak.py` | Hardware / Silicon | DVFS frequency throttling leaks Hamming weight via wall-clock timing | Dual-rail / constant-Hamming-weight masking |
+| **C619** | `c619_hw_masked_b2a_glitch_probing_leak.py` | Hardware / Silicon | Combinational glitch recombines 1st-order masked shares `(x0, x1)` | Pipeline register barrier (DOM / TI) |
+| **C620** | `c620_hw_second_order_cpa_masked_aes_sbox.py` | Hardware / Silicon | 2nd-order centered-product CPA breaks 1st-order Boolean masking | 2nd-order (3-share) masking |
+| **C621** | `c621_mpc_threshold_ecdsa_bitforge_paillier_range_omission.py` | MPC / Threshold | Small-factor Paillier modulus `N` without `fac` ZK proof leaks share via CRT | CGGMP21 Paillier-Blum + no-small-factors ZK proofs |
+| **C622** | `c622_mpc_frost_musig2_rogue_key_aggregation_attack.py` | MPC / Threshold | Naive Schnorr multisig `X1 * X2` allows rogue-key cancellation `g^d * X1^-1` | MuSig2/FROST KeyAgg coefficients `a_i = H(L || X_i)` |
+| **C623** | `c623_fhe_ckks_ind_cpad_approximate_key_recovery.py` | FHE | CKKS approximate decryption leaks exact noise `e`, recovering `s` in 1 query | Statistical noise-flooding (smudging) before decryption |
+| **C624** | `c624_mpc_ot_chou_orlandi_malleability_check.py` | MPC / OT | Chou-Orlandi OT without subgroup check accepts `B = 1` collapsing `k0` | Enforce `1 < B < p` and `B^q == 1` + transcript KDF |
+| **C625** | `c625_mpc_psi_ca_malicious_receiver_size_probe.py` | MPC / PSI | Undeduplicated PSI-CA receiver multiset amplifies membership signal | Deduplicate receiver inputs / OPRF set-uniqueness |
+| **C626** | `c626_e2ee_mls_treekem_blank_node_epoch_fork.py` | E2EE / MLS | MLS epoch derivation omitting `tree_hash` allows Delivery Service group fork | Bind full RFC 9420 `GroupContext` (`tree_hash`, `epoch`) |
+| **C627** | `c627_e2ee_pqxdh_hybrid_kem_combiner_cca2_flaw.py` | E2EE / PQXDH | Naive `H(ss1 || ss2)` hybrid KEM combiner fails IND-CCA2 on malleable `ct1` | X-Wing combiner `H(ss1 || ss2 || ct1 || ct2 || pk)` |
+| **C628** | `c628_auth_webauthn_fido2_rpid_origin_confusion.py` | Identity / FIDO2 | WebAuthn verifier skipping `rpIdHash` and `origin` accepts phishing replay | Verify `rpIdHash == SHA256(rpId)`, `origin`, and `UP` bit |
+| **C629** | `c629_auth_oauth2_pkce_downgrade_plain_bypass.py` | Identity / OAuth2 | PKCE server accepting `plain` downgrade lets intercepted challenge redeem code | Mandate `S256` and reject `plain` / missing verifier |
+| **C630** | `c630_auth_opaque_pake_error_oracle_enumeration.py` | Identity / PAKE | Distinct `USER_NOT_FOUND` error in OPAQUE enables account enumeration | Return deterministic fake-envelope response from server seed |
