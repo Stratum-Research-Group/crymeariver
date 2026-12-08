@@ -214,6 +214,9 @@ All **28 scalar `c_ct_*` symbols** in `libcrypto_kernels.so` are compiled with `
 - [docs/ECC_DLOG_AND_PAIRINGS.md](docs/ECC_DLOG_AND_PAIRINGS.md) — ECDSA nonce reuse/HNP/LadderLeak/Minerva, Pohlig–Hellman, invalid-curve & Smart's attack
 - [docs/TLS_SSH_QUIC_AND_TRANSPORT.md](docs/TLS_SSH_QUIC_AND_TRANSPORT.md) — Bleichenbacher/DROWN, TLS 1.3 0-RTT, SSH Terrapin, QUIC/DTLS/QPACK, BLE KNOB & WPA2/3
 - [docs/WEB3_SUPPLY_CHAIN_AND_AI_PRIVACY.md](docs/WEB3_SUPPLY_CHAIN_AND_AI_PRIVACY.md) — EVM `ecrecover`/EIP-712/Permit, Sigstore/TUF, Mironov DP, FL DLG & beacons
+- [docs/RSA_FACTORING_AND_LATTICES.md](docs/RSA_FACTORING_AND_LATTICES.md) — RSA-896/250, Batch GCD, Wiener, Boneh–Durfee, Coppersmith, Hastad, Franklin–Reiter & Bleichenbacher
+- [docs/FORMAL_VERIFICATION_AND_CT_ASM.md](docs/FORMAL_VERIFICATION_AND_CT_ASM.md) — Lean 4 core proofs, 28-symbol `0 jcc` CT-ASM gate, ASan/UBSan & `dudect`
+- [docs/BENCHMARKS_AND_PROFILING.md](docs/BENCHMARKS_AND_PROFILING.md) — 3-phase parallel runner, CPU/CUDA `sm_120` throughput, `profile`, `diff-results` & dashboard
 - [CRYPTO_KERNELS.md](CRYPTO_KERNELS.md) — C++20 & CUDA kernel architecture and benchmarks
 - [RESULTS.md](RESULTS.md) / [RESULTS.json](RESULTS.json) — Verbatim generated challenge suite results
 - [PCA_REPORT.md](PCA_REPORT.md) — Synthetic PCA & real `ASCAD.h5` side-channel evaluation report
