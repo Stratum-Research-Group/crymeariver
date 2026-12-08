@@ -6,7 +6,7 @@ All scripts, attack reproductions, and constant-time kernels in **Crymeariver** 
 
 ## 1. Authorized Research Scope & Non-Weaponization
 
-- All `C1`–`C600` demonstrations target **published historical factorizations** (e.g., RSA-896, RSA-250) or **locally generated, ephemeral, deterministic seeded keys, oracles, and fault models**.
+- All `C1`–`C650` demonstrations target **published historical factorizations** (e.g., RSA-896, RSA-250) or **locally generated, ephemeral, deterministic seeded keys, oracles, and fault models**.
 - No challenge or helper script targets external hosts, third-party services, or production credentials.
 - Every attack script is paired with an explicit **negative control** or hardened reference implementation demonstrating the standard mitigation (RSA-OAEP, Encrypt-then-MAC, AES-GCM-SIV, RFC 6979 / CSPRNG nonces, BIP-62 low-$s$, Feldman VSS, FO implicit rejection, constant-time Montgomery ladders, and FIPS 203/204/205 PQC).
 

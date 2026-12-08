@@ -38,7 +38,7 @@
 Crymeariver is built around four strict engineering principles:
 
 1. **Reproducible Weaknesses Paired with Controls:**  
-   Every attack script (`C1`–`C600`) is paired with an asserted negative control or is itself an asserted mitigation, conformance, or constant-time verification test (e.g., `b=0` HNP control, RSA-OAEP against Hastad $e=3$, verify-before-release against Bellcore CRT faults, Encrypt-then-MAC against CBC padding oracle, unique-nonce controls against AES-GCM/CTR/OFB, CSPRNG controls against MT19937/ECDSA-LCG, Feldman VSS against Shamir malleability, and HMAC against SHA-256 length extension).
+   Every attack script (`C1`–`C650`) is paired with an asserted negative control or is itself an asserted mitigation, conformance, or constant-time verification test (e.g., `b=0` HNP control, RSA-OAEP against Hastad $e=3$, verify-before-release against Bellcore CRT faults, Encrypt-then-MAC against CBC padding oracle, unique-nonce controls against AES-GCM/CTR/OFB, CSPRNG controls against MT19937/ECDSA-LCG, Feldman VSS against Shamir malleability, and HMAC against SHA-256 length extension).
 2. **Strict Target Boundaries:**  
    All demonstrations target **published historical factorizations** (RSA-896, RSA-250) or **locally generated, deterministic seeded keys, oracles, and fault models**. None of the scripts attack external systems or break properly generated, full-entropy RSA-3072, P-384, or FIPS 203/204/205 keys.
 3. **Bare-Metal C++20 & GPU Acceleration:**  
@@ -72,10 +72,11 @@ crymeariver/
 ├── .github/workflows/                  # CI (ci.yml) + automated tag-triggered GitHub Releases (release.yml)
 ├── Dockerfile                          # 2-stage slim reproducible container image
 ├── Makefile                            # Build, test, test-sanitizers (ASan+UBSan), verify-ct-asm, typecheck
-├── CHALLENGE_WEAKNESSES.md             # Full 600-challenge catalog, remediations & Lean 4 links
+├── CHALLENGE_WEAKNESSES.md             # Full 650-challenge catalog, remediations & Lean 4 links
 ├── CRYPTO_KERNELS.md                   # C++20 & CUDA kernel architecture and benchmarks
+├── PCA_REPORT.md                       # Side-channel & suite-wide 650-challenge PCA + benchmark report
 ├── RESULTS.md / RESULTS.json           # Verbatim generated challenge suite results
-├── dashboard.html                      # Interactive dark-mode 600-challenge explorer (via build-dashboard)
+├── dashboard.html                      # Interactive dark-mode 650-challenge explorer (via build-dashboard)
 ├── CHANGELOG.md / CITATION.cff / SECURITY.md
 └── README.md
 ```
@@ -98,7 +99,7 @@ pip install -r requirements.txt
 make all && ./crypto_kernels
 ```
 
-### 2. Run the 600-Challenge Suite
+### 2. Run the 650-Challenge Suite
 ```bash
 # Full parallelized fast sweep (~61s on 8 cores) regenerating RESULTS.md + RESULTS.json
 python3 challenges/run_all.py --fast --json --summary --jobs 8 --seed 1337
@@ -116,7 +117,7 @@ python3 challenges/run_all.py --fast --jobs 8 --junit results.xml --sarif result
 python3 crymeariver_cli.py doctor          # Check Python, g++, objdump, nvcc, sage, shared lib
 python3 crymeariver_cli.py verify-ct-asm   # Verify all 28 scalar c_ct_* symbols have 0 jcc
 python3 crymeariver_cli.py audit-repo      # Scan tracked files for secret/PEM leaks
-python3 crymeariver_cli.py check-docs      # Verify all 600 challenge IDs are documented
+python3 crymeariver_cli.py check-docs      # Verify all 650 challenge IDs are documented
 python3 crymeariver_cli.py list            # List challenges & category counts
 python3 crymeariver_cli.py profile         # Profile slowest challenges from RESULTS.json
 python3 crymeariver_cli.py bench-kernels   # Benchmark C++20 CT & SIMD kernels
@@ -135,7 +136,7 @@ docker run --rm crymeariver:latest python3 crymeariver_cli.py verify-ct-asm
 
 ---
 
-## Challenge Suite Architecture (`C1`–`C600`)
+## Challenge Suite Architecture (`C1`–`C650`)
 
 ### Category Breakdown (`challenges/registry.py`)
 
@@ -160,8 +161,10 @@ docker run --rm crymeariver:latest python3 crymeariver_cli.py verify-ct-asm
 | **`C401`–`C466`** | Fringe Protocols & 28-Symbol CT-ASM Kernels | SipHash, FPE, OPAQUE, ECVRF, Noise, MLS TreeKEM, GG18 MtA, CKKS Li–Micciancio, X3DH, Bulletproofs, FROST, Poseidon, OCB2, Invisible Salamanders, KZG, TPM 2.0, UOV, SSH Terrapin, **28 branchless C++20 CT kernels** |
 | **`C467`–`C500`** | Hard Cryptanalysis, "Impossible Yet Real" & `C500` Gate | Smart's $p$-adic anomalous curve, Merkle–Hellman, BDF partial key exposure, Pollard Kangaroo, BSGS, Williams $p+1$, Berlekamp–Massey, Psychic Signatures (CVE-2022-21449), Cube-root RSA forge, CRIME/BREACH, DSKS, Nostradamus/Herding, Joux multicollision, Grover, ECB Penguin, PKZIP inversion |
 | **`C501`–`C600`** | Extreme Real-World, Web3, Hardware & `C600` Sexcentennial Gate | BGV/TFHE, Circom/Halo2/Nova/Groth16/PLONK/Plookup, ROCA/Lucky13/DROWN/Logjam/FREAK/EFAIL/Minerva/KyberSlash/Marvin, TLS 1.3 0-RTT/QUIC/Sigstore/TUF/SLSA, PKCS#11/SGX/SEV-SNP/EMV/KNOB/Dragonblood/KRACK, Ethereum `ecrecover(0x0)`/EIP-712, SPDZ/Yao/ORAM/Mironov DP/DLG, Shor order finding |
+| **`C601`–`C630`** | Frontier Waves (ZK, PQC/Quantum, Crypto Eng, Hardware, MPC/FHE, E2EE/Identity) | `Num2Bits` alias, FRI, STARK AIR, LogUp, Frozen Heart, UOV Kipnis–Shamir, NTRU subfield, RLWE bias, Simon Even–Mansour, QROM, BER/DER, X.509 SAN/CN, EFAIL, Dual_EC_DRBG, PKCS#11 HSM, AES DFA, Ed25519 fault, Hertzbleed DVFS, masked glitch, 2nd-order CPA, BitForge, MuSig2, CKKS IND-CPA$^D$, Chou–Orlandi OT, PSI-CA, MLS TreeKEM, PQXDH X-Wing, WebAuthn, OAuth2 PKCE, OPAQUE |
+| **`C631`–`C650`** | Multi-Stage Exploit-Chain Suite (20 Chains Across `C1`–`C630`) | End-to-end 3- and 4-stage chains (SSO takeover, PKI/TLS replay, Silicon→HSM, ZK-bridge drain, Threshold custody, MLS wiretap, RNG→PQC, Mail/Storage, Classic RSA/ECDSA/AEAD/DH/Lattice/Side-channel, Enterprise Auth, Transport/QPACK, Sigstore/TUF, Wireless/EMV, Web3/Groth16, AI/DP/MPC/Beacon) with defense-in-depth stage-patching proofs |
 
-For the complete 600-challenge index with exact weakness descriptions and mitigations, see [CHALLENGE_WEAKNESSES.md](CHALLENGE_WEAKNESSES.md) and [RESULTS.md](RESULTS.md).
+For the complete 650-challenge index with exact weakness descriptions and mitigations, see [CHALLENGE_WEAKNESSES.md](CHALLENGE_WEAKNESSES.md), [PCA_REPORT.md](PCA_REPORT.md), and [RESULTS.md](RESULTS.md).
 
 ---
 
@@ -183,7 +186,7 @@ All **28 scalar `c_ct_*` symbols** in `libcrypto_kernels.so` are compiled with `
 | `batch_modexp.cu` | `1,048,576 x 64-bit` CT `pow_mod` (RTX 5060 Ti) | `146.95 ms` |
 | `nist_seed_bench.cu` | `4,294,967,296` ($2^{32}$) SHA-1 hashes (`sm_120`, `LOP3.B32`, RTX 5060 Ti) | `0.342 s` (`12.55 GH/s`) |
 | `nist_seed_bench.cpp` | `20,000,000` SHA-1 hashes (Ryzen 5 7600X OpenMP) | `0.916 s` (`21.84 MH/s`) |
-| `challenges/run_all.py` | Full 600-challenge fast sweep (`--jobs 8 --seed 1337`) | `~61 s` (`0 FAIL`) |
+| `challenges/run_all.py` | Full 650-challenge fast sweep (`--jobs 8 --seed 1337`) | `~85 s` (`0 FAIL`) |
 | `p384_hnp_challenge.py` | 22x22 Decimal-GSO LLL (32-bit MSB bias) | `~80–95 s per recovery` |
 | `rsa896_3k3_challenges.py` | RSA-3072 keygen / shared-prime `gcd` / Wiener | `5–110+ s (random)` / `0.0145 ms` / `0.12 ms` |
 | `exponential_bypass_methods.py` | Shor QFT (`N=15`) / Smooth-Relation Sieve (35-bit) | `3.27 ms` / `49.68 ms` |
@@ -199,7 +202,8 @@ All **28 scalar `c_ct_*` symbols** in `libcrypto_kernels.so` are compiled with `
 
 ## Documentation, Security & Citation
 
-- [CHALLENGE_WEAKNESSES.md](CHALLENGE_WEAKNESSES.md) — Complete 600-challenge catalog, mitigations & Lean 4 cross-references
+- [CHALLENGE_WEAKNESSES.md](CHALLENGE_WEAKNESSES.md) — Complete 650-challenge catalog, mitigations & Lean 4 cross-references
+- [PCA_REPORT.md](PCA_REPORT.md) — Side-channel & suite-wide 650-challenge PCA + benchmark report
 - [CRYPTO_KERNELS.md](CRYPTO_KERNELS.md) — C++20 & CUDA kernel architecture and benchmarks
 - [RESULTS.md](RESULTS.md) / [RESULTS.json](RESULTS.json) — Verbatim generated challenge suite results
 - [PCA_REPORT.md](PCA_REPORT.md) — Synthetic PCA & real `ASCAD.h5` side-channel evaluation report
