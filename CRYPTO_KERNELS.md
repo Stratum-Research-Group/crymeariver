@@ -1,43 +1,83 @@
-# C++20 Cryptographic Kernels (`crypto_kernels.cpp`)
+# C++20 & CUDA Cryptographic Kernels (`crypto_kernels.cpp`)
 
-[crypto_kernels.cpp](crypto_kernels.cpp) implements a standalone C++20 (`-O3 -march=native -fopenmp`) cryptographic kernel suite:
+[crypto_kernels.cpp](crypto_kernels.cpp) implements a standalone **C++20** (`-O3 -march=native -std=c++20 -fopenmp -Wall -Wextra`) and **CUDA (`sm_120`)** cryptographic kernel suite with Python `ctypes` bindings in [kernels_ctypes.py](kernels_ctypes.py), compiled into the portable shared library `libcrypto_kernels.so` (`-march=x86-64-v2`).
 
-1. **Multi-Limb Montgomery CIOS (`mont_mul<K>`):** Parameterized `uint64_t[K]` limb arithmetic (demonstrated at `K=14` / 896-bit, scalable to `K=48` / 3072-bit) with branchless `cswap` and `sub_mod`.
-2. **Fixed-Iteration / Branchless Montgomery Ladder (`pow_mod64_ct`):** Branchless 64-bit modular exponentiation (`200,000` ops in `68.64 ms`; note: `mul_mod64` uses `__uint128_t % mod` / `__umodti3` division, so control flow is fixed-iteration/branchless rather than hardware constant-time).
-3. **L1-Bucketed OpenMP Line Sieve (`bucketed_sieve_omp`):** 32 KiB cache-friendly bucketed sieving parallelized with `#pragma omp parallel for` (`1,048,576` elements in `6.86 ms`, `184,472` hits).
-4. **Tonelli-Shanks Modular Square Roots (`tonelli_shanks`):** Computes $x^2 \equiv n \pmod p$ for Quadratic Sieve / GNFS factor-base offsets.
-5. **RSA-CRT Decryption with Post-Sign Verification (`rsa_crt_decrypt_verified`):** Garner recombination guarded by `pow_mod64_ct(m, e, N) == ct % N` against Bellcore fault injection.
-6. **GF(2) Packed `uint64_t` Linear Algebra (`gf2_rank_packed`):** 64-bit word-packed Gaussian elimination over $\mathbb{F}_2$.
-7. **P-384 6-Limb Jacobian Point Representation (`JacobianP384`):** 144-byte `(X, Y, Z)` representation over `BigInt<6>` with `ec_dbl_p384_mont`.
-8. **CUDA Batch ModExp (`batch_modexp.cu`):** Warp/thread-parallel 64-bit fixed-iteration `batch_pow_mod64_ct` kernel.
-9. **Branchless Constant-Time Primitives & In-C++ Timing Benchmarks:**
-   - Memory & buffer ops: `c_sbox_ct_lookup`, `c_memcmp_ct`, `c_ct_memzero` (`volatile uint8_t*`), `c_ct_memcpy_if`, `c_ct_cswap_bytes`.
-   - 64-bit branchless arithmetic & SWAR bit-ops: `c_select_u64_ct`, `c_ct_cswap_u64`, `c_add_mod64_ct`, `c_sub_mod64_ct`, `c_mul_mod64_ct`, `c_inv_mod64_ct`, `c_ct_eq_u64`, `c_ct_lt_u64`, `c_ct_zero_u64`, `c_ct_nonzero_u64`, `c_ct_min_u64`, `c_ct_max_u64`, `c_ct_rotl64`, `c_ct_rotr64`, `c_ct_bswap64`, `c_ct_popcount64`, `c_ct_clz64`, `c_ct_ctz64`, `c_ct_abs_diff_u64`, `c_ct_sat_sub_u64`.
-   - In-C++ timing benchmarks (eliminating Python `ctypes` overhead): `c_bench_memcmp_ct`, `c_bench_memcmp_early_exit` (leaky negative control), `c_bench_sbox_ct`.
-10. **Python `ctypes` Bindings (`kernels_ctypes.py`) & Unit Tests (`tests/test_kernels.py`):** Exposes all C ABI exports via portable `libcrypto_kernels.so` (`-march=x86-64-v2`).
+---
 
-## Build & Run
+## 1. Branchless Constant-Time Assembly Gate (`28` Scalar Symbols, `0 jcc`)
+
+Every scalar `c_ct_*` symbol below is compiled with `-O3 -march=x86-64-v2 -std=c++20` and **automatically verified branchless (`0` conditional jump `jcc` instructions)** via `objdump` in `python3 crymeariver_cli.py verify-ct-asm` and `C446` (`challenges/c446_ct_asm_expanded_symbol_gate.py`):
+
+| Family | Exported `extern "C"` Symbols (`0 jcc` Verified) | Purpose |
+| :--- | :--- | :--- |
+| **64-bit Selection & Comparison (10)** | `c_ct_select_u64`, `c_ct_eq_u64`, `c_ct_lt_u64`, `c_ct_ge_u64`, `c_ct_zero_u64`, `c_ct_nonzero_u64`, `c_ct_min_u64`, `c_ct_max_u64`, `c_ct_clamp_u64`, `c_ct_cswap_u64` | Branchless conditional selection, bounds clamping (Spectre-v1), and Montgomery-ladder swaps |
+| **64-bit Arithmetic & Bitwise (6)** | `c_ct_add_mod64`, `c_ct_sub_mod64`, `c_ct_abs_diff_u64`, `c_ct_sat_sub_u64`, `c_ct_rotl64`, `c_ct_rotr64` | Constant-time modular add/sub, saturating subtraction, and ARX rotations |
+| **PQC / Lattice — ML-KEM & ML-DSA (3)** | `c_ct_barrett_reduce_q3329`, `c_ct_kyber_ntt_butterfly`, `c_ct_reduce_q8380417` | Branchless Kyber ($q=3329$) Barrett reduction & Cooley–Tukey NTT butterfly (`C435`, `C438`); Dilithium ($q=8380417$) reduction (`C443`) |
+| **Symmetric & Hash Primitives (4)** | `c_ct_gf256_mul`, `c_ct_chacha20_qr`, `c_ct_sha256_round_step`, `c_ct_keccak_chi_row` | Table-free AES $\mathrm{GF}(2^8)$ multiply (`C444`), RFC 8439 ChaCha20 QR (`C445`), FIPS 180-4 SHA-256 round (`C459`), FIPS 202 Keccak $\chi$ row (`C460`) |
+| **ECC / NTT / Code-Based Helpers (5)** | `c_ct_x25519_clamp_scalar`, `c_ct_cneg_mod64`, `c_ct_parity_u64`, `c_ct_abs_i64`, `c_ct_bitrev64` | RFC 7748 X25519 scalar clamping (`C451`), ECC/Taproot conditional negation (`C462`), 64-bit XOR-fold parity (`C453`), signed `abs` (`C454`), NTT bit-reversal (`C461`) |
+
+---
+
+## 2. Buffer, AVX2 SIMD & Anti-DSE Memory Kernels
+
+- **Compiler-Safe Secure Zeroization (`c_ct_secure_zeroize` / `c_ct_memzero`):** Uses `volatile uint8_t*` stores + compiler memory barrier (`asm volatile("" ::: "memory")`) so `-O3` dead-store elimination cannot elide key wiping (`C436`).
+- **Masked Byte-Array Conditional Copy (`c_ct_cmov_bytes`):** Branchless `dst[i] = (src[i] & mask) | (dst[i] & ~mask)` for Fujisaki–Okamoto implicit-rejection key selection (`C452`, `C520`).
+- **AVX2 SIMD Constant-Time S-Box (`c_ct_sbox_lookup_simd`):** Vectorized 256-byte table scan immune to cache-timing (`C59`, `C597`).
+- **Constant-Time Memory Compare (`c_memcmp_ct`):** Full-length XOR accumulation (`C61`).
+
+---
+
+## 3. Statistical Timing Verification (`dudect` Welch's *t*-Tests)
+
+To guard against compiler regressions and microarchitectural timing leaks, `crypto_kernels.cpp` embeds four `__attribute__((noinline))` `dudect`-style Welch's *t*-test harnesses (using `volatile` inputs so `-O3` cannot constant-fold fixed operands):
+
+- `c_dudect_pow_mod64_t` — Fixed-iteration 64-bit modular exponentiation
+- `c_dudect_memcmp_t` — Constant-time byte-array comparison
+- `c_dudect_sbox_t` — Constant-time 256-byte S-box lookup
+- `c_dudect_pow_mod896_t` — 14-limb (896-bit) Montgomery CIOS modular exponentiation
+
+---
+
+## 4. High-Performance Number-Theoretic & CUDA Kernels
+
+1. **Multi-Limb Montgomery CIOS (`mont_mul<K>`):** Parameterized `uint64_t[K]` limb arithmetic (`K=14` / 896-bit, scalable to `K=48` / 3072-bit) with branchless `cswap` and `sub_mod`.
+2. **L1-Bucketed OpenMP Line Sieve (`bucketed_sieve_omp`):** 32 KiB cache-friendly bucketed sieving parallelized with `#pragma omp parallel for` (`1,048,576` elements in `2.49–6.86 ms`).
+3. **Tonelli–Shanks Modular Square Roots (`tonelli_shanks`):** Computes $x^2 \equiv n \pmod p$ for Quadratic Sieve / GNFS factor-base offsets.
+4. **RSA-CRT Decryption with Bellcore Fault Guard (`rsa_crt_decrypt_verified`):** Garner recombination guarded by `pow_mod64_ct(m, e, N) == ct % N`.
+5. **GF(2) Packed Linear Algebra (`gf2_rank_packed`):** 64-bit word-packed Gaussian elimination over $\mathbb{F}_2$.
+6. **P-384 6-Limb Jacobian Arithmetic (`JacobianP384`):** 144-byte `(X, Y, Z)` over `BigInt<6>` with `ec_dbl_p384_mont`.
+7. **CUDA `sm_120` Kernels (`batch_modexp.cu`, `c29_cayley_tensor_qubit.cu`):**
+   - `CUDA_CHECK` error-checking macro on all CUDA runtime calls.
+   - Collaborative `__shared__` $16\times 16$ tiling in `cayley_tile16_kernel` + warp-shuffle (`__shfl_down_sync`) reduction in `grover_oracle_sum_kernel`.
+
+---
+
+## 5. Build, Sanitizers & Verification
+
 ```bash
+# Build native binary + portable shared library (0 warnings)
 make clean && make all && ./crypto_kernels
+
+# Verify Python ctypes bindings & unit tests
 python3 kernels_ctypes.py
 pytest -q tests/test_kernels.py
-make doctor
+
+# Verify all 28 scalar c_ct_* symbols compile with 0 jcc
+python3 crymeariver_cli.py verify-ct-asm
+
+# Run AddressSanitizer + UndefinedBehaviorSanitizer
+make test-sanitizers
 ```
 
-## CPU vs. GPU (`pow_mod64_ct` & SHA-1) Benchmarks
-- **`pow_mod64_ct` CPU (Ryzen 5 7600X, single-thread):** `200,000` ops in `68.64 ms` (~`2.91M` ops/sec)
-- **`pow_mod64_ct` GPU (RTX 5060 Ti, `batch_modexp.cu`):** `1,048,576` ops in `146.95 ms` (~`7.14M` ops/sec)
-- **SHA-1 Preimage CPU (`nist_seed_bench.cpp`, Ryzen 5 7600X OpenMP):** `20,000,000` hashes in `0.916 s` (`21.84 MH/s`) — standalone throughput benchmark for undisclosed NIST P-192..P-521 curve-seed preimages.
-- **SHA-1 Preimage GPU (`nist_seed_bench.cu`, RTX 5060 Ti `sm_120` + `LOP3.B32`):** `4,294,967,296` ($2^{32}$) hashes in `0.342 s` (`12.55 GH/s`) — standalone throughput benchmark (not a challenge or defense).
-- **Turbo Multi-Challenge GPU (`crymeariver_turbo_challenges.cu`, RTX 5060 Ti `sm_120`):** `1,048,576 x 64-bit` CT `pow_mod` in `4.98 ms` (~`210M ops/sec`); 60-bit parallel Pollard's rho (`65,536` walks) in `44.23 ms`.
-- **Turbo SHA-1 (`crymeariver_turbo_sha1.cu`, precomputed rounds 0–3):** `4,294,967,296` hashes in `0.352 s` (`12.19 GH/s`).
+---
 
-## Recent Architecture Upgrades (`v1.4+`)
-- **Strict C++20 Build:** `crypto_kernels.cpp` compiles with `-O3 -march=native -std=c++20 -fopenmp -Wall -Wextra` with **0 warnings**, exporting `c_pow_mod64_ct`, `c_pow_mod64_vartime`, and OpenMP-parallel `c_batch_pow_mod64_omp` via `libcrypto_kernels.so`.
-- **CUDA `c29_cayley_tensor_qubit.cu` (`lib_c29_cuda.so`):**
-  - `CUDA_CHECK` error-checking macro on all CUDA runtime calls.
-  - Collaborative `__shared__` $16\times 16$ tiling in `cayley_tile16_kernel`.
-  - Warp-shuffle (`__shfl_down_sync`) device-side reduction in `grover_oracle_sum_kernel` + async `cudaStream_t` pipeline (`c_grover_run`).
-- **Measured `make bench-gpu` Output:**
-  - `batch_modexp`: `1,048,576 x 64-bit CT modexp` in **`4.91 ms`** (~213.6M modexp/s).
-  - `C29` (`12q, native-cuda`): **`151.9 ms`** (`grover_p=0.9999`, `unitary_err=6.7e-16`, `clifford_ghz=64q`).
+## 6. Observed CPU vs. GPU Benchmarks (Ryzen 5 7600X + RTX 5060 Ti)
+
+| Kernel / Target | Workload | Measured Time / Throughput |
+| :--- | :--- | :--- |
+| `bucketed_sieve_omp` (CPU OpenMP) | `1,048,576` elements, 95 primes | `2.49 ms` |
+| `pow_mod64_ct` (CPU single-thread) | `200,000` 64-bit modexp ops | `68.64 ms` (`~2.91M ops/s`) |
+| `batch_modexp.cu` (RTX 5060 Ti) | `1,048,576` 64-bit CT modexp ops | `4.91 ms` (`~213.6M ops/s`) |
+| `nist_seed_bench.cpp` (CPU OpenMP) | `20,000,000` SHA-1 hashes | `0.916 s` (`21.84 MH/s`) |
+| `nist_seed_bench.cu` (RTX 5060 Ti `sm_120`) | `4,294,967,296` ($2^{32}$) SHA-1 hashes (`LOP3.B32`) | `0.342 s` (`12.55 GH/s`) |
+| `c29_cayley_tensor_qubit.cu` (CUDA) | 12-qubit Grover + 64-qubit Clifford GHZ | `151.9 ms` (`grover_p=0.9999`) |
