@@ -16,9 +16,9 @@ RUN make all && python3 crymeariver_cli.py verify-ct-asm
 FROM python:3.10-slim
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
-    libgomp1 libfplll8 libmpfr6 libgmp10 \
+    binutils libgomp1 libfplll8 libmpfr6 libgmp10 \
     && rm -rf /var/lib/apt/lists/* || \
-    (apt-get update && apt-get install -y --no-install-recommends libgomp1 libfplll-dev libmpfr-dev libgmp-dev && rm -rf /var/lib/apt/lists/*)
+    (apt-get update && apt-get install -y --no-install-recommends binutils libgomp1 libfplll-dev libmpfr-dev libgmp-dev && rm -rf /var/lib/apt/lists/*)
 
 WORKDIR /app
 COPY --from=builder /wheels /wheels

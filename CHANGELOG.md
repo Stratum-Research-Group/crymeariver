@@ -808,3 +808,19 @@
 - `C550` (`c550_milestone_integrity_gate.py`): 550-challenge milestone integrity & coverage meta-gate.
 - `C551`–`C599`: 49 extreme challenges across WPA3 Dragonblood, WPA2 KRACK, MACsec, IKEv2, RPKI, Tor v3, Zcash, Monero, Ethereum `ecrecover`/EIP-712/ERC-2612, Solana, IBC, Cairo, BabyJubjub, Halo2, Nova, Groth16, PLONK, Plookup, ML-DSA, Falcon, SLH-DSA, XMSS, McEliece, HQC, SQIsign, TFHE, SPDZ, Yao Free-XOR, Path ORAM, Mironov DP, Federated DLG, ROS, Wesolowski VDF, RSA Accumulators, Verifiable Encryption, Group Sigs, CP-ABE, PRE, RSW Time-Lock, Commit-Reveal/RANDAO, Threshold DKG, Proactive Refresh, AES T-Table Cache, Spectre-v1, and Shor Order Finding.
 - `C600` (`c600_sexcentennial_milestone_gate.py`): Sexcentennial 600-challenge milestone integrity & coverage meta-gate (registered in `challenges/registry.py`).
+
+## [11.0.0] - 2026-12-08
+
+### Added (650-Challenge Frontier & Exploit-Chain Release — C601–C650)
+- **30 Frontier Challenges (`C601`–`C630`):**
+  - Advanced ZK (`C601`–`C605`): R1CS `Num2Bits` aliasing, FRI predictable folding, STARK AIR boundary omission, LogUp multiplicity overflow, Frozen Heart recursive SNARK.
+  - PQC & Quantum (`C606`–`C610`): UOV Kipnis–Shamir oil subspace, overstretched NTRU subfield norm, RLWE error bias, Simon's quantum algorithm on Even–Mansour, QROM collapsing commitments.
+  - Cryptographic Engineering (`C611`–`C615`): ASN.1 BER/DER malleability, X.509 SAN/CN Name Constraints, OpenPGP EFAIL CFB, Dual_EC_DRBG backdoor, PKCS#11 HSM `C_WrapKey` oracle.
+  - Hardware & Silicon (`C616`–`C620`): FIPS-197 AES DFA, Ed25519 deterministic-nonce fault, Hertzbleed DVFS timing, masked B2A DOM glitch probing, 2nd-order centered-product CPA.
+  - MPC, Threshold & FHE (`C621`–`C625`): BitForge (CVE-2023-33241) small-factor Paillier CRT, MuSig2/FROST rogue-key KeyAgg, CKKS IND-CPA^D key recovery, Chou–Orlandi OT subgroup check, PSI-CA duplicate probe.
+  - E2EE & Identity (`C626`–`C630`): MLS TreeKEM epoch-forking, PQXDH X-Wing hybrid KEM combiner, WebAuthn `rpIdHash`/origin, OAuth2 PKCE `plain` downgrade, OPAQUE enumeration oracle.
+- **20 Multi-Stage Exploit Chains (`C631`–`C650`):** 8 frontier chains (`C631`–`C638`), 6 classic `C1`–`C300` chains (`C639`–`C644`), and 6 modern `C301`–`C600` chains (`C645`–`C650`) with defense-in-depth stage-patching assertions.
+- **Interactive Dashboard & GitHub Pages:** Added `crymeariver_cli.py build-dashboard`, `dashboard.html` with category/runtime charts & URL state, and `.github/workflows/pages.yml`.
+- **13 Domain Deep-Dive Guides (`docs/`):** Comprehensive guides for ZK, PQC/Quantum, Hardware/Side-Channels, MPC/FHE, E2EE/Identity, Exploit Chains, Symmetric/AEAD, ECC/DLog, TLS/SSH/QUIC, Web3/Supply-Chain/AI, RSA/Factoring, Formal/CT-ASM, and Benchmarks/Profiling.
+- **Pure Lean 4 Core Proofs:** Added `pqc_and_formal/ConstantTimePrimitives.lean` (`0 sorry`/`admit`/`axiom`).
+- **CI & QA Fixes:** Resolved all 30 ruff errors, expanded `tests/test_kernels.py` + `tests/test_cli.py`, fixed `C217` ChaCha20 negative-control bound, and added `binutils` (`objdump`) to `Dockerfile` runtime stage.

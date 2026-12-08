@@ -19,7 +19,7 @@
 
 ---
 
-## At a Glance (`v10.0.0`)
+## At a Glance (`v11.0.0`)
 
 | Metric | Value | Verification Gate |
 | :--- | :--- | :--- |
@@ -165,6 +165,18 @@ docker run --rm crymeariver:latest python3 crymeariver_cli.py verify-ct-asm
 | **`C631`–`C650`** | Multi-Stage Exploit-Chain Suite (20 Chains Across `C1`–`C630`) | End-to-end 3- and 4-stage chains (SSO takeover, PKI/TLS replay, Silicon→HSM, ZK-bridge drain, Threshold custody, MLS wiretap, RNG→PQC, Mail/Storage, Classic RSA/ECDSA/AEAD/DH/Lattice/Side-channel, Enterprise Auth, Transport/QPACK, Sigstore/TUF, Wireless/EMV, Web3/Groth16, AI/DP/MPC/Beacon) with defense-in-depth stage-patching proofs |
 
 For the complete 650-challenge index with exact weakness descriptions and mitigations, see [CHALLENGE_WEAKNESSES.md](CHALLENGE_WEAKNESSES.md), [PCA_REPORT.md](PCA_REPORT.md), and [RESULTS.md](RESULTS.md).
+
+---
+
+## Milestone & Era Roadmap
+
+| Era / Release | Challenge Band | Representative Highlights | Status |
+| :--- | :--- | :--- | :---: |
+| **Foundations (`v1.0`–`v3.0`)** | `C1`–`C100` | RSA-896/250, Pollard-Rho, Batch GCD, Wiener, HNP (`fpylll`), ECDSA nonce reuse, Coppersmith, Hastad, Bellcore CRT, Bleichenbacher, ASCAD PCA, Shor, FIPS 203/204/205 ACVP, C++20 CT kernels, Suite PCA (`C77`), `C100` gate | Completed |
+| **Protocol & Side-Channel Depth (`v4.0`–`v7.0`)** | `C101`–`C400` | RC4 FMS/bias, CBC-R, SSH Terrapin, Minerva, LadderLeak, AEAD streams, AES-XTS, ECB splicing, GCM-SIV POLYVAL, pairing/BLS/VRF/threshold conformance, `C200`/`C250`/`C300`/`C350`/`C400` gates | Completed |
+| **Extreme Real-World & Sexcentennial (`v8.0`–`v10.0`)** | `C401`–`C600` | COSE/Kerberos, Double Ratchet, Smart anomalous curve, Williams $p+1$, Berlekamp–Massey, Herding, DROWN, JWT `kid`, TLS 0-RTT, QUIC/DTLS/QPACK, Sigstore/TUF, EMV/BLE KNOB/WPA3/KRACK, Web3/Groth16/Plookup, SPDZ/Yao/ORAM/Mironov DP/DLG, 28 CT-ASM `0 jcc` kernels, `C500`/`C550`/`C600` gates | Completed |
+| **Frontier Waves & Exploit Chains (`v11.0.0`)** | `C601`–`C650` | 30 frontier challenges (Advanced ZK, UOV/NTRU/RLWE/Simon/QROM, BER/DER/X.509/EFAIL/Dual_EC/HSM, AES DFA/Ed25519 fault/Hertzbleed/DOM/2nd-order CPA, BitForge/MuSig2/CKKS/OT/PSI-CA, MLS/PQXDH/WebAuthn/PKCE/OPAQUE), **20 multi-stage exploit chains (`C631`–`C650`)**, pure Lean 4 proofs, interactive GitHub Pages dashboard, 13 `docs/` deep-dive guides | **Current** |
+| **Next Horizon (`v12.0.0` Planned)** | `C651`–`C700` | `--fast` runtime optimization (<25s wall-clock), pure-Python fallbacks for remaining 2 skips (`C3`/`C7`), C++20/CUDA post-quantum NTT & Dilithium SIMD kernels, and expanded Lean 4 PQC/ZK proofs | Planned |
 
 ---
 
