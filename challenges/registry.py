@@ -32,17 +32,25 @@ class ChallengeEntry:
 def infer_category(name: str) -> str:
     """Infer cryptographic category from challenge filename."""
     n = name.lower()
+    if "_chain_" in n:
+        return "exploit_chains"
+    if any(k in n for k in ("_zk_", "zk_", "groth16", "plonk", "plookup", "halo2", "nova_", "stark", "fri_", "logup", "r1cs", "circom", "bulletproof")):
+        return "zk_verifiable"
+    if any(k in n for k in ("_hw_", "spectre", "hertzbleed", "dfa_", "glitch", "second_order_cpa", "smartcard", "emv_", "sgx", "sev_snp", "pkcs11", "hsm_")):
+        return "hardware_faults"
     if any(k in n for k in ("_ct_", "ct_", "kocher", "timing", "blinding", "ascad", "pca")):
         return "ct_sidechannel"
-    if any(k in n for k in ("lwe", "pqc", "mlkem", "mldsa", "babai", "bkz", "wots", "dilithium", "kyber", "ntru", "lattice", "sis")):
+    if any(k in n for k in ("lwe", "pqc", "mlkem", "mldsa", "babai", "bkz", "wots", "dilithium", "kyber", "ntru", "lattice", "sis", "falcon", "sqisign", "uov_", "fhe_", "ckks", "tfhe", "quantum", "shor", "simon_")):
         return "pqc_lattice"
     if any(k in n for k in ("rsa", "wiener", "coppersmith", "hastad", "fermat", "franklin", "bleichenbacher", "boneh", "manger", "pollard", "williams", "ecm", "factoring", "batch_gcd", "crt_fault", "common_modulus", "e3_sig", "leaked_dp")):
         return "rsa_factoring"
-    if any(k in n for k in ("ecdsa", "ecc", "ecdh", "ed25519", "x25519", "schnorr", "dh_", "pohlig", "dlog", "invalid_curve", "hnp")):
+    if any(k in n for k in ("ecdsa", "ecc", "ecdh", "ed25519", "ed448", "x25519", "secp256", "schnorr", "dh_", "pohlig", "dlog", "invalid_curve", "hnp")):
         return "ecc_dlog"
+    if any(k in n for k in ("ethereum", "eip712", "erc2612", "sigstore", "tuf_", "differential_privacy", "federated_learning", "beacon", "commit_reveal", "monero", "tor_onion")):
+        return "web3_supply_ai"
     if any(k in n for k in ("aes", "gcm", "cbc", "ctr", "ecb", "chacha", "poly1305", "siv", "rc4", "xor", "hmac", "sha", "md5", "hkdf", "pbkdf2", "kdf", "aead", "merkle", "jwt", "mac", "vigenere", "caesar", "playfair", "rail", "affine", "polybius", "scytale", "bacon", "hill", "autokey", "beaufort", "atbash", "enigma", "des", "feistel", "speck", "tea", "xtea", "blowfish", "salsa")):
         return "symmetric_hash"
-    if any(k in n for k in ("shamir", "feldman", "threshold", "mpc", "zk", "pedersen", "paillier", "elgamal", "hpke", "tls", "ssh", "ot_", "oblivious")):
+    if any(k in n for k in ("shamir", "feldman", "threshold", "mpc", "pedersen", "paillier", "elgamal", "hpke", "tls", "ssh", "quic", "dtls", "http3", "ot_", "oblivious", "mls_", "pqxdh", "webauthn", "oauth2", "opaque", "kerberos", "cose_", "wpa", "ble_", "openpgp", "x509", "asn1")):
         return "protocols_mpc"
     return "general"
 
