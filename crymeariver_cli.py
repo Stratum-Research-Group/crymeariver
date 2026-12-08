@@ -230,6 +230,25 @@ def _audit_depth() -> int:
     return 0
 
 
+def _export_inventory() -> int:
+    from challenges.registry import discover_challenges
+    entries = discover_challenges(ROOT / "challenges")
+    by_cat: dict[str, int] = {}
+    for e in entries:
+        by_cat[e.category] = by_cat.get(e.category, 0) + 1
+    inv = {
+        "project": "crymeariver",
+        "version": "12.0.0",
+        "total_challenges": len(entries),
+        "categories": dict(sorted(by_cat.items())),
+        "ct_asm_symbols": 28,
+        "docs_guides": sorted(p.name for p in (ROOT / "docs").glob("*.md")) if (ROOT / "docs").exists() else [],
+        "lean_files": sorted(p.name for p in (ROOT / "pqc_and_formal").glob("*.lean")),
+    }
+    print(json.dumps(inv, indent=2))
+    return 0
+
+
 def _build_dashboard() -> int:
     import html as _html
     from challenges.registry import discover_challenges
@@ -426,7 +445,8 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("bench-kernels", help="Build and run C++20 constant-time + dudect kernels")
     sub.add_parser("build-dashboard", help="Generate interactive static HTML dashboard.html from registry + RESULTS.json")
     sub.add_parser("audit-depth", help="AST-check all Python challenges for docstrings, main(), and assertions")
-    sub.add_parser("verify-all", help="Run all quality gates (check-docs, audit-repo, verify-ct-asm, lean, tests, milestone)")
+    sub.add_parser("export-inventory", help="Emit machine-readable JSON inventory of challenges, categories, CT kernels & docs")
+    sub.add_parser("verify-all", help="Run all quality gates (check-docs, audit-repo, audit-depth, verify-ct-asm, lean, tests, bench-ct)")
 
     args = parser.parse_args(argv)
 
@@ -490,6 +510,9 @@ def main(argv: list[str] | None = None) -> int:
     if args.command == "audit-depth":
         return _audit_depth()
 
+    if args.command == "export-inventory":
+        return _export_inventory()
+
     if args.command == "verify-all":
         for fn in (_check_docs, _audit_repo, _audit_depth, _verify_ct_asm):
             rc = fn()
@@ -501,6 +524,7 @@ def main(argv: list[str] | None = None) -> int:
             print("LEAN GATE PASS: pqc_and_formal/ConstantTimePrimitives.lean")
         subprocess.run([sys.executable, str(ROOT / "tests" / "test_kernels.py")], cwd=ROOT, check=True)
         subprocess.run([sys.executable, str(ROOT / "tests" / "test_cli.py")], cwd=ROOT, check=True)
+        subprocess.run([sys.executable, str(ROOT / "scripts" / "bench_ct_kernels.py")], cwd=ROOT, check=True)
         print("VERIFY-ALL PASS")
         return 0
 

@@ -92,7 +92,7 @@ def solve_hnp_lll(sigs: list[tuple[int, int, int]], leak_bits: int) -> int | Non
 
 def main():
     rng = seeded_rng(253)
-    trials = 5
+    trials = 2 if "--fast" in sys.argv else 5
     leak_bits = 4
     num_sigs = 20
     recovered = 0

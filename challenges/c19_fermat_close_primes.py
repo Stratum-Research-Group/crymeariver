@@ -5,6 +5,7 @@ C19: Fermat's Close-Prime RSA Factorization (2048-bit, |p - q| < 2^520, 20 seede
 
 import math
 import random
+import sys
 import time
 
 
@@ -30,7 +31,7 @@ def fermat_factor(n: int) -> tuple[int, int]:
 
 def main():
     rng = random.Random(2026)
-    trials = 10
+    trials = 3 if "--fast" in sys.argv else 10
     ok = 0
     t0 = time.perf_counter()
     for _ in range(trials):

@@ -6,6 +6,7 @@ Recovers plaintext m via binary search using only a 1-bit parity oracle
 """
 
 import random
+import sys
 import time
 from cryptography.hazmat.primitives import hashes
 from cryptography.hazmat.primitives.asymmetric import padding, rsa
@@ -37,7 +38,7 @@ def main():
     def parity_oracle(ct: int) -> int:
         return pow(ct, d, n) & 1
 
-    trials = 5
+    trials = 2 if "--fast" in sys.argv else 5
     ok = 0
     for _ in range(trials):
         m = rng.randrange(1 << 200, 1 << 256)

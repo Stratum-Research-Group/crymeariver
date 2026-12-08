@@ -22,7 +22,7 @@ from challenges.c253_ecdsa_ladderleak_hnp_lll import N, solve_hnp_lll
 
 def main():
     rng = seeded_rng(284)
-    trials = 5
+    trials = 2 if "--fast" in sys.argv else 5
     leak_bits = 4
     n_bits = N.bit_length()
     recovered = 0

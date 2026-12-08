@@ -83,3 +83,14 @@ jobs:
               lean "$f"
             fi
           done
+
+  arm64-ct-asm:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build C++20 CT kernels & verify 0 conditional branches on ARM64
+        run: |
+          sudo apt-get update && sudo apt-get install -y g++ make binutils
+          g++ -O3 -std=c++20 -fopenmp -shared -fPIC crypto_kernels.cpp -o libcrypto_kernels.so
+          python3 crymeariver_cli.py verify-ct-asm

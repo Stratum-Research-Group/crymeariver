@@ -10,7 +10,7 @@ from pathlib import Path
 CHALLENGE_RE = re.compile(r"^c(\d+)([a-z]?)_(.+)\.(py|sage)$")
 
 FAST_SKIP_PREFIXES = ("c7_", "c3_")
-FAST_FLAG_PREFIXES = ("c5_", "c10_", "c24_")
+FAST_FLAG_PREFIXES = ("c5_", "c10_", "c19_", "c24_", "c34_", "c253_", "c284_")
 TIMING_SENSITIVE_PREFIXES = ("c27_", "c43_", "c59_", "c61_", "c76_")
 META_GATE_PREFIXES = ("c100_", "c200_", "c250_", "c300_", "c350_", "c400_", "c500_", "c550_", "c600_", "c700_")
 
