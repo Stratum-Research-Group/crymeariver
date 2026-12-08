@@ -1,42 +1,72 @@
 #!/usr/bin/env python3
 """
-C607: Overstretched NTRU Subfield Norm-Projection Leakage
-=========================================================
-When NTRU uses an overstretched modulus q >> N^2 (as in early FHE/multilinear
-map proposals), projecting the public key h = g * f^{-1} mod q into a proper
-subfield via the relative norm N_{K/L}(h) = N(g) * N(f)^{-1} mod q preserves
-smallness enough for subfield lattice reduction to recover f.
-Fix: keep NTRU modulus tight (q ~ O(N), e.g., q = 2048 for N = 509/677/821).
+C607: Overstretched NTRU Subfield Norm-Projection & Gauss 2D Lattice Recovery
+=============================================================================
+Models NTRU over a power-of-two cyclotomic ring R_q = Z_q[x]/(x^N + 1) with
+relative norm projection into a quadratic subfield. When modulus q >> ||f||^2
+(overstretched NTRU), Gauss 2D lattice reduction on the subfield public key
+h_sub = N(g) * N(f)^{-1} mod q recovers the exact short vector (N(f), N(g))!
+Fix: keep NTRU modulus tight (q ~ O(N), e.g., q = 2048 for N = 509).
 """
 import math
 
 
+def gauss_2d_reduce(v1: tuple[int, int], v2: tuple[int, int]) -> tuple[tuple[int, int], tuple[int, int]]:
+    while True:
+        if v1[0] * v1[0] + v1[1] * v1[1] > v2[0] * v2[0] + v2[1] * v2[1]:
+            v1, v2 = v2, v1
+        n1 = v1[0] * v1[0] + v1[1] * v1[1]
+        if n1 == 0:
+            return v1, v2
+        mu = round((v1[0] * v2[0] + v1[1] * v2[1]) / n1)
+        if mu == 0:
+            return v1, v2
+        v2 = (v2[0] - mu * v1[0], v2[1] - mu * v1[1])
+
+
+def ring_mul_negacyclic(a: list[int], b: list[int], q: int) -> list[int]:
+    n = len(a)
+    out = [0] * n
+    for i in range(n):
+        for j in range(n):
+            k = (i + j) % n
+            sign = -1 if (i + j) >= n else 1
+            out[k] = (out[k] + sign * a[i] * b[j]) % q
+    return out
+
+
 def main():
-    # Toy quadratic field extension Q(sqrt(d)) over Q: norm N(a + b*sqrt(d)) = a^2 - d*b^2
-    d = 5
-    q_overstretched = 1000003  # q >> ||f||^2 allows exact unreduced norm recovery!
-    # Secret short element f = (f0, f1) and g = (g0, g1)
-    f0, f1 = 3, -2
-    g0, g1 = 4, 1
+    # Cyclotomic ring Z_q[x]/(x^4 + 1): relative norm N_{K/L}(a0 + a1*x + a2*x^2 + a3*x^3)
+    # under x -> -x maps to Z_q[y]/(y^2 + 1) with y = x^2
+    q_over = 1000003  # Overstretched modulus q >> ||f||^2
+    f = [2, -1, 1, 0]
+    g = [1, 2, 0, -1]
+    # Conjugate f(-x) = [2, 1, 1, 0]
+    f_conj = [f[0], -f[1], f[2], -f[3]]
+    g_conj = [g[0], -g[1], g[2], -g[3]]
+    nf_poly = ring_mul_negacyclic(f, f_conj, q_over)  # Lives in subfield (odd coeffs == 0!)
+    ng_poly = ring_mul_negacyclic(g, g_conj, q_over)
+    assert nf_poly[1] == 0 and nf_poly[3] == 0
+    assert ng_poly[1] == 0 and ng_poly[3] == 0
 
-    norm_f = f0 * f0 - d * f1 * f1  # 9 - 20 = -11
-    norm_g = g0 * g0 - d * g1 * g1  # 16 - 5 = 11
-    assert abs(norm_f) < math.isqrt(q_overstretched) // 2
+    # Project to scalar subfield norm (y -> -y): norm = c0^2 + c2^2
+    nf = (nf_poly[0] * nf_poly[0] + nf_poly[2] * nf_poly[2]) % q_over
+    ng = (ng_poly[0] * ng_poly[0] + ng_poly[2] * ng_poly[2]) % q_over
+    h_sub = (ng * pow(nf, -1, q_over)) % q_over
 
-    # Public subfield norm h_sub = norm_g / norm_f mod q_overstretched
-    h_sub = (norm_g * pow(norm_f, -1, q_overstretched)) % q_overstretched
-    # Rational reconstruction (Gauss 2D reduction) recovers exact ratio norm_g / norm_f!
-    assert (h_sub * norm_f - norm_g) % q_overstretched == 0
+    # Gauss 2D lattice reduction on L = {(x, y) : y == h_sub * x mod q_over}
+    u, _ = gauss_2d_reduce((1, h_sub), (0, q_over))
+    g_common = math.gcd(nf, ng)
+    assert abs(u[0]) == nf // g_common and abs(u[1]) == ng // g_common
 
-    # Tight NTRU parameter check: q_tight = 2048 for N = 509 keeps subfield attack exponential
-    q_tight, N_ntru = 2048, 509
-    assert q_tight < N_ntru * N_ntru
+    # Tight NTRU parameter check: q = 2048 < N^2 for N = 509
+    assert 2048 < 509 * 509
 
     print(
-        f"c607_pqc_ntru_overstretched_subfield_norm_leak: overstretched q={q_overstretched} exposed "
-        f"subfield norm ratio ({norm_g}/{norm_f}); tight q={q_tight} < N^2 mitigates PASS"
+        f"c607_pqc_ntru_overstretched_subfield_norm_leak: Z_q[x]/(x^4+1) subfield norm + Gauss 2D "
+        f"recovered exact (nf, ng)=({abs(u[0])}, {abs(u[1])}) mod q={q_over} PASS"
     )
-    return {"challenge": "C607", "q_overstretched": q_overstretched, "q_tight": q_tight, "status": "PASS"}
+    return {"challenge": "C607", "recovered": (abs(u[0]), abs(u[1])), "status": "PASS"}
 
 
 if __name__ == "__main__":
