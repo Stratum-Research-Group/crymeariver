@@ -210,6 +210,10 @@ All **28 scalar `c_ct_*` symbols** in `libcrypto_kernels.so` are compiled with `
 - [docs/MPC_THRESHOLD_FHE.md](docs/MPC_THRESHOLD_FHE.md) — BitForge, MuSig2/FROST, CKKS IND-CPA$^D$, OT, PSI-CA & SPDZ deep dive
 - [docs/E2EE_AND_IDENTITY.md](docs/E2EE_AND_IDENTITY.md) — MLS TreeKEM, PQXDH X-Wing, WebAuthn, OAuth2 PKCE, OPAQUE, ASN.1, X.509 & PKCS#11
 - [docs/EXPLOIT_CHAINS.md](docs/EXPLOIT_CHAINS.md) — All 20 multi-stage exploit chains (`C631`–`C650`) with defense-in-depth proofs
+- [docs/SYMMETRIC_AEAD_AND_HASH.md](docs/SYMMETRIC_AEAD_AND_HASH.md) — AES-GCM/SIV/CBC/ECB/XTS, RC4, LFSR, MT19937, SHA-256 length-extension & herding
+- [docs/ECC_DLOG_AND_PAIRINGS.md](docs/ECC_DLOG_AND_PAIRINGS.md) — ECDSA nonce reuse/HNP/LadderLeak/Minerva, Pohlig–Hellman, invalid-curve & Smart's attack
+- [docs/TLS_SSH_QUIC_AND_TRANSPORT.md](docs/TLS_SSH_QUIC_AND_TRANSPORT.md) — Bleichenbacher/DROWN, TLS 1.3 0-RTT, SSH Terrapin, QUIC/DTLS/QPACK, BLE KNOB & WPA2/3
+- [docs/WEB3_SUPPLY_CHAIN_AND_AI_PRIVACY.md](docs/WEB3_SUPPLY_CHAIN_AND_AI_PRIVACY.md) — EVM `ecrecover`/EIP-712/Permit, Sigstore/TUF, Mironov DP, FL DLG & beacons
 - [CRYPTO_KERNELS.md](CRYPTO_KERNELS.md) — C++20 & CUDA kernel architecture and benchmarks
 - [RESULTS.md](RESULTS.md) / [RESULTS.json](RESULTS.json) — Verbatim generated challenge suite results
 - [PCA_REPORT.md](PCA_REPORT.md) — Synthetic PCA & real `ASCAD.h5` side-channel evaluation report
