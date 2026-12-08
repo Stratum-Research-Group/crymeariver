@@ -59,7 +59,7 @@ jobs:
           docker build -t crymeariver:ci .
           docker run --rm crymeariver:ci python3 crymeariver_cli.py verify-ct-asm
           docker run --rm crymeariver:ci python3 crymeariver_cli.py build-dashboard
-          docker run --rm crymeariver:ci python3 challenges/run_all.py --fast --summary --jobs 4
+          docker run --rm crymeariver:ci python3 challenges/run_all.py --fast --summary --jobs 4 --seed 1337
 
   lean-check:
     runs-on: ubuntu-latest

@@ -78,8 +78,8 @@ def discover_challenges(challenges_dir: Path | str = "challenges") -> list[Chall
                 runner=runner,
                 script=rel_script,
                 category=infer_category(path.name),
-                skip_in_fast=any(k in path.name for k in FAST_SKIP_PREFIXES),
-                supports_fast_flag=any(k in path.name for k in FAST_FLAG_PREFIXES),
+                skip_in_fast=any(path.name.startswith(k) for k in FAST_SKIP_PREFIXES),
+                supports_fast_flag=any(path.name.startswith(k) for k in FAST_FLAG_PREFIXES),
                 timing_sensitive=any(path.name.startswith(k) for k in TIMING_SENSITIVE_PREFIXES),
                 is_meta_gate=any(path.name.startswith(k) for k in META_GATE_PREFIXES),
             )
