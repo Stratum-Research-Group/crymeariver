@@ -204,6 +204,12 @@ All **28 scalar `c_ct_*` symbols** in `libcrypto_kernels.so` are compiled with `
 
 - [CHALLENGE_WEAKNESSES.md](CHALLENGE_WEAKNESSES.md) — Complete 650-challenge catalog, mitigations & Lean 4 cross-references
 - [PCA_REPORT.md](PCA_REPORT.md) — Side-channel & suite-wide 650-challenge PCA + benchmark report
+- [docs/ZK_AND_VERIFIABLE_COMPUTATION.md](docs/ZK_AND_VERIFIABLE_COMPUTATION.md) — Zero-Knowledge proofs, R1CS, FRI, STARK AIR, LogUp & Frozen Heart deep dive
+- [docs/PQC_AND_QUANTUM.md](docs/PQC_AND_QUANTUM.md) — NIST FIPS 203/204/205, UOV, NTRU, LWE, Shor, Grover & Simon deep dive
+- [docs/HARDWARE_AND_SIDECHANNELS.md](docs/HARDWARE_AND_SIDECHANNELS.md) — AES DFA, Ed25519 faults, Hertzbleed DVFS, masked glitches & 2nd-order CPA
+- [docs/MPC_THRESHOLD_FHE.md](docs/MPC_THRESHOLD_FHE.md) — BitForge, MuSig2/FROST, CKKS IND-CPA$^D$, OT, PSI-CA & SPDZ deep dive
+- [docs/E2EE_AND_IDENTITY.md](docs/E2EE_AND_IDENTITY.md) — MLS TreeKEM, PQXDH X-Wing, WebAuthn, OAuth2 PKCE, OPAQUE, ASN.1, X.509 & PKCS#11
+- [docs/EXPLOIT_CHAINS.md](docs/EXPLOIT_CHAINS.md) — All 20 multi-stage exploit chains (`C631`–`C650`) with defense-in-depth proofs
 - [CRYPTO_KERNELS.md](CRYPTO_KERNELS.md) — C++20 & CUDA kernel architecture and benchmarks
 - [RESULTS.md](RESULTS.md) / [RESULTS.json](RESULTS.json) — Verbatim generated challenge suite results
 - [PCA_REPORT.md](PCA_REPORT.md) — Synthetic PCA & real `ASCAD.h5` side-channel evaluation report
