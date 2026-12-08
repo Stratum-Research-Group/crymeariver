@@ -657,3 +657,16 @@
 | **C628** | `c628_auth_webauthn_fido2_rpid_origin_confusion.py` | Identity / FIDO2 | WebAuthn verifier skipping `rpIdHash` and `origin` accepts phishing replay | Verify `rpIdHash == SHA256(rpId)`, `origin`, and `UP` bit |
 | **C629** | `c629_auth_oauth2_pkce_downgrade_plain_bypass.py` | Identity / OAuth2 | PKCE server accepting `plain` downgrade lets intercepted challenge redeem code | Mandate `S256` and reject `plain` / missing verifier |
 | **C630** | `c630_auth_opaque_pake_error_oracle_enumeration.py` | Identity / PAKE | Distinct `USER_NOT_FOUND` error in OPAQUE enables account enumeration | Return deterministic fake-envelope response from server seed |
+
+## Multi-Stage Exploit-Chain Suite (`C631`–`C638`)
+
+| ID | Challenge | Chain | Defense-in-Depth Gate |
+|---|---|---|---|
+| **C631** | `c631_chain_enterprise_sso_identity_takeover.py` | `C630 → C629 → C511 → C628` | Fixing any stage 1..4 breaks SSO takeover |
+| **C632** | `c632_chain_pki_tls_downgrade_replay.py` | `C612 → C526 → C532` | Fixing any stage 1..3 breaks PKI/TLS replay |
+| **C633** | `c633_chain_silicon_to_hsm_key_extraction.py` | `C618 → C617 → C615` | Fixing any stage 1..3 breaks HSM extraction |
+| **C634** | `c634_chain_zk_rollup_l2_bridge_drain.py` | `C601 → C605 → C603 → C560` | Fixing any stage 1..4 breaks L2 bridge drain |
+| **C635** | `c635_chain_threshold_custody_wallet_drain.py` | `C621 → C622 → C611` | Fixing any stage 1..3 breaks custody drain |
+| **C636** | `c636_chain_e2ee_group_messaging_silent_wiretap.py` | `C627 → C626 → C449` | Fixing any stage 1..3 breaks silent wiretap |
+| **C637** | `c637_chain_kleptographic_rng_pqc_compromise.py` | `C614 → C608 → C606` | Fixing any stage 1..3 breaks RNG→PQC chain |
+| **C638** | `c638_chain_encrypted_mail_storage_exfiltration.py` | `C613 → C351 → C515` | Fixing any stage 1..3 breaks exfiltration |
