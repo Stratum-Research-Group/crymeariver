@@ -53,6 +53,35 @@ def test_differential_cpp20_gf256_and_chacha_vs_python():
     ]
 
 
+def test_differential_cpp20_sha256_keccak_x25519_vs_python():
+    # Keccak Chi row vs Python reference
+    mask64 = (1 << 64) - 1
+    row = [0x0123456789ABCDEF, 0xFEDCBA9876543210, 0x5555555555555555, 0xAAAAAAAAAAAAAAAA, 0x13579BDF2468ACE0]
+    exp_chi = [row[i] ^ ((~row[(i + 1) % 5] & mask64) & row[(i + 2) % 5]) for i in range(5)]
+    assert kernels_ctypes.ct_keccak_chi_row(row) == exp_chi
+
+    # X25519 clamp vs RFC 7748 §5 reference
+    sk = bytearray(b"\xFF" * 32)
+    kernels_ctypes.ct_x25519_clamp_scalar(sk)
+    assert (sk[0] & 7) == 0 and (sk[31] & 0x80) == 0 and (sk[31] & 0x40) == 0x40
+
+    # SHA-256 single round step vs FIPS 180-4 reference
+    def rotr32(x: int, n: int) -> int:
+        return ((x >> n) | (x << (32 - n))) & 0xFFFFFFFF
+
+    st = [0x6A09E667, 0xBB67AE85, 0x3C6EF372, 0xA54FF53A, 0x510E527F, 0x9B05688C, 0x1F83D9AB, 0x5BE0CD19]
+    k_i, w_i = 0x428A2F98, 0x61626380
+    a, b, c, d, e, f, g, h = st
+    s1 = rotr32(e, 6) ^ rotr32(e, 11) ^ rotr32(e, 25)
+    ch = (e & f) ^ ((~e & 0xFFFFFFFF) & g)
+    t1 = (h + s1 + ch + k_i + w_i) & 0xFFFFFFFF
+    s0 = rotr32(a, 2) ^ rotr32(a, 13) ^ rotr32(a, 22)
+    maj = (a & b) ^ (a & c) ^ (b & c)
+    t2 = (s0 + maj) & 0xFFFFFFFF
+    exp_st = [(t1 + t2) & 0xFFFFFFFF, a, b, c, (d + t1) & 0xFFFFFFFF, e, f, g]
+    assert kernels_ctypes.ct_sha256_round_step(st, k_i, w_i) == exp_st
+
+
 def test_tvla_dudect_welch_t_iso17825():
     # ISO/IEC 17825 / dudect Welch's t-test on C++20 CT kernels
     t_memcmp = abs(kernels_ctypes.dudect_memcmp_t(2000))
@@ -64,5 +93,6 @@ def test_tvla_dudect_welch_t_iso17825():
 if __name__ == "__main__":
     test_differential_hmac_sha256_openssl_vs_stdlib()
     test_differential_cpp20_gf256_and_chacha_vs_python()
+    test_differential_cpp20_sha256_keccak_x25519_vs_python()
     test_tvla_dudect_welch_t_iso17825()
     print("test_differential: ALL PASS (OpenSSL vs stdlib vs C++20 + TVLA dudect)")

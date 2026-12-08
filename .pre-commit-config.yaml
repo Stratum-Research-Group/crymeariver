@@ -1,0 +1,23 @@
+repos:
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.11.4
+    hooks:
+      - id: ruff
+        args: [--fix]
+  - repo: local
+    hooks:
+      - id: crymeariver-audit-repo
+        name: Crymeariver secret/PEM scan
+        entry: python3 crymeariver_cli.py audit-repo
+        language: system
+        pass_filenames: false
+      - id: crymeariver-check-docs
+        name: Crymeariver 100% docs coverage
+        entry: python3 crymeariver_cli.py check-docs
+        language: system
+        pass_filenames: false
+      - id: crymeariver-audit-depth
+        name: Crymeariver AST depth linter
+        entry: python3 crymeariver_cli.py audit-depth
+        language: system
+        pass_filenames: false

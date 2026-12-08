@@ -17,7 +17,7 @@
 [![CUDA](https://img.shields.io/badge/CUDA-sm__120-76B900.svg)](https://developer.nvidia.com/cuda-toolkit)
 [![Organization](https://img.shields.io/badge/Owner-Stratum%20Research%20Group-black.svg)](https://github.com/Stratum-Research-Group/crymeariver)
 
-**Crymeariver** (*Cry Me a River*) is an open-source cryptographic research, attack-reproduction, and hardening workbench created by **Nicholas Charles Mynhardt** (**Stratum Research Group**). Spanning **650 reproducible challenges (`C1`–`C650`)** — including **30 frontier challenges (`C601`–`C630`)** and **20 multi-stage exploit chains (`C631`–`C650`)** — it pairs real-world classical, lattice, post-quantum, zero-knowledge, FHE, MPC, side-channel, hardware, and protocol-level cryptographic failures with bare-metal **C++20/OpenMP/AVX2** and **CUDA (`sm_120`)** kernels, automated **`objdump` branchless (`0 jcc`) verification**, **`dudect` Welch's *t*-tests**, and verified mitigations.
+**Crymeariver** (*Cry Me a River*) is an open-source cryptographic research, attack-reproduction, and hardening workbench created by **Nicholas Charles Mynhardt** (**Stratum Research Group**). Spanning **700 reproducible challenges (`C1`–`C700`)** across **11 categories** — including **30 frontier challenges (`C601`–`C630`)**, **20 multi-stage exploit chains (`C631`–`C650`)**, and **50 Wycheproof/RFC/TEE/ZK conformance challenges (`C651`–`C700`)** — it pairs real-world classical, lattice, post-quantum, zero-knowledge, FHE, MPC, side-channel, hardware, and protocol-level cryptographic failures with bare-metal **C++20/OpenMP/AVX2** and **CUDA (`sm_120`)** kernels, automated **`objdump` branchless (`0 jcc` / ARM64) verification**, **`dudect` Welch's *t*-tests**, pure **Lean 4 formal proofs**, and verified mitigations.
 
 ---
 
@@ -29,9 +29,9 @@
 | **Milestone Meta-Gates** | **10** (`C100`, `C200`, `C250`, `C300`, `C350`, `C400`, `C500`, `C550`, `C600`, `C700`) | Serial post-pool integrity & version sync |
 | **Branchless C++20 CT Kernels** | **28** scalar `c_ct_*` symbols (`0 jcc`) + AVX2 SIMD + anti-DSE zeroize | `crymeariver_cli.py verify-ct-asm` |
 | **Statistical Timing Tests** | **4** `dudect` Welch's *t*-test kernels (`pow_mod64`, `memcmp`, `sbox`, `pow_mod896`) | `crypto_kernels.cpp` + `kernels_ctypes.py` |
-| **Full Parallel Fast Sweep** | `OK=669`, `SKIP=2`, `FAIL=0` (`~50s` on 8 cores, `--seed 1337`) | `python3 challenges/run_all.py --fast --json` |
+| **Full Parallel Fast Sweep** | `OK=718`, `SKIP=3`, `FAIL=0` (`~82s` on 8 cores, `--seed 1337`) | `python3 challenges/run_all.py --fast --json` |
 | **Interactive Dashboard** | Static dark-mode explorer + charts ([GitHub Pages](https://stratum-research-group.github.io/crymeariver/)) | `crymeariver_cli.py build-dashboard` |
-| **Repo & Docs Hygiene** | `0` secret/PEM leaks, `650/650` challenge IDs documented | `audit-repo` & `check-docs` |
+| **Repo & Docs Hygiene** | `0` secret/PEM leaks, `700/700` challenge IDs documented | `audit-repo`, `check-docs`, `audit-depth` |
 
 ---
 

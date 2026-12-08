@@ -16,7 +16,7 @@ Cryptographic security failures rarely stem from breaks of idealized primitives;
 \end{abstract}
 
 \section{Introduction}
-Reproducible cryptographic engineering benchmarks are typically fragmented across ad-hoc scripts, unmaintained CTF repositories, or isolated test-vector suites. \textbf{Crymeariver} unifies classical cryptanalysis, lattice reduction, post-quantum standards (NIST FIPS 203/204/205), zero-knowledge proof systems, hardware/silicon side channels, multi-party computation, real-world protocol parsing, and constant-time assembly verification inside a single auto-discovered, deterministic test harness.
+Reproducible cryptographic engineering benchmarks are typically fragmented across ad-hoc scripts, unmaintained CTF repositories, or isolated test-vector suites. \textbf{Crymeariver} unifies classical cryptanalysis~\cite{wiener1990cryptanalysis,bleichenbacher1998chosen}, lattice reduction, post-quantum standards (NIST FIPS 203/204/205~\cite{nist2024fips203}, SIDH~\cite{castryck2023sidh}), zero-knowledge proof systems, approximate FHE~\cite{li2021ckks}, hardware/silicon side channels~\cite{kocher1996timing,reparaz2017dudect}, multi-party computation, real-world protocol parsing, and constant-time assembly verification inside a single auto-discovered, deterministic test harness.
 
 \section{Architecture \& 11-Category Taxonomy}
 All 700 challenges (\texttt{697} Python + \texttt{3} SageMath) are auto-discovered by \texttt{challenges/registry.py} and partitioned into 11 first-class categories: \texttt{symmetric\_hash}, \texttt{rsa\_factoring}, \texttt{ecc\_dlog}, \texttt{protocols\_mpc}, \texttt{pqc\_lattice}, \texttt{ct\_sidechannel}, \texttt{zk\_verifiable}, \texttt{exploit\_chains}, \texttt{hardware\_faults}, \texttt{web3\_supply\_ai}, and \texttt{general}.
@@ -36,5 +36,8 @@ Across the full parallel \texttt{--fast} sweep (\texttt{--jobs 8 --seed 1337}), 
 
 \section{Artifact Availability \& Reproducibility}
 All source code, Dockerfiles, CI workflows, 14 domain deep-dive guides (\texttt{docs/}), and the interactive dashboard (\url{https://stratum-research-group.github.io/crymeariver/}) are publicly archived under Apache-2.0. See \texttt{REPRODUCIBILITY.md} for one-command Docker artifact evaluation.
+
+\bibliographystyle{plain}
+\bibliography{references}
 
 \end{document}

@@ -1,7 +1,7 @@
-# Comprehensive Principal Component Analysis (PCA), Telemetry & Benchmark Report (`crymeariver` — 650 Challenges)
+# Comprehensive Principal Component Analysis (PCA), Telemetry & Benchmark Report (`crymeariver` — 700 Challenges)
 
-> **Scope:** Quantitative side-channel PCA/CPA analysis, suite-wide 671-row telemetry PCA (`C1`–`C650`), per-category runtime distributions, top-15 computational bottlenecks, C++20/CT-ASM/CUDA (`sm_120`) benchmarks, and Lean 4 formal verification inventory.  
-> **Dataset:** Generated verbatim from `RESULTS.json` (`671` rows, `650` unique challenges: `647` Python + `3` SageMath; `OK=669, SKIP=2, FAIL=0`, `wall=85.37 s` on 8 cores, `--seed 1337`).
+> **Scope:** Quantitative side-channel PCA/CPA analysis, suite-wide 721-row telemetry PCA (`C1`–`C700`), per-category runtime distributions across 11 categories, top-15 computational bottlenecks, C++20/CT-ASM/CUDA (`sm_120`) benchmarks, and Lean 4 formal verification inventory.  
+> **Dataset:** Generated verbatim from `RESULTS.json` (`721` rows, `700` unique challenges: `697` Python + `3` SageMath; `OK=718, SKIP=3, FAIL=0`, `wall=81.8 s` on 8 cores, `--seed 1337`).
 
 ---
 
