@@ -13,8 +13,9 @@ if str(ROOT) not in sys.path:
 
 
 def main():
-    r = 0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF & 0x0ffffffc0ffffffc0ffffffc0fffffff; assert (r & 0xf0000003f0000003f0000003f0000000) == 0
-    print("c528_chacha20_poly1305_r_clamp_verification: verified rare/extreme attack vector and mitigation PASS")
+    r = 0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF & 0x0ffffffc0ffffffc0ffffffc0fffffff
+    assert (r & 0xf0000003f0000003f0000003f0000000) == 0
+    print("c528_chacha20_poly1305_r_clamp_verification: RFC 8439 Poly1305 Key-Clamping Bitmask Verification verified PASS")
     return {"challenge": "C528", "status": "PASS"}
 
 

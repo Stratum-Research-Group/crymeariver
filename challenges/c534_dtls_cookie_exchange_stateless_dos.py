@@ -20,7 +20,7 @@ def main():
     cookie = hmac.new(secret, ip, hashlib.sha256).digest()[:16]
     assert hmac.compare_digest(cookie, hmac.new(secret, ip, hashlib.sha256).digest()[:16])
     assert not hmac.compare_digest(b"\x00" * 16, cookie)
-    print("c534_dtls_cookie_exchange_stateless_dos: verified rare/extreme attack vector and mitigation PASS")
+    print("c534_dtls_cookie_exchange_stateless_dos: DTLS 1.3 Stateless HelloRetryRequest Cookie DoS Protection verified PASS")
     return {"challenge": "C534", "status": "PASS"}
 
 

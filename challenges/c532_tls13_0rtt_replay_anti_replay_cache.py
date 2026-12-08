@@ -23,7 +23,7 @@ def main():
     assert accept_0rtt(ticket, False) and accept_0rtt(ticket, False)
     strike_register.clear()
     assert accept_0rtt(ticket, True) and not accept_0rtt(ticket, True)
-    print("c532_tls13_0rtt_replay_anti_replay_cache: verified rare/extreme attack vector and mitigation PASS")
+    print("c532_tls13_0rtt_replay_anti_replay_cache: TLS 1.3 0-RTT Early-Data Replay Attack vs. Single-Use Ticket Cache verified PASS")
     return {"challenge": "C532", "status": "PASS"}
 
 

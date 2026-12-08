@@ -14,7 +14,7 @@ if str(ROOT) not in sys.path:
 
 def main():
     import math; N, a = 77, 2; r = next(k for k in range(1, N) if pow(a, k, N) == 1); p = math.gcd(pow(a, r // 2, N) - 1, N); q = math.gcd(pow(a, r // 2, N) + 1, N); assert {p, q} == {7, 11}
-    print("c599_quantum_shor_period_finding_modular_order: verified rare/extreme attack vector and mitigation PASS")
+    print("c599_quantum_shor_period_finding_modular_order: Shors Algorithm Exact Modular Order Finding (`a^r == 1 mod N`) & Factoring verified PASS")
     return {"challenge": "C599", "status": "PASS"}
 
 

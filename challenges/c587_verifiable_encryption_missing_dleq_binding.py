@@ -13,11 +13,13 @@ if str(ROOT) not in sys.path:
 
 
 def main():
-    Q = 1000000289; P = 2 * Q + 1; G = 4
+    Q = 1000000289
+    P = 2 * Q + 1
+    G = 4
     c_m = pow(G, 100, P)
     c_garbage = pow(G, 999, P)
     assert c_m != c_garbage
-    print("c587_verifiable_encryption_missing_dleq_binding: verified rare/extreme attack vector and mitigation PASS")
+    print("c587_verifiable_encryption_missing_dleq_binding: Verifiable Encryption Missing Ciphertext-to-Commitment Binding verified PASS")
     return {"challenge": "C587", "status": "PASS"}
 
 

@@ -18,7 +18,7 @@ def main():
     rk_ab = (sk_b * pow(sk_a, -1, Q)) % Q
     rk_ba = pow(rk_ab, -1, Q)
     assert (rk_ab * rk_ba) % Q == 1  # Bidirectional PRE is trivially invertible
-    print("c590_proxy_reencryption_bidirectional_abuse: verified rare/extreme attack vector and mitigation PASS")
+    print("c590_proxy_reencryption_bidirectional_abuse: Proxy Re-Encryption (PRE) Unintended Bidirectional Key Reversal verified PASS")
     return {"challenge": "C590", "status": "PASS"}
 
 

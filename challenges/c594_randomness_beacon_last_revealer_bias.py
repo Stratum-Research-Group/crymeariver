@@ -17,7 +17,7 @@ def main():
     my_val = 0b01001
     # Last revealer chooses between prev_xor (abort) vs prev_xor ^ my_val (reveal)
     assert (prev_xor ^ my_val) != prev_xor
-    print("c594_randomness_beacon_last_revealer_bias: verified rare/extreme attack vector and mitigation PASS")
+    print("c594_randomness_beacon_last_revealer_bias: Commit-Reveal Randomness Beacon Last-Revealer 1-Bit Bias verified PASS")
     return {"challenge": "C594", "status": "PASS"}
 
 

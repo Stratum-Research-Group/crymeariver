@@ -26,7 +26,7 @@ def main():
     lo2 = max(lo, (2 * B + r * N + s - 1) // s)
     hi2 = min(hi, (3 * B - 1 + r * N) // s)
     assert (hi2 - lo2) < (hi - lo) and lo2 <= m <= hi2
-    print("c526_rsa_bleichenbacher_million_msg_interval_shrink: verified rare/extreme attack vector and mitigation PASS")
+    print("c526_rsa_bleichenbacher_million_msg_interval_shrink: Bleichenbacher Million-Message Interval Shrinkage verified PASS")
     return {"challenge": "C526", "status": "PASS"}
 
 

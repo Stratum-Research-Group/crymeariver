@@ -17,7 +17,7 @@ def main():
     t_single = hashlib.sha256(b"BP+|SINGLE|commit").digest()
     t_agg = hashlib.sha256(b"BP+|AGG|commit").digest()
     assert t_single != t_agg
-    print("c558_monero_bulletproof_plus_transcript_sep: verified rare/extreme attack vector and mitigation PASS")
+    print("c558_monero_bulletproof_plus_transcript_sep: Monero Bulletproofs+ Multi-Output Transcript Domain Separation verified PASS")
     return {"challenge": "C558", "status": "PASS"}
 
 

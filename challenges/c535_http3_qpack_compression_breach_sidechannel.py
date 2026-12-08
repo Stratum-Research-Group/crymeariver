@@ -20,7 +20,7 @@ def main():
         return len(val) if never_index else 2
     assert encode_header("authorization", "Bearer SECRET", False) == 2
     assert encode_header("authorization", "Bearer SECRET", True) == 13
-    print("c535_http3_qpack_compression_breach_sidechannel: verified rare/extreme attack vector and mitigation PASS")
+    print("c535_http3_qpack_compression_breach_sidechannel: HTTP/3 QPACK Dynamic-Table Compression Side-Channel verified PASS")
     return {"challenge": "C535", "status": "PASS"}
 
 

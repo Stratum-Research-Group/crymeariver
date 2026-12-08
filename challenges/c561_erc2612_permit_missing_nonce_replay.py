@@ -17,9 +17,10 @@ def main():
     used = set()
     def permit(n):
         if n in used: return False
-        used.add(n); return True
+        used.add(n)
+        return True
     assert permit(nonce) and not permit(nonce)
-    print("c561_erc2612_permit_missing_nonce_replay: verified rare/extreme attack vector and mitigation PASS")
+    print("c561_erc2612_permit_missing_nonce_replay: ERC-2612 `permit()` Missing Nonce Increment Replay verified PASS")
     return {"challenge": "C561", "status": "PASS"}
 
 

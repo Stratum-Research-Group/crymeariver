@@ -13,12 +13,14 @@ if str(ROOT) not in sys.path:
 
 
 def main():
-    Q = 1000000289; P = 2 * Q + 1; G = 4
+    Q = 1000000289
+    P = 2 * Q + 1
+    G = 4
     A, B = pow(G, 11, P), pow(G, 13, P)
     r = 7
     A2, B2 = pow(A, r, P), pow(B, pow(r, -1, Q), P)
     assert A2 != A and B2 != B and (11 * 13) % Q == ((11 * r) * (13 * pow(r, -1, Q))) % Q
-    print("c568_groth16_malleability_r_s_rescaling: verified rare/extreme attack vector and mitigation PASS")
+    print("c568_groth16_malleability_r_s_rescaling: Groth16 Proof Malleability via `(A*alpha, B/alpha)` Rescaling verified PASS")
     return {"challenge": "C568", "status": "PASS"}
 
 

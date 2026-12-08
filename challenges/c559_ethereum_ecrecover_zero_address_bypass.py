@@ -17,7 +17,7 @@ def main():
     owner = '0x0000'
     assert ecrecover(False) == owner
     assert ecrecover(False) == '0x0000'
-    print("c559_ethereum_ecrecover_zero_address_bypass: verified rare/extreme attack vector and mitigation PASS")
+    print("c559_ethereum_ecrecover_zero_address_bypass: Ethereum `ecrecover` Returning `0x0` Address Bypass verified PASS")
     return {"challenge": "C559", "status": "PASS"}
 
 

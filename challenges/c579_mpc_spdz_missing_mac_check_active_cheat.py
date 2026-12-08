@@ -18,7 +18,7 @@ def main():
     mac = (alpha * y) % Q
     y_cheat = (y + 1) % Q
     assert (alpha * y_cheat - mac) % Q != 0
-    print("c579_mpc_spdz_missing_mac_check_active_cheat: verified rare/extreme attack vector and mitigation PASS")
+    print("c579_mpc_spdz_missing_mac_check_active_cheat: SPDZ Dishonest-Majority MPC Missing Global MAC Check verified PASS")
     return {"challenge": "C579", "status": "PASS"}
 
 

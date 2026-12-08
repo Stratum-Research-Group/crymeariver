@@ -22,7 +22,6 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
-from challenges._common import seeded_rng
 
 
 def derive_user_key(pw: bytes, salt: bytes) -> bytes:

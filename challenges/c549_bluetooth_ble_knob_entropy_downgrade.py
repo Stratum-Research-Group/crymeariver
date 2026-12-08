@@ -16,7 +16,7 @@ def main():
     knob_entropy_bytes = 1
     min_entropy_bytes = 16
     assert (1 << (8 * knob_entropy_bytes)) == 256 and knob_entropy_bytes < min_entropy_bytes
-    print("c549_bluetooth_ble_knob_entropy_downgrade: verified rare/extreme attack vector and mitigation PASS")
+    print("c549_bluetooth_ble_knob_entropy_downgrade: Bluetooth KNOB (CVE-2019-9506) 1-Byte Key-Entropy Negotiation Downgrade verified PASS")
     return {"challenge": "C549", "status": "PASS"}
 
 

@@ -14,7 +14,7 @@ if str(ROOT) not in sys.path:
 
 def main():
     import hashlib; h = hashlib.sha256(b'100').digest(); cracked = next(b for b in range(200) if hashlib.sha256(str(b).encode()).digest() == h); assert cracked == 100
-    print("c592_commit_reveal_front_running_missing_salt: verified rare/extreme attack vector and mitigation PASS")
+    print("c592_commit_reveal_front_running_missing_salt: Commit-Reveal Auction Front-Running Without High-Entropy Salt verified PASS")
     return {"challenge": "C592", "status": "PASS"}
 
 

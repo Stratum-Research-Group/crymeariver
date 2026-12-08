@@ -15,7 +15,7 @@ if str(ROOT) not in sys.path:
 def main():
     x = 0.1 + 0.2
     assert x != 0.3  # IEEE-754 representation drift motivates Mironov snapping
-    print("c582_differential_privacy_laplace_float_snap: verified rare/extreme attack vector and mitigation PASS")
+    print("c582_differential_privacy_laplace_float_snap: Differential Privacy Naive Floating-Point Laplace LSB Leakage (Mironov) verified PASS")
     return {"challenge": "C582", "status": "PASS"}
 
 

@@ -17,7 +17,7 @@ def main():
     d_testnet = hashlib.sha256(b"EIP712|chainId=11155111|tx").digest()
     d_mainnet = hashlib.sha256(b"EIP712|chainId=1|tx").digest()
     assert d_testnet != d_mainnet
-    print("c560_eip712_missing_chainid_cross_chain_replay: verified rare/extreme attack vector and mitigation PASS")
+    print("c560_eip712_missing_chainid_cross_chain_replay: EIP-712 Typed-Data Signature Missing `chainId` Cross-Chain Replay verified PASS")
     return {"challenge": "C560", "status": "PASS"}
 
 

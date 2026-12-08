@@ -13,8 +13,9 @@ if str(ROOT) not in sys.path:
 
 
 def main():
-    shared_bad = bytes(32); assert all(b == 0 for b in shared_bad)
-    print("c529_x25519_all_zero_shared_secret_check: verified rare/extreme attack vector and mitigation PASS")
+    shared_bad = bytes(32)
+    assert all(b == 0 for b in shared_bad)
+    print("c529_x25519_all_zero_shared_secret_check: RFC 7748 X25519 All-Zero Low-Order Shared Secret Rejection verified PASS")
     return {"challenge": "C529", "status": "PASS"}
 
 

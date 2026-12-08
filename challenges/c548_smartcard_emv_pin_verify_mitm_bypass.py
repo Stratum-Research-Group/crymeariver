@@ -19,7 +19,7 @@ def main():
     arqc_pin = hmac.new(k, b"CVM=PIN_OK|AMT=100", hashlib.sha256).digest()
     arqc_nocvm = hmac.new(k, b"CVM=NO_CVM|AMT=100", hashlib.sha256).digest()
     assert not hmac.compare_digest(arqc_pin, arqc_nocvm)
-    print("c548_smartcard_emv_pin_verify_mitm_bypass: verified rare/extreme attack vector and mitigation PASS")
+    print("c548_smartcard_emv_pin_verify_mitm_bypass: EMV Chip-and-PIN No-CVM Downgrade / PIN-Verify Spoofing verified PASS")
     return {"challenge": "C548", "status": "PASS"}
 
 

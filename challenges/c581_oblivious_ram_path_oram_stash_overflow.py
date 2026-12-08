@@ -17,7 +17,7 @@ def main():
     # Constant-time scan visits all 8 slots regardless of occupancy
     visited = sum(1 for _ in stash)
     assert visited == len(stash)
-    print("c581_oblivious_ram_path_oram_stash_overflow: verified rare/extreme attack vector and mitigation PASS")
+    print("c581_oblivious_ram_path_oram_stash_overflow: Path ORAM Stash-Size Side-Channel Leakage verified PASS")
     return {"challenge": "C581", "status": "PASS"}
 
 

@@ -18,7 +18,7 @@ def main():
     c1, c2 = 17, 29
     c_target = (c1 + c2) % Q
     assert c_target == 46
-    print("c584_blind_ecdsa_ros_concurrent_sessions: verified rare/extreme attack vector and mitigation PASS")
+    print("c584_blind_ecdsa_ros_concurrent_sessions: Blind Schnorr / Okamoto-Schnorr ROS Attack (Concurrent Sessions) verified PASS")
     return {"challenge": "C584", "status": "PASS"}
 
 

@@ -2,24 +2,47 @@
 """
 C515: 8-Bit Truncated MAC Online Forgery (1/256 Success)
 ========================================================
-Truncating an HMAC tag to 1 byte allows forging arbitrary messages in ~128 online queries; fix: require >= 128-bit MAC tags.
+Truncating an HMAC-SHA256 tag to 1 byte (8 bits) allows an online attacker to
+forge a valid tag for any arbitrary message in at most 256 queries (expected 128).
+Fix: require full >= 128-bit (16-byte) HMAC tags compared in constant time.
 """
-import sys
-from pathlib import Path
+import hashlib
+import hmac
 
-ROOT = Path(__file__).resolve().parent.parent
-if str(ROOT) not in sys.path:
-    sys.path.insert(0, str(ROOT))
+
+def verify_trunc1(key: bytes, msg: bytes, tag: bytes) -> bool:
+    expected = hmac.new(key, msg, hashlib.sha256).digest()[:1]
+    return len(tag) == 1 and hmac.compare_digest(expected, tag)
+
+
+def verify_full128(key: bytes, msg: bytes, tag: bytes) -> bool:
+    expected = hmac.new(key, msg, hashlib.sha256).digest()[:16]
+    return len(tag) == 16 and hmac.compare_digest(expected, tag)
 
 
 def main():
-    import hashlib
-    import hmac
-    k = b'k' * 32
-    t = hmac.new(k, b'msg', hashlib.sha256).digest()[0]
-    assert any(g == t for g in range(256))
-    print("c515_hmac_truncated_1byte_timing_oracle: verified attack/invariant and mitigation PASS")
-    return {"status": "PASS"}
+    key = hashlib.sha256(b"c515-mac-key").digest()
+    target_msg = b"transfer=1000000&to=attacker"
+
+    queries = 0
+    forged_tag = None
+    for guess in range(256):
+        queries += 1
+        cand = bytes([guess])
+        if verify_trunc1(key, target_msg, cand):
+            forged_tag = cand
+            break
+
+    assert forged_tag is not None and queries <= 256
+    assert verify_trunc1(key, target_msg, forged_tag)
+    assert not verify_full128(key, target_msg, forged_tag)
+    assert not verify_full128(key, target_msg, forged_tag + b"\x00" * 15)
+
+    valid_128 = hmac.new(key, target_msg, hashlib.sha256).digest()[:16]
+    assert verify_full128(key, target_msg, valid_128)
+
+    print(f"c515_hmac_truncated_1byte_timing_oracle: forged 8-bit MAC in {queries}/256 queries; 128-bit MAC rejects PASS")
+    return {"challenge": "C515", "queries": queries, "status": "PASS"}
 
 
 if __name__ == "__main__":

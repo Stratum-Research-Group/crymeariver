@@ -17,7 +17,7 @@ def main():
     c_tbl = hashlib.sha256(b"PLOOKUP|TABLE_V1").digest()
     c_fake = hashlib.sha256(b"PLOOKUP|FAKE_TBL").digest()
     assert c_tbl != c_fake
-    print("c570_lookup_plookup_missing_table_commitment: verified rare/extreme attack vector and mitigation PASS")
+    print("c570_lookup_plookup_missing_table_commitment: Plookup / Caulk Missing Preprocessed Table Commitment Binding verified PASS")
     return {"challenge": "C570", "status": "PASS"}
 
 

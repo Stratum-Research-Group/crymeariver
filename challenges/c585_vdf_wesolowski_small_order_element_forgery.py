@@ -16,7 +16,7 @@ def main():
     N = 1000003 * 1000033
     x_bad = N - 1  # -1 mod N has order 2!
     assert pow(x_bad, 2, N) == 1
-    print("c585_vdf_wesolowski_small_order_element_forgery: verified rare/extreme attack vector and mitigation PASS")
+    print("c585_vdf_wesolowski_small_order_element_forgery: Wesolowski VDF Low-Order Element (`x = -1`) Instant Forgery verified PASS")
     return {"challenge": "C585", "status": "PASS"}
 
 

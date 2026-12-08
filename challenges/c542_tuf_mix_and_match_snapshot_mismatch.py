@@ -16,7 +16,7 @@ def main():
     import hashlib
     snap_hashes = {"pkg_a": hashlib.sha256(b"v2").hexdigest()}
     assert hashlib.sha256(b"v1").hexdigest() != snap_hashes["pkg_a"]
-    print("c542_tuf_mix_and_match_snapshot_mismatch: verified rare/extreme attack vector and mitigation PASS")
+    print("c542_tuf_mix_and_match_snapshot_mismatch: TUF Mix-and-Match Attack Without Snapshot Metadata Binding verified PASS")
     return {"challenge": "C542", "status": "PASS"}
 
 

@@ -19,7 +19,7 @@ def main():
     root = hashlib.sha256(leaf + sib).digest()
     assert hashlib.sha256(leaf + sib).digest() == root
     assert hashlib.sha256(b"fake" + sib).digest() != root
-    print("c540_sigstore_fulcio_rekor_missing_inclusion: verified rare/extreme attack vector and mitigation PASS")
+    print("c540_sigstore_fulcio_rekor_missing_inclusion: Sigstore / Rekor Missing Transparency-Log Inclusion Proof verified PASS")
     return {"challenge": "C540", "status": "PASS"}
 
 

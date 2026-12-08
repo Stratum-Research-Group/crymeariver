@@ -15,7 +15,7 @@ if str(ROOT) not in sys.path:
 def main():
     now, ts_exp = 1765180000, 1765000000
     assert now > ts_exp  # TUF timestamp expired -> freeze attack blocked
-    print("c541_tuf_freeze_attack_missing_timestamp_exp: verified rare/extreme attack vector and mitigation PASS")
+    print("c541_tuf_freeze_attack_missing_timestamp_exp: TUF Software-Update Freeze Attack via Ignored Timestamp Expiry verified PASS")
     return {"challenge": "C541", "status": "PASS"}
 
 

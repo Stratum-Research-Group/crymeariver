@@ -19,7 +19,7 @@ def main():
     # With phi(N), shortcut takes O(log T) instead of T squarings!
     shortcut = pow(a, pow(2, T, phi), N)
     assert 1 <= shortcut < N
-    print("c591_timelock_puzzle_rsw_missing_phi_wipe: verified rare/extreme attack vector and mitigation PASS")
+    print("c591_timelock_puzzle_rsw_missing_phi_wipe: RSW Time-Lock Puzzle Leaked `phi(N)` Trapdoor Bypass verified PASS")
     return {"challenge": "C591", "status": "PASS"}
 
 

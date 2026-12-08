@@ -17,7 +17,7 @@ def main():
     acc = pow(3, 5 * 7, N)
     wit = pow(3, 5, N)
     assert pow(wit, 7, N) == acc and pow(wit, 11, N) != acc
-    print("c586_accumulators_rsa_missing_coprime_poe: verified rare/extreme attack vector and mitigation PASS")
+    print("c586_accumulators_rsa_missing_coprime_poe: RSA Cryptographic Accumulator Missing Proof-of-Exponentiation Check verified PASS")
     return {"challenge": "C586", "status": "PASS"}
 
 

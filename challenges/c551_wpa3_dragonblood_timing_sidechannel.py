@@ -18,7 +18,7 @@ def main():
     assert len(set(iters)) > 1
     h2e_iters = [1] * len(iters)
     assert len(set(h2e_iters)) == 1
-    print("c551_wpa3_dragonblood_timing_sidechannel: verified rare/extreme attack vector and mitigation PASS")
+    print("c551_wpa3_dragonblood_timing_sidechannel: WPA3 Dragonblood (CVE-2019-9494) SAE Hunt-and-Peck Timing Leak verified PASS")
     return {"challenge": "C551", "status": "PASS"}
 
 
