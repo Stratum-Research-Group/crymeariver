@@ -56,6 +56,18 @@ def test_cli_build_dashboard():
     assert (ROOT / "dashboard.html").exists()
 
 
+def test_cli_audit_depth():
+    r = _run("audit-depth")
+    assert r.returncode == 0, r.stderr
+    assert "AUDIT-DEPTH PASS" in r.stdout
+
+
+def test_cli_export_inventory():
+    r = _run("export-inventory")
+    assert r.returncode == 0, r.stderr
+    assert '"total_challenges": 700' in r.stdout
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_") and callable(fn):

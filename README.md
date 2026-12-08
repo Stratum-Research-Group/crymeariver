@@ -233,6 +233,7 @@ All **28 scalar `c_ct_*` symbols** in `libcrypto_kernels.so` are compiled with `
 - [docs/BENCHMARKS_AND_PROFILING.md](docs/BENCHMARKS_AND_PROFILING.md) — 3-phase parallel runner, CPU/CUDA `sm_120` throughput, `profile`, `diff-results` & dashboard
 - [docs/REFERENCES_AND_CITATIONS.md](docs/REFERENCES_AND_CITATIONS.md) — Primary-source academic papers, NIST FIPS, IETF RFCs & CVE bibliography (`C1`–`C665`)
 - [docs/THREAT_MODEL.md](docs/THREAT_MODEL.md) — Formal adversary classes (A1–A6) mapped across all 11 categories (`C1`–`C700`)
+- [docs/GLOSSARY.md](docs/GLOSSARY.md) — Concise cryptographic & security engineering glossary
 - [REPRODUCIBILITY.md](REPRODUCIBILITY.md) — USENIX/CCS Artifact Evaluation guide, Docker reproduction & Zenodo DOI archival
 - [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) — Responsible research & community standards
 - [CRYPTO_KERNELS.md](CRYPTO_KERNELS.md) — C++20 & CUDA kernel architecture and benchmarks

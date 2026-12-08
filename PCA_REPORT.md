@@ -68,21 +68,25 @@ Features: `log10_ms = log10(max(ms, 0.01))`, `is_pass`, `has_ctrl`, `rec_ratio` 
 
 ---
 
-## 3. Per-Category Runtime & Pass Telemetry (All 650 Unique Challenges)
+## 3. Per-Category Runtime & Pass Telemetry (All 700 Unique Challenges, 11 Categories)
 
 | Category | Challenges | `OK` | `SKIP` | Total CPU | Median (`p50`) | `p95` | Max |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **`ct_sidechannel`** | 51 | 51 | 0 | `43.47 s` | `120.4 ms` | `544.1 ms` | `28.74 s` |
-| **`ecc_dlog`** | 73 | 73 | 0 | `73.20 s` | `98.8 ms` | `3878.8 ms` | `41.41 s` |
-| **`general`** | 204 | 204 | 0 | `62.49 s` | `91.0 ms` | `374.6 ms` | `37.39 s` |
-| **`pqc_lattice`** | 32 | 32 | 0 | `12.27 s` | `81.1 ms` | `1991.1 ms` | `4.68 s` |
-| **`protocols_mpc`** | 44 | 44 | 0 | `6.05 s` | `79.4 ms` | `792.0 ms` | `1.34 s` |
-| **`rsa_factoring`** | 87 | 85 | 2 | `207.88 s` | `161.9 ms` | `13793.9 ms` | `53.69 s` |
-| **`symmetric_hash`** | 159 | 159 | 0 | `33.49 s` | `91.7 ms` | `899.7 ms` | `6.28 s` |
-| **Total (`C1`–`C650`)** | **650** | **648** | **2** | **`438.85 s`** | **`100.2 ms`** | **`1300.2 ms`** | **`53.69 s`** |
+| **`ct_sidechannel`** | 54 | 54 | 0 | `34.48 s` | `101.4 ms` | `758.6 ms` | `21.40 s` |
+| **`ecc_dlog`** | 75 | 75 | 0 | `39.88 s` | `75.7 ms` | `3203.1 ms` | `14.61 s` |
+| **`exploit_chains`** | 23 | 23 | 0 | `1.36 s` | `52.4 ms` | `105.3 ms` | `0.14 s` |
+| **`general`** | 129 | 129 | 0 | `28.72 s` | `71.6 ms` | `454.4 ms` | `13.42 s` |
+| **`hardware_faults`** | 16 | 16 | 0 | `1.10 s` | `65.5 ms` | `196.4 ms` | `0.20 s` |
+| **`pqc_lattice`** | 55 | 55 | 0 | `12.02 s` | `70.5 ms` | `706.6 ms` | `3.51 s` |
+| **`protocols_mpc`** | 64 | 64 | 0 | `5.84 s` | `61.0 ms` | `196.5 ms` | `0.78 s` |
+| **`rsa_factoring`** | 87 | 85 | 2 | `122.87 s` | `124.8 ms` | `9148.7 ms` | `39.12 s` |
+| **`symmetric_hash`** | 160 | 160 | 0 | `26.50 s` | `73.7 ms` | `577.7 ms` | `5.39 s` |
+| **`web3_supply_ai`** | 9 | 9 | 0 | `0.37 s` | `40.2 ms` | `71.8 ms` | `0.07 s` |
+| **`zk_verifiable`** | 28 | 28 | 0 | `1.40 s` | `51.9 ms` | `82.6 ms` | `0.09 s` |
+| **Total (`C1`–`C700`)** | **700** | **698** | **2** | **`274.53 s`** | **`75.6 ms`** | **`819.4 ms`** | **`39.12 s`** |
 
 - The **2 `[SKIP]`** entries in `--fast` mode are intentionally skipped heavy benchmarks (`c3_batch_gcd.py` and `c7_coppersmith.sage`), both of which pass in full mode.
-- **Parallel Speedup:** `438.85 s` total CPU time completes in **`85.37 s`** wall-clock on 8 cores (`5.14x` effective speedup, bounded by the single-script `c26_boneh_durfee.sage` tail).
+- **Parallel Speedup:** `274.53 s` total CPU time completes in **`53.51 s`** wall-clock on 8 cores (`5.13x` effective speedup, bounded by the single-script `c26_boneh_durfee.sage` tail).
 
 ---
 

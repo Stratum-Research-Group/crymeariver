@@ -155,6 +155,11 @@ def _sync_docs() -> int:
 
 
 def _audit_repo() -> int:
+    for req in ("LICENSE", "CITATION.cff"):
+        p = ROOT / req
+        if not p.exists() or p.stat().st_size == 0:
+            print(f"AUDIT-REPO FAIL: required metadata file missing or empty: {req}", file=sys.stderr)
+            return 1
     """Scan tracked files for accidental secret tokens or live private keys outside fixtures."""
     tracked = subprocess.check_output(["git", "ls-files"], cwd=ROOT, text=True).splitlines()
     patterns = [
@@ -457,7 +462,11 @@ def main(argv: list[str] | None = None) -> int:
     if args.command == "list":
         from challenges.registry import discover_challenges
         entries = discover_challenges(ROOT / "challenges")
+        valid_cats = sorted({e.category for e in entries})
         if args.category:
+            if args.category not in valid_cats:
+                print(f"Unknown category '{args.category}'. Valid categories: {', '.join(valid_cats)}", file=sys.stderr)
+                return 2
             entries = [e for e in entries if e.category == args.category]
         for e in entries:
             print(f"{e.id:6s} [{e.category:14s}] {e.script}")
