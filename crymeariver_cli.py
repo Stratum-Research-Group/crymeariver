@@ -49,7 +49,14 @@ def _verify_ct_asm() -> int:
         "c_ct_bitrev64",
         "c_ct_cneg_mod64",
     ]
-    jcc = re.compile(r"\t(j[a-z]{1,3})\s")
+    import platform
+    arch = platform.machine().lower()
+    if arch in ("aarch64", "arm64"):
+        branch_re = re.compile(r"\t(b\.[a-z]{2}|cbz|cbnz|tbz|tbnz)\s")
+        label = "0 aarch64 cond-branch"
+    else:
+        branch_re = re.compile(r"\t(j[a-z]{1,3})\s")
+        label = "0 jcc"
     bad = []
     for sym in syms:
         out = subprocess.check_output(
@@ -59,15 +66,15 @@ def _verify_ct_asm() -> int:
         jumps = [
             m.group(1)
             for line in out.splitlines()
-            for m in [jcc.search(line)]
+            for m in [branch_re.search(line)]
             if m and m.group(1) != "jmp"
         ]
         if jumps:
             bad.append((sym, jumps))
     if bad:
-        print(f"CT ASM GATE FAIL: conditional jumps found in {bad}", file=sys.stderr)
+        print(f"CT ASM GATE FAIL ({arch}): conditional branches found in {bad}", file=sys.stderr)
         return 1
-    print(f"CT ASM GATE PASS: {len(syms)} scalar c_ct_* symbols verified branchless (0 jcc)")
+    print(f"CT ASM GATE PASS: {len(syms)} scalar c_ct_* symbols verified branchless ({label})")
     return 0
 
 

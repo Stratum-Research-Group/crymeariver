@@ -3,7 +3,7 @@ CXXFLAGS = -O3 -march=native -std=c++20 -fopenmp -Wall -Wextra
 SO_CXXFLAGS = -O3 -march=x86-64-v2 -std=c++20 -fopenmp -Wall -Wextra
 NVCC ?= $(shell command -v nvcc || echo /usr/local/cuda/bin/nvcc)
 
-.PHONY: all cuda test test-cuda full bench-gpu lint typecheck ci-local check-results verify-ct-asm test-sanitizers dashboard doctor clean
+.PHONY: all cuda test test-cuda full bench-gpu lint typecheck ci-local check-results verify-ct-asm test-sanitizers test-corpora fuzz-smoke dashboard doctor clean
 
 all: crypto_kernels libcrypto_kernels.so
 
@@ -59,6 +59,14 @@ test-sanitizers: crypto_kernels.cpp
 	$(CXX) -O1 -g -std=c++20 -fopenmp -fsanitize=address,undefined -fno-omit-frame-pointer -Wall -Wextra $< -o crypto_kernels_san
 	./crypto_kernels_san
 	rm -f crypto_kernels_san
+
+fuzz-smoke: libcrypto_kernels.so tests/fuzz_kernels.cpp
+	$(CXX) -O1 -g -std=c++20 -DFUZZ_STANDALONE -fsanitize=address,undefined -fno-omit-frame-pointer tests/fuzz_kernels.cpp libcrypto_kernels.so -Wl,-rpath,. -o fuzz_kernels_smoke
+	./fuzz_kernels_smoke
+	rm -f fuzz_kernels_smoke
+
+test-corpora:
+	python3 scripts/run_corpora.py --self-test
 
 doctor:
 	@echo "=== Crymeariver Environment ==="
