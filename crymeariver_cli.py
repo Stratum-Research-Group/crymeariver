@@ -54,6 +54,9 @@ def _verify_ct_asm() -> int:
     if arch in ("aarch64", "arm64"):
         branch_re = re.compile(r"\t(b\.[a-z]{2}|cbz|cbnz|tbz|tbnz)\s")
         label = "0 aarch64 cond-branch"
+    elif arch.startswith("riscv"):
+        branch_re = re.compile(r"\t(beq|bne|blt|bge|bltu|bgeu|beqz|bnez)\s")
+        label = "0 riscv cond-branch"
     else:
         branch_re = re.compile(r"\t(j[a-z]{1,3})\s")
         label = "0 jcc"

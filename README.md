@@ -237,6 +237,8 @@ All **28 scalar `c_ct_*` symbols** in `libcrypto_kernels.so` are compiled with `
 - [docs/FAQ.md](docs/FAQ.md) — Frequently asked questions for researchers & artifact evaluators
 - [docs/CURRICULUM_TRACKS.md](docs/CURRICULUM_TRACKS.md) — 4 hands-on learning tracks (Applied Crypto 101, PQC Migration, ZK/Web3 Auditing, Hardware/CT)
 - [eval/README.md](eval/README.md) — `Crymeariver-Eval` stratified 33-challenge AI/agent auditing benchmark
+- [docs/CVE_INDEX.md](docs/CVE_INDEX.md) & [cves.json](cves.json) — Searchable cryptographic CVE knowledge base (`CVE-2016-0800`–`CVE-2023-48795`)
+- [docs/WASM_SANDBOX.md](docs/WASM_SANDBOX.md) & [action.yml](action.yml) — WebAssembly build, Rust `no_std` CT parity & reusable GitHub Action (`x86-64` / `ARM64` / `RISC-V`)
 - [REPRODUCIBILITY.md](REPRODUCIBILITY.md) — USENIX/CCS Artifact Evaluation guide, Docker reproduction & Zenodo DOI archival
 - [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) — Responsible research & community standards
 - [CRYPTO_KERNELS.md](CRYPTO_KERNELS.md) — C++20 & CUDA kernel architecture and benchmarks

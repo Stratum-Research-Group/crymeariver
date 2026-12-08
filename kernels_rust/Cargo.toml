@@ -1,0 +1,12 @@
+[package]
+name = "crymeariver_ct_kernels"
+version = "12.0.0"
+edition = "2021"
+license = "Apache-2.0"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[profile.release]
+opt-level = 3
+lto = false

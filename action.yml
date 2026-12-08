@@ -1,0 +1,39 @@
+name: "Crymeariver CT-ASM Branchless Verifier"
+description: "Verify compiled C/C++/Rust shared libraries contain zero secret-dependent conditional branches (x86-64 jcc, ARM64 b.cond/cbz, RISC-V beq/bne/blt/bge)."
+author: "Stratum Research Group"
+
+inputs:
+  binary:
+    description: "Path to compiled .so/.a binary to disassemble"
+    required: true
+  symbols:
+    description: "Space-separated list of exported symbol names to verify branchless"
+    required: true
+
+runs:
+  using: "composite"
+  steps:
+    - name: Verify branchless disassembly via objdump
+      shell: bash
+      run: |
+        python3 - "${{ inputs.binary }}" "${{ inputs.symbols }}" <<'EOF'
+        import platform, re, subprocess, sys
+        binary, syms = sys.argv[1], sys.argv[2].split()
+        arch = platform.machine().lower()
+        if arch in ("aarch64", "arm64"):
+            pat = re.compile(r"\t(b\.[a-z]{2}|cbz|cbnz|tbz|tbnz)\s")
+        elif arch.startswith("riscv"):
+            pat = re.compile(r"\t(beq|bne|blt|bge|bltu|bgeu|beqz|bnez)\s")
+        else:
+            pat = re.compile(r"\t(j[a-z]{1,3})\s")
+        bad = []
+        for sym in syms:
+            out = subprocess.check_output(["objdump", "-d", f"--disassemble={sym}", binary], text=True)
+            jumps = [m.group(1) for line in out.splitlines() for m in [pat.search(line)] if m and m.group(1) != "jmp"]
+            if jumps:
+                bad.append((sym, jumps))
+        if bad:
+            print(f"CT-ASM FAIL ({arch}): conditional branches in {bad}", file=sys.stderr)
+            sys.exit(1)
+        print(f"CT-ASM PASS ({arch}): {len(syms)} symbols verified branchless")
+        EOF
