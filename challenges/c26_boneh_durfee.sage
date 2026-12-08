@@ -113,4 +113,6 @@ def boneh_durfee_test(bits: int = 512, delta: float = 0.27, trials: int = 3):
     print(f"C26 Boneh-Durfee ({bits}-bit, delta={delta:.2f}, seed=2026): {ok}/{trials} recovered (bounds_contain={bounds_ok}/{trials}), full_d_ctrl={ctrl_ok}/{trials} PASS ({ms:.1f} ms)")
 
 
-boneh_durfee_test(bits=512, delta=0.26, trials=3)
+import os
+
+boneh_durfee_test(bits=512, delta=0.26, trials=1 if os.environ.get("CRYMEARIVER_FAST") == "1" else 3)
