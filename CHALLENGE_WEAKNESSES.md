@@ -676,3 +676,9 @@
 | **C642** | `c642_chain_classic_dh_subgroup_ssh_hijack.py` | `C15 → C38/C16 → C280` | Fixing any stage 1..3 breaks DH/SSH hijack |
 | **C643** | `c643_chain_classic_lattice_coppersmith_exposure.py` | `C4 → C20 → C30` | Fixing any stage 1..3 breaks RSA-lattice chain |
 | **C644** | `c644_chain_classic_sidechannel_to_ecdsa_key.py` | `C27 → C11 → C284` | Fixing any stage 1..3 breaks side-channel HNP chain |
+| **C645** | `c645_chain_web_jwt_cose_kerberos_escalation.py` | `C440 → C450 → C376 → C511` | Fixing any stage 1..4 breaks enterprise auth chain |
+| **C646** | `c646_chain_aead_stream_compression_oracle.py` | `C319 → C396 → C535 → C533` | Fixing any stage 1..4 breaks transport/QPACK chain |
+| **C647** | `c647_chain_supply_chain_sigstore_tuf_takeover.py` | `C540 → C541 → C542` | Fixing any stage 1..3 breaks supply-chain takeover |
+| **C648** | `c648_chain_wireless_ble_wpa_emv_downgrade.py` | `C548 → C549 → C551 → C552` | Fixing any stage 1..4 breaks wireless/EMV chain |
+| **C649** | `c649_chain_web3_ecrecover_permit_groth16_exploit.py` | `C559 → C561 → C568 → C570` | Fixing any stage 1..4 breaks Web3/Groth16 chain |
+| **C650** | `c650_chain_ai_dp_mpc_beacon_manipulation.py` | `C579 → C582 → C583 → C594` | Fixing any stage 1..4 breaks AI/DP/MPC/beacon chain |

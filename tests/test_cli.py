@@ -17,7 +17,7 @@ def _run(*args: str) -> subprocess.CompletedProcess:
 def test_cli_list():
     r = _run("list")
     assert r.returncode == 0, r.stderr
-    assert "Total: 644 challenges" in r.stdout
+    assert "Total: 650 challenges" in r.stdout
 
 
 def test_cli_doctor():
