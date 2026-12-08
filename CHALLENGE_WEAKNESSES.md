@@ -670,3 +670,9 @@
 | **C636** | `c636_chain_e2ee_group_messaging_silent_wiretap.py` | `C627 → C626 → C449` | Fixing any stage 1..3 breaks silent wiretap |
 | **C637** | `c637_chain_kleptographic_rng_pqc_compromise.py` | `C614 → C608 → C606` | Fixing any stage 1..3 breaks RNG→PQC chain |
 | **C638** | `c638_chain_encrypted_mail_storage_exfiltration.py` | `C613 → C351 → C515` | Fixing any stage 1..3 breaks exfiltration |
+| **C639** | `c639_chain_classic_rsa_key_recovery_forgery.py` | `C14 → C9 → C23 → C18` | Fixing any stage 1..4 breaks RSA/CBC chain |
+| **C640** | `c640_chain_classic_ecdsa_nonce_to_wallet.py` | `C21/C28 → C6 → C36` | Fixing any stage 1..3 breaks ECDSA wallet chain |
+| **C641** | `c641_chain_classic_aead_mac_collapse.py` | `C22 → C17 → C35 → C43` | Fixing any stage 1..4 breaks AEAD/MAC collapse |
+| **C642** | `c642_chain_classic_dh_subgroup_ssh_hijack.py` | `C15 → C38/C16 → C280` | Fixing any stage 1..3 breaks DH/SSH hijack |
+| **C643** | `c643_chain_classic_lattice_coppersmith_exposure.py` | `C4 → C20 → C30` | Fixing any stage 1..3 breaks RSA-lattice chain |
+| **C644** | `c644_chain_classic_sidechannel_to_ecdsa_key.py` | `C27 → C11 → C284` | Fixing any stage 1..3 breaks side-channel HNP chain |
