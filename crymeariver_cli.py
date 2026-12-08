@@ -243,6 +243,21 @@ def _build_dashboard() -> int:
         f'<option value="{_html.escape(c)}">{_html.escape(c)} ({n})</option>'
         for c, n in sorted(categories.items())
     )
+    max_cat = max(categories.values()) if categories else 1
+    cat_bars = "".join(
+        f'<div class="bar-row"><span class="bar-lbl">{_html.escape(c)}</span>'
+        f'<div class="bar-track"><div class="bar-fill" style="width:{(n / max_cat) * 100:.1f}%"></div></div>'
+        f'<span class="bar-val">{n}</span></div>'
+        for c, n in sorted(categories.items(), key=lambda kv: (-kv[1], kv[0]))
+    )
+    slowest = sorted(rows, key=lambda r: -r["elapsed"])[:10]
+    max_t = max((r["elapsed"] for r in slowest), default=1.0) or 1.0
+    slow_bars = "".join(
+        f'<div class="bar-row"><span class="bar-lbl">{_html.escape(r["id"])}</span>'
+        f'<div class="bar-track"><div class="bar-fill bar-slow" style="width:{(r["elapsed"] / max_t) * 100:.1f}%"></div></div>'
+        f'<span class="bar-val">{r["elapsed"]:.1f}s</span></div>'
+        for r in slowest
+    )
     doc = f"""<!doctype html>
 <html lang="en">
 <head>
@@ -254,11 +269,19 @@ def _build_dashboard() -> int:
   * {{ box-sizing:border-box; }}
   body {{ margin:0; font-family:system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--text); padding:24px; }}
   h1 {{ margin:0 0 6px; font-size:1.6rem; }}
+  h2 {{ margin:0 0 10px; font-size:0.95rem; color:var(--muted); text-transform:uppercase; letter-spacing:0.04em; }}
   .sub {{ color:var(--muted); margin:0 0 20px; font-size:0.9rem; }}
-  .stats {{ display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:12px; margin-bottom:20px; }}
+  .stats {{ display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:12px; margin-bottom:18px; }}
+  .charts {{ display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:14px; margin-bottom:20px; }}
   .card {{ background:var(--card); border:1px solid var(--border); border-radius:8px; padding:14px; }}
   .card .k {{ color:var(--muted); font-size:0.78rem; text-transform:uppercase; letter-spacing:0.04em; }}
   .card .v {{ font-size:1.5rem; font-weight:700; margin-top:4px; }}
+  .bar-row {{ display:grid; grid-template-columns:120px 1fr 52px; align-items:center; gap:8px; margin:5px 0; font-size:0.82rem; }}
+  .bar-lbl {{ color:var(--text); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }}
+  .bar-track {{ background:#0d1117; border-radius:4px; height:10px; overflow:hidden; border:1px solid var(--border); }}
+  .bar-fill {{ background:var(--accent); height:100%; border-radius:3px; }}
+  .bar-slow {{ background:#d29922; }}
+  .bar-val {{ text-align:right; color:var(--muted); font-variant-numeric:tabular-nums; }}
   .ok {{ color:var(--ok); }} .skip {{ color:var(--skip); }} .fail {{ color:var(--fail); }}
   .controls {{ display:flex; flex-wrap:wrap; gap:10px; margin-bottom:16px; }}
   input, select {{ background:var(--card); color:var(--text); border:1px solid var(--border); border-radius:6px; padding:8px 12px; font-size:0.9rem; }}
@@ -286,6 +309,10 @@ def _build_dashboard() -> int:
     <div class="card"><div class="k">Categories</div><div class="v">{len(categories)}</div></div>
     <div class="card"><div class="k">Sum Runtime</div><div class="v">{total_time:.1f}s</div></div>
   </div>
+  <div class="charts">
+    <div class="card"><h2>Challenges by Category</h2>{cat_bars}</div>
+    <div class="card"><h2>Top 10 Slowest Challenges</h2>{slow_bars}</div>
+  </div>
   <div class="controls">
     <input id="q" type="search" placeholder="Search by ID (e.g. C590), script name, or category...">
     <select id="cat"><option value="">All Categories ({len(categories)})</option>{cat_options}</select>
@@ -299,7 +326,20 @@ def _build_dashboard() -> int:
 const DATA = {rows_json};
 let sortKey = null, sortAsc = true;
 const q = document.getElementById('q'), cat = document.getElementById('cat'), st = document.getElementById('st'), tb = document.getElementById('tb');
+const params = new URLSearchParams(location.search);
+if (params.get('q')) q.value = params.get('q');
+if (params.get('cat')) cat.value = params.get('cat');
+if (params.get('st')) st.value = params.get('st');
+function syncUrl() {{
+  const p = new URLSearchParams();
+  if (q.value.trim()) p.set('q', q.value.trim());
+  if (cat.value) p.set('cat', cat.value);
+  if (st.value) p.set('st', st.value);
+  const qs = p.toString();
+  history.replaceState(null, '', qs ? '?' + qs : location.pathname);
+}}
 function render() {{
+  syncUrl();
   const term = q.value.trim().toLowerCase(), c = cat.value, s = st.value;
   let list = DATA.filter(r => (!c || r.category === c) && (!s || r.status === s) && (!term || r.id.toLowerCase().includes(term) || r.script.toLowerCase().includes(term) || r.category.toLowerCase().includes(term)));
   if (sortKey) list.sort((a,b) => (a[sortKey] > b[sortKey] ? 1 : -1) * (sortAsc ? 1 : -1));
@@ -393,6 +433,14 @@ def main(argv: list[str] | None = None) -> int:
         for tool in ("g++", "sage", "nvcc", "objdump", "ruff", "mypy", "pytest"):
             path = shutil.which(tool)
             print(f"{tool:7s}: {path or 'not installed'}")
+        so = ROOT / "libcrypto_kernels.so"
+        cpp = ROOT / "crypto_kernels.cpp"
+        if not so.exists():
+            print("kernels: libcrypto_kernels.so missing (run `make all`)")
+        elif cpp.exists() and so.stat().st_mtime < cpp.stat().st_mtime:
+            print("kernels: libcrypto_kernels.so STALE (older than crypto_kernels.cpp; run `make all`)")
+        else:
+            print("kernels: libcrypto_kernels.so up-to-date")
         return 0
 
     if args.command == "bench-kernels":

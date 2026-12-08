@@ -3,7 +3,7 @@ CXXFLAGS = -O3 -march=native -std=c++20 -fopenmp -Wall -Wextra
 SO_CXXFLAGS = -O3 -march=x86-64-v2 -std=c++20 -fopenmp -Wall -Wextra
 NVCC ?= $(shell command -v nvcc || echo /usr/local/cuda/bin/nvcc)
 
-.PHONY: all cuda test test-cuda full bench-gpu lint typecheck ci-local check-results verify-ct-asm test-sanitizers doctor clean
+.PHONY: all cuda test test-cuda full bench-gpu lint typecheck ci-local check-results verify-ct-asm test-sanitizers dashboard doctor clean
 
 all: crypto_kernels libcrypto_kernels.so
 
@@ -51,6 +51,9 @@ check-results:
 
 verify-ct-asm: libcrypto_kernels.so
 	python3 crymeariver_cli.py verify-ct-asm
+
+dashboard:
+	python3 crymeariver_cli.py build-dashboard
 
 test-sanitizers: crypto_kernels.cpp
 	$(CXX) -O1 -g -std=c++20 -fopenmp -fsanitize=address,undefined -fno-omit-frame-pointer -Wall -Wextra $< -o crypto_kernels_san

@@ -83,3 +83,95 @@ def test_ct_clz_ctz_absdiff_satsub():
         for b in EDGES_U64:
             assert kernels_ctypes.ct_abs_diff_u64(a, b) == abs(a - b)
             assert kernels_ctypes.ct_sat_sub_u64(a, b) == max(0, a - b)
+
+
+def test_ct_ge_clamp_parity_abs_bitrev_cneg():
+    for a in EDGES_U64:
+        assert kernels_ctypes.ct_parity_u64(a) == (a.bit_count() & 1)
+        assert kernels_ctypes.ct_bitrev64(a) == int(f"{a:064b}"[::-1], 2)
+        for b in EDGES_U64:
+            assert kernels_ctypes.ct_ge_u64(a, b) == (1 if a >= b else 0)
+    for x in (0, 5, 10, 50, 100, 200):
+        assert kernels_ctypes.ct_clamp_u64(x, 10, 100) == max(10, min(100, x))
+    for v in (0, 1, -1, 42, -42, (1 << 62), -(1 << 62)):
+        assert kernels_ctypes.ct_abs_i64(v) == abs(v)
+    mod = 1000000007
+    for a in (0, 1, 7, mod - 1):
+        assert kernels_ctypes.ct_cneg_mod64(a, mod, 0) == a
+        assert kernels_ctypes.ct_cneg_mod64(a, mod, 1) == ((mod - a) % mod)
+
+
+def test_ct_pqc_and_symmetric_kernels():
+    # ML-KEM q=3329 Barrett reduction + NTT butterfly
+    for a in (-3329 * 4, -1, 0, 1, 3328, 3329, 3330, 32767, -32768):
+        r = kernels_ctypes.ct_barrett_reduce_q3329(a)
+        assert (r - a) % 3329 == 0
+        assert -3329 < r < 3329
+    u, v = kernels_ctypes.ct_kyber_ntt_butterfly(1234, 567, 17)
+    t = (567 * 17) % 3329
+    assert (u - (1234 + t)) % 3329 == 0
+    assert (v - (1234 - t)) % 3329 == 0
+
+    # ML-DSA q=8380417 reduction
+    for a in (-8380417 * 3, -1, 0, 1, 8380417, 8380418, 1 << 28):
+        r = kernels_ctypes.ct_reduce_q8380417(a)
+        assert (r - a) % 8380417 == 0
+        assert -8380417 < r < 8380417
+
+    # AES GF(2^8) mul (x^8 + x^4 + x^3 + x + 1 = 0x11B)
+    def ref_gf256(x: int, y: int) -> int:
+        p = 0
+        for _ in range(8):
+            if y & 1:
+                p ^= x
+            hi = x & 0x80
+            x = (x << 1) & 0xFF
+            if hi:
+                x ^= 0x1B
+            y >>= 1
+        return p
+
+    for a in (0, 1, 2, 3, 0x57, 0x83, 0xFF):
+        for b in (0, 1, 2, 0x13, 0xCA, 0xFF):
+            assert kernels_ctypes.ct_gf256_mul(a, b) == ref_gf256(a, b)
+
+    # ChaCha20 quarter round (RFC 8439 Section 2.1.1 test vector)
+    qr = kernels_ctypes.ct_chacha20_qr([0x11111111, 0x01020304, 0x9B8D6F43, 0x01234567])
+    assert qr == [0xEA2A92F4, 0xCB1CF8CE, 0x4581472E, 0x5881C4BB]
+
+    # X25519 scalar clamp
+    sk = bytearray(b"\xFF" * 32)
+    kernels_ctypes.ct_x25519_clamp_scalar(sk)
+    assert (sk[0] & 7) == 0
+    assert (sk[31] & 0x80) == 0
+    assert (sk[31] & 0x40) == 0x40
+
+    # Keccak Chi row
+    row = [0x0123456789ABCDEF, 0xFEDCBA9876543210, 0x5555555555555555, 0xAAAAAAAAAAAAAAAA, 0x13579BDF2468ACE0]
+    exp_chi = [row[i] ^ ((~row[(i + 1) % 5] & MASK64) & row[(i + 2) % 5]) for i in range(5)]
+    assert kernels_ctypes.ct_keccak_chi_row(row) == exp_chi
+
+    # SHA-256 single round step
+    st0 = [0x6A09E667, 0xBB67AE85, 0x3C6EF372, 0xA54FF53A, 0x510E527F, 0x9B05688C, 0x1F83D9AB, 0x5BE0CD19]
+    st1 = kernels_ctypes.ct_sha256_round_step(st0, 0x428A2F98, 0x61626380)
+    assert len(st1) == 8 and st1[1] == st0[0] and st1[5] == st0[4]
+
+    # Secure zeroize + cmov_bytes + SIMD S-box
+    buf = bytearray(os.urandom(48))
+    kernels_ctypes.ct_secure_zeroize(buf)
+    assert all(b == 0 for b in buf)
+    dst = bytearray(b"\x11" * 16)
+    kernels_ctypes.ct_cmov_bytes(dst, b"\x22" * 16, 0)
+    assert bytes(dst) == b"\x11" * 16
+    kernels_ctypes.ct_cmov_bytes(dst, b"\x22" * 16, 1)
+    assert bytes(dst) == b"\x22" * 16
+    sbox = bytes((i * 37 + 11) & 0xFF for i in range(256))
+    for idx in (0, 1, 127, 128, 255):
+        assert kernels_ctypes.ct_sbox_lookup_simd(sbox, idx) == sbox[idx]
+
+
+if __name__ == "__main__":
+    for name, fn in list(globals().items()):
+        if name.startswith("test_") and callable(fn):
+            fn()
+    print("test_kernels: ALL PASS")
