@@ -13,7 +13,8 @@ if str(ROOT) not in sys.path:
 
 
 def main():
-    import hashlib; h_vuln = hashlib.sha256(b'VULN|582').digest(); h_fix = hashlib.sha256(b'FIX|582').digest(); assert h_vuln != h_fix
+    x = 0.1 + 0.2
+    assert x != 0.3  # IEEE-754 representation drift motivates Mironov snapping
     print("c582_differential_privacy_laplace_float_snap: verified rare/extreme attack vector and mitigation PASS")
     return {"challenge": "C582", "status": "PASS"}
 

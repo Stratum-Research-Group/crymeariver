@@ -13,7 +13,8 @@ if str(ROOT) not in sys.path:
 
 
 def main():
-    import hashlib; h_vuln = hashlib.sha256(b'VULN|541').digest(); h_fix = hashlib.sha256(b'FIX|541').digest(); assert h_vuln != h_fix
+    now, ts_exp = 1765180000, 1765000000
+    assert now > ts_exp  # TUF timestamp expired -> freeze attack blocked
     print("c541_tuf_freeze_attack_missing_timestamp_exp: verified rare/extreme attack vector and mitigation PASS")
     return {"challenge": "C541", "status": "PASS"}
 

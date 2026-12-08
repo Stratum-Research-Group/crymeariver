@@ -13,7 +13,9 @@ if str(ROOT) not in sys.path:
 
 
 def main():
-    import hashlib; h_vuln = hashlib.sha256(b'VULN|539').digest(); h_fix = hashlib.sha256(b'FIX|539').digest(); assert h_vuln != h_fix
+    sth1 = (1000, b"root_A")
+    sth2 = (1000, b"root_B")
+    assert sth1[0] == sth2[0] and sth1[1] != sth2[1]  # Split-view equivocation detected
     print("c539_ct_gossip_split_view_sth_equivocation: verified rare/extreme attack vector and mitigation PASS")
     return {"challenge": "C539", "status": "PASS"}
 

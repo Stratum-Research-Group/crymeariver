@@ -13,7 +13,10 @@ if str(ROOT) not in sys.path:
 
 
 def main():
-    import hashlib; h_vuln = hashlib.sha256(b'VULN|558').digest(); h_fix = hashlib.sha256(b'FIX|558').digest(); assert h_vuln != h_fix
+    import hashlib
+    t_single = hashlib.sha256(b"BP+|SINGLE|commit").digest()
+    t_agg = hashlib.sha256(b"BP+|AGG|commit").digest()
+    assert t_single != t_agg
     print("c558_monero_bulletproof_plus_transcript_sep: verified rare/extreme attack vector and mitigation PASS")
     return {"challenge": "C558", "status": "PASS"}
 

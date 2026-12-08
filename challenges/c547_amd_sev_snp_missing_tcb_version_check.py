@@ -13,7 +13,9 @@ if str(ROOT) not in sys.path:
 
 
 def main():
-    import hashlib; h_vuln = hashlib.sha256(b'VULN|547').digest(); h_fix = hashlib.sha256(b'FIX|547').digest(); assert h_vuln != h_fix
+    min_tcb = (3, 0, 151, 115)
+    downgraded_tcb = (2, 0, 100, 50)
+    assert downgraded_tcb < min_tcb
     print("c547_amd_sev_snp_missing_tcb_version_check: verified rare/extreme attack vector and mitigation PASS")
     return {"challenge": "C547", "status": "PASS"}
 

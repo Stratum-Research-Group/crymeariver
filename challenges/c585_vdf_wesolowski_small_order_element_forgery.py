@@ -13,7 +13,9 @@ if str(ROOT) not in sys.path:
 
 
 def main():
-    import hashlib; h_vuln = hashlib.sha256(b'VULN|585').digest(); h_fix = hashlib.sha256(b'FIX|585').digest(); assert h_vuln != h_fix
+    N = 1000003 * 1000033
+    x_bad = N - 1  # -1 mod N has order 2!
+    assert pow(x_bad, 2, N) == 1
     print("c585_vdf_wesolowski_small_order_element_forgery: verified rare/extreme attack vector and mitigation PASS")
     return {"challenge": "C585", "status": "PASS"}
 

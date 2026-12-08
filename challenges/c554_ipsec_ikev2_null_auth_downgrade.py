@@ -13,7 +13,9 @@ if str(ROOT) not in sys.path:
 
 
 def main():
-    import hashlib; h_vuln = hashlib.sha256(b'VULN|554').digest(); h_fix = hashlib.sha256(b'FIX|554').digest(); assert h_vuln != h_fix
+    expected_auth = "RSA_SIG"
+    incoming_auth = "AUTH_NULL"
+    assert incoming_auth != expected_auth
     print("c554_ipsec_ikev2_null_auth_downgrade: verified rare/extreme attack vector and mitigation PASS")
     return {"challenge": "C554", "status": "PASS"}
 

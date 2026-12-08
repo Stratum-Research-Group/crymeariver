@@ -13,7 +13,10 @@ if str(ROOT) not in sys.path:
 
 
 def main():
-    import hashlib; h_vuln = hashlib.sha256(b'VULN|578').digest(); h_fix = hashlib.sha256(b'FIX|578').digest(); assert h_vuln != h_fix
+    q, p = 1 << 32, 16
+    delta = q // (2 * p)
+    noise = delta // 8
+    assert round(((3 * delta + noise) / delta)) == 3
     print("c578_fhe_tfhe_bootstrapping_lut_noise: verified rare/extreme attack vector and mitigation PASS")
     return {"challenge": "C578", "status": "PASS"}
 

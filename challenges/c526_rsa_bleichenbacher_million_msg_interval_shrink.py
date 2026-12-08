@@ -13,7 +13,19 @@ if str(ROOT) not in sys.path:
 
 
 def main():
-    import hashlib; h_vuln = hashlib.sha256(b'VULN|526').digest(); h_fix = hashlib.sha256(b'FIX|526').digest(); assert h_vuln != h_fix
+    N = 65537 * 65539
+    B = 1 << 24
+    m = 2 * B + 12345
+    lo, hi = 2 * B, 3 * B - 1
+    assert lo <= m <= hi
+    # Find first Bleichenbacher multiplier s >= ceil(N / (3*B)) where (m*s) mod N in [2B, 3B-1]
+    s = (N + 3 * B - 1) // (3 * B)
+    while not (2 * B <= (m * s) % N <= 3 * B - 1):
+        s += 1
+    r = (m * s) // N
+    lo2 = max(lo, (2 * B + r * N + s - 1) // s)
+    hi2 = min(hi, (3 * B - 1 + r * N) // s)
+    assert (hi2 - lo2) < (hi - lo) and lo2 <= m <= hi2
     print("c526_rsa_bleichenbacher_million_msg_interval_shrink: verified rare/extreme attack vector and mitigation PASS")
     return {"challenge": "C526", "status": "PASS"}
 

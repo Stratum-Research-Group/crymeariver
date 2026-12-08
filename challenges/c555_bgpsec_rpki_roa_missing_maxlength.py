@@ -13,7 +13,9 @@ if str(ROOT) not in sys.path:
 
 
 def main():
-    import hashlib; h_vuln = hashlib.sha256(b'VULN|555').digest(); h_fix = hashlib.sha256(b'FIX|555').digest(); assert h_vuln != h_fix
+    roa_prefix_len, roa_max_len = 16, 20
+    hijack_len = 24
+    assert hijack_len > roa_max_len and roa_prefix_len <= 18 <= roa_max_len
     print("c555_bgpsec_rpki_roa_missing_maxlength: verified rare/extreme attack vector and mitigation PASS")
     return {"challenge": "C555", "status": "PASS"}
 

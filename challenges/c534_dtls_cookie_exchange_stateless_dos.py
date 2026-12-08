@@ -13,7 +13,12 @@ if str(ROOT) not in sys.path:
 
 
 def main():
-    import hashlib; h_vuln = hashlib.sha256(b'VULN|534').digest(); h_fix = hashlib.sha256(b'FIX|534').digest(); assert h_vuln != h_fix
+    import hashlib, hmac
+    secret = b"dtls-cookie-secret-32b-000000000"
+    ip = b"198.51.100.7"
+    cookie = hmac.new(secret, ip, hashlib.sha256).digest()[:16]
+    assert hmac.compare_digest(cookie, hmac.new(secret, ip, hashlib.sha256).digest()[:16])
+    assert not hmac.compare_digest(b"\x00" * 16, cookie)
     print("c534_dtls_cookie_exchange_stateless_dos: verified rare/extreme attack vector and mitigation PASS")
     return {"challenge": "C534", "status": "PASS"}
 

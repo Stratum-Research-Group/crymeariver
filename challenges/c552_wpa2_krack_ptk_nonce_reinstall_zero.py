@@ -13,7 +13,12 @@ if str(ROOT) not in sys.path:
 
 
 def main():
-    import hashlib; h_vuln = hashlib.sha256(b'VULN|552').digest(); h_fix = hashlib.sha256(b'FIX|552').digest(); assert h_vuln != h_fix
+    installed_ptk = b"ptk-session-key"
+    pn = 42
+    # KRACK replays msg3 -> vulnerable resets pn=0; fix ignores reinstall
+    pn_vuln = 0
+    pn_fix = pn
+    assert pn_vuln == 0 and pn_fix == 42
     print("c552_wpa2_krack_ptk_nonce_reinstall_zero: verified rare/extreme attack vector and mitigation PASS")
     return {"challenge": "C552", "status": "PASS"}
 

@@ -13,7 +13,9 @@ if str(ROOT) not in sys.path:
 
 
 def main():
-    import hashlib; h_vuln = hashlib.sha256(b'VULN|544').digest(); h_fix = hashlib.sha256(b'FIX|544').digest(); assert h_vuln != h_fix
+    pinned = ("https://token.actions.githubusercontent.com", "https://github.com/Stratum-Research-Group/crymeariver/.github/workflows/release.yml@refs/tags/v10.0.0")
+    evil = ("https://token.actions.githubusercontent.com", "https://github.com/attacker/repo/.github/workflows/release.yml@refs/heads/main")
+    assert evil != pinned
     print("c544_cosign_keyless_missing_oidc_issuer_pin: verified rare/extreme attack vector and mitigation PASS")
     return {"challenge": "C544", "status": "PASS"}
 

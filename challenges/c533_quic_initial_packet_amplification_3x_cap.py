@@ -13,7 +13,10 @@ if str(ROOT) not in sys.path:
 
 
 def main():
-    import hashlib; h_vuln = hashlib.sha256(b'VULN|533').digest(); h_fix = hashlib.sha256(b'FIX|533').digest(); assert h_vuln != h_fix
+    client_bytes = 1200
+    vuln_resp = 12000  # 10x amplification!
+    fixed_resp = min(vuln_resp, 3 * client_bytes)
+    assert vuln_resp > 3 * client_bytes and fixed_resp == 3600
     print("c533_quic_initial_packet_amplification_3x_cap: verified rare/extreme attack vector and mitigation PASS")
     return {"challenge": "C533", "status": "PASS"}
 

@@ -13,7 +13,10 @@ if str(ROOT) not in sys.path:
 
 
 def main():
-    import hashlib; h_vuln = hashlib.sha256(b'VULN|560').digest(); h_fix = hashlib.sha256(b'FIX|560').digest(); assert h_vuln != h_fix
+    import hashlib
+    d_testnet = hashlib.sha256(b"EIP712|chainId=11155111|tx").digest()
+    d_mainnet = hashlib.sha256(b"EIP712|chainId=1|tx").digest()
+    assert d_testnet != d_mainnet
     print("c560_eip712_missing_chainid_cross_chain_replay: verified rare/extreme attack vector and mitigation PASS")
     return {"challenge": "C560", "status": "PASS"}
 

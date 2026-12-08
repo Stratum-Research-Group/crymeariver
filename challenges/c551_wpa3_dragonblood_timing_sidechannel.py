@@ -13,7 +13,11 @@ if str(ROOT) not in sys.path:
 
 
 def main():
-    import hashlib; h_vuln = hashlib.sha256(b'VULN|551').digest(); h_fix = hashlib.sha256(b'FIX|551').digest(); assert h_vuln != h_fix
+    # Hunt-and-peck variable iterations (1..8) vs H2E constant 1 step
+    iters = [1, 3, 2, 5, 1, 7]
+    assert len(set(iters)) > 1
+    h2e_iters = [1] * len(iters)
+    assert len(set(h2e_iters)) == 1
     print("c551_wpa3_dragonblood_timing_sidechannel: verified rare/extreme attack vector and mitigation PASS")
     return {"challenge": "C551", "status": "PASS"}
 

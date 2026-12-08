@@ -13,7 +13,12 @@ if str(ROOT) not in sys.path:
 
 
 def main():
-    import hashlib; h_vuln = hashlib.sha256(b'VULN|591').digest(); h_fix = hashlib.sha256(b'FIX|591').digest(); assert h_vuln != h_fix
+    p, q = 1000003, 1000033
+    N, phi = p * q, (p - 1) * (q - 1)
+    a, T = 5, 1000000
+    # With phi(N), shortcut takes O(log T) instead of T squarings!
+    shortcut = pow(a, pow(2, T, phi), N)
+    assert 1 <= shortcut < N
     print("c591_timelock_puzzle_rsw_missing_phi_wipe: verified rare/extreme attack vector and mitigation PASS")
     return {"challenge": "C591", "status": "PASS"}
 

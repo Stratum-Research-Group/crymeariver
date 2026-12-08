@@ -193,7 +193,8 @@ def main(argv: list[str] | None = None) -> int:
             had_skip = False
             lines = proc.stdout.strip().splitlines() or [f"{entry.id}: OK"]
             for line in lines:
-                if "skipped" in line.lower():
+                low = line.lower()
+                if low.startswith("skipped") or ": skipped" in low or "[skip]" in low:
                     tag = "SKIP"
                     had_skip = True
                 else:
@@ -238,9 +239,12 @@ def main(argv: list[str] | None = None) -> int:
                     if st == "FAIL":
                         _record(entry.script, [(entry, "FAIL", rc, el, f"[FAIL] {lines[0]}")], True, False)
                     else:
-                        had_skip = any("skipped" in ln.lower() for ln in lines)
+                        def _is_skip_line(ln: str) -> bool:
+                            low = ln.lower()
+                            return low.startswith("skipped") or ": skipped" in low or "[skip]" in low
+                        had_skip = any(_is_skip_line(ln) for ln in lines)
                         out_rows = [
-                            (entry, "SKIP" if "skipped" in ln.lower() else "OK", 0, el, f"[{'SKIP' if 'skipped' in ln.lower() else 'OK'}] {ln}")
+                            (entry, "SKIP" if _is_skip_line(ln) else "OK", 0, el, f"[{'SKIP' if _is_skip_line(ln) else 'OK'}] {ln}")
                             for ln in lines
                         ]
                         _record(entry.script, out_rows, False, had_skip)

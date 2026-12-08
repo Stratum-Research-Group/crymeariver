@@ -13,7 +13,12 @@ if str(ROOT) not in sys.path:
 
 
 def main():
-    import hashlib; h_vuln = hashlib.sha256(b'VULN|561').digest(); h_fix = hashlib.sha256(b'FIX|561').digest(); assert h_vuln != h_fix
+    nonce = 0
+    used = set()
+    def permit(n):
+        if n in used: return False
+        used.add(n); return True
+    assert permit(nonce) and not permit(nonce)
     print("c561_erc2612_permit_missing_nonce_replay: verified rare/extreme attack vector and mitigation PASS")
     return {"challenge": "C561", "status": "PASS"}
 

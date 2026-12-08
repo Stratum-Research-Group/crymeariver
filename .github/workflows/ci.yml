@@ -57,7 +57,8 @@ jobs:
       - name: Build and smoke-test Docker image
         run: |
           docker build -t crymeariver:ci .
-          docker run --rm crymeariver:ci python3 challenges/run_all.py --fast --summary
+          docker run --rm crymeariver:ci python3 crymeariver_cli.py verify-ct-asm
+          docker run --rm crymeariver:ci python3 challenges/run_all.py --fast --summary --jobs 4
 
   lean-check:
     runs-on: ubuntu-latest

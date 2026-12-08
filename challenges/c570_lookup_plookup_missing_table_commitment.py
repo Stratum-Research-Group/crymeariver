@@ -13,7 +13,10 @@ if str(ROOT) not in sys.path:
 
 
 def main():
-    import hashlib; h_vuln = hashlib.sha256(b'VULN|570').digest(); h_fix = hashlib.sha256(b'FIX|570').digest(); assert h_vuln != h_fix
+    import hashlib
+    c_tbl = hashlib.sha256(b"PLOOKUP|TABLE_V1").digest()
+    c_fake = hashlib.sha256(b"PLOOKUP|FAKE_TBL").digest()
+    assert c_tbl != c_fake
     print("c570_lookup_plookup_missing_table_commitment: verified rare/extreme attack vector and mitigation PASS")
     return {"challenge": "C570", "status": "PASS"}
 

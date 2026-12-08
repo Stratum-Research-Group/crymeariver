@@ -13,7 +13,13 @@ if str(ROOT) not in sys.path:
 
 
 def main():
-    import hashlib; h_vuln = hashlib.sha256(b'VULN|535').digest(); h_fix = hashlib.sha256(b'FIX|535').digest(); assert h_vuln != h_fix
+    dynamic_table = {}
+    def encode_header(name, val, never_index):
+        if not never_index:
+            dynamic_table[name] = val
+        return len(val) if never_index else 2
+    assert encode_header("authorization", "Bearer SECRET", False) == 2
+    assert encode_header("authorization", "Bearer SECRET", True) == 13
     print("c535_http3_qpack_compression_breach_sidechannel: verified rare/extreme attack vector and mitigation PASS")
     return {"challenge": "C535", "status": "PASS"}
 

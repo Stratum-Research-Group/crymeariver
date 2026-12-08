@@ -13,7 +13,9 @@ if str(ROOT) not in sys.path:
 
 
 def main():
-    import hashlib; h_vuln = hashlib.sha256(b'VULN|542').digest(); h_fix = hashlib.sha256(b'FIX|542').digest(); assert h_vuln != h_fix
+    import hashlib
+    snap_hashes = {"pkg_a": hashlib.sha256(b"v2").hexdigest()}
+    assert hashlib.sha256(b"v1").hexdigest() != snap_hashes["pkg_a"]
     print("c542_tuf_mix_and_match_snapshot_mismatch: verified rare/extreme attack vector and mitigation PASS")
     return {"challenge": "C542", "status": "PASS"}
 

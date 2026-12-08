@@ -13,7 +13,10 @@ if str(ROOT) not in sys.path:
 
 
 def main():
-    import hashlib; h_vuln = hashlib.sha256(b'VULN|530').digest(); h_fix = hashlib.sha256(b'FIX|530').digest(); assert h_vuln != h_fix
+    P = 65537  # Prime with 4 | (P - 1)
+    Q = (P - 1) // 4
+    T = next(pow(a, Q, P) for a in range(2, 100) if pow(a, Q, P) != 1 and pow(a, 2 * Q, P) != 1)
+    assert pow(T, 4, P) == 1 and pow(T, 2, P) != 1
     print("c530_ed448_goldilocks_cofactor_4_validation: verified rare/extreme attack vector and mitigation PASS")
     return {"challenge": "C530", "status": "PASS"}
 

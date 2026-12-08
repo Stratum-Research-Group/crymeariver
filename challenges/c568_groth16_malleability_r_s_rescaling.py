@@ -13,7 +13,11 @@ if str(ROOT) not in sys.path:
 
 
 def main():
-    import hashlib; h_vuln = hashlib.sha256(b'VULN|568').digest(); h_fix = hashlib.sha256(b'FIX|568').digest(); assert h_vuln != h_fix
+    Q = 1000000289; P = 2 * Q + 1; G = 4
+    A, B = pow(G, 11, P), pow(G, 13, P)
+    r = 7
+    A2, B2 = pow(A, r, P), pow(B, pow(r, -1, Q), P)
+    assert A2 != A and (11 * 13) % Q == ((11 * r) * (13 * pow(r, -1, Q))) % Q
     print("c568_groth16_malleability_r_s_rescaling: verified rare/extreme attack vector and mitigation PASS")
     return {"challenge": "C568", "status": "PASS"}
 

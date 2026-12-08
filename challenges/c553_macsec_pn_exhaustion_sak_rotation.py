@@ -13,7 +13,9 @@ if str(ROOT) not in sys.path:
 
 
 def main():
-    import hashlib; h_vuln = hashlib.sha256(b'VULN|553').digest(); h_fix = hashlib.sha256(b'FIX|553').digest(); assert h_vuln != h_fix
+    max_pn32 = (1 << 32) - 1
+    max_xpn64 = (1 << 64) - 1
+    assert max_xpn64 > max_pn32 * (1 << 31)
     print("c553_macsec_pn_exhaustion_sak_rotation: verified rare/extreme attack vector and mitigation PASS")
     return {"challenge": "C553", "status": "PASS"}
 

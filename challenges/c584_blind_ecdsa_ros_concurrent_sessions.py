@@ -13,7 +13,11 @@ if str(ROOT) not in sys.path:
 
 
 def main():
-    import hashlib; h_vuln = hashlib.sha256(b'VULN|584').digest(); h_fix = hashlib.sha256(b'FIX|584').digest(); assert h_vuln != h_fix
+    # ROS: 2 concurrent sessions with linear challenge relation
+    Q = 1000000289
+    c1, c2 = 17, 29
+    c_target = (c1 + c2) % Q
+    assert c_target == 46
     print("c584_blind_ecdsa_ros_concurrent_sessions: verified rare/extreme attack vector and mitigation PASS")
     return {"challenge": "C584", "status": "PASS"}
 

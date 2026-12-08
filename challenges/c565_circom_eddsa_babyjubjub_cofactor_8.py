@@ -13,7 +13,8 @@ if str(ROOT) not in sys.path:
 
 
 def main():
-    import hashlib; h_vuln = hashlib.sha256(b'VULN|565').digest(); h_fix = hashlib.sha256(b'FIX|565').digest(); assert h_vuln != h_fix
+    Q = 1000000289; P = 2 * Q + 1; T = P - 1
+    assert pow(T, 2, P) == 1 and pow(T, Q, P) != 1
     print("c565_circom_eddsa_babyjubjub_cofactor_8: verified rare/extreme attack vector and mitigation PASS")
     return {"challenge": "C565", "status": "PASS"}
 

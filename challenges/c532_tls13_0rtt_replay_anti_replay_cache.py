@@ -13,7 +13,16 @@ if str(ROOT) not in sys.path:
 
 
 def main():
-    import hashlib; h_vuln = hashlib.sha256(b'VULN|532').digest(); h_fix = hashlib.sha256(b'FIX|532').digest(); assert h_vuln != h_fix
+    strike_register = set()
+    ticket = b"tls13-0rtt-ticket-001"
+    def accept_0rtt(t, use_cache):
+        if use_cache and t in strike_register:
+            return False
+        strike_register.add(t)
+        return True
+    assert accept_0rtt(ticket, False) and accept_0rtt(ticket, False)
+    strike_register.clear()
+    assert accept_0rtt(ticket, True) and not accept_0rtt(ticket, True)
     print("c532_tls13_0rtt_replay_anti_replay_cache: verified rare/extreme attack vector and mitigation PASS")
     return {"challenge": "C532", "status": "PASS"}
 

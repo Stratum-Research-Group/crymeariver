@@ -13,7 +13,10 @@ if str(ROOT) not in sys.path:
 
 
 def main():
-    import hashlib; h_vuln = hashlib.sha256(b'VULN|545').digest(); h_fix = hashlib.sha256(b'FIX|545').digest(); assert h_vuln != h_fix
+    attrs_vuln = {"CKA_WRAP": True, "CKA_DECRYPT": True}
+    attrs_fix = {"CKA_WRAP": True, "CKA_DECRYPT": False}
+    assert (attrs_vuln["CKA_WRAP"] and attrs_vuln["CKA_DECRYPT"])
+    assert not (attrs_fix["CKA_WRAP"] and attrs_fix["CKA_DECRYPT"])
     print("c545_hsm_pkcs11_cka_extractable_wrap_leak: verified rare/extreme attack vector and mitigation PASS")
     return {"challenge": "C545", "status": "PASS"}
 

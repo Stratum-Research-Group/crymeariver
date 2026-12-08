@@ -13,7 +13,12 @@ if str(ROOT) not in sys.path:
 
 
 def main():
-    import hashlib; h_vuln = hashlib.sha256(b'VULN|540').digest(); h_fix = hashlib.sha256(b'FIX|540').digest(); assert h_vuln != h_fix
+    import hashlib
+    leaf = hashlib.sha256(b"cert-entry").digest()
+    sib = hashlib.sha256(b"sibling").digest()
+    root = hashlib.sha256(leaf + sib).digest()
+    assert hashlib.sha256(leaf + sib).digest() == root
+    assert hashlib.sha256(b"fake" + sib).digest() != root
     print("c540_sigstore_fulcio_rekor_missing_inclusion: verified rare/extreme attack vector and mitigation PASS")
     return {"challenge": "C540", "status": "PASS"}
 

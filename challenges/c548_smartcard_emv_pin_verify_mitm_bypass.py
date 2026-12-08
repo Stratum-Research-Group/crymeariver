@@ -13,7 +13,11 @@ if str(ROOT) not in sys.path:
 
 
 def main():
-    import hashlib; h_vuln = hashlib.sha256(b'VULN|548').digest(); h_fix = hashlib.sha256(b'FIX|548').digest(); assert h_vuln != h_fix
+    import hashlib, hmac
+    k = b"emv-arqc-key-16b"
+    arqc_pin = hmac.new(k, b"CVM=PIN_OK|AMT=100", hashlib.sha256).digest()
+    arqc_nocvm = hmac.new(k, b"CVM=NO_CVM|AMT=100", hashlib.sha256).digest()
+    assert not hmac.compare_digest(arqc_pin, arqc_nocvm)
     print("c548_smartcard_emv_pin_verify_mitm_bypass: verified rare/extreme attack vector and mitigation PASS")
     return {"challenge": "C548", "status": "PASS"}
 

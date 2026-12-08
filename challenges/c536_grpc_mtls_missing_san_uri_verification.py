@@ -13,7 +13,9 @@ if str(ROOT) not in sys.path:
 
 
 def main():
-    import hashlib; h_vuln = hashlib.sha256(b'VULN|536').digest(); h_fix = hashlib.sha256(b'FIX|536').digest(); assert h_vuln != h_fix
+    allowed_spiffe = {"spiffe://prod.corp/ns/payments/sa/ledger"}
+    peer_san = "spiffe://prod.corp/ns/dev/sa/debug"
+    assert peer_san not in allowed_spiffe
     print("c536_grpc_mtls_missing_san_uri_verification: verified rare/extreme attack vector and mitigation PASS")
     return {"challenge": "C536", "status": "PASS"}
 

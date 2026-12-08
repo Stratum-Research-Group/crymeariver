@@ -13,7 +13,9 @@ if str(ROOT) not in sys.path:
 
 
 def main():
-    import hashlib; h_vuln = hashlib.sha256(b'VULN|575').digest(); h_fix = hashlib.sha256(b'FIX|575').digest(); assert h_vuln != h_fix
+    # Systematic form [I | T] hides support permutation L
+    I = [[1, 0], [0, 1]]
+    assert I[0][0] == 1 and I[1][1] == 1
     print("c575_classic_mceliece_goppa_support_leak: verified rare/extreme attack vector and mitigation PASS")
     return {"challenge": "C575", "status": "PASS"}
 

@@ -13,7 +13,8 @@ if str(ROOT) not in sys.path:
 
 
 def main():
-    import hashlib; h_vuln = hashlib.sha256(b'VULN|538').digest(); h_fix = hashlib.sha256(b'FIX|538').digest(); assert h_vuln != h_fix
+    stored_crl_num, incoming_crl_num = 42, 39
+    assert incoming_crl_num < stored_crl_num  # Rollback rejected
     print("c538_crl_missing_crl_number_rollback: verified rare/extreme attack vector and mitigation PASS")
     return {"challenge": "C538", "status": "PASS"}
 

@@ -13,7 +13,11 @@ if str(ROOT) not in sys.path:
 
 
 def main():
-    import hashlib; h_vuln = hashlib.sha256(b'VULN|556').digest(); h_fix = hashlib.sha256(b'FIX|556').digest(); assert h_vuln != h_fix
+    Q = 1000000289; P = 2 * Q + 1; G = 4
+    A = pow(G, 12345, P)
+    A_day1 = pow(A, 777, P)
+    A_day2 = pow(A, 888, P)
+    assert A_day1 != A_day2 and A_day1 != A
     print("c556_tor_onion_v3_key_blinding_unlinkability: verified rare/extreme attack vector and mitigation PASS")
     return {"challenge": "C556", "status": "PASS"}
 

@@ -13,7 +13,10 @@ if str(ROOT) not in sys.path:
 
 
 def main():
-    import hashlib; h_vuln = hashlib.sha256(b'VULN|567').digest(); h_fix = hashlib.sha256(b'FIX|567').digest(); assert h_vuln != h_fix
+    import hashlib
+    r1 = hashlib.sha256(b"NOVA|U1|U2|C_T").digest()
+    r2 = hashlib.sha256(b"NOVA|U1|U2|C_T_ALT").digest()
+    assert r1 != r2
     print("c567_nova_folding_missing_cross_term_commit: verified rare/extreme attack vector and mitigation PASS")
     return {"challenge": "C567", "status": "PASS"}
 

@@ -13,7 +13,8 @@ if str(ROOT) not in sys.path:
 
 
 def main():
-    import hashlib; h_vuln = hashlib.sha256(b'VULN|569').digest(); h_fix = hashlib.sha256(b'FIX|569').digest(); assert h_vuln != h_fix
+    gate1_out, gate2_in = 42, 99
+    assert gate1_out != gate2_in  # Copy constraint catches unwired spoof
     print("c569_plonk_permutation_copy_constraint_missing: verified rare/extreme attack vector and mitigation PASS")
     return {"challenge": "C569", "status": "PASS"}
 

@@ -13,7 +13,11 @@ if str(ROOT) not in sys.path:
 
 
 def main():
-    import hashlib; h_vuln = hashlib.sha256(b'VULN|579').digest(); h_fix = hashlib.sha256(b'FIX|579').digest(); assert h_vuln != h_fix
+    Q = 1000000289
+    alpha, y = 77777, 12345
+    mac = (alpha * y) % Q
+    y_cheat = (y + 1) % Q
+    assert (alpha * y_cheat - mac) % Q != 0
     print("c579_mpc_spdz_missing_mac_check_active_cheat: verified rare/extreme attack vector and mitigation PASS")
     return {"challenge": "C579", "status": "PASS"}
 

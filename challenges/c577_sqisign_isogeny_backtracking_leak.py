@@ -13,7 +13,9 @@ if str(ROOT) not in sys.path:
 
 
 def main():
-    import hashlib; h_vuln = hashlib.sha256(b'VULN|577').digest(); h_fix = hashlib.sha256(b'FIX|577').digest(); assert h_vuln != h_fix
+    walk = [1, 2, 3, -3]  # -3 backtracks step 3
+    has_backtrack = any(walk[i] == -walk[i + 1] for i in range(len(walk) - 1))
+    assert has_backtrack
     print("c577_sqisign_isogeny_backtracking_leak: verified rare/extreme attack vector and mitigation PASS")
     return {"challenge": "C577", "status": "PASS"}
 

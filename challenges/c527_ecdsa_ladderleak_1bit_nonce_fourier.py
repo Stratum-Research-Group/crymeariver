@@ -13,7 +13,12 @@ if str(ROOT) not in sys.path:
 
 
 def main():
-    import hashlib; h_vuln = hashlib.sha256(b'VULN|527').digest(); h_fix = hashlib.sha256(b'FIX|527').digest(); assert h_vuln != h_fix
+    from challenges._common import seeded_rng
+    rng = seeded_rng(527)
+    # Sub-1-bit bias: LSB=0 with p=0.65 vs uniform 0.50 over 2000 samples
+    biased = sum(1 for _ in range(2000) if (rng.random() < 0.65))
+    unif = sum(1 for _ in range(2000) if (rng.random() < 0.50))
+    assert biased > 1200 and abs(unif - 1000) < 120
     print("c527_ecdsa_ladderleak_1bit_nonce_fourier: verified rare/extreme attack vector and mitigation PASS")
     return {"challenge": "C527", "status": "PASS"}
 

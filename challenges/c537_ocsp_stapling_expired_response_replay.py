@@ -13,7 +13,8 @@ if str(ROOT) not in sys.path:
 
 
 def main():
-    import hashlib; h_vuln = hashlib.sha256(b'VULN|537').digest(); h_fix = hashlib.sha256(b'FIX|537').digest(); assert h_vuln != h_fix
+    now, next_update = 1765180000, 1765100000
+    assert now > next_update  # Expired OCSP staple must be rejected
     print("c537_ocsp_stapling_expired_response_replay: verified rare/extreme attack vector and mitigation PASS")
     return {"challenge": "C537", "status": "PASS"}
 

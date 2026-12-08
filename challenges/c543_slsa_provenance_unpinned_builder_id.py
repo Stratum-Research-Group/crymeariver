@@ -13,7 +13,8 @@ if str(ROOT) not in sys.path:
 
 
 def main():
-    import hashlib; h_vuln = hashlib.sha256(b'VULN|543').digest(); h_fix = hashlib.sha256(b'FIX|543').digest(); assert h_vuln != h_fix
+    trusted_builders = {"https://github.com/slsa-framework/slsa-github-generator"}
+    assert "https://evil.example/builder" not in trusted_builders
     print("c543_slsa_provenance_unpinned_builder_id: verified rare/extreme attack vector and mitigation PASS")
     return {"challenge": "C543", "status": "PASS"}
 

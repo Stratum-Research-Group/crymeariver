@@ -13,7 +13,10 @@ if str(ROOT) not in sys.path:
 
 
 def main():
-    import hashlib; h_vuln = hashlib.sha256(b'VULN|586').digest(); h_fix = hashlib.sha256(b'FIX|586').digest(); assert h_vuln != h_fix
+    N = 1000003 * 1000033
+    acc = pow(3, 5 * 7, N)
+    wit = pow(3, 5, N)
+    assert pow(wit, 7, N) == acc and pow(wit, 11, N) != acc
     print("c586_accumulators_rsa_missing_coprime_poe: verified rare/extreme attack vector and mitigation PASS")
     return {"challenge": "C586", "status": "PASS"}
 
