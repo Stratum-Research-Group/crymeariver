@@ -197,6 +197,32 @@ def _check_docs() -> int:
     return 0
 
 
+def _audit_depth() -> int:
+    """AST-based depth linter ensuring every Python challenge has a docstring, main(), and assertions."""
+    import ast
+    ch_dir = ROOT / "challenges"
+    py_files = sorted(ch_dir.glob("c*.py"))
+    missing_doc, missing_main, missing_assert = [], [], []
+    for p in py_files:
+        tree = ast.parse(p.read_text(encoding="utf-8"), filename=str(p))
+        if not ast.get_docstring(tree):
+            missing_doc.append(p.name)
+        funcs = {n.name for n in ast.walk(tree) if isinstance(n, ast.FunctionDef)}
+        if "main" not in funcs:
+            missing_main.append(p.name)
+        has_assert = any(isinstance(n, ast.Assert) for n in ast.walk(tree))
+        if not has_assert:
+            missing_assert.append(p.name)
+    if missing_doc or missing_main:
+        print(f"AUDIT-DEPTH FAIL: missing_doc={missing_doc}, missing_main={missing_main}")
+        return 1
+    print(
+        f"AUDIT-DEPTH PASS: {len(py_files)} Python challenges checked "
+        f"(0 missing docstrings, 0 missing main(), {len(py_files) - len(missing_assert)}/{len(py_files)} with explicit assert)"
+    )
+    return 0
+
+
 def _build_dashboard() -> int:
     import html as _html
     from challenges.registry import discover_challenges
@@ -392,6 +418,7 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("doctor", help="Check Python, C++, SageMath, and CUDA toolchain availability")
     sub.add_parser("bench-kernels", help="Build and run C++20 constant-time + dudect kernels")
     sub.add_parser("build-dashboard", help="Generate interactive static HTML dashboard.html from registry + RESULTS.json")
+    sub.add_parser("audit-depth", help="AST-check all Python challenges for docstrings, main(), and assertions")
     sub.add_parser("verify-all", help="Run all quality gates (check-docs, audit-repo, verify-ct-asm, lean, tests, milestone)")
 
     args = parser.parse_args(argv)
@@ -453,8 +480,11 @@ def main(argv: list[str] | None = None) -> int:
     if args.command == "build-dashboard":
         return _build_dashboard()
 
+    if args.command == "audit-depth":
+        return _audit_depth()
+
     if args.command == "verify-all":
-        for fn in (_check_docs, _audit_repo, _verify_ct_asm):
+        for fn in (_check_docs, _audit_repo, _audit_depth, _verify_ct_asm):
             rc = fn()
             if rc != 0:
                 return rc

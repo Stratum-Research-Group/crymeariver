@@ -230,6 +230,8 @@ All **28 scalar `c_ct_*` symbols** in `libcrypto_kernels.so` are compiled with `
 - [docs/FORMAL_VERIFICATION_AND_CT_ASM.md](docs/FORMAL_VERIFICATION_AND_CT_ASM.md) — Lean 4 core proofs, 28-symbol `0 jcc` CT-ASM gate, ASan/UBSan & `dudect`
 - [docs/BENCHMARKS_AND_PROFILING.md](docs/BENCHMARKS_AND_PROFILING.md) — 3-phase parallel runner, CPU/CUDA `sm_120` throughput, `profile`, `diff-results` & dashboard
 - [docs/REFERENCES_AND_CITATIONS.md](docs/REFERENCES_AND_CITATIONS.md) — Primary-source academic papers, NIST FIPS, IETF RFCs & CVE bibliography (`C1`–`C665`)
+- [REPRODUCIBILITY.md](REPRODUCIBILITY.md) — USENIX/CCS Artifact Evaluation guide, Docker reproduction & Zenodo DOI archival
+- [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) — Responsible research & community standards
 - [CRYPTO_KERNELS.md](CRYPTO_KERNELS.md) — C++20 & CUDA kernel architecture and benchmarks
 - [RESULTS.md](RESULTS.md) / [RESULTS.json](RESULTS.json) — Verbatim generated challenge suite results
 - [PCA_REPORT.md](PCA_REPORT.md) — Synthetic PCA & real `ASCAD.h5` side-channel evaluation report
