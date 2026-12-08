@@ -235,6 +235,8 @@ All **28 scalar `c_ct_*` symbols** in `libcrypto_kernels.so` are compiled with `
 - [docs/THREAT_MODEL.md](docs/THREAT_MODEL.md) — Formal adversary classes (A1–A6) mapped across all 11 categories (`C1`–`C700`)
 - [docs/GLOSSARY.md](docs/GLOSSARY.md) — Concise cryptographic & security engineering glossary
 - [docs/FAQ.md](docs/FAQ.md) — Frequently asked questions for researchers & artifact evaluators
+- [docs/CURRICULUM_TRACKS.md](docs/CURRICULUM_TRACKS.md) — 4 hands-on learning tracks (Applied Crypto 101, PQC Migration, ZK/Web3 Auditing, Hardware/CT)
+- [eval/README.md](eval/README.md) — `Crymeariver-Eval` stratified 33-challenge AI/agent auditing benchmark
 - [REPRODUCIBILITY.md](REPRODUCIBILITY.md) — USENIX/CCS Artifact Evaluation guide, Docker reproduction & Zenodo DOI archival
 - [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) — Responsible research & community standards
 - [CRYPTO_KERNELS.md](CRYPTO_KERNELS.md) — C++20 & CUDA kernel architecture and benchmarks

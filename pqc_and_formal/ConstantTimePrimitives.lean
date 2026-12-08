@@ -99,4 +99,15 @@ theorem ctMin_le_ctMax (a b : Nat) : ctMin a b ≤ ctMax a b := by
   · simp [h]; omega
   · simp [h]; omega
 
+/-- Constant-time zero/nonzero boolean duality. -/
+def ctIsZero (x : Nat) : Bool := x == 0
+def ctIsNonZero (x : Nat) : Bool := x != 0
+
+theorem ctZero_not_nonZero (x : Nat) : ctIsZero x = !ctIsNonZero x := by
+  unfold ctIsZero ctIsNonZero
+  cases x <;> rfl
+
+/-- Additive cancellation invariant used in masking & Montgomery arithmetic. -/
+theorem add_sub_cancel_int (a b : Int) : (a + b) - b = a := by omega
+
 end Crymeariver.CT

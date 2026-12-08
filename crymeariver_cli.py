@@ -235,6 +235,52 @@ def _audit_depth() -> int:
     return 0
 
 
+def _serve_dashboard(port: int = 8765) -> int:
+    """Serve dashboard.html locally on 127.0.0.1 with a live /api/run?script=... runner."""
+    from http.server import BaseHTTPRequestHandler, HTTPServer
+    from urllib.parse import parse_qs, urlparse
+    from challenges.registry import discover_challenges
+
+    allowed = {Path(e.script).name: e for e in discover_challenges(ROOT / "challenges")}
+    dash_path = ROOT / "dashboard.html"
+    if not dash_path.exists():
+        _build_dashboard()
+
+    class Handler(BaseHTTPRequestHandler):
+        def do_GET(self):
+            parsed = urlparse(self.path)
+            if parsed.path in ("/", "/dashboard.html"):
+                body = dash_path.read_bytes()
+                self.send_response(200)
+                self.send_header("Content-Type", "text/html; charset=utf-8")
+                self.end_headers()
+                self.wfile.write(body)
+                return
+            if parsed.path == "/api/run":
+                qs = parse_qs(parsed.query)
+                sc = (qs.get("script") or [""])[0]
+                if sc not in allowed:
+                    self.send_response(404)
+                    self.end_headers()
+                    self.wfile.write(b'{"error":"unknown script"}')
+                    return
+                entry = allowed[sc]
+                cmd = [sys.executable if entry.runner == "python3" else entry.runner, str(ROOT / entry.script)]
+                r = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True, timeout=60, check=False)
+                payload = json.dumps({"script": sc, "returncode": r.returncode, "stdout": r.stdout, "stderr": r.stderr}).encode()
+                self.send_response(200)
+                self.send_header("Content-Type", "application/json")
+                self.end_headers()
+                self.wfile.write(payload)
+                return
+            self.send_response(404)
+            self.end_headers()
+
+    print(f"Serving Crymeariver Workbench on http://127.0.0.1:{port} (Ctrl+C to stop)")
+    HTTPServer(("127.0.0.1", port), Handler).serve_forever()
+    return 0
+
+
 def _export_inventory() -> int:
     from challenges.registry import discover_challenges
     entries = discover_challenges(ROOT / "challenges")
@@ -449,6 +495,8 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("doctor", help="Check Python, C++, SageMath, and CUDA toolchain availability")
     sub.add_parser("bench-kernels", help="Build and run C++20 constant-time + dudect kernels")
     sub.add_parser("build-dashboard", help="Generate interactive static HTML dashboard.html from registry + RESULTS.json")
+    p_serve = sub.add_parser("serve", help="Serve interactive dashboard.html locally on 127.0.0.1 with /api/run")
+    p_serve.add_argument("--port", type=int, default=8765, help="Local HTTP port (default: 8765)")
     sub.add_parser("audit-depth", help="AST-check all Python challenges for docstrings, main(), and assertions")
     sub.add_parser("export-inventory", help="Emit machine-readable JSON inventory of challenges, categories, CT kernels & docs")
     sub.add_parser("verify-all", help="Run all quality gates (check-docs, audit-repo, audit-depth, verify-ct-asm, lean, tests, bench-ct)")
@@ -515,6 +563,9 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.command == "build-dashboard":
         return _build_dashboard()
+
+    if args.command == "serve":
+        return _serve_dashboard(port=args.port)
 
     if args.command == "audit-depth":
         return _audit_depth()
