@@ -8,14 +8,14 @@
 *Developed and maintained by **Stratum Research Group**.*
 
 [![Release](https://img.shields.io/github/v/release/Stratum-Research-Group/crymeariver?color=blue)](https://github.com/Stratum-Research-Group/crymeariver/releases)
-[![Challenges](https://img.shields.io/badge/Challenges-600%20(C1--C600)-brightgreen.svg)](CHALLENGE_WEAKNESSES.md)
+[![Challenges](https://img.shields.io/badge/Challenges-650%20(C1--C650)-brightgreen.svg)](CHALLENGE_WEAKNESSES.md)
 [![CT-ASM Gate](https://img.shields.io/badge/CT--ASM%20Gate-28%20symbols%20(0%20jcc)-blueviolet.svg)](CRYPTO_KERNELS.md)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB.svg)](https://www.python.org/)
 [![C++20](https://img.shields.io/badge/C%2B%2B-20%20%7C%20OpenMP%20%7C%20AVX2-00599C.svg)](CRYPTO_KERNELS.md)
 [![CUDA](https://img.shields.io/badge/CUDA-sm__120-76B900.svg)](https://developer.nvidia.com/cuda-toolkit)
 [![Organization](https://img.shields.io/badge/Owner-Stratum%20Research%20Group-black.svg)](https://github.com/Stratum-Research-Group/crymeariver)
 
-**Crymeariver** (*Cry Me a River*) is an open-source cryptographic research, attack-reproduction, and hardening workbench created by **Nicholas Charles Mynhardt** (**Stratum Research Group**). Spanning **600 reproducible challenges (`C1`–`C600`)**, it pairs real-world classical, lattice, post-quantum, zero-knowledge, FHE, MPC, side-channel, hardware, and protocol-level cryptographic failures with bare-metal **C++20/OpenMP/AVX2** and **CUDA (`sm_120`)** kernels, automated **`objdump` branchless (`0 jcc`) verification**, **`dudect` Welch's *t*-tests**, and verified mitigations.
+**Crymeariver** (*Cry Me a River*) is an open-source cryptographic research, attack-reproduction, and hardening workbench created by **Nicholas Charles Mynhardt** (**Stratum Research Group**). Spanning **650 reproducible challenges (`C1`–`C650`)** — including **30 frontier challenges (`C601`–`C630`)** and **20 multi-stage exploit chains (`C631`–`C650`)** — it pairs real-world classical, lattice, post-quantum, zero-knowledge, FHE, MPC, side-channel, hardware, and protocol-level cryptographic failures with bare-metal **C++20/OpenMP/AVX2** and **CUDA (`sm_120`)** kernels, automated **`objdump` branchless (`0 jcc`) verification**, **`dudect` Welch's *t*-tests**, and verified mitigations.
 
 ---
 
@@ -23,12 +23,13 @@
 
 | Metric | Value | Verification Gate |
 | :--- | :--- | :--- |
-| **Total Challenges** | **600** (`597` Python + `3` SageMath) | `challenges/registry.py` auto-discovery |
+| **Total Challenges** | **650** (`647` Python + `3` SageMath, incl. 20 multi-stage chains) | `challenges/registry.py` auto-discovery |
 | **Milestone Meta-Gates** | **9** (`C100`, `C200`, `C250`, `C300`, `C350`, `C400`, `C500`, `C550`, `C600`) | Serial post-pool integrity & version sync |
 | **Branchless C++20 CT Kernels** | **28** scalar `c_ct_*` symbols (`0 jcc`) + AVX2 SIMD + anti-DSE zeroize | `crymeariver_cli.py verify-ct-asm` |
 | **Statistical Timing Tests** | **4** `dudect` Welch's *t*-test kernels (`pow_mod64`, `memcmp`, `sbox`, `pow_mod896`) | `crypto_kernels.cpp` + `kernels_ctypes.py` |
-| **Full Parallel Fast Sweep** | `OK=618`, `SKIP=3`, `FAIL=0` (`~61s` on 8 cores, `--seed 1337`) | `python3 challenges/run_all.py --fast --json` |
-| **Repo & Docs Hygiene** | `0` secret/PEM leaks, `600/600` challenge IDs documented | `audit-repo` & `check-docs` |
+| **Full Parallel Fast Sweep** | `OK=669`, `SKIP=2`, `FAIL=0` (`~50s` on 8 cores, `--seed 1337`) | `python3 challenges/run_all.py --fast --json` |
+| **Interactive Dashboard** | Static dark-mode explorer + charts ([GitHub Pages](https://stratum-research-group.github.io/crymeariver/)) | `crymeariver_cli.py build-dashboard` |
+| **Repo & Docs Hygiene** | `0` secret/PEM leaks, `650/650` challenge IDs documented | `audit-repo` & `check-docs` |
 
 ---
 
@@ -53,11 +54,11 @@ Crymeariver is built around four strict engineering principles:
 crymeariver/
 ├── assets/                             # Project branding & visual assets
 │   └── crymeariver_logo.jpg
-├── challenges/                         # 600-challenge suite (C1–C600)
+├── challenges/                         # 650-challenge suite (C1–C650)
 │   ├── _common.py                      # Deterministic seeded_rng, welch_t_statistic, interleaved_timing
 │   ├── registry.py                     # Single-source-of-truth auto-discovery & phasing registry
 │   ├── run_all.py                      # Parallel master runner (--jobs, --filter, --category, --junit, --sarif)
-│   └── c1_c2a_verify.py ... c600_sexcentennial_milestone_gate.py
+│   └── c1_c2a_verify.py ... c650_chain_ai_dp_mpc_beacon_manipulation.py
 ├── crymeariver_cli.py                  # Unified CLI (run, list, profile, verify-ct-asm, audit-repo, check-docs, ...)
 ├── crypto_kernels.cpp                  # C++20/OpenMP/AVX2 CT kernels, dudect t-tests & Montgomery CIOS
 ├── kernels_ctypes.py                   # Python ctypes bindings for libcrypto_kernels.so
