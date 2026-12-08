@@ -1,17 +1,26 @@
 #!/usr/bin/env python3
 """
-C691: TPM 2.0 PCR Extend Non-Commutativity & Replay Resistance
-==============================================================
-PCR_Extend(old, new) = SHA256(old || new) is non-commutative, binding exact boot measurement order.
+C691: TPM 2.0 PCR Extend Non-Commutativity & Boot-Order Binding
+===============================================================
+TPM 2.0 `PCR_Extend(old, m) = SHA256(old || m)` is strictly non-commutative,
+ensuring that reordered boot measurements produce distinct PCR digests and
+cannot be replayed out of order.
 """
+import hashlib
+
+
+def pcr_extend(pcr: bytes, measurement: bytes) -> bytes:
+    return hashlib.sha256(pcr + measurement).digest()
 
 
 def main():
-    import hashlib
-    p1 = hashlib.sha256(hashlib.sha256(b'A').digest() + b'B').digest()
-    p2 = hashlib.sha256(hashlib.sha256(b'B').digest() + b'A').digest()
-    assert p1 != p2
-    print("c691_tpm2_pcr_extend_order_sensitivity: TPM 2.0 PCR Extend Non-Commutativity & Replay Resistance verified PASS")
+    p0 = b"\x00" * 32
+    m_boot = hashlib.sha256(b"uefi-bootloader").digest()
+    m_kern = hashlib.sha256(b"linux-kernel-6.12").digest()
+    seq_ab = pcr_extend(pcr_extend(p0, m_boot), m_kern)
+    seq_ba = pcr_extend(pcr_extend(p0, m_kern), m_boot)
+    assert seq_ab != seq_ba
+    print("c691_tpm2_pcr_extend_order_sensitivity: verified TPM 2.0 PCR_Extend non-commutativity (AB != BA) PASS")
     return {"challenge": "C691", "status": "PASS"}
 
 

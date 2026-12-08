@@ -1,15 +1,27 @@
 #!/usr/bin/env python3
 """
-C683: OCSP Soft-Fail Revocation Bypass vs. Must-Staple
-======================================================
-Soft-fail OCSP allows MitM to drop OCSP responses for revoked certs; fix: TLS Must-Staple + short-lived certs.
+C683: OCSP Soft-Fail Revocation Bypass vs. TLS Must-Staple
+==========================================================
+When a client treats a missing/blocked OCSP response as valid (soft-fail), a
+MitM presenting a revoked certificate simply drops OCSP traffic; TLS
+Must-Staple (RFC 7633) hard-fails whenever a valid stapled response is absent.
 """
 
 
+def verify_soft_fail(cert_valid_sig: bool, ocsp_resp: str | None) -> bool:
+    return cert_valid_sig and ocsp_resp != "revoked"
+
+
+def verify_must_staple(cert_valid_sig: bool, ocsp_resp: str | None) -> bool:
+    return cert_valid_sig and ocsp_resp == "good"
+
+
 def main():
-    revoked, stapled = True, False
-    assert (revoked and not stapled) and not (stapled)
-    print("c683_ocsp_stapling_must_staple_soft_fail: OCSP Soft-Fail Revocation Bypass vs. Must-Staple verified PASS")
+    # MitM drops OCSP response for a revoked cert -> ocsp_resp is None
+    assert verify_soft_fail(True, None) is True
+    assert verify_must_staple(True, None) is False
+    assert verify_must_staple(True, "good") is True
+    print("c683_ocsp_stapling_must_staple_soft_fail: dropped OCSP bypassed soft-fail; Must-Staple hard-fails PASS")
     return {"challenge": "C683", "status": "PASS"}
 
 

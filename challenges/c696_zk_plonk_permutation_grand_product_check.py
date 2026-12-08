@@ -1,20 +1,29 @@
 #!/usr/bin/env python3
 """
-C696: PLONK Copy-Constraint Grand-Product Boundary Check
-========================================================
-PLONK permutation grand product Z(X) must satisfy Z(w^0) == 1 and Z(w^n) == 1 to enforce wiring.
+C696: PLONK Copy-Constraint Permutation Grand-Product Soundness
+===============================================================
+PLONK enforces wire copy constraints via a grand product `Z(w^n) == 1` over
+ratio terms `(w_i + beta*i + gamma) / (w_i + beta*sigma(i) + gamma)`. Swapping
+a wire value breaks the grand product (`Z != 1`).
 """
 
 
+def grand_product(wires: list[int], sigma: list[int], beta: int, gamma: int, p: int) -> int:
+    acc = 1
+    for i, w in enumerate(wires):
+        num = (w + beta * i + gamma) % p
+        den = (w + beta * sigma[i] + gamma) % p
+        acc = (acc * num * pow(den, -1, p)) % p
+    return acc
+
+
 def main():
-    p = 101
-    z = 1
-    vals = [3, 7, 11]
-    prod = 1
-    for v in vals:
-        prod = (prod * v * pow(v, -1, p)) % p
-    assert z == 1 and prod == 1
-    print("c696_zk_plonk_permutation_grand_product_check: PLONK Copy-Constraint Grand-Product Boundary Check verified PASS")
+    p, beta, gamma = 10007, 13, 29
+    # Copy constraint: wire 0 == wire 2 (sigma swaps 0 <-> 2)
+    sigma = [2, 1, 0]
+    assert grand_product([42, 99, 42], sigma, beta, gamma, p) == 1
+    assert grand_product([42, 99, 43], sigma, beta, gamma, p) != 1
+    print("c696_zk_plonk_permutation_grand_product_check: valid copy-constraint Z==1; violated wire yields Z!=1 PASS")
     return {"challenge": "C696", "status": "PASS"}
 
 

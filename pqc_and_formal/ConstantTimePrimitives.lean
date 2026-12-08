@@ -89,4 +89,14 @@ theorem fiatShamir_binds_pubIn {α β γ : Type} (vk1 vk2 : α) (p1 p2 : β) (r1
   injection h with _ h2
   injection h2
 
+/-- Constant-time unsigned min/max ordering invariant. -/
+def ctMin (a b : Nat) : Nat := if a < b then a else b
+def ctMax (a b : Nat) : Nat := if a < b then b else a
+
+theorem ctMin_le_ctMax (a b : Nat) : ctMin a b ≤ ctMax a b := by
+  unfold ctMin ctMax
+  by_cases h : a < b
+  · simp [h]; omega
+  · simp [h]; omega
+
 end Crymeariver.CT

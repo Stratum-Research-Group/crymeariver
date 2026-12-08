@@ -1,16 +1,21 @@
 #!/usr/bin/env python3
 """
-C695: Lasso/Jolt Subtable Decomposition Soundness Check
-=======================================================
-Decomposing a 16-bit lookup into two 8-bit subtables must preserve exact recombination `(hi << 8) | lo == x`.
+C695: Lasso / Jolt Subtable Decomposition Soundness Check
+=========================================================
+In Lasso/Jolt, a 16-bit XOR lookup `a ^ b` is decomposed into two 8-bit
+subtable lookups `(hi_a ^ hi_b, lo_a ^ lo_b)` and recombined via
+`(hi << 8) | lo`. Omitting the recombination constraint allows forged outputs.
 """
 
 
 def main():
-    x = 0xBEEF
-    hi, lo = x >> 8, x & 0xFF
-    assert ((hi << 8) | lo) == x
-    print("c695_zk_lasso_jolt_table_decomposition_check: Lasso/Jolt Subtable Decomposition Soundness Check verified PASS")
+    a, b = 0xBEEF, 0xCAFE
+    hi = (a >> 8) ^ (b >> 8)
+    lo = (a & 0xFF) ^ (b & 0xFF)
+    recombined = (hi << 8) | lo
+    assert recombined == (a ^ b)
+    assert ((hi << 8) | (lo ^ 1)) != (a ^ b)
+    print(f"c695_zk_lasso_jolt_table_decomposition_check: 16-bit XOR subtable recombination 0x{recombined:04x} verified PASS")
     return {"challenge": "C695", "status": "PASS"}
 
 

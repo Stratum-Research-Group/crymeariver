@@ -1,15 +1,29 @@
 #!/usr/bin/env python3
 """
-C681: ACME HTTP-01 Multi-Perspective Domain Validation
-======================================================
-Multi-perspective validation prevents single-path BGP hijack from issuing rogue ACME certs.
+C681: ACME HTTP-01 Single-Vantage BGP Hijack vs. Multi-Perspective Validation
+=============================================================================
+A single-vantage ACME CA validating HTTP-01 over a BGP-hijacked route issues a
+rogue certificate; multi-perspective validation (RFC 8555 / Let's Encrypt MPIC)
+requiring quorum agreement across >= 3 independent ASNs rejects the hijack.
 """
 
 
+def validate_single_vantage(vantages: list[bool]) -> bool:
+    return vantages[0]
+
+
+def validate_mpic(vantages: list[bool], quorum: int = 3) -> bool:
+    return sum(1 for v in vantages if v) >= quorum
+
+
 def main():
-    perspectives = [True, False, False]
-    assert not all(perspectives) and any(perspectives)
-    print("c681_acme_http01_domain_validation_hijack: ACME HTTP-01 Multi-Perspective Domain Validation verified PASS")
+    # Attacker hijacks only primary CA vantage (1/4 sees attacker token)
+    hijacked_views = [True, False, False, False]
+    honest_views = [True, True, True, True]
+    assert validate_single_vantage(hijacked_views) is True
+    assert validate_mpic(hijacked_views, quorum=3) is False
+    assert validate_mpic(honest_views, quorum=3) is True
+    print("c681_acme_http01_domain_validation_hijack: 1/4 BGP-hijacked vantage bypassed single-CA check; MPIC quorum=3 rejects PASS")
     return {"challenge": "C681", "status": "PASS"}
 
 
