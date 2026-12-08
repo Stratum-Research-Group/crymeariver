@@ -697,3 +697,13 @@
 | **C658** | `c658_auth_saml_xml_signature_wrapping_xsw.py` | Identity / SAML | SP verifies signed `<Assertion>` by ID but reads first unsigned node | Bind claim extraction to exact verified DOM node |
 | **C659** | `c659_provenance_c2pa_metadata_stripping_rebinding.py` | Provenance | Verifying C2PA manifest sig without recomputing asset hash | Recompute and verify hard-binding SHA-256 asset hash |
 | **C660** | `c660_ct_compiler_cmov_to_jcc_value_barrier.py` | Compiler / CT | `-O3` compiler turns branchless logic into secret `jcc` | Automated `objdump` `0 jcc` CT-ASM gate across all 28 kernels |
+
+## Real-Library Conformance: Project Wycheproof & RFC 5869 (`C661`–`C665`)
+
+| ID | Challenge | Domain | Verified Edge Cases |
+|---|---|---|---|
+| **C661** | `c661_wycheproof_ecdsa_p256_strict_der.py` | Wycheproof / ECC | OpenSSL ECDSA P-256 valid DER, trailing-garbage & `(0,0)` rejection |
+| **C662** | `c662_wycheproof_aes_gcm_edge_cases.py` | Wycheproof / AEAD | OpenSSL AES-256-GCM empty-PT AAD, 1-bit tag flip, AAD mismatch, 0-byte IV |
+| **C663** | `c663_wycheproof_x25519_low_order_points.py` | Wycheproof / ECC | OpenSSL X25519 RFC 7748 low-order point rejection |
+| **C664** | `c664_rfc5869_hkdf_sha256_test_vector.py` | RFC 5869 / KDF | OpenSSL HKDF-SHA256 byte-for-byte Appendix A.1 conformance |
+| **C665** | `c665_wycheproof_chacha20_poly1305_rfc8439.py` | Wycheproof / AEAD | OpenSSL ChaCha20-Poly1305 RFC 8439 §2.8.2 tag + tamper rejection |

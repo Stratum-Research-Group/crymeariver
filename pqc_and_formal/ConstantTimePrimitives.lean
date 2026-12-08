@@ -69,4 +69,24 @@ theorem shamirReconstruct2_correct (s a : Int) :
   unfold shamirReconstruct2
   omega
 
+/-- NTT Cooley-Tukey butterfly pair `(a + t, a - t)` is algebraically invertible
+    (up to factor 2, which is invertible modulo odd prime q = 3329). -/
+def nttButterfly (a t : Int) : Int × Int := (a + t, a - t)
+
+theorem nttButterfly_sum (a t : Int) :
+    (nttButterfly a t).1 + (nttButterfly a t).2 = 2 * a := by
+  unfold nttButterfly
+  omega
+
+theorem nttButterfly_diff (a t : Int) :
+    (nttButterfly a t).1 - (nttButterfly a t).2 = 2 * t := by
+  unfold nttButterfly
+  omega
+
+/-- Fiat-Shamir transcript tuple `(vk, pubIn, commitR)` uniquely binds `pubIn`. -/
+theorem fiatShamir_binds_pubIn {α β γ : Type} (vk1 vk2 : α) (p1 p2 : β) (r1 r2 : γ)
+    (h : (vk1, p1, r1) = (vk2, p2, r2)) : p1 = p2 := by
+  injection h with _ h2
+  injection h2
+
 end Crymeariver.CT
