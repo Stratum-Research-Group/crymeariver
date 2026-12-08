@@ -17,7 +17,7 @@ def main():
     A, B = pow(G, 11, P), pow(G, 13, P)
     r = 7
     A2, B2 = pow(A, r, P), pow(B, pow(r, -1, Q), P)
-    assert A2 != A and (11 * 13) % Q == ((11 * r) * (13 * pow(r, -1, Q))) % Q
+    assert A2 != A and B2 != B and (11 * 13) % Q == ((11 * r) * (13 * pow(r, -1, Q))) % Q
     print("c568_groth16_malleability_r_s_rescaling: verified rare/extreme attack vector and mitigation PASS")
     return {"challenge": "C568", "status": "PASS"}
 

@@ -47,7 +47,6 @@ def build_diamond(depth: int) -> tuple[dict[int, list[bytes]], int]:
     cur_layer = leaves[:]
     for level in range(depth):
         next_layer = []
-        next_paths: dict[int, list[bytes]] = {}
         for i in range(0, len(cur_layer), 2):
             s1, s2 = cur_layer[i], cur_layer[i + 1]
             # Birthday collide s1 and s2

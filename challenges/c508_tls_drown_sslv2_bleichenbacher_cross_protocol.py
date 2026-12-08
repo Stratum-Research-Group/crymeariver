@@ -11,7 +11,6 @@ Vulnerable behavior:
 Fix:
   Disable SSLv2 completely and enforce strict per-protocol key isolation.
 """
-import math
 import sys
 from pathlib import Path
 

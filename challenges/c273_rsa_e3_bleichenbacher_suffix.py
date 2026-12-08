@@ -11,7 +11,6 @@ when a verifier fails to check that the ASN.1 DigestInfo is right-aligned:
 - Control: Strict right-aligned PKCS#1 v1.5 verifier rejects `100%` (`0/10`).
 """
 import hashlib
-import math
 import sys
 from pathlib import Path
 

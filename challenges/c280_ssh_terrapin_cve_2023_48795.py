@@ -30,12 +30,9 @@ def simulate_handshake(strict_kex: bool, inject_ignore: bool, drop_ext_info: boo
     if strict_kex and "SSH_MSG_IGNORE" in c2s_pre:
         return False, False  # Strict KEX aborts immediately on pre-NEWKEYS ignore!
 
-    # Server receives c2s_pre + NEWKEYS
-    srv_rx_seq = len(c2s_pre) + 1
     # Client expects server's post-NEWKEYS sequence number to match
     cli_rx_seq = 3  # KEXINIT, KEXDH_REPLY, NEWKEYS
     if strict_kex:
-        srv_rx_seq = 0
         cli_rx_seq = 0
 
     # Server sends EXT_INFO (seq = cli_rx_seq) then SERVICE_ACCEPT (seq = cli_rx_seq + 1)

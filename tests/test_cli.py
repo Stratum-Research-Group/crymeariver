@@ -2,7 +2,6 @@
 """
 Unit/smoke tests for crymeariver_cli.py subcommands.
 """
-import os
 import subprocess
 import sys
 from pathlib import Path

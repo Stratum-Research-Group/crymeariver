@@ -12,7 +12,6 @@ Fix:
   Always apply randomized RSA-OAEP padding so related plaintexts produce
   unrelated ciphertexts.
 """
-import math
 import sys
 from pathlib import Path
 
@@ -70,7 +69,7 @@ def main():
     m1_rec = (-g[0]) % N
     assert m1_rec == m1
 
-    print(f"c499_rsa_coppersmith_franklin_reiter_affine_gcd: polynomial GCD over Z_N[x] recovered exact m1 without factoring N PASS")
+    print("c499_rsa_coppersmith_franklin_reiter_affine_gcd: polynomial GCD over Z_N[x] recovered exact m1 without factoring N PASS")
     return {"recovered": True}
 
 

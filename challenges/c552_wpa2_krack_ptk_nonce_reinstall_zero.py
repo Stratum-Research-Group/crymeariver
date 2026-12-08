@@ -15,9 +15,10 @@ if str(ROOT) not in sys.path:
 def main():
     installed_ptk = b"ptk-session-key"
     pn = 42
-    # KRACK replays msg3 -> vulnerable resets pn=0; fix ignores reinstall
+    # KRACK replays msg3 -> vulnerable resets pn=0; fix ignores identical PTK reinstall
+    replayed_ptk = b"ptk-session-key"
     pn_vuln = 0
-    pn_fix = pn
+    pn_fix = pn if replayed_ptk == installed_ptk else 0
     assert pn_vuln == 0 and pn_fix == 42
     print("c552_wpa2_krack_ptk_nonce_reinstall_zero: verified rare/extreme attack vector and mitigation PASS")
     return {"challenge": "C552", "status": "PASS"}

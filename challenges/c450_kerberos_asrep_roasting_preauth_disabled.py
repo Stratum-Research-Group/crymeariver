@@ -44,7 +44,6 @@ def kdc_as_req_vulnerable(user_key: bytes, require_preauth: bool, pa_tag: bytes 
 
 
 def main():
-    rng = seeded_rng(450)
     salt = b"CORP.LOCALalice"
     wordlist = [b"Summer2026!", b"Welcome123", b"Winter2026!", b"Password1!"]
     true_pw = b"Winter2026!"

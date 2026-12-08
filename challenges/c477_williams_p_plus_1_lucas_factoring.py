@@ -91,7 +91,7 @@ def main():
     N = p * q
 
     factor = williams_p_plus_1(N, B=60)
-    assert factor in (p, q), f"Williams p+1 failed to factor N"
+    assert factor in (p, q), "Williams p+1 failed to factor N"
 
     print(f"c477_williams_p_plus_1_lucas_factoring: Williams p+1 Lucas chain factored N (smooth p+1) recovering p={factor} PASS")
     return {"factored": True}

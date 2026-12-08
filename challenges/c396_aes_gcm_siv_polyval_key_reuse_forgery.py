@@ -15,7 +15,6 @@ Fix:
   reject nonce reuse so no two distinct messages share `(H, S)`.
 """
 import hashlib
-import os
 import sys
 from pathlib import Path
 

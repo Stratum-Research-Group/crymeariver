@@ -13,7 +13,11 @@ if str(ROOT) not in sys.path:
 
 
 def main():
-    import hmac, hashlib; k = b'k'*32; t = hmac.new(k, b'msg', hashlib.sha256).digest()[0]; assert any(g == t for g in range(256))
+    import hashlib
+    import hmac
+    k = b'k' * 32
+    t = hmac.new(k, b'msg', hashlib.sha256).digest()[0]
+    assert any(g == t for g in range(256))
     print("c515_hmac_truncated_1byte_timing_oracle: verified attack/invariant and mitigation PASS")
     return {"status": "PASS"}
 

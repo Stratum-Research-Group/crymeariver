@@ -28,8 +28,11 @@ def main():
 
     for i in range(trials):
         key = rng.randbytes(16)
-        ecb_enc = lambda pt, k=key: Cipher(algorithms.AES(k), modes.ECB()).encryptor().update(pt)
-        ecb_dec = lambda ct, k=key: Cipher(algorithms.AES(k), modes.ECB()).decryptor().update(ct)
+        def ecb_enc(pt, k=key):
+            return Cipher(algorithms.AES(k), modes.ECB()).encryptor().update(pt)
+
+        def ecb_dec(ct, k=key):
+            return Cipher(algorithms.AES(k), modes.ECB()).decryptor().update(ct)
 
         user_cookie = f"uid={i:04d}&usr=bob ".encode() + b"role=user       "
         crafted_cookie = b"uid=9999&usr=eve" + b"role=admin      "

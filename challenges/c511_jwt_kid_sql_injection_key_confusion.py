@@ -13,7 +13,11 @@ if str(ROOT) not in sys.path:
 
 
 def main():
-    import hmac, hashlib; forged = hmac.new(b'', b'admin', hashlib.sha256).digest(); allow = {'k1': b'secret'}; assert '../../dev/null' not in allow and len(forged) == 32
+    import hashlib
+    import hmac
+    forged = hmac.new(b'', b'admin', hashlib.sha256).digest()
+    allow = {'k1': b'secret'}
+    assert '../../dev/null' not in allow and len(forged) == 32
     print("c511_jwt_kid_sql_injection_key_confusion: verified attack/invariant and mitigation PASS")
     return {"status": "PASS"}
 

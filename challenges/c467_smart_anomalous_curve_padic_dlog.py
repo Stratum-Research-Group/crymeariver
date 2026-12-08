@@ -188,7 +188,8 @@ def main():
     assert d_rec == d_true, f"Expected d={d_true}, got {d_rec}"
 
     # Fix: domain parameter validator rejects anomalous curve (#E == p)
-    is_safe_curve = lambda order, field_p: order != field_p
+    def is_safe_curve(order, field_p):
+        return order != field_p
     assert not is_safe_curve(p, p)
     assert is_safe_curve(p - 1, p)
 

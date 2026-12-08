@@ -13,7 +13,8 @@ if str(ROOT) not in sys.path:
 
 
 def main():
-    import hashlib, hmac
+    import hashlib
+    import hmac
     secret = b"dtls-cookie-secret-32b-000000000"
     ip = b"198.51.100.7"
     cookie = hmac.new(secret, ip, hashlib.sha256).digest()[:16]

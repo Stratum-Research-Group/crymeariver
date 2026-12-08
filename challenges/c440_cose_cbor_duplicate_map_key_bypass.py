@@ -13,8 +13,6 @@ Fix:
   Enforce strict canonical CBOR (RFC 8949 Section 4.2) decoding that
   rejects any map containing duplicate keys before signature verification.
 """
-import hashlib
-import hmac
 import sys
 from pathlib import Path
 
@@ -46,8 +44,6 @@ def parse_strict_rfc8949(pairs: list[tuple[str, str]]) -> dict[str, str]:
 
 
 def main():
-    rng = seeded_rng(440)
-    key = rng.randbytes(32)
     # Attacker crafts duplicate "kid" key in COSE header map
     smuggled_pairs = [("alg", "ES256"), ("kid", "user-123"), ("kid", "admin-root")]
 

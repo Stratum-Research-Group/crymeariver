@@ -26,7 +26,7 @@ def berlekamp_massey(bits: list[int]) -> list[int]:
     n = len(bits)
     C = [1] + [0] * n
     B = [1] + [0] * n
-    L, m, b = 0, 1, 1
+    L, m = 0, 1
     for i in range(n):
         d = bits[i]
         for j in range(1, L + 1):

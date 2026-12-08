@@ -65,7 +65,8 @@ def main():
     for i in range(trials):
         key = rng.randbytes(16)
         c1 = rng.randbytes(16)
-        oracle = lambda iv, ct, k=key: pkcs7_valid(cbc_decrypt_block(k, iv, ct))
+        def oracle(iv, ct, k=key):
+            return pkcs7_valid(cbc_decrypt_block(k, iv, ct))
 
         # CBC-R: recover I_1 = D_K(C_1) and craft IV = I_1 ^ P_target
         inter = recover_intermediate(oracle, c1)

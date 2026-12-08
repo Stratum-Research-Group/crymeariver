@@ -33,7 +33,6 @@ def main():
         sec1 = b"SECTOR-1-DATA---" * 2
 
         # AES-XTS with same tweak (e.g., snapshot rollback / block swap): silently decrypts!
-        c0 = Cipher(algorithms.AES(xts_key), modes.XTS(tweak)).encryptor().update(sec0)
         c1 = Cipher(algorithms.AES(xts_key), modes.XTS(tweak)).encryptor().update(sec1)
         dec_swapped = Cipher(algorithms.AES(xts_key), modes.XTS(tweak)).decryptor().update(c1)
         if dec_swapped == sec1 and dec_swapped != sec0:
@@ -41,7 +40,7 @@ def main():
 
         # Control: AES-GCM bound to sector_id AAD rejects sector 1 swapped into sector 0
         gcm = AESGCM(xts_key[:16])
-        n0, n1 = rng.randbytes(12), rng.randbytes(12)
+        n1 = rng.randbytes(12)
         gc1 = gcm.encrypt(n1, sec1, b"sector=1")
         try:
             gcm.decrypt(n1, gc1, b"sector=0")

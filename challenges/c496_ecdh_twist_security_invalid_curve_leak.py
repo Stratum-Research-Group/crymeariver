@@ -46,7 +46,8 @@ def main():
     # Fix: check Legendre symbol (rhs^{(p-1)/2} == 1) to reject off-curve twist x-coords
     p = 1009
     off_curve_x = next(x for x in range(1, p) if pow((x * x * x + x + 1) % p, (p - 1) // 2, p) == p - 1)
-    is_on_curve = lambda x: pow((x * x * x + x + 1) % p, (p - 1) // 2, p) == 1
+    def is_on_curve(x):
+        return pow((x * x * x + x + 1) % p, (p - 1) // 2, p) == 1
     assert not is_on_curve(off_curve_x)
 
     print(f"c496_ecdh_twist_security_invalid_curve_leak: quadratic-twist CRT recovered d={d_recovered} from {len(twist_primes)} twist subgroups, on-curve check rejects PASS")

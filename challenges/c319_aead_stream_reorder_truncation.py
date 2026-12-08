@@ -42,7 +42,6 @@ def main():
         # Control: STREAM AAD binds (chunk_index, is_final)
         aad0 = (0).to_bytes(4, "big") + b"\x00"
         aad1 = (1).to_bytes(4, "big") + b"\x01"
-        sc0 = gcm.encrypt(n0, p0, aad0)
         sc1 = gcm.encrypt(n1, p1, aad1)
         try:
             # Receiver expects chunk 0 first (aad0), attacker feeds sc1

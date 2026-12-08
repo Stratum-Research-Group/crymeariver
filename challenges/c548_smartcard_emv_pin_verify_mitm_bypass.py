@@ -13,7 +13,8 @@ if str(ROOT) not in sys.path:
 
 
 def main():
-    import hashlib, hmac
+    import hashlib
+    import hmac
     k = b"emv-arqc-key-16b"
     arqc_pin = hmac.new(k, b"CVM=PIN_OK|AMT=100", hashlib.sha256).digest()
     arqc_nocvm = hmac.new(k, b"CVM=NO_CVM|AMT=100", hashlib.sha256).digest()
