@@ -617,3 +617,23 @@
 - **C598 (`c598_spectre_v1_bounds_check_bypass_mask.py`)**: Spectre-v1 Speculative Bounds-Check Bypass vs. Constant-Time Index Masking.
 - **C599 (`c599_quantum_shor_period_finding_modular_order.py`)**: Shor's Algorithm Exact Modular Order Finding (`a^r == 1 mod N`) & Factoring.
 - **C600 (`c600_sexcentennial_milestone_gate.py`)**: Sexcentennial Milestone Integrity & Coverage Gate (C1-C600).
+
+## Frontier Wave: Advanced ZK, PQC/Quantum & Cryptographic Engineering (`C601`–`C615`)
+
+| ID | Challenge | Domain | Root Cause | Remediation |
+|---|---|---|---|---|
+| **C601** | `c601_zk_r1cs_underconstrained_num2bits_alias.py` | Advanced ZK | `Num2Bits` missing `< p` range check allows `x + p` field-wrap aliasing | Use canonical `Num2Bits_strict` (`< p` comparator) |
+| **C602** | `c602_zk_fri_low_degree_proximity_gap_forgery.py` | Advanced ZK | Fixed/predictable FRI folding challenge `alpha` lets high-deg poly cancel | Derive `alpha` via Fiat-Shamir over committed Merkle root |
+| **C603** | `c603_zk_stark_air_missing_boundary_constraint.py` | Advanced ZK | STARK AIR omits final boundary constraint, accepting forged public output | Enforce initial, transition, and final boundary constraints |
+| **C604** | `c604_zk_logup_multiplicity_overflow_soundness.py` | Advanced ZK | LogUp multiplicity wrap-around mod `p` cancels bogus witness entries | Enforce `witness_len < p` and range-check `0 <= m_j <= witness_len` |
+| **C605** | `c605_zk_recursive_snark_frozen_heart_fiat_shamir.py` | Advanced ZK | Recursive SNARK Fiat-Shamir omits `pub_in`, allowing statement replay | Absorb `VK || pub_in || R` into Fiat-Shamir transcript |
+| **C606** | `c606_pqc_uov_kipnis_shamir_oil_subspace_attack.py` | PQC / Algebraic | Balanced OV (`v = o`) leaves oil subspace invariant under `P1^-1 * P2` | Use unbalanced UOV (`v >= 2*o`) |
+| **C607** | `c607_pqc_ntru_overstretched_subfield_norm_leak.py` | PQC / Algebraic | Overstretched NTRU modulus `q >> N^2` leaks short vector via subfield norm | Keep NTRU modulus tight (`q ~ O(N)`) |
+| **C608** | `c608_pqc_rlwe_non_spherical_error_bias_distinguisher.py` | PQC / Algebraic | Non-zero-mean LWE error distribution creates trivial distinguisher | Sample noise from zero-mean Centered Binomial Distribution (CBD) |
+| **C609** | `c609_quantum_simon_even_mansour_period_recovery.py` | Quantum | 1-round Even-Mansour has hidden XOR period `k1` recoverable in `O(n)` Simon queries | Use multi-round Q2-secure constructions / larger block sizes |
+| **C610** | `c610_pqc_qrom_fiat_shamir_rewinding_trapdoor.py` | PQC / Quantum | Non-collapsing / truncated commitment breaks QROM Fiat-Shamir binding | Use full-width collapsing hash commitments (SHA-256) |
+| **C611** | `c611_asn1_ber_vs_der_signature_malleability.py` | Crypto Eng | Lax BER parser accepts redundant leading `0x00` in ECDSA signatures | Enforce strict canonical DER (BIP-66) |
+| **C612** | `c612_x509_name_constraints_san_cn_bypass.py` | Crypto Eng | Checking Name Constraints only against `CN` misses rogue `SAN` dNSNames | Validate every `SAN` dNSName per RFC 5280 §4.2.1.10 |
+| **C613** | `c613_openpgp_efail_cfb_malleability_gadget.py` | Crypto Eng | Unauthenticated OpenPGP CFB allows known-plaintext XOR gadget injection | Mandate AEAD or strict MDC verification |
+| **C614** | `c614_dual_ec_drbg_backdoor_state_recovery.py` | Crypto Eng | Kleptographic `P = e * Q` trapdoor recovers next Dual_EC_DRBG state from `r0` | Use NIST SP 800-90A `CTR_DRBG` or `Hash_DRBG` |
+| **C615** | `c615_pkcs11_hsm_wrap_key_attribute_oracle.py` | Crypto Eng | `CKA_EXTRACTABLE=True` + untrusted `CKA_WRAP` key leaks `CKA_SENSITIVE` key | Set `CKA_EXTRACTABLE=False` or `CKA_WRAP_WITH_TRUSTED=True` |
