@@ -197,6 +197,132 @@ def _check_docs() -> int:
     return 0
 
 
+def _build_dashboard() -> int:
+    import html as _html
+    from challenges.registry import discover_challenges
+
+    entries = discover_challenges(ROOT / "challenges")
+    results_path = ROOT / "RESULTS.json"
+    results_map: dict[str, dict] = {}
+    generated_at = "unknown"
+    if results_path.exists():
+        data = json.loads(results_path.read_text(encoding="utf-8"))
+        if isinstance(data, dict):
+            generated_at = data.get("generated_at", "unknown")
+            items = data.get("results", [])
+        else:
+            from datetime import datetime, timezone
+            mtime = results_path.stat().st_mtime
+            generated_at = datetime.fromtimestamp(mtime, tz=timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+            items = data
+        for r in items:
+            key = Path(r.get("script", "")).name
+            results_map[key] = r
+
+    rows = []
+    categories: dict[str, int] = {}
+    counts = {"OK": 0, "SKIP": 0, "FAIL": 0, "N/A": 0}
+    total_time = 0.0
+    for e in entries:
+        categories[e.category] = categories.get(e.category, 0) + 1
+        r = results_map.get(e.script)
+        status = r.get("status", "N/A") if r else "N/A"
+        elapsed = float(r.get("elapsed_s", 0.0)) if r else 0.0
+        counts[status] = counts.get(status, 0) + 1
+        total_time += elapsed
+        rows.append({
+            "id": e.id,
+            "category": e.category,
+            "script": e.script,
+            "status": status,
+            "elapsed": round(elapsed, 3),
+        })
+
+    rows_json = json.dumps(rows)
+    cat_options = "".join(
+        f'<option value="{_html.escape(c)}">{_html.escape(c)} ({n})</option>'
+        for c, n in sorted(categories.items())
+    )
+    doc = f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Crymeariver v10.0.0 — Challenge Dashboard</title>
+<style>
+  :root {{ --bg:#0d1117; --card:#161b22; --border:#30363d; --text:#e6edf3; --muted:#8b949e; --ok:#3fb950; --skip:#d29922; --fail:#f85149; --accent:#58a6ff; }}
+  * {{ box-sizing:border-box; }}
+  body {{ margin:0; font-family:system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--text); padding:24px; }}
+  h1 {{ margin:0 0 6px; font-size:1.6rem; }}
+  .sub {{ color:var(--muted); margin:0 0 20px; font-size:0.9rem; }}
+  .stats {{ display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:12px; margin-bottom:20px; }}
+  .card {{ background:var(--card); border:1px solid var(--border); border-radius:8px; padding:14px; }}
+  .card .k {{ color:var(--muted); font-size:0.78rem; text-transform:uppercase; letter-spacing:0.04em; }}
+  .card .v {{ font-size:1.5rem; font-weight:700; margin-top:4px; }}
+  .ok {{ color:var(--ok); }} .skip {{ color:var(--skip); }} .fail {{ color:var(--fail); }}
+  .controls {{ display:flex; flex-wrap:wrap; gap:10px; margin-bottom:16px; }}
+  input, select {{ background:var(--card); color:var(--text); border:1px solid var(--border); border-radius:6px; padding:8px 12px; font-size:0.9rem; }}
+  input {{ flex:1; min-width:220px; }}
+  table {{ width:100%; border-collapse:collapse; background:var(--card); border:1px solid var(--border); border-radius:8px; overflow:hidden; font-size:0.88rem; }}
+  th, td {{ text-align:left; padding:9px 12px; border-bottom:1px solid var(--border); }}
+  th {{ background:#1c2128; color:var(--muted); font-weight:600; cursor:pointer; user-select:none; }}
+  tr:hover td {{ background:#1f242d; }}
+  .badge {{ display:inline-block; padding:2px 8px; border-radius:999px; font-size:0.75rem; font-weight:600; }}
+  .b-OK {{ background:rgba(63,185,80,0.15); color:var(--ok); }}
+  .b-SKIP {{ background:rgba(210,153,34,0.15); color:var(--skip); }}
+  .b-FAIL {{ background:rgba(248,81,73,0.15); color:var(--fail); }}
+  .b-NA {{ background:rgba(139,148,158,0.15); color:var(--muted); }}
+  a {{ color:var(--accent); text-decoration:none; }} a:hover {{ text-decoration:underline; }}
+</style>
+</head>
+<body>
+  <h1>Crymeariver Cryptographic Workbench</h1>
+  <p class="sub">Interactive challenge explorer &bull; {len(entries)} registered challenges &bull; Last run: {_html.escape(str(generated_at))}</p>
+  <div class="stats">
+    <div class="card"><div class="k">Total</div><div class="v">{len(entries)}</div></div>
+    <div class="card"><div class="k">Passed (OK)</div><div class="v ok">{counts.get('OK', 0)}</div></div>
+    <div class="card"><div class="k">Skipped</div><div class="v skip">{counts.get('SKIP', 0)}</div></div>
+    <div class="card"><div class="k">Failed</div><div class="v fail">{counts.get('FAIL', 0)}</div></div>
+    <div class="card"><div class="k">Categories</div><div class="v">{len(categories)}</div></div>
+    <div class="card"><div class="k">Sum Runtime</div><div class="v">{total_time:.1f}s</div></div>
+  </div>
+  <div class="controls">
+    <input id="q" type="search" placeholder="Search by ID (e.g. C590), script name, or category...">
+    <select id="cat"><option value="">All Categories ({len(categories)})</option>{cat_options}</select>
+    <select id="st"><option value="">All Statuses</option><option value="OK">OK</option><option value="SKIP">SKIP</option><option value="FAIL">FAIL</option></select>
+  </div>
+  <table>
+    <thead><tr><th data-k="id">ID</th><th data-k="category">Category</th><th data-k="script">Script</th><th data-k="status">Status</th><th data-k="elapsed">Time (s)</th></tr></thead>
+    <tbody id="tb"></tbody>
+  </table>
+<script>
+const DATA = {rows_json};
+let sortKey = null, sortAsc = true;
+const q = document.getElementById('q'), cat = document.getElementById('cat'), st = document.getElementById('st'), tb = document.getElementById('tb');
+function render() {{
+  const term = q.value.trim().toLowerCase(), c = cat.value, s = st.value;
+  let list = DATA.filter(r => (!c || r.category === c) && (!s || r.status === s) && (!term || r.id.toLowerCase().includes(term) || r.script.toLowerCase().includes(term) || r.category.toLowerCase().includes(term)));
+  if (sortKey) list.sort((a,b) => (a[sortKey] > b[sortKey] ? 1 : -1) * (sortAsc ? 1 : -1));
+  tb.innerHTML = list.map(r => `<tr><td><strong>${{r.id}}</strong></td><td>${{r.category}}</td><td><a href="challenges/${{r.script}}">${{r.script}}</a></td><td><span class="badge b-${{r.status.replace('/','')}}">${{r.status}}</span></td><td>${{r.elapsed.toFixed(3)}}</td></tr>`).join('');
+}}
+document.querySelectorAll('th').forEach(th => th.addEventListener('click', () => {{
+  const k = th.dataset.k;
+  sortAsc = sortKey === k ? !sortAsc : true;
+  sortKey = k;
+  render();
+}}));
+[q, cat, st].forEach(el => el.addEventListener('input', render));
+render();
+</script>
+</body>
+</html>
+"""
+    out = ROOT / "dashboard.html"
+    out.write_text(doc, encoding="utf-8")
+    print(f"[OK] wrote {out.name} ({len(entries)} challenges, {len(categories)} categories)")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         prog="crymeariver",
@@ -225,6 +351,7 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("verify-ct-asm", help="Verify scalar c_ct_* symbols in libcrypto_kernels.so are branchless (0 jcc)")
     sub.add_parser("doctor", help="Check Python, C++, SageMath, and CUDA toolchain availability")
     sub.add_parser("bench-kernels", help="Build and run C++20 constant-time + dudect kernels")
+    sub.add_parser("build-dashboard", help="Generate interactive static HTML dashboard.html from registry + RESULTS.json")
 
     args = parser.parse_args(argv)
 
@@ -273,6 +400,9 @@ def main(argv: list[str] | None = None) -> int:
         subprocess.run(["./crypto_kernels"], cwd=ROOT, check=True)
         subprocess.run([sys.executable, "kernels_ctypes.py"], cwd=ROOT, check=True)
         return 0
+
+    if args.command == "build-dashboard":
+        return _build_dashboard()
 
     return 0
 

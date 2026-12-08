@@ -74,6 +74,7 @@ crymeariver/
 ├── CHALLENGE_WEAKNESSES.md             # Full 600-challenge catalog, remediations & Lean 4 links
 ├── CRYPTO_KERNELS.md                   # C++20 & CUDA kernel architecture and benchmarks
 ├── RESULTS.md / RESULTS.json           # Verbatim generated challenge suite results
+├── dashboard.html                      # Interactive dark-mode 600-challenge explorer (via build-dashboard)
 ├── CHANGELOG.md / CITATION.cff / SECURITY.md
 └── README.md
 ```
@@ -118,6 +119,7 @@ python3 crymeariver_cli.py check-docs      # Verify all 600 challenge IDs are do
 python3 crymeariver_cli.py list            # List challenges & category counts
 python3 crymeariver_cli.py profile         # Profile slowest challenges from RESULTS.json
 python3 crymeariver_cli.py bench-kernels   # Benchmark C++20 CT & SIMD kernels
+python3 crymeariver_cli.py build-dashboard # Generate interactive dark-mode dashboard.html
 
 # Sanitizers (ASan + UBSan) & static checks
 make test-sanitizers
