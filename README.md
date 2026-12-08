@@ -7,6 +7,8 @@
 **Reproducible Cryptographic Weaknesses, Constant-Time C++20/CUDA Kernels & Hardening Workbench**  
 *Developed and maintained by **Stratum Research Group**.*
 
+[![CI](https://github.com/Stratum-Research-Group/crymeariver/actions/workflows/ci.yml/badge.svg)](https://github.com/Stratum-Research-Group/crymeariver/actions/workflows/ci.yml)
+[![Pages](https://github.com/Stratum-Research-Group/crymeariver/actions/workflows/pages.yml/badge.svg)](https://stratum-research-group.github.io/crymeariver/)
 [![Release](https://img.shields.io/github/v/release/Stratum-Research-Group/crymeariver?color=blue)](https://github.com/Stratum-Research-Group/crymeariver/releases)
 [![Challenges](https://img.shields.io/badge/Challenges-700%20(C1--C700)-brightgreen.svg)](CHALLENGE_WEAKNESSES.md)
 [![CT-ASM Gate](https://img.shields.io/badge/CT--ASM%20Gate-28%20symbols%20(0%20jcc)-blueviolet.svg)](CRYPTO_KERNELS.md)

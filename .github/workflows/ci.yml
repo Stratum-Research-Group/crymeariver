@@ -26,9 +26,11 @@ jobs:
           ruff check .
           python3 crymeariver_cli.py audit-repo
           python3 crymeariver_cli.py check-docs
+          python3 crymeariver_cli.py audit-depth
       - name: Build and run C++20 kernels, CT asm gate, sanitizers & unit tests
         run: |
           make clean && make test && make verify-ct-asm && make test-sanitizers && make check-results
+          python3 tests/test_differential.py
           python3 challenges/run_all.py --fast --json --summary --jobs 4 --seed 1337
           python3 crymeariver_cli.py profile --top 10
       - name: Run P-384 HNP tests
