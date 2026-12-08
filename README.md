@@ -8,7 +8,7 @@
 *Developed and maintained by **Stratum Research Group**.*
 
 [![Release](https://img.shields.io/github/v/release/Stratum-Research-Group/crymeariver?color=blue)](https://github.com/Stratum-Research-Group/crymeariver/releases)
-[![Challenges](https://img.shields.io/badge/Challenges-650%20(C1--C650)-brightgreen.svg)](CHALLENGE_WEAKNESSES.md)
+[![Challenges](https://img.shields.io/badge/Challenges-700%20(C1--C700)-brightgreen.svg)](CHALLENGE_WEAKNESSES.md)
 [![CT-ASM Gate](https://img.shields.io/badge/CT--ASM%20Gate-28%20symbols%20(0%20jcc)-blueviolet.svg)](CRYPTO_KERNELS.md)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB.svg)](https://www.python.org/)
 [![C++20](https://img.shields.io/badge/C%2B%2B-20%20%7C%20OpenMP%20%7C%20AVX2-00599C.svg)](CRYPTO_KERNELS.md)
@@ -19,12 +19,12 @@
 
 ---
 
-## At a Glance (`v11.0.0`)
+## At a Glance (`v12.0.0`)
 
 | Metric | Value | Verification Gate |
 | :--- | :--- | :--- |
-| **Total Challenges** | **650** (`647` Python + `3` SageMath, incl. 20 multi-stage chains) | `challenges/registry.py` auto-discovery |
-| **Milestone Meta-Gates** | **9** (`C100`, `C200`, `C250`, `C300`, `C350`, `C400`, `C500`, `C550`, `C600`) | Serial post-pool integrity & version sync |
+| **Total Challenges** | **700** (`697` Python + `3` SageMath, `11` categories, `20` multi-stage chains) | `challenges/registry.py` auto-discovery |
+| **Milestone Meta-Gates** | **10** (`C100`, `C200`, `C250`, `C300`, `C350`, `C400`, `C500`, `C550`, `C600`, `C700`) | Serial post-pool integrity & version sync |
 | **Branchless C++20 CT Kernels** | **28** scalar `c_ct_*` symbols (`0 jcc`) + AVX2 SIMD + anti-DSE zeroize | `crymeariver_cli.py verify-ct-asm` |
 | **Statistical Timing Tests** | **4** `dudect` Welch's *t*-test kernels (`pow_mod64`, `memcmp`, `sbox`, `pow_mod896`) | `crypto_kernels.cpp` + `kernels_ctypes.py` |
 | **Full Parallel Fast Sweep** | `OK=669`, `SKIP=2`, `FAIL=0` (`~50s` on 8 cores, `--seed 1337`) | `python3 challenges/run_all.py --fast --json` |

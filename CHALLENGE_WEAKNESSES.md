@@ -707,3 +707,25 @@
 | **C663** | `c663_wycheproof_x25519_low_order_points.py` | Wycheproof / ECC | OpenSSL X25519 RFC 7748 low-order point rejection |
 | **C664** | `c664_rfc5869_hkdf_sha256_test_vector.py` | RFC 5869 / KDF | OpenSSL HKDF-SHA256 byte-for-byte Appendix A.1 conformance |
 | **C665** | `c665_wycheproof_chacha20_poly1305_rfc8439.py` | Wycheproof / AEAD | OpenSSL ChaCha20-Poly1305 RFC 8439 §2.8.2 tag + tamper rejection |
+
+## Septingentennial Conformance & Protocol Wave (`C666`–`C700`)
+
+| ID | Challenge | Domain | Verified Standard / Invariant |
+|---|---|---|---|
+| **C666** | `c666_wycheproof_ed25519_rfc8032_conformance.py` | Wycheproof / ECC | OpenSSL Ed25519 RFC 8032 §7.1 vector + tamper rejection |
+| **C667** | `c667_wycheproof_rsa_pss_sha256_conformance.py` | Wycheproof / RSA | OpenSSL RSA-2048 PSS-SHA256 verification + tamper rejection |
+| **C668** | `c668_wycheproof_rsa_oaep_sha256_conformance.py` | Wycheproof / RSA | OpenSSL RSA-2048 OAEP-SHA256 round-trip + flip rejection |
+| **C669** | `c669_rfc7914_scrypt_kdf_conformance.py` | RFC 7914 / KDF | OpenSSL Scrypt §12 vector 1 byte-for-byte |
+| **C670** | `c670_rfc6070_pbkdf2_hmac_sha1_conformance.py` | RFC 6070 / KDF | PBKDF2-HMAC-SHA1 §2 vector byte-for-byte |
+| **C671** | `c671_rfc7748_x448_conformance.py` | RFC 7748 / ECC | OpenSSL X448 DH agreement + all-zero point rejection |
+| **C672** | `c672_rfc8032_ed448_conformance.py` | RFC 8032 / ECC | OpenSSL Ed448 sign/verify + 1-bit tamper rejection |
+| **C673** | `c673_wycheproof_aes_ccm_conformance.py` | Wycheproof / AEAD | OpenSSL AES-128-CCM AAD binding + tag rejection |
+| **C674** | `c674_wycheproof_aes_ocb3_conformance.py` | Wycheproof / AEAD | OpenSSL AES-128-OCB3 round-trip + tag flip rejection |
+| **C675** | `c675_wycheproof_aes_gcmsiv_conformance.py` | Wycheproof / AEAD | OpenSSL AES-256-GCM-SIV round-trip + tag flip rejection |
+| **C676** | `c676_fips202_sha3_shake256_conformance.py` | FIPS 202 / Hash | SHA3-256 & SHAKE256 empty-string reference digests |
+| **C677** | `c677_rfc7693_blake2b_blake2s_conformance.py` | RFC 7693 / Hash | BLAKE2b-512 & BLAKE2s-256 `'abc'` reference digests |
+| **C678** | `c678_rfc4231_hmac_sha256_conformance.py` | RFC 4231 / MAC | HMAC-SHA256 Test Case 1 byte-for-byte |
+| **C679** | `c679_rfc4493_aes_cmac_conformance.py` | RFC 4493 / MAC | OpenSSL AES-128-CMAC Example 1 byte-for-byte |
+| **C680** | `c680_rfc3394_aes_keywrap_conformance.py` | RFC 3394 / KEK | OpenSSL AES-128 Key Wrap §4.1 byte-for-byte |
+| **C681**–**C699** | `c681`–`c699` | Protocols / HW / ZK / PQC | ACME HTTP-01 (`C681`), DNSSEC NSEC3 (`C682`), OCSP Must-Staple (`C683`), CT SCT (`C684`), BFT Equivocation (`C685`), RFC 9381 ECVRF (`C686`), RFC 9180 HPKE (`C687`), Noise IK KCI (`C688`), WireGuard MAC2 (`C689`), SSH-CA Principals (`C690`), TPM 2.0 PCR (`C691`), FIDO2 `signCount` (`C692`), FIPS 140-3 HSM Zeroize (`C693`), Hybrid TLS Downgrade Binder (`C694`), Lasso/Jolt (`C695`), PLONK Grand Product (`C696`), Beaver Triple Reuse (`C697`), BGV ModSwitch (`C698`), CT GF(2^8) (`C699`) |
+| **C700** | `c700_septingentennial_milestone_gate.py` | Meta-Gate | Septingentennial 700-challenge integrity, docstring, registry & `v12.0.0` version-sync gate |

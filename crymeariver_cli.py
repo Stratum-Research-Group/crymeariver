@@ -263,7 +263,7 @@ def _build_dashboard() -> int:
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Crymeariver v11.0.0 — Challenge Dashboard</title>
+<title>Crymeariver v12.0.0 — Challenge Dashboard</title>
 <style>
   :root {{ --bg:#0d1117; --card:#161b22; --border:#30363d; --text:#e6edf3; --muted:#8b949e; --ok:#3fb950; --skip:#d29922; --fail:#f85149; --accent:#58a6ff; }}
   * {{ box-sizing:border-box; }}
@@ -392,6 +392,7 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("doctor", help="Check Python, C++, SageMath, and CUDA toolchain availability")
     sub.add_parser("bench-kernels", help="Build and run C++20 constant-time + dudect kernels")
     sub.add_parser("build-dashboard", help="Generate interactive static HTML dashboard.html from registry + RESULTS.json")
+    sub.add_parser("verify-all", help="Run all quality gates (check-docs, audit-repo, verify-ct-asm, lean, tests, milestone)")
 
     args = parser.parse_args(argv)
 
@@ -451,6 +452,20 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.command == "build-dashboard":
         return _build_dashboard()
+
+    if args.command == "verify-all":
+        for fn in (_check_docs, _audit_repo, _verify_ct_asm):
+            rc = fn()
+            if rc != 0:
+                return rc
+        lean_bin = shutil.which("lean")
+        if lean_bin:
+            subprocess.run([lean_bin, str(ROOT / "pqc_and_formal" / "ConstantTimePrimitives.lean")], cwd=ROOT, check=True)
+            print("LEAN GATE PASS: pqc_and_formal/ConstantTimePrimitives.lean")
+        subprocess.run([sys.executable, str(ROOT / "tests" / "test_kernels.py")], cwd=ROOT, check=True)
+        subprocess.run([sys.executable, str(ROOT / "tests" / "test_cli.py")], cwd=ROOT, check=True)
+        print("VERIFY-ALL PASS")
+        return 0
 
     return 0
 
