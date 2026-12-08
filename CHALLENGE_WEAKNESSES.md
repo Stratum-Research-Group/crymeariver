@@ -682,3 +682,18 @@
 | **C648** | `c648_chain_wireless_ble_wpa_emv_downgrade.py` | `C548 → C549 → C551 → C552` | Fixing any stage 1..4 breaks wireless/EMV chain |
 | **C649** | `c649_chain_web3_ecrecover_permit_groth16_exploit.py` | `C559 → C561 → C568 → C570` | Fixing any stage 1..4 breaks Web3/Groth16 chain |
 | **C650** | `c650_chain_ai_dp_mpc_beacon_manipulation.py` | `C579 → C582 → C583 → C594` | Fixing any stage 1..4 breaks AI/DP/MPC/beacon chain |
+
+## Next-Horizon Wave: TEEs, Code/Isogeny PQC, KZG/Folding, Cloud/SAML/C2PA & Compiler CT (`C651`–`C660`)
+
+| ID | Challenge | Domain | Root Cause | Remediation |
+|---|---|---|---|---|
+| **C651** | `c651_hw_tee_sgx_sev_attestation_quote_replay.py` | Hardware / TEE | TEE quote verifier omits fresh challenge `nonce` in `report_data` | Verify `report_data == SHA256(nonce)` + `MRENCLAVE` |
+| **C652** | `c652_hw_tee_cipherleaks_deterministic_aes_xts_leak.py` | Hardware / TEE | Deterministic GPA memory encryption leaks plaintext equality | Per-write randomized tweak / memory-oblivious access |
+| **C653** | `c653_pqc_mceliece_gjs_reaction_decoding_failure.py` | PQC / Code | Non-negligible DFR leaks secret parity-check distances (GJS) | FO-transform IND-CCA2 + negligible DFR (`< 2^-128`) |
+| **C654** | `c654_pqc_sidh_castryck_decru_torsion_hint_leak.py` | PQC / Isogeny | Auxiliary torsion-point hints leak secret isogeny (Castryck–Decru) | Torsion-free PQC (ML-KEM FIPS 203, CSIDH, SQIsign) |
+| **C655** | `c655_zk_kzg_trusted_setup_toxic_waste_tau_forgery.py` | Advanced ZK | Leaked KZG trusted-setup `tau` forges arbitrary opening proofs | Multi-party Powers-of-Tau or transparent FRI/IPA |
+| **C656** | `c656_zk_hypernova_folding_missing_slack_error_term.py` | Advanced ZK | Folding verifier omits cross-term `T` check, accepting forged `E'` | Commit to `T` before `r` and verify `E' == E1 + rT + r^2 E2` |
+| **C657** | `c657_cloud_kms_envelope_confused_deputy_aad.py` | Cloud / KMS | Shared KMS key without `EncryptionContext` leaks cross-tenant data | Mandatory tenant-bound `EncryptionContext` AAD |
+| **C658** | `c658_auth_saml_xml_signature_wrapping_xsw.py` | Identity / SAML | SP verifies signed `<Assertion>` by ID but reads first unsigned node | Bind claim extraction to exact verified DOM node |
+| **C659** | `c659_provenance_c2pa_metadata_stripping_rebinding.py` | Provenance | Verifying C2PA manifest sig without recomputing asset hash | Recompute and verify hard-binding SHA-256 asset hash |
+| **C660** | `c660_ct_compiler_cmov_to_jcc_value_barrier.py` | Compiler / CT | `-O3` compiler turns branchless logic into secret `jcc` | Automated `objdump` `0 jcc` CT-ASM gate across all 28 kernels |
