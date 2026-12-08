@@ -29,3 +29,11 @@ Even after applying primary remediations (RSA-3072, $e = 65537$, CSPRNG primes, 
 
 - **Weakness:** Shor's algorithm breaks both RSA-3072 and P-384 in polynomial time on a cryptanalytically relevant quantum computer.
 - **Solution:** Hybridize or migrate long-lived confidentiality and authentication to **ML-KEM** (FIPS 203) and **ML-DSA** / **SLH-DSA** (FIPS 204 / 205).
+
+---
+
+## 5. Expanded Post-Remediation Coverage (`C1`–`C650`)
+Beyond the three original residual attacks above, the 650-challenge suite covers modern post-remediation failure modes:
+- **Hardware & Silicon Faults/Leakage:** `C616` (AES DFA), `C617` (Ed25519 deterministic-nonce fault), `C618` (Hertzbleed DVFS), `C619` (masked B2A glitch), `C620` (2nd-order CPA).
+- **Encoding & Protocol Residual Bugs:** `C611` (ASN.1 BER vs. DER malleability), `C612` (X.509 Name Constraints SAN/CN), `C613` (OpenPGP EFAIL CFB), `C615` (PKCS#11 `C_WrapKey` oracle), `C626`–`C630` (MLS TreeKEM, PQXDH X-Wing combiner, WebAuthn `rpIdHash`, OAuth2 PKCE, OPAQUE).
+- **Defense-in-Depth Multi-Stage Chains (`C631`–`C650`):** 20 end-to-end 3- and 4-stage chains proving that patching any single stage breaks the chain.

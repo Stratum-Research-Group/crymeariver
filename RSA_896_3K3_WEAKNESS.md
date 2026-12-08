@@ -32,3 +32,11 @@ In [rsa896_3k3_challenges.py](rsa896_3k3_challenges.py), we verified and demonst
 1. **Use $\ge$ 2048-bit (preferably 3072-bit) RSA or migrate to ECC / PQC:** Retire RSA-896 and RSA-1024. Use RSA-3072 for 128-bit classical security, or migrate to P-256/P-384/Ed25519 and ML-KEM/ML-DSA.
 2. **Use a CSPRNG for Prime Generation:** Always seed prime generation from `/dev/urandom` / `getrandom()` (or hardware TRNG) after sufficient boot entropy is available, preventing shared primes.
 3. **Use Standard Public Exponent $e = 65537$:** Never pick a small private exponent $d$. Using $e = 65537$ ($2^{16} + 1$) keeps encryption/verification fast while ensuring $d \approx N$, completely preventing Wiener's and Boneh-Durfee attacks.
+
+---
+
+## 4. Related RSA Challenges in the 650-Challenge Suite
+- **`C1` / `C2A` / `C2B`**: RSA-896 & RSA-250 published factorizations + Pollard-Rho ladder.
+- **`C3` / `C4` / `C7` / `C26` / `C33`**: Batch GCD, Wiener small-$d$, Coppersmith partial-$p$ & stereotyped messages, Boneh–Durfee.
+- **`C8` / `C9` / `C10` / `C14` / `C19` / `C20` / `C23` / `C34` / `C526`**: Hastad broadcast, Bellcore CRT fault, Bleichenbacher PKCS#1 v1.5, common modulus, Fermat close-prime, Franklin–Reiter, `e=3` sig forgery, LSB parity oracle.
+- **`C632` & `C639`**: Multi-stage exploit chains combining RSA weaknesses with TLS/PKI and CBC padding oracles.
