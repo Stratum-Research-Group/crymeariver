@@ -10,14 +10,14 @@
 [![CI](https://github.com/Stratum-Research-Group/crymeariver/actions/workflows/ci.yml/badge.svg)](https://github.com/Stratum-Research-Group/crymeariver/actions/workflows/ci.yml)
 [![Pages](https://github.com/Stratum-Research-Group/crymeariver/actions/workflows/pages.yml/badge.svg)](https://stratum-research-group.github.io/crymeariver/)
 [![Release](https://img.shields.io/github/v/release/Stratum-Research-Group/crymeariver?color=blue)](https://github.com/Stratum-Research-Group/crymeariver/releases)
-[![Challenges](https://img.shields.io/badge/Challenges-972%20(C1--C972)-brightgreen.svg)](CHALLENGE_WEAKNESSES.md)
+[![Challenges](https://img.shields.io/badge/Challenges-977%20(C1--C977)-brightgreen.svg)](CHALLENGE_WEAKNESSES.md)
 [![CT-ASM Gate](https://img.shields.io/badge/CT--ASM%20Gate-28%20symbols%20(0%20jcc)-blueviolet.svg)](CRYPTO_KERNELS.md)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB.svg)](https://www.python.org/)
 [![C++20](https://img.shields.io/badge/C%2B%2B-20%20%7C%20OpenMP%20%7C%20AVX2-00599C.svg)](CRYPTO_KERNELS.md)
 [![CUDA](https://img.shields.io/badge/CUDA-sm__120-76B900.svg)](https://developer.nvidia.com/cuda-toolkit)
 [![Organization](https://img.shields.io/badge/Owner-Stratum%20Research%20Group-black.svg)](https://github.com/Stratum-Research-Group/crymeariver)
 
-**Crymeariver** (*Cry Me a River*) is an open-source cryptographic research, attack-reproduction, and hardening workbench created by **Nicholas Charles Mynhardt** (**Stratum Research Group**). Spanning **972 challenges (`C1`–`C972`: `374` attack reproductions, `598` guard/conformance models)** across **11 categories** — including **30 frontier challenges (`C601`–`C630`)**, **20 multi-stage exploit chains (`C631`–`C650`)**, **50 Wycheproof/RFC/TEE/ZK conformance challenges (`C651`–`C700`)**, and **160 next-generation PQC/ZK/MPC/Hardware/Web3/AI items (`C701`–`C860`)** — it pairs real-world classical, lattice, post-quantum, zero-knowledge, FHE, MPC, side-channel, hardware, and protocol-level cryptographic failures and conformance models with bare-metal **C++20/OpenMP/AVX2** and **CUDA (`sm_120`)** kernels, automated **`objdump` branchless (`0 jcc` / ARM64) verification**, **`dudect` Welch's *t*-tests**, pure **Lean 4 formal proofs**, and verified mitigations.
+**Crymeariver** (*Cry Me a River*) is an open-source cryptographic research, attack-reproduction, and hardening workbench created by **Nicholas Charles Mynhardt** (**Stratum Research Group**). Spanning **977 challenges (`C1`–`C977`: `379` attack reproductions, `598` guard/conformance models)** across **11 categories** — including **30 frontier challenges (`C601`–`C630`)**, **20 multi-stage exploit chains (`C631`–`C650`)**, **50 Wycheproof/RFC/TEE/ZK conformance challenges (`C651`–`C700`)**, and **160 next-generation PQC/ZK/MPC/Hardware/Web3/AI items (`C701`–`C860`)** — it pairs real-world classical, lattice, post-quantum, zero-knowledge, FHE, MPC, side-channel, hardware, and protocol-level cryptographic failures and conformance models with bare-metal **C++20/OpenMP/AVX2** and **CUDA (`sm_120`)** kernels, automated **`objdump` branchless (`0 jcc` / ARM64) verification**, **`dudect` Welch's *t*-tests**, pure **Lean 4 formal proofs**, and verified mitigations.
 
 ---
 
@@ -25,14 +25,14 @@
 
 | Metric | Value | Verification Gate |
 | :--- | :--- | :--- |
-| **Total Challenges** | **972** (`969` Python + `3` SageMath, `374` attacks + `598` models, `11` categories, `20` multi-stage chains) | `challenges/registry.py` + `audit-depth` AST gate |
+| **Total Challenges** | **977** (`974` Python + `3` SageMath, `379` attacks + `598` models, `11` categories, `20` multi-stage chains) | `challenges/registry.py` + `audit-depth` AST gate |
 | **Milestone Meta-Gates** | **11** (`C100`, `C200`, `C250`, `C300`, `C350`, `C400`, `C500`, `C550`, `C600`, `C700`, `C800`) | Serial post-pool integrity & version sync |
 | **Branchless C++20 CT Kernels** | **28** scalar `c_ct_*` symbols (`0 jcc`) + PQC `c_mlkem_barrett_reduce_ct` & `c_mldsa_montgomery_reduce_ct` + AVX2 SIMD | `crymeariver_cli.py verify-ct-asm` |
 | **Lean 4 Formal Proofs** | **5** standalone pure Lean 4 specs (`ConstantTimePrimitives`, `LatticeCryptoDefs`, `QuantumFactoringSpec`, `WordRAMComplexity`, `AnalyticNumberTheorySpec`) | `make lean-check` (`C13` pilot) |
 | **Statistical Timing Tests** | **4** `dudect` Welch's *t*-test kernels (`pow_mod64`, `memcmp`, `sbox`, `pow_mod896`) | `crypto_kernels.cpp` + `kernels_ctypes.py` |
-| **Full Parallel Fast Sweep** | `C1`–`C972` (with `C3` & `C7` `--fast` support, `--seed 1337`) | `python3 challenges/run_all.py --fast --json` |
+| **Full Parallel Fast Sweep** | `C1`–`C977` (with `C3` & `C7` `--fast` support, `--seed 1337`) | `python3 challenges/run_all.py --fast --json` |
 | **Interactive Dashboard** | Static dark-mode explorer + charts ([GitHub Pages](https://stratum-research-group.github.io/crymeariver/)) | `crymeariver_cli.py build-dashboard` |
-| **Repo & Docs Hygiene** | `0` secret/PEM leaks, `972/972` IDs documented, `969/969` Python scripts `>= 2` non-constant asserts | `audit-repo`, `check-docs`, `audit-depth` |
+| **Repo & Docs Hygiene** | `0` secret/PEM leaks, `977/977` IDs documented, `974/974` Python scripts `>= 2` non-constant asserts | `audit-repo`, `check-docs`, `audit-depth` |
 
 ---
 
@@ -41,7 +41,7 @@
 Crymeariver is built around four strict engineering principles:
 
 1. **Reproducible Weaknesses Paired with Controls:**  
-   Every `KIND = "attack"` script (`284` attack reproductions across `C1`–`C972`) is AST-verified by `audit-depth` to import a crypto library or vector fixture, execute a loop `>= 5`, and assert a negative-control arm (e.g., `b=0` HNP control, RSA-OAEP against Hastad $e=3$, verify-before-release against Bellcore CRT faults, Encrypt-then-MAC against CBC padding oracle, unique-nonce controls against AES-GCM/CTR/OFB, CSPRNG controls against MT19937/ECDSA-LCG, Feldman VSS against Shamir malleability, and HMAC against SHA-256 length extension). The remaining `598` `KIND = "model"` scripts cover RFC/ACVP/Wycheproof conformance, C++20 CT-kernel equivalence, milestone gates, and guard/invariant models.
+   Every `KIND = "attack"` script (`284` attack reproductions across `C1`–`C977`) is AST-verified by `audit-depth` to import a crypto library or vector fixture, execute a loop `>= 5`, and assert a negative-control arm (e.g., `b=0` HNP control, RSA-OAEP against Hastad $e=3$, verify-before-release against Bellcore CRT faults, Encrypt-then-MAC against CBC padding oracle, unique-nonce controls against AES-GCM/CTR/OFB, CSPRNG controls against MT19937/ECDSA-LCG, Feldman VSS against Shamir malleability, and HMAC against SHA-256 length extension). The remaining `598` `KIND = "model"` scripts cover RFC/ACVP/Wycheproof conformance, C++20 CT-kernel equivalence, milestone gates, and guard/invariant models.
 2. **Strict Target Boundaries:**  
    All demonstrations target **published historical factorizations** (RSA-896, RSA-250) or **locally generated, deterministic seeded keys, oracles, and fault models**. None of the scripts attack external systems or break properly generated, full-entropy RSA-3072, P-384, or FIPS 203/204/205 keys.
 3. **Bare-Metal C++20 & GPU Acceleration:**  
