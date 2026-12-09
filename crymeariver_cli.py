@@ -667,6 +667,7 @@ def main(argv: list[str] | None = None) -> int:
 
     p_list = sub.add_parser("list", help="List discovered challenges by category")
     p_list.add_argument("--category", default=None, help="Filter by category")
+    p_list.add_argument("--kind", choices=["attack", "model"], default=None, help="Filter by challenge kind")
 
     p_prof = sub.add_parser("profile", help="Show slowest challenges from RESULTS.json")
     p_prof.add_argument("--top", type=int, default=15, help="Number of slowest challenges to display")
@@ -705,8 +706,10 @@ def main(argv: list[str] | None = None) -> int:
                 print(f"Unknown category '{args.category}'. Valid categories: {', '.join(valid_cats)}", file=sys.stderr)
                 return 2
             entries = [e for e in entries if e.category == args.category]
+        if args.kind:
+            entries = [e for e in entries if e.kind == args.kind]
         for e in entries:
-            print(f"{e.id:6s} [{e.category:14s}] {e.script}")
+            print(f"{e.id:6s} [{e.category:14s}] [{e.kind:6s}] {e.script}")
         print(f"\nTotal: {len(entries)} challenges")
         return 0
 

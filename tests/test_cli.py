@@ -20,6 +20,15 @@ def test_cli_list():
     assert "Total: 770 challenges" in r.stdout
 
 
+def test_cli_list_kind():
+    r_atk = _run("list", "--kind", "attack")
+    assert r_atk.returncode == 0, r_atk.stderr
+    assert "Total: 304 challenges" in r_atk.stdout
+    r_mdl = _run("list", "--kind", "model")
+    assert r_mdl.returncode == 0, r_mdl.stderr
+    assert "Total: 466 challenges" in r_mdl.stdout
+
+
 def test_cli_doctor():
     r = _run("doctor")
     assert r.returncode == 0, r.stderr

@@ -6,11 +6,13 @@ from (N, e) without knowing p, q at delta = 0.27 (where Wiener C4 gets 0/20),
 plus a full-size d (delta = 0.45) negative control.
 """
 
+import os
 import time
 from sage.all import ZZ, PolynomialRing, Matrix, next_prime, set_random_seed, inverse_mod
 
 set_random_seed(2026)
 KIND = "attack"
+FAST = os.environ.get("CRYMEARIVER_FAST") == "1"
 
 
 def boneh_durfee_recover(N, e, delta: float = 0.26, m: int = 6, t: int = 2):
@@ -72,7 +74,9 @@ def boneh_durfee_recover(N, e, delta: float = 0.26, m: int = 6, t: int = 2):
     return None
 
 
-def boneh_durfee_test(bits: int = 512, delta: float = 0.27, trials: int = 3):
+def boneh_durfee_test(bits: int = 512, delta: float = 0.27, trials: int | None = None):
+    if trials is None:
+        trials = 1 if FAST else 3
     ok = 0
     bounds_ok = 0
     t0 = time.time()

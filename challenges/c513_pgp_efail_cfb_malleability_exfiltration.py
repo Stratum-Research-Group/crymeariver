@@ -11,8 +11,13 @@ Seeds: [513, 514, 515, 516, 517].
 
 import hashlib
 from cryptography.exceptions import InvalidTag
-from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
+from cryptography.hazmat.primitives.ciphers import Cipher, algorithms
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+
+try:
+    from cryptography.hazmat.decrepit.ciphers.modes import CFB
+except ImportError:
+    from cryptography.hazmat.primitives.ciphers.modes import CFB
 
 KIND = "attack"
 SEEDS = (513, 514, 515, 516, 517)
@@ -29,11 +34,11 @@ def main() -> None:
         iv = hashlib.sha256(f"efail-iv-{seed}".encode()).digest()[:16]
 
         # Vulnerable arm: unauthenticated AES-128-CFB (no MDC)
-        enc = Cipher(algorithms.AES(key), modes.CFB(iv)).encryptor()
+        enc = Cipher(algorithms.AES(key), CFB(iv)).encryptor()
         ct = enc.update(pt) + enc.finalize()
         delta = bytes(a ^ b for a, b in zip(pt, gadget))
         ct_mal = bytes(a ^ b for a, b in zip(ct, delta))
-        dec = Cipher(algorithms.AES(key), modes.CFB(iv)).decryptor()
+        dec = Cipher(algorithms.AES(key), CFB(iv)).decryptor()
         pt_mal = dec.update(ct_mal) + dec.finalize()
         if pt_mal == gadget and ct_mal != ct:
             cfb_spliced += 1
