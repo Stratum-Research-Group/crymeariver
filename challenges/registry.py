@@ -27,6 +27,7 @@ class ChallengeEntry:
     supports_fast_flag: bool
     timing_sensitive: bool = False
     is_meta_gate: bool = False
+    kind: str = "attack"
 
 
 def infer_category(name: str) -> str:
@@ -82,6 +83,7 @@ def discover_challenges(challenges_dir: Path | str = "challenges") -> list[Chall
                 supports_fast_flag=any(path.name.startswith(k) for k in FAST_FLAG_PREFIXES),
                 timing_sensitive=any(path.name.startswith(k) for k in TIMING_SENSITIVE_PREFIXES),
                 is_meta_gate=any(path.name.startswith(k) for k in META_GATE_PREFIXES),
+                kind="model" if (701 <= num <= 750 and num not in {701, 702, 710, 742}) else "attack",
             )
         )
     found.sort(key=lambda e: (e.number, e.suffix, e.script))

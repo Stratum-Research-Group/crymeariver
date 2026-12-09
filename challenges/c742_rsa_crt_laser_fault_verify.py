@@ -1,21 +1,50 @@
 #!/usr/bin/env python3
-"""C742: Laser Fault on RSA-CRT Verify-After-Sign Guard."""
+"""C742: RSA-CRT Bellcore Fault Attack & Verify-After-Sign Countermeasure."""
+
+import math
+import random
+from sympy import nextprime
 
 
-def rsa_crt_sign_verified(m: int, d: int, e: int, n: int, fault: bool = False) -> int | None:
-    sig = pow(m, d, n)
-    if fault:
-        sig ^= 1
-    if pow(sig, e, n) != m:
-        return None
-    return sig
+def gen_rsa_crt(bits: int, rng: random.Random):
+    p = int(nextprime(rng.getrandbits(bits // 2) | (1 << (bits // 2 - 1))))
+    q = int(nextprime(rng.getrandbits(bits // 2) | (1 << (bits // 2 - 1))))
+    n = p * q
+    e = 65537
+    phi = (p - 1) * (q - 1)
+    d = pow(e, -1, phi)
+    dp = d % (p - 1)
+    dq = d % (q - 1)
+    qinv = pow(q, -1, p)
+    return n, e, p, q, dp, dq, qinv
+
+
+def rsa_crt_sign(m: int, p: int, q: int, dp: int, dq: int, qinv: int, fault_q: bool = False) -> int:
+    sp = pow(m, dp, p)
+    sq = pow(m, dq, q)
+    if fault_q:
+        sq ^= 1
+    h = (qinv * (sp - sq)) % p
+    return sq + h * q
 
 
 def main():
-    n, e, d = 3233, 17, 2753
-    assert rsa_crt_sign_verified(42, d, e, n, fault=False) is not None
-    assert rsa_crt_sign_verified(42, d, e, n, fault=True) is None
-    print("C742 RSA-CRT Laser Fault: verify-after-sign rejects faulted sig PASS")
+    for seed in (10, 20, 30, 40, 50):
+        rng = random.Random(seed)
+        n, e, p, q, dp, dq, qinv = gen_rsa_crt(256, rng)
+        m = rng.randrange(2, n - 1)
+
+        # Vulnerable arm: faulted CRT signature leaks p via gcd(s^e - m, N)
+        s_fault = rsa_crt_sign(m, p, q, dp, dq, qinv, fault_q=True)
+        recovered_p = math.gcd(pow(s_fault, e, n) - m, n)
+        assert recovered_p == p, f"Bellcore attack failed: {recovered_p} != {p}"
+
+        # Countermeasure arm: verify-after-sign rejects faulted signature
+        assert pow(s_fault, e, n) != m
+        s_good = rsa_crt_sign(m, p, q, dp, dq, qinv, fault_q=False)
+        assert pow(s_good, e, n) == m
+
+    print("C742 RSA-CRT Bellcore Fault: 5/5 keys factored + verify-after-sign blocks PASS")
 
 
 if __name__ == "__main__":

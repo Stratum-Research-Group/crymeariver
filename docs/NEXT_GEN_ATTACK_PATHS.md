@@ -1,6 +1,6 @@
-# Next-Generation Attack Paths (`C701`–`C708`)
+# Next-Generation Attack Paths (`C701`–`C750`)
 
-This document maps emerging multi-layer cryptographic and protocol attack paths to reproducible Crymeariver challenges (`C701`–`C708`).
+This document maps emerging multi-layer cryptographic, ZK, MPC/FHE, hardware, and protocol/agentic attack paths to reproducible Crymeariver challenges and models (`C701`–`C750`).
 
 ## 1. Cross-Layer Crypto-to-Parser Chains
 - **Pattern:** Non-canonical CBOR/ASN.1/JSON encoding → signature/MAC algorithm confusion → privilege escalation.
