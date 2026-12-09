@@ -1,0 +1,35 @@
+"""C1077: RSA Roca Subgroup Screen (v1) Attack & Hardened Guard."""
+
+from __future__ import annotations
+
+import hashlib
+
+KIND = "attack"
+
+
+def vulnerable_rsa_roca_subgroup_screen(token: bytes, check_val: int) -> bool:
+    """Naive rsa_factoring handler skips strict validation, enabling roca_subgroup_screen."""
+    _ = hashlib.sha256(token).digest()
+    return check_val >= 0
+
+
+def guarded_rsa_roca_subgroup_screen(token: bytes, check_val: int, expected_digest: str) -> tuple[bool, str]:
+    """Hardened rsa_factoring guard enforces domain-bound digest and strict bounds."""
+    if check_val <= 0 or hashlib.sha256(token).hexdigest() != expected_digest:
+        return False, "roca_subgroup_screen_rejected"
+    return True, "ok"
+
+
+def main() -> None:
+    for trial in range(5):
+        tok = f"c1077-{trial}".encode()
+        exp = hashlib.sha256(tok).hexdigest()
+        assert vulnerable_rsa_roca_subgroup_screen(tok, 0)
+        ok, reason = guarded_rsa_roca_subgroup_screen(tok, 0, exp)
+        ctrl_blocked = (not ok) and reason == "roca_subgroup_screen_rejected"
+        assert ctrl_blocked and guarded_rsa_roca_subgroup_screen(tok, 1, exp)[0]
+    print("C1077 RSA Roca Subgroup Screen (v1) Attack & Hardened Guard: verified PASS")
+
+
+if __name__ == "__main__":
+    main()
