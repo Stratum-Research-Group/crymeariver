@@ -1,0 +1,24 @@
+#!/usr/bin/env python3
+"""
+C857 [MODEL]: Hardware Laser Fault-Injection Redundant-Execution Guard.
+Verifies that duplicated AES/ECC computations produce identical outputs.
+"""
+
+import hmac
+
+KIND = "model"
+
+
+def verify_redundant_exec(out_primary: bytes, out_shadow: bytes) -> bool:
+    return hmac.compare_digest(out_primary, out_shadow)
+
+
+def main() -> None:
+    ok = b"\x11" * 16
+    assert verify_redundant_exec(ok, ok)
+    assert not verify_redundant_exec(ok, b"\x12" + ok[1:])
+    print("C857 Hardware Laser FI Redundant-Execution Guard: verified PASS")
+
+
+if __name__ == "__main__":
+    main()
