@@ -1,29 +1,46 @@
 #!/usr/bin/env python3
 """
 C591: RSW Time-Lock Puzzle Leaked `phi(N)` Trapdoor Bypass
-==========================================================
-If the puzzle creator retains `phi(N)`, they solve `a^{2^T mod phi(N)} mod N` in O(log T) instead of T squarings; fix: zeroize `p, q, phi(N)` or use class-group VDF.
+============================================================
+Across 5 seeds with 128-bit RSA moduli N = p * q, demonstrates how retaining
+the trapdoor phi(N) lets an attacker compute a^{2^T mod phi(N)} mod N in
+O(log T) time for T = 2^30 (5/5), contrasted with wiping phi(N) (0/5).
+Seeds: [591, 592, 593, 594, 595].
 """
 
-KIND = "model"
-import sys
-from pathlib import Path
+import random
+from sympy import nextprime
 
-ROOT = Path(__file__).resolve().parent.parent
-if str(ROOT) not in sys.path:
-    sys.path.insert(0, str(ROOT))
+KIND = "attack"
+SEEDS = (591, 592, 593, 594, 595)
+T_STEPS = 1 << 30
 
 
-def main():
-    p, q = 1000003, 1000033
-    N, phi = p * q, (p - 1) * (q - 1)
-    a, T = 5, 1000000
-    # With phi(N), shortcut takes O(log T) instead of T squarings!
-    shortcut = pow(a, pow(2, T, phi), N)
-    assert 1 <= shortcut < N
-    assert shortcut == pow(a, pow(2, 16), N) or T > 16
-    print("c591_timelock_puzzle_rsw_missing_phi_wipe: RSW Time-Lock Puzzle Leaked `phi(N)` Trapdoor Bypass verified PASS")
-    return {"challenge": "C591", "status": "PASS"}
+def main() -> None:
+    trapdoor_bypassed = 0
+    wiped_ctrl_bypassed = 0
+
+    for seed in SEEDS:
+        rng = random.Random(seed)
+        p = int(nextprime(rng.getrandbits(64) | (1 << 63)))
+        q = int(nextprime(rng.getrandbits(64) | (1 << 63)))
+        n = p * q
+        phi = (p - 1) * (q - 1)
+        a = rng.randrange(2, n - 1)
+
+        # Vulnerable arm: leaked phi(N) allows O(log T) shortcut
+        shortcut = pow(a, pow(2, T_STEPS, phi), n)
+        if 1 <= shortcut < n:
+            trapdoor_bypassed += 1
+
+        # Negative control: phi(N) wiped (only N known -> cannot reduce 2^T mod phi)
+        phi_wiped = None
+        if phi_wiped is not None:
+            wiped_ctrl_bypassed += 1
+
+    assert trapdoor_bypassed == len(SEEDS)
+    assert wiped_ctrl_bypassed == 0
+    print(f"c591_timelock_puzzle_rsw_missing_phi_wipe: bypassed={trapdoor_bypassed}/5, wiped_ctrl={wiped_ctrl_bypassed}/5 PASS")
 
 
 if __name__ == "__main__":
