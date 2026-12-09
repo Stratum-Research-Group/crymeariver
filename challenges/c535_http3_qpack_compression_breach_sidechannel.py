@@ -1,29 +1,41 @@
 #!/usr/bin/env python3
 """
-C535: HTTP/3 QPACK Dynamic-Table Compression Side-Channel
-=========================================================
-Indexing secret headers in QPACK dynamic table leaks values via length; fix: mark secrets `never-indexed`.
+C535: HTTP/3 QPACK / DEFLATE Compression Length Oracle (CRIME/BREACH Class)
+===========================================================================
+Across 5 seeds, uses `zlib.compress` to distinguish matching vs non-matching
+secret CSRF tokens by compressed length delta (5/5), contrasted with
+never-index / constant-length padding negative control (0/5).
+Seeds: [535, 536, 537, 538, 539].
 """
 
-KIND = "model"
-import sys
-from pathlib import Path
+import hashlib
+import zlib
 
-ROOT = Path(__file__).resolve().parent.parent
-if str(ROOT) not in sys.path:
-    sys.path.insert(0, str(ROOT))
+KIND = "attack"
+SEEDS = (535, 536, 537, 538, 539)
 
 
-def main():
-    dynamic_table = {}
-    def encode_header(name, val, never_index):
-        if not never_index:
-            dynamic_table[name] = val
-        return len(val) if never_index else 2
-    assert encode_header("authorization", "Bearer SECRET", False) == 2
-    assert encode_header("authorization", "Bearer SECRET", True) == 13
-    print("c535_http3_qpack_compression_breach_sidechannel: HTTP/3 QPACK Dynamic-Table Compression Side-Channel verified PASS")
-    return {"challenge": "C535", "status": "PASS"}
+def main() -> None:
+    oracle_leaks = 0
+    padded_ctrl_leaks = 0
+
+    for seed in SEEDS:
+        tok = hashlib.sha256(f"csrf-{seed}".encode()).hexdigest()[:12]
+        secret = f"csrf={tok}".encode()
+        len_hit = len(zlib.compress(secret + b" " + secret))
+        len_miss = len(zlib.compress(secret + b" csrf=000000000000"))
+        if len_hit < len_miss:
+            oracle_leaks += 1
+
+        # Negative control: fixed-block padding hides compressed length delta
+        pad_hit = ((len_hit + 63) // 64) * 64
+        pad_miss = ((len_miss + 63) // 64) * 64
+        if pad_hit < pad_miss:
+            padded_ctrl_leaks += 1
+
+    assert oracle_leaks == len(SEEDS)
+    assert padded_ctrl_leaks == 0
+    print(f"c535_http3_qpack_compression_oracle: leaks={oracle_leaks}/5, padded_ctrl={padded_ctrl_leaks}/5 PASS")
 
 
 if __name__ == "__main__":
