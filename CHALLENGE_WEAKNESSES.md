@@ -735,3 +735,4 @@
 | **C733**–**C738** | `c733`–`c738` | MPC, Threshold & FHE | GG20 Paillier Range (`C733`), Threshold EdDSA (`C734`), CKKS Scale (`C735`), TFHE PBS LUT (`C736`), Beaver Triple (`C737`), DKG PoP (`C738`) |
 | **C739**–**C744** | `c739`–`c744` | Hardware & Microarch | Spectre-v1 (`C739`), PortSmash (`C740`), ECC EM Template (`C741`), RSA-CRT Laser (`C742`), Rowhammer Key (`C743`), 2nd-Order DPA (`C744`) |
 | **C745**–**C750** | `c745`–`c750` | Protocols, Supply-Chain & A2A | MLS Epoch Fork (`C745`), OIDC `at_hash` (`C746`), Sigstore Rekor Time (`C747`), TUF Freeze (`C748`), SAML Comment-Split (`C749`), MCP/A2A Capability (`C750`) |
+| **C751**–**C754** | `c751`–`c754` | NIST Additional PQC Signature Guards (`KIND = "model"`) | MAYO oil-space/whipped-rank parameter guard (`C751`), CROSS salt & seed-tree domain separation (`C752`), HAWK Gram-matrix & norm verifier (`C753`), FAEST AES-VOLE consistency over GF(2^128) (`C754`) |

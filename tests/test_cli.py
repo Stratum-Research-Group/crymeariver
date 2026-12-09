@@ -17,7 +17,7 @@ def _run(*args: str) -> subprocess.CompletedProcess:
 def test_cli_list():
     r = _run("list")
     assert r.returncode == 0, r.stderr
-    assert "Total: 750 challenges" in r.stdout
+    assert "Total: 754 challenges" in r.stdout
 
 
 def test_cli_doctor():
@@ -65,7 +65,7 @@ def test_cli_audit_depth():
 def test_cli_export_inventory():
     r = _run("export-inventory")
     assert r.returncode == 0, r.stderr
-    assert '"total_challenges": 750' in r.stdout
+    assert '"total_challenges": 754' in r.stdout
 
 
 def test_registry_requires_kind():
