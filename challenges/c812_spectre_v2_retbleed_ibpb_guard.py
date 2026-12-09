@@ -1,0 +1,22 @@
+#!/usr/bin/env python3
+"""
+C812 [MODEL]: Spectre-v2 / Retbleed IBPB & eIBRS Branch-Target Isolation Guard.
+Verifies eIBRS hardware mode or IBPB flush on context switch between untrusted tenants.
+"""
+
+KIND = "model"
+
+
+def verify_btb_isolation(eibrs_enabled: bool, ibpb_on_switch: bool) -> bool:
+    return eibrs_enabled or ibpb_on_switch
+
+
+def main() -> None:
+    assert verify_btb_isolation(True, False)
+    assert verify_btb_isolation(False, True)
+    assert not verify_btb_isolation(False, False)
+    print("C812 Spectre-v2/Retbleed IBPB & eIBRS Guard: verified PASS")
+
+
+if __name__ == "__main__":
+    main()
