@@ -6,6 +6,8 @@ and compares ek/dk and pk/sk byte-for-byte against NIST ACVP expectedResults.
 """
 
 import json
+import shutil
+import subprocess
 import time
 from pathlib import Path
 
@@ -84,7 +86,20 @@ def check_slh_dsa():
     print(f"C13 SLH-DSA (FIPS 205 SHA2-128f): keyGen+sign+verify PASS, tampered_ctrl=rejected ({ms:.1f} ms)")
 
 
+def check_lean_lattice_defs():
+    lean_bin = shutil.which("lean")
+    lean_file = _ROOT / "pqc_and_formal" / "LatticeCryptoDefs.lean"
+    if lean_bin is None or not lean_file.exists():
+        return
+    t0 = time.perf_counter()
+    res = subprocess.run([lean_bin, str(lean_file)], capture_output=True, text=True, timeout=60)
+    assert res.returncode == 0, f"Lean check failed:\n{res.stdout}\n{res.stderr}"
+    ms = (time.perf_counter() - t0) * 1000
+    print(f"C13 Lean 4 (LatticeCryptoDefs.lean): verified ({ms:.1f} ms)")
+
+
 def main():
+    check_lean_lattice_defs()
     if not _HAS_PQC:
         print("C13 PQC ACVP: skipped (kyber-py / dilithium-py not installed)")
         return
