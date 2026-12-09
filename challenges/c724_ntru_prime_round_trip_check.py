@@ -11,6 +11,7 @@ def ntru_prime_decaps_ct(ct: bytes, reenc_ct: bytes, ss_ok: bytes, ss_rej: bytes
 def main():
     assert ntru_prime_decaps_ct(b"c1", b"c1", b"S" * 32, b"R" * 32) == b"S" * 32
     assert ntru_prime_decaps_ct(b"c2", b"c1", b"S" * 32, b"R" * 32) == b"R" * 32
+    assert ntru_prime_decaps_ct(b"c2", b"c1", b"S" * 32, b"R" * 32) != b"S" * 32
     print("C724 NTRU Prime Round-Trip: CT re-encryption verification PASS")
 
 

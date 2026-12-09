@@ -9,8 +9,13 @@ def delegate_scopes(parent_scopes: set[str], requested_scopes: set[str]) -> set[
     return set(requested_scopes)
 
 
+def delegate_scopes_vulnerable(requested_scopes: set[str]) -> set[str]:
+    return set(requested_scopes)  # Vulnerable: no attenuation check
+
+
 def main():
     parent = {"fs:read", "net:fetch"}
+    assert "shell:exec" in delegate_scopes_vulnerable({"fs:read", "shell:exec"})
     assert delegate_scopes(parent, {"fs:read"}) == {"fs:read"}
     try:
         delegate_scopes(parent, {"fs:read", "shell:exec"})

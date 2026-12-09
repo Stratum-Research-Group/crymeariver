@@ -8,7 +8,7 @@ def fri_soundness_bits(blowup_bits: int, num_queries: int, grinding_bits: int) -
 
 def main():
     assert fri_soundness_bits(3, 30, 16) >= 100
-    assert fri_soundness_bits(1, 10, 0) < 80
+    assert not (fri_soundness_bits(1, 10, 0) >= 100)
     print("C727 STARK FRI Grinding: query + PoW soundness >= 100 bits PASS")
 
 

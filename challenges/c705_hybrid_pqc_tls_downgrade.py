@@ -12,9 +12,10 @@ def main():
     stripped_shares = ["x25519"]
     full_shares = ["X25519MLKEM768", "x25519"]
 
-    assert select_key_share(stripped_shares, require_hybrid=False) == "x25519"
-    assert select_key_share(stripped_shares, require_hybrid=True) is None
+    assert select_key_share(stripped_shares, require_hybrid=False) == "x25519"  # Vulnerable arm: downgrades
+    assert select_key_share(stripped_shares, require_hybrid=True) is None  # Fixed arm: rejects downgrade
     assert select_key_share(full_shares, require_hybrid=True) == "X25519MLKEM768"
+    assert select_key_share([], require_hybrid=True) is None
     print("C705 Hybrid PQC-TLS Downgrade: stripped PQ key-share rejected PASS")
 
 

@@ -11,6 +11,7 @@ def hqc_decaps_ct(u_v_ct: bytes, u_v_reenc: bytes, k_real: bytes, k_reject: byte
 def main():
     assert hqc_decaps_ct(b"uv1", b"uv1", b"K" * 32, b"Z" * 32) == b"K" * 32
     assert hqc_decaps_ct(b"uv2", b"uv1", b"K" * 32, b"Z" * 32) == b"Z" * 32
+    assert hqc_decaps_ct(b"uv2", b"uv1", b"K" * 32, b"Z" * 32) != b"K" * 32
     print("C720 HQC Decryption Failure: CT re-encryption check PASS")
 
 

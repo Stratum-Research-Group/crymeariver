@@ -231,9 +231,14 @@ def _audit_depth() -> int:
     if missing_doc or missing_main:
         print(f"AUDIT-DEPTH FAIL: missing_doc={missing_doc}, missing_main={missing_main}")
         return 1
+    from challenges.registry import discover_challenges
+    entries = discover_challenges()
+    n_attack = sum(1 for e in entries if e.kind == "attack")
+    n_model = sum(1 for e in entries if e.kind == "model")
     print(
         f"AUDIT-DEPTH PASS: {len(py_files)} Python challenges checked "
-        f"(0 missing docstrings, 0 missing main(), {len(py_files) - len(missing_assert)}/{len(py_files)} with explicit assert)"
+        f"(0 missing docstrings, 0 missing main(), {len(py_files) - len(missing_assert)}/{len(py_files)} with explicit assert; "
+        f"registry: {n_attack} attack, {n_model} model)"
     )
     return 0
 

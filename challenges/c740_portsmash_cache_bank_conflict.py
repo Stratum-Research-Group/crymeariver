@@ -14,6 +14,8 @@ def ct_table_scan(table: list[int], secret_idx: int) -> int:
 def main():
     tbl = [0xAA, 0xBB, 0xCC, 0xDD]
     assert ct_table_scan(tbl, 2) == 0xCC
+    assert ct_table_scan(tbl, 99) == 0
+    assert ct_table_scan(tbl, 99) != 0xCC
     print("C740 PortSmash/Cache-Bank: full-table CT scan PASS")
 
 

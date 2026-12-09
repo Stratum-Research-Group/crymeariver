@@ -11,8 +11,13 @@ def parse_cbor_map_strict(pairs: list[tuple[int, str]]) -> dict[int, str]:
     return out
 
 
+def parse_cbor_map_vulnerable(pairs: list[tuple[int, str]]) -> dict[int, str]:
+    return dict(pairs)  # Vulnerable: last-wins silently overwrites alg
+
+
 def main():
     dup_pairs = [(1, "ES256"), (1, "HS256")]
+    assert parse_cbor_map_vulnerable(dup_pairs)[1] == "HS256"
     try:
         parse_cbor_map_strict(dup_pairs)
         raise AssertionError("Expected ValueError on duplicate key")

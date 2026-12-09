@@ -14,6 +14,7 @@ def main():
         assert tag not in seen
         seen.add(tag)
     assert derive_noise_poly(s, 0) in seen  # Reused nonce detected
+    assert derive_noise_poly(s, 99) not in seen  # Fresh nonce not seen
     print("C721 ML-KEM Noise Reuse: distinct PRF domain-separation nonces PASS")
 
 

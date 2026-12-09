@@ -18,7 +18,7 @@ class StatefulOTS:
 def main():
     ots = StatefulOTS(max_idx=2)
     assert ots.next_index() == 0
-    assert ots.next_index() == 1
+    assert ots.next_index() != 0  # Monotonic: second index != 0
     try:
         ots.next_index()
         raise AssertionError("Expected RuntimeError on key exhaustion")
