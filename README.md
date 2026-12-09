@@ -25,7 +25,7 @@
 
 | Metric | Value | Verification Gate |
 | :--- | :--- | :--- |
-| **Total Challenges** | **750** (`747` Python + `3` SageMath, `11` categories, `20` multi-stage chains) | `challenges/registry.py` auto-discovery |
+| **Total Challenges** | **750** (`747` Python + `3` SageMath, `704` attacks + `46` models, `11` categories, `20` multi-stage chains) | `challenges/registry.py` auto-discovery |
 | **Milestone Meta-Gates** | **10** (`C100`, `C200`, `C250`, `C300`, `C350`, `C400`, `C500`, `C550`, `C600`, `C700`) | Serial post-pool integrity & version sync |
 | **Branchless C++20 CT Kernels** | **28** scalar `c_ct_*` symbols (`0 jcc`) + PQC `c_mlkem_barrett_reduce_ct` & `c_mldsa_montgomery_reduce_ct` + AVX2 SIMD | `crymeariver_cli.py verify-ct-asm` |
 | **Lean 4 Formal Proofs** | **5** standalone pure Lean 4 specs (`ConstantTimePrimitives`, `LatticeCryptoDefs`, `QuantumFactoringSpec`, `WordRAMComplexity`, `AnalyticNumberTheorySpec`) | `make lean-check` (`C13` pilot) |
@@ -180,7 +180,7 @@ For the complete 650-challenge index with exact weakness descriptions and mitiga
 | **Extreme Real-World & Sexcentennial (`v8.0`–`v10.0`)** | `C401`–`C600` | COSE/Kerberos, Double Ratchet, Smart anomalous curve, Williams $p+1$, Berlekamp–Massey, Herding, DROWN, JWT `kid`, TLS 0-RTT, QUIC/DTLS/QPACK, Sigstore/TUF, EMV/BLE KNOB/WPA3/KRACK, Web3/Groth16/Plookup, SPDZ/Yao/ORAM/Mironov DP/DLG, 28 CT-ASM `0 jcc` kernels, `C500`/`C550`/`C600` gates | Completed |
 | **Frontier Waves & Exploit Chains (`v11.0.0`)** | `C601`–`C650` | 30 frontier challenges (Advanced ZK, UOV/NTRU/RLWE/Simon/QROM, BER/DER/X.509/EFAIL/Dual_EC/HSM, AES DFA/Ed25519 fault/Hertzbleed/DOM/2nd-order CPA, BitForge/MuSig2/CKKS/OT/PSI-CA, MLS/PQXDH/WebAuthn/PKCE/OPAQUE), **20 multi-stage exploit chains (`C631`–`C650`)**, pure Lean 4 proofs, interactive GitHub Pages dashboard, 13 `docs/` deep-dive guides | Completed |
 | **Septingentennial & PQC/TEE/ZK (`v12.0.0`)** | `C651`–`C700` | 50 challenges (TEEs, McEliece/SIDH, KZG/HyperNova, Cloud KMS, SAML XSW, C2PA, Wycheproof/RFC OpenSSL conformance, `C700` gate), `C3`/`C7` `--fast` support, C++20 PQC Barrett/Montgomery CT kernels, and 5 standalone Lean 4 specs (`make lean-check`, `C13` pilot) | **Current** |
-| **Next Horizon (`v13.0.0`)** | `C701`–`C750` | 50 next-gen items (`4` full-crypto attack reproductions: `C701` ML-KEM FO, `C702` FROST, `C710` ML-DSA, `C742` RSA-CRT Bellcore; `46` protocol/ZK/MPC/HW models; see [NEXT_GEN_ATTACK_PATHS.md](docs/NEXT_GEN_ATTACK_PATHS.md)) | **Current** |
+| **Next Horizon (`v13.0.0`)** | `C701`–`C750` | 50 next-gen items (`4` full-crypto/side-channel attack reproductions: `C701` ML-KEM FO, `C702` FROST, `C741` ECC EM Template, `C742` RSA-CRT Bellcore; `46` protocol/ZK/MPC/HW models; see [NEXT_GEN_ATTACK_PATHS.md](docs/NEXT_GEN_ATTACK_PATHS.md)) | **Current** |
 
 ---
 

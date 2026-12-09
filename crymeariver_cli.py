@@ -225,8 +225,8 @@ def _audit_depth() -> int:
         funcs = {n.name for n in ast.walk(tree) if isinstance(n, ast.FunctionDef)}
         if "main" not in funcs:
             missing_main.append(p.name)
-        has_assert = any(isinstance(n, ast.Assert) for n in ast.walk(tree))
-        if not has_assert:
+        assert_count = sum(1 for n in ast.walk(tree) if isinstance(n, ast.Assert))
+        if assert_count < 2:
             missing_assert.append(p.name)
     if missing_doc or missing_main:
         print(f"AUDIT-DEPTH FAIL: missing_doc={missing_doc}, missing_main={missing_main}")
@@ -237,7 +237,7 @@ def _audit_depth() -> int:
     n_model = sum(1 for e in entries if e.kind == "model")
     print(
         f"AUDIT-DEPTH PASS: {len(py_files)} Python challenges checked "
-        f"(0 missing docstrings, 0 missing main(), {len(py_files) - len(missing_assert)}/{len(py_files)} with explicit assert; "
+        f"(0 missing docstrings, 0 missing main(), {len(py_files) - len(missing_assert)}/{len(py_files)} with >= 2 explicit asserts; "
         f"registry: {n_attack} attack, {n_model} model)"
     )
     return 0

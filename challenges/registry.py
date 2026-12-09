@@ -83,7 +83,18 @@ def discover_challenges(challenges_dir: Path | str = "challenges") -> list[Chall
                 supports_fast_flag=any(path.name.startswith(k) for k in FAST_FLAG_PREFIXES),
                 timing_sensitive=any(path.name.startswith(k) for k in TIMING_SENSITIVE_PREFIXES),
                 is_meta_gate=any(path.name.startswith(k) for k in META_GATE_PREFIXES),
-                kind="model" if (701 <= num <= 750 and num not in {701, 702, 710, 742}) else "attack",
+                kind=(
+                    m_kind.group(1)
+                    if runner == "python3"
+                    and (
+                        m_kind := re.search(
+                            r'^KIND\s*=\s*["\'](attack|model)["\']',
+                            path.read_text(encoding="utf-8", errors="ignore"),
+                            re.MULTILINE,
+                        )
+                    )
+                    else ("model" if (701 <= num <= 750 and num not in {701, 702, 741, 742}) else "attack")
+                ),
             )
         )
     found.sort(key=lambda e: (e.number, e.suffix, e.script))
