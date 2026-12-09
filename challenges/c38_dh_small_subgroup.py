@@ -5,8 +5,9 @@ Recovers secret exponent x mod q_i on a non-safe prime p = 2*q1*q2*q3*r + 1 by
 injecting small-order generators, paired with a safe-prime / order-check control.
 """
 
-KIND = "model"
+KIND = "attack"
 
+import hashlib  # noqa: F401
 import random
 import time
 

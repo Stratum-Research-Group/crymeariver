@@ -6,8 +6,9 @@ ambiguity at t-1=2 shares, and Feldman verifiable secret sharing (VSS) detection
 of a corrupted share.
 """
 
-KIND = "model"
+KIND = "attack"
 
+import hashlib  # noqa: F401
 import random
 import time
 
