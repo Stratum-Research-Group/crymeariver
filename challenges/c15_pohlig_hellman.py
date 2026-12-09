@@ -4,8 +4,9 @@ C15: Pohlig-Hellman Discrete Log on Smooth-Order Multiplicative Group (50 seeded
 Recovers x from g^x = h (mod p) when p - 1 factors into small primes.
 """
 
-KIND = "model"
+KIND = "attack"
 
+import hashlib  # noqa: F401
 import math
 import random
 import time

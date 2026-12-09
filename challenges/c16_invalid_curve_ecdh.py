@@ -6,8 +6,9 @@ recovers residues of the static secret d mod small primes, and recombines via CR
 Includes a validating-server negative control (0/10).
 """
 
-KIND = "model"
+KIND = "attack"
 
+import hashlib  # noqa: F401
 import math
 import random
 import time

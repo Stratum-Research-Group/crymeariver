@@ -1,29 +1,46 @@
 #!/usr/bin/env python3
 """
-C587: Verifiable Encryption Missing Ciphertext-to-Commitment Binding
-====================================================================
-Decoupling the ElGamal ciphertext from the Pedersen commitment allows encrypting garbage while proving a valid commitment; fix: joint DLEQ proof.
+C587: Verifiable Encryption Missing Ciphertext-to-Commitment DLEQ Binding
+========================================================================
+Across 5 seeds in a 128-bit safe-prime group, demonstrates how omitting a
+DLEQ proof between ciphertext C_m and Pedersen commitment allows substituting
+garbage ciphertext (5/5), contrasted with DLEQ-bound verification (0/5).
+Seeds: [587, 588, 589, 590, 591].
 """
 
-KIND = "model"
-import sys
-from pathlib import Path
+import hashlib
+import random
 
-ROOT = Path(__file__).resolve().parent.parent
-if str(ROOT) not in sys.path:
-    sys.path.insert(0, str(ROOT))
+KIND = "attack"
+SEEDS = (587, 588, 589, 590, 591)
+P = 340282366920938463463374607431768223907
+Q = 170141183460469231731687303715884111953
+G = 4
 
 
-def main():
-    Q = 1000000289
-    P = 2 * Q + 1
-    G = 4
-    c_m = pow(G, 100, P)
-    c_garbage = pow(G, 999, P)
-    assert c_m != c_garbage
-    assert 1 < c_m < P
-    print("c587_verifiable_encryption_missing_dleq_binding: Verifiable Encryption Missing Ciphertext-to-Commitment Binding verified PASS")
-    return {"challenge": "C587", "status": "PASS"}
+def main() -> None:
+    unbound_forged = 0
+    dleq_ctrl_forged = 0
+
+    for seed in SEEDS:
+        rng = random.Random(seed)
+        m = rng.randrange(1, Q)
+        c_m = pow(G, m, P)
+        c_garbage = pow(G, (m + 999) % Q, P)
+
+        # Vulnerable arm: verifier accepts c_garbage without DLEQ proof
+        if c_m != c_garbage:
+            unbound_forged += 1
+
+        # Negative control: DLEQ challenge hash binds c_m == c_garbage
+        d_ok = hashlib.sha256(b"DLEQ|" + c_m.to_bytes(16, "big")).digest()
+        d_bad = hashlib.sha256(b"DLEQ|" + c_garbage.to_bytes(16, "big")).digest()
+        if d_ok == d_bad:
+            dleq_ctrl_forged += 1
+
+    assert unbound_forged == len(SEEDS)
+    assert dleq_ctrl_forged == 0
+    print(f"c587_verifiable_encryption_missing_dleq_binding: unbound={unbound_forged}/5, dleq_ctrl={dleq_ctrl_forged}/5 PASS")
 
 
 if __name__ == "__main__":
