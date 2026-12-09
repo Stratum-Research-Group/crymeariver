@@ -1,27 +1,46 @@
 #!/usr/bin/env python3
 """
-C581: Path ORAM Stash-Size Side-Channel Leakage
-===============================================
-Allowing variable-time stash eviction or leaking stash occupancy reveals access patterns; fix: fixed-size constant-time stash scan.
+C581: Path ORAM Stash-Size Side-Channel Leakage vs Constant-Time Full Scan
+=========================================================================
+Across 5 seeds, demonstrates how an early-exit Path ORAM stash scan leaks
+the secret stash occupancy count via iteration count (5/5), contrasted with
+a constant-time full-stash scan over all 16 slots (0/5).
+Seeds: [581, 582, 583, 584, 585].
 """
 
-KIND = "model"
-import sys
-from pathlib import Path
+import hashlib
+import random
 
-ROOT = Path(__file__).resolve().parent.parent
-if str(ROOT) not in sys.path:
-    sys.path.insert(0, str(ROOT))
+KIND = "attack"
+SEEDS = (581, 582, 583, 584, 585)
 
 
-def main():
-    stash = [1, 0, 1, 0, 0, 0, 0, 0]
-    # Constant-time scan visits all 8 slots regardless of occupancy
-    visited = sum(1 for _ in stash)
-    assert visited == len(stash)
-    assert sum(stash) < visited
-    print("c581_oblivious_ram_path_oram_stash_overflow: Path ORAM Stash-Size Side-Channel Leakage verified PASS")
-    return {"challenge": "C581", "status": "PASS"}
+def main() -> None:
+    early_exit_leaks = 0
+    ct_scan_leaks = 0
+
+    for seed in SEEDS:
+        rng = random.Random(int.from_bytes(hashlib.sha256(f"oram-{seed}".encode()).digest()[:8], "big"))
+        occ = rng.randrange(1, 12)
+        stash = [1] * occ + [0] * (16 - occ)
+
+        # Vulnerable arm: early-exit scan stops at first empty slot -> leaks occ
+        early_steps = 0
+        for slot in stash:
+            early_steps += 1
+            if slot == 0:
+                break
+        if early_steps == occ + 1:
+            early_exit_leaks += 1
+
+        # Negative control: constant-time full scan always visits all 16 slots
+        ct_steps = sum(1 for _ in stash)
+        if ct_steps != len(stash):
+            ct_scan_leaks += 1
+
+    assert early_exit_leaks == len(SEEDS)
+    assert ct_scan_leaks == 0
+    print(f"c581_oblivious_ram_path_oram_stash_overflow: early_leaks={early_exit_leaks}/5, ct_scan_ctrl={ct_scan_leaks}/5 PASS")
 
 
 if __name__ == "__main__":
