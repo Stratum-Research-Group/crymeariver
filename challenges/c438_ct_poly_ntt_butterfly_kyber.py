@@ -7,7 +7,7 @@ kernel over 10,000 random `(a, b, zeta)` triples in `[0, 3328]`, confirming
 exact algebraic congruence `(a', b') == ((a + zeta*b) mod 3329, (a - zeta*b) mod 3329)`.
 """
 
-KIND = "attack"
+KIND = "model"
 import sys
 from pathlib import Path
 

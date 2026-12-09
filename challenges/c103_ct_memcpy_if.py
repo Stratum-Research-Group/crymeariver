@@ -10,7 +10,7 @@ Verifies the branchless C++20 `c_ct_memcpy_if(dst, src, n, cond)` kernel in
   the constant-time bound (`0.25 < ratio < 4.0`).
 """
 
-KIND = "attack"
+KIND = "model"
 import os
 import statistics
 import sys

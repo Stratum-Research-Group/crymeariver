@@ -11,7 +11,7 @@ metadata (`tenant_id || record_type`) into the AAD parameter:
   cross-tenant replays (`0/20`).
 """
 
-KIND = "attack"
+KIND = "model"
 import sys
 from pathlib import Path
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM

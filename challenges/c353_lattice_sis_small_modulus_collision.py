@@ -11,7 +11,7 @@ short difference `||x_1 - x_2||_inf <= 1` on an under-parameterized SIS instance
   600-sample budget.
 """
 
-KIND = "attack"
+KIND = "model"
 import hashlib
 import sys
 from pathlib import Path

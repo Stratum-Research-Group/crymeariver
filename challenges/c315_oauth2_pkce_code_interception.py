@@ -9,7 +9,7 @@ Demonstrates why RFC 7636 PKCE (`S256`) is mandatory for public OAuth 2.0 client
   rejects `100%` of intercepted codes without the client's secret verifier (`0/20`).
 """
 
-KIND = "attack"
+KIND = "model"
 import base64
 import hashlib
 import hmac

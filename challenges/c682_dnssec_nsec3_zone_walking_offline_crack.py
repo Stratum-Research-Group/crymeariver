@@ -7,7 +7,7 @@ an attacker can crack zone names offline via dictionary hashing; NSEC5 uses a
 VRF with a secret zone key so offline dictionary hashing is impossible.
 """
 
-KIND = "attack"
+KIND = "model"
 import hashlib
 import hmac
 

@@ -10,7 +10,7 @@ destroys integrity: a blind attacker forges a valid ciphertext/tag pair in
 - Control: Full 128-bit AES-GCM tag rejects 256/256 blind forgery attempts.
 """
 
-KIND = "attack"
+KIND = "model"
 import os
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 

@@ -12,7 +12,7 @@ Demonstrates why bidirectional encrypted channels MUST derive separate keys
   eliminates directional nonce clash (`0/20`).
 """
 
-KIND = "attack"
+KIND = "model"
 import hashlib
 import hmac
 import sys

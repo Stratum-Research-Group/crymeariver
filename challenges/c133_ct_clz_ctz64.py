@@ -8,7 +8,7 @@ Verifies the branchless SWAR C++20 `c_ct_clz64` and `c_ct_ctz64` kernels in
 - `66` boundary values (`0`, `2^64 - 1`, and all `64` single-bit powers `1 << k`).
 """
 
-KIND = "attack"
+KIND = "model"
 import os
 import secrets
 import sys

@@ -10,7 +10,7 @@ Demonstrates why RFC 7627 (Extended Master Secret) is mandatory for TLS 1.2:
   produces distinct master secrets for any divergent transcript (`0/20`).
 """
 
-KIND = "attack"
+KIND = "model"
 import hashlib
 import hmac
 import sys

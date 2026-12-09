@@ -4,7 +4,7 @@ C3: Shared-Prime Key Corpus (Batch GCD via Product Tree & Remainder Tree).
 Reference: Heninger et al., "Mining your Ps and Qs", USENIX Security 2012.
 """
 
-KIND = "attack"
+KIND = "model"
 
 import math
 import os

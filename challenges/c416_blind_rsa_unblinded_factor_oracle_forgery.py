@@ -15,7 +15,7 @@ Fix:
   homomorphism cannot transfer across distinct messages.
 """
 
-KIND = "attack"
+KIND = "model"
 import hashlib
 import math
 import sys

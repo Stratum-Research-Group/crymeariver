@@ -11,7 +11,7 @@ exponentially when the same FORS keypair signs too many messages:
   per FORS keypair) yields `0/10` forgeries.
 """
 
-KIND = "attack"
+KIND = "model"
 import hashlib
 import sys
 from pathlib import Path

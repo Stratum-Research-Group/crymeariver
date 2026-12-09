@@ -12,7 +12,7 @@ layer || tree || leaf_idx`) into every OTS hash:
   cross-index substitutions (`0/20`).
 """
 
-KIND = "attack"
+KIND = "model"
 import hashlib
 import hmac
 import sys

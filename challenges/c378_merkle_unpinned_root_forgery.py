@@ -11,7 +11,7 @@ against a pinned trusted `pk_root` rather than a root embedded in the proof:
   (`0/20`).
 """
 
-KIND = "attack"
+KIND = "model"
 import hashlib
 import hmac
 import sys

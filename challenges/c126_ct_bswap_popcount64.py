@@ -8,7 +8,7 @@ in `crypto_kernels.cpp` against Python reference implementations over:
 - `7` boundary values (`0`, `1`, `0xFF`, `1<<63`, `0x0123456789ABCDEF`, `0x5555...`, `2^64-1`).
 """
 
-KIND = "attack"
+KIND = "model"
 import os
 import secrets
 import sys

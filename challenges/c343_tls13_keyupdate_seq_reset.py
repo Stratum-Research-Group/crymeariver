@@ -11,7 +11,7 @@ transition on `KeyUpdate`:
   `seq = 0`) eliminates nonce reuse (`0/20`).
 """
 
-KIND = "attack"
+KIND = "model"
 import hashlib
 import hmac
 import sys

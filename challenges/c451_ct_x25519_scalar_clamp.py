@@ -7,7 +7,7 @@ kernel across 5,000 random 32-byte scalars, asserting RFC 7748 cofactor
 clearing (`s[0] & 7 == 0`) and fixed MSB (`s[31] & 128 == 0`, `s[31] & 64 == 64`).
 """
 
-KIND = "attack"
+KIND = "model"
 import sys
 from pathlib import Path
 

@@ -11,7 +11,7 @@ Demonstrates why deterministic ECDSA nonce derivation MUST mix the secret key
   from `msg` alone (`0/20` recovered).
 """
 
-KIND = "attack"
+KIND = "model"
 import hashlib
 import hmac
 import sys

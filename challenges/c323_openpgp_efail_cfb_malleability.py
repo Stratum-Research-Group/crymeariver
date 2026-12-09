@@ -11,7 +11,7 @@ injection attack against legacy OpenPGP without MDC/AEAD integrity:
   ciphertexts (`0/20`).
 """
 
-KIND = "attack"
+KIND = "model"
 import sys
 from pathlib import Path
 from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes

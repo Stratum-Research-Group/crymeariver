@@ -4,7 +4,7 @@ C5: ECDSA Biased-Nonce HNP Grid (P-256 & P-384) using fpylll LLL.
 Tests b in {32, 24, 16, 12, 8} and b=0 negative control (uniform nonces).
 """
 
-KIND = "attack"
+KIND = "model"
 
 import hashlib
 import random

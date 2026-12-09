@@ -15,7 +15,7 @@ Fix:
   reused.
 """
 
-KIND = "attack"
+KIND = "model"
 import hashlib
 import sys
 from pathlib import Path

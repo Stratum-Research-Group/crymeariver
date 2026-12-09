@@ -10,7 +10,7 @@ Demonstrates why NIST SP 800-38D forbids short authentication tags:
   the same query budget.
 """
 
-KIND = "attack"
+KIND = "model"
 import hashlib
 import hmac
 import sys

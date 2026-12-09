@@ -387,15 +387,21 @@ def _audit_depth() -> int:
                 [_eval_ast_iter_len(n.iter, consts) for n in ast.walk(tree) if isinstance(n, (ast.For, ast.comprehension))]
                 + [0]
             )
-            idents = (
-                [n.id.lower() for n in ast.walk(tree) if isinstance(n, ast.Name)]
-                + [n.name.lower() for n in ast.walk(tree) if isinstance(n, ast.FunctionDef)]
-                + [a.arg.lower() for n in ast.walk(tree) if isinstance(n, ast.FunctionDef) for a in n.args.args]
-            )
-            has_ctrl = any(any(tok in ident for tok in _AUDIT_CTRL_TOKENS) for ident in idents)
+            assert_idents = [
+                n.id.lower()
+                for a_node in non_const_asserts
+                for n in ast.walk(a_node.test)
+                if isinstance(n, ast.Name)
+            ] + [
+                n.attr.lower()
+                for a_node in non_const_asserts
+                for n in ast.walk(a_node.test)
+                if isinstance(n, ast.Attribute)
+            ]
+            has_ctrl = any(any(tok in ident for tok in _AUDIT_CTRL_TOKENS) for ident in assert_idents)
             if not (has_crypto and max_loop >= 5 and has_ctrl):
                 invalid_attack.append(
-                    f"{p.name}(crypto={has_crypto},loop={max_loop},ctrl={has_ctrl})"
+                    f"{p.name}(crypto={has_crypto},loop={max_loop},ctrl_assert={has_ctrl})"
                 )
 
     try:

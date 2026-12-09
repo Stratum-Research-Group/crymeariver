@@ -11,7 +11,7 @@ Demonstrates why TLS servers MUST rotate Session Ticket Encryption Keys
   retroactive decryption of past tickets (`0/20`).
 """
 
-KIND = "attack"
+KIND = "model"
 import sys
 from pathlib import Path
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM

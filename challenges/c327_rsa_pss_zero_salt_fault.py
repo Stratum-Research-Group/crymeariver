@@ -11,7 +11,7 @@ RSA-PSS:
   so `gcd(s_1 - s_2, N) == 1` even under a CRT fault (`0/10` factored).
 """
 
-KIND = "attack"
+KIND = "model"
 import hashlib
 import math
 import sys

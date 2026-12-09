@@ -12,7 +12,7 @@ the full `GroupContext`:
   `100%` of forked commits (`0/20`).
 """
 
-KIND = "attack"
+KIND = "model"
 import hashlib
 import hmac
 import sys

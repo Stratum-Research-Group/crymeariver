@@ -10,7 +10,7 @@ exhaustive key search:
 - Control: Full 128-bit AES key yields `0/10` recoveries under the same budget.
 """
 
-KIND = "attack"
+KIND = "model"
 import sys
 from pathlib import Path
 from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes

@@ -12,7 +12,7 @@ use identical unlabelled MAC formulas `HMAC(K, nonce)`:
   `100%` of reflection attacks (`0/20`).
 """
 
-KIND = "attack"
+KIND = "model"
 import hashlib
 import hmac
 import sys

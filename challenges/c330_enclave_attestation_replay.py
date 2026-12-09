@@ -10,7 +10,7 @@ fresh verifier-generated challenge nonce into `quote.report_data`:
   rejects `100%` of replayed quotes (`0/20`).
 """
 
-KIND = "attack"
+KIND = "model"
 import hmac
 import sys
 from pathlib import Path

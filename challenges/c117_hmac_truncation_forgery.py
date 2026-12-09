@@ -7,7 +7,7 @@ in <= 256 attempts (`1/1`), whereas full 512-bit HMAC-SHA512 rejects `256/256`
 blind guesses (`0/256`).
 """
 
-KIND = "attack"
+KIND = "model"
 import hashlib
 import hmac
 import os

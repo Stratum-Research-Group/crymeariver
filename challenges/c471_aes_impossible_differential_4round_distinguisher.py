@@ -19,7 +19,7 @@ Fix:
   variants.
 """
 
-KIND = "attack"
+KIND = "model"
 import sys
 from pathlib import Path
 

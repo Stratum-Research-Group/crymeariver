@@ -17,7 +17,7 @@ Seeds: [1, 2, 3, 4, 5].
 import numpy as np
 from cryptography.hazmat.primitives.asymmetric import ec
 
-KIND = "attack"
+KIND = "model"
 SEEDS = (1, 2, 3, 4, 5)
 SECP256K1_N = 0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFEBAAEDCE6AF48A03BBFD25E8CD0364141
 NUM_CLASSES = 16

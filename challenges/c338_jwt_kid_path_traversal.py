@@ -11,7 +11,7 @@ in-memory allowlist and NEVER interpolated into filesystem paths:
   traversal `kid` values (`0/20`).
 """
 
-KIND = "attack"
+KIND = "model"
 import hashlib
 import hmac
 import sys

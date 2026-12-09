@@ -9,7 +9,7 @@ End-to-end 3-stage unauthenticated-encryption exfiltration chain:
 Mitigation: proves fixing ANY single stage breaks the end-to-end chain.
 """
 
-KIND = "attack"
+KIND = "model"
 import hashlib
 import hmac
 

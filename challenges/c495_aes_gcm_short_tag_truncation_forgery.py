@@ -14,7 +14,7 @@ Fix:
   tags below 96/128 bits).
 """
 
-KIND = "attack"
+KIND = "model"
 import hashlib
 import hmac
 import sys

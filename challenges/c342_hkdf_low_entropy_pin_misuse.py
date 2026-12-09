@@ -10,7 +10,7 @@ password-based KDF:
   256-bit high-entropy IKM) defeats fast HKDF brute-force (`0/20`).
 """
 
-KIND = "attack"
+KIND = "model"
 import hashlib
 import hmac
 import sys

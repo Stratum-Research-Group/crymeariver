@@ -9,7 +9,7 @@ Demonstrates why FIPS 203 (ML-KEM) uses Fujisaki-Okamoto implicit rejection:
   from a valid shared secret, yielding `0/20` oracle distinguishability.
 """
 
-KIND = "attack"
+KIND = "model"
 import hashlib
 import hmac
 import sys

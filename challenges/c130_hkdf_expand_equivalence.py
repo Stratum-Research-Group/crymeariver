@@ -8,7 +8,7 @@ Verifies RFC 5869 two-stage Extract-then-Expand equivalence:
 - Changing `salt` yields completely distinct output (`0/20` matches).
 """
 
-KIND = "attack"
+KIND = "model"
 import hashlib
 import hmac
 import os

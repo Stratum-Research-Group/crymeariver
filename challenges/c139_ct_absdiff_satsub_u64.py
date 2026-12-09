@@ -8,7 +8,7 @@ Verifies the branchless C++20 `c_ct_abs_diff_u64` (`|a - b|`) and
 - `36` boundary pairs (`{0, 1, 2^63-1, 2^63, 2^64-2, 2^64-1}^2`).
 """
 
-KIND = "attack"
+KIND = "model"
 import os
 import secrets
 import sys

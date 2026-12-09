@@ -7,7 +7,7 @@ used in Fujisaki-Okamoto implicit rejection to select `K_valid` vs `K_reject`
 without secret-dependent branches, across 1,000 random 32B/64B buffers.
 """
 
-KIND = "attack"
+KIND = "model"
 import sys
 from pathlib import Path
 

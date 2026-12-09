@@ -11,7 +11,7 @@ against a pinned list of trusted CT Log public keys and valid timestamps:
   `100%` of self-signed SCTs (`0/20`).
 """
 
-KIND = "attack"
+KIND = "model"
 import sys
 from pathlib import Path
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey

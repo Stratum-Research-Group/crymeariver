@@ -8,7 +8,7 @@ in `crypto_kernels.cpp` (safe for `r=0` and `r>=64` via `(-s) & 63`):
 - Edge shifts `{0, 1, 31, 32, 63, 64, 65, 128}` match on boundary values.
 """
 
-KIND = "attack"
+KIND = "model"
 import os
 import secrets
 import sys

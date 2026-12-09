@@ -14,7 +14,7 @@ Fix:
   multi-kilobyte buffers.
 """
 
-KIND = "attack"
+KIND = "model"
 import sys
 from pathlib import Path
 

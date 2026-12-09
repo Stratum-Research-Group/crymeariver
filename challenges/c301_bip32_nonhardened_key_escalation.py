@@ -12,7 +12,7 @@ derivation (`index < 2^31`):
   using the *private* parent key, preventing parent key recovery (`0/20`).
 """
 
-KIND = "attack"
+KIND = "model"
 import hashlib
 import hmac
 import sys

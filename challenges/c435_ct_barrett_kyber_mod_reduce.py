@@ -8,7 +8,7 @@ against exact Python `a % 3329`, confirming 0 mismatches and branchless
 constant-time modular reduction for ML-KEM polynomial arithmetic.
 """
 
-KIND = "attack"
+KIND = "model"
 import sys
 from pathlib import Path
 

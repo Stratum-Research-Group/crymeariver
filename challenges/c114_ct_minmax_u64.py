@@ -8,7 +8,7 @@ Verifies the branchless C++20 `c_ct_min_u64` and `c_ct_max_u64` kernels in
 - `36` boundary pairs (`{0, 1, 2^63-1, 2^63, 2^64-2, 2^64-1}^2`).
 """
 
-KIND = "attack"
+KIND = "model"
 import os
 import secrets
 import sys

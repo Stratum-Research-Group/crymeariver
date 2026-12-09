@@ -10,7 +10,7 @@ Demonstrates RFC 2104 key-hashing equivalence in HMAC-SHA256:
   so `HMAC(K, m) != HMAC(SHA256(K), m)` (`0/20` collisions).
 """
 
-KIND = "attack"
+KIND = "model"
 import hashlib
 import hmac
 import sys

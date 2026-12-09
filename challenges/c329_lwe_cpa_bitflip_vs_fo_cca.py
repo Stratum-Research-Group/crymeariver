@@ -10,7 +10,7 @@ Demonstrates why raw IND-CPA LWE/Kyber PKE is trivially malleable under IND-CCA:
   re-encryption check) detects `100%` of tampered ciphertexts (`0/20`).
 """
 
-KIND = "attack"
+KIND = "model"
 import hashlib
 import hmac
 import sys

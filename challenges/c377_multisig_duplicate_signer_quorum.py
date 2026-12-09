@@ -11,7 +11,7 @@ identities before checking `count >= t`:
   rejects `100%` of duplicated-signer submissions (`0/20`).
 """
 
-KIND = "attack"
+KIND = "model"
 import sys
 from pathlib import Path
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey

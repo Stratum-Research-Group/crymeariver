@@ -16,7 +16,7 @@ Fix:
   mismatch so invalid ciphertexts are indistinguishable from valid keys.
 """
 
-KIND = "attack"
+KIND = "model"
 import hashlib
 import hmac
 import sys

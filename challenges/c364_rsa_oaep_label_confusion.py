@@ -10,7 +10,7 @@ Demonstrates why RSA-OAEP decryption MUST verify `lHash == Hash(expected_L)`:
   `100%` of cross-context ciphertexts (`0/20`).
 """
 
-KIND = "attack"
+KIND = "model"
 import hashlib
 import hmac
 import sys

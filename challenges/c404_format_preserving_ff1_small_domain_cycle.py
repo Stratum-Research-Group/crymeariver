@@ -17,7 +17,7 @@ Fix:
   other records.
 """
 
-KIND = "attack"
+KIND = "model"
 import hashlib
 import hmac
 import sys
