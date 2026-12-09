@@ -3,7 +3,7 @@ CXXFLAGS = -O3 -march=native -std=c++20 -fopenmp -Wall -Wextra
 SO_CXXFLAGS = -O3 -march=x86-64-v2 -std=c++20 -fopenmp -Wall -Wextra
 NVCC ?= $(shell command -v nvcc || echo /usr/local/cuda/bin/nvcc)
 
-.PHONY: all cuda test test-cuda full bench-gpu lint typecheck ci-local check-results verify-ct-asm test-sanitizers test-corpora fuzz-smoke bench-ct install-dev dashboard doctor clean
+.PHONY: all cuda test test-cuda full bench-gpu lint typecheck ci-local check-results verify-ct-asm test-sanitizers test-corpora fuzz-smoke bench-ct lean-check install-dev dashboard doctor clean
 
 all: crypto_kernels libcrypto_kernels.so
 
@@ -84,3 +84,14 @@ doctor:
 clean:
 	rm -f crypto_kernels libcrypto_kernels.so batch_modexp c29_cayley_tensor_qubit lib_c29_cuda.so \
 	      crymeariver_turbo_challenges crymeariver_turbo_sha1 nist_seed_bench nist_seed_bench_gpu
+
+lean-check:
+	! grep -rnE '\b(sorry|admit)\b|^\s*axiom\s' pqc_and_formal/*.lean
+	@for f in pqc_and_formal/*.lean; do \
+		if grep -qE '^import Mathlib' "$$f"; then \
+			echo "Skipping Mathlib-dependent $$f"; \
+		else \
+			echo "Checking $$f..."; \
+			lean "$$f" || exit 1; \
+		fi; \
+	done
