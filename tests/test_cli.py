@@ -95,6 +95,40 @@ def test_registry_requires_kind():
         assert failed, "discover_challenges must raise ValueError when KIND is missing"
 
 
+def test_c718_falcon_rcdt_reference_table():
+    if str(ROOT) not in sys.path:
+        sys.path.insert(0, str(ROOT))
+    from challenges.c718_falcon_gaussian_sampler_timing import FALCON_RCDT_LIMBS
+
+    # Exact 54 uint32_t limbs from Falcon reference sign.c gaussian0_sampler
+    expected_flat = (
+        10745844, 3068844, 3741698, 5559083, 1580863, 8248194,
+        2260429, 13669192, 2736639, 708981, 4421575, 10046180,
+        169348, 7122675, 4136815, 30538, 13063405, 7650655,
+        4132, 14505003, 7826148, 417, 16768101, 11363290,
+        31, 8444042, 8086568, 1, 12844466, 265321,
+        0, 1232676, 13644283, 0, 38047, 9111839,
+        0, 870, 6138264, 0, 14, 12545723,
+        0, 0, 3104126, 0, 0, 28824,
+        0, 0, 198, 0, 0, 1,
+    )
+    flat = tuple(x for row in FALCON_RCDT_LIMBS for x in row)
+    assert flat == expected_flat, "C718 FALCON_RCDT_LIMBS diverged from Falcon sign.c"
+
+
+def test_results_json_covers_registry():
+    import json
+    if str(ROOT) not in sys.path:
+        sys.path.insert(0, str(ROOT))
+    from challenges.registry import discover_challenges
+
+    entries = discover_challenges(ROOT / "challenges")
+    rows = json.loads((ROOT / "RESULTS.json").read_text(encoding="utf-8"))
+    recorded = {r["script"] for r in rows}
+    missing = [e.script for e in entries if e.script not in recorded]
+    assert not missing, f"RESULTS.json missing {len(missing)} challenges: {missing[:5]}"
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_") and callable(fn):
