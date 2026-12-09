@@ -27,9 +27,10 @@
 | :--- | :--- | :--- |
 | **Total Challenges** | **700** (`697` Python + `3` SageMath, `11` categories, `20` multi-stage chains) | `challenges/registry.py` auto-discovery |
 | **Milestone Meta-Gates** | **10** (`C100`, `C200`, `C250`, `C300`, `C350`, `C400`, `C500`, `C550`, `C600`, `C700`) | Serial post-pool integrity & version sync |
-| **Branchless C++20 CT Kernels** | **28** scalar `c_ct_*` symbols (`0 jcc`) + AVX2 SIMD + anti-DSE zeroize | `crymeariver_cli.py verify-ct-asm` |
+| **Branchless C++20 CT Kernels** | **28** scalar `c_ct_*` symbols (`0 jcc`) + PQC `c_mlkem_barrett_reduce_ct` & `c_mldsa_montgomery_reduce_ct` + AVX2 SIMD | `crymeariver_cli.py verify-ct-asm` |
+| **Lean 4 Formal Proofs** | **5** standalone pure Lean 4 specs (`ConstantTimePrimitives`, `LatticeCryptoDefs`, `QuantumFactoringSpec`, `WordRAMComplexity`, `AnalyticNumberTheorySpec`) | `make lean-check` (`C13` pilot) |
 | **Statistical Timing Tests** | **4** `dudect` Welch's *t*-test kernels (`pow_mod64`, `memcmp`, `sbox`, `pow_mod896`) | `crypto_kernels.cpp` + `kernels_ctypes.py` |
-| **Full Parallel Fast Sweep** | `OK=718`, `SKIP=3`, `FAIL=0` (`~82s` on 8 cores, `--seed 1337`) | `python3 challenges/run_all.py --fast --json` |
+| **Full Parallel Fast Sweep** | `C1`–`C700` (with `C3` & `C7` `--fast` support, `--seed 1337`) | `python3 challenges/run_all.py --fast --json` |
 | **Interactive Dashboard** | Static dark-mode explorer + charts ([GitHub Pages](https://stratum-research-group.github.io/crymeariver/)) | `crymeariver_cli.py build-dashboard` |
 | **Repo & Docs Hygiene** | `0` secret/PEM leaks, `700/700` challenge IDs documented | `audit-repo`, `check-docs`, `audit-depth` |
 

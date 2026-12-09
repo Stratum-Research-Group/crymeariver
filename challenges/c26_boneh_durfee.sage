@@ -115,4 +115,5 @@ def boneh_durfee_test(bits: int = 512, delta: float = 0.27, trials: int = 3):
 
 import os
 
-boneh_durfee_test(bits=512, delta=0.26, trials=1 if os.environ.get("CRYMEARIVER_FAST") == "1" else 3)
+_FAST = os.environ.get("CRYMEARIVER_FAST") == "1"
+boneh_durfee_test(bits=256 if _FAST else 512, delta=0.26, trials=1 if _FAST else 3)

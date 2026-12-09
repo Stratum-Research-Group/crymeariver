@@ -324,6 +324,19 @@ uint64_t c_select_u64_ct(uint64_t a, uint64_t b, uint64_t cond) {
     uint64_t mask = -(cond & 1ULL);
     return (a & ~mask) | (b & mask);
 }
+int32_t c_mlkem_barrett_reduce_ct(int32_t a) {
+    const int16_t v = ((1 << 26) + 3329 / 2) / 3329;
+    int32_t t = ((int32_t)v * a + (1 << 25)) >> 26;
+    t *= 3329;
+    return a - t;
+}
+int32_t c_mldsa_montgomery_reduce_ct(int64_t a) {
+    const int32_t q = 8380417;
+    const int32_t qinv = 58728449;
+    int32_t t = (int32_t)((uint64_t)a * (uint64_t)qinv);
+    t = (int32_t)((a - (int64_t)t * (int64_t)q) >> 32);
+    return t;
+}
 void c_ct_cswap_u64(uint64_t* a, uint64_t* b, uint64_t cond) {
     uint64_t mask = -(cond & 1ULL);
     uint64_t t = mask & (*a ^ *b);

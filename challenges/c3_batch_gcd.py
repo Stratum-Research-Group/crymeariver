@@ -5,7 +5,9 @@ Reference: Heninger et al., "Mining your Ps and Qs", USENIX Security 2012.
 """
 
 import math
+import os
 import random
+import sys
 import time
 
 
@@ -68,6 +70,11 @@ def run_unplanted_control(N_keys: int = 100, bits: int = 128, seed: int = 99):
 
 
 def main():
+    fast = os.environ.get("CRYMEARIVER_FAST") == "1" or "--fast" in sys.argv
+    if fast:
+        run_corpus(N_keys=64, K_planted=4, bits=256, seed=42)
+        run_unplanted_control(N_keys=16, bits=64, seed=99)
+        return
     run_corpus(N_keys=1000, K_planted=20, bits=512, seed=42)
     run_corpus(N_keys=10000, K_planted=20, bits=512, seed=43)
     run_unplanted_control(N_keys=100, bits=128, seed=99)
