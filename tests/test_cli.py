@@ -17,7 +17,7 @@ def _run(*args: str) -> subprocess.CompletedProcess:
 def test_cli_list():
     r = _run("list")
     assert r.returncode == 0, r.stderr
-    assert "Total: 700 challenges" in r.stdout
+    assert "Total: 750 challenges" in r.stdout
 
 
 def test_cli_doctor():
@@ -65,7 +65,25 @@ def test_cli_audit_depth():
 def test_cli_export_inventory():
     r = _run("export-inventory")
     assert r.returncode == 0, r.stderr
-    assert '"total_challenges": 700' in r.stdout
+    assert '"total_challenges": 750' in r.stdout
+
+
+def test_registry_requires_kind():
+    import tempfile
+
+    if str(ROOT) not in sys.path:
+        sys.path.insert(0, str(ROOT))
+    from challenges.registry import discover_challenges
+
+    with tempfile.TemporaryDirectory() as td:
+        p = Path(td) / "c999_missing_kind.py"
+        p.write_text('"""Doc."""\ndef main():\n    assert 1 + 1 == 2\n', encoding="utf-8")
+        failed = False
+        try:
+            discover_challenges(td)
+        except ValueError:
+            failed = True
+        assert failed, "discover_challenges must raise ValueError when KIND is missing"
 
 
 if __name__ == "__main__":

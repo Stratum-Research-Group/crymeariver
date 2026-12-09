@@ -4,6 +4,8 @@ C8: Hastad Broadcast Attack (e=3, k=3 recipients, 2048-bit moduli, 200 seeds)
 plus RSA-OAEP padded negative control (0/200 recovered).
 """
 
+KIND = "attack"
+
 import math
 import random
 import time
@@ -65,7 +67,8 @@ def main():
             oaep_recovered += 1
 
     ms = (time.perf_counter() - t0) * 1000
-    assert recovered == trials and oaep_recovered == 0
+    assert recovered == trials
+    assert oaep_recovered == 0
     print(f"C8 Hastad (e=3, 2048-bit): unpadded={recovered}/{trials}, oaep_ctrl={oaep_recovered}/{trials} ({ms:.1f} ms)")
 
 

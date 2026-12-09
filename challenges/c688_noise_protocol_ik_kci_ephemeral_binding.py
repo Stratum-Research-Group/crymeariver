@@ -6,6 +6,8 @@ If a handshake derives session keys only from static-static (ss) or
 ephemeral-static (es) DH, compromising the responder's static key enables KCI.
 Mixing `ee || es || se` ensures ephemeral-ephemeral (`ee`) freshness blocks KCI.
 """
+
+KIND = "model"
 import hashlib
 
 
@@ -21,6 +23,7 @@ def main():
     k_full = hashlib.sha256(f"{ee}|{es}|{se}".encode()).digest()
     k_no_ee = hashlib.sha256(f"{es}|{se}".encode()).digest()
     assert k_full != k_no_ee
+    assert len(k_full) == 32
     print("c688_noise_protocol_ik_kci_ephemeral_binding: ee||es||se Noise IK transcript separates from static-only KCI key PASS")
     return {"challenge": "C688", "status": "PASS"}
 

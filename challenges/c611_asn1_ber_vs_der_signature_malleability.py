@@ -9,6 +9,8 @@ without invalidating verification (Bitcoin BIP-66).
 Fix: enforce strict canonical DER encoding (minimal length, no redundant 0x00).
 """
 
+KIND = "model"
+
 
 def encode_der_int(x: int) -> bytes:
     raw = x.to_bytes((x.bit_length() + 7) // 8 or 1, "big")

@@ -8,6 +8,8 @@ Implements RFC 6979 Section 3.2 deterministic nonce `k` generation for P-256:
 - Signing 20 distinct messages with the same private key produces `20/20`
   distinct nonces `k` in `[1, q - 1]`.
 """
+
+KIND = "attack"
 import hashlib
 import hmac
 import secrets

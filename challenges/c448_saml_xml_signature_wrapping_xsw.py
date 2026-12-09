@@ -15,6 +15,8 @@ Fix:
   `ID` matches the verified `<Reference URI>` and reject documents with
   multiple/unverified assertions or duplicate IDs.
 """
+
+KIND = "model"
 import hashlib
 import hmac
 import sys

@@ -10,6 +10,7 @@ import time
 from sage.all import ZZ, PolynomialRing, Matrix, next_prime, set_random_seed, inverse_mod
 
 set_random_seed(2026)
+KIND = "attack"
 
 
 def boneh_durfee_recover(N, e, delta: float = 0.26, m: int = 6, t: int = 2):

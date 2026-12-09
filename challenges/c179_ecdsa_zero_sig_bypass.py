@@ -9,6 +9,8 @@ Demonstrates CVE-2022-21449 ("Psychic Signatures") style ECDSA bypass:
 - Control: Strict FIPS 186-4 range check (`1 <= r < n` and `1 <= s < n`)
   rejects `20/20` zero-signature forgeries (`0/20`).
 """
+
+KIND = "model"
 P256_N = 0xFFFFFFFF00000000FFFFFFFFFFFFFFFFBCE6FAADA7179E84F3B9CAC2FC632551
 
 

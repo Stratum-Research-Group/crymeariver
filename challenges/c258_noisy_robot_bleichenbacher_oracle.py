@@ -10,6 +10,8 @@ Upgrades textbook padding-oracle attacks to a noisy real-world timing oracle
 - Control: RSA-OAEP with implicit rejection returns uniform random error
   regardless of plaintext parity/padding (`0/5` recovered).
 """
+
+KIND = "model"
 from fractions import Fraction
 import sys
 from pathlib import Path
@@ -116,7 +118,8 @@ def main():
         if any(pow(c, e, n) == ct for c in range(max(0, lo - 4), min(n, hi + 5))):
             oaep_ctrl += 1
 
-    assert recovered == trials and oaep_ctrl == 0
+    assert recovered == trials
+    assert oaep_ctrl == 0
     print(f"c258_noisy_robot_bleichenbacher_oracle: recovered={recovered}/{trials}, oaep_implicit_ctrl={oaep_ctrl}/{trials}")
 
 

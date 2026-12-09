@@ -7,6 +7,8 @@ Verifies the branchless C++20 `c_ct_ge_u64(a, b)` and
 boundary values (`0`, `1`, `2^63-1`, `2^63`, `2^64-1`) and 5,000 random
 triples, ensuring exact results with zero secret-dependent branches.
 """
+
+KIND = "attack"
 import sys
 from pathlib import Path
 

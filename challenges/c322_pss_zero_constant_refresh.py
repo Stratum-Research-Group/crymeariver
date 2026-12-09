@@ -12,6 +12,8 @@ refresh polynomial's Feldman VSS commitments:
 - Control: Checking `C_0 == 1` (identity element) rejects `100%` of non-zero
   constant refresh polynomials (`0/20`).
 """
+
+KIND = "model"
 import sys
 from pathlib import Path
 
@@ -49,7 +51,8 @@ def main():
         if c0 == 1:
             corrupted_vss_c0 += 1
 
-    assert corrupted_unchecked == trials and corrupted_vss_c0 == 0
+    assert corrupted_unchecked == trials
+    assert corrupted_vss_c0 == 0
     print(f"c322_pss_zero_constant_refresh: corrupted={corrupted_unchecked}/{trials}, vss_c0_ctrl={corrupted_vss_c0}/{trials}")
 
 

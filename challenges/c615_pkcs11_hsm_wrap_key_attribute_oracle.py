@@ -10,6 +10,8 @@ wrapped form!
 Fix: enforce `CKA_EXTRACTABLE=False` (or `CKA_WRAP_WITH_TRUSTED=True` with
 SO-only `CKA_TRUSTED` wrapping keys).
 """
+
+KIND = "model"
 import hashlib
 
 

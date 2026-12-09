@@ -10,6 +10,8 @@ the same keypair signs a message `M` and its bitwise complement `~M`:
 - Control: Strict one-time key deletion after the first signature prevents
   signing `~M`, blocking universal forgery (`0/20`).
 """
+
+KIND = "attack"
 import hashlib
 import sys
 from pathlib import Path
@@ -65,7 +67,8 @@ def main():
         if m_target != m1 and lamport_verify(pk, m_target, sig1):
             one_time_ctrl += 1
 
-    assert forged_reused == trials and one_time_ctrl == 0
+    assert forged_reused == trials
+    assert one_time_ctrl == 0
     print(f"c370_lamport_ots_complement_extraction: forged={forged_reused}/{trials}, one_time_ctrl={one_time_ctrl}/{trials}")
 
 

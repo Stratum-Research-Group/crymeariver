@@ -9,6 +9,8 @@ password-based KDF:
 - Control: Pre-stretching with salted memory-hard `scrypt` (or using a
   256-bit high-entropy IKM) defeats fast HKDF brute-force (`0/20`).
 """
+
+KIND = "attack"
 import hashlib
 import hmac
 import sys
@@ -44,7 +46,8 @@ def main():
         if any(hmac.compare_digest(hkdf_extract(salt, f"{g:04d}".encode()), prk_strong) for g in range(1000)):
             cracked_high_ikm += 1
 
-    assert cracked_pin == trials and cracked_high_ikm == 0
+    assert cracked_pin == trials
+    assert cracked_high_ikm == 0
     print(f"c342_hkdf_low_entropy_pin_misuse: cracked_pin={cracked_pin}/{trials}, high_ikm_ctrl={cracked_high_ikm}/{trials}")
 
 

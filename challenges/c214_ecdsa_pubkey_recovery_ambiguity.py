@@ -9,6 +9,8 @@ when the recovery parity bit `v` is omitted:
 - Attack: `20/20` signatures yield 2 distinct valid candidate public keys (`Q1 != Q2`).
 - Control: `0/20` ambiguities remain when the parity bit `v = y & 1` is bound.
 """
+
+KIND = "attack"
 import hashlib
 import random
 

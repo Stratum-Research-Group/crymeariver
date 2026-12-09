@@ -10,6 +10,8 @@ metadata (`tenant_id || record_type`) into the AAD parameter:
 - Control: Passing `aad = f"tenant={tenant_id}".encode()` rejects `100%` of
   cross-tenant replays (`0/20`).
 """
+
+KIND = "attack"
 import sys
 from pathlib import Path
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
@@ -44,7 +46,8 @@ def main():
         except Exception:
             pass
 
-    assert replayed_no_aad == trials and replayed_with_aad == 0
+    assert replayed_no_aad == trials
+    assert replayed_with_aad == 0
     print(f"c361_aead_aad_omission_replay: replayed_no_aad={replayed_no_aad}/{trials}, aad_bound_ctrl={replayed_with_aad}/{trials}")
 
 

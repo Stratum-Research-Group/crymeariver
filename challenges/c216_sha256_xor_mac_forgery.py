@@ -9,6 +9,8 @@ the XOR tag completely unchanged without knowing K:
   produce identical tags under XOR-MAC.
 - Control: `0/20` forged messages verify under HMAC-SHA256.
 """
+
+KIND = "attack"
 import hashlib
 import hmac
 import os

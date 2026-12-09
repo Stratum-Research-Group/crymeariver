@@ -10,6 +10,8 @@ timing oracle:
 - Control: Constant-time OAEP decryption with unified indistinguishable error
   (50% random coin flip) yields `0/5` recoveries.
 """
+
+KIND = "model"
 from fractions import Fraction
 import math
 import sys
@@ -94,7 +96,8 @@ def main():
         if any(pow(c, e, n) == ct for c in range(max(0, int(lo_c) - 2), min(n, int(hi_c) + 3))):
             ct_oaep_ctrl += 1
 
-    assert recovered == trials and ct_oaep_ctrl == 0
+    assert recovered == trials
+    assert ct_oaep_ctrl == 0
     print(f"c318_noisy_manger_oaep_oracle: recovered={recovered}/{trials}, ct_oaep_ctrl={ct_oaep_ctrl}/{trials}")
 
 

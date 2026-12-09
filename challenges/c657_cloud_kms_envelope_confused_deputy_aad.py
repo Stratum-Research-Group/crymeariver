@@ -9,6 +9,8 @@ and recover Tenant A's plaintext!
 Fix: bind `EncryptionContext={"tenant_id": tenant}` as mandatory AAD in both
 `GenerateDataKey`/`Encrypt` and `Decrypt` (enforced by IAM condition).
 """
+
+KIND = "model"
 import hashlib
 import hmac
 

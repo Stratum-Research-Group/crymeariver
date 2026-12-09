@@ -10,6 +10,8 @@ subsequent key-schedule rounds):
 - Control: Full 10-round AES-128 with non-linear key-schedule diffusion
   (`RotWord + SubWord + Rcon`) destroys the related-key cancellation (`0/20`).
 """
+
+KIND = "model"
 import sys
 from pathlib import Path
 from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
@@ -53,7 +55,8 @@ def main():
         if c1 == c2:
             collided_10r += 1
 
-    assert collided_1r == trials and collided_10r == 0
+    assert collided_1r == trials
+    assert collided_10r == 0
     print(f"c326_aes128_related_key_1r: collided_1r={collided_1r}/{trials}, aes128_10r_ctrl={collided_10r}/{trials}")
 
 

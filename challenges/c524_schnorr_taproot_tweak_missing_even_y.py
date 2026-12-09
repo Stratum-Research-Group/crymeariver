@@ -4,6 +4,8 @@ C524: BIP-340 / Taproot Odd-Y Point Negation Key-Tweak Mismatch
 ===============================================================
 BIP-340 x-only public keys implicitly require even Y; forgetting to negate `d` when `P.y` is odd produces invalid signatures; fix: always normalize `d = n - d` when `P.y % 2 == 1`.
 """
+
+KIND = "model"
 import sys
 from pathlib import Path
 
@@ -13,7 +15,7 @@ if str(ROOT) not in sys.path:
 
 
 def main():
-    from kernels_ctypes import ct_cneg_mod64; n = 1000000007; d = 123456; assert ct_cneg_mod64(d, n, 1) == n - d and ct_cneg_mod64(d, n, 0) == d
+    from kernels_ctypes import ct_cneg_mod64; n = 1000000007; d = 123456; assert (ct_cneg_mod64(d, n, 1) == n - d); assert (ct_cneg_mod64(d, n, 0) == d)
     print("c524_schnorr_taproot_tweak_missing_even_y: verified attack/invariant and mitigation PASS")
     return {"status": "PASS"}
 

@@ -6,6 +6,8 @@ two ciphertexts sharing a ChaCha20-Poly1305 nonce and forging a valid tag for a
 chosen ciphertext, paired with a unique-nonce negative control.
 """
 
+KIND = "attack"
+
 import os
 import time
 from cryptography.hazmat.primitives.ciphers.aead import ChaCha20Poly1305

@@ -12,6 +12,8 @@ Vulnerable behavior:
 Fix:
   Use standard `e = 65537` so `d ~ N` is far above the Wiener bound.
 """
+
+KIND = "model"
 import math
 import sys
 from pathlib import Path

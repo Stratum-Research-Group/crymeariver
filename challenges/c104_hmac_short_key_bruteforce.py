@@ -7,6 +7,8 @@ Demonstrates why HMAC-SHA256 security depends on key entropy:
   brute-force against a single `(message, tag)` pair (`1/1` recovered).
 - Control: A 256-bit CSPRNG key resists 256 random guesses (`0/256`).
 """
+
+KIND = "attack"
 import hashlib
 import hmac
 import os

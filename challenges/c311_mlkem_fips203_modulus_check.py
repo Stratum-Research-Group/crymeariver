@@ -10,6 +10,8 @@ decoded coefficient of an ML-KEM encapsulation key `ek` (`q = 3329`):
 - Control: Strict FIPS 203 modulus validation (`all(c < 3329)`) rejects `100%`
   of non-canonical keys (`0/20` accepted).
 """
+
+KIND = "model"
 import sys
 from pathlib import Path
 
@@ -64,7 +66,8 @@ def main():
         if fips203_ek_valid(malformed_ek):
             accepted_fips203 += 1
 
-    assert accepted_unchecked == trials and accepted_fips203 == 0
+    assert accepted_unchecked == trials
+    assert accepted_fips203 == 0
     print(f"c311_mlkem_fips203_modulus_check: unchecked_accepted={accepted_unchecked}/{trials}, fips203_ctrl={accepted_fips203}/{trials}")
 
 

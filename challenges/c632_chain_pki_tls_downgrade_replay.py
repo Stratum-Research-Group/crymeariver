@@ -9,6 +9,8 @@ End-to-end 3-stage TLS/PKI chain:
 Mitigation: proves fixing ANY single stage breaks the end-to-end chain.
 """
 
+KIND = "model"
+
 
 def run_chain(fix_stage: int = 0) -> bool:
     # Stage 1 (C612): X.509 Name Constraints bypass via SAN

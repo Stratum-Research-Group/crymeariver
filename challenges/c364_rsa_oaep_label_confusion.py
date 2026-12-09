@@ -9,6 +9,8 @@ Demonstrates why RSA-OAEP decryption MUST verify `lHash == Hash(expected_L)`:
 - Control: Strict `hmac.compare_digest(lHash, SHA256(expected_L))` rejects
   `100%` of cross-context ciphertexts (`0/20`).
 """
+
+KIND = "attack"
 import hashlib
 import hmac
 import sys
@@ -41,7 +43,8 @@ def main():
         if hmac.compare_digest(db_staging[:32], lhash_prod):
             confused_checked += 1
 
-    assert confused_no_label == trials and confused_checked == 0
+    assert confused_no_label == trials
+    assert confused_checked == 0
     print(f"c364_rsa_oaep_label_confusion: confused={confused_no_label}/{trials}, lhash_check_ctrl={confused_checked}/{trials}")
 
 

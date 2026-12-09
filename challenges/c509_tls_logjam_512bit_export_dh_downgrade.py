@@ -12,6 +12,8 @@ Fix:
   Disable all DHE_EXPORT cipher suites and enforce >= 2048-bit DH / X25519
   plus TLS 1.3 transcript signing over ClientHello/ServerHello.
 """
+
+KIND = "model"
 import math
 import sys
 from pathlib import Path

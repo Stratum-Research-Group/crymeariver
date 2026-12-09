@@ -10,6 +10,8 @@ against a pinned trusted `pk_root` rather than a root embedded in the proof:
 - Control: Pinning `trusted_root` rejects `100%` of self-signed Merkle proofs
   (`0/20`).
 """
+
+KIND = "attack"
 import hashlib
 import hmac
 import sys
@@ -44,7 +46,8 @@ def main():
         if hmac.compare_digest(leaf_hash(evil_leaf), trusted_root):
             forged_pinned += 1
 
-    assert forged_unpinned == trials and forged_pinned == 0
+    assert forged_unpinned == trials
+    assert forged_pinned == 0
     print(f"c378_merkle_unpinned_root_forgery: forged_unpinned={forged_unpinned}/{trials}, pinned_root_ctrl={forged_pinned}/{trials}")
 
 

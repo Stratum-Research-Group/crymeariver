@@ -4,6 +4,8 @@ C526: Bleichenbacher Million-Message Interval Shrinkage
 =======================================================
 2B-3B interval narrowing recovers exact RSA PKCS#1 v1.5 plaintext; fix: RSA-OAEP.
 """
+
+KIND = "model"
 import sys
 from pathlib import Path
 

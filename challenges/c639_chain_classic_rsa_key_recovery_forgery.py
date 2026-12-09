@@ -9,6 +9,8 @@ End-to-end 4-stage classic RSA/CBC chain:
   4. AES-CBC padding oracle (C18) recovers plaintext byte via PKCS#7 oracle.
 Mitigation: proves fixing ANY single stage breaks the end-to-end chain.
 """
+
+KIND = "model"
 import math
 
 

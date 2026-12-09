@@ -9,6 +9,8 @@ knowing the next `IV2` submits `P2 = P1_guess ^ IV1 ^ IV2`:
   the plaintext guess with 100% certainty (`20/20` distinguished).
 - Control: Unpredictable random IVs per message yield `0/20` matches.
 """
+
+KIND = "attack"
 import os
 from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
 

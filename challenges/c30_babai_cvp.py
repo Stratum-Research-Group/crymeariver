@@ -6,6 +6,8 @@ Implements Gram-Schmidt orthogonalization + Babai's Nearest Plane algorithm
 on LLL-reduced lattices via fpylll, with a large-noise negative control.
 """
 
+KIND = "attack"
+
 import math
 import random
 import time
@@ -86,7 +88,8 @@ def main():
         if np.array_equal(v_ctrl, v_true):
             ctrl_ok += 1
 
-    assert ok == trials and ctrl_ok == 0
+    assert ok == trials
+    assert ctrl_ok == 0
     ms = (time.perf_counter() - t0) * 1000
     print(f"C30 Babai CVP (n={n}): {ok}/{trials} recovered, large_noise_ctrl={ctrl_ok}/{trials}, log10_defect={defect_before_sum/trials:.1f}->{defect_after_sum/trials:.2f} ({ms:.1f} ms)")
 

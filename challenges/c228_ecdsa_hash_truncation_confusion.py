@@ -10,6 +10,8 @@ same ECDSA signature:
   the verifier truncates raw messages to 32 bytes.
 - Control: `0/20` extended messages verify under standard SHA-256 ECDSA.
 """
+
+KIND = "attack"
 from cryptography.exceptions import InvalidSignature
 from cryptography.hazmat.primitives import hashes
 from cryptography.hazmat.primitives.asymmetric import ec, utils

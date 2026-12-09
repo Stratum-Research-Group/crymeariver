@@ -14,6 +14,8 @@ Fix:
   construction `h = H_G("PEDERSEN-H-v1")` whose discrete log relative
   to `g` is unknown to every party.
 """
+
+KIND = "model"
 import hashlib
 import sys
 from pathlib import Path

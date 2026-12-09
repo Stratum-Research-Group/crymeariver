@@ -9,6 +9,8 @@ precomputed lookup/rainbow tables:
 - Control: Per-user 128-bit random salt + memory-hard `hashlib.scrypt`
   invalidates the precomputed table completely (`0/20` cracked).
 """
+
+KIND = "model"
 import hashlib
 import sys
 from pathlib import Path
@@ -40,7 +42,8 @@ def main():
         if rainbow.get(h_scrypt) == pw:
             cracked_salted_scrypt += 1
 
-    assert cracked_unsalted == trials and cracked_salted_scrypt == 0
+    assert cracked_unsalted == trials
+    assert cracked_salted_scrypt == 0
     print(f"c304_rainbow_table_vs_salted_scrypt: cracked_unsalted={cracked_unsalted}/{trials}, salted_scrypt_ctrl={cracked_salted_scrypt}/{trials}")
 
 

@@ -6,6 +6,8 @@ matching and single-bit-flipped buffers, and checks constant-time ratio between
 byte-0 mismatch and byte-63 mismatch.
 """
 
+KIND = "attack"
+
 import sys
 import time
 from pathlib import Path

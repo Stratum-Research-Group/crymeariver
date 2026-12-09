@@ -13,6 +13,8 @@ Fix:
   (`asm volatile("" ::: "memory")`), verified across unaligned and
   multi-kilobyte buffers.
 """
+
+KIND = "attack"
 import sys
 from pathlib import Path
 

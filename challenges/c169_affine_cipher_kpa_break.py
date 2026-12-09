@@ -11,6 +11,8 @@ completely broken by 2 known plaintext-ciphertext bytes `(p0, c0)` and
 - Control: AES-128-ECB is non-affine; fitting `(a, b)` fails to predict a 3rd
   block (`0/20`).
 """
+
+KIND = "attack"
 import os
 import secrets
 from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes

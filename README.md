@@ -17,7 +17,7 @@
 [![CUDA](https://img.shields.io/badge/CUDA-sm__120-76B900.svg)](https://developer.nvidia.com/cuda-toolkit)
 [![Organization](https://img.shields.io/badge/Owner-Stratum%20Research%20Group-black.svg)](https://github.com/Stratum-Research-Group/crymeariver)
 
-**Crymeariver** (*Cry Me a River*) is an open-source cryptographic research, attack-reproduction, and hardening workbench created by **Nicholas Charles Mynhardt** (**Stratum Research Group**). Spanning **750 reproducible challenges (`C1`–`C750`)** across **11 categories** — including **30 frontier challenges (`C601`–`C630`)**, **20 multi-stage exploit chains (`C631`–`C650`)**, **50 Wycheproof/RFC/TEE/ZK conformance challenges (`C651`–`C700`)**, and **50 next-generation PQC/ZK/MPC/Hardware/Agentic challenges (`C701`–`C750`)** — it pairs real-world classical, lattice, post-quantum, zero-knowledge, FHE, MPC, side-channel, hardware, and protocol-level cryptographic failures with bare-metal **C++20/OpenMP/AVX2** and **CUDA (`sm_120`)** kernels, automated **`objdump` branchless (`0 jcc` / ARM64) verification**, **`dudect` Welch's *t*-tests**, pure **Lean 4 formal proofs**, and verified mitigations.
+**Crymeariver** (*Cry Me a River*) is an open-source cryptographic research, attack-reproduction, and hardening workbench created by **Nicholas Charles Mynhardt** (**Stratum Research Group**). Spanning **750 challenges (`C1`–`C750`: `292` attack reproductions, `458` models)** across **11 categories** — including **30 frontier challenges (`C601`–`C630`)**, **20 multi-stage exploit chains (`C631`–`C650`)**, **50 Wycheproof/RFC/TEE/ZK conformance challenges (`C651`–`C700`)**, and **50 next-generation PQC/ZK/MPC/Hardware/Agentic items (`C701`–`C750`)** — it pairs real-world classical, lattice, post-quantum, zero-knowledge, FHE, MPC, side-channel, hardware, and protocol-level cryptographic failures and conformance models with bare-metal **C++20/OpenMP/AVX2** and **CUDA (`sm_120`)** kernels, automated **`objdump` branchless (`0 jcc` / ARM64) verification**, **`dudect` Welch's *t*-tests**, pure **Lean 4 formal proofs**, and verified mitigations.
 
 ---
 
@@ -25,14 +25,14 @@
 
 | Metric | Value | Verification Gate |
 | :--- | :--- | :--- |
-| **Total Challenges** | **750** (`747` Python + `3` SageMath, `704` attacks + `46` models, `11` categories, `20` multi-stage chains) | `challenges/registry.py` auto-discovery |
+| **Total Challenges** | **750** (`747` Python + `3` SageMath, `292` attacks + `458` models, `11` categories, `20` multi-stage chains) | `challenges/registry.py` + `audit-depth` AST gate |
 | **Milestone Meta-Gates** | **10** (`C100`, `C200`, `C250`, `C300`, `C350`, `C400`, `C500`, `C550`, `C600`, `C700`) | Serial post-pool integrity & version sync |
 | **Branchless C++20 CT Kernels** | **28** scalar `c_ct_*` symbols (`0 jcc`) + PQC `c_mlkem_barrett_reduce_ct` & `c_mldsa_montgomery_reduce_ct` + AVX2 SIMD | `crymeariver_cli.py verify-ct-asm` |
 | **Lean 4 Formal Proofs** | **5** standalone pure Lean 4 specs (`ConstantTimePrimitives`, `LatticeCryptoDefs`, `QuantumFactoringSpec`, `WordRAMComplexity`, `AnalyticNumberTheorySpec`) | `make lean-check` (`C13` pilot) |
 | **Statistical Timing Tests** | **4** `dudect` Welch's *t*-test kernels (`pow_mod64`, `memcmp`, `sbox`, `pow_mod896`) | `crypto_kernels.cpp` + `kernels_ctypes.py` |
 | **Full Parallel Fast Sweep** | `C1`–`C750` (with `C3` & `C7` `--fast` support, `--seed 1337`) | `python3 challenges/run_all.py --fast --json` |
 | **Interactive Dashboard** | Static dark-mode explorer + charts ([GitHub Pages](https://stratum-research-group.github.io/crymeariver/)) | `crymeariver_cli.py build-dashboard` |
-| **Repo & Docs Hygiene** | `0` secret/PEM leaks, `700/700` challenge IDs documented | `audit-repo`, `check-docs`, `audit-depth` |
+| **Repo & Docs Hygiene** | `0` secret/PEM leaks, `750/750` IDs documented, `747/747` Python scripts `>= 2` non-constant asserts | `audit-repo`, `check-docs`, `audit-depth` |
 
 ---
 
@@ -41,7 +41,7 @@
 Crymeariver is built around four strict engineering principles:
 
 1. **Reproducible Weaknesses Paired with Controls:**  
-   Every attack script (`C1`–`C650`) is paired with an asserted negative control or is itself an asserted mitigation, conformance, or constant-time verification test (e.g., `b=0` HNP control, RSA-OAEP against Hastad $e=3$, verify-before-release against Bellcore CRT faults, Encrypt-then-MAC against CBC padding oracle, unique-nonce controls against AES-GCM/CTR/OFB, CSPRNG controls against MT19937/ECDSA-LCG, Feldman VSS against Shamir malleability, and HMAC against SHA-256 length extension).
+   Every `KIND = "attack"` script (`292` multi-seed crypto/vector attack reproductions across `C1`–`C750`) is AST-verified by `audit-depth` to import a crypto library or vector fixture, execute `>= 5` seeded trials, and assert a negative-control arm (e.g., `b=0` HNP control, RSA-OAEP against Hastad $e=3$, verify-before-release against Bellcore CRT faults, Encrypt-then-MAC against CBC padding oracle, unique-nonce controls against AES-GCM/CTR/OFB, CSPRNG controls against MT19937/ECDSA-LCG, Feldman VSS against Shamir malleability, and HMAC against SHA-256 length extension). The remaining `458` `KIND = "model"` scripts cover RFC/ACVP/Wycheproof conformance, C++20 CT-kernel equivalence, milestone gates, and protocol/ZK/MPC/hardware invariant models.
 2. **Strict Target Boundaries:**  
    All demonstrations target **published historical factorizations** (RSA-896, RSA-250) or **locally generated, deterministic seeded keys, oracles, and fault models**. None of the scripts attack external systems or break properly generated, full-entropy RSA-3072, P-384, or FIPS 203/204/205 keys.
 3. **Bare-Metal C++20 & GPU Acceleration:**  
@@ -180,7 +180,7 @@ For the complete 650-challenge index with exact weakness descriptions and mitiga
 | **Extreme Real-World & Sexcentennial (`v8.0`–`v10.0`)** | `C401`–`C600` | COSE/Kerberos, Double Ratchet, Smart anomalous curve, Williams $p+1$, Berlekamp–Massey, Herding, DROWN, JWT `kid`, TLS 0-RTT, QUIC/DTLS/QPACK, Sigstore/TUF, EMV/BLE KNOB/WPA3/KRACK, Web3/Groth16/Plookup, SPDZ/Yao/ORAM/Mironov DP/DLG, 28 CT-ASM `0 jcc` kernels, `C500`/`C550`/`C600` gates | Completed |
 | **Frontier Waves & Exploit Chains (`v11.0.0`)** | `C601`–`C650` | 30 frontier challenges (Advanced ZK, UOV/NTRU/RLWE/Simon/QROM, BER/DER/X.509/EFAIL/Dual_EC/HSM, AES DFA/Ed25519 fault/Hertzbleed/DOM/2nd-order CPA, BitForge/MuSig2/CKKS/OT/PSI-CA, MLS/PQXDH/WebAuthn/PKCE/OPAQUE), **20 multi-stage exploit chains (`C631`–`C650`)**, pure Lean 4 proofs, interactive GitHub Pages dashboard, 13 `docs/` deep-dive guides | Completed |
 | **Septingentennial & PQC/TEE/ZK (`v12.0.0`)** | `C651`–`C700` | 50 challenges (TEEs, McEliece/SIDH, KZG/HyperNova, Cloud KMS, SAML XSW, C2PA, Wycheproof/RFC OpenSSL conformance, `C700` gate), `C3`/`C7` `--fast` support, C++20 PQC Barrett/Montgomery CT kernels, and 5 standalone Lean 4 specs (`make lean-check`, `C13` pilot) | **Current** |
-| **Next Horizon (`v13.0.0`)** | `C701`–`C750` | 50 next-gen items (`4` full-crypto/side-channel attack reproductions: `C701` ML-KEM FO, `C702` FROST, `C741` ECC EM Template, `C742` RSA-CRT Bellcore; `46` protocol/ZK/MPC/HW models; see [NEXT_GEN_ATTACK_PATHS.md](docs/NEXT_GEN_ATTACK_PATHS.md)) | **Current** |
+| **Next Horizon (`v13.0.0`)** | `C701`–`C750` | 50 next-gen items (`4` `KIND = "attack"` reproductions passing `audit-depth`: `C701` ML-KEM-768 FO timing vs `ML_KEM_768.decaps`, `C702` FROST RFC 9591 KAT + Schnorr verify + 3-session share recovery, `C741` 16-class ML EM template + Coron blinding chance control, `C742` RSA-2048 RFC 7517 KAT + Bellcore fault; `46` `KIND = "model"` conformance/protocol/ZK/MPC/HW models including FIPS 204 ACVP `C710`, RFC 9449 `C711`, RFC 9052 `C712`, RFC 9180 `C715`, Falcon 72-bit RCDT `C718`, OIDC `C746`; see [NEXT_GEN_ATTACK_PATHS.md](docs/NEXT_GEN_ATTACK_PATHS.md)) | **Current** |
 
 ---
 

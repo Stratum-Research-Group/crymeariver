@@ -10,6 +10,8 @@ short-circuit when the syndrome is zero (`wt(e) == 0`):
 - Control: Constant-time full-iteration decoding executes exactly `T = 64`
   iterations for both zero and non-zero syndromes (`0/20` distinguished).
 """
+
+KIND = "model"
 import sys
 from pathlib import Path
 
@@ -51,7 +53,8 @@ def main():
         if decode_constant_time(0) != decode_constant_time(nz_syn):
             dist_ct += 1
 
-    assert dist_early == trials and dist_ct == 0
+    assert dist_early == trials
+    assert dist_ct == 0
     print(f"c337_hqc_syndrome_timing_oracle: dist_early_exit={dist_early}/{trials}, ct_decoder_ctrl={dist_ct}/{trials}")
 
 

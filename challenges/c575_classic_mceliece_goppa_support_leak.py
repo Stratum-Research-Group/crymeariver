@@ -7,6 +7,8 @@ unvalidated claim (`FORM=LEAKED_SUPPORT`) when only the outer cryptographic
 signature is checked, vs. strict policy + signature verification accepting
 only `FORM=SYSTEMATIC_I_T`.
 """
+
+KIND = "model"
 import hashlib
 import hmac
 import sys

@@ -9,6 +9,8 @@ private key and decrypts every ciphertext in <= 257 steps (`20/20` recovered):
 - Control: Full-order generator in a 127-bit prime field resists the 257-step
   search (`0/20`).
 """
+
+KIND = "attack"
 import secrets
 
 # Fermat prime F_4 = 65537 (p - 1 = 2^16, so subgroup of order q = 256 exists)

@@ -10,6 +10,8 @@ polynomial `f` is invertible in `Z_q[X]/(X^n + 1)` (i.e., all NTT slots
 - Control: Rejecting any `f` with `0 in f_hat` guarantees full invertibility
   in `Z_q[X]/(X^n + 1)` (`0/10` non-invertible keys accepted).
 """
+
+KIND = "model"
 import sys
 from pathlib import Path
 
@@ -39,7 +41,8 @@ def main():
         if all(v != 0 for v in f_hat):
             accepted_strict += 1
 
-    assert noninv_detected == trials and accepted_strict == 0
+    assert noninv_detected == trials
+    assert accepted_strict == 0
     print(f"c389_ntru_noninvertible_f_ntt: noninv_detected={noninv_detected}/{trials}, strict_inv_ctrl={accepted_strict}/{trials}")
 
 

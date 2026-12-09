@@ -10,6 +10,8 @@ quadratic residue has 4 square roots `{±a, ±b}` mod `N`.
 - Control: A redundancy-checking oracle rejects random `r^2 mod N` inputs that
   lack a valid 64-bit magic suffix (`0/20` factored).
 """
+
+KIND = "attack"
 import math
 import secrets
 from cryptography.hazmat.primitives.asymmetric import rsa

@@ -8,6 +8,8 @@ relative norm projection into a quadratic subfield. When modulus q >> ||f||^2
 h_sub = N(g) * N(f)^{-1} mod q recovers the exact short vector (N(f), N(g))!
 Fix: keep NTRU modulus tight (q ~ O(N), e.g., q = 2048 for N = 509).
 """
+
+KIND = "model"
 import math
 
 

@@ -5,6 +5,8 @@ Demonstrates cracking 4-digit PINs hashed with unsalted SHA-256 in milliseconds,
 contrasted with PBKDF2-HMAC-SHA256 (100,000 iterations) throughput penalty.
 """
 
+KIND = "model"
+
 import hashlib
 import os
 import random

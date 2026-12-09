@@ -4,6 +4,8 @@ C1 (RSA-896) and C2A (RSA-250) Published Factorization Verification.
 Independent verifier: checks p*q == N, bit lengths, and 40-round Miller-Rabin.
 """
 
+KIND = "model"
+
 import secrets
 import time
 
@@ -56,6 +58,7 @@ def verify_rsa(name: str, N: int, p: int, q: int, expected_bits: int) -> dict:
 def main():
     r1 = verify_rsa("C1: RSA-896", RSA_896_N, RSA_896_P, RSA_896_Q, 896)
     r2 = verify_rsa("C2A: RSA-250", RSA_250_N, RSA_250_P, RSA_250_Q, 829)
+    assert r1["bits"] == 896 and r2["bits"] == 829
     for r in (r1, r2):
         print(f"{r['challenge']} ({r['bits']} bits, verify published factorisation): {r['status']} ({r['time_ms']} ms)")
 

@@ -6,6 +6,8 @@ signing (0x00 0x01) allows a decryption oracle to forge a signature, paired
 with strict key-usage separation negative control.
 """
 
+KIND = "model"
+
 import time
 from cryptography.hazmat.primitives.asymmetric import rsa
 

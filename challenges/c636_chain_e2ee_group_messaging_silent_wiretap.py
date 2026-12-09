@@ -8,6 +8,8 @@ End-to-end 3-stage E2EE messaging compromise chain:
   3. Double Ratchet unbounded skipped-key store (C449) stalls recovery via DoS.
 Mitigation: proves fixing ANY single stage breaks the end-to-end chain.
 """
+
+KIND = "model"
 import hashlib
 
 

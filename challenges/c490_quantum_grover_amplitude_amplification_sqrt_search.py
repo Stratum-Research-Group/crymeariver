@@ -13,6 +13,8 @@ Fix:
   Double symmetric key and hash output sizes (AES-256 / SHA-256) so
   Grover's quadratic speedup still leaves `2^128` post-quantum security.
 """
+
+KIND = "model"
 import math
 import sys
 from pathlib import Path

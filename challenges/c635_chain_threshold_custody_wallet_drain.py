@@ -8,6 +8,8 @@ End-to-end 3-stage threshold custody wallet drain chain:
   3. Non-canonical BER signature malleability (C611) mutates txid past watchtowers.
 Mitigation: proves fixing ANY single stage breaks the end-to-end chain.
 """
+
+KIND = "model"
 import hashlib
 import math
 

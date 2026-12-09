@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""C732: ZK Range-Check Bit-Decomposition Field-Wraparound (AliasCheck)."""
+"""C732 [MODEL]: ZK Range-Check Bit-Decomposition Field-Wraparound (AliasCheck)."""
+
+KIND = "model"
 
 
 def verify_canonical_254(bits: list[int], r: int) -> bool:

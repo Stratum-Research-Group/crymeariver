@@ -7,6 +7,8 @@ validates NIST P-256 curve membership (`y^2 = x^3 - 3x + b mod p`):
 - `20/20` valid uncompressed P-256 public keys (`0x04 || x || y`) are accepted.
 - `20/20` off-curve points (perturbed `y + 1`) are rejected with `ValueError`.
 """
+
+KIND = "attack"
 from cryptography.hazmat.primitives import serialization
 from cryptography.hazmat.primitives.asymmetric import ec
 

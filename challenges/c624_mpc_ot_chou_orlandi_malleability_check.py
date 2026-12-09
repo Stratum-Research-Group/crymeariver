@@ -10,6 +10,8 @@ collapsing key entropy or learning relationships between k0 and k1.
 Fix: validate that B is in the prime-order subgroup (B != 1, B^q == 1) and
 include (A, B) in the KDF transcript.
 """
+
+KIND = "model"
 import hashlib
 
 

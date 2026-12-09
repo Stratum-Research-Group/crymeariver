@@ -8,6 +8,8 @@ valid encryption of `alpha * m mod p` (e.g., doubling a bid or payment amount):
 - Attack: `20/20` ElGamal ciphertexts malleated to decrypt to `2*m mod p`.
 - Control: `0/20` AES-GCM authenticated ciphertexts accept bit/byte malleation.
 """
+
+KIND = "attack"
 import os
 import random
 from cryptography.exceptions import InvalidTag

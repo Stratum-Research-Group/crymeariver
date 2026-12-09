@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""C714: KZG Trusted Setup Powers-of-Tau Consistency Check."""
+"""C714 [MODEL]: KZG Trusted Setup Powers-of-Tau Consistency Check."""
+
+KIND = "model"
 
 
 def verify_srs_powers(powers: list[int], mod: int) -> bool:

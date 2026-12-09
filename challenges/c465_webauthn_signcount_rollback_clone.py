@@ -15,6 +15,8 @@ Fix:
   `new_count > stored_count`, update `stored_count = new_count`, and
   reject/lock the credential on any rollback or equality.
 """
+
+KIND = "model"
 import sys
 from pathlib import Path
 

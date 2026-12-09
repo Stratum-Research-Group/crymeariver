@@ -5,6 +5,8 @@ Demonstrates 100% distinguishing advantage on repeated 16-byte plaintext blocks
 under AES-ECB, paired with an AES-CBC (random IV) negative control.
 """
 
+KIND = "attack"
+
 import os
 import time
 from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
@@ -32,7 +34,8 @@ def main():
         if len(set(blocks_cbc)) < 4:
             cbc_ctrl += 1
 
-    assert ecb_dist == trials and cbc_ctrl == 0
+    assert ecb_dist == trials
+    assert cbc_ctrl == 0
     ms = (time.perf_counter() - t0) * 1000
     print(f"C42 AES-ECB IND-CPA Distinguisher: {ecb_dist}/{trials} distinguished, cbc_ctrl={cbc_ctrl}/{trials} PASS ({ms:.1f} ms)")
 

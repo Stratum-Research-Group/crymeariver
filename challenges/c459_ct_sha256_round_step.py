@@ -6,6 +6,8 @@ Verifies the branchless C++20 `c_ct_sha256_round_step(st[8], k_i, w_i)`
 kernel across 5,000 random working states, round constants, and message
 schedule words against a reference Python SHA-256 round implementation.
 """
+
+KIND = "attack"
 import sys
 from pathlib import Path
 
@@ -42,6 +44,7 @@ def main():
         w_i = rng.getrandbits(32)
         assert ct_sha256_round_step(st, k_i, w_i) == ref_sha256_step(st, k_i, w_i)
 
+    assert trials >= 100
     print(f"c459_ct_sha256_round_step: verified {trials}/{trials} branchless C++20 SHA-256 round steps PASS")
     return {"trials": trials}
 

@@ -17,6 +17,8 @@ Fix:
   (`SSH_MSG_IGNORE` / `SSH_MSG_DEBUG`) prior to initial `NEWKEYS` and
   reset sequence numbers to `0` at `NEWKEYS`.
 """
+
+KIND = "model"
 import sys
 from pathlib import Path
 

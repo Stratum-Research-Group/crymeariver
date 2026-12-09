@@ -11,6 +11,8 @@ Demonstrates why textbook ElGamal is NOT IND-CCA2 secure:
 - Control: KEM-DEM (binding `(c1, c2)` with an HMAC-SHA256 authentication tag)
   rejects the blinded ciphertext before decryption (`0/20`).
 """
+
+KIND = "attack"
 import hashlib
 import hmac
 import sys

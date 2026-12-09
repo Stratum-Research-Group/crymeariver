@@ -7,6 +7,8 @@ unvalidated claim (`DFR_EXPLICIT_ORACLE`) when only the outer cryptographic
 signature is checked, vs. strict policy + signature verification accepting
 only `DFR<=2^-128|FO_IMPLICIT`.
 """
+
+KIND = "model"
 import hashlib
 import hmac
 import sys

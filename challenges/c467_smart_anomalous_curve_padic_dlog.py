@@ -15,6 +15,8 @@ Fix:
   Verify `#E(F_p) != p` (non-anomalous prime-order curve) during domain
   parameter validation.
 """
+
+KIND = "model"
 import sys
 from pathlib import Path
 

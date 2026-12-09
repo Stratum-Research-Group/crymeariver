@@ -10,6 +10,8 @@ in-memory allowlist and NEVER interpolated into filesystem paths:
 - Control: Strict allowlist lookup (`KEY_STORE.get(kid)`) rejects path
   traversal `kid` values (`0/20`).
 """
+
+KIND = "attack"
 import hashlib
 import hmac
 import sys
@@ -44,7 +46,8 @@ def main():
         if safe_key is not None and hmac.compare_digest(hmac.new(safe_key, payload, hashlib.sha256).digest(), forged_mac):
             forged_allowlist += 1
 
-    assert forged_traversal == trials and forged_allowlist == 0
+    assert forged_traversal == trials
+    assert forged_allowlist == 0
     print(f"c338_jwt_kid_path_traversal: forged_devnull={forged_traversal}/{trials}, allowlist_ctrl={forged_allowlist}/{trials}")
 
 

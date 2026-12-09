@@ -9,6 +9,8 @@ Demonstrates why FRI low-degree testing requires sufficient random queries `q`:
 - Control: A verifier performing `q = 80` independent random queries catches
   a 10%-corrupted codeword with probability `1 - 0.9^80 > 99.97%` (`0/20` accepted).
 """
+
+KIND = "model"
 import sys
 from pathlib import Path
 
@@ -37,7 +39,8 @@ def main():
         if all(rng.randrange(domain_size) not in corrupted for _ in range(80)):
             passed_80q += 1
 
-    assert passed_1q >= 14 and passed_80q == 0
+    assert passed_1q >= 14
+    assert passed_80q == 0
     print(f"c334_stark_fri_query_soundness: passed_1q={passed_1q}/{trials}, verified_80q_ctrl={passed_80q}/{trials}")
 
 

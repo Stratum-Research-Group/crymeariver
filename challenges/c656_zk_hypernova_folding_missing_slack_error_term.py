@@ -11,6 +11,8 @@ Fix: absorb `Commit(T)` into Fiat-Shamir before deriving `r`, and check
 `Commit(E') == Commit(E1) + r*Commit(T) + r^2*Commit(E2)`.
 """
 
+KIND = "model"
+
 
 def main():
     p = 10007

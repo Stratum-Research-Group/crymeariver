@@ -9,6 +9,8 @@ Demonstrates why AES-CBC MUST use a fresh unpredictable IV per message:
 - Control: Fresh random 128-bit IV per encryption yields `0/20` prefix
   ciphertext collisions.
 """
+
+KIND = "model"
 import sys
 from pathlib import Path
 from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
@@ -43,7 +45,8 @@ def main():
         if c1_r[:16] == c2_r[:16]:
             leaked_rand_iv += 1
 
-    assert leaked_zero_iv == trials and leaked_rand_iv == 0
+    assert leaked_zero_iv == trials
+    assert leaked_rand_iv == 0
     print(f"c371_aes_cbc_zero_iv_prefix_leak: leaked_zero_iv={leaked_zero_iv}/{trials}, rand_iv_ctrl={leaked_rand_iv}/{trials}")
 
 

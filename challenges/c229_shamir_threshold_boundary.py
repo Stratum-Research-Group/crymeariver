@@ -9,6 +9,8 @@ secret sharing over F_p:
 - Control (t-1 shares): Interpolating only 2 shares yields a wrong value
   (`0/20` recovered; every secret in F_p is equally consistent).
 """
+
+KIND = "model"
 import random
 
 PRIME = (1 << 127) - 1

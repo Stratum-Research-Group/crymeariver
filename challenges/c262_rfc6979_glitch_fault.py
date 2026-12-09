@@ -11,6 +11,8 @@ Demonstrates fault-injection key recovery against pure deterministic ECDSA
 - Control: Hedged RFC 6979 (mixing fresh auxiliary entropy into nonce derivation)
   produces independent `k1 != k2` even under identical input + fault (`0/20`).
 """
+
+KIND = "attack"
 import hashlib
 import hmac
 import sys
@@ -61,7 +63,8 @@ def main():
         if d_hat_h == d:
             hedged_ctrl += 1
 
-    assert recovered == trials and hedged_ctrl == 0
+    assert recovered == trials
+    assert hedged_ctrl == 0
     print(f"c262_rfc6979_glitch_fault: recovered={recovered}/{trials}, hedged_ctrl={hedged_ctrl}/{trials}")
 
 

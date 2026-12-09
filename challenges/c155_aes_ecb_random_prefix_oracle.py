@@ -10,6 +10,8 @@ where `random_prefix` has an unknown fixed length in `0..31` bytes:
 - Control: AES-128-CBC with a fresh random IV per query defeats alignment
   detection (`0/10` recovered).
 """
+
+KIND = "attack"
 import os
 from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
 

@@ -8,6 +8,8 @@ subgroup using Pollard's Rho with O(sqrt(q)) time and O(1) memory:
 - Control: `0/10` recovered on a 64-bit prime-order subgroup within the same
   step budget.
 """
+
+KIND = "attack"
 import math
 import random
 from sympy import isprime, nextprime

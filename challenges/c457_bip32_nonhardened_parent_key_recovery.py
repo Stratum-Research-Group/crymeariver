@@ -16,6 +16,8 @@ Fix:
   Use hardened derivation (`index >= 2^31`, hashing `0x00 || k_par || index`)
   for sensitive account levels so `IL` cannot be computed from `xpub` alone.
 """
+
+KIND = "model"
 import hashlib
 import hmac
 import sys

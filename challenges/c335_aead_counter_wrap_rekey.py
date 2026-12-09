@@ -9,6 +9,8 @@ from a narrow counter without enforcing a rekey limit before overflow:
 - Control: Enforcing a strict rekey limit (`seq < 0xFFFF`) before wrap-around
   rotates the key and prevents nonce reuse (`0/20`).
 """
+
+KIND = "model"
 import sys
 from pathlib import Path
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
@@ -44,7 +46,8 @@ def main():
         if bytes(a ^ b for a, b in zip(c0, c1_rekey)) == bytes(a ^ b for a, b in zip(p0, p1)):
             leaked_rekeyed += 1
 
-    assert leaked_wrapped == trials and leaked_rekeyed == 0
+    assert leaked_wrapped == trials
+    assert leaked_rekeyed == 0
     print(f"c335_aead_counter_wrap_rekey: leaked_wrapped={leaked_wrapped}/{trials}, rekey_limit_ctrl={leaked_rekeyed}/{trials}")
 
 

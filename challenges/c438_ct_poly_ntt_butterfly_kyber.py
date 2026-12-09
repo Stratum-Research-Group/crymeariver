@@ -6,6 +6,8 @@ Verifies the branchless in-place C++20 `c_ct_kyber_ntt_butterfly(a, b, zeta)`
 kernel over 10,000 random `(a, b, zeta)` triples in `[0, 3328]`, confirming
 exact algebraic congruence `(a', b') == ((a + zeta*b) mod 3329, (a - zeta*b) mod 3329)`.
 """
+
+KIND = "attack"
 import sys
 from pathlib import Path
 
@@ -28,7 +30,8 @@ def main():
         got_a, got_b = ct_kyber_ntt_butterfly(a, b, zeta)
         exp_a = (a + zeta * b) % Q
         exp_b = (a - zeta * b) % Q
-        assert got_a == exp_a and got_b == exp_b, f"Mismatch for ({a},{b},{zeta}): got ({got_a},{got_b}), exp ({exp_a},{exp_b})"
+        assert got_a == exp_a, f"Mismatch for ({a},{b},{zeta}): got ({got_a},{got_b}), exp ({exp_a},{exp_b})"
+        assert got_b == exp_b, f"Mismatch for ({a},{b},{zeta}): got ({got_a},{got_b}), exp ({exp_a},{exp_b})"
 
     print(f"c438_ct_poly_ntt_butterfly_kyber: verified {trials}/{trials} branchless C++20 NTT butterflies mod 3329 PASS")
     return {"trials": trials, "mismatches": 0}

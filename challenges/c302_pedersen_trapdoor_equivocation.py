@@ -10,6 +10,8 @@ nothing-up-my-sleeve (NUMS) hash-to-curve so `log_g(h)` is unknown:
 - Control: Without knowing `log_g(h)` (NUMS generator), guessing `r'` fails
   the commitment opening check (`0/20`).
 """
+
+KIND = "model"
 import sys
 from pathlib import Path
 
@@ -50,7 +52,8 @@ def main():
         if pedersen_commit(h, m_fake, r_guess) == comm:
             nums_ctrl += 1
 
-    assert equivocated == trials and nums_ctrl == 0
+    assert equivocated == trials
+    assert nums_ctrl == 0
     print(f"c302_pedersen_trapdoor_equivocation: equivocated={equivocated}/{trials}, nums_ctrl={nums_ctrl}/{trials}")
 
 

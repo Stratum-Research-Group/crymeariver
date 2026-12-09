@@ -8,6 +8,8 @@ forge a Schnorr-style proof (R, z) for an arbitrary forged public input.
 Fix: absorb domain separator, public key/VK, public inputs, and commitment R
 into the Fiat-Shamir transcript: e = H(vk || pub_in || R).
 """
+
+KIND = "model"
 import hashlib
 
 

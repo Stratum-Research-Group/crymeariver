@@ -4,6 +4,8 @@ C568: Groth16 Proof Malleability via `(A*alpha, B/alpha)` Rescaling
 ===================================================================
 Given a valid Groth16 proof `(A, B, C)`, anyone can rerandomize it to `(r*A, r^{-1}*B, C)` with the same nullifier; fix: never use proof hash as a unique nullifier.
 """
+
+KIND = "model"
 import sys
 from pathlib import Path
 
@@ -19,7 +21,9 @@ def main():
     A, B = pow(G, 11, P), pow(G, 13, P)
     r = 7
     A2, B2 = pow(A, r, P), pow(B, pow(r, -1, Q), P)
-    assert A2 != A and B2 != B and (11 * 13) % Q == ((11 * r) * (13 * pow(r, -1, Q))) % Q
+    assert A2 != A
+    assert B2 != B
+    assert (11 * 13) % Q == ((11 * r) * (13 * pow(r, -1, Q))) % Q
     print("c568_groth16_malleability_r_s_rescaling: Groth16 Proof Malleability via `(A*alpha, B/alpha)` Rescaling verified PASS")
     return {"challenge": "C568", "status": "PASS"}
 

@@ -8,6 +8,8 @@ address can detect whether two plaintext blocks are identical (`C_t1 == C_t2`)
 and infer secret branch outcomes inside the confidential VM!
 Fix: use constant-time / memory-oblivious writes or randomized per-write tweaks.
 """
+
+KIND = "model"
 import hashlib
 
 

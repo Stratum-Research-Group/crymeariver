@@ -11,6 +11,8 @@ Demonstrates why on-chain zk-SNARK verifiers MUST reject public inputs
 - Control: Enforcing `0 <= nullifier < P_BN254` rejects `100%` of aliased
   public inputs (`0/20`).
 """
+
+KIND = "model"
 import sys
 from pathlib import Path
 

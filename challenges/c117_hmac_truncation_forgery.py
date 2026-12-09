@@ -6,6 +6,8 @@ Demonstrates why truncating HMAC tags to 1 byte (8 bits) enables blind forgery
 in <= 256 attempts (`1/1`), whereas full 512-bit HMAC-SHA512 rejects `256/256`
 blind guesses (`0/256`).
 """
+
+KIND = "attack"
 import hashlib
 import hmac
 import os

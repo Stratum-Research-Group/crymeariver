@@ -6,6 +6,8 @@ Verifies that FIPS 180-4 `SHA-512/256` uses distinct initial hash values (IVs)
 so its 32-byte digest never equals `SHA-512(msg)[:32]` (`20/20` distinct),
 preventing cross-algorithm prefix collisions and length-extension equivalence.
 """
+
+KIND = "model"
 import hashlib
 import os
 

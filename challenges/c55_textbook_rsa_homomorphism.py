@@ -6,6 +6,8 @@ Demonstrates (1) chosen-ciphertext blinding decryption without querying c, and
 an RSA-PSS negative control.
 """
 
+KIND = "attack"
+
 import random
 import time
 from cryptography.hazmat.primitives import hashes
@@ -48,7 +50,8 @@ def main():
     except Exception:
         pass
 
-    assert ok_forged == trials and pss_ctrl == 0
+    assert ok_forged == trials
+    assert pss_ctrl == 0
     ms = (time.perf_counter() - t0) * 1000
     print(f"C55 Textbook RSA Homomorphism: {ok_forged}/{trials} forged, rsa_pss_ctrl={pss_ctrl}/1 PASS ({ms:.1f} ms)")
 

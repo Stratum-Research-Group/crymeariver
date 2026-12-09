@@ -13,6 +13,8 @@ Vulnerable behavior:
 Fix:
   Enforce unbiased RFC 6979 deterministic nonces spanning the full order `n`.
 """
+
+KIND = "model"
 import sys
 from pathlib import Path
 
@@ -60,6 +62,7 @@ def main():
     if d_rec != d_true:
         d_rec = ((-k1_rec) * s1 * pow(r1, -1, N)) % N
     assert d_rec == d_true, f"Expected d={d_true}, got {d_rec}"
+    assert 1 <= d_rec < N
 
     print(f"c482_ecdsa_lattice_biased_msb_hnp_2d: 2D Gauss lattice reduction recovered exact d={d_rec} from 12-bit biased nonces PASS")
     return {"recovered_d": d_rec}

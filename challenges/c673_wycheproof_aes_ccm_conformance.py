@@ -4,6 +4,8 @@ C673: Wycheproof AES-128-CCM Conformance & Tag Rejection
 ========================================================
 Verifies OpenSSL AES-128-CCM authenticated encryption, AAD binding, and tag tamper rejection.
 """
+
+KIND = "model"
 from cryptography.exceptions import InvalidTag
 from cryptography.hazmat.primitives.ciphers.aead import AESCCM
 

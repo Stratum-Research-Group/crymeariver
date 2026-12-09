@@ -532,7 +532,7 @@
 - **C513 (`c513_pgp_efail_cfb_malleability_exfiltration.py`)**: EFAIL OpenPGP CFB Gadget Malleability Exfiltration.
 - **C514 (`c514_ssh_cbc_plaintext_recovery_cpni_2008.py`)**: SSH-CBC Plaintext Recovery via Encrypted Packet-Length Oracle.
 - **C515 (`c515_hmac_truncated_1byte_timing_oracle.py`)**: 8-Bit Truncated MAC Online Forgery (1/256 Success).
-- **C516 (`c516_x509_null_byte_cn_spoofing_moxie.py`)**: X.509 Null-Byte CommonName Spoofing (`bank.com .evil.com`).
+- **C516 (`c516_x509_null_byte_cn_spoofing_moxie.py`)**: X.509 Null-Byte CommonName Spoofing (`bank.com.evil.com`).
 - **C517 (`c517_ecdsa_minerva_bitlength_timing_hnp.py`)**: Minerva (CVE-2019-1547) ECDSA Nonce Bit-Length Timing Leak.
 - **C518 (`c518_tpm_fail_ecdsa_timing_leak.py`)**: TPM-Fail (CVE-2019-16863) Leading-Zero Nonce Timing Side-Channel.
 - **C519 (`c519_kyber_slash_division_timing_oracle.py`)**: KyberSlash Variable-Time Division in ML-KEM Decapsulation.
@@ -729,7 +729,7 @@
 | **C680** | `c680_rfc3394_aes_keywrap_conformance.py` | RFC 3394 / KEK | OpenSSL AES-128 Key Wrap §4.1 byte-for-byte |
 | **C681**–**C699** | `c681`–`c699` | Protocols / HW / ZK / PQC | ACME HTTP-01 (`C681`), DNSSEC NSEC3 (`C682`), OCSP Must-Staple (`C683`), CT SCT (`C684`), BFT Equivocation (`C685`), RFC 9381 ECVRF (`C686`), RFC 9180 HPKE (`C687`), Noise IK KCI (`C688`), WireGuard MAC2 (`C689`), SSH-CA Principals (`C690`), TPM 2.0 PCR (`C691`), FIDO2 `signCount` (`C692`), FIPS 140-3 HSM Zeroize (`C693`), Hybrid TLS Downgrade Binder (`C694`), Lasso/Jolt (`C695`), PLONK Grand Product (`C696`), Beaver Triple Reuse (`C697`), BGV ModSwitch (`C698`), CT GF(2^8) (`C699`) |
 | **C700** | `c700_septingentennial_milestone_gate.py` | Meta-Gate | Septingentennial 700-challenge integrity, docstring, registry & `v12.0.0` version-sync gate |
-| **C701**–**C716** | `c701`–`c716` | Next-Gen Core & Agentic | ML-KEM FO (`C701`), FROST Nonce Reuse (`C702`), PlonK Lookup (`C703`), TEE TCB (`C704`), Hybrid PQC-TLS (`C705`), FHE Noise (`C706`), WebAuthn `uv`/`rpId` (`C707`), MCP Replay (`C708`), ZK Fiat–Shamir (`C709`), ML-DSA Rejection (`C710`), OAuth2 DPoP (`C711`), COSE/CBOR Dup-Key (`C712`), Masked AES Glitch+CPA (`C713`), KZG SRS (`C714`), HPKE Seq (`C715`), C2PA Strip (`C716`) |
+| **C701**–**C716** | `c701`–`c716` | Next-Gen Core & Agentic | ML-KEM FO (`C701`), FROST Nonce Reuse (`C702`), PlonK Lookup (`C703`), TEE TCB (`C704`), Hybrid PQC-TLS (`C705`), FHE Noise (`C706`), WebAuthn `uv`/`rpId` (`C707`), MCP Replay (`C708`), ZK Fiat–Shamir (`C709`), ML-DSA ACVP Conformance (`C710`), OAuth2 DPoP (`C711`), COSE/CBOR Dup-Key (`C712`), Masked AES Glitch+CPA (`C713`), KZG SRS (`C714`), HPKE Seq (`C715`), C2PA Strip (`C716`) |
 | **C717**–**C724** | `c717`–`c724` | PQC & Lattice | SLH-DSA WOTS+ Fault (`C717`), Falcon CDT (`C718`), FrodoKEM (`C719`), HQC (`C720`), ML-KEM Noise Reuse (`C721`), XMSS/LMS Index (`C722`), BIKE QC-MDPC (`C723`), NTRU Prime (`C724`) |
 | **C725**–**C732** | `c725`–`c732` | ZK & Verifiable Compute | Nova IVC (`C725`), PlonK Permutation (`C726`), STARK FRI (`C727`), Circom Div-Zero (`C728`), zkVM Alignment (`C729`), Groth16 Malleability (`C730`), Recursive SNARK Limbs (`C731`), ZK AliasCheck (`C732`) |
 | **C733**–**C738** | `c733`–`c738` | MPC, Threshold & FHE | GG20 Paillier Range (`C733`), Threshold EdDSA (`C734`), CKKS Scale (`C735`), TFHE PBS LUT (`C736`), Beaver Triple (`C737`), DKG PoP (`C738`) |

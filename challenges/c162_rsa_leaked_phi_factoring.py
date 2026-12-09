@@ -8,6 +8,8 @@ are the exact integer roots of `x^2 - S*x + N = 0`, solved in `< 1 ms` via
 - Attack: `20/20` 2048-bit RSA moduli factored in closed form.
 - Control: Random wrong `phi` values fail (`0/20` factored).
 """
+
+KIND = "attack"
 import math
 import secrets
 from cryptography.hazmat.primitives.asymmetric import rsa

@@ -13,6 +13,8 @@ Vulnerable behavior:
 Fix:
   Always verify `pow(s, e, N) == m` before releasing any RSA-CRT signature.
 """
+
+KIND = "model"
 import math
 import sys
 from pathlib import Path

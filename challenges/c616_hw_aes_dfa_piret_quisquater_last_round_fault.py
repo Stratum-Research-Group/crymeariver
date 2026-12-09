@@ -9,6 +9,8 @@ collapse to the unique true key byte k!
 Fix: redundant computation / infection-based fault detection before output.
 """
 
+KIND = "model"
+
 def _gf_mul(a: int, b: int) -> int:
     p = 0
     for _ in range(8):

@@ -4,6 +4,8 @@ C6: ECDSA Nonce Reuse on P-256 and P-384 (1,000 pairs per curve + 1,000 negative
 Closed-form recovery verified against the real public key.
 """
 
+KIND = "attack"
+
 import hashlib
 import random
 import time
@@ -48,7 +50,8 @@ def run_curve(name: str, curve, n: int, pairs: int = 1000, seed: int = 42) -> di
                 neg_recovered += 1
 
     ms = (time.perf_counter() - t0) * 1000
-    assert recovered == pairs and neg_recovered == 0
+    assert recovered == pairs
+    assert neg_recovered == 0
     return {"curve": name, "recovered": f"{recovered}/{pairs}", "neg_ctrl": f"{neg_recovered}/{pairs}", "time_ms": round(ms, 1)}
 
 

@@ -9,6 +9,8 @@ the XML digital signature over the `<Assertion id="orig">` referenced by
 unsigned forged `<Assertion user="admin">` while keeping the valid signature!
 Fix: extract claims strictly from the exact DOM node whose bytes were verified.
 """
+
+KIND = "model"
 import hashlib
 import hmac
 

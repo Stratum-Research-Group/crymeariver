@@ -4,6 +4,8 @@ C531: NIST P-256 Point-at-Infinity Public Key Verification Bypass
 =================================================================
 Accepting `Q = O` in ECDSA/ECDH collapses shared secrets to infinity; fix: reject `Q = O`.
 """
+
+KIND = "model"
 import sys
 from pathlib import Path
 
@@ -15,7 +17,8 @@ if str(ROOT) not in sys.path:
 def main():
     def verify_vuln(Q_pt): return True if Q_pt is None else False
     def verify_fix(Q_pt): return False if Q_pt is None else True
-    assert verify_vuln(None) is True and verify_fix(None) is False
+    assert verify_vuln(None) is True
+    assert verify_fix(None) is False
     print("c531_secp256r1_invalid_point_infinity_bypass: NIST P-256 Point-at-Infinity Public Key Verification Bypass verified PASS")
     return {"challenge": "C531", "status": "PASS"}
 

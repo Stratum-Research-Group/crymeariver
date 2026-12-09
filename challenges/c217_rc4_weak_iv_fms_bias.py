@@ -9,6 +9,8 @@ after step 3 of KSA, the first keystream byte leaks `K[0]` with ~5% probability
 - Attack: `>= 4/5` RC4 secret key bytes `K[0]` recovered from 256 weak IVs.
 - Control: `0/5` ChaCha20 key bytes recovered under the same IV sequence.
 """
+
+KIND = "attack"
 import sys
 from collections import Counter
 from pathlib import Path

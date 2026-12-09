@@ -12,6 +12,8 @@ Demonstrates structural differential cryptanalysis on reduced-round AES:
 - Control: Full 10-round AES-128 diffuses across all 16 bytes (`ΔC[1] == 0`
   with probability `1/256`, `0/5` distinguished).
 """
+
+KIND = "attack"
 import sys
 from pathlib import Path
 from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
@@ -71,7 +73,8 @@ def main():
         if zero_hits_10r == pairs:
             dist_10r_ctrl += 1
 
-    assert dist_2r == trials and dist_10r_ctrl == 0
+    assert dist_2r == trials
+    assert dist_10r_ctrl == 0
     print(f"c308_aes128_2r_structural_diff: distinguished_2r={dist_2r}/{trials}, aes128_10r_ctrl={dist_10r_ctrl}/{trials}")
 
 

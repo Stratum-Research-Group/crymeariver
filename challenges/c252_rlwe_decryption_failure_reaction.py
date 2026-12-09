@@ -12,6 +12,8 @@ scheme with non-zero decryption failure rate:
 - Control: Properly parameterized modulus (`q >> B`) has `0/10` failures and
   leaks zero bits of `s`.
 """
+
+KIND = "model"
 import sys
 from pathlib import Path
 
@@ -54,7 +56,8 @@ def main():
         if s_hat == s:
             recovered += 1
 
-    assert recovered == trials and safe_failures == 0
+    assert recovered == trials
+    assert safe_failures == 0
     print(f"c252_rlwe_decryption_failure_reaction: recovered={recovered}/{trials}, safe_q_failures={safe_failures}")
 
 

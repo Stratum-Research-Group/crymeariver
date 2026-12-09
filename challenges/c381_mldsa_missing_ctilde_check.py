@@ -10,6 +10,8 @@ SHAKE256(mu || w1_encode)` and compare it against the signature's `c_tilde`:
 - Control: Strict `hmac.compare_digest(c_tilde_prime, c_tilde)` rejects `100%`
   of zero-`z` forgeries (`0/20`).
 """
+
+KIND = "attack"
 import hashlib
 import hmac
 import sys
@@ -42,7 +44,8 @@ def main():
         if norm_ok and hmac.compare_digest(c_tilde_recomputed, fake_ctilde):
             forged_strict += 1
 
-    assert forged_no_ctilde == trials and forged_strict == 0
+    assert forged_no_ctilde == trials
+    assert forged_strict == 0
     print(f"c381_mldsa_missing_ctilde_check: forged_no_ctilde={forged_no_ctilde}/{trials}, ctilde_ctrl={forged_strict}/{trials}")
 
 

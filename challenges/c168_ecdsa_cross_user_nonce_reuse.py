@@ -10,6 +10,8 @@ rollback):
   private key `d_B = (s_B * k - z_B) * r^(-1) mod n` (`20/20` recovered).
 - Control: Independent per-user CSPRNG nonces yield `0/20` recovered.
 """
+
+KIND = "attack"
 import secrets
 
 P256_N = 0xFFFFFFFF00000000FFFFFFFFFFFFFFFFBCE6FAADA7179E84F3B9CAC2FC632551

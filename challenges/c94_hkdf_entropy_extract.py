@@ -6,6 +6,8 @@ from highly biased low-diversity input keying material (IKM = b'A'*32 + counter)
 verified via byte-mean & uniqueness checks across 100 derivations.
 """
 
+KIND = "model"
+
 import os
 import time
 from cryptography.hazmat.primitives import hashes
@@ -25,7 +27,8 @@ def main():
         all_bytes.extend(out)
 
     mean_byte = sum(all_bytes) / len(all_bytes)
-    assert len(prks) == n and 115.0 < mean_byte < 140.0
+    assert len(prks) == n
+    assert 115.0 < mean_byte < 140.0
     ms = (time.perf_counter() - t0) * 1000
     print(f"C94 HKDF Entropy Extraction: {len(prks)}/{n} unique PRKs, mean_byte={mean_byte:.1f}/255 PASS ({ms:.1f} ms)")
 

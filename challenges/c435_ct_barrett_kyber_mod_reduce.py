@@ -7,6 +7,8 @@ in `libcrypto_kernels.so` across the full signed range `[-16384, 16384]`
 against exact Python `a % 3329`, confirming 0 mismatches and branchless
 constant-time modular reduction for ML-KEM polynomial arithmetic.
 """
+
+KIND = "attack"
 import sys
 from pathlib import Path
 
@@ -25,6 +27,7 @@ def main():
         expected = a % Q
         assert got == expected, f"Mismatch at a={a}: got {got}, expected {expected}"
         checked += 1
+    assert checked == 32769
 
     print(f"c435_ct_barrett_kyber_mod_reduce: verified {checked}/{checked} exact Barrett reductions mod 3329 via C++20 CT kernel PASS")
     return {"checked": checked, "mismatches": 0}

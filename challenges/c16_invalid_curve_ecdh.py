@@ -6,6 +6,8 @@ recovers residues of the static secret d mod small primes, and recombines via CR
 Includes a validating-server negative control (0/10).
 """
 
+KIND = "model"
+
 import math
 import random
 import time
@@ -91,7 +93,8 @@ def main():
             ctrl_ok += 1
 
     ms = (time.perf_counter() - t0) * 1000
-    assert ok == trials and ctrl_ok == 0
+    assert ok == trials
+    assert ctrl_ok == 0
     print(f"C16 Invalid-Curve ECDH ({len(probes)} primes, {M.bit_length()}-bit): {ok}/{trials} recovered, valid_ctrl={ctrl_ok}/{trials} ({ms:.1f} ms)")
 
 

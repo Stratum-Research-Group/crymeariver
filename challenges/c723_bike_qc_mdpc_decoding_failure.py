@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""C723: BIKE QC-MDPC Decoding-Failure Timing/Oracle Guard."""
+"""C723 [MODEL]: BIKE QC-MDPC Decoding-Failure Timing/Oracle Guard."""
+
+KIND = "model"
 
 
 def bike_decode_ct(syndrome_weight: int, threshold: int, max_iters: int = 5) -> bool:

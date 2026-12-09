@@ -10,6 +10,8 @@ requires a sufficient modulus ratio `q / p`:
 - Control: Proper LWR rounding ratio (`q = 65537, p = 256`, dropping ~8 bits
   of rounding noise) defeats exact linear recovery (`0/10`).
 """
+
+KIND = "model"
 import sys
 from pathlib import Path
 
@@ -45,7 +47,8 @@ def main():
         if solve_linear_mod(mat, rhs_lwr, Q) == s:
             recovered_proper_lwr += 1
 
-    assert recovered_no_round == trials and recovered_proper_lwr == 0
+    assert recovered_no_round == trials
+    assert recovered_proper_lwr == 0
     print(f"c359_lwr_rounding_noise_recovery: recovered_no_round={recovered_no_round}/{trials}, proper_lwr_ctrl={recovered_proper_lwr}/{trials}")
 
 

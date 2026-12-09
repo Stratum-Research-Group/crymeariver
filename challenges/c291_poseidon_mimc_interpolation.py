@@ -12,6 +12,8 @@ hashes (MiMC / Poseidon with x^3 S-box over F_p):
 - Control: 8-round MiMC (`d = 3^8 = 6561`) cannot be interpolated from 10
   points (`0/5` predictions).
 """
+
+KIND = "model"
 import sys
 from pathlib import Path
 
@@ -64,7 +66,8 @@ def main():
         if lagrange_eval(xs, ys_8r, x_test) == mimc_encrypt(x_test, key, 8, rcs):
             predicted_8r_ctrl += 1
 
-    assert predicted_2r == trials and predicted_8r_ctrl == 0
+    assert predicted_2r == trials
+    assert predicted_8r_ctrl == 0
     print(f"c291_poseidon_mimc_interpolation: predicted_2r={predicted_2r}/{trials}, full_8r_ctrl={predicted_8r_ctrl}/{trials}")
 
 

@@ -9,6 +9,8 @@ Demonstrates RFC 2104 key-hashing equivalence in HMAC-SHA256:
 - Control: Fixed 32-byte keys (`len(K) == 32 <= 64`) are NOT hashed first,
   so `HMAC(K, m) != HMAC(SHA256(K), m)` (`0/20` collisions).
 """
+
+KIND = "attack"
 import hashlib
 import hmac
 import sys
@@ -44,7 +46,8 @@ def main():
         ):
             equiv_32b += 1
 
-    assert equiv_long == trials and equiv_32b == 0
+    assert equiv_long == trials
+    assert equiv_32b == 0
     print(f"c384_hmac_long_key_equivalence: equiv_long={equiv_long}/{trials}, fixed_32b_ctrl={equiv_32b}/{trials}")
 
 

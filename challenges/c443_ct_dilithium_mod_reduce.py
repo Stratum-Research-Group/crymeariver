@@ -7,6 +7,8 @@ in `libcrypto_kernels.so` across 20,000 signed boundary and random inputs
 against exact Python `a % 8380417`, confirming 0 mismatches and branchless
 constant-time modular reduction for ML-DSA polynomial arithmetic.
 """
+
+KIND = "attack"
 import sys
 from pathlib import Path
 

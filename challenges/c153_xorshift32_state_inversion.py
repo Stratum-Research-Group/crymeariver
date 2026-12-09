@@ -8,6 +8,8 @@ invertible GF(2)-linear bijection:
   32-bit output and predicts the next 10 outputs (`20/20` cracked).
 - Control: `secrets.randbits(32)` CSPRNG outputs cannot be predicted (`0/20`).
 """
+
+KIND = "attack"
 import secrets
 
 MASK32 = 0xFFFFFFFF

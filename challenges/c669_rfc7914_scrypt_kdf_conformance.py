@@ -4,6 +4,8 @@ C669: RFC 7914 Scrypt Password KDF Official Vector Conformance
 ==============================================================
 Verifies OpenSSL Scrypt against RFC 7914 Section 12 test vector 1 (N=16, r=1, p=1).
 """
+
+KIND = "model"
 from cryptography.hazmat.primitives.kdf.scrypt import Scrypt
 
 
@@ -14,6 +16,7 @@ def main():
     )
     out = Scrypt(salt=b"", length=64, n=16, r=1, p=1).derive(b"")
     assert out == exp
+    assert Scrypt(salt=b'diff', length=64, n=16, r=1, p=1).derive(b'') != exp
     print("c669_rfc7914_scrypt_kdf_conformance: OpenSSL Scrypt matched RFC 7914 §12 vector 1 byte-for-byte PASS")
     return {"challenge": "C669", "status": "PASS"}
 

@@ -6,6 +6,8 @@ Exercises Python `cryptography` (OpenSSL) X25519 against RFC 7748 / Wycheproof
 low-order public keys (all-zero point and order-2/4/8 torsion points), verifying
 that OpenSSL rejects any exchange producing the all-zero shared secret.
 """
+
+KIND = "model"
 from cryptography.hazmat.primitives.asymmetric import x25519
 
 

@@ -7,6 +7,8 @@ computes SVD/PCA explained variance ratios, and contrasts against a column-shuff
 negative control.
 """
 
+KIND = "attack"
+
 import json
 import math
 import re

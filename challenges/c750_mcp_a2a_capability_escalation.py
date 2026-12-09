@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""C750: MCP/A2A Cross-Agent Capability Escalation Guard (750th Milestone)."""
+"""C750 [MODEL]: MCP/A2A Cross-Agent Capability Escalation Guard (750th Milestone)."""
+
+KIND = "model"
 
 
 def delegate_scopes(parent_scopes: set[str], requested_scopes: set[str]) -> set[str]:

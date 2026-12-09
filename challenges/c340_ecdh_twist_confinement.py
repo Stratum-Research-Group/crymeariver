@@ -10,6 +10,8 @@ Demonstrates why x-only Montgomery ladders require twist-secure curves:
 - Control: Twist-secure Curve25519 (twist order `4 * L_t` with 253-bit prime
   `L_t`) prevents small-subgroup twist confinement (`0/5`).
 """
+
+KIND = "model"
 import math
 import sys
 from pathlib import Path
@@ -52,7 +54,8 @@ def main():
         if any(L_TWIST_25519 % q_i == 0 for q_i in twist_orders):
             twist_secure_ctrl += 1
 
-    assert recovered == trials and twist_secure_ctrl == 0
+    assert recovered == trials
+    assert twist_secure_ctrl == 0
     print(f"c340_ecdh_twist_confinement: recovered={recovered}/{trials}, twist_secure_25519_ctrl={twist_secure_ctrl}/{trials}")
 
 

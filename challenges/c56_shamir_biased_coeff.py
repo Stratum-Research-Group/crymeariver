@@ -6,6 +6,8 @@ linear slope a1 is drawn from a tiny biased range [0, 15], paired with a
 full-field secrets.randbelow(P) negative control.
 """
 
+KIND = "attack"
+
 import random
 import secrets
 import time
@@ -35,7 +37,8 @@ def main():
         if secret in cands_s:
             csprng_ctrl += 1
 
-    assert ok_leak == trials and csprng_ctrl == 0
+    assert ok_leak == trials
+    assert csprng_ctrl == 0
     ms = (time.perf_counter() - t0) * 1000
     print(f"C56 Shamir Biased-Coeff Leak (t-1=1): {ok_leak}/{trials} narrowed, full_field_ctrl={csprng_ctrl}/{trials} PASS ({ms:.1f} ms)")
 

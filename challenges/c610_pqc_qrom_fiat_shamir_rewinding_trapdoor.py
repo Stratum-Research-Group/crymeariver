@@ -9,6 +9,8 @@ ignoring high bits), a prover can open a single commitment to multiple distinct
 responses after seeing the challenge.
 Fix: use a full-width collision-resistant / collapsing hash commitment (SHA-256).
 """
+
+KIND = "model"
 import hashlib
 
 

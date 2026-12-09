@@ -12,6 +12,8 @@ Fix:
   Always apply randomized RSA-OAEP padding so related plaintexts produce
   unrelated ciphertexts.
 """
+
+KIND = "model"
 import sys
 from pathlib import Path
 

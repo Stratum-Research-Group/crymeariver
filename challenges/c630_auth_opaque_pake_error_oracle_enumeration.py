@@ -9,6 +9,8 @@ Fix: for unknown usernames, deterministically derive a fake OPRF key + dummy
 envelope from a server-only `fake_key_seed` so both paths return identically
 structured responses.
 """
+
+KIND = "model"
 import hashlib
 import hmac
 

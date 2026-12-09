@@ -12,6 +12,8 @@ Fix:
   Enforce 256-bit prime-order elliptic curves (P-256 / Curve25519) where
   `sqrt(n) ~ 2^128` makes BSGS infeasible.
 """
+
+KIND = "model"
 import math
 import sys
 from pathlib import Path

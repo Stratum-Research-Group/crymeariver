@@ -8,6 +8,8 @@ observing `d1 = x1 - a` and `d2 = x2 - a` immediately leaks `x2 - x1 = d2 - d1`!
 Fix: strictly consume each Beaver triple once.
 """
 
+KIND = "model"
+
 
 def main():
     p = 10007

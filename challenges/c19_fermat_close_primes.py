@@ -3,6 +3,8 @@
 C19: Fermat's Close-Prime RSA Factorization (2048-bit, |p - q| < 2^520, 20 seeded trials).
 """
 
+KIND = "model"
+
 import math
 import random
 import sys

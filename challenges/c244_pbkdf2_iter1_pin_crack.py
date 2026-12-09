@@ -7,6 +7,8 @@ allows instant offline exhaustive recovery even with a unique 16-byte salt:
 - Attack: `20/20` salted `iter=1` PIN digests cracked in < 1,000 hashes each.
 - Control: `0/20` 128-bit random secrets cracked in the same search space.
 """
+
+KIND = "attack"
 import hashlib
 import hmac
 import os

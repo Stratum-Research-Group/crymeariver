@@ -13,6 +13,8 @@ Fix:
   Enforce strict canonical CBOR (RFC 8949 Section 4.2) decoding that
   rejects any map containing duplicate keys before signature verification.
 """
+
+KIND = "model"
 import sys
 from pathlib import Path
 

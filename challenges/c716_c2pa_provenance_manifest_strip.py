@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""C716: C2PA Content-Credentials Manifest Stripping & Hard-Binding Check."""
+"""C716 [MODEL]: C2PA Content-Credentials Manifest Stripping & Hard-Binding Check."""
+
+KIND = "model"
 
 import hashlib
 

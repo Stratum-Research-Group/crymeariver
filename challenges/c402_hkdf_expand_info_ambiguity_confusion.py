@@ -15,6 +15,8 @@ Fix:
   fields (`len(field).to_bytes(4, "big") + field`) so distinct tuples are
   injectively mapped to distinct `info` byte strings.
 """
+
+KIND = "model"
 import hashlib
 import hmac
 import sys

@@ -9,6 +9,8 @@ plaintext equality (violating IND-CPA):
 - Control: Fresh random 96-bit nonces (`os.urandom(12)`) yield `20/20` unique
   ciphertexts for the same plaintext.
 """
+
+KIND = "attack"
 import os
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 

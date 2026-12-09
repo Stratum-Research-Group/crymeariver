@@ -10,6 +10,8 @@ lattice keys `f in {-1, 0, +1}^n` with small Hamming weight `2d`:
 - Control: Higher-density / full-dimension keys exceed the bounded MITM table
   (`0/5` recovered).
 """
+
+KIND = "model"
 import itertools
 import sys
 from pathlib import Path
@@ -81,7 +83,8 @@ def main():
         if f_d_hat == f_dense:
             dense_ctrl += 1
 
-    assert recovered == trials and dense_ctrl == 0
+    assert recovered == trials
+    assert dense_ctrl == 0
     print(f"c278_ntru_odlyzko_mitm_sparse: recovered={recovered}/{trials}, dense_key_ctrl={dense_ctrl}/{trials}")
 
 

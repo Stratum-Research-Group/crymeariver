@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""C713: Combined Masked AES Round-Counter Glitch + 1st-Order CPA."""
+"""C713 [MODEL]: Combined Masked AES Round-Counter Glitch + 1st-Order CPA."""
+
+KIND = "model"
 
 
 def execute_masked_aes_rounds(rounds: int, mask_active: bool) -> bool:

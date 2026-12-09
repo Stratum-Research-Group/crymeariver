@@ -13,6 +13,8 @@ Fix:
   Sample private scalars uniformly over the full 256-bit prime order `q`
   so `sqrt(W) ~ 2^128` is computationally infeasible.
 """
+
+KIND = "model"
 import math
 import sys
 from pathlib import Path

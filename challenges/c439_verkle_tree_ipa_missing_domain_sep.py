@@ -13,6 +13,8 @@ Fix:
   Prefix every commitment and Fiat-Shamir transcript with an explicit
   domain separator encoding node role and tree depth (`role || depth`).
 """
+
+KIND = "model"
 import hashlib
 import sys
 from pathlib import Path

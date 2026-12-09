@@ -4,6 +4,8 @@ C2B: Scaled RSA Factoring Ladder (Pollard's rho + Brent) across 35-bit, 48-bit, 
 Records bit length, decimal digits, and wall time.
 """
 
+KIND = "model"
+
 import math
 import random
 import time

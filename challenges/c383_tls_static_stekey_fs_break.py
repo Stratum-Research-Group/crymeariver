@@ -10,6 +10,8 @@ Demonstrates why TLS servers MUST rotate Session Ticket Encryption Keys
 - Control: Rotating `STEKey` (erasing old `STEKey_old` after expiry) prevents
   retroactive decryption of past tickets (`0/20`).
 """
+
+KIND = "attack"
 import sys
 from pathlib import Path
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
@@ -46,7 +48,8 @@ def main():
         except Exception:
             pass
 
-    assert decrypted_static == trials and decrypted_rotated == 0
+    assert decrypted_static == trials
+    assert decrypted_rotated == 0
     print(f"c383_tls_static_stekey_fs_break: decrypted_static={decrypted_static}/{trials}, rotated_stekey_ctrl={decrypted_rotated}/{trials}")
 
 

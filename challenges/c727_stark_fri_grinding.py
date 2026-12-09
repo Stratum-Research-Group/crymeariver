@@ -1,5 +1,5 @@
 """
-C727: STARK FRI Grinding & Soundness Parameterization Model.
+C727 [MODEL]: STARK FRI Grinding & Soundness Parameterization Model.
 Models ethSTARK/FRI conjectured soundness bits:
   soundness_bits = query_count * log2_blowup + grinding_bits
 Contrasts secure parameters (blowup=8 -> log2=3, queries=30, grinding=16 => 106 bits >= 100)

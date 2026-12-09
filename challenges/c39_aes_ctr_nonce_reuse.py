@@ -5,6 +5,8 @@ Recovers plaintext pt2 from two AES-CTR ciphertexts sharing a nonce when pt1 is
 known (pt2 = ct1 ^ ct2 ^ pt1), paired with a unique-nonce negative control.
 """
 
+KIND = "attack"
+
 import os
 import time
 from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
@@ -37,7 +39,8 @@ def main():
         if rec_u == pt2:
             unique_ctrl += 1
 
-    assert ok == trials and unique_ctrl == 0
+    assert ok == trials
+    assert unique_ctrl == 0
     ms = (time.perf_counter() - t0) * 1000
     print(f"C39 AES-CTR Nonce-Reuse: {ok}/{trials} recovered, unique_nonce_ctrl={unique_ctrl}/{trials} ({ms:.1f} ms)")
 

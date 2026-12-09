@@ -5,6 +5,8 @@ Verifies branchless 64-bit constant-time swap in libcrypto_kernels.so across
 10,000 random pairs and checks constant-time ratio (cond=0 vs cond=1).
 """
 
+KIND = "attack"
+
 import random
 import sys
 import time

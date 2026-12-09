@@ -9,6 +9,8 @@ anomalous elliptic curves where `#E(F_p) = p`:
   where `psi(X, Y) = -X/Y mod p^2` (`5/5` discrete logs recovered).
 - Control: Non-anomalous curve (`#E(F_p) != p`) fails the p-adic lift (`0/5`).
 """
+
+KIND = "model"
 import sys
 from pathlib import Path
 

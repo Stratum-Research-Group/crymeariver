@@ -6,6 +6,8 @@ Verifies RFC 3394 AES-256 Key Wrap (`aes_key_wrap` / `aes_key_unwrap`):
 - `20/20` 256-bit DEKs wrap to 40 bytes and unwrap identically.
 - `0/20` 1-bit tampered wrapped keys pass integrity verification (`InvalidUnwrap`).
 """
+
+KIND = "attack"
 import os
 from cryptography.hazmat.primitives.keywrap import InvalidUnwrap, aes_key_unwrap, aes_key_wrap
 

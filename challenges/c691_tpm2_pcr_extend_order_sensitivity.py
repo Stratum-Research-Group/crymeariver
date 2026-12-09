@@ -6,6 +6,8 @@ TPM 2.0 `PCR_Extend(old, m) = SHA256(old || m)` is strictly non-commutative,
 ensuring that reordered boot measurements produce distinct PCR digests and
 cannot be replayed out of order.
 """
+
+KIND = "model"
 import hashlib
 
 
@@ -20,6 +22,7 @@ def main():
     seq_ab = pcr_extend(pcr_extend(p0, m_boot), m_kern)
     seq_ba = pcr_extend(pcr_extend(p0, m_kern), m_boot)
     assert seq_ab != seq_ba
+    assert seq_ab != p0
     print("c691_tpm2_pcr_extend_order_sensitivity: verified TPM 2.0 PCR_Extend non-commutativity (AB != BA) PASS")
     return {"challenge": "C691", "status": "PASS"}
 

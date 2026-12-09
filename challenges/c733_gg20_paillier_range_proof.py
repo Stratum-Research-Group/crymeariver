@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""C733: GG20/CGGMP Paillier Range-Proof Omission Guard."""
+"""C733 [MODEL]: GG20/CGGMP Paillier Range-Proof Omission Guard."""
+
+KIND = "model"
 
 
 def verify_paillier_range_proof(has_proof: bool, share_bits: int, max_bits: int = 256) -> bool:

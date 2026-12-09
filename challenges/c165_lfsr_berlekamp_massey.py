@@ -9,6 +9,8 @@ GF(2) feedback polynomial and predicts the next 64 bits with 100% accuracy:
 - Control: ChaCha20 keystream bits cannot be predicted by Berlekamp-Massey
   (`0/20` cracked).
 """
+
+KIND = "attack"
 import os
 import secrets
 from cryptography.hazmat.primitives.ciphers import Cipher, algorithms

@@ -6,6 +6,8 @@ non-empty AAD (b'header-v2') once GHASH key H is recovered from nonce reuse,
 paired with a unique-nonce negative control.
 """
 
+KIND = "attack"
+
 import os
 import time
 from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes

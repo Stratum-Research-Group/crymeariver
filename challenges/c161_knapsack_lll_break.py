@@ -10,6 +10,8 @@ Lagarias-Odlyzko lattice:
 - Control: High-density random subset-sum (`a_i in [1, 2^12]`) yields `0/10`
   unique recoveries via the same low-density LLL reduction.
 """
+
+KIND = "attack"
 import math
 import secrets
 from fpylll import IntegerMatrix, LLL

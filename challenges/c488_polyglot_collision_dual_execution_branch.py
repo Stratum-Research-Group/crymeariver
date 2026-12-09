@@ -13,6 +13,8 @@ Fix:
   Migrate to collision-resistant SHA-256 / SHA-3-256 so no colliding
   prefix pair `(C1, C2)` can be generated.
 """
+
+KIND = "model"
 import hashlib
 import sys
 from pathlib import Path

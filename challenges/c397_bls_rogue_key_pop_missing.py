@@ -15,6 +15,8 @@ Fix:
   Require a verified Proof-of-Possession (Schnorr/BLS PoP proving knowledge
   of `sk_i`) at registration, and reject any key without a valid PoP.
 """
+
+KIND = "model"
 import hashlib
 import sys
 from pathlib import Path

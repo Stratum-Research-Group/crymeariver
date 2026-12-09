@@ -9,6 +9,8 @@ exhaustive key search:
   12-bit truncated key recovers `10/10` keys in `<= 4096` encryptions.
 - Control: Full 128-bit AES key yields `0/10` recoveries under the same budget.
 """
+
+KIND = "attack"
 import sys
 from pathlib import Path
 from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
@@ -44,7 +46,8 @@ def main():
         if any(aes_ecb_block(g.to_bytes(2, "big") + b"\x00" * 14, pt) == ct_full for g in range(4096)):
             cracked_128bit += 1
 
-    assert cracked_trunc == trials and cracked_128bit == 0
+    assert cracked_trunc == trials
+    assert cracked_128bit == 0
     print(f"c387_export_key_truncation_bruteforce: cracked_trunc={cracked_trunc}/{trials}, full_128bit_ctrl={cracked_128bit}/{trials}")
 
 

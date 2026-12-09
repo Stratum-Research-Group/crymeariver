@@ -16,6 +16,8 @@ Fix:
   `e_flood` (IND-CPA^D security) before releasing decrypted outputs so
   the exact LWE error `e` cannot be isolated and linear key recovery fails.
 """
+
+KIND = "model"
 import sys
 from pathlib import Path
 

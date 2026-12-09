@@ -5,6 +5,8 @@ Shows why 1-round SHA-1 has structure while 80-round SHA-1 flattens,
 and simulates Grover amplitude amplification on a 10-bit target.
 """
 
+KIND = "attack"
+
 import hashlib
 import math
 import random

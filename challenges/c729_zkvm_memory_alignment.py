@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""C729: zkVM Guest-Memory Unaligned-Read Soundness."""
+"""C729 [MODEL]: zkVM Guest-Memory Unaligned-Read Soundness."""
+
+KIND = "model"
 
 
 def verify_aligned_word_read(addr: int) -> bool:

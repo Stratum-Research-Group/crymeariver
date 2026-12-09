@@ -8,6 +8,8 @@ Demonstrates Bleichenbacher's (CRYPTO 1998) adaptive interval-narrowing step:
   candidate interval `[a, b]` by `> 99%` (`5/5` narrowed to `< 1%` width).
 - Control: Implicit-rejection RSA-KEM / OAEP leaks `0` interval bits (`0/5`).
 """
+
+KIND = "model"
 import math
 import sys
 from pathlib import Path
@@ -67,7 +69,8 @@ def main():
         if init_width < init_width // 100:
             implicit_ctrl += 1
 
-    assert narrowed >= trials - 1 and implicit_ctrl == 0
+    assert narrowed >= trials - 1
+    assert implicit_ctrl == 0
     print(f"c348_bleichenbacher_si_narrowing: narrowed={narrowed}/{trials}, implicit_rej_ctrl={implicit_ctrl}/{trials}")
 
 

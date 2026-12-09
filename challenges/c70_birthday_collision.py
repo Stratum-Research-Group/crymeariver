@@ -6,6 +6,8 @@ Demonstrates finding a genuine collision on 32-bit truncated SHA-256 in
 256-bit SHA-256 collision resistance (0 collisions).
 """
 
+KIND = "model"
+
 import hashlib
 import time
 

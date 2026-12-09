@@ -10,6 +10,8 @@ single-label wildcard matching:
 - Control: Strict RFC 6125 single-label wildcard matching (wildcard `*` may
   match ONLY the single leftmost DNS label, with no dots) rejects `100%` (`0/20`).
 """
+
+KIND = "model"
 import sys
 from pathlib import Path
 
@@ -49,7 +51,8 @@ def main():
         if match_rfc6125(pattern, evil_host):
             bypassed_rfc6125 += 1
 
-    assert bypassed_naive == trials and bypassed_rfc6125 == 0
+    assert bypassed_naive == trials
+    assert bypassed_rfc6125 == 0
     print(f"c362_tls_wildcard_rfc6125: bypassed_naive={bypassed_naive}/{trials}, rfc6125_ctrl={bypassed_rfc6125}/{trials}")
 
 

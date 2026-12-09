@@ -7,6 +7,8 @@ unvalidated claim (`AGE=1000000>604800`) when only the outer cryptographic
 signature is checked, vs. strict policy + signature verification accepting
 only `AGE=3600<604800`.
 """
+
+KIND = "model"
 import hashlib
 import hmac
 import sys

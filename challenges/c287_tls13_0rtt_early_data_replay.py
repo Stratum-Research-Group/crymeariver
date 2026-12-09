@@ -9,6 +9,8 @@ Demonstrates why RFC 8446 Section 8 warns against non-idempotent 0-RTT data:
 - Control: Single-use ticket strike register (recording consumed ticket binder
   + rejecting non-idempotent 0-RTT) blocks `100%` of replays (`0/20`).
 """
+
+KIND = "attack"
 import hashlib
 import hmac
 import sys

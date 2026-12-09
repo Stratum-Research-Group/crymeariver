@@ -9,6 +9,7 @@ import time
 from sage.all import Zmod, PolynomialRing, ZZ, next_prime, set_random_seed
 
 set_random_seed(2026)
+KIND = "attack"
 FAST = os.environ.get("CRYMEARIVER_FAST") == "1"
 
 def test_fraction(frac, trials=10):

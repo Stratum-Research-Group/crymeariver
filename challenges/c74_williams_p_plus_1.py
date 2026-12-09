@@ -5,6 +5,8 @@ Demonstrates factoring a 512-bit RSA modulus where p + 1 is B-smooth via
 Lucas sequence V_k(P, 1) mod N, paired with a random-prime negative control.
 """
 
+KIND = "attack"
+
 import math
 import random
 import time
@@ -64,7 +66,8 @@ def main():
         if williams_p_plus_1(pr * qr, B=1000) is not None:
             random_ctrl += 1
 
-    assert ok == trials and random_ctrl == 0
+    assert ok == trials
+    assert random_ctrl == 0
     ms = (time.perf_counter() - t0) * 1000
     print(f"C74 Williams p+1 Lucas Factoring (512-bit): {ok}/{trials} factored, random_prime_ctrl={random_ctrl}/{trials} ({ms:.1f} ms)")
 

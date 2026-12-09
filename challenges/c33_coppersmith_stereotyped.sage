@@ -10,6 +10,7 @@ import time
 from sage.all import ZZ, Zmod, PolynomialRing, next_prime, set_random_seed
 
 set_random_seed(2026)
+KIND = "attack"
 
 
 def stereotyped_test(bits: int = 1024, unknown_bits: int = 64, trials: int = 5):

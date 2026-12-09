@@ -9,6 +9,8 @@ signatures):
 - Attack: `20/20` ground-r signature batches distinguished (`max bit_len <= 252`).
 - Control: `0/20` uniform-nonce batches have all 16 signatures with `r < 2^252`.
 """
+
+KIND = "attack"
 import random
 from cryptography.hazmat.primitives.asymmetric import ec
 

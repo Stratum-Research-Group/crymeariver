@@ -7,6 +7,8 @@ Verifies the branchless SWAR C++20 `c_ct_clz64` and `c_ct_ctz64` kernels in
 - `10,000` random 64-bit unsigned integers.
 - `66` boundary values (`0`, `2^64 - 1`, and all `64` single-bit powers `1 << k`).
 """
+
+KIND = "attack"
 import os
 import secrets
 import sys

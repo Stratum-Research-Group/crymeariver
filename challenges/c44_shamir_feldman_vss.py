@@ -6,6 +6,8 @@ ambiguity at t-1=2 shares, and Feldman verifiable secret sharing (VSS) detection
 of a corrupted share.
 """
 
+KIND = "model"
+
 import random
 import time
 

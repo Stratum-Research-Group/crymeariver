@@ -6,6 +6,8 @@ Verifies that bit-sliced/CT GF(2^8) multiplication (`c_ct_gf256_mul`) in
 `libcrypto_kernels.so` matches FIPS-197 (`0x57 * 0x83 == 0xC1`) with zero
 secret-dependent table indexing.
 """
+
+KIND = "model"
 import sys
 from pathlib import Path
 

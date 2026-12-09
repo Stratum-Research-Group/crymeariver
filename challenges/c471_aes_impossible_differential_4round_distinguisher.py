@@ -18,6 +18,8 @@ Fix:
   Always use full 10-round AES-128 (or 14-round AES-256), never reduced-round
   variants.
 """
+
+KIND = "attack"
 import sys
 from pathlib import Path
 

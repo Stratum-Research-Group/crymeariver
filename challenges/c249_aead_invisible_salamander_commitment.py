@@ -9,6 +9,8 @@ Demonstrates multi-key tag-collision vulnerability in non-committing AEADs:
 - Control: Committing AEAD (`tag = HMAC-SHA256(K, N || AAD || CT)`) binds the
   key cryptographically (`0/20` cross-key accepts).
 """
+
+KIND = "attack"
 import hashlib
 import hmac
 import sys
@@ -55,7 +57,8 @@ def main():
         if hmac.compare_digest(tag1, tag2):
             committing_ctrl += 1
 
-    assert salamander_hits == trials and committing_ctrl == 0
+    assert salamander_hits == trials
+    assert committing_ctrl == 0
     print(f"c249_aead_invisible_salamander_commitment: collided={salamander_hits}/{trials}, committing_ctrl={committing_ctrl}/{trials}")
 
 

@@ -18,6 +18,8 @@ Fix:
   nonce `R_i = D_i * E_i^{rho_i}` is nonlinearly bound to the exact
   message and commitment set, preventing linear nonce combination.
 """
+
+KIND = "model"
 import hashlib
 import sys
 from pathlib import Path

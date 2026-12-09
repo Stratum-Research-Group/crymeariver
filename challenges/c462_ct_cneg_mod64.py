@@ -6,6 +6,8 @@ Verifies the branchless C++20 `c_ct_cneg_mod64(a, mod, cond)` kernel (used
 in ECC point negation and Montgomery ladders) across `a = 0`, `a = 1`,
 `a = mod - 1`, and 10,000 random `(a, mod, cond)` triples.
 """
+
+KIND = "attack"
 import sys
 from pathlib import Path
 

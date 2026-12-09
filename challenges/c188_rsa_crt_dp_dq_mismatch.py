@@ -9,6 +9,8 @@ immediately factors N:
 - Control: `0/20` factored when the signer verifies pow(s', e, N) == m before
   releasing the signature.
 """
+
+KIND = "attack"
 import math
 import os
 from cryptography.hazmat.primitives.asymmetric import rsa

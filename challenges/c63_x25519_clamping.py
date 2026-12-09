@@ -7,6 +7,8 @@ guarantees (1) divisibility by cofactor 8 (killing torsion), (2) fixed bit-lengt
 cryptography's X25519 key derivation.
 """
 
+KIND = "model"
+
 import os
 import time
 
@@ -35,7 +37,8 @@ def main():
         if (s_raw % 8 != 0) or (s_raw.bit_length() != 255):
             unclamped_leaks += 1
 
-    assert ok_clamped == trials and unclamped_leaks > 150
+    assert ok_clamped == trials
+    assert unclamped_leaks > 150
     ms = (time.perf_counter() - t0) * 1000
     print(f"C63 X25519 RFC 7748 Clamping: {ok_clamped}/{trials} cofactor-8 & 255-bit PASS, unclamped_violations={unclamped_leaks}/{trials} ({ms:.1f} ms)")
 

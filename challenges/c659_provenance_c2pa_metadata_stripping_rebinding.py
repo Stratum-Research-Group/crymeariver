@@ -10,6 +10,8 @@ a deepfake/edited image!
 Fix: always recompute the asset hard-binding SHA-256 hash and verify it matches
 the signed C2PA manifest assertion.
 """
+
+KIND = "model"
 import hashlib
 import hmac
 

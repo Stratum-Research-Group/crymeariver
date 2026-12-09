@@ -8,6 +8,8 @@ directly without any secret key:
 - Attack: `20/20` Polybius ciphertexts decoded verbatim.
 - Control: `0/20` ChaCha20 ciphertexts decode to valid Polybius plaintext.
 """
+
+KIND = "attack"
 import os
 from cryptography.hazmat.primitives.ciphers import Cipher, algorithms
 

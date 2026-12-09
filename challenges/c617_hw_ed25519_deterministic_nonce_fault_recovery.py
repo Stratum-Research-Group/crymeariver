@@ -9,6 +9,8 @@ then S - S' = (h - h') * a mod L, immediately recovering the private scalar
 a = (S - S') * (h - h')^{-1} mod L!
 Fix: verify-after-sign (check S*B == R + h*A before releasing signature).
 """
+
+KIND = "model"
 import hashlib
 
 

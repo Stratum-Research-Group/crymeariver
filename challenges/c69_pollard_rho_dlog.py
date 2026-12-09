@@ -6,6 +6,8 @@ small prime-order subgroup (q = 100003), paired with a large-order bounded-step
 negative control.
 """
 
+KIND = "model"
+
 import math
 import random
 import time

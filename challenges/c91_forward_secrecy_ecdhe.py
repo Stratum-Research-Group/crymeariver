@@ -6,6 +6,8 @@ past sessions under static-static DH, whereas ephemeral ECDHE (with destroyed
 ephemeral private keys) exposes 0/10 past sessions.
 """
 
+KIND = "attack"
+
 import time
 from cryptography.hazmat.primitives.asymmetric import x25519
 
@@ -30,7 +32,8 @@ def main():
         if bob_static.exchange(alice_eph.public_key()) == ss_ecdhe:
             ecdhe_exposed += 1
 
-    assert static_exposed == trials and ecdhe_exposed == 0
+    assert static_exposed == trials
+    assert ecdhe_exposed == 0
     ms = (time.perf_counter() - t0) * 1000
     print(f"C91 Static DH vs Ephemeral ECDHE Forward Secrecy: static_exposed={static_exposed}/{trials}, ecdhe_ctrl={ecdhe_exposed}/{trials} PASS ({ms:.1f} ms)")
 

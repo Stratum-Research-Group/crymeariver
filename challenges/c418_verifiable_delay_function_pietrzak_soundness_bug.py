@@ -16,6 +16,8 @@ Fix:
   Bind the Fiat-Shamir challenge strictly to `(N, x, y, mu)` with `r >= 1`
   so `mu` is committed before `r` is determined.
 """
+
+KIND = "model"
 import hashlib
 import math
 import sys

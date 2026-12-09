@@ -9,6 +9,8 @@ or compromised session.
 Fix: bind `report_data == SHA256(fresh_nonce || ephemeral_pubkey)` and verify
 `MRENCLAVE`, `TCB_status`, and quote signature.
 """
+
+KIND = "model"
 import hashlib
 import hmac
 

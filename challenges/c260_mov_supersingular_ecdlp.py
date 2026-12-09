@@ -11,6 +11,8 @@ elliptic curves with embedding degree `k = 1` or `k = 2`:
 - Control: Non-supersingular curve with prime order `r` not dividing `p^2 - 1`
   blocks the `k <= 2` MOV embedding (`0/5`).
 """
+
+KIND = "model"
 import math
 import sys
 from pathlib import Path

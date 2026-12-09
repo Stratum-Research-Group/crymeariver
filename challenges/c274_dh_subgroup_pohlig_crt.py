@@ -10,6 +10,8 @@ modulus `p` is NOT a safe prime (`p - 1` has multiple small prime factors):
 - Control: Safe prime `p = 2q + 1` with subgroup validation (`y^q == 1 mod p`
   and `y != 1`) rejects all small-order confinement points (`0/5`).
 """
+
+KIND = "model"
 import math
 import sys
 from pathlib import Path
@@ -100,7 +102,8 @@ def main():
         if bad_point != 1 and pow(bad_point, q_safe, p_safe) == 1:
             safe_ctrl += 1
 
-    assert recovered == trials and safe_ctrl == 0
+    assert recovered == trials
+    assert safe_ctrl == 0
     print(f"c274_dh_subgroup_pohlig_crt: recovered={recovered}/{trials}, safe_prime_ctrl={safe_ctrl}/{trials}")
 
 

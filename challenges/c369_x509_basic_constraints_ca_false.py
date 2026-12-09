@@ -10,6 +10,8 @@ and `KeyUsage(keyCertSign=True)` on every intermediate certificate:
 - Control: Enforcing `BasicConstraints(ca=True)` on all non-leaf certificates
   rejects `100%` of leaf-signed chains (`0/20`).
 """
+
+KIND = "attack"
 import sys
 from pathlib import Path
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
@@ -52,7 +54,8 @@ def main():
         if verify_chain(root_sk.public_key(), inter_cert, rogue_cert, check_ca=True):
             bypassed_strict += 1
 
-    assert bypassed_no_ca == trials and bypassed_strict == 0
+    assert bypassed_no_ca == trials
+    assert bypassed_strict == 0
     print(f"c369_x509_basic_constraints_ca_false: bypassed={bypassed_no_ca}/{trials}, ca_check_ctrl={bypassed_strict}/{trials}")
 
 

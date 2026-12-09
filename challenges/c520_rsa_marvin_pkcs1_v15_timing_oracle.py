@@ -4,6 +4,8 @@ C520: Marvin Attack (CVE-2023-46218) Constant-Time PKCS#1 v1.5 Bleichenbacher Re
 ========================================================================================
 Tiny branch/cache timing differences in PKCS#1 v1.5 unpadding revive Bleichenbacher's oracle 25 years later; fix: fully branchless constant-time implicit rejection or RSA-OAEP.
 """
+
+KIND = "model"
 import sys
 from pathlib import Path
 

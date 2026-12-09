@@ -13,6 +13,8 @@ Fix:
   Generate strong primes where BOTH `p - 1` and `p + 1` contain large
   prime factors.
 """
+
+KIND = "model"
 import math
 import sys
 from pathlib import Path
@@ -92,6 +94,7 @@ def main():
 
     factor = williams_p_plus_1(N, B=60)
     assert factor in (p, q), "Williams p+1 failed to factor N"
+    assert factor is not None and N % factor == 0
 
     print(f"c477_williams_p_plus_1_lucas_factoring: Williams p+1 Lucas chain factored N (smooth p+1) recovering p={factor} PASS")
     return {"factored": True}

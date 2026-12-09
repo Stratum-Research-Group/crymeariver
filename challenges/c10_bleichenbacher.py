@@ -4,6 +4,8 @@ C10: Bleichenbacher (1998) PKCS#1 v1.5 Padding-Oracle Attack (1024-bit RSA).
 Reports oracle query count per message + implicit-rejection control (0 recoveries).
 """
 
+KIND = "model"
+
 import random
 import sys
 import time

@@ -10,6 +10,8 @@ Demonstrates the Jancar-Sedlacek-Svenda-Sys (CHES 2020) Minerva attack:
 - Control: Fixed-length scalar blinding (`k_blind = k + N`) always executes
   identical bit-length iterations, eliminating bit-length filtering (`0/5`).
 """
+
+KIND = "model"
 import sys
 from pathlib import Path
 
@@ -49,7 +51,8 @@ def main():
         if solve_hnp_lll(unfiltered, leak_bits) == d:
             fixed_len_ctrl += 1
 
-    assert recovered >= trials - 1 and fixed_len_ctrl == 0
+    assert recovered >= trials - 1
+    assert fixed_len_ctrl == 0
     print(f"c284_minerva_cve_2019_1547: recovered={recovered}/{trials}, fixed_len_ctrl={fixed_len_ctrl}/{trials}")
 
 

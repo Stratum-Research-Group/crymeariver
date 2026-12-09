@@ -11,6 +11,8 @@ Given a single known `(L0, R0) -> (L2, R2)`:
 - Attack: `20/20` random `(K1, K2)` round-key pairs recovered from 1 plaintext.
 - Control: Full 10-round AES-128 resists single-pair algebraic inversion (`0/20`).
 """
+
+KIND = "attack"
 import os
 import secrets
 from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes

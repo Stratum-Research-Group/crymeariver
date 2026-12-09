@@ -5,6 +5,8 @@ Demonstrates trivial m = floor(c^(1/3)) recovery when m^3 < N on unpadded
 1024-bit RSA, paired with an RSA-OAEP negative control.
 """
 
+KIND = "attack"
+
 import random
 import time
 from cryptography.hazmat.primitives import hashes
@@ -42,7 +44,8 @@ def main():
         if r_o ** 3 == ct_o:
             oaep_ctrl += 1
 
-    assert ok == trials and oaep_ctrl == 0
+    assert ok == trials
+    assert oaep_ctrl == 0
     ms = (time.perf_counter() - t0) * 1000
     print(f"C90 RSA e=3 Low-Message Cube-Root: {ok}/{trials} recovered, oaep_ctrl={oaep_ctrl}/{trials} ({ms:.1f} ms)")
 

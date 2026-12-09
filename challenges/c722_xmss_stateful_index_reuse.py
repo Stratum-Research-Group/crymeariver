@@ -1,5 +1,5 @@
 """
-C722: XMSS Stateful Index Reuse Detection Model.
+C722 [MODEL]: XMSS Stateful Index Reuse Detection Model.
 Detects two-time WOTS+ signature generation under the same leaf index 0
 vs safe monotonic index advancement.
 """

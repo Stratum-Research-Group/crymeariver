@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""C740: Cache-Bank Conflict / PortSmash SMT Port-Contention Guard."""
+"""C740 [MODEL]: Cache-Bank Conflict / PortSmash SMT Port-Contention Guard."""
+
+KIND = "model"
 
 
 def ct_table_scan(table: list[int], secret_idx: int) -> int:

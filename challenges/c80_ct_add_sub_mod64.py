@@ -5,6 +5,8 @@ Verifies branchless 64-bit constant-time modular addition and subtraction in
 libcrypto_kernels.so across 10,000 random pairs modulo a 64-bit prime.
 """
 
+KIND = "attack"
+
 import random
 import sys
 import time

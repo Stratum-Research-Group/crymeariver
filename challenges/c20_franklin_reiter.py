@@ -4,6 +4,8 @@ C20: Franklin-Reiter Related-Message RSA Attack (e=3, 2048-bit, 50 seeded trials
 Recovers m from c1 = m^3 mod N and c2 = (m + delta)^3 mod N via polynomial GCD.
 """
 
+KIND = "attack"
+
 import random
 import time
 from cryptography.hazmat.primitives.asymmetric import rsa

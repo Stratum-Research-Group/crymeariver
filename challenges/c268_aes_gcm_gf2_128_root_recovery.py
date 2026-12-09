@@ -12,6 +12,8 @@ key `H = AES_K(0^128)` under nonce reuse:
 - Control: Unique nonces per encryption mask `T_1 ^ T_2` with distinct
   `AES_K(J_0)` pads, yielding `0/10` recoveries.
 """
+
+KIND = "model"
 import sys
 from pathlib import Path
 
@@ -88,7 +90,8 @@ def main():
         if gf_pow(h_sq_u, 1 << 127) == h_true:
             unique_nonce_ctrl += 1
 
-    assert recovered == trials and unique_nonce_ctrl == 0
+    assert recovered == trials
+    assert unique_nonce_ctrl == 0
     print(f"c268_aes_gcm_gf2_128_root_recovery: recovered={recovered}/{trials}, unique_nonce_ctrl={unique_nonce_ctrl}/{trials}")
 
 

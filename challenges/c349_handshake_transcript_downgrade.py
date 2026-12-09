@@ -9,6 +9,8 @@ Demonstrates why TLS 1.3 and SSHv2 sign the *entire* handshake transcript
 - Control: Signing `SHA256(ClientHello || ServerHello || epk_S)` rejects
   `100%` of transcript modifications (`0/20`).
 """
+
+KIND = "attack"
 import hashlib
 import sys
 from pathlib import Path
@@ -49,7 +51,8 @@ def main():
         except Exception:
             pass
 
-    assert downgraded_unbound == trials and downgraded_transcript == 0
+    assert downgraded_unbound == trials
+    assert downgraded_transcript == 0
     print(f"c349_handshake_transcript_downgrade: downgraded={downgraded_unbound}/{trials}, transcript_hash_ctrl={downgraded_transcript}/{trials}")
 
 

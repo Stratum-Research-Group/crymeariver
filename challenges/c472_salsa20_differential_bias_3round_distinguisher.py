@@ -13,6 +13,8 @@ Fix:
   Always use full 20-round Salsa20/20 (or ChaCha20) where single-bit input
   flips yield ~0.50 balanced output differentials.
 """
+
+KIND = "model"
 import sys
 from pathlib import Path
 

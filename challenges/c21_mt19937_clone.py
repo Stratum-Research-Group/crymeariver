@@ -4,6 +4,8 @@ C21: MT19937 State Cloning (Weak Randomness, 100/100 future outputs predicted).
 Untempers 624 consecutive 32-bit outputs from Python's random.Random to clone state.
 """
 
+KIND = "attack"
+
 import random
 import time
 
@@ -40,7 +42,8 @@ def main():
     import secrets
     ctrl_ok = sum(1 for _ in range(trials) if clone.getrandbits(32) == secrets.randbits(32))
     ms = (time.perf_counter() - t0) * 1000
-    assert ok == trials and ctrl_ok == 0
+    assert ok == trials
+    assert ctrl_ok == 0
     print(f"C21 MT19937 State Clone: {ok}/{trials} future 32-bit outputs predicted, csprng_ctrl={ctrl_ok}/{trials} ({ms:.2f} ms)")
 
 

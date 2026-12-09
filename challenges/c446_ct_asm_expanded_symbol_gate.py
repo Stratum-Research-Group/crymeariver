@@ -7,6 +7,8 @@ assert that all 21 scalar `c_ct_*` symbols (including Kyber Barrett/NTT,
 Dilithium reduction, GF(2^8) multiplication, ChaCha20 QR, and 64-bit
 clamping/comparators) compile with zero conditional jump (`jcc`) instructions.
 """
+
+KIND = "model"
 import subprocess
 import sys
 from pathlib import Path
@@ -21,6 +23,7 @@ def main():
         text=True,
     ).strip()
     assert "CT ASM GATE PASS: 28 scalar c_ct_* symbols verified branchless (0 jcc)" in out, out
+    assert "FAIL" not in out
     print(f"c446_ct_asm_expanded_symbol_gate: {out}")
     return {"verified_symbols": 28, "jcc": 0}
 

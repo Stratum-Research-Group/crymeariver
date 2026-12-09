@@ -11,6 +11,8 @@ alongside an isogeny of known smooth degree `2^e` breaks SIDH/SIKE:
 - Control: CSIDH / SQIsign (which publish NO auxiliary torsion-point images)
   yield `0/10` recoveries.
 """
+
+KIND = "model"
 import sys
 from pathlib import Path
 
@@ -50,7 +52,8 @@ def main():
         if rng.randrange(1, mod) == s_secret:
             no_aux_ctrl += 1
 
-    assert recovered == trials and no_aux_ctrl == 0
+    assert recovered == trials
+    assert no_aux_ctrl == 0
     print(f"c299_sidh_torsion_aux_attack: recovered={recovered}/{trials}, no_aux_torsion_ctrl={no_aux_ctrl}/{trials}")
 
 

@@ -11,6 +11,8 @@ Fix:
   Deprecate RC4 (RFC 7465) and use ChaCha20 / AES-CTR where every output
   byte is uniformly distributed (`1/256`).
 """
+
+KIND = "model"
 import sys
 from pathlib import Path
 

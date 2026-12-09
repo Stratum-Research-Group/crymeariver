@@ -5,6 +5,8 @@ Recovers the GHASH key H in GF(2^128) from two ciphertexts sharing a nonce
 and forges a valid authentication tag on a tampered ciphertext.
 """
 
+KIND = "attack"
+
 import os
 import time
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM

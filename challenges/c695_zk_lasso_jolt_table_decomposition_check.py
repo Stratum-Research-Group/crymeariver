@@ -7,6 +7,8 @@ subtable lookups `(hi_a ^ hi_b, lo_a ^ lo_b)` and recombined via
 `(hi << 8) | lo`. Omitting the recombination constraint allows forged outputs.
 """
 
+KIND = "model"
+
 
 def main():
     a, b = 0xBEEF, 0xCAFE

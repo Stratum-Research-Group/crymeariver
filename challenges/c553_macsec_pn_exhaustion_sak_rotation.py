@@ -7,6 +7,8 @@ unvalidated claim (`PN=32bit|WRAPPED=True`) when only the outer cryptographic
 signature is checked, vs. strict policy + signature verification accepting
 only `XPN=64bit|ROTATED=True`.
 """
+
+KIND = "model"
 import hashlib
 import hmac
 import sys

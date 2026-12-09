@@ -11,6 +11,8 @@ Demonstrates why bidirectional encrypted channels MUST derive separate keys
 - Control: Directional HKDF-Expand (`K_c2s = HKDF(K, "c2s")`, `K_s2c = HKDF(K, "s2c")`)
   eliminates directional nonce clash (`0/20`).
 """
+
+KIND = "attack"
 import hashlib
 import hmac
 import sys
@@ -49,7 +51,8 @@ def main():
         if bytes(a ^ b for a, b in zip(d_c2s, d_s2c)) == bytes(a ^ b for a, b in zip(p_c2s, p_s2c)):
             leaked_directional += 1
 
-    assert leaked_shared == trials and leaked_directional == 0
+    assert leaked_shared == trials
+    assert leaked_directional == 0
     print(f"c356_bidirectional_aead_nonce_clash: leaked_shared={leaked_shared}/{trials}, directional_hkdf_ctrl={leaked_directional}/{trials}")
 
 

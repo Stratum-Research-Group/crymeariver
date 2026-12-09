@@ -10,6 +10,8 @@ MUST append checksum digits `csum = sum(w - 1 - d_i)`:
 - Control: With WOTS+ checksum chains, incrementing `d[0]` *decrements* the
   checksum digit, requiring a hash preimage to forge (`0/20` forged).
 """
+
+KIND = "model"
 import hashlib
 import sys
 from pathlib import Path
@@ -62,7 +64,8 @@ def main():
         if all(chain_hash(sig_evil_full[i], (W - 1) - full_d_evil[i]) == pk[i] for i in range(total)):
             forged_with_csum += 1
 
-    assert forged_no_csum == trials and forged_with_csum == 0
+    assert forged_no_csum == trials
+    assert forged_with_csum == 0
     print(f"c394_wots_missing_checksum_forgery: forged_no_csum={forged_no_csum}/{trials}, csum_ctrl={forged_with_csum}/{trials}")
 
 

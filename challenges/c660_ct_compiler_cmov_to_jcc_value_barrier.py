@@ -9,6 +9,8 @@ This challenge verifies that `crymeariver_cli.py verify-ct-asm` passes with
 0 conditional jumps (`0 jcc`) across all 28 scalar `c_ct_*` symbols in
 `libcrypto_kernels.so`.
 """
+
+KIND = "model"
 import subprocess
 import sys
 from pathlib import Path

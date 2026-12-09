@@ -7,6 +7,8 @@ unvalidated claim (`USAGE=WRAP+DECRYPT`) when only the outer cryptographic
 signature is checked, vs. strict policy + signature verification accepting
 only `USAGE=WRAP_ONLY`.
 """
+
+KIND = "model"
 import hashlib
 import hmac
 import sys

@@ -8,6 +8,8 @@ only 12 unknown LSBs), a single signature (r, s) suffices to recover the full
 - Attack: `10/10` P-256 private keys recovered from a single signature.
 - Control: `0/10` recovered when k is a full 256-bit CSPRNG nonce.
 """
+
+KIND = "attack"
 import hashlib
 import random
 from cryptography.hazmat.primitives.asymmetric import ec

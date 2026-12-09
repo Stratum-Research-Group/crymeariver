@@ -6,6 +6,8 @@ When a transaction input index exceeds output count under SIGHASH_SINGLE,
 legacy Bitcoin signs the constant hash `0x00...01`, letting anyone reuse
 that signature on any tx; fix: reject out-of-range SIGHASH_SINGLE.
 """
+
+KIND = "model"
 import sys
 from pathlib import Path
 

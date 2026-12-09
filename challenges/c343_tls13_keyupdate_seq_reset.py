@@ -10,6 +10,8 @@ transition on `KeyUpdate`:
 - Control: Atomic RFC 8446 `KeyUpdate` (`K_next = HKDF-Expand-Label(K, "traffic upd")`,
   `seq = 0`) eliminates nonce reuse (`0/20`).
 """
+
+KIND = "attack"
 import hashlib
 import hmac
 import sys
@@ -47,7 +49,8 @@ def main():
         if bytes(a ^ b for a, b in zip(c0, c_safe)) == bytes(a ^ b for a, b in zip(p0, p_next)):
             leaked_rfc8446 += 1
 
-    assert leaked_non_atomic == trials and leaked_rfc8446 == 0
+    assert leaked_non_atomic == trials
+    assert leaked_rfc8446 == 0
     print(f"c343_tls13_keyupdate_seq_reset: leaked_non_atomic={leaked_non_atomic}/{trials}, rfc8446_ctrl={leaked_rfc8446}/{trials}")
 
 

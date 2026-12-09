@@ -8,6 +8,8 @@ an involution where encryption equals decryption: E_K(E_K(P)) == P:
 - Attack: `20/20` weak-key encryptions are exact involutions (`E_K(E_K(P)) == P`).
 - Control: `0/20` AES-128 encryptions are involutions.
 """
+
+KIND = "attack"
 import hashlib
 import os
 from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes

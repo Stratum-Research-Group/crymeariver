@@ -14,6 +14,8 @@ Fix:
   Enforce full SipHash-2-4 (`c=2, d=4`) with a CSPRNG 128-bit key so
   every output bit exhibits ~50% avalanche across single-bit input flips.
 """
+
+KIND = "model"
 import sys
 from pathlib import Path
 

@@ -10,6 +10,8 @@ hashes:
   (`10/10` 16-way multicollisions found).
 - Control: Full 256-bit SHA-256 yields `0/10` collisions across 256 trials.
 """
+
+KIND = "attack"
 import hashlib
 import itertools
 import os

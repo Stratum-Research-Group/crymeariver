@@ -11,6 +11,8 @@ state-continuation / length-extension forgery:
 - Control: Keyed BLAKE2b (`hashlib.blake2b(msg, key=K)`) with domain-separated
   finalization blocks state-continuation forgery (`0/20`).
 """
+
+KIND = "attack"
 import hashlib
 import hmac
 import sys
@@ -59,7 +61,8 @@ def main():
         if hmac.compare_digest(b_forged, b_real):
             blake2_ctrl += 1
 
-    assert forged == trials and blake2_ctrl == 0
+    assert forged == trials
+    assert blake2_ctrl == 0
     print(f"c266_sponge_mac_state_continuation: forged={forged}/{trials}, blake2b_keyed_ctrl={blake2_ctrl}/{trials}")
 
 

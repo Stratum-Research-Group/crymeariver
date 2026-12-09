@@ -11,6 +11,8 @@ validate participant indices before computing Lagrange coefficients:
   `all(x != 0 for x in xs)`) cleanly rejects invalid share sets without
   crashing (`0/20` crashes).
 """
+
+KIND = "model"
 import sys
 from pathlib import Path
 
@@ -50,7 +52,8 @@ def main():
         except Exception:
             crashed_safe += 1
 
-    assert crashed_naive == trials and crashed_safe == 0
+    assert crashed_naive == trials
+    assert crashed_safe == 0
     print(f"c328_lagrange_duplicate_x_dos: naive_crashed={crashed_naive}/{trials}, validated_ctrl={crashed_safe}/{trials}")
 
 

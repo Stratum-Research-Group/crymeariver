@@ -9,6 +9,8 @@ Demonstrates the second half of Joux's Forbidden Attack on AES-GCM:
 - Control: Fresh unique nonce `J_0' != J_0` has an unknown pad `S' != S`,
   so forged tags fail verification (`0/20`).
 """
+
+KIND = "model"
 import sys
 from pathlib import Path
 
@@ -43,7 +45,8 @@ def main():
         if t_forged == t_real_fresh:
             forged_fresh_nonce += 1
 
-    assert forged_reused == trials and forged_fresh_nonce == 0
+    assert forged_reused == trials
+    assert forged_fresh_nonce == 0
     print(f"c368_aes_gcm_forged_tag_from_h: forged_reused={forged_reused}/{trials}, fresh_nonce_ctrl={forged_fresh_nonce}/{trials}")
 
 

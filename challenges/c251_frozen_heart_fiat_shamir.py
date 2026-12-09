@@ -11,6 +11,8 @@ non-interactive zero-knowledge proofs:
 - Control: Full domain-separated transcript binding `c = H(ctx || pk || R || stmt)`
   blocks forgery completely (`0/20`).
 """
+
+KIND = "attack"
 import hashlib
 import sys
 from pathlib import Path
@@ -69,7 +71,8 @@ def main():
         if verify_strong(pk, stmt, r_forged, z):
             forged_strong += 1
 
-    assert forged_weak == trials and forged_strong == 0
+    assert forged_weak == trials
+    assert forged_strong == 0
     print(f"c251_frozen_heart_fiat_shamir: forged={forged_weak}/{trials}, bound_transcript_ctrl={forged_strong}/{trials}")
 
 

@@ -14,6 +14,8 @@ Fix:
   `Rekey(k)` ratchet before nonce exhaustion so no `(k, n)` pair is ever
   reused.
 """
+
+KIND = "attack"
 import hashlib
 import sys
 from pathlib import Path

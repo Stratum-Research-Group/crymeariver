@@ -15,6 +15,8 @@ Fix:
   Enforce `b_i * (b_i - 1) % q == 0` for every bit wire `i` in addition
   to the weighted-sum constraint `sum b_i * 2^i == v (mod q)`.
 """
+
+KIND = "model"
 import sys
 from pathlib import Path
 

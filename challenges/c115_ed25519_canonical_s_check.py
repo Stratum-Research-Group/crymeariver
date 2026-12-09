@@ -7,6 +7,8 @@ Ed25519 base-point order) and verifies RFC 8032 canonical rejection:
 - `20/20` original Ed25519 signatures verify cleanly.
 - `0/20` malleated signatures (`S + L < 2^256`) are accepted by `cryptography`.
 """
+
+KIND = "attack"
 from cryptography.hazmat.primitives.asymmetric import ed25519
 
 ED25519_L = (1 << 252) + 27742317777372353535851937790883648493

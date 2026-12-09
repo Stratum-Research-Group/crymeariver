@@ -5,6 +5,8 @@ Recovers plaintext m via binary search using only a 1-bit parity oracle
 (m_dec % 2) in ~1024 queries, paired with an RSA-OAEP negative control.
 """
 
+KIND = "model"
+
 import random
 import sys
 import time
@@ -66,7 +68,8 @@ def main():
         except ValueError:
             pass
 
-    assert ok == trials and oaep_ctrl == 0
+    assert ok == trials
+    assert oaep_ctrl == 0
     ms = (time.perf_counter() - t0) * 1000
     print(f"C34 RSA LSB Parity Oracle (1024-bit): {ok}/{trials} recovered, oaep_ctrl={oaep_ctrl}/{trials} ({ms:.1f} ms)")
 

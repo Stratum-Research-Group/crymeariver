@@ -8,6 +8,8 @@ End-to-end 3-stage unauthenticated-encryption exfiltration chain:
   3. 8-bit truncated MAC (C515) forges integrity tag in <= 256 online queries.
 Mitigation: proves fixing ANY single stage breaks the end-to-end chain.
 """
+
+KIND = "attack"
 import hashlib
 import hmac
 

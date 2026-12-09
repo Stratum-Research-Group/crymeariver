@@ -9,6 +9,8 @@ omits RFC 8032 `dom2(phflag=1, ctx)` domain separation:
 - Control: RFC 8032 `dom2(1, ctx)` prefixing completely blocks cross-mode
   acceptance (`0/20`).
 """
+
+KIND = "attack"
 import hashlib
 import sys
 from pathlib import Path
@@ -50,7 +52,8 @@ def main():
         except Exception:
             pass
 
-    assert confused == trials and dom2_ctrl == 0
+    assert confused == trials
+    assert dom2_ctrl == 0
     print(f"c248_ed25519ph_domain_confusion: cross_mode_forged={confused}/{trials}, dom2_ctrl={dom2_ctrl}/{trials}")
 
 

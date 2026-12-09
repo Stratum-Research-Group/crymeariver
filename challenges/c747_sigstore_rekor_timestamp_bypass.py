@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""C747: Sigstore/Rekor Inclusion-Proof IntegratedTime Window Check."""
+"""C747 [MODEL]: Sigstore/Rekor Inclusion-Proof IntegratedTime Window Check."""
+
+KIND = "model"
 
 
 def verify_rekor_time(integrated_time: int, not_before: int, not_after: int) -> bool:

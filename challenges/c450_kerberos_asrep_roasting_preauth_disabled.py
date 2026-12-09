@@ -14,6 +14,8 @@ Fix:
   KDC rejects any `AS-REQ` that lacks a valid encrypted timestamp proof
   of `K_u`.
 """
+
+KIND = "model"
 import hashlib
 import hmac
 import sys

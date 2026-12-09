@@ -9,6 +9,8 @@ Verifies the branchless C++20 `c_ct_memcpy_if(dst, src, n, cond)` kernel in
 - Timing: Median-of-5 interleaved timing of `cond=0` vs `cond=1` stays within
   the constant-time bound (`0.25 < ratio < 4.0`).
 """
+
+KIND = "attack"
 import os
 import statistics
 import sys

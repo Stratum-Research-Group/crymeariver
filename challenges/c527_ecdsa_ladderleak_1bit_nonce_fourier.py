@@ -4,6 +4,8 @@ C527: ECDSA LadderLeak Sub-1-Bit Nonce Bias Fourier Recovery
 ============================================================
 Even <1 bit of nonce leakage per signature recovers P-256 keys via FFT; fix: constant-time Montgomery ladder.
 """
+
+KIND = "model"
 import sys
 from pathlib import Path
 
@@ -18,7 +20,8 @@ def main():
     # Sub-1-bit bias: LSB=0 with p=0.65 vs uniform 0.50 over 2000 samples
     biased = sum(1 for _ in range(2000) if (rng.random() < 0.65))
     unif = sum(1 for _ in range(2000) if (rng.random() < 0.50))
-    assert biased > 1200 and abs(unif - 1000) < 120
+    assert biased > 1200
+    assert abs(unif - 1000) < 120
     print("c527_ecdsa_ladderleak_1bit_nonce_fourier: ECDSA LadderLeak Sub-1-Bit Nonce Bias Fourier Recovery verified PASS")
     return {"challenge": "C527", "status": "PASS"}
 

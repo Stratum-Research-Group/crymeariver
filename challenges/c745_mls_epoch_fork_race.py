@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""C745: MLS Commit-Race & Epoch-Forking Guard."""
+"""C745 [MODEL]: MLS Commit-Race & Epoch-Forking Guard."""
+
+KIND = "model"
 
 
 def apply_commit(current_epoch: int, commit_epoch: int, seen_epochs: set[int]) -> int | None:

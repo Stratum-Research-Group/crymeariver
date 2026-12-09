@@ -11,6 +11,8 @@ bound `||z||_inf < gamma_1 - beta`:
 - Control: Enforcing `||z||_inf < gamma_1 - beta` rejects `100%` of unbounded
   linear-algebra forgeries (`0/10`).
 """
+
+KIND = "model"
 import sys
 from pathlib import Path
 

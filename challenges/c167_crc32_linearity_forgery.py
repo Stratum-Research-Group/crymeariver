@@ -8,6 +8,8 @@ CRC32 is an affine GF(2)-linear checksum, not a cryptographic MAC:
   `crc32(m2 || patch) == crc32(m1)` (`20/20` forged).
 - Control: SHA-256 resists the same 4-byte patch forgery (`0/20`).
 """
+
+KIND = "attack"
 import hashlib
 import struct
 import zlib

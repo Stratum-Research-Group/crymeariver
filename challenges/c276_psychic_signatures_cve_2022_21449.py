@@ -10,6 +10,8 @@ Demonstrates the Java 15–18 "Psychic Signatures" ECDSA verification bypass:
 - Control: Strict FIPS 186-5 range check (`1 <= r < n` and `1 <= s < n`)
   rejects `100%` (`0/20`).
 """
+
+KIND = "attack"
 import hashlib
 import sys
 from pathlib import Path
@@ -52,7 +54,8 @@ def main():
         if verify_ecdsa_strict(msg, 0, 0):
             forged_strict += 1
 
-    assert forged_buggy == trials and forged_strict == 0
+    assert forged_buggy == trials
+    assert forged_strict == 0
     print(f"c276_psychic_signatures_cve_2022_21449: forged={forged_buggy}/{trials}, strict_bounds_ctrl={forged_strict}/{trials}")
 
 

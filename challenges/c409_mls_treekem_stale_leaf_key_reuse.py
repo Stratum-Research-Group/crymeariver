@@ -16,6 +16,8 @@ Fix:
   a fresh CSPRNG path secret at the committer, hashing up to a brand-new
   `commit_secret` encrypted only to remaining members' subtrees.
 """
+
+KIND = "model"
 import hashlib
 import sys
 from pathlib import Path

@@ -7,6 +7,8 @@ Accepting a certificate with < 2 independent Signed Certificate Timestamps
 split-view attack; enforcing >= 2 distinct-operator SCTs detects misissuance.
 """
 
+KIND = "model"
+
 
 def verify_ct_policy(scts: list[tuple[str, bytes]], min_ops: int = 2) -> bool:
     ops = {op for op, sig in scts if len(sig) == 32}

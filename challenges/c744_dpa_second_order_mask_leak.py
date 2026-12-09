@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""C744: 2nd-Order DPA Mask-Recombination Leak Guard."""
+"""C744 [MODEL]: 2nd-Order DPA Mask-Recombination Leak Guard."""
+
+KIND = "model"
 
 
 def boolean_mask_split(secret: int, m1: int, m2: int) -> tuple[int, int, int]:

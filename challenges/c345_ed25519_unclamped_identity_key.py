@@ -11,6 +11,8 @@ reject small-order public keys (`pk^8 == O`):
 - Control: Clamping (`s >= 2^254`) + rejecting small-order public keys
   (`pk^8 == 1`) blocks `100%` of identity-key forgeries (`0/20`).
 """
+
+KIND = "attack"
 import hashlib
 import sys
 from pathlib import Path

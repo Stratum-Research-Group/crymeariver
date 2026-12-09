@@ -15,6 +15,8 @@ Fix:
   Sample a fresh ephemeral CSPRNG secret `k_S` per PSI session so blinded
   sets from earlier sessions cannot be correlated with later queries.
 """
+
+KIND = "model"
 import hashlib
 import sys
 from pathlib import Path

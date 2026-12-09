@@ -7,6 +7,8 @@ never wraps modulo N, so the integer cube root recovers m directly:
 - Attack: `20/20` unpadded small messages recovered via exact integer cube root.
 - Control: `0/20` RSA-OAEP ciphertexts recovered by cube root.
 """
+
+KIND = "attack"
 import os
 from cryptography.hazmat.primitives import hashes
 from cryptography.hazmat.primitives.asymmetric import padding, rsa

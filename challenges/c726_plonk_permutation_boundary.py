@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""C726: Halo2/PlonK Permutation-Argument Grand-Product Boundary."""
+"""C726 [MODEL]: Halo2/PlonK Permutation-Argument Grand-Product Boundary."""
+
+KIND = "model"
 
 
 def verify_grand_product(z_values: list[int], mod: int) -> bool:

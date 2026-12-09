@@ -15,6 +15,8 @@ Fix:
   `chacha20-poly1305@openssh.com`) which authenticates the packet length
   before decryption.
 """
+
+KIND = "model"
 import hashlib
 import hmac
 import sys

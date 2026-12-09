@@ -11,6 +11,8 @@ ceremony:
 - Control: Without knowing `tau`, guessed/random opening proofs fail the
   pairing/evaluation verification equation (`0/20`).
 """
+
+KIND = "model"
 import sys
 from pathlib import Path
 
@@ -66,7 +68,8 @@ def main():
         if verify_kzg_opening(comm, z, y_false, pi_guess, tau):
             forged_without_tau += 1
 
-    assert forged_with_tau == trials and forged_without_tau == 0
+    assert forged_with_tau == trials
+    assert forged_without_tau == 0
     print(f"c267_kzg_toxic_waste_forgery: forged_with_tau={forged_with_tau}/{trials}, no_tau_ctrl={forged_without_tau}/{trials}")
 
 

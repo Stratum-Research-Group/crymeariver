@@ -7,6 +7,8 @@ acts as a wildcard matching ANY username (including `root`) unless rejected;
 strict CA verifiers require a non-empty explicit principal allowlist.
 """
 
+KIND = "model"
+
 
 def auth_ssh_cert_vuln(cert_principals: list[str], target_user: str) -> bool:
     return len(cert_principals) == 0 or target_user in cert_principals

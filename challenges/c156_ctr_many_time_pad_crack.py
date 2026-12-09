@@ -9,6 +9,8 @@ nonce, every column `j` is XORed with the same keystream byte `K[j]`.
 - Control: Unique random nonces per message defeat column frequency analysis
   (`0/10` recovered).
 """
+
+KIND = "attack"
 import os
 from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
 

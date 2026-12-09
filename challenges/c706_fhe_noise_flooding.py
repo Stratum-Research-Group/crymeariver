@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""C706: FHE (CKKS) IND-CPA^D Noise-Flooding & Key-Recovery Oracle."""
+"""C706 [MODEL]: FHE (CKKS) IND-CPA^D Noise-Flooding & Key-Recovery Oracle."""
+
+KIND = "model"
 
 
 def check_smudging_noise(noise_bits: int, security_bits: int = 40) -> bool:

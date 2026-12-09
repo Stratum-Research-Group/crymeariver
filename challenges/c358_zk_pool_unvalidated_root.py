@@ -12,6 +12,8 @@ ring-buffer:
 - Control: Checking `merkle_root in VALID_ROOT_HISTORY` rejects `100%` of
   fabricated roots (`0/20`).
 """
+
+KIND = "attack"
 import hashlib
 import sys
 from pathlib import Path
@@ -40,7 +42,8 @@ def main():
         if proof_valid_for_evil_root and evil_root in valid_root_history:
             forged_history_checked += 1
 
-    assert forged_unvalidated == trials and forged_history_checked == 0
+    assert forged_unvalidated == trials
+    assert forged_history_checked == 0
     print(f"c358_zk_pool_unvalidated_root: forged_unvalidated={forged_unvalidated}/{trials}, root_history_ctrl={forged_history_checked}/{trials}")
 
 

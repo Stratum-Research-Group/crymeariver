@@ -8,6 +8,8 @@ certificates:
 - `0/10` leaf certificates signed by an untrusted Rogue CA pass verification
   against the trusted Root CA.
 """
+
+KIND = "attack"
 from datetime import datetime, timedelta, timezone
 from cryptography import x509
 from cryptography.hazmat.primitives.asymmetric import ed25519

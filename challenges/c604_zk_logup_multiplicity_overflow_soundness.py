@@ -10,6 +10,8 @@ p/(beta + f_bogus) == 0 mod p cancels out!
 Fix: enforce witness_len < p and range-check 0 <= m_j <= witness_len.
 """
 
+KIND = "model"
+
 
 def logup_sum(vals: list[int], mults: list[int], beta: int, p: int) -> int:
     acc = 0

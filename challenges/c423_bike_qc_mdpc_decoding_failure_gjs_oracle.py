@@ -16,6 +16,8 @@ Fix:
   Use negligible-DFR parameter sets and constant-time FO implicit rejection
   so decoding failures are never observable to the caller.
 """
+
+KIND = "model"
 import sys
 from pathlib import Path
 

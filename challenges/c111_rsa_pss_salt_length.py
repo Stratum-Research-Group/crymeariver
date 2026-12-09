@@ -7,6 +7,8 @@ Compares RSA-PSS signatures with `salt_length=0` (deterministic) vs
 - `salt_length=0` produces `1/20` unique signatures for the same message.
 - `PSS.MAX_LENGTH` produces `20/20` unique, valid signatures.
 """
+
+KIND = "model"
 from cryptography.hazmat.primitives import hashes
 from cryptography.hazmat.primitives.asymmetric import padding, rsa
 

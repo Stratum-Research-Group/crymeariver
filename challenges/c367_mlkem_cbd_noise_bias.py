@@ -8,6 +8,8 @@ Distribution (`CBD_2`: `(a0 + a1) - (b0 + b1)`):
   `> 10 sigma` mean-shift distinguisher across 400 samples (`10/10` distinguished).
 - Control: Exact `CBD_2` (`E[e] = 0`) exhibits zero mean bias (`0/10` distinguished).
 """
+
+KIND = "model"
 import math
 import sys
 from pathlib import Path
@@ -43,7 +45,8 @@ def main():
         if z_cbd > 5.0:
             dist_cbd2 += 1
 
-    assert dist_biased == trials and dist_cbd2 == 0
+    assert dist_biased == trials
+    assert dist_cbd2 == 0
     print(f"c367_mlkem_cbd_noise_bias: dist_biased={dist_biased}/{trials}, cbd2_ctrl={dist_cbd2}/{trials}")
 
 

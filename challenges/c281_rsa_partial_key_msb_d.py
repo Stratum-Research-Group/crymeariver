@@ -11,6 +11,8 @@ public exponent `e = 3`:
 - Control: Zero leaked MSB bits of `d` (with `e = 65537` and unknown `k`)
   yields `0/10` recoveries.
 """
+
+KIND = "model"
 import math
 import sys
 from pathlib import Path
@@ -96,7 +98,8 @@ def main():
             if k65 == 1:
                 ctrl_recovered += 1
 
-    assert recovered == trials and ctrl_recovered == 0
+    assert recovered == trials
+    assert ctrl_recovered == 0
     print(f"c281_rsa_partial_key_msb_d: recovered_k={recovered}/{trials}, no_leak_ctrl={ctrl_recovered}/{trials}")
 
 

@@ -7,6 +7,8 @@ ratio terms `(w_i + beta*i + gamma) / (w_i + beta*sigma(i) + gamma)`. Swapping
 a wire value breaks the grand product (`Z != 1`).
 """
 
+KIND = "model"
+
 
 def grand_product(wires: list[int], sigma: list[int], beta: int, gamma: int, p: int) -> int:
     acc = 1

@@ -8,6 +8,8 @@ fused Tensor-Core-tile unitaries, and runs Grover amplitude amplification
 on N = 2^12 = 4096 states (using CUDA via PyTorch if available, else NumPy).
 """
 
+KIND = "attack"
+
 import math
 import time
 import numpy as np

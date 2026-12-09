@@ -8,6 +8,8 @@ the remaining prefix still decrypts cleanly without error:
 - Attack: `20/20` truncated AES-CBC ciphertexts decrypt cleanly to the forged prefix.
 - Control: `0/20` truncated AES-GCM ciphertexts pass authentication (InvalidTag).
 """
+
+KIND = "attack"
 import os
 from cryptography.exceptions import InvalidTag
 from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes

@@ -11,6 +11,8 @@ Demonstrates the Quan (2017) JWE `ECDH-ES` invalid-curve attack:
 - Control: Strict on-curve validation (`y^2 == x^3 + a*x + b mod p`) rejects
   every invalid-curve `epk` before scalar multiplication (`0/5`).
 """
+
+KIND = "model"
 import math
 import sys
 from pathlib import Path

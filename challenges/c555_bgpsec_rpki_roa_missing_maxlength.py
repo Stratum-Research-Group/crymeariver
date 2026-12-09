@@ -7,6 +7,8 @@ unvalidated claim (`PREFIX=192.0.2.0/24|MAX=20`) when only the outer cryptograph
 signature is checked, vs. strict policy + signature verification accepting
 only `PREFIX=192.0.2.0/20|MAX=20`.
 """
+
+KIND = "model"
 import hashlib
 import hmac
 import sys

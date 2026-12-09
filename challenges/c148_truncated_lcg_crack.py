@@ -10,6 +10,8 @@ Demonstrates cracking a 48-bit Linear Congruential Generator
   and predicts the next 10 outputs (`10/10` cracked).
 - Control: `secrets.randbits(32)` CSPRNG outputs cannot be predicted (`0/10`).
 """
+
+KIND = "attack"
 import secrets
 
 A = 25214903917

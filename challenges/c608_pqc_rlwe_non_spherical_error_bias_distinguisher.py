@@ -8,6 +8,8 @@ the sum of samples b_i - <a_i, s> drifts linearly with sample count m, letting
 a distinguisher separate LWE from uniform with >99% advantage.
 Fix: use zero-mean Centered Binomial Distribution (CBD_eta).
 """
+
+KIND = "model"
 import random
 
 

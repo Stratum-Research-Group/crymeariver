@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""C728: Circom/Noir Under-Constrained Division-by-Zero Witness."""
+"""C728 [MODEL]: Circom/Noir Under-Constrained Division-by-Zero Witness."""
+
+KIND = "model"
 
 
 def safe_inv_constraint(x: int, inv: int, out: int, p: int) -> bool:

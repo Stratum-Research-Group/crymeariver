@@ -6,6 +6,8 @@ DH (Mallory establishes independent shared secrets with Alice & Bob), paired
 with an ECDSA-signed ephemeral key exchange (TLS 1.3 style) negative control.
 """
 
+KIND = "model"
+
 import time
 from cryptography.hazmat.primitives import hashes, serialization
 from cryptography.hazmat.primitives.asymmetric import ec, x25519

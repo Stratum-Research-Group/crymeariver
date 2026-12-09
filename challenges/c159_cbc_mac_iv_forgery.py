@@ -9,6 +9,8 @@ When a CBC-MAC protocol accepts an attacker-controlled IV alongside the message:
   valid MAC on a modified transaction (`20/20` forged).
 - Control: HMAC-SHA256 rejects the modified transaction (`0/20` forged).
 """
+
+KIND = "attack"
 import hashlib
 import hmac
 import os

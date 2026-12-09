@@ -9,6 +9,8 @@ Demonstrates why raw IND-CPA LWE/Kyber PKE is trivially malleable under IND-CCA:
 - Control: Fujisaki-Okamoto CCA transform (binding ciphertext to an integrity
   re-encryption check) detects `100%` of tampered ciphertexts (`0/20`).
 """
+
+KIND = "attack"
 import hashlib
 import hmac
 import sys
@@ -50,7 +52,8 @@ def main():
         if hmac.compare_digest(tag_orig, tag_evil):
             flipped_cca += 1
 
-    assert flipped_cpa == trials and flipped_cca == 0
+    assert flipped_cpa == trials
+    assert flipped_cca == 0
     print(f"c329_lwe_cpa_bitflip_vs_fo_cca: flipped_cpa={flipped_cpa}/{trials}, fo_cca_ctrl={flipped_cca}/{trials}")
 
 

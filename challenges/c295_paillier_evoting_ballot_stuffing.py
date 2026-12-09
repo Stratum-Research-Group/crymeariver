@@ -10,6 +10,8 @@ ZK proof that each encrypted vote lies in `{0, 1}`:
 - Control: Enforcing a `v * (v - 1) == 0` validity check rejects all
   out-of-range ballots before tallying (`0/20`).
 """
+
+KIND = "model"
 import math
 import sys
 from pathlib import Path
@@ -61,7 +63,8 @@ def main():
         if evil_vote * (evil_vote - 1) == 0:
             zk_ctrl += 1
 
-    assert stuffed == trials and zk_ctrl == 0
+    assert stuffed == trials
+    assert zk_ctrl == 0
     print(f"c295_paillier_evoting_ballot_stuffing: stuffed={stuffed}/{trials}, zk_01_ctrl={zk_ctrl}/{trials}")
 
 

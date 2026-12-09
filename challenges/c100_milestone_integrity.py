@@ -9,6 +9,8 @@ Verifies the structural integrity of the Crymeariver C1-C130 suite:
 3. `RESULTS.json` exists, parses cleanly, and has zero `[FAIL]` entries
    (and at most 4 `[SKIP]` entries for `--fast` / no-SageMath environments).
 """
+
+KIND = "model"
 import ast
 import glob
 import json

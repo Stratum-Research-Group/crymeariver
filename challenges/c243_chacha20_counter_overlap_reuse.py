@@ -9,6 +9,8 @@ share the exact same 64-byte keystream as block 0 of message 2:
 - Attack: `20/20` overlapping ChaCha20 blocks recovered via XOR with known P1.
 - Control: `0/20` recovered when distinct 12-byte nonces are used.
 """
+
+KIND = "attack"
 import os
 from cryptography.hazmat.primitives.ciphers import Cipher, algorithms
 

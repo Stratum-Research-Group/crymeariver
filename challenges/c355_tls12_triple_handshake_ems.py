@@ -9,6 +9,8 @@ Demonstrates why RFC 7627 (Extended Master Secret) is mandatory for TLS 1.2:
 - Control: RFC 7627 EMS (`PRF(pms, "extended master secret", H(transcript))`)
   produces distinct master secrets for any divergent transcript (`0/20`).
 """
+
+KIND = "attack"
 import hashlib
 import hmac
 import sys
@@ -49,7 +51,8 @@ def main():
         if hmac.compare_digest(ems_a, ems_b):
             synced_with_ems += 1
 
-    assert synced_no_ems == trials and synced_with_ems == 0
+    assert synced_no_ems == trials
+    assert synced_with_ems == 0
     print(f"c355_tls12_triple_handshake_ems: synced_no_ems={synced_no_ems}/{trials}, rfc7627_ems_ctrl={synced_with_ems}/{trials}")
 
 

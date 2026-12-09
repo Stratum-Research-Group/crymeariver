@@ -14,6 +14,8 @@ Fix:
   Sample fresh per-signature CSPRNG weights `z_i in [1, Q-1]` on every
   batch verification so cancelling errors pass with negligible probability `1/Q`.
 """
+
+KIND = "model"
 import hashlib
 import sys
 from pathlib import Path

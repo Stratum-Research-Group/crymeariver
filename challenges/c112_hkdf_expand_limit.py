@@ -8,6 +8,8 @@ SHA-256):
 - Requesting `8,161` bytes is cleanly rejected with `ValueError` (preventing
   1-byte counter wrap-around).
 """
+
+KIND = "model"
 import os
 from cryptography.hazmat.primitives import hashes
 from cryptography.hazmat.primitives.kdf.hkdf import HKDF

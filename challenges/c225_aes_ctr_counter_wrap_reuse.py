@@ -8,6 +8,8 @@ back to 0 and repeats the exact same keystream, leaking `P_0 XOR P_256`:
 - Attack: `10/10` wrapped AES-CTR streams recover `P_256` from known `P_0`.
 - Control: `0/10` full 128-bit AES-CTR streams repeat keystream after 256 blocks.
 """
+
+KIND = "attack"
 import os
 from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
 

@@ -4,6 +4,8 @@ C9: Bellcore / CRT Fault Attack on 2048-bit RSA-CRT (1,000 signatures)
 with verify-before-release negative control (0/1000).
 """
 
+KIND = "attack"
+
 import math
 import random
 import time
@@ -40,7 +42,8 @@ def main():
             guarded_recovered += 1
 
     ms = (time.perf_counter() - t0) * 1000
-    assert recovered == trials and guarded_recovered == 0
+    assert recovered == trials
+    assert guarded_recovered == 0
     print(f"C9 Bellcore CRT Fault (2048-bit): recovered={recovered}/{trials}, guarded_ctrl={guarded_recovered}/{trials} ({ms:.1f} ms)")
 
 

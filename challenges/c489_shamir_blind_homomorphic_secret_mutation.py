@@ -14,6 +14,8 @@ Fix:
   Publish Feldman VSS commitments `C_k = g^{a_k} mod P` for the original
   polynomial and verify `g^{y_i} == prod C_k^{x_i^k}` before reconstruction.
 """
+
+KIND = "model"
 import sys
 from pathlib import Path
 

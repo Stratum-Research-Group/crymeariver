@@ -9,6 +9,8 @@ relations into `X^2 ≡ Y^2 (mod N)`, and extracts non-trivial factors via
 - Attack: `10/10` 28-bit semiprimes factored via Dixon's method.
 - Control: Prime moduli yield `0/10` non-trivial factors.
 """
+
+KIND = "model"
 import math
 import sys
 from pathlib import Path

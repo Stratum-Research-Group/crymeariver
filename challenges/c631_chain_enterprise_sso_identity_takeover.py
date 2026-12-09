@@ -9,6 +9,8 @@ End-to-end 4-stage identity takeover chain:
   4. WebAuthn missing `rpIdHash` check (C628) replays sibling-origin assertion.
 Mitigation: proves fixing ANY single stage breaks the end-to-end takeover chain.
 """
+
+KIND = "model"
 import base64
 import hashlib
 import hmac

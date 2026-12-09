@@ -9,6 +9,8 @@ Demonstrates why plain DNSSEC NSEC leaks private zone contents:
 - Control: NSEC3 chains salted iterated hashes `H(salt || name)` instead of
   cleartext names, preventing direct cleartext enumeration (`0/10`).
 """
+
+KIND = "model"
 import hashlib
 import sys
 from pathlib import Path
@@ -44,7 +46,8 @@ def main():
         if any(n in nsec3_chain for n in names):
             walked_nsec3 += 1
 
-    assert walked_nsec == trials and walked_nsec3 == 0
+    assert walked_nsec == trials
+    assert walked_nsec3 == 0
     print(f"c347_dnssec_nsec_zone_walking: walked_nsec={walked_nsec}/{trials}, nsec3_ctrl={walked_nsec3}/{trials}")
 
 

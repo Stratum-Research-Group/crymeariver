@@ -6,6 +6,8 @@ ECDSA P-256 via Fourier bias magnitude |E[exp(2*pi*i * (h + r*d_guess)*s^-1 / n)
 recovering the secret key bits / distinguishing biased nonces vs a CSPRNG control.
 """
 
+KIND = "attack"
+
 import hashlib
 import math
 import random

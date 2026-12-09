@@ -8,6 +8,8 @@ gcd(a^(e*dp) - a, N) = p without knowing e*dp mod (p-1):
 - Attack: `10/10` small-dp RSA moduli factored completely.
 - Control: `0/10` full-size-dp RSA moduli factored within the same bound.
 """
+
+KIND = "attack"
 import math
 import random
 from sympy import nextprime

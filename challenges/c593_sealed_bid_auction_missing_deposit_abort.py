@@ -7,6 +7,8 @@ unvalidated claim (`DEPOSIT=0|FREE_ABORT`) when only the outer cryptographic
 signature is checked, vs. strict policy + signature verification accepting
 only `DEPOSIT=100|SLASHED_ON_ABORT`.
 """
+
+KIND = "model"
 import hashlib
 import hmac
 import sys

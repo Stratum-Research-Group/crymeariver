@@ -9,6 +9,8 @@ CRT exponent `d_p` (while keeping `d_q` large):
   `gcd(a^{e * d_p} - a, N) = p` factors `N` without knowing `d_q` (`5/5`).
 - Control: Full-size `d_p` (`d_p >= 2^20`) resists the small-`d_p` search (`0/5`).
 """
+
+KIND = "model"
 import math
 import sys
 from pathlib import Path
@@ -92,7 +94,8 @@ def main():
         if factor_small_dp(p2 * q2, 65537, dp_max=1025) is not None:
             full_dp_ctrl += 1
 
-    assert factored == trials and full_dp_ctrl == 0
+    assert factored == trials
+    assert full_dp_ctrl == 0
     print(f"c264_rsa_small_crt_dp_gcd: factored={factored}/{trials}, full_dp_ctrl={full_dp_ctrl}/{trials}")
 
 

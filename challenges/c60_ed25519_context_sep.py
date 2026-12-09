@@ -6,6 +6,8 @@ identical messages without nonce-reuse vulnerability) and cross-context
 domain-separation rejection control.
 """
 
+KIND = "model"
+
 import time
 from cryptography.hazmat.primitives.asymmetric import ed25519
 

@@ -5,6 +5,8 @@ Demonstrates forging a valid CBC-MAC tag for m1 || (m2 ^ t1) from (m1, t1) and
 (m2, t2) without knowing the AES key, paired with an HMAC-SHA256 negative control.
 """
 
+KIND = "attack"
+
 import hashlib
 import hmac
 import os
@@ -39,7 +41,8 @@ def main():
         if hmac.compare_digest(hmac.new(key, m_forged, hashlib.sha256).digest(), ht2):
             hmac_ctrl += 1
 
-    assert ok_forged == trials and hmac_ctrl == 0
+    assert ok_forged == trials
+    assert hmac_ctrl == 0
     ms = (time.perf_counter() - t0) * 1000
     print(f"C71 CBC-MAC Variable-Length Forgery: {ok_forged}/{trials} forged PASS, hmac_ctrl={hmac_ctrl}/{trials} ({ms:.1f} ms)")
 

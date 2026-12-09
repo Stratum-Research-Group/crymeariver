@@ -10,6 +10,8 @@ letters (`E`, `T`, `A`, `O`, `I`, `N`) and decrypts the target crib:
   recovery + exact top-2 `E`/`T` match).
 - Control: `0/5` ChaCha20 ciphertexts match the English frequency profile.
 """
+
+KIND = "attack"
 import os
 import random
 from collections import Counter

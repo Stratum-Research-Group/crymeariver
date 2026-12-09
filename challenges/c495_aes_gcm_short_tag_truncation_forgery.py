@@ -13,6 +13,8 @@ Fix:
   Always enforce full 128-bit AES-GCM authentication tags (never truncate
   tags below 96/128 bits).
 """
+
+KIND = "attack"
 import hashlib
 import hmac
 import sys

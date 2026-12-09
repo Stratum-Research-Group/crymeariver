@@ -8,6 +8,8 @@ MtA protocol leaks the victim's secret share x modulo each small factor p_i
 (via signature-verification oracle), allowing full CRT recovery of x!
 Fix: enforce CGGMP21 ZK Paillier-Blum + no-small-factors proofs (`fac` proof).
 """
+
+KIND = "model"
 import math
 
 

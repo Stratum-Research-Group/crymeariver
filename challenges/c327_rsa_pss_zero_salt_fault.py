@@ -10,6 +10,8 @@ RSA-PSS:
 - Control: Randomized RSA-PSS (`sLen = 32` fresh salt) yields `EM_1 != EM_2`,
   so `gcd(s_1 - s_2, N) == 1` even under a CRT fault (`0/10` factored).
 """
+
+KIND = "attack"
 import hashlib
 import math
 import sys
@@ -60,7 +62,8 @@ def main():
         if 1 < g_ctrl < n and n % g_ctrl == 0:
             factored_rand_salt += 1
 
-    assert factored_zero_salt == trials and factored_rand_salt == 0
+    assert factored_zero_salt == trials
+    assert factored_rand_salt == 0
     print(f"c327_rsa_pss_zero_salt_fault: factored_zero_salt={factored_zero_salt}/{trials}, rand_salt_ctrl={factored_rand_salt}/{trials}")
 
 

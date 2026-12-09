@@ -9,6 +9,8 @@ matrix `H`. Querying a decryption oracle with distance-`d` error pairs reveals
 the secret distance spectrum of `H` (Guo-Johansson-Stankovski reaction attack).
 Fix: use IND-CCA2 Fujisaki-Okamoto transform + parameters with DFR < 2^-128.
 """
+
+KIND = "model"
 import random
 
 

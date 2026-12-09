@@ -9,6 +9,8 @@ combines them via CRT:
 - Attack: `10/10` composite-modulus DH private exponents recovered via CRT.
 - Control: `0/10` 64-bit safe-prime DH exponents recovered in the same step budget.
 """
+
+KIND = "attack"
 import math
 import random
 from sympy import isprime, nextprime

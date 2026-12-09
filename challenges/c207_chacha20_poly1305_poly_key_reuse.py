@@ -9,6 +9,8 @@ enabling universal forgery on arbitrary third messages m3:
 - Attack: `20/20` Poly1305 tags forged from reused-key (m1, T1), (m2, T2) pairs.
 - Control: `0/20` forged when distinct one-time keys (r, s) are used per message.
 """
+
+KIND = "model"
 import os
 
 P1305 = (1 << 130) - 5

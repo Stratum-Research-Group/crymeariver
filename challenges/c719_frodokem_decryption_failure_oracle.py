@@ -1,5 +1,5 @@
 """
-C719: FrodoKEM Decryption Failure Oracle Model.
+C719 [MODEL]: FrodoKEM Decryption Failure Oracle Model.
 Models CCA2 decryption failure oracle behavior by testing >= 8 distinct
 single-bit-flipped ciphertexts and verifying uniform rejection.
 """

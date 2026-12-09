@@ -7,6 +7,8 @@ Verifies AES-256-OCB3 (`AESOCB3` with 12-byte nonce):
 - `0/20` 1-bit AAD tamper attempts pass verification.
 - `0/20` 1-bit ciphertext tamper attempts pass verification.
 """
+
+KIND = "attack"
 import os
 from cryptography.hazmat.primitives.ciphers.aead import AESOCB3
 

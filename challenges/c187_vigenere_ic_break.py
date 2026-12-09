@@ -8,6 +8,8 @@ chi-squared frequency analysis:
 - Attack: `20/20` Vigenere keys recovered 100% from English ciphertext.
 - Control: `0/20` ChaCha20 ciphertexts yield the key.
 """
+
+KIND = "attack"
 import os
 import random
 from cryptography.hazmat.primitives.ciphers import Cipher, algorithms

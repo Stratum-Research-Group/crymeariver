@@ -4,6 +4,8 @@ C503: STARK FRI Low-Degree Proof Grinding Without PoW Nonce
 ===========================================================
 Without grinding-resistance PoW in FRI queries, a cheating prover retries Fiat-Shamir seeds until all queries miss a corrupted coordinate; fix: require >= 16-bit PoW nonce + sufficient query count.
 """
+
+KIND = "model"
 import sys
 from pathlib import Path
 

@@ -5,6 +5,8 @@ C453: Constant-Time C++20 64-bit Parity (`c_ct_parity_u64`)
 Verifies the branchless C++20 XOR-fold `c_ct_parity_u64(uint64_t x)` kernel
 across edge values and 10,000 random 64-bit integers against `x.bit_count() & 1`.
 """
+
+KIND = "attack"
 import sys
 from pathlib import Path
 

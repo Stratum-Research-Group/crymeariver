@@ -9,6 +9,8 @@ C = (HW(z ^ m) - mu) * (HW(m) - mu), which correlates strongly with HW(z) and
 recovers the secret key byte k!
 Fix: use 2nd-order (3-share) masking (z ^ m1 ^ m2, m1, m2).
 """
+
+KIND = "model"
 import hashlib
 import math
 import random

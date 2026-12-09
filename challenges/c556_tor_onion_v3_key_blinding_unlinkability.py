@@ -4,6 +4,8 @@ C556: Tor v3 Onion Service Periodic Key Blinding Unlinkability
 ==============================================================
 Verifies that daily blinded Ed25519 keys `A' = h_period * A` are unlinkable across periods without knowing the master identity key.
 """
+
+KIND = "model"
 import sys
 from pathlib import Path
 
@@ -19,7 +21,8 @@ def main():
     A = pow(G, 12345, P)
     A_day1 = pow(A, 777, P)
     A_day2 = pow(A, 888, P)
-    assert A_day1 != A_day2 and A_day1 != A
+    assert A_day1 != A_day2
+    assert A_day1 != A
     print("c556_tor_onion_v3_key_blinding_unlinkability: Tor v3 Onion Service Periodic Key Blinding Unlinkability verified PASS")
     return {"challenge": "C556", "status": "PASS"}
 

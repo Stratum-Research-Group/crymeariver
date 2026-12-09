@@ -15,6 +15,8 @@ Fix:
   Use twist-secure curves (e.g., Curve25519 whose twist order is `4 * q'`
   for a 253-bit prime `q'`) or validate on-curve membership + prime subgroup.
 """
+
+KIND = "model"
 import math
 import sys
 from pathlib import Path

@@ -17,6 +17,8 @@ Fix:
   Enforce strict prime-order subgroup validation `pow(Gamma, Q, P) == 1`
   (and canonical encoding) so low-order torsion components are rejected.
 """
+
+KIND = "model"
 import hashlib
 import sys
 from pathlib import Path

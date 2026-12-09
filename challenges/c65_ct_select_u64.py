@@ -5,6 +5,8 @@ Verifies branchless 64-bit constant-time select (cond=0 -> a, cond=1 -> b)
 across 10,000 random pairs in libcrypto_kernels.so.
 """
 
+KIND = "attack"
+
 import random
 import sys
 import time

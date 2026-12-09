@@ -9,6 +9,8 @@ R and distinct challenges e1 != e2, exposing the private key x directly:
 - Attack: `20/20` Schnorr private keys recovered from reused-nonce pairs.
 - Control: `0/20` recovered when distinct random nonces k1 != k2 are used.
 """
+
+KIND = "attack"
 import hashlib
 import random
 from sympy import isprime, nextprime

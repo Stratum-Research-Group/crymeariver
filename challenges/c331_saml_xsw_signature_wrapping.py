@@ -10,6 +10,8 @@ Demonstrates XML Signature Wrapping (Somorovsky et al. USENIX Security 2012):
 - Control: Extracting the subject strictly from the exact verified `ref_id`
   node rejects `100%` of XSW payloads (`0/20`).
 """
+
+KIND = "attack"
 import sys
 from pathlib import Path
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
@@ -63,7 +65,8 @@ def main():
         if parse_saml_strict(idp_pk, xsw_assertions, legit["id"], sig_legit) == "admin":
             escalated_strict += 1
 
-    assert escalated_buggy == trials and escalated_strict == 0
+    assert escalated_buggy == trials
+    assert escalated_strict == 0
     print(f"c331_saml_xsw_signature_wrapping: escalated_buggy={escalated_buggy}/{trials}, strict_ref_ctrl={escalated_strict}/{trials}")
 
 

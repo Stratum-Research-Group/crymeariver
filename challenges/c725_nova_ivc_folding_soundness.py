@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""C725: Nova/HyperNova IVC Folding-Verifier Soundness (Cross-Term & Error Vector)."""
+"""C725 [MODEL]: Nova/HyperNova IVC Folding-Verifier Soundness (Cross-Term & Error Vector)."""
+
+KIND = "model"
 
 
 def verify_relaxed_r1cs(az_bz: int, u_cz_plus_e: int) -> bool:

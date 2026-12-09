@@ -14,6 +14,8 @@ Fix:
   the message (`H(prefix || m)`) before blinding so the multiplicative
   homomorphism cannot transfer across distinct messages.
 """
+
+KIND = "attack"
 import hashlib
 import math
 import sys

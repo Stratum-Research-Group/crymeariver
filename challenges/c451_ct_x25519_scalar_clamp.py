@@ -6,6 +6,8 @@ Verifies the branchless C++20 `c_ct_x25519_clamp_scalar(uint8_t s[32])`
 kernel across 5,000 random 32-byte scalars, asserting RFC 7748 cofactor
 clearing (`s[0] & 7 == 0`) and fixed MSB (`s[31] & 128 == 0`, `s[31] & 64 == 64`).
 """
+
+KIND = "attack"
 import sys
 from pathlib import Path
 

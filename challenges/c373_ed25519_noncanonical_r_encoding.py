@@ -10,6 +10,8 @@ encodings `x >= p`:
 - Control: Strict canonical range check (`0 <= x_enc < p`) rejects `100%` of
   non-canonical encodings (`0/20`).
 """
+
+KIND = "attack"
 import hashlib
 import sys
 from pathlib import Path

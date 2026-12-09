@@ -11,6 +11,8 @@ uniqueness on the VRF point `Gamma`:
 - Control: RFC 9381 ECVRF enforces `Gamma^L == 1` (prime-order subgroup) and
   clears cofactor before hashing, guaranteeing a single unique output (`0/20`).
 """
+
+KIND = "model"
 import hashlib
 import sys
 from pathlib import Path
@@ -48,7 +50,8 @@ def main():
         if pow(gamma_evil, L, P) == 1 and beta_evil != beta_canon:
             grinded_rfc9381 += 1
 
-    assert grinded_cofactor == trials and grinded_rfc9381 == 0
+    assert grinded_cofactor == trials
+    assert grinded_rfc9381 == 0
     print(f"c290_ecvrf_cofactor_uniqueness: grinded={grinded_cofactor}/{trials}, rfc9381_ctrl={grinded_rfc9381}/{trials}")
 
 

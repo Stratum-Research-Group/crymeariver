@@ -9,6 +9,8 @@ Demonstrates a key property of Extendable-Output Functions (SHAKE256):
 - Control: Prefixing distinct domain labels (`b"len64:"` vs `b"len128:"`)
   eliminates prefix collisions (`0/20`).
 """
+
+KIND = "model"
 import hashlib
 import os
 

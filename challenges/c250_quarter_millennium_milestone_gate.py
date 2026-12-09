@@ -9,6 +9,8 @@ Meta-verification gate confirming the 250-challenge milestone:
 - `CITATION.cff`, `pyproject.toml`, and `CHANGELOG.md` versions are in sync.
 - `RESULTS.json` has `>= 250` rows and `0` `[FAIL]` rows.
 """
+
+KIND = "model"
 import ast
 import json
 import re

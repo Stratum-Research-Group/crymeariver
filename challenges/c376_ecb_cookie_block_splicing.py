@@ -9,6 +9,8 @@ AES-ECB session cookies:
   cleanly to an admin session (`20/20` forged).
 - Control: AES-GCM authenticated cookies reject `100%` of spliced blocks (`0/20`).
 """
+
+KIND = "model"
 import sys
 from pathlib import Path
 from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
@@ -55,7 +57,8 @@ def main():
         except Exception:
             pass
 
-    assert forged_ecb == trials and forged_gcm == 0
+    assert forged_ecb == trials
+    assert forged_gcm == 0
     print(f"c376_ecb_cookie_block_splicing: forged_ecb={forged_ecb}/{trials}, aesgcm_ctrl={forged_gcm}/{trials}")
 
 

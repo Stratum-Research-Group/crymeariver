@@ -7,6 +7,8 @@ Verifies Ed448 digital signatures:
 - `0/20` 1-bit tampered messages pass verification.
 - `0/20` 1-bit tampered signatures pass verification.
 """
+
+KIND = "attack"
 from cryptography.hazmat.primitives.asymmetric import ed448
 
 

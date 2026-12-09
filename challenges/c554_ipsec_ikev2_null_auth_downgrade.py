@@ -7,6 +7,8 @@ unvalidated claim (`AUTH=AUTH_NULL`) when only the outer cryptographic
 signature is checked, vs. strict policy + signature verification accepting
 only `AUTH=RSA_SIG`.
 """
+
+KIND = "model"
 import hashlib
 import hmac
 import sys

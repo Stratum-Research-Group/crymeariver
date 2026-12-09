@@ -9,6 +9,8 @@ Demonstrates why signature verifiers MUST explicitly reject the identity point
 - Control: Explicit `pk != 1 and R != 1 and 1 <= s < Q` validation rejects
   `100%` of degenerate identity signatures (`0/20`).
 """
+
+KIND = "attack"
 import hashlib
 import sys
 from pathlib import Path
@@ -43,7 +45,8 @@ def main():
         if verify_sig(1, 1, 0, msg, strict=True):
             bypassed_strict += 1
 
-    assert bypassed_lenient == trials and bypassed_strict == 0
+    assert bypassed_lenient == trials
+    assert bypassed_strict == 0
     print(f"c392_schnorr_identity_point_bypass: bypassed={bypassed_lenient}/{trials}, strict_id_ctrl={bypassed_strict}/{trials}")
 
 

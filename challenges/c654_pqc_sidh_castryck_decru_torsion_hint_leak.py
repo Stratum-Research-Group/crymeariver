@@ -9,6 +9,8 @@ via 2-isogeny glue-and-split (polynomial-time key recovery).
 Fix: use torsion-free PQC schemes (ML-KEM FIPS 203, CSIDH, or SQIsign).
 """
 
+KIND = "model"
+
 
 def main():
     # Toy algebraic model of torsion-point hint leakage:

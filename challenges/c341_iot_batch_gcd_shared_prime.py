@@ -9,6 +9,8 @@ Demonstrates Heninger et al. (USENIX Security 2012) "Mining Your Ps and Qs":
 - Control: Full-entropy CSPRNG prime generation across all 32 devices yields
   `0/5` shared-prime factorizations.
 """
+
+KIND = "model"
 import math
 import sys
 from pathlib import Path
@@ -52,7 +54,8 @@ def main():
         if batch_gcd_find_shared(moduli_csprng) >= 1:
             cracked_csprng += 1
 
-    assert cracked_iot == trials and cracked_csprng == 0
+    assert cracked_iot == trials
+    assert cracked_csprng == 0
     print(f"c341_iot_batch_gcd_shared_prime: cracked_iot={cracked_iot}/{trials}, csprng_ctrl={cracked_csprng}/{trials}")
 
 

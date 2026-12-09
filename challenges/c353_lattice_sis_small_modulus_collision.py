@@ -10,6 +10,8 @@ short difference `||x_1 - x_2||_inf <= 1` on an under-parameterized SIS instance
 - Control: SHA-256 (256-bit output) yields `0/5` collisions under the same
   600-sample budget.
 """
+
+KIND = "attack"
 import hashlib
 import sys
 from pathlib import Path
@@ -61,7 +63,8 @@ def main():
         if len(distinct_sha) < budget:
             collided_sha256 += 1
 
-    assert collided_sis == trials and collided_sha256 == 0
+    assert collided_sis == trials
+    assert collided_sha256 == 0
     print(f"c353_lattice_sis_small_modulus_collision: collided_sis={collided_sis}/{trials}, sha256_ctrl={collided_sha256}/{trials}")
 
 

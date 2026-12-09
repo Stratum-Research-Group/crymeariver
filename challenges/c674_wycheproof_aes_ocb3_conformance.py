@@ -4,6 +4,8 @@ C674: Wycheproof AES-128-OCB3 Conformance & Tag Rejection
 =========================================================
 Verifies OpenSSL AES-128-OCB3 authenticated encryption and ciphertext tamper rejection.
 """
+
+KIND = "model"
 from cryptography.exceptions import InvalidTag
 from cryptography.hazmat.primitives.ciphers.aead import AESOCB3
 

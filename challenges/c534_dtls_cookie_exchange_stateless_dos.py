@@ -4,6 +4,8 @@ C534: DTLS 1.3 Stateless HelloRetryRequest Cookie DoS Protection
 ================================================================
 Stateless HMAC cookie exchange blocks spoofed-IP DTLS handshake floods before state allocation.
 """
+
+KIND = "model"
 import sys
 from pathlib import Path
 

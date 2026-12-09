@@ -7,6 +7,8 @@ Verifies RFC 5869 two-stage Extract-then-Expand equivalence:
   matches full `HKDF(salt, info).derive(IKM)` byte-for-byte (`20/20`).
 - Changing `salt` yields completely distinct output (`0/20` matches).
 """
+
+KIND = "attack"
 import hashlib
 import hmac
 import os

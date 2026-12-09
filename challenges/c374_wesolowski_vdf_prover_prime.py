@@ -12,6 +12,8 @@ derive the challenge prime `l = H_prime(g || y || T)` itself:
 - Control: Verifier-derived odd prime `l = H_prime(g || y || T)` rejects
   `100%` of shortcut proofs (`0/20`).
 """
+
+KIND = "model"
 import hashlib
 import sys
 from pathlib import Path
@@ -50,7 +52,8 @@ def main():
         if verify_vdf(G_VDF, y_fake, pi_fake, l_prime=l_fs):
             forged_fs_l += 1
 
-    assert forged_prover_l == trials and forged_fs_l == 0
+    assert forged_prover_l == trials
+    assert forged_fs_l == 0
     print(f"c374_wesolowski_vdf_prover_prime: forged_prover_l={forged_prover_l}/{trials}, fs_prime_ctrl={forged_fs_l}/{trials}")
 
 

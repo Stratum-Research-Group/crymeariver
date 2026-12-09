@@ -7,6 +7,8 @@ self-inverse obfuscation (`ROT13(ROT13(P)) == P`), offering zero security:
 - Attack: `20/20` ROT13 ciphertexts recovered verbatim without any key.
 - Control: `0/20` ChaCha20 ciphertexts recovered by ROT13.
 """
+
+KIND = "attack"
 import codecs
 import os
 from cryptography.hazmat.primitives.ciphers import Cipher, algorithms

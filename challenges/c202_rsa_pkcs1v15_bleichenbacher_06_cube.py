@@ -8,6 +8,8 @@ without verifying that DigestInfo ends at the exact last byte of the block:
 - Attack: `20/20` forged e=3 signatures accepted by the naive prefix verifier.
 - Control: `0/20` forged signatures accepted by a strict end-of-block verifier.
 """
+
+KIND = "attack"
 import hashlib
 from cryptography.hazmat.primitives.asymmetric import rsa
 

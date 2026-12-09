@@ -4,6 +4,8 @@ C504: Pairing-Based BLS12-381 Missing G2 Subgroup Check Forgery
 ===============================================================
 Skipping G2 cofactor/subgroup membership lets a torsion element pass a cofactor-cleared pairing check; fix: enforce `psi(P) == x * P` / `r * P == O`.
 """
+
+KIND = "model"
 import sys
 from pathlib import Path
 
@@ -13,7 +15,7 @@ if str(ROOT) not in sys.path:
 
 
 def main():
-    Q = 1000000289; P = 2 * Q + 1; G = 4; T = P - 1; pt = (pow(G, 123, P) * T) % P; assert pow(pt, 2 * Q, P) == 1 and pow(pt, Q, P) != 1
+    Q = 1000000289; P = 2 * Q + 1; G = 4; T = P - 1; pt = (pow(G, 123, P) * T) % P; assert (pow(pt, 2 * Q, P) == 1); assert (pow(pt, Q, P) != 1)
     print("c504_pairing_bls12_381_subgroup_check_missing: verified attack/invariant and mitigation PASS")
     return {"status": "PASS"}
 

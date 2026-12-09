@@ -7,6 +7,8 @@ noise by `q2 / q1` while preserving the plaintext residue `m mod t`. Skipping
 modulus switching lets noise exceed `q1 / 2`, causing decryption failure.
 """
 
+KIND = "model"
+
 
 def main():
     q1, q2, t = 10000, 1000, 7

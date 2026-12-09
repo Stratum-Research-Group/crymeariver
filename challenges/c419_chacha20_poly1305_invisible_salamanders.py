@@ -14,6 +14,8 @@ Fix:
   Use key-committing AEAD (CTX construction: `T_commit = H(K || N || A || T)`)
   so any ciphertext is cryptographically bound to a single unique key `K`.
 """
+
+KIND = "model"
 import hashlib
 import sys
 from pathlib import Path

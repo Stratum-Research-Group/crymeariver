@@ -7,6 +7,8 @@ unvalidated claim (`PID=EvilSpoofProgram`) when only the outer cryptographic
 signature is checked, vs. strict policy + signature verification accepting
 only `PID=Ed25519SigVerify`.
 """
+
+KIND = "model"
 import hashlib
 import hmac
 import sys

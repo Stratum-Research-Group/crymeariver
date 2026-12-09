@@ -6,6 +6,8 @@ keystream reuse on distinct plaintexts even when the caller reuses a nonce
 (0/20 keystream leaks), contrasted with raw AES-CTR nonce reuse (20/20 leaked).
 """
 
+KIND = "attack"
+
 import hashlib
 import hmac
 import os
@@ -41,7 +43,8 @@ def main():
         if siv1 == siv2 or bytes(a ^ b ^ c for a, b, c in zip(sc1, sc2, pt1)) == pt2:
             siv_ctrl += 1
 
-    assert ctr_leaks == trials and siv_ctrl == 0
+    assert ctr_leaks == trials
+    assert siv_ctrl == 0
     ms = (time.perf_counter() - t0) * 1000
     print(f"C66 Nonce-Misuse-Resistant SIV vs CTR: ctr_leaks={ctr_leaks}/{trials}, siv_ctrl={siv_ctrl}/{trials} PASS ({ms:.1f} ms)")
 

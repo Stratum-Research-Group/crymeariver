@@ -9,6 +9,8 @@ commitment `H(d)` (or `d*G`) brute-forces `k in 1..65535` via
 - Attack: `10/10` 256-bit private keys recovered from a single signature.
 - Control: Full 256-bit CSPRNG nonces resist the 16-bit search (`0/10`).
 """
+
+KIND = "attack"
 import hashlib
 import secrets
 

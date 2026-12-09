@@ -8,6 +8,8 @@ recovers both private keys `d1` and `d2` and decrypts ciphertexts under `N2`:
 - Attack: `20/20` ciphertexts under `N2` decrypted via shared-prime GCD.
 - Control: `0/20` independent-prime key pairs yield a non-trivial GCD.
 """
+
+KIND = "attack"
 import math
 import random
 from sympy import nextprime

@@ -11,6 +11,8 @@ derivation (`index < 2^31`):
 - Control: Hardened derivation (`index >= 2^31`) hashes `0x00 || k_par || index`
   using the *private* parent key, preventing parent key recovery (`0/20`).
 """
+
+KIND = "attack"
 import hashlib
 import hmac
 import sys
@@ -54,7 +56,8 @@ def main():
         if (k_child_h - i_l_guess) % N_SECP == k_par:
             escalated_hardened += 1
 
-    assert escalated_nonhardened == trials and escalated_hardened == 0
+    assert escalated_nonhardened == trials
+    assert escalated_hardened == 0
     print(f"c301_bip32_nonhardened_key_escalation: escalated={escalated_nonhardened}/{trials}, hardened_ctrl={escalated_hardened}/{trials}")
 
 

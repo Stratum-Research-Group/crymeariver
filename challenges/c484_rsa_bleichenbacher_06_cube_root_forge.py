@@ -13,6 +13,8 @@ Fix:
   Enforce strict right-aligned full-modulus PKCS#1 v1.5 verification
   (exact `0xFF` padding length with zero trailing bytes) or RSA-PSS.
 """
+
+KIND = "model"
 import hashlib
 import sys
 from pathlib import Path

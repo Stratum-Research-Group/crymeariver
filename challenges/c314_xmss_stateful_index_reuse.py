@@ -12,6 +12,8 @@ forgery if VM snapshot rollback causes a single WOTS+ leaf index to be reused:
 - Control: Strictly monotonic non-volatile index counter (never reusing a leaf
   index) blocks WOTS+ chain-combination forgery (`0/10`).
 """
+
+KIND = "attack"
 import hashlib
 import sys
 from pathlib import Path
@@ -73,7 +75,8 @@ def main():
         if wots_verify(pk_next, d3, sig3_forged):
             monotonic_ctrl += 1
 
-    assert forged_reused == trials and monotonic_ctrl == 0
+    assert forged_reused == trials
+    assert monotonic_ctrl == 0
     print(f"c314_xmss_stateful_index_reuse: forged={forged_reused}/{trials}, monotonic_idx_ctrl={monotonic_ctrl}/{trials}")
 
 

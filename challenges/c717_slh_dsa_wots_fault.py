@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""C717: SLH-DSA / SPHINCS+ Faulted WOTS+ Chain Forgery Guard."""
+"""C717 [MODEL]: SLH-DSA / SPHINCS+ Faulted WOTS+ Chain Forgery Guard."""
+
+KIND = "model"
 
 import hashlib
 

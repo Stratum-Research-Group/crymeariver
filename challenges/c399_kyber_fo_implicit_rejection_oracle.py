@@ -15,6 +15,8 @@ Fix:
   Enforce constant-time FO implicit rejection returning `KDF(z || c)` on
   mismatch so invalid ciphertexts are indistinguishable from valid keys.
 """
+
+KIND = "attack"
 import hashlib
 import hmac
 import sys

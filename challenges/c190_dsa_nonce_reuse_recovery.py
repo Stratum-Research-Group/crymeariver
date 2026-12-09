@@ -9,6 +9,8 @@ distinct messages are signed with the same ephemeral nonce k:
 - Attack: `20/20` DSA private keys recovered from reused-nonce signature pairs.
 - Control: `0/20` recovered when distinct random nonces are used.
 """
+
+KIND = "attack"
 import hashlib
 import random
 from sympy import isprime, nextprime

@@ -4,6 +4,8 @@ C551: WPA3 Dragonblood (CVE-2019-9494) SAE Hunt-and-Peck Timing Leak
 ====================================================================
 Variable-iteration hunt-and-peck password-to-curve mapping leaks password bits; fix: constant-time hash-to-element (H2E).
 """
+
+KIND = "model"
 import sys
 from pathlib import Path
 

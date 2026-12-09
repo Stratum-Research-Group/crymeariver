@@ -10,6 +10,8 @@ Demonstrates why Diffie-Hellman peers must validate received public keys:
 - Control: Strict validation `2 <= pub <= p - 2` (and safe-prime subgroup check
   `pow(pub, (p - 1) // 2, p) == 1`) rejects both malicious keys.
 """
+
+KIND = "model"
 import secrets
 
 # 256-bit safe prime p = 2q + 1 (for fast, self-contained demonstration)

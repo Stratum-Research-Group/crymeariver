@@ -4,6 +4,8 @@ C676: FIPS 202 SHA3-256 & SHAKE256 Official Empty-Input Vectors
 ===============================================================
 Verifies hashlib SHA3-256 and SHAKE256 against NIST FIPS 202 empty-string reference digests.
 """
+
+KIND = "model"
 import hashlib
 
 

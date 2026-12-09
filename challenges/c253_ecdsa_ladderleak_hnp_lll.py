@@ -9,6 +9,8 @@ multiplication timing side-channel) over a 64-bit prime-order curve:
   runs LLL reduction to recover the exact private key `d` (`5/5` keys).
 - Control: Full-entropy unbiased nonces (`b = 0`) yield `0/5` recoveries.
 """
+
+KIND = "model"
 import sys
 from pathlib import Path
 
@@ -122,7 +124,8 @@ def main():
         if solve_hnp_lll(unbiased_sigs, leak_bits) == d:
             unbiased_ctrl += 1
 
-    assert recovered == trials and unbiased_ctrl == 0
+    assert recovered == trials
+    assert unbiased_ctrl == 0
     print(f"c253_ecdsa_ladderleak_hnp_lll: recovered={recovered}/{trials}, unbiased_ctrl={unbiased_ctrl}/{trials}")
 
 

@@ -5,6 +5,8 @@ Demonstrates forging a distinct valid P-256 ECDSA signature (r, n - s) without
 the private key, paired with a BIP-62 / low-s canonicalization rejection control.
 """
 
+KIND = "attack"
+
 import time
 from cryptography.hazmat.primitives import hashes
 from cryptography.hazmat.primitives.asymmetric import ec

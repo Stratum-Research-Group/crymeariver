@@ -9,6 +9,8 @@ code can redeem the code directly without knowing the client's secret verifier.
 Fix: mandate PKCE `S256` on all public clients and reject `plain` or missing
 `code_verifier`.
 """
+
+KIND = "model"
 import base64
 import hashlib
 

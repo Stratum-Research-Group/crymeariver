@@ -4,6 +4,8 @@ C4: Wiener Small-d Attack Sweep across delta in {0.20, 0.25, 0.28, 0.30, 0.33, 0
 Uses 1024-bit moduli (20 seeded keys per delta) to measure the 0.25 threshold.
 """
 
+KIND = "model"
+
 import math
 import random
 import time

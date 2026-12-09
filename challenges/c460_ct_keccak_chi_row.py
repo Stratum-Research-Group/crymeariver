@@ -6,6 +6,8 @@ Verifies the branchless C++20 `c_ct_keccak_chi_row(row[5])` kernel across
 10,000 random 5-lane 64-bit Keccak/SHA-3 rows against the FIPS 202
 definition `A[x] ^= (~A[(x+1)%5]) & A[(x+2)%5]`.
 """
+
+KIND = "attack"
 import sys
 from pathlib import Path
 
@@ -29,6 +31,7 @@ def main():
         row = [rng.getrandbits(64) for _ in range(5)]
         assert ct_keccak_chi_row(row) == ref_chi(row)
 
+    assert trials == 10000
     print(f"c460_ct_keccak_chi_row: verified {trials}/{trials} branchless C++20 Keccak Chi 320-bit rows PASS")
     return {"trials": trials}
 

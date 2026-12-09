@@ -16,6 +16,8 @@ Fix:
   participant mixes fresh CSPRNG entropy `tau_i` so `tau = prod(tau_i)`
   is unknown to any strict subset of participants (1-of-N honesty).
 """
+
+KIND = "model"
 import sys
 from pathlib import Path
 

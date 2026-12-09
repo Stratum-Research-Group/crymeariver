@@ -7,6 +7,8 @@ unvalidated claim (`ISS=github|SUB=attacker/fork`) when only the outer cryptogra
 signature is checked, vs. strict policy + signature verification accepting
 only `ISS=github|SUB=Stratum/crymeariver`.
 """
+
+KIND = "model"
 import hashlib
 import hmac
 import sys

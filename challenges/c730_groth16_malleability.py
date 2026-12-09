@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""C730: Groth16 Malleability & Proof-Component Negation Check."""
+"""C730 [MODEL]: Groth16 Malleability & Proof-Component Negation Check."""
+
+KIND = "model"
 
 
 def verify_groth16_non_malleable(proof_hash: bytes, seen_proofs: set[bytes]) -> bool:

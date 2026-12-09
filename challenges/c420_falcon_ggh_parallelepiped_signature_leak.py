@@ -15,6 +15,8 @@ Fix:
   style) so the transcript covariance is proportional to the identity
   matrix `sigma^2 * I`, leaking zero directional information about `B`.
 """
+
+KIND = "model"
 import sys
 from pathlib import Path
 

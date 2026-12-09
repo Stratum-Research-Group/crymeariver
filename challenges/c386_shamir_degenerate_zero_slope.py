@@ -10,6 +10,8 @@ non-zero higher-degree coefficients:
 - Control: Uniform random `a_1 in [1, Q - 1]` ensures `y_1 = S + a_1 mod Q`
   is uniformly distributed and leaks `0` bits from 1 share (`0/20`).
 """
+
+KIND = "model"
 import sys
 from pathlib import Path
 
@@ -40,7 +42,8 @@ def main():
         if y1_good == secret:
             leaked_proper += 1
 
-    assert leaked_deg0 == trials and leaked_proper == 0
+    assert leaked_deg0 == trials
+    assert leaked_proper == 0
     print(f"c386_shamir_degenerate_zero_slope: leaked_deg0={leaked_deg0}/{trials}, proper_rand_coeff_ctrl={leaked_proper}/{trials}")
 
 

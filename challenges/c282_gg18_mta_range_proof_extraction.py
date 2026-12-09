@@ -11,6 +11,8 @@ extraction attack when Paillier range proofs are omitted:
 - Control: Enforcing Paillier range proofs (`|a| < q^3`) + abort-free verifiable
   MtA eliminates the modular abort oracle (`0/10` extracted).
 """
+
+KIND = "model"
 import math
 import sys
 from pathlib import Path
@@ -57,7 +59,8 @@ def main():
         if range_proof_valid:
             range_proof_ctrl += 1
 
-    assert extracted == trials and range_proof_ctrl == 0
+    assert extracted == trials
+    assert range_proof_ctrl == 0
     print(f"c282_gg18_mta_range_proof_extraction: extracted={extracted}/{trials}, range_proof_ctrl={range_proof_ctrl}/{trials}")
 
 

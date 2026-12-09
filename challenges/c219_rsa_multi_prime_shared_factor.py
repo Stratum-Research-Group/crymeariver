@@ -7,6 +7,8 @@ moduli lets pairwise GCD peel off the shared prime immediately:
 - Attack: `10/10` multi-prime moduli sharing a prime factor are split via GCD.
 - Control: `0/10` independent multi-prime moduli yield a non-trivial GCD.
 """
+
+KIND = "attack"
 import math
 import random
 from sympy import nextprime

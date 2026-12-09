@@ -6,6 +6,8 @@ nonce k, and (2) rogue-key forgery on naive P_agg = P1 + P2 by setting
 P2 = G*x2 - P1, paired with a Proof-of-Possession (PoP) negative control.
 """
 
+KIND = "attack"
+
 import hashlib
 import random
 import time

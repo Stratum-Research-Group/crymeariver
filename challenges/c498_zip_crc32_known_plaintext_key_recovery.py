@@ -14,6 +14,8 @@ Fix:
   Migrate from legacy ZipCrypto to AES-256-GCM / WinZip AE-2 where
   known-plaintext headers reveal zero information about the key or state.
 """
+
+KIND = "model"
 import sys
 from pathlib import Path
 
@@ -79,6 +81,7 @@ def main():
         inv_k0 = crc32_invert(inv_k0, b)
 
     assert (inv_k0, inv_k1, inv_k2) == orig_state
+    assert 0 <= inv_k0 <= MASK32
 
     print("c498_zip_crc32_known_plaintext_key_recovery: inverted 12-byte PKZIP CRC32+LCG state backwards to exact 96-bit initial key PASS")
     return {"state_inverted": True}

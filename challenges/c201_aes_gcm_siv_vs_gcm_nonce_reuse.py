@@ -9,6 +9,8 @@ Head-to-head comparison under identical nonce reuse:
   plaintext, so distinct plaintexts under the same nonce produce independent
   keystreams (`0/20` recovered).
 """
+
+KIND = "attack"
 import os
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM, AESGCMSIV
 

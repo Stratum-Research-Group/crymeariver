@@ -5,6 +5,8 @@ Forges a valid-looking signature for a lax verifier that ignores trailing bytes,
 while the strict cryptography verifier rejects 100% (0/20).
 """
 
+KIND = "attack"
+
 import hashlib
 import time
 from cryptography.exceptions import InvalidSignature
@@ -60,7 +62,8 @@ def main():
             pass
 
     ms = (time.perf_counter() - t0) * 1000
-    assert lax_ok == trials and strict_ok == 0
+    assert lax_ok == trials
+    assert strict_ok == 0
     print(f"C23 e=3 Sig Forgery (2048-bit): lax={lax_ok}/{trials}, strict_ctrl={strict_ok}/{trials} ({ms:.1f} ms)")
 
 

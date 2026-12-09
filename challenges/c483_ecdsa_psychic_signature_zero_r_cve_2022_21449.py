@@ -15,6 +15,8 @@ Vulnerable behavior:
 Fix:
   Strictly enforce `1 <= r < n` and `1 <= s < n` before any arithmetic.
 """
+
+KIND = "model"
 import sys
 from pathlib import Path
 
@@ -59,7 +61,8 @@ def main():
         if not verify_ecdsa_fixed(z, 0, 0, pub_q):
             blocked += 1
 
-    assert forged == 50 and blocked == 50
+    assert forged == 50
+    assert blocked == 50
     print(f"c483_ecdsa_psychic_signature_zero_r_cve_2022_21449: (r=0,s=0) forged {forged}/50 arbitrary messages, strict 1<=r,s<n fix blocked {blocked}/50 PASS")
     return {"forged": forged, "blocked": blocked}
 

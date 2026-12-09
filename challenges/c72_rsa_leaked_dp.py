@@ -5,6 +5,8 @@ Demonstrates factoring N = p*q when only d_p = d mod (p-1) is leaked via
 gcd(a^(e*d_p - 1) - 1, N) = p, paired with a random-d_p negative control.
 """
 
+KIND = "attack"
+
 import math
 import random
 import time
@@ -35,7 +37,8 @@ def main():
         if 1 < g_ctrl < n:
             random_ctrl += 1
 
-    assert ok == trials and random_ctrl == 0
+    assert ok == trials
+    assert random_ctrl == 0
     ms = (time.perf_counter() - t0) * 1000
     print(f"C72 RSA-CRT Leaked d_p Factoring (1024-bit): {ok}/{trials} factored, random_dp_ctrl={random_ctrl}/{trials} ({ms:.1f} ms)")
 

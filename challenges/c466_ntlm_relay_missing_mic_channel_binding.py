@@ -15,6 +15,8 @@ Fix:
   reject any authentication whose `CBT` does not match the server's own
   TLS certificate hash.
 """
+
+KIND = "model"
 import hashlib
 import hmac
 import sys

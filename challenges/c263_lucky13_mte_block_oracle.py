@@ -11,6 +11,8 @@ boundary oracle in MAC-then-Encrypt:
 - Control: Encrypt-then-MAC (RFC 7366) authenticates the fixed-length ciphertext
   before decryption, executing identical SHA-256 blocks regardless of padding (`0/10`).
 """
+
+KIND = "model"
 import sys
 from pathlib import Path
 
@@ -49,7 +51,8 @@ def main():
             etm_ctrl += 1
         _ = rng.randrange(256)
 
-    assert mte_distinguished == trials and etm_ctrl == 0
+    assert mte_distinguished == trials
+    assert etm_ctrl == 0
     print(f"c263_lucky13_mte_block_oracle: distinguished={mte_distinguished}/{trials}, etm_ctrl={etm_ctrl}/{trials}")
 
 

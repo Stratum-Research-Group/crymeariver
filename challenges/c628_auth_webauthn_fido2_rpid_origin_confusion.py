@@ -9,6 +9,8 @@ signature and challenge while skipping `rpIdHash == SHA256(expected_rp_id)` and
 phishing RP can be replayed!
 Fix: strictly verify `rpIdHash`, `origin`, `type == "webauthn.get"`, and `UP` bit.
 """
+
+KIND = "model"
 import hashlib
 import hmac
 

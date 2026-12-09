@@ -9,6 +9,8 @@ H(P1 || S1) == H(P2 || S2):
 - Attack: `10/10` chosen-prefix collisions found in < 10,000 hashes each.
 - Control: `0/10` full SHA-256 chosen-prefix collisions found in the same budget.
 """
+
+KIND = "attack"
 import hashlib
 
 

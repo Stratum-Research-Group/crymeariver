@@ -4,6 +4,8 @@ C540: Sigstore / Rekor Missing Transparency-Log Inclusion Proof
 ===============================================================
 Accepting an ephemeral Fulcio cert without verifying its Rekor Merkle inclusion proof breaks non-repudiation; fix: verify inclusion + SET.
 """
+
+KIND = "model"
 import sys
 from pathlib import Path
 

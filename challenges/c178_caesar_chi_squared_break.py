@@ -7,6 +7,8 @@ without any known plaintext using English letter-frequency scoring:
 - Attack: `20/20` random shift keys recovered 100%.
 - Control: ChaCha20 ciphertext yields `0/20` key recoveries.
 """
+
+KIND = "attack"
 import os
 import secrets
 from cryptography.hazmat.primitives.ciphers import Cipher, algorithms

@@ -11,6 +11,8 @@ knowing the signed message `m`:
 - Control: Verify-before-release (`s^e == m mod N`) detects and suppresses the
   faulty signature `s'` before output (`0/10` factored).
 """
+
+KIND = "model"
 import math
 import sys
 from pathlib import Path
@@ -62,7 +64,8 @@ def main():
         if released is not None:
             verified_ctrl += 1
 
-    assert factored == trials and verified_ctrl == 0
+    assert factored == trials
+    assert verified_ctrl == 0
     print(f"c309_rsa_crt_fault_unknown_msg: factored={factored}/{trials}, verify_before_release_ctrl={verified_ctrl}/{trials}")
 
 

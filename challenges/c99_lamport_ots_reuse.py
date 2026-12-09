@@ -11,6 +11,8 @@ Implements a 256-bit SHA-256 Lamport One-Time Signature scheme:
   whose digest bits match the exposed set.
 - Control: Stateful one-time-use key manager refuses to sign a second message.
 """
+
+KIND = "model"
 import hashlib
 import os
 

@@ -10,6 +10,8 @@ Demonstrates two classic Double Ratchet implementation bugs:
 - Control: Enforcing `MAX_SKIP = 100` + deleting each skipped message key
   immediately upon consumption blocks both replay and DoS (`0/20`).
 """
+
+KIND = "attack"
 import hashlib
 import hmac
 import sys
@@ -56,7 +58,8 @@ def main():
         if replay_ok or dos_accepted:
             replayed_safe += 1
 
-    assert replayed_buggy == trials and replayed_safe == 0
+    assert replayed_buggy == trials
+    assert replayed_safe == 0
     print(f"c285_double_ratchet_skip_replay: replayed_buggy={replayed_buggy}/{trials}, safe_ratchet_ctrl={replayed_safe}/{trials}")
 
 

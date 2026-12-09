@@ -7,6 +7,8 @@ NTT Cooley-Tukey / Gentleman-Sande bit-reversal permutations) across edge
 values and 10,000 random 64-bit integers, asserting both exact bit
 reversal and involution (`bitrev(bitrev(x)) == x`).
 """
+
+KIND = "attack"
 import sys
 from pathlib import Path
 

@@ -8,6 +8,8 @@ breaking IND-CPA confidentiality:
 - Attack: `20/20` static-IV CBC pairs with shared prefix distinguished.
 - Control: `0/20` random-IV CBC pairs produce identical first ciphertext blocks.
 """
+
+KIND = "attack"
 import os
 from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
 

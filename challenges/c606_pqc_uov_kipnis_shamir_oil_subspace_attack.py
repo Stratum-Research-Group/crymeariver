@@ -11,6 +11,8 @@ We verify full-rank 8x8 matrix inversion over F_251 and prove that every basis
 vector of O' maps into the 4D span of O' under M (rank([O' | M*O']) == 4).
 Fix: unbalanced UOV (v >= 2*o) destroys the invariant-subspace property.
 """
+
+KIND = "model"
 import random
 
 

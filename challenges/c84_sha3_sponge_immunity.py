@@ -6,6 +6,8 @@ Merkle-Damgard length-extension attacks (0/20 forged), contrasted with
 SHA-256 length-extension vulnerability (C22).
 """
 
+KIND = "attack"
+
 import hashlib
 import os
 import time
@@ -28,6 +30,7 @@ def main():
             sha3_forged += 1
 
     assert sha3_forged == 0
+    assert trials >= 5
     ms = (time.perf_counter() - t0) * 1000
     print(f"C84 SHA3-256 Sponge Length-Extension Immunity: forged={sha3_forged}/{trials} PASS ({ms:.1f} ms)")
 

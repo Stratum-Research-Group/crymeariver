@@ -10,9 +10,10 @@ from pathlib import Path
 CHALLENGE_RE = re.compile(r"^c(\d+)([a-z]?)_(.+)\.(py|sage)$")
 
 FAST_SKIP_PREFIXES = ()
-FAST_FLAG_PREFIXES = ("c3_", "c5_", "c10_", "c19_", "c24_", "c34_", "c253_", "c284_")
-TIMING_SENSITIVE_PREFIXES = ("c27_", "c43_", "c59_", "c61_", "c76_")
+FAST_FLAG_PREFIXES = ("c3_", "c5_", "c10_", "c19_", "c24_", "c34_", "c253_", "c284_", "c701_")
+TIMING_SENSITIVE_PREFIXES = ("c27_", "c43_", "c59_", "c61_", "c76_", "c701_")
 META_GATE_PREFIXES = ("c100_", "c200_", "c250_", "c300_", "c350_", "c400_", "c500_", "c550_", "c600_", "c700_")
+KIND_RE = re.compile(r'^KIND\s*=\s*["\'](attack|model)["\']\s*$', re.MULTILINE)
 
 
 @dataclass(frozen=True)
@@ -71,6 +72,10 @@ def discover_challenges(challenges_dir: Path | str = "challenges") -> list[Chall
         ext = m.group(4)
         runner = "sage" if ext == "sage" else "python3"
         rel_script = f"challenges/{path.name}"
+        src_text = path.read_text(encoding="utf-8")
+        m_kind = KIND_RE.search(src_text)
+        if not m_kind:
+            raise ValueError(f"{path.name} is missing required top-level KIND = 'attack' | 'model'")
         found.append(
             ChallengeEntry(
                 id=f"C{num}{suffix.upper()}",
@@ -83,18 +88,7 @@ def discover_challenges(challenges_dir: Path | str = "challenges") -> list[Chall
                 supports_fast_flag=any(path.name.startswith(k) for k in FAST_FLAG_PREFIXES),
                 timing_sensitive=any(path.name.startswith(k) for k in TIMING_SENSITIVE_PREFIXES),
                 is_meta_gate=any(path.name.startswith(k) for k in META_GATE_PREFIXES),
-                kind=(
-                    m_kind.group(1)
-                    if runner == "python3"
-                    and (
-                        m_kind := re.search(
-                            r'^KIND\s*=\s*["\'](attack|model)["\']',
-                            path.read_text(encoding="utf-8", errors="ignore"),
-                            re.MULTILINE,
-                        )
-                    )
-                    else ("model" if (701 <= num <= 750 and num not in {701, 702, 741, 742}) else "attack")
-                ),
+                kind=m_kind.group(1),
             )
         )
     found.sort(key=lambda e: (e.number, e.suffix, e.script))

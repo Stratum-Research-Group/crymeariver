@@ -12,6 +12,8 @@ Fix:
   Enforce fixed-iteration constant-time scalar multiplication (always 256
   iterations regardless of leading zero bits in `k`).
 """
+
+KIND = "model"
 import sys
 from pathlib import Path
 

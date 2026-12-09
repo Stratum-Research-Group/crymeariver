@@ -6,6 +6,8 @@ Passing an unsanitized JWT `kid` header (`../../dev/null` or SQLi `' UNION SELEC
 forces HMAC verification with an attacker-controlled key, forging admin tokens.
 Fix: strict allowlist lookup of `kid` in an in-memory key registry.
 """
+
+KIND = "model"
 import base64
 import hashlib
 import hmac

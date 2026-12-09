@@ -11,6 +11,8 @@ Fix: per RFC 5280 Section 4.2.1.10, validate EVERY SAN dNSName against all
 permitted/excluded Name Constraints (and ignore CN when SAN is present).
 """
 
+KIND = "model"
+
 
 def matches_subtree(host: str, suffix: str) -> bool:
     return host == suffix.lstrip(".") or host.endswith(suffix)

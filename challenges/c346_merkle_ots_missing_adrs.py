@@ -11,6 +11,8 @@ layer || tree || leaf_idx`) into every OTS hash:
 - Control: Binding `ADRS = leaf_idx` into the OTS hash rejects `100%` of
   cross-index substitutions (`0/20`).
 """
+
+KIND = "attack"
 import hashlib
 import hmac
 import sys
@@ -47,7 +49,8 @@ def main():
         if hmac.compare_digest(sig_leaf0, expected_leaf7):
             swapped_with_adrs += 1
 
-    assert swapped_no_adrs == trials and swapped_with_adrs == 0
+    assert swapped_no_adrs == trials
+    assert swapped_with_adrs == 0
     print(f"c346_merkle_ots_missing_adrs: swapped_no_adrs={swapped_no_adrs}/{trials}, adrs_bound_ctrl={swapped_with_adrs}/{trials}")
 
 

@@ -10,6 +10,8 @@ Hashing multiple variable-length fields by flat concatenation
 - Control: `0/20` collide under length-prefixed encoding
   `SHA-256(len(a) || a || len(b) || b)`.
 """
+
+KIND = "attack"
 import hashlib
 import os
 

@@ -10,6 +10,8 @@ and destroyed immediately after the handshake:
 - Control: True per-session ephemeral keys `e_i` (destroyed after handshake)
   isolate each session (`0/20` other sessions compromised).
 """
+
+KIND = "model"
 import sys
 from pathlib import Path
 
@@ -46,7 +48,8 @@ def main():
         if pow(c_pub, e_cached, P) == ss_fresh:
             compromised_fresh += 1
 
-    assert compromised_cached == trials and compromised_fresh == 0
+    assert compromised_cached == trials
+    assert compromised_fresh == 0
     print(f"c385_cached_ephemeral_dh_leak: compromised_cached={compromised_cached}/{trials}, fresh_ephemeral_ctrl={compromised_fresh}/{trials}")
 
 

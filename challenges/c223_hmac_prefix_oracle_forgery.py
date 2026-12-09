@@ -9,6 +9,8 @@ mismatching byte (e.g., via timing side-channel): an attacker forges a full
 - Control: `0/20` tags forged against constant-time `hmac.compare_digest`
   (which leaks 0 prefix-length information).
 """
+
+KIND = "attack"
 import hashlib
 import hmac
 import os

@@ -10,6 +10,8 @@ with the original tag:
 - Attack: `20/20` tampered ciphertexts verify under `H = 0` GHASH.
 - Control: `0/20` tampered ciphertexts verify under standard AES-GCM (`H = E_K(0)`).
 """
+
+KIND = "attack"
 import os
 from cryptography.exceptions import InvalidTag
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM

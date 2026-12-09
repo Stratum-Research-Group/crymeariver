@@ -9,6 +9,8 @@ End-to-end 4-stage modern transport chain:
   4. QUIC Initial packet amplification >3x (C533) amplifies unvalidated traffic.
 Mitigation: proves fixing ANY single stage breaks the end-to-end chain.
 """
+
+KIND = "model"
 import zlib
 
 

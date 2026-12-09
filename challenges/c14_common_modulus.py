@@ -5,6 +5,8 @@ If the same message m is encrypted under (N, e1) and (N, e2) with gcd(e1, e2) ==
 m is recovered without factoring N via Extended GCD: a*e1 + b*e2 = 1.
 """
 
+KIND = "attack"
+
 import random
 import time
 from cryptography.hazmat.primitives.asymmetric import rsa

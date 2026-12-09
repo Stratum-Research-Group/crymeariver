@@ -9,6 +9,8 @@ End-to-end 3-stage classic side-channel chain:
 Mitigation: proves fixing ANY single stage breaks the end-to-end chain.
 """
 
+KIND = "model"
+
 
 def run_chain(fix_stage: int = 0) -> bool:
     # Stage 1 (C27): Variable-time modexp leaks nonce bit-length

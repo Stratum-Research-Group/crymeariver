@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""C703: PlonK / Halo2 Lookup-Table Boundary & Selector Omission."""
+"""C703 [MODEL]: PlonK / Halo2 Lookup-Table Boundary & Selector Omission."""
+
+KIND = "model"
 
 
 def verify_gate_vulnerable(selector: int, val: int, table: set[int]) -> bool:

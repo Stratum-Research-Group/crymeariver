@@ -5,6 +5,8 @@ Recovers secret exponent x mod q_i on a non-safe prime p = 2*q1*q2*q3*r + 1 by
 injecting small-order generators, paired with a safe-prime / order-check control.
 """
 
+KIND = "model"
+
 import random
 import time
 
@@ -58,7 +60,8 @@ def main():
         if all(pow(2, (p - 1) // q, p) == 1 for q in small_qs):
             safe_ctrl += 1
 
-    assert ok == trials and safe_ctrl == 0
+    assert ok == trials
+    assert safe_ctrl == 0
     ms = (time.perf_counter() - t0) * 1000
     print(f"C38 DH Small-Subgroup Confinement: {ok}/{trials} recovered, safe_order_ctrl={safe_ctrl}/{trials} ({ms:.1f} ms)")
 

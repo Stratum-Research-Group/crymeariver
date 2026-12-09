@@ -10,6 +10,8 @@ duplicate passwords across users:
 - Control: Per-user 128-bit random salt (`os.urandom(16)`) produces `20/20`
   distinct digests for the same password.
 """
+
+KIND = "attack"
 import hashlib
 import os
 

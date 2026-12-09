@@ -7,6 +7,8 @@ unvalidated claim (`G_D=IDENTITY_ZERO`) when only the outer cryptographic
 signature is checked, vs. strict policy + signature verification accepting
 only `G_D=PRIME_ORDER_PT`.
 """
+
+KIND = "model"
 import hashlib
 import hmac
 import sys

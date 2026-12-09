@@ -5,6 +5,8 @@ Recovers unpadded plaintext m from 5 pairwise-coprime RSA moduli via CRT +
 exact integer 5th root, paired with an RSA-OAEP negative control.
 """
 
+KIND = "attack"
+
 import hashlib
 import random
 import time
@@ -63,7 +65,8 @@ def main():
         if r_o ** e == xo:
             oaep_ctrl += 1
 
-    assert ok == trials and oaep_ctrl == 0
+    assert ok == trials
+    assert oaep_ctrl == 0
     ms = (time.perf_counter() - t0) * 1000
     print(f"C37 Hastad Broadcast (e=5, 1024-bit): {ok}/{trials} recovered, oaep_ctrl={oaep_ctrl}/{trials} ({ms:.1f} ms)")
 

@@ -5,6 +5,8 @@ Demonstrates factoring RSA moduli generated from a low-entropy / colliding PRNG
 seed via pairwise GCD, paired with an os.urandom high-entropy negative control.
 """
 
+KIND = "attack"
+
 import math
 import random
 import time
@@ -41,7 +43,8 @@ def main():
         if math.gcd(pa * qa, pb * qb) > 1:
             urandom_ctrl += 1
 
-    assert ok == trials and urandom_ctrl == 0
+    assert ok == trials
+    assert urandom_ctrl == 0
     ms = (time.perf_counter() - t0) * 1000
     print(f"C41 Weak-PRNG RSA Shared-Prime: {ok}/{trials} factored, urandom_ctrl={urandom_ctrl}/{trials} ({ms:.1f} ms)")
 

@@ -4,6 +4,8 @@ C18: AES-CBC PKCS#7 Padding Oracle Attack (20 seeded messages).
 Recovers full plaintext byte-by-byte against a local CBC padding oracle.
 """
 
+KIND = "attack"
+
 import os
 import random
 import time

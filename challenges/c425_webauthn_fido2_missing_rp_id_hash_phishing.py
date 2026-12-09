@@ -14,6 +14,8 @@ Fix:
   Strictly verify `hmac.compare_digest(authData[:32], SHA256(expected_rp_id))`
   and `bool(authData[32] & 0x01)` (User Present) alongside the signature.
 """
+
+KIND = "model"
 import hashlib
 import hmac
 import sys

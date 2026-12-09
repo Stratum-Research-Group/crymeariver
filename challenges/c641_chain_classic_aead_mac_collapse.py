@@ -9,6 +9,8 @@ End-to-end 4-stage symmetric/MAC collapse chain:
   4. Naive byte-by-byte MAC comparison (C43) leaks matching prefix length via timing.
 Mitigation: proves fixing ANY single stage breaks the end-to-end chain.
 """
+
+KIND = "model"
 import hashlib
 import hmac
 

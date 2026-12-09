@@ -7,6 +7,8 @@ unvalidated claim (`BUILDER=evil-ci|DIGEST=abc`) when only the outer cryptograph
 signature is checked, vs. strict policy + signature verification accepting
 only `BUILDER=slsa-github-gen|DIGEST=abc`.
 """
+
+KIND = "model"
 import hashlib
 import hmac
 import sys

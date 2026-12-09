@@ -7,6 +7,8 @@ Generates a 50-key 1024-bit RSA corpus containing 5 injected shared-prime pairs
 - Pairwise `gcd(N_i, N_j)` factors all `10/10` shared-prime moduli in `< 5 ms`.
 - Control: An independent 50-key corpus yields `0/10` factored moduli.
 """
+
+KIND = "attack"
 import math
 from cryptography.hazmat.primitives.asymmetric import rsa
 

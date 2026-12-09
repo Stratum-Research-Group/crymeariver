@@ -11,6 +11,8 @@ naive 2-round Schnorr multi-signatures (MuSig1):
 - Control: MuSig2 binds a vector of nonces with `b = H(pk, R_list, m)` so
   `R_eff = R_a * R_b^b`, preventing cross-session linear recombination (`0/10`).
 """
+
+KIND = "model"
 import hashlib
 import sys
 from pathlib import Path
@@ -65,7 +67,8 @@ def main():
         if pow(G, (s1_m2 + s2_m2) % Q, P) == (r_star * pow(pk, c_star, P)) % P:
             forged_musig2 += 1
 
-    assert forged_musig1 == trials and forged_musig2 == 0
+    assert forged_musig1 == trials
+    assert forged_musig2 == 0
     print(f"c310_musig1_ksum_vs_musig2: forged_musig1={forged_musig1}/{trials}, musig2_ctrl={forged_musig2}/{trials}")
 
 

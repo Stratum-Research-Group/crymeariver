@@ -9,6 +9,8 @@ Demonstrates why ZK privacy-pool nullifiers MUST bind the user's secret key:
 - Control: Deriving `nullifier = H(secret_key || leaf_index)` prevents public
   deposit-to-withdrawal linkability (`0/20` linked).
 """
+
+KIND = "attack"
 import hashlib
 import hmac
 import sys
@@ -40,7 +42,8 @@ def main():
         if hmac.compare_digest(hashlib.sha256(b"NULL|" + commitment).digest(), null_secret):
             linked_secret_bound += 1
 
-    assert linked_public == trials and linked_secret_bound == 0
+    assert linked_public == trials
+    assert linked_secret_bound == 0
     print(f"c390_zk_public_nullifier_linkability: linked_public={linked_public}/{trials}, secret_nullifier_ctrl={linked_secret_bound}/{trials}")
 
 

@@ -10,6 +10,8 @@ Demonstrates why deterministic ECDSA nonce derivation MUST mix the secret key
 - Control: RFC 6979 mixes `d` via `HMAC(d, msg)`, so `k` cannot be recomputed
   from `msg` alone (`0/20` recovered).
 """
+
+KIND = "attack"
 import hashlib
 import hmac
 import sys
@@ -49,7 +51,8 @@ def main():
         if ((s_rfc * k_pub - h) * pow(r, -1, N)) % N == d:
             recovered_rfc6979 += 1
 
-    assert recovered_public_k == trials and recovered_rfc6979 == 0
+    assert recovered_public_k == trials
+    assert recovered_rfc6979 == 0
     print(f"c360_ecdsa_public_only_nonce: recovered_public_k={recovered_public_k}/{trials}, rfc6979_ctrl={recovered_rfc6979}/{trials}")
 
 

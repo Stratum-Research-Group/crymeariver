@@ -7,6 +7,8 @@ MitM presenting a revoked certificate simply drops OCSP traffic; TLS
 Must-Staple (RFC 7633) hard-fails whenever a valid stapled response is absent.
 """
 
+KIND = "model"
+
 
 def verify_soft_fail(cert_valid_sig: bool, ocsp_resp: str | None) -> bool:
     return cert_valid_sig and ocsp_resp != "revoked"

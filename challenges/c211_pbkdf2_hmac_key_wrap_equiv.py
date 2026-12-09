@@ -9,6 +9,8 @@ PBKDF2(P, salt) == PBKDF2(SHA-256(P), salt) for identical salt and iterations:
   digest under PBKDF2-HMAC-SHA256.
 - Control: `0/20` distinct normal passwords collide.
 """
+
+KIND = "attack"
 import hashlib
 import hmac
 import os

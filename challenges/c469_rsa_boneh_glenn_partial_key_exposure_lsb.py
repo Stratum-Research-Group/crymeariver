@@ -14,6 +14,8 @@ Fix:
   Protect `d` with constant-time blinded exponentiation and compiler-safe
   `c_ct_secure_zeroize` memory wiping so no LSBs of `d` leak.
 """
+
+KIND = "model"
 import math
 import sys
 from pathlib import Path
@@ -96,7 +98,8 @@ def main():
         if factored:
             break
 
-    assert factored is not None and set(factored) == {p, q}
+    assert factored is not None
+    assert set(factored) == {p, q}
 
     print("c469_rsa_boneh_glenn_partial_key_exposure_lsb: known LSBs of d factored 128-bit RSA modulus via BDF relation PASS")
     return {"factored": True}

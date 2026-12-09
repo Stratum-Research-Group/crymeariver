@@ -14,6 +14,8 @@ Fix:
   size (frequency-hiding padded SSE) so all keywords are indistinguishable
   by cardinality/frequency.
 """
+
+KIND = "model"
 import hashlib
 import hmac
 import sys

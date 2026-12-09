@@ -13,6 +13,8 @@ Fix:
   Enforce a strict `MAX_SKIP` ceiling (e.g., `MAX_SKIP = 1000`) and
   reject any header with `N - Nr > MAX_SKIP` before deriving any keys.
 """
+
+KIND = "model"
 import hashlib
 import sys
 from pathlib import Path

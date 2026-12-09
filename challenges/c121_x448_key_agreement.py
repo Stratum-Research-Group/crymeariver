@@ -6,6 +6,8 @@ Verifies X448 key agreement:
 - `20/20` Alice-Bob pairs derive identical 56-byte shared secrets.
 - `0/20` mismatched third-party peers derive the same shared secret.
 """
+
+KIND = "model"
 from cryptography.hazmat.primitives.asymmetric import x448
 
 

@@ -9,6 +9,8 @@ destroys integrity: a blind attacker forges a valid ciphertext/tag pair in
 - Attack: 8-bit truncated GCM tag forged blindly in <= 256 attempts.
 - Control: Full 128-bit AES-GCM tag rejects 256/256 blind forgery attempts.
 """
+
+KIND = "attack"
 import os
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 

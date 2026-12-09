@@ -16,6 +16,8 @@ Fix:
   UOV-III) so the `o x o` zero block is strictly smaller than `v` and
   `F_1^{-1} * F_2` no longer preserves the oil subspace.
 """
+
+KIND = "model"
 import sys
 from pathlib import Path
 

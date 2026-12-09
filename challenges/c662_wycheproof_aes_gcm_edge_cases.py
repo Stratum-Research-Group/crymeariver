@@ -6,6 +6,8 @@ Exercises Python `cryptography` (OpenSSL) AES-256-GCM against canonical
 Wycheproof edge cases: empty plaintext (AAD-only authentication), 1-bit tag
 flip rejection, AAD mismatch rejection, and invalid 0-byte nonce rejection.
 """
+
+KIND = "model"
 from cryptography.exceptions import InvalidTag
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 

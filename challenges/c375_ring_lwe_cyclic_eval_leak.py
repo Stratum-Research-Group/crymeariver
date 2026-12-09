@@ -10,6 +10,8 @@ rather than the cyclic ring `Z_q[X]/(X^n - 1)`:
 - Control: In the negacyclic ring `Z_q[X]/(X^n + 1)`, `X = 1` is NOT a root
   (`1^n + 1 = 2 != 0`), so `b(1) / a(1) mod q` does NOT equal `s(1)` (`0/10`).
 """
+
+KIND = "model"
 import sys
 from pathlib import Path
 
@@ -60,7 +62,8 @@ def main():
         if (sum(b_neg) * a_sum_inv) % Q == s_sum:
             leaked_negacyclic += 1
 
-    assert leaked_cyclic == trials and leaked_negacyclic == 0
+    assert leaked_cyclic == trials
+    assert leaked_negacyclic == 0
     print(f"c375_ring_lwe_cyclic_eval_leak: leaked_cyclic={leaked_cyclic}/{trials}, negacyclic_ctrl={leaked_negacyclic}/{trials}")
 
 

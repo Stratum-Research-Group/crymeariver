@@ -9,6 +9,8 @@ End-to-end 3-stage software supply-chain compromise:
 Mitigation: proves fixing ANY single stage breaks the end-to-end chain.
 """
 
+KIND = "model"
+
 
 def run_chain(fix_stage: int = 0) -> bool:
     # Stage 1 (C540): Sigstore missing Rekor inclusion proof

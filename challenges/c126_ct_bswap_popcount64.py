@@ -7,6 +7,8 @@ in `crypto_kernels.cpp` against Python reference implementations over:
 - `10,000` random 64-bit unsigned integers.
 - `7` boundary values (`0`, `1`, `0xFF`, `1<<63`, `0x0123456789ABCDEF`, `0x5555...`, `2^64-1`).
 """
+
+KIND = "attack"
 import os
 import secrets
 import sys

@@ -10,6 +10,8 @@ on static-static DH `DH(s_A, s_B)`:
   ephemeral-static `DH(e_A, s_B)` (requiring Alice's ephemeral `e_A` or fresh
   bidirectional authentication), blocking static-only KCI (`0/20`).
 """
+
+KIND = "attack"
 import hashlib
 import sys
 from pathlib import Path
@@ -61,7 +63,8 @@ def main():
         if attacker_noise == noise_real:
             noise_ctrl += 1
 
-    assert kci_impersonated == trials and noise_ctrl == 0
+    assert kci_impersonated == trials
+    assert noise_ctrl == 0
     print(f"c286_noise_kci_impersonation: kci_impersonated={kci_impersonated}/{trials}, noise_ik_ctrl={noise_ctrl}/{trials}")
 
 

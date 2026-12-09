@@ -9,6 +9,8 @@ without knowing K:
 - Attack: `20/20` variable-length CBC-MAC forgeries verify under the secret key.
 - Control: `0/20` forgeries verify under HMAC-SHA256.
 """
+
+KIND = "attack"
 import hashlib
 import hmac
 import os

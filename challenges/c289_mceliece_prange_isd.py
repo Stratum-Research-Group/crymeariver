@@ -11,6 +11,8 @@ syndrome decoding `s = H * e^T`:
 - Control: High-weight error (`wt(e) = 8`) cannot be decoded as weight `<= 2`
   within bounded ISD iterations (`0/5`).
 """
+
+KIND = "model"
 import sys
 from pathlib import Path
 
@@ -84,7 +86,8 @@ def main():
         if e_ctrl == e_high:
             high_wt_ctrl += 1
 
-    assert decoded == trials and high_wt_ctrl == 0
+    assert decoded == trials
+    assert high_wt_ctrl == 0
     print(f"c289_mceliece_prange_isd: decoded={decoded}/{trials}, high_weight_ctrl={high_wt_ctrl}/{trials}")
 
 

@@ -11,6 +11,8 @@ a protocol omits a verifiable complaint/disqualification phase:
   disqualifies invalid dealers deterministically without letting them bias `pk`
   (`0/20` invalid shares accepted).
 """
+
+KIND = "model"
 import sys
 from pathlib import Path
 
@@ -46,7 +48,8 @@ def main():
         if pow(G, s_bad, P) == c0:
             invalid_accepted_vss += 1
 
-    assert biased_no_complaint == trials and invalid_accepted_vss == 0
+    assert biased_no_complaint == trials
+    assert invalid_accepted_vss == 0
     print(f"c336_dkg_missing_complaint_bias: biased_last_mover={biased_no_complaint}/{trials}, vss_complaint_ctrl={invalid_accepted_vss}/{trials}")
 
 

@@ -11,6 +11,8 @@ compress-then-encrypt stream ciphers:
 - Control: Disabling compression (encrypting raw uncompressed bytes) yields
   identical ciphertext lengths for every guess (`0/10` recovered).
 """
+
+KIND = "model"
 import sys
 import zlib
 from pathlib import Path
@@ -65,7 +67,8 @@ def main():
         if recover_token(lambda g, s=secret: oracle_uncompressed_len(s, g), 6) == secret:
             recovered_nocomp += 1
 
-    assert recovered_crime == trials and recovered_nocomp == 0
+    assert recovered_crime == trials
+    assert recovered_nocomp == 0
     print(f"c294_crime_breach_compression_oracle: recovered={recovered_crime}/{trials}, no_compression_ctrl={recovered_nocomp}/{trials}")
 
 

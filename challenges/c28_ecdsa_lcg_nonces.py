@@ -5,6 +5,8 @@ Demonstrates recovering P-256 private key d from consecutive LCG-correlated sign
 via fpylll LLL, plus an HMAC-DRBG / CSPRNG negative control (0/5).
 """
 
+KIND = "attack"
+
 import hashlib
 import random
 import time
@@ -88,7 +90,8 @@ def main():
             ctrl_ok += 1
 
     ms = (time.perf_counter() - t0) * 1000
-    assert ok == trials and ctrl_ok == 0
+    assert ok == trials
+    assert ctrl_ok == 0
     print(f"C28 ECDSA LCG Nonces (P-256, 3 sigs): {ok}/{trials} recovered, csprng_ctrl={ctrl_ok}/{trials} ({ms:.1f} ms)")
 
 

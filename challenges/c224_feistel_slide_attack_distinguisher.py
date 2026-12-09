@@ -8,6 +8,8 @@ When a Feistel cipher reuses the exact same round function F_k in every round
 - Attack: `20/20` identical-round-key Feistel pairs satisfy the slide relation.
 - Control: `0/20` distinct-round-key Feistel pairs satisfy the slide relation.
 """
+
+KIND = "attack"
 import hashlib
 import os
 

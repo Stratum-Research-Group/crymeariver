@@ -9,6 +9,8 @@ Demonstrates why double encryption `C = E_{K2}(E_{K1}(P))` provides only
   `D_{K2}(C1)` recovers `(K1, K2)` in `<= 2 * 4096` operations (`10/10`).
 - Control: Single full 128-bit AES key resists the same 12-bit search (`0/10`).
 """
+
+KIND = "attack"
 import os
 import secrets
 from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes

@@ -10,6 +10,8 @@ Demonstrates RFC 2104 HMAC key-normalization equivalences:
 - Attack: `20/20` equivalent-key pairs produce identical HMAC-SHA256 tags.
 - Control: `0/20` distinct fixed-32-byte random keys collide.
 """
+
+KIND = "attack"
 import hashlib
 import hmac
 import os

@@ -10,6 +10,8 @@ an attacker with a decryption oracle modifies a 3-block ciphertext
 - Control: Using a random IV independent of `K` yields `P1' ^ P3' == IV != K`
   (`0/20` keys recovered).
 """
+
+KIND = "attack"
 import os
 from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
 

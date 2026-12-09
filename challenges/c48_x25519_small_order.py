@@ -6,6 +6,8 @@ ECDH shared secrets to all-zero (0x00*32), paired with RFC 7748 all-zero
 shared-secret rejection control.
 """
 
+KIND = "model"
+
 import time
 from cryptography.hazmat.primitives.asymmetric import x25519
 

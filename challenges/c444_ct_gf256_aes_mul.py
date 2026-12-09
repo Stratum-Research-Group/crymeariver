@@ -7,6 +7,8 @@ kernel over all 65,536 `(a, b)` pairs in `[0, 255]^2` against reference
 Rijndael GF(2^8) multiplication (polynomial `x^8 + x^4 + x^3 + x + 1`),
 confirming cache-timing-immune constant-time field arithmetic.
 """
+
+KIND = "attack"
 import sys
 from pathlib import Path
 
@@ -36,6 +38,7 @@ def main():
             exp = ref_gf256_mul(a, b)
             assert got == exp, f"Mismatch at ({a}, {b}): got {got}, exp {exp}"
 
+    assert ct_gf256_mul(0x57, 0x83) == 0xC1
     print("c444_ct_gf256_aes_mul: exhaustively verified all 65536/65536 GF(2^8) pairs via table-free C++20 CT kernel PASS")
     return {"checked": 65536, "mismatches": 0}
 

@@ -11,6 +11,8 @@ Vulnerable behavior:
 Fix:
   Reject all `RSA_EXPORT` cipher suites and enforce >= 2048-bit RSA keys.
 """
+
+KIND = "model"
 import math
 import sys
 from pathlib import Path

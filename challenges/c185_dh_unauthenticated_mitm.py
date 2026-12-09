@@ -9,6 +9,8 @@ traffic transparently:
 - Attack: `20/20` unauthenticated X25519 sessions intercepted by MITM.
 - Control: `0/20` Ed25519-authenticated X25519 sessions accept substituted keys.
 """
+
+KIND = "attack"
 import hashlib
 import os
 from cryptography.exceptions import InvalidSignature

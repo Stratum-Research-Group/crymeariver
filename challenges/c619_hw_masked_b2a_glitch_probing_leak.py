@@ -8,6 +8,8 @@ momentarily computing x0 ^ x1 = x and leaking the unmasked secret!
 Fix: insert a pipeline register barrier (Domain-Oriented Masking / TI) so
 cross-domain terms are synchronized before recombination.
 """
+
+KIND = "model"
 import random
 
 

@@ -6,6 +6,8 @@ CRT decrypt lacks m^e == c verification, contrasted with 0/100 leaks under
 libcrypto_kernels.so c_rsa_crt_decrypt_verified.
 """
 
+KIND = "attack"
+
 import math
 import random
 import sys
@@ -46,7 +48,8 @@ def main():
         if rsa_crt_decrypt_verified(ct, p, q, dp ^ 1, dq, qinv, e) != 0:
             guarded_leaks += 1
 
-    assert unguarded_factored == trials and guarded_leaks == 0
+    assert unguarded_factored == trials
+    assert guarded_leaks == 0
     ms = (time.perf_counter() - t0) * 1000
     print(f"C86 RSA-CRT Fault vs Native Guard: unguarded={unguarded_factored}/{trials} factored, guarded_leaks={guarded_leaks}/{trials} PASS ({ms:.1f} ms)")
 

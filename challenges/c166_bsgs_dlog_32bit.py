@@ -7,6 +7,8 @@ baby steps and `<= 4096` giant steps (`O(sqrt(q))` time & space):
 - Attack: `10/10` 24-bit exponents recovered from `g^x mod p`.
 - Control: Full 256-bit exponents resist the same bounded BSGS search (`0/10`).
 """
+
+KIND = "attack"
 import math
 import secrets
 

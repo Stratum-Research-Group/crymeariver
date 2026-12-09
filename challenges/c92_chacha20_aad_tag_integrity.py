@@ -5,6 +5,8 @@ Verifies that single-bit AAD tampering or tag bit-flips are rejected 50/50
 times under ChaCha20-Poly1305 while authentic ciphertexts decrypt cleanly.
 """
 
+KIND = "attack"
+
 import os
 import time
 from cryptography.hazmat.primitives.ciphers.aead import ChaCha20Poly1305
@@ -41,7 +43,9 @@ def main():
         except Exception:
             pass
 
-    assert ok_valid == trials and aad_bypass == 0 and tag_bypass == 0
+    assert ok_valid == trials
+    assert aad_bypass == 0
+    assert tag_bypass == 0
     ms = (time.perf_counter() - t0) * 1000
     print(f"C92 ChaCha20-Poly1305 AAD/Tag Integrity: valid={ok_valid}/{trials}, aad_bypass={aad_bypass}/{trials}, tag_bypass={tag_bypass}/{trials} PASS ({ms:.1f} ms)")
 

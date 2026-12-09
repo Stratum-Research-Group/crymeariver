@@ -10,6 +10,8 @@ recovering the P-256 private key `d` completely:
 - Attack: `20/20` P-256 private keys recovered from cross-domain nonce reuse.
 - Control: `0/20` recovered when `k` is domain-separated (`H(d || domain || msg)`).
 """
+
+KIND = "attack"
 import hashlib
 import random
 from cryptography.hazmat.primitives.asymmetric import ec

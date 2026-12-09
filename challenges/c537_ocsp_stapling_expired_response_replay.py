@@ -7,6 +7,8 @@ unvalidated claim (`STATUS=GOOD|NEXT=1765100000`) when only the outer cryptograp
 signature is checked, vs. strict policy + signature verification accepting
 only `STATUS=GOOD|NEXT=1765200000`.
 """
+
+KIND = "model"
 import hashlib
 import hmac
 import sys

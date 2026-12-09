@@ -7,6 +7,8 @@ unvalidated claim (`DEALER=DISQUALIFIED`) when only the outer cryptographic
 signature is checked, vs. strict policy + signature verification accepting
 only `DEALER=IN_QUAL_SET`.
 """
+
+KIND = "model"
 import hashlib
 import hmac
 import sys

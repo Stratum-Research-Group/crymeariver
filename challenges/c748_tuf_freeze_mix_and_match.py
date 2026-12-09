@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""C748: TUF Freeze & Mix-and-Match Metadata Version Guard."""
+"""C748 [MODEL]: TUF Freeze & Mix-and-Match Metadata Version Guard."""
+
+KIND = "model"
 
 
 def verify_tuf_meta(new_ver: int, old_ver: int, expires_ts: int, now_ts: int) -> bool:

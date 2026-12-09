@@ -11,6 +11,8 @@ Demonstrates why FIDO2/WebAuthn Relying Parties MUST validate `rpIdHash` and
 - Control: Strict `rpIdHash` + `origin` + `UP/UV` flag validation rejects
   `100%` of cross-origin relays (`0/20`).
 """
+
+KIND = "attack"
 import hashlib
 import hmac
 import json
@@ -58,7 +60,8 @@ def main():
         if verify_webauthn(pk, auth_data, client_json, sig, "bank.example", check_rp=True):
             relayed_strict += 1
 
-    assert relayed_buggy == trials and relayed_strict == 0
+    assert relayed_buggy == trials
+    assert relayed_strict == 0
     print(f"c307_webauthn_rpid_relay: relayed_buggy={relayed_buggy}/{trials}, strict_rpid_ctrl={relayed_strict}/{trials}")
 
 

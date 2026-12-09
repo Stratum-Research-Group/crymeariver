@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""C704: Confidential Computing (TDX/SEV-SNP) TCB Downgrade & Quote Binding."""
+"""C704 [MODEL]: Confidential Computing (TDX/SEV-SNP) TCB Downgrade & Quote Binding."""
+
+KIND = "model"
 
 import hashlib
 

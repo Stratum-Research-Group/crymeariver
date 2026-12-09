@@ -6,6 +6,8 @@ Demonstrates identical digests for identical passwords under unsalted SHA-256
 (0/20 collisions across fresh salts).
 """
 
+KIND = "model"
+
 import hashlib
 import os
 import time

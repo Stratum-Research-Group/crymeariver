@@ -10,6 +10,8 @@ produce the exact same Merkle root hash:
 - Control: `0/20` collide in an RFC 6962 style tree that promotes odd nodes
   without duplication and binds leaf count / domain separation.
 """
+
+KIND = "attack"
 import hashlib
 import os
 

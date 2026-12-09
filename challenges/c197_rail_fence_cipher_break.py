@@ -7,6 +7,8 @@ by enumerating rail depths and matching a known crib (`AUTH_APPROVED`):
 - Attack: `20/20` rail-fence ciphertexts broken 100%.
 - Control: `0/20` ChaCha20 ciphertexts match the crib at any rail depth.
 """
+
+KIND = "attack"
 import os
 import random
 from cryptography.hazmat.primitives.ciphers import Cipher, algorithms

@@ -9,6 +9,8 @@ with proper padding):
 - Control: Standard `e = 65537` RSA-PSS rejects trivial `s = m` forgeries
   (`0/20`).
 """
+
+KIND = "attack"
 import secrets
 from cryptography.hazmat.primitives import hashes
 from cryptography.hazmat.primitives.asymmetric import padding, rsa

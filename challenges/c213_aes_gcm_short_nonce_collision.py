@@ -9,6 +9,8 @@ nonce collisions, exposing plaintext XOR directly:
   recover the colliding plaintext XOR.
 - Control: `0/10` standard 96-bit random-nonce streams collide in the same budget.
 """
+
+KIND = "attack"
 import os
 import random
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM

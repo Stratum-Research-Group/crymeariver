@@ -4,6 +4,8 @@ C535: HTTP/3 QPACK Dynamic-Table Compression Side-Channel
 =========================================================
 Indexing secret headers in QPACK dynamic table leaks values via length; fix: mark secrets `never-indexed`.
 """
+
+KIND = "model"
 import sys
 from pathlib import Path
 

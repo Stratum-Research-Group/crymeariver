@@ -14,6 +14,8 @@ Fix:
   memory-hard cost floors (`n >= 16384, r >= 8, p >= 1`), invalidating
   any shared precomputed table.
 """
+
+KIND = "attack"
 import hashlib
 import sys
 from pathlib import Path

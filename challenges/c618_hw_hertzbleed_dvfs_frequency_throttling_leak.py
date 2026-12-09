@@ -9,6 +9,8 @@ exceeds the thermal/power budget, turning a power side channel into a remote
 timing side channel!
 Fix: dual-rail / masked constant-Hamming-weight representations (HW(x, ~x) = n).
 """
+
+KIND = "model"
 import random
 
 

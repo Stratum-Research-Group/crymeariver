@@ -7,6 +7,8 @@ Verifies RFC 7693 BLAKE2b keyed MAC with `person` domain separation:
 - `0/20` cross-person (`b"svc-auth"` vs `b"svc-pay"`) tags collide.
 - `0/20` 1-bit tampered messages match the original MAC.
 """
+
+KIND = "attack"
 import hashlib
 import hmac
 import os

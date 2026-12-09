@@ -8,6 +8,8 @@ the untrusted `alg` header field and skips HMAC verification when `alg == "none"
   the vulnerable verifier.
 - Control: `0/20` accepted by a strict allowlist verifier requiring `HS256`.
 """
+
+KIND = "attack"
 import base64
 import hashlib
 import hmac

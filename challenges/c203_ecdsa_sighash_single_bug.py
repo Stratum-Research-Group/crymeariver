@@ -9,6 +9,8 @@ from one transaction to be replayed verbatim on any other transaction:
 - Attack: `20/20` signatures replayed across unrelated transactions.
 - Control: `0/20` signatures replay when sighash binds the full transaction.
 """
+
+KIND = "attack"
 import hashlib
 from cryptography.exceptions import InvalidSignature
 from cryptography.hazmat.primitives import hashes

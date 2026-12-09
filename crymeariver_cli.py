@@ -212,32 +212,213 @@ def _check_docs() -> int:
     return 0
 
 
-def _audit_depth() -> int:
-    """AST-based depth linter ensuring every Python challenge has a docstring, main(), and assertions."""
+_AUDIT_CRYPTO_LIBS = frozenset(
+    {
+        "cryptography",
+        "kyber_py",
+        "dilithium_py",
+        "fpylll",
+        "sympy",
+        "kernels_ctypes",
+        "ctypes",
+        "pqc_and_formal",
+        "hashlib",
+        "hmac",
+        "secrets",
+        "h5py",
+    }
+)
+_AUDIT_CTRL_TOKENS = (
+    "ctrl",
+    "control",
+    "neg",
+    "safe",
+    "strong",
+    "strict",
+    "guard",
+    "blind",
+    "fresh",
+    "oaep",
+    "etm",
+    "reject",
+    "mitig",
+    "fixed",
+    "patch",
+    "secure",
+    "csprng",
+    "ct_",
+    "_ct",
+    "low_s",
+    "canonical",
+    "bound",
+    "defend",
+    "valid",
+    "hmac",
+    "clean",
+    "honest",
+    "unplanted",
+    "large_noise",
+    "diffmod",
+    "unrelated",
+    "pbkdf2",
+    "pss",
+    "ecdhe",
+    "vss",
+    "feldman",
+    "sponge",
+    "sha3",
+)
+
+
+def _eval_ast_int(node, consts: dict[str, int]) -> int:
     import ast
+    if isinstance(node, ast.Constant) and isinstance(node.value, int) and not isinstance(node.value, bool):
+        return node.value
+    if isinstance(node, ast.Name) and node.id in consts:
+        return consts[node.id]
+    if isinstance(node, ast.IfExp):
+        a, b = _eval_ast_int(node.body, consts), _eval_ast_int(node.orelse, consts)
+        if a > 0 and b > 0:
+            return min(a, b)
+    if isinstance(node, ast.BinOp) and isinstance(node.op, ast.Mult):
+        a, b = _eval_ast_int(node.left, consts), _eval_ast_int(node.right, consts)
+        if a > 0 and b > 0:
+            return a * b
+    return 0
+
+
+def _eval_ast_iter_len(iter_node, consts: dict[str, int]) -> int:
+    import ast
+    if isinstance(iter_node, (ast.Tuple, ast.List, ast.Set)):
+        return len(iter_node.elts)
+    if isinstance(iter_node, ast.Name) and iter_node.id in consts:
+        return consts[iter_node.id]
+    if isinstance(iter_node, ast.Call) and isinstance(iter_node.func, ast.Name):
+        fn = iter_node.func.id
+        if fn == "range" and iter_node.args:
+            if len(iter_node.args) == 1:
+                return _eval_ast_int(iter_node.args[0], consts)
+            if len(iter_node.args) >= 2:
+                lo = _eval_ast_int(iter_node.args[0], consts)
+                hi = _eval_ast_int(iter_node.args[1], consts)
+                step = _eval_ast_int(iter_node.args[2], consts) if len(iter_node.args) >= 3 else 1
+                return max(0, (hi - lo) // max(1, step))
+        if fn in ("enumerate", "reversed") and iter_node.args:
+            return _eval_ast_iter_len(iter_node.args[0], consts)
+        if fn == "zip" and iter_node.args:
+            lens = [_eval_ast_iter_len(a, consts) for a in iter_node.args]
+            return min(lens) if all(lens) else 0
+    return 0
+
+
+def _audit_depth() -> int:
+    """Strict AST depth gate enforcing docstrings, main(), KIND, >=2 non-trivial asserts, and KIND='attack' evidence."""
+    import ast
+    from challenges.registry import discover_challenges
+
     ch_dir = ROOT / "challenges"
     py_files = sorted(ch_dir.glob("c*.py"))
-    missing_doc, missing_main, missing_assert = [], [], []
+    missing_doc: list[str] = []
+    missing_main: list[str] = []
+    missing_kind: list[str] = []
+    missing_assert: list[str] = []
+    invalid_attack: list[str] = []
+
     for p in py_files:
-        tree = ast.parse(p.read_text(encoding="utf-8"), filename=str(p))
+        src = p.read_text(encoding="utf-8")
+        tree = ast.parse(src, filename=str(p))
         if not ast.get_docstring(tree):
             missing_doc.append(p.name)
         funcs = {n.name for n in ast.walk(tree) if isinstance(n, ast.FunctionDef)}
         if "main" not in funcs:
             missing_main.append(p.name)
-        assert_count = sum(1 for n in ast.walk(tree) if isinstance(n, ast.Assert))
-        if assert_count < 2:
+
+        file_kind = None
+        for stmt in tree.body:
+            if isinstance(stmt, ast.Assign):
+                for tgt in stmt.targets:
+                    if isinstance(tgt, ast.Name) and tgt.id == "KIND" and isinstance(stmt.value, ast.Constant):
+                        if stmt.value.value in ("attack", "model"):
+                            file_kind = stmt.value.value
+        if file_kind is None:
+            missing_kind.append(p.name)
+
+        non_const_asserts = [
+            n for n in ast.walk(tree) if isinstance(n, ast.Assert) and not isinstance(n.test, ast.Constant)
+        ]
+        if len(non_const_asserts) < 2:
             missing_assert.append(p.name)
-    if missing_doc or missing_main:
-        print(f"AUDIT-DEPTH FAIL: missing_doc={missing_doc}, missing_main={missing_main}")
+
+        if file_kind == "attack":
+            consts: dict[str, int] = {}
+            for n in ast.walk(tree):
+                if isinstance(n, ast.FunctionDef) and n.args.defaults:
+                    n_defs = len(n.args.defaults)
+                    for arg, dflt in zip(n.args.args[-n_defs:], n.args.defaults):
+                        v = _eval_ast_int(dflt, consts)
+                        if v > 0:
+                            consts[arg.arg] = v
+                elif isinstance(n, ast.Assign) and len(n.targets) == 1 and isinstance(n.targets[0], ast.Name):
+                    v = _eval_ast_int(n.value, consts)
+                    if v > 0:
+                        consts[n.targets[0].id] = v
+                    elif isinstance(n.value, (ast.Tuple, ast.List, ast.Set)):
+                        consts[n.targets[0].id] = len(n.value.elts)
+                elif isinstance(n, ast.AnnAssign) and isinstance(n.target, ast.Name) and n.value is not None:
+                    v = _eval_ast_int(n.value, consts)
+                    if v > 0:
+                        consts[n.target.id] = v
+                    elif isinstance(n.value, (ast.Tuple, ast.List, ast.Set)):
+                        consts[n.target.id] = len(n.value.elts)
+
+            imps: set[str] = set()
+            for n in ast.walk(tree):
+                if isinstance(n, ast.Import):
+                    for a in n.names:
+                        imps.add(a.name.split(".")[0])
+                elif isinstance(n, ast.ImportFrom) and n.module:
+                    imps.add(n.module.split(".")[0])
+
+            has_vec = any(tok in src for tok in ("fixtures", ".json", ".h5")) and any(
+                fn in src for fn in ("read_text", "json.load", "h5py.File", "open(")
+            )
+            has_crypto = bool(imps & _AUDIT_CRYPTO_LIBS) or has_vec
+            max_loop = max(
+                [_eval_ast_iter_len(n.iter, consts) for n in ast.walk(tree) if isinstance(n, (ast.For, ast.comprehension))]
+                + [0]
+            )
+            idents = (
+                [n.id.lower() for n in ast.walk(tree) if isinstance(n, ast.Name)]
+                + [n.name.lower() for n in ast.walk(tree) if isinstance(n, ast.FunctionDef)]
+                + [a.arg.lower() for n in ast.walk(tree) if isinstance(n, ast.FunctionDef) for a in n.args.args]
+            )
+            has_ctrl = any(any(tok in ident for tok in _AUDIT_CTRL_TOKENS) for ident in idents)
+            if not (has_crypto and max_loop >= 5 and has_ctrl):
+                invalid_attack.append(
+                    f"{p.name}(crypto={has_crypto},loop={max_loop},ctrl={has_ctrl})"
+                )
+
+    try:
+        entries = discover_challenges(ch_dir)
+    except ValueError as exc:
+        print(f"AUDIT-DEPTH FAIL: registry KIND error: {exc}")
         return 1
-    from challenges.registry import discover_challenges
-    entries = discover_challenges()
+
+    if missing_doc or missing_main or missing_kind or missing_assert or invalid_attack:
+        print(
+            "AUDIT-DEPTH FAIL: "
+            f"missing_doc={missing_doc}, missing_main={missing_main}, "
+            f"missing_kind={missing_kind}, lt2_asserts={missing_assert}, "
+            f"invalid_attack={invalid_attack}"
+        )
+        return 1
+
     n_attack = sum(1 for e in entries if e.kind == "attack")
     n_model = sum(1 for e in entries if e.kind == "model")
     print(
         f"AUDIT-DEPTH PASS: {len(py_files)} Python challenges checked "
-        f"(0 missing docstrings, 0 missing main(), {len(py_files) - len(missing_assert)}/{len(py_files)} with >= 2 explicit asserts; "
+        f"(0 missing docstrings, 0 missing main(), 0 missing KIND, "
+        f"{len(py_files)}/{len(py_files)} with >= 2 non-constant asserts; "
         f"registry: {n_attack} attack, {n_model} model)"
     )
     return 0

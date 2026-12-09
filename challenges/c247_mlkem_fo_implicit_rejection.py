@@ -8,6 +8,8 @@ Demonstrates why FIPS 203 (ML-KEM) uses Fujisaki-Okamoto implicit rejection:
 - Implicit-rejection KEM returns `K_bar = SHAKE256(z || c)` indistinguishable
   from a valid shared secret, yielding `0/20` oracle distinguishability.
 """
+
+KIND = "attack"
 import hashlib
 import hmac
 import sys
@@ -61,7 +63,8 @@ def main():
         if out_bad is None or len(out_bad) != len(out_good) or out_bad == out_good:
             implicit_distinguished += 1
 
-    assert explicit_distinguished == trials and implicit_distinguished == 0
+    assert explicit_distinguished == trials
+    assert implicit_distinguished == 0
     print(f"c247_mlkem_fo_implicit_rejection: explicit_oracle={explicit_distinguished}/{trials}, implicit_ctrl={implicit_distinguished}/{trials}")
 
 

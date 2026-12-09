@@ -4,6 +4,8 @@ C502: ZK-SNARK Underconstrained IsZero Gadget Witness Forgery
 =============================================================
 Omitting `out * in == 0` in Circom IsZero lets a prover claim `IsZero(5) == 1`; fix: enforce both `in * inv + out == 1` and `in * out == 0`.
 """
+
+KIND = "model"
 import sys
 from pathlib import Path
 

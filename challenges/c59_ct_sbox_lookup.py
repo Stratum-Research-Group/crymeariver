@@ -6,6 +6,8 @@ matches the AES S-Box across all 256 inputs (0..255) and exhibits constant-time
 behavior (idx=0 vs idx=255 timing ratio ~ 1.0x).
 """
 
+KIND = "attack"
+
 import sys
 import time
 from pathlib import Path

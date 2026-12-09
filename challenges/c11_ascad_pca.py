@@ -5,6 +5,8 @@ Evaluates across 50 seeded random 2,000-trace subsets of Attack_traces (10,000 t
 with a shuffled-label negative control.
 """
 
+KIND = "attack"
+
 import sys
 from pathlib import Path
 import h5py
@@ -109,7 +111,9 @@ def main(path: Path | None = None):
     y_shuf = rng.permutation(y_prof)
     med_ctrl = eval_template_subsets(Za, a_pts, true_key, Zp, y_shuf, subsets)
     print(f"C11 ASCAD PCA-Template (50x2000 subsets): median_rank={med_real:.1f}/256, shuffled_ctrl={med_ctrl:.1f}/256")
-    assert 0 <= rk1 < 256 and 0 <= med_real < 256 and 32.0 < med_ctrl < 256.0
+    assert 0 <= rk1 < 256
+    assert 0 <= med_real < 256
+    assert 32.0 < med_ctrl < 256.0
     return med_real, med_ctrl
 
 

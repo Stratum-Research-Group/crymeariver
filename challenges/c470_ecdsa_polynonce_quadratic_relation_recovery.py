@@ -13,6 +13,8 @@ Fix:
   Use RFC 6979 deterministic HMAC-DRBG nonces (or fresh CSPRNG nonces)
   so consecutive nonces satisfy no low-degree algebraic relation.
 """
+
+KIND = "model"
 import hashlib
 import sys
 from pathlib import Path

@@ -16,6 +16,8 @@ Fix:
   Use a wide-pipe / SHA-3-256 sponge hash (256-bit output, 512-bit
   capacity) where building a diamond structure requires infeasible `>= 2^128` work.
 """
+
+KIND = "model"
 import hashlib
 import sys
 from pathlib import Path

@@ -8,6 +8,8 @@ standard digital signature schemes:
 - ECDSA P-256 (SHA-256): ~70-72-byte DER signature
 - Ed25519: 64-byte deterministic signature (compact, fast, no nonce reuse)
 """
+
+KIND = "model"
 import time
 from cryptography.hazmat.primitives import hashes
 from cryptography.hazmat.primitives.asymmetric import ec, ed25519, padding, rsa

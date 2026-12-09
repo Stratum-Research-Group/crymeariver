@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""C737: MPC Beaver Triple Reuse Detection."""
+"""C737 [MODEL]: MPC Beaver Triple Reuse Detection."""
+
+KIND = "model"
 
 
 class BeaverPool:

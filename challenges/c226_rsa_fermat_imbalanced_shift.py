@@ -8,6 +8,8 @@ standard Fermat factoring on `N = p*q` fails, but applying Fermat's method to
 - Attack: `10/10` 512-bit moduli with `p ≈ 3*q` factored via generalized Fermat.
 - Control: `0/10` random-ratio 512-bit moduli factored in the same step budget.
 """
+
+KIND = "attack"
 import math
 import random
 from sympy import nextprime

@@ -7,6 +7,8 @@ and an incoming assertion presents `new_count <= stored_count`, the Relying
 Party must flag a cloned authenticator and reject the login.
 """
 
+KIND = "model"
+
 
 def check_sign_count(stored: int, incoming: int) -> bool:
     if stored == 0 and incoming == 0:

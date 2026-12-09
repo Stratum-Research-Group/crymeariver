@@ -14,6 +14,8 @@ Fix:
   Derive independent per-nonce `(H_n, K_enc_n)` via the RFC 8452 KDF and
   reject nonce reuse so no two distinct messages share `(H, S)`.
 """
+
+KIND = "model"
 import hashlib
 import sys
 from pathlib import Path

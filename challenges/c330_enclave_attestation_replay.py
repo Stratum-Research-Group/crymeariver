@@ -9,6 +9,8 @@ fresh verifier-generated challenge nonce into `quote.report_data`:
 - Control: Enforcing `hmac.compare_digest(quote.report_data, fresh_nonce)`
   rejects `100%` of replayed quotes (`0/20`).
 """
+
+KIND = "attack"
 import hmac
 import sys
 from pathlib import Path
@@ -51,7 +53,8 @@ def main():
         if verify_quote(att_pk, measurement, stale_nonce, stale_sig, expected_nonce=fresh_nonce):
             replayed_with_nonce += 1
 
-    assert replayed_no_nonce == trials and replayed_with_nonce == 0
+    assert replayed_no_nonce == trials
+    assert replayed_with_nonce == 0
     print(f"c330_enclave_attestation_replay: replayed={replayed_no_nonce}/{trials}, fresh_nonce_ctrl={replayed_with_nonce}/{trials}")
 
 

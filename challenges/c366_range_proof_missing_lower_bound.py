@@ -10,6 +10,8 @@ lower (`>= 0`) and upper (`< 2^64`) bounds:
 - Control: Unsigned 64-bit bit-decomposition (`0 <= amount < 2^64`) rejects
   `100%` of negative amounts (`0/20`).
 """
+
+KIND = "model"
 import sys
 from pathlib import Path
 
@@ -37,7 +39,8 @@ def main():
         if 0 <= evil_amt < (1 << 64):
             forged_unsigned_64 += 1
 
-    assert forged_upper_only == trials and forged_unsigned_64 == 0
+    assert forged_upper_only == trials
+    assert forged_unsigned_64 == 0
     print(f"c366_range_proof_missing_lower_bound: forged={forged_upper_only}/{trials}, unsigned_64_ctrl={forged_unsigned_64}/{trials}")
 
 

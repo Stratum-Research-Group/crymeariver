@@ -13,6 +13,8 @@ Fix:
   Enforce Rabin-OAEP / structured redundancy padding and reject any
   decryption whose recovered root does not match the padding format.
 """
+
+KIND = "model"
 import math
 import sys
 from pathlib import Path
@@ -88,7 +90,8 @@ def main():
             factored = (g, N // g)
             break
 
-    assert factored is not None and set(factored) == {p, q}
+    assert factored is not None
+    assert set(factored) == {p, q}
 
     print(f"c481_rsa_rabin_chosen_ciphertext_root_factoring: Rabin CCA oracle factored 128-bit N in {queries} queries PASS")
     return {"queries": queries, "factored": True}

@@ -16,6 +16,8 @@ Fix:
   the certificate serial number at signing time (CA/B Forum Baseline
   Requirements), invalidating any precomputed chosen-prefix collision.
 """
+
+KIND = "model"
 import hashlib
 import sys
 from pathlib import Path

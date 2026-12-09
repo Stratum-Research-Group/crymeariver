@@ -6,6 +6,8 @@ directly: verifies 100/100 fault injections are caught (returning 0) while 100/1
 valid decrypts succeed, and benchmarks OpenMP batched constant-time modexp.
 """
 
+KIND = "attack"
+
 import random
 import sys
 import time

@@ -11,6 +11,8 @@ Demonstrates a multi-round IOP Fiat-Shamir compilation bug:
 - Control: Absorbing `Z` into the Fiat-Shamir transcript before deriving `alpha`
   blocks forgery (`0/20`).
 """
+
+KIND = "attack"
 import hashlib
 import sys
 from pathlib import Path
@@ -53,7 +55,8 @@ def main():
         if (bad_residual + alpha_strong * z_evil) % P_FIELD == 0:
             forged_strong += 1
 
-    assert forged_weak == trials and forged_strong == 0
+    assert forged_weak == trials
+    assert forged_strong == 0
     print(f"c277_plonk_fiat_shamir_last_challenge: forged_weak={forged_weak}/{trials}, bound_z_ctrl={forged_strong}/{trials}")
 
 

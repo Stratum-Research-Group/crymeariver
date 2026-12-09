@@ -8,6 +8,8 @@ to a string of `HashLen` (32) zero bytes, so `HKDF(ikm, salt=None)` and
 - Attack: `20/20` omitted-salt and all-zero-salt HKDF derivations collide.
 - Control: `0/20` random-salt derivations collide with omitted-salt HKDF.
 """
+
+KIND = "attack"
 import hmac
 import os
 from cryptography.hazmat.primitives import hashes

@@ -9,6 +9,8 @@ End-to-end 4-stage classic ECDSA chain:
 Mitigation: proves fixing ANY single stage breaks the end-to-end chain.
 """
 
+KIND = "model"
+
 
 def run_chain(fix_stage: int = 0) -> bool:
     # Stage 1 (C21/C28): Predictable LCG nonce generator

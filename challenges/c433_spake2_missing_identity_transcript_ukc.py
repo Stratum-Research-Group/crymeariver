@@ -16,6 +16,8 @@ Fix:
   SPAKE2 transcript `TT` so any identity swap or reflection produces a
   completely different session key and fails key confirmation.
 """
+
+KIND = "model"
 import hashlib
 import sys
 from pathlib import Path

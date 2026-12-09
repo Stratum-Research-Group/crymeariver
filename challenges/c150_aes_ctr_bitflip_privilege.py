@@ -7,6 +7,8 @@ Demonstrates in-place ciphertext malleability on unauthenticated AES-128-CTR:
   the known offset with `ord('0') ^ ord('1')` (`20/20` forged).
 - Control: AES-128-GCM rejects the flipped ciphertext (`0/20` forged).
 """
+
+KIND = "attack"
 import os
 from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM

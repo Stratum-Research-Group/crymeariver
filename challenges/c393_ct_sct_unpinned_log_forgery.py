@@ -10,6 +10,8 @@ against a pinned list of trusted CT Log public keys and valid timestamps:
 - Control: Pinning `TRUSTED_CT_LOGS` + verifying `timestamp <= now` rejects
   `100%` of self-signed SCTs (`0/20`).
 """
+
+KIND = "attack"
 import sys
 from pathlib import Path
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
@@ -48,7 +50,8 @@ def main():
         except Exception:
             pass
 
-    assert forged_unpinned == trials and forged_pinned == 0
+    assert forged_unpinned == trials
+    assert forged_pinned == 0
     print(f"c393_ct_sct_unpinned_log_forgery: forged_unpinned={forged_unpinned}/{trials}, pinned_log_ctrl={forged_pinned}/{trials}")
 
 

@@ -15,6 +15,8 @@ Fix:
   `N_syn = H(K || AD || P)[:16]`) so distinct messages never share a
   sponge initial state.
 """
+
+KIND = "model"
 import hashlib
 import sys
 from pathlib import Path

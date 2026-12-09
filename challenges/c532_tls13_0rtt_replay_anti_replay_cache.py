@@ -4,6 +4,8 @@ C532: TLS 1.3 0-RTT Early-Data Replay Attack vs. Single-Use Ticket Cache
 ========================================================================
 Replaying 0-RTT POST requests duplicates non-idempotent state changes; fix: single-use ticket strike register.
 """
+
+KIND = "model"
 import sys
 from pathlib import Path
 

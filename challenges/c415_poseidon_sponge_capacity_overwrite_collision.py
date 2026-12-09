@@ -15,6 +15,8 @@ Fix:
   Restrict absorption and squeezing strictly to the `r` rate lanes (`state[:r]`)
   and never mix external input directly into the `c` capacity lanes (`state[r:]`).
 """
+
+KIND = "model"
 import sys
 from pathlib import Path
 

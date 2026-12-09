@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""C724: NTRU Prime Re-Encryption Round-Trip Check."""
+"""C724 [MODEL]: NTRU Prime Re-Encryption Round-Trip Check."""
+
+KIND = "model"
 
 import hmac
 

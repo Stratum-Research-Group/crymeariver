@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""C743: Rowhammer Bit-Flip Fault on Key Schedule (CRC/MAC Integrity)."""
+"""C743 [MODEL]: Rowhammer Bit-Flip Fault on Key Schedule (CRC/MAC Integrity)."""
+
+KIND = "model"
 
 import hashlib
 

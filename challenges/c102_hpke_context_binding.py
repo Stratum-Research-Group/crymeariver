@@ -9,6 +9,8 @@ Demonstrates RFC 9180-style HPKE context binding:
 - Control: Binding `info` in HKDF-Expand and `aad` in AES-256-GCM rejects
   `10/10` cross-context replays while accepting `10/10` matching-context decrypts.
 """
+
+KIND = "attack"
 from cryptography.hazmat.primitives import hashes
 from cryptography.hazmat.primitives.asymmetric import x25519
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM

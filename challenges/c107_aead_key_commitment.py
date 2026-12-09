@@ -9,6 +9,8 @@ single key:
 - `20/20` valid decryptions with matching key & commitment succeed.
 - `0/20` cross-key decryption attempts pass the commitment check.
 """
+
+KIND = "attack"
 import hashlib
 import hmac
 import os

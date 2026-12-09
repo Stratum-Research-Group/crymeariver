@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""C738: DKG Proof-of-Possession (PoP) Rogue-Key Guard."""
+"""C738 [MODEL]: DKG Proof-of-Possession (PoP) Rogue-Key Guard."""
+
+KIND = "model"
 
 import hashlib
 

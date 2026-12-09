@@ -6,6 +6,8 @@ A Verifiable Random Function (VRF) must map each (sk, alpha) to a unique
 verifiable output beta; allowing randomized/malleable VRF proofs lets a
 proposer grind multiple outputs for the same slot.
 """
+
+KIND = "model"
 import hashlib
 
 
@@ -21,7 +23,8 @@ def main():
     b1 = ecvrf_eval(sk, b"slot-1000", q, p)
     b2 = ecvrf_eval(sk, b"slot-1000", q, p)
     b3 = ecvrf_eval(sk, b"slot-1001", q, p)
-    assert b1 == b2 and b1 != b3
+    assert b1 == b2
+    assert b1 != b3
     print("c686_vrf_ecvrf_uniqueness_determinism_check: ECVRF deterministic uniqueness verified across identical & distinct inputs PASS")
     return {"challenge": "C686", "status": "PASS"}
 

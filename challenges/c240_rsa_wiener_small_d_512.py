@@ -7,6 +7,8 @@ Recovers 512-bit RSA private exponents `d < (1/3) * N^(1/4)` directly from
 - Attack: `20/20` small-d 512-bit RSA keys recovered 100%.
 - Control: `0/20` standard `e = 65537` 512-bit RSA keys recovered.
 """
+
+KIND = "attack"
 import math
 import random
 from sympy import nextprime

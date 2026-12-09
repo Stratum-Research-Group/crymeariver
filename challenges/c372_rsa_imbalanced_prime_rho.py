@@ -9,6 +9,8 @@ Demonstrates why RSA primes MUST be balanced (`|bitlen(p) - bitlen(q)| <= 1`):
 - Control: Balanced 32-bit x 32-bit primes resist the 2,000-step Pollard-rho
   budget (`0/10` factored).
 """
+
+KIND = "model"
 import math
 import sys
 from pathlib import Path
@@ -56,7 +58,8 @@ def main():
         if pollard_rho_bounded(p_bal * q_bal, max_steps=1500) is not None:
             factored_balanced += 1
 
-    assert factored_imbalanced == trials and factored_balanced == 0
+    assert factored_imbalanced == trials
+    assert factored_balanced == 0
     print(f"c372_rsa_imbalanced_prime_rho: factored_imbalanced={factored_imbalanced}/{trials}, balanced_ctrl={factored_balanced}/{trials}")
 
 

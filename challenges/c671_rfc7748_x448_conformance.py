@@ -4,6 +4,8 @@ C671: RFC 7748 X448 Key Exchange Conformance & Low-Order Rejection
 ==================================================================
 Verifies OpenSSL X448 Diffie-Hellman agreement and rejection of all-zero low-order public key.
 """
+
+KIND = "model"
 from cryptography.hazmat.primitives.asymmetric import x448
 
 

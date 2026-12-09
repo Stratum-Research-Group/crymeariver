@@ -8,6 +8,8 @@ registers rogue key X_2 = g^d * X_1^{-1}. Then X_agg = X_1 * X_2 = g^d, letting
 the attacker forge group signatures alone without X_1's cooperation!
 Fix: MuSig2 KeyAgg weighting X_agg = X_1^{a_1} * X_2^{a_2} with a_i = H(L || X_i).
 """
+
+KIND = "model"
 import hashlib
 
 

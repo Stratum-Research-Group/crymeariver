@@ -4,6 +4,8 @@ C564: Cairo / StarkNet Pedersen Hash Shift-Point Non-Zero Binding
 =================================================================
 Omitting the initial shift point `P_0` in elliptic-curve Pedersen hashing allows `H(0, 0) = O` trivial collisions; fix: always add `P_0`.
 """
+
+KIND = "model"
 import sys
 from pathlib import Path
 
@@ -17,7 +19,8 @@ def main():
     P = 2 * Q + 1
     G = 4
     P0 = pow(G, 99991, P)
-    assert (P0 * pow(G, 0, P)) % P == P0 and P0 != 1
+    assert (P0 * pow(G, 0, P)) % P == P0
+    assert P0 != 1
     print("c564_starknet_cairo_pedersen_shift_point: Cairo / StarkNet Pedersen Hash Shift-Point Non-Zero Binding verified PASS")
     return {"challenge": "C564", "status": "PASS"}
 

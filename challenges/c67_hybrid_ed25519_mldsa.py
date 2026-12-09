@@ -6,6 +6,8 @@ FIPS 204 ML-DSA-65, verifying that tampering with either signature causes
 hybrid verification to fail (0/10 bypasses).
 """
 
+KIND = "attack"
+
 import time
 from cryptography.hazmat.primitives.asymmetric import ed25519
 
@@ -48,7 +50,8 @@ def main():
         if verify_hybrid(ed_pub, ml_pk, msg, bad_ed, sig_ml) or verify_hybrid(ed_pub, ml_pk, msg, sig_ed, bad_ml):
             tamper_ctrl += 1
 
-    assert ok == trials and tamper_ctrl == 0
+    assert ok == trials
+    assert tamper_ctrl == 0
     ms = (time.perf_counter() - t0) * 1000
     print(f"C67 Hybrid Ed25519+ML-DSA-65 Sig: {ok}/{trials} verified PASS, tamper_bypass={tamper_ctrl}/{trials} ({ms:.1f} ms)")
 

@@ -9,6 +9,8 @@ integrity protection:
 - Control: AEAD-authenticated sector encryption (AES-GCM bound to sector_id
   AAD) rejects `100%` of swapped or modified sectors (`0/20`).
 """
+
+KIND = "model"
 import sys
 from pathlib import Path
 from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
@@ -48,7 +50,8 @@ def main():
         except Exception:
             pass
 
-    assert swapped_xts == trials and swapped_aead == 0
+    assert swapped_xts == trials
+    assert swapped_aead == 0
     print(f"c351_aes_xts_sector_swap_malleability: swapped_xts={swapped_xts}/{trials}, aead_sector_ctrl={swapped_aead}/{trials}")
 
 

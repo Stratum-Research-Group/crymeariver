@@ -5,6 +5,8 @@ Demonstrates distinguishing bit=1 vs bit=0 in variable-time square-and-multiply
 via perf_counter_ns, contrasted with constant-time Montgomery ladder.
 """
 
+KIND = "attack"
+
 import random
 import time
 

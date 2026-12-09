@@ -9,6 +9,8 @@ End-to-end 4-stage ZK-bridge drain chain:
   4. EIP-712 missing `chainId` (C560) replays withdrawal across L2 chains.
 Mitigation: proves fixing ANY single stage breaks the end-to-end chain.
 """
+
+KIND = "model"
 import hashlib
 
 

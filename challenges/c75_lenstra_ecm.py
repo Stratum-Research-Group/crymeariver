@@ -6,6 +6,8 @@ affine elliptic-curve scalar multiplication (catching non-invertible denominator
 via gcd), paired with a prime-modulus negative control.
 """
 
+KIND = "attack"
+
 import math
 import random
 import time
@@ -89,7 +91,8 @@ def main():
         if ecm_factor(p_only, B=100, curves=5, rng=rng) is not None:
             prime_ctrl += 1
 
-    assert ok >= 4 and prime_ctrl == 0, f"C75 failed: ok={ok}/{trials}, ctrl={prime_ctrl}/{trials}"
+    assert ok >= 4, f"C75 failed: ok={ok}/{trials}, ctrl={prime_ctrl}/{trials}"
+    assert prime_ctrl == 0, f"C75 failed: ok={ok}/{trials}, ctrl={prime_ctrl}/{trials}"
     ms = (time.perf_counter() - t0) * 1000
     print(f"C75 Lenstra ECM (20-bit factor in 120-bit N): {ok}/{trials} factored, prime_ctrl={prime_ctrl}/{trials} ({ms:.1f} ms)")
 

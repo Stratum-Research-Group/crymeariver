@@ -4,6 +4,8 @@ C561: ERC-2612 `permit()` Missing Nonce Increment Replay
 ========================================================
 Forgetting `nonces[owner]++` lets a spender replay a single off-chain permit infinitely; fix: increment nonce atomically.
 """
+
+KIND = "model"
 import sys
 from pathlib import Path
 
@@ -19,7 +21,8 @@ def main():
         if n in used: return False
         used.add(n)
         return True
-    assert permit(nonce) and not permit(nonce)
+    assert permit(nonce)
+    assert not permit(nonce)
     print("c561_erc2612_permit_missing_nonce_replay: ERC-2612 `permit()` Missing Nonce Increment Replay verified PASS")
     return {"challenge": "C561", "status": "PASS"}
 

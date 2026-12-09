@@ -12,6 +12,8 @@ prefix-truncation attack on SSH transport without strict KEX:
 - Control: Strict KEX (`kex-strict`) forbids pre-`NEWKEYS` ignore packets and
   resets sequence numbers to 0 at `NEWKEYS`, aborting on any injection (`0/20`).
 """
+
+KIND = "model"
 import sys
 from pathlib import Path
 
@@ -63,7 +65,8 @@ def main():
         if ok_str and stripped_str:
             truncated_strict += 1
 
-    assert truncated_legacy == trials and truncated_strict == 0
+    assert truncated_legacy == trials
+    assert truncated_strict == 0
     print(f"c280_ssh_terrapin_cve_2023_48795: truncated={truncated_legacy}/{trials}, strict_kex_ctrl={truncated_strict}/{trials}")
 
 

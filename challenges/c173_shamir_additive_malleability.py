@@ -8,6 +8,8 @@ secret from `S` to `(S + delta) mod p` without knowing `S` (`20/20` shifted):
 - Control: Feldman VSS commitments `C_k = g^{a_k} mod P` detect modified shares
   (`0/20` accepted).
 """
+
+KIND = "attack"
 import secrets
 
 # RFC 3526 768-bit safe prime (P_VSS = 2*Q_VSS + 1, both prime)

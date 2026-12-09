@@ -4,6 +4,8 @@ C559: Ethereum `ecrecover` Returning `0x0` Address Bypass
 =========================================================
 When `ecrecover` fails on an invalid signature it returns `address(0)`; comparing against an uninitialized `owner == address(0)` grants admin! Fix: `require(signer != address(0))`.
 """
+
+KIND = "model"
 import sys
 from pathlib import Path
 

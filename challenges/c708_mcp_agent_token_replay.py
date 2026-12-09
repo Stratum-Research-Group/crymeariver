@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""C708: AI Agent / MCP Tool-Call Token & Attestation Replay."""
+"""C708 [MODEL]: AI Agent / MCP Tool-Call Token & Attestation Replay."""
+
+KIND = "model"
 
 
 def verify_tool_token(token: dict, expected_aud: str, seen_jtis: set[str]) -> bool:

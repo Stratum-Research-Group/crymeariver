@@ -7,6 +7,8 @@ Verifies RFC 5869 HKDF-SHA512:
 - Max output ceiling `255 * 64 = 16,320` bytes succeeds (`1/1`).
 - Requesting `16,321` bytes is cleanly rejected with `ValueError` (`1/1`).
 """
+
+KIND = "attack"
 import os
 from cryptography.hazmat.primitives import hashes
 from cryptography.hazmat.primitives.kdf.hkdf import HKDF

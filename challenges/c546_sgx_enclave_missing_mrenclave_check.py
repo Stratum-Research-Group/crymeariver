@@ -7,6 +7,8 @@ unvalidated claim (`MRENCLAVE=attacker_enclave_hash`) when only the outer crypto
 signature is checked, vs. strict policy + signature verification accepting
 only `MRENCLAVE=expected_prod_hash`.
 """
+
+KIND = "model"
 import hashlib
 import hmac
 import sys

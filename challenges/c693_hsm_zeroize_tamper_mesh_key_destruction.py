@@ -6,6 +6,8 @@ On physical tamper-mesh trigger, FIPS 140-3 Level 3/4 HSMs must immediately
 overwrite all Critical Security Parameters (CSPs) using anti-DSE zeroization
 (`c_ct_secure_zeroize`).
 """
+
+KIND = "model"
 import sys
 from pathlib import Path
 

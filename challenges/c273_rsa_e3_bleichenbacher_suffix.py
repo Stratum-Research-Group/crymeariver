@@ -10,6 +10,8 @@ when a verifier fails to check that the ASN.1 DigestInfo is right-aligned:
   accepted by a sloppy prefix parser).
 - Control: Strict right-aligned PKCS#1 v1.5 verifier rejects `100%` (`0/10`).
 """
+
+KIND = "attack"
 import hashlib
 import sys
 from pathlib import Path
@@ -65,7 +67,8 @@ def main():
         if verify_strict(s_forged, msg, k_bytes):
             forged_strict += 1
 
-    assert forged_sloppy == trials and forged_strict == 0
+    assert forged_sloppy == trials
+    assert forged_strict == 0
     print(f"c273_rsa_e3_bleichenbacher_suffix: forged_sloppy={forged_sloppy}/{trials}, strict_parser_ctrl={forged_strict}/{trials}")
 
 

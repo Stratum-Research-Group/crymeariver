@@ -8,6 +8,8 @@ so the decrypted structured payload authenticates as a forged transfer:
 - Attack: `20/20` AES-ECB ciphertexts reordered to invert sender/receiver.
 - Control: `0/20` AES-GCM ciphertexts accept reordered blocks (InvalidTag).
 """
+
+KIND = "attack"
 import os
 from cryptography.exceptions import InvalidTag
 from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes

@@ -8,6 +8,8 @@ directly, textbook RSA's multiplicative homomorphism lets an attacker submit
 - Attack: `20/20` secret plaintexts recovered via multiplicative CCA blinding.
 - Control: `0/20` RSA-OAEP ciphertexts survive blinding (ValueError rejected).
 """
+
+KIND = "attack"
 import os
 from cryptography.hazmat.primitives import hashes
 from cryptography.hazmat.primitives.asymmetric import padding, rsa

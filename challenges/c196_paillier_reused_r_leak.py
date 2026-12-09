@@ -9,6 +9,8 @@ eavesdropper without the private key to recover (m1 - m2) mod n directly:
 - Attack: `20/20` exact plaintext differences recovered without the private key.
 - Control: `0/20` recovered when fresh random r1 != r2 are used per encryption.
 """
+
+KIND = "attack"
 import math
 import random
 from sympy import nextprime

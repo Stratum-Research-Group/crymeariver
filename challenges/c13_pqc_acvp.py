@@ -5,6 +5,8 @@ Computes ML-KEM and ML-DSA keyGen from ACVP seeds (d, z and xi) via kyber-py & d
 and compares ek/dk and pk/sk byte-for-byte against NIST ACVP expectedResults.
 """
 
+KIND = "model"
+
 import json
 import shutil
 import subprocess

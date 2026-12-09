@@ -6,6 +6,8 @@ HPKE `Context.Export(exporter_context, L)` derives application keys from the
 exporter_secret. Omitting distinct `exporter_context` strings causes silent
 cross-protocol key reuse across independent sub-protocols.
 """
+
+KIND = "model"
 import hashlib
 import hmac
 

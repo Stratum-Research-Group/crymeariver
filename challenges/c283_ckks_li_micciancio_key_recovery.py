@@ -11,6 +11,8 @@ approximate homomorphic encryption:
 - Control: Noise flooding (adding fresh large smudging noise before returning
   `m'`) hides `e` and prevents exact linear recovery (`0/10`).
 """
+
+KIND = "model"
 import sys
 from pathlib import Path
 
@@ -72,7 +74,8 @@ def main():
         if solve_linear_mod(mat, rhs_flood) == s:
             recovered_flooded += 1
 
-    assert recovered_raw == trials and recovered_flooded == 0
+    assert recovered_raw == trials
+    assert recovered_flooded == 0
     print(f"c283_ckks_li_micciancio_key_recovery: recovered={recovered_raw}/{trials}, noise_flood_ctrl={recovered_flooded}/{trials}")
 
 

@@ -10,6 +10,8 @@ from the signed preimage:
 - Control: EIP-155 / domain-separated `chain_id` binding rejects `100%` of
   cross-chain replays (`0/20`).
 """
+
+KIND = "model"
 import sys
 from pathlib import Path
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
@@ -47,7 +49,8 @@ def main():
         except Exception:
             pass
 
-    assert replayed_no_chain_id == trials and replayed_eip155 == 0
+    assert replayed_no_chain_id == trials
+    assert replayed_eip155 == 0
     print(f"c305_cross_chain_replay_eip155: replayed={replayed_no_chain_id}/{trials}, eip155_ctrl={replayed_eip155}/{trials}")
 
 

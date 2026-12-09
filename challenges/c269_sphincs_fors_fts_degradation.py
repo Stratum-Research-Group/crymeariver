@@ -10,6 +10,8 @@ exponentially when the same FORS keypair signs too many messages:
 - Control: Single-use / randomized tree-address selection (`r = 1` signature
   per FORS keypair) yields `0/10` forgeries.
 """
+
+KIND = "attack"
 import hashlib
 import sys
 from pathlib import Path
@@ -59,7 +61,8 @@ def main():
         if all(fors_indices(target_ctrl, k, t)[i] in single_rev[i] for i in range(k)):
             forged_single_use += 1
 
-    assert forged_degraded == trials and forged_single_use == 0
+    assert forged_degraded == trials
+    assert forged_single_use == 0
     print(f"c269_sphincs_fors_fts_degradation: forged_degraded={forged_degraded}/{trials}, single_use_ctrl={forged_single_use}/{trials}")
 
 

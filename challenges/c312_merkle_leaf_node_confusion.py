@@ -11,6 +11,8 @@ and internal nodes with `0x01`:
 - Control: RFC 6962 domain separation (`0x00 || leaf` vs `0x01 || left || right`)
   prevents internal-node-as-leaf collisions (`0/20`).
 """
+
+KIND = "attack"
 import hashlib
 import sys
 from pathlib import Path
@@ -54,7 +56,8 @@ def main():
         if h_leaf(forged_leaf_safe) == root_safe:
             forged_rfc6962 += 1
 
-    assert forged_unprefixed == trials and forged_rfc6962 == 0
+    assert forged_unprefixed == trials
+    assert forged_rfc6962 == 0
     print(f"c312_merkle_leaf_node_confusion: forged_raw={forged_unprefixed}/{trials}, rfc6962_ctrl={forged_rfc6962}/{trials}")
 
 

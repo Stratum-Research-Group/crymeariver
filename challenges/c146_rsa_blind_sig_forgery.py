@@ -11,6 +11,8 @@ other integer `m'`. Because textbook RSA is multiplicatively homomorphic:
 - Control: RSA-PSS hashes and pads the message before exponentiation, so
   unblinding fails (`0/20` forged).
 """
+
+KIND = "attack"
 import math
 import secrets
 from cryptography.hazmat.primitives import hashes

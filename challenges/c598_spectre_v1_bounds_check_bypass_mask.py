@@ -4,6 +4,8 @@ C598: Spectre-v1 Speculative Bounds-Check Bypass vs. Constant-Time Index Masking
 ================================================================================
 Demonstrates array-index clamping via branchless `c_ct_clamp_u64` to prevent speculative out-of-bounds gadget reads.
 """
+
+KIND = "model"
 import sys
 from pathlib import Path
 
@@ -14,7 +16,8 @@ if str(ROOT) not in sys.path:
 
 def main():
     from kernels_ctypes import ct_clamp_u64
-    assert ct_clamp_u64(999999, 0, 255) == 255 and ct_clamp_u64(42, 0, 255) == 42
+    assert ct_clamp_u64(999999, 0, 255) == 255
+    assert ct_clamp_u64(42, 0, 255) == 42
     print("c598_spectre_v1_bounds_check_bypass_mask: Spectre-v1 Speculative Bounds-Check Bypass vs. Constant-Time Index Masking verified PASS")
     return {"challenge": "C598", "status": "PASS"}
 

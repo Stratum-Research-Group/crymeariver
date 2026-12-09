@@ -16,6 +16,8 @@ Fix:
   independent ciphertexts and a codebook built on one tweak fails on all
   other records.
 """
+
+KIND = "attack"
 import hashlib
 import hmac
 import sys

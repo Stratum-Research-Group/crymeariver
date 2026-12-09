@@ -13,6 +13,8 @@ Fix:
   Replace broken subset-sum / knapsack encryption with NIST-standardized
   lattice-based ML-KEM (FIPS 203).
 """
+
+KIND = "model"
 import math
 import sys
 from pathlib import Path

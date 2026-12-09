@@ -14,6 +14,8 @@ Fix:
   Strictly verify `hmac.compare_digest(extraData, expected_nonce)` AND
   `hmac.compare_digest(pcrDigest, expected_pcr)` alongside the AK signature.
 """
+
+KIND = "model"
 import hashlib
 import hmac
 import sys

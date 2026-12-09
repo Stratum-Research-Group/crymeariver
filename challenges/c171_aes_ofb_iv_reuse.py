@@ -7,6 +7,8 @@ across two messages `(P1, P2)` yields `C1 ^ C2 = P1 ^ P2`, so knowing `P1`
 recovers `P2 = C1 ^ C2 ^ P1` (`20/20` recovered):
 - Control: Unique random IV per message defeats keystream recovery (`0/20`).
 """
+
+KIND = "attack"
 import os
 from cryptography.hazmat.primitives.ciphers import Cipher, algorithms
 

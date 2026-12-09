@@ -6,6 +6,8 @@ adaptive chosen-ciphertext attack against an oracle leaking (m_dec >= B),
 paired with a uniform-error negative control.
 """
 
+KIND = "attack"
+
 import random
 import time
 import sympy
@@ -76,7 +78,8 @@ def main():
         if manger_attack(c, e, n, B, lambda _ct: False, max_queries=200) == m:
             uniform_ctrl += 1
 
-    assert ok == trials and uniform_ctrl == 0
+    assert ok == trials
+    assert uniform_ctrl == 0
     ms = (time.perf_counter() - t0) * 1000
     print(f"C62 RSA-OAEP Manger >=B Oracle (512-bit): {ok}/{trials} recovered, uniform_err_ctrl={uniform_ctrl}/{trials} ({ms:.1f} ms)")
 

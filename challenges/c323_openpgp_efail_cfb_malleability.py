@@ -10,6 +10,8 @@ injection attack against legacy OpenPGP without MDC/AEAD integrity:
 - Control: OpenPGP SEIPD v2 / AES-GCM AEAD rejects `100%` of modified
   ciphertexts (`0/20`).
 """
+
+KIND = "attack"
 import sys
 from pathlib import Path
 from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
@@ -51,7 +53,8 @@ def main():
         except Exception:
             pass
 
-    assert forged_cfb == trials and forged_aead == 0
+    assert forged_cfb == trials
+    assert forged_aead == 0
     print(f"c323_openpgp_efail_cfb_malleability: forged_cfb={forged_cfb}/{trials}, aead_ctrl={forged_aead}/{trials}")
 
 

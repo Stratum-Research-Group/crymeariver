@@ -5,6 +5,8 @@ Demonstrates forging 'role=admn' from 'role=user' by flipping IV bytes in
 unauthenticated AES-CBC, paired with an AES-GCM authenticated negative control.
 """
 
+KIND = "attack"
+
 import os
 import time
 from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
@@ -41,7 +43,8 @@ def main():
         except Exception:
             pass
 
-    assert ok == trials and gcm_ctrl == 0
+    assert ok == trials
+    assert gcm_ctrl == 0
     ms = (time.perf_counter() - t0) * 1000
     print(f"C35 AES-CBC Bit-Flipping: {ok}/{trials} forged, aesgcm_ctrl={gcm_ctrl}/{trials} ({ms:.1f} ms)")
 

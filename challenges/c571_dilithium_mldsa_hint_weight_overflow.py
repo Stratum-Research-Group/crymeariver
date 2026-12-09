@@ -7,6 +7,8 @@ unvalidated claim (`HINT_W=95>80`) when only the outer cryptographic
 signature is checked, vs. strict policy + signature verification accepting
 only `HINT_W=42<=80`.
 """
+
+KIND = "model"
 import hashlib
 import hmac
 import sys

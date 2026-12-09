@@ -10,6 +10,8 @@ End-to-end 4-stage wireless/payment protocol chain:
 Mitigation: proves fixing ANY single stage breaks the end-to-end chain.
 """
 
+KIND = "model"
+
 
 def run_chain(fix_stage: int = 0) -> bool:
     # Stage 1 (C548): EMV PIN-verify response spoofed without ARQC/MAC

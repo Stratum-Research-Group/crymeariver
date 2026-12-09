@@ -11,6 +11,8 @@ sampling):
 - Control: Unbiased zero-mean constant-time Gaussian sampler with large variance
   and no secret-correlated leakage (`z_i` independent of `s`) yields `0/10`.
 """
+
+KIND = "model"
 import sys
 from pathlib import Path
 
@@ -52,7 +54,8 @@ def main():
         if s_ctrl == s:
             unbiased_ctrl += 1
 
-    assert recovered == trials and unbiased_ctrl == 0
+    assert recovered == trials
+    assert unbiased_ctrl == 0
     print(f"c292_falcon_gaussian_skew_recovery: recovered={recovered}/{trials}, unbiased_sim_ctrl={unbiased_ctrl}/{trials}")
 
 

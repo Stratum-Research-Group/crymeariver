@@ -11,6 +11,8 @@ In SRP-6a, the server computes `S = (A * v^u)^b mod N` and derives
 - Control: RFC 5054 validation (`A % N != 0`) rejects `20/20` malicious logins
   (`0/20` bypassed).
 """
+
+KIND = "attack"
 import hashlib
 import hmac
 import os

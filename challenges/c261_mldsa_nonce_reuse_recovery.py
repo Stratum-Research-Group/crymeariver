@@ -9,6 +9,8 @@ catastrophically leak the secret key `s_1` if the masking vector `y` is reused:
   `s_1 = (z_1 - z_2) * (c_1 - c_2)^{-1} (mod q)` (`10/10` secret vectors recovered).
 - Control: Fresh independent masking vectors `y_1 != y_2` yield `0/10` recoveries.
 """
+
+KIND = "model"
 import sys
 from pathlib import Path
 
@@ -50,7 +52,8 @@ def main():
         if s1_ctrl == s1:
             fresh_ctrl += 1
 
-    assert recovered == trials and fresh_ctrl == 0
+    assert recovered == trials
+    assert fresh_ctrl == 0
     print(f"c261_mldsa_nonce_reuse_recovery: recovered={recovered}/{trials}, fresh_mask_ctrl={fresh_ctrl}/{trials}")
 
 

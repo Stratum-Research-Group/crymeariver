@@ -6,6 +6,8 @@ Demonstrates AES-GMAC using AES-256-GCM with empty plaintext (`b""`):
 - `20/20` valid GMAC tags authenticate cleanly.
 - `0/20` 1-bit AAD tamper attempts pass verification.
 """
+
+KIND = "attack"
 import os
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 

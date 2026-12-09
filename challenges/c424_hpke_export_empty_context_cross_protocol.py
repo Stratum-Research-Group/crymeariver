@@ -13,6 +13,8 @@ Fix:
   Require non-empty, globally unique, domain-separated `exporter_context`
   labels for every `HPKE.Export()` call.
 """
+
+KIND = "model"
 import hashlib
 import hmac
 import sys

@@ -5,6 +5,8 @@ Demonstrates forging an admin JWT via (1) alg:none and (2) signing HS256 using
 the server's public RSA PEM key, paired with a strict RS256 allowlist control.
 """
 
+KIND = "model"
+
 import base64
 import hashlib
 import hmac

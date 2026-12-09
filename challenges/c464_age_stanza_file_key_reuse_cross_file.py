@@ -14,6 +14,8 @@ Fix:
   Generate a fresh CSPRNG `file_key` and `stream_nonce` for every single
   encrypted file so chunk-0 keystreams are independent across files.
 """
+
+KIND = "model"
 import hashlib
 import sys
 from pathlib import Path

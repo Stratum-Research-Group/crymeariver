@@ -11,6 +11,8 @@ Demonstrates the classic Mantin-Shamir (2001) RC4 keystream bias:
 - Control: ChaCha20 with `20,000` independent random keys exhibits no such
   bias (`0/5` expected; verified `< 2/5` / uniform).
 """
+
+KIND = "model"
 import os
 import sys
 from collections import Counter

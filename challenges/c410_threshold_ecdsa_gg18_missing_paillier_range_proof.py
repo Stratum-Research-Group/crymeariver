@@ -17,6 +17,8 @@ Fix:
   performing the homomorphic MtA multiplication; reject any out-of-range
   ciphertext.
 """
+
+KIND = "model"
 import sys
 from pathlib import Path
 

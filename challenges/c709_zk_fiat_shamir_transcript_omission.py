@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""C709: ZK Fiat-Shamir Transcript Omission (Missing Public Input)."""
+"""C709 [MODEL]: ZK Fiat-Shamir Transcript Omission (Missing Public Input)."""
+
+KIND = "model"
 
 import hashlib
 

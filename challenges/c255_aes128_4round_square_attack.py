@@ -13,6 +13,8 @@ Demonstrates the Daemen-Knudsen-Rijmen Square (integral) attack on 4-round AES:
 - Control: Full 10-round AES-128 destroys the 3-round integral property
   (`0/5` keys recovered).
 """
+
+KIND = "attack"
 import sys
 from pathlib import Path
 from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
@@ -128,7 +130,8 @@ def main():
         if k_ctrl is not None:
             recovered_10r_ctrl += 1
 
-    assert recovered_4r == trials and recovered_10r_ctrl == 0
+    assert recovered_4r == trials
+    assert recovered_10r_ctrl == 0
     print(f"c255_aes128_4round_square_attack: recovered_4r={recovered_4r}/{trials}, aes128_10r_ctrl={recovered_10r_ctrl}/{trials}")
 
 

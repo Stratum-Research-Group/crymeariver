@@ -12,6 +12,8 @@ non-key-committing AEADs:
   `1` key per ciphertext, defeating binary partitioning (`0/10` recovered in
   8 queries).
 """
+
+KIND = "attack"
 import hashlib
 import hmac
 import sys
@@ -60,7 +62,8 @@ def main():
         if found_comm:
             recovered_committing += 1
 
-    assert recovered_partition == trials and recovered_committing == 0
+    assert recovered_partition == trials
+    assert recovered_committing == 0
     print(f"c306_aead_partitioning_oracle: recovered_8q={recovered_partition}/{trials}, committing_ctrl={recovered_committing}/{trials}")
 
 

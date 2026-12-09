@@ -8,6 +8,8 @@ End-to-end 3-stage hardware-to-HSM chain:
   3. PKCS#11 C_WrapKey attribute conflict (C615) extracts CKA_SENSITIVE HSM master key.
 Mitigation: proves fixing ANY single stage breaks the end-to-end chain.
 """
+
+KIND = "model"
 import hashlib
 
 

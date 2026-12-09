@@ -7,6 +7,8 @@ unvalidated claim (`WIRE_A!=WIRE_B`) when only the outer cryptographic
 signature is checked, vs. strict policy + signature verification accepting
 only `WIRE_A==WIRE_B`.
 """
+
+KIND = "model"
 import hashlib
 import hmac
 import sys

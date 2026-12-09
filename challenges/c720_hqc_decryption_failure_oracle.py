@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""C720: HQC Code-Based Decryption-Failure Oracle Guard."""
+"""C720 [MODEL]: HQC Code-Based Decryption-Failure Oracle Guard."""
+
+KIND = "model"
 
 import hmac
 

@@ -9,6 +9,8 @@ probability >= 1/2 per trial, factoring 1024-bit `N` via `gcd(x - 1, N)`:
 - Attack: `20/20` 1024-bit moduli factored from `(N, e, d)`.
 - Control: Random wrong `d` fails to factor (`0/20`).
 """
+
+KIND = "attack"
 import math
 import secrets
 from cryptography.hazmat.primitives.asymmetric import rsa

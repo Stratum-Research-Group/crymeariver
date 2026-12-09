@@ -9,6 +9,8 @@ high-degree polynomial where f_even(Y) + alpha * f_odd(Y) cancels high-degree
 terms and passes the low-degree check. Fix: derive alpha via Fiat-Shamir over
 the Merkle root of the committed evaluations.
 """
+
+KIND = "attack"
 import hashlib
 
 

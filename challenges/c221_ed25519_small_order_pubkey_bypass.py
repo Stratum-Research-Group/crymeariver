@@ -10,6 +10,8 @@ for ANY message under `A = O`:
   on a naive cofactored verifier.
 - Control: `0/20` accepted when small-order / identity public keys are rejected.
 """
+
+KIND = "model"
 import os
 
 

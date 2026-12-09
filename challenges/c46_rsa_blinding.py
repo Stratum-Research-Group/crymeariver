@@ -6,6 +6,8 @@ m = m' * r^-1 mod N: identical plaintext recovery across 50 trials with randomiz
 internal inputs (0/50 deterministic input collisions vs 50/50 unblinded).
 """
 
+KIND = "attack"
+
 import random
 import time
 from cryptography.hazmat.primitives.asymmetric import rsa
@@ -33,7 +35,8 @@ def main():
         if m_rec == m:
             ok += 1
 
-    assert ok == trials and len(blinded_inputs) == trials
+    assert ok == trials
+    assert len(blinded_inputs) == trials
     ms = (time.perf_counter() - t0) * 1000
     print(f"C46 RSA Blinding Mitigation (1024-bit): {ok}/{trials} exact unblind, unique_internal_inputs={len(blinded_inputs)}/{trials} PASS ({ms:.1f} ms)")
 

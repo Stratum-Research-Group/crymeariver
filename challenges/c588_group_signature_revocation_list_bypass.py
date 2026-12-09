@@ -7,6 +7,8 @@ unvalidated claim (`MEMBER=REVOKED_42`) when only the outer cryptographic
 signature is checked, vs. strict policy + signature verification accepting
 only `MEMBER=ACTIVE`.
 """
+
+KIND = "model"
 import hashlib
 import hmac
 import sys

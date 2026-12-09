@@ -14,6 +14,8 @@ Fix:
   Use authenticated ECIES / HPKE (CCA2-secure) where any ciphertext
   modification fails AEAD tag verification.
 """
+
+KIND = "model"
 import hashlib
 import hmac
 import sys

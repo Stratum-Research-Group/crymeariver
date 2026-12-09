@@ -13,6 +13,8 @@ Fix:
   Layer dm-integrity / AEAD (per-sector MAC over `sector_id || ciphertext`)
   so any block splicing fails tag verification.
 """
+
+KIND = "model"
 import hashlib
 import hmac
 import sys

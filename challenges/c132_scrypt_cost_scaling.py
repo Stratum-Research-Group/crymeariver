@@ -5,6 +5,8 @@ C132: RFC 7914 Scrypt Cost-Parameter Scaling (n=2^12 vs n=2^14)
 Verifies deterministic `hashlib.scrypt` derivation and compares latency between
 a lower cost (`n=2^12`) and a 4x higher memory-hard cost (`n=2^14`).
 """
+
+KIND = "model"
 import hashlib
 import os
 import time

@@ -7,6 +7,8 @@ rogue certificate; multi-perspective validation (RFC 8555 / Let's Encrypt MPIC)
 requiring quorum agreement across >= 3 independent ASNs rejects the hijack.
 """
 
+KIND = "model"
+
 
 def validate_single_vantage(vantages: list[bool]) -> bool:
     return vantages[0]

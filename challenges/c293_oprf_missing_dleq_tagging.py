@@ -11,6 +11,8 @@ DLEQ proof:
 - Control: Enforcing the Chaum-Pedersen DLEQ proof (`log_g(pk) == log_M(Z)`)
   rejects `100%` of mismatched-key evaluations (`0/20`).
 """
+
+KIND = "model"
 import hashlib
 import sys
 from pathlib import Path
@@ -81,7 +83,8 @@ def main():
         if verify_dleq(pk, m_pt, z_evil, a_pt, b_pt, s_fake):
             tagged_with_dleq += 1
 
-    assert tagged_no_dleq == trials and tagged_with_dleq == 0
+    assert tagged_no_dleq == trials
+    assert tagged_with_dleq == 0
     print(f"c293_oprf_missing_dleq_tagging: tagged_no_dleq={tagged_no_dleq}/{trials}, dleq_ctrl={tagged_with_dleq}/{trials}")
 
 

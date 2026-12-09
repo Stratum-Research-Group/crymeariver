@@ -6,6 +6,8 @@ Demonstrates cross-protocol key collision when HKDF `info` context is omitted
 domain-separation negative control.
 """
 
+KIND = "model"
+
 import os
 import time
 from cryptography.hazmat.primitives import hashes

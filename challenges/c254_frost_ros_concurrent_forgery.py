@@ -13,6 +13,8 @@ attack on naive concurrent threshold/blind Schnorr signing:
   commitment to its session message, preventing cross-session recombination
   (`0/10` forgeries).
 """
+
+KIND = "attack"
 import hashlib
 import sys
 from pathlib import Path
@@ -82,7 +84,8 @@ def main():
         if verify_schnorr(pk, m_star, r_star, z_star_f):
             frost_ctrl += 1
 
-    assert ros_forged == trials and frost_ctrl == 0
+    assert ros_forged == trials
+    assert frost_ctrl == 0
     print(f"c254_frost_ros_concurrent_forgery: ros_forged={ros_forged}/{trials}, frost_binding_ctrl={frost_ctrl}/{trials}")
 
 

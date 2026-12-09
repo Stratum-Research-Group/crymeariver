@@ -11,6 +11,8 @@ Oil-and-Vinegar (`v = o`) multivariate quadratic schemes:
 - Control: Unbalanced UOV (`v >= 2*o`) destroys the balanced `o x o` block
   symmetry so random/guessed oil subspaces fail the zero-form check (`0/10`).
 """
+
+KIND = "model"
 import sys
 from pathlib import Path
 
@@ -64,7 +66,8 @@ def main():
             if quad_eval(f_mat, rand_vec) == 0:
                 random_vec_ctrl += 1
 
-    assert oil_verified == trials and random_vec_ctrl == 0
+    assert oil_verified == trials
+    assert random_vec_ctrl == 0
     print(f"c288_uov_oil_subspace_linearization: oil_zero_form={oil_verified}/{trials}, non_oil_ctrl={random_vec_ctrl}/{trials}")
 
 

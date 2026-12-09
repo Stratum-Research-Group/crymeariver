@@ -10,6 +10,8 @@ different ratchet trees (e.g., silently adding a hidden eavesdropper leaf) while
 both honest members derive the same epoch key!
 Fix: derive epoch keys via HKDF(init_secret, commit_secret, GroupContext).
 """
+
+KIND = "model"
 import hashlib
 
 

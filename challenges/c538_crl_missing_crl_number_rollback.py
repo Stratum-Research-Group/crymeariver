@@ -7,6 +7,8 @@ unvalidated claim (`CRL_NUM=39|REVOKED=none`) when only the outer cryptographic
 signature is checked, vs. strict policy + signature verification accepting
 only `CRL_NUM=42|REVOKED=cert7`.
 """
+
+KIND = "model"
 import hashlib
 import hmac
 import sys

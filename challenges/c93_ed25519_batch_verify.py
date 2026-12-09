@@ -5,6 +5,8 @@ Verifies a batch of 20 valid Ed25519 signatures and confirms that corrupting
 any single signature in the batch is caught 20/20 times.
 """
 
+KIND = "model"
+
 import time
 from cryptography.hazmat.primitives.asymmetric import ed25519
 

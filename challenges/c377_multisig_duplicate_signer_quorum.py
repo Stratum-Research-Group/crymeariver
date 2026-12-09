@@ -10,6 +10,8 @@ identities before checking `count >= t`:
 - Control: Counting `len({pk for pk, sig in sigs if verify(pk, sig)}) >= 3`
   rejects `100%` of duplicated-signer submissions (`0/20`).
 """
+
+KIND = "attack"
 import sys
 from pathlib import Path
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
@@ -52,7 +54,8 @@ def main():
         if verify_multisig(msg, dup_subs, threshold=3, dedup=True):
             bypassed_dedup += 1
 
-    assert bypassed_no_dedup == trials and bypassed_dedup == 0
+    assert bypassed_no_dedup == trials
+    assert bypassed_dedup == 0
     print(f"c377_multisig_duplicate_signer_quorum: bypassed={bypassed_no_dedup}/{trials}, unique_quorum_ctrl={bypassed_dedup}/{trials}")
 
 

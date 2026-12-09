@@ -9,6 +9,8 @@ padding (`PS`) in PKCS#1 v1.5 signatures:
 - Control: Strict RFC 8017 verification (`len(PS) >= 8` and exact full-width
   right alignment) rejects `100%` of short-`PS` encodings (`0/20`).
 """
+
+KIND = "attack"
 import hashlib
 import sys
 from pathlib import Path
@@ -49,7 +51,8 @@ def main():
         if parse_pkcs1_strict(em_short_ps, digest):
             accepted_strict += 1
 
-    assert accepted_lenient == trials and accepted_strict == 0
+    assert accepted_lenient == trials
+    assert accepted_strict == 0
     print(f"c380_rsa_pkcs1_short_ps_check: accepted_lenient={accepted_lenient}/{trials}, strict_ps8_ctrl={accepted_strict}/{trials}")
 
 

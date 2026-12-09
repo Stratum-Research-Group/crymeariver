@@ -16,6 +16,8 @@ Fix:
   authentication tag mask are domain-separated so the minimal-block
   cancellation identity never holds.
 """
+
+KIND = "model"
 import hashlib
 import sys
 from pathlib import Path

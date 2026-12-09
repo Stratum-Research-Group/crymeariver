@@ -4,6 +4,8 @@ C666: RFC 8032 / Wycheproof Ed25519 Real-Library Conformance
 ============================================================
 Verifies OpenSSL Ed25519 against RFC 8032 §7.1 test vector 1 and rejects 1-bit signature mutations.
 """
+
+KIND = "model"
 from cryptography.exceptions import InvalidSignature
 from cryptography.hazmat.primitives.asymmetric import ed25519
 

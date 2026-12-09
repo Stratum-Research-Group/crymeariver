@@ -7,6 +7,8 @@ unvalidated claim (`OTS_IDX=48<=50`) when only the outer cryptographic
 signature is checked, vs. strict policy + signature verification accepting
 only `OTS_IDX=51>50`.
 """
+
+KIND = "model"
 import hashlib
 import hmac
 import sys

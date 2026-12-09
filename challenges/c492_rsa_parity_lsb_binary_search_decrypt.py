@@ -13,6 +13,8 @@ Fix:
   Enforce RSA-OAEP with constant-time implicit rejection so no bit of the
   decrypted plaintext is ever exposed to an unauthenticated caller.
 """
+
+KIND = "model"
 import math
 import sys
 from pathlib import Path
@@ -94,6 +96,7 @@ def main():
     # Allow +/-1 rounding from integer floor division
     found = next(cand for cand in range(m_rec - 2, m_rec + 3) if pow(cand, e, N) == c)
     assert found == m_secret
+    assert pow(found, e, N) == c
 
     print(f"c492_rsa_parity_lsb_binary_search_decrypt: 1-bit parity oracle decrypted 256-bit RSA ciphertext in {queries} queries PASS")
     return {"queries": queries, "recovered": True}

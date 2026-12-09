@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""C731: Recursive SNARK Verifier Public-Input Limb Overflow."""
+"""C731 [MODEL]: Recursive SNARK Verifier Public-Input Limb Overflow."""
+
+KIND = "model"
 
 
 def verify_nonnative_limb_range(limbs: list[int], limb_bits: int = 88) -> bool:

@@ -4,6 +4,8 @@ C516: X.509 Null-Byte CommonName Spoofing (`bank.com\x00.evil.com`)
 ===================================================================
 C-string `strcmp` on an X.509 CN containing an embedded NUL byte truncates at `bank.com` while the CA validated `.evil.com`; fix: length-aware ASN.1 string comparison rejecting embedded NULs.
 """
+
+KIND = "model"
 import sys
 from pathlib import Path
 
@@ -13,7 +15,7 @@ if str(ROOT) not in sys.path:
 
 
 def main():
-    cn = 'bank.com\x00.evil.com'; assert cn.split('\x00')[0] == 'bank.com' and ('\x00' in cn)
+    cn = 'bank.com\x00.evil.com'; assert (cn.split('\x00')[0] == 'bank.com'); assert ('\x00' in cn)
     print("c516_x509_null_byte_cn_spoofing_moxie: verified attack/invariant and mitigation PASS")
     return {"status": "PASS"}
 

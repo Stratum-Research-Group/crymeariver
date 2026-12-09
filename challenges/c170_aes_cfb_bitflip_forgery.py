@@ -7,6 +7,8 @@ in `C_0` flips the exact same bit in `P_0`:
 - Attack: Flips `admin=0;` to `admin=1;` in block 0 (`20/20` forged).
 - Control: AES-128-GCM rejects the flipped ciphertext (`0/20` forged).
 """
+
+KIND = "attack"
 import os
 from cryptography.hazmat.primitives.ciphers import Cipher, algorithms
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM

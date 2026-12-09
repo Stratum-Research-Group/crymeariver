@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""C705: Hybrid PQC-TLS (X25519MLKEM768) Downgrade & Key-Share Stripping."""
+"""C705 [MODEL]: Hybrid PQC-TLS (X25519MLKEM768) Downgrade & Key-Share Stripping."""
+
+KIND = "model"
 
 
 def select_key_share(client_shares: list[str], require_hybrid: bool) -> str | None:

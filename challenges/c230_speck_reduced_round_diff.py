@@ -10,6 +10,8 @@ out of bit 15), producing exact output difference `(0x8000, 0x8000)`:
 - Attack: `20/20` 1-round Speck32/64 pairs match `(0x8000, 0x8000)`.
 - Control: `0/20` full 22-round Speck32/64 pairs match the differential.
 """
+
+KIND = "model"
 import random
 
 MASK16 = 0xFFFF

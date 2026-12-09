@@ -5,6 +5,8 @@ Demonstrates computing E(m1 + m2) = E(m1) * E(m2) mod n^2 without the private
 key on textbook Paillier, paired with an HMAC-SHA256 authenticated control.
 """
 
+KIND = "attack"
+
 import hashlib
 import hmac
 import math
@@ -48,7 +50,8 @@ def main():
         if hmac.compare_digest(hmac.new(mac_key, c_sum.to_bytes(64, "big"), hashlib.sha256).digest(), tag1):
             auth_ctrl += 1
 
-    assert ok_mall == trials and auth_ctrl == 0
+    assert ok_mall == trials
+    assert auth_ctrl == 0
     ms = (time.perf_counter() - t0) * 1000
     print(f"C85 Paillier Additive Malleability: {ok_mall}/{trials} forged E(m1+m2), hmac_ctrl={auth_ctrl}/{trials} PASS ({ms:.1f} ms)")
 

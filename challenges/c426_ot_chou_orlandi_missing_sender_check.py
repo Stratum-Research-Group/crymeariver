@@ -16,6 +16,8 @@ Fix:
   Strictly validate `1 < B < P - 1`, `B != A`, and `pow(B, Q, P) == 1`
   before deriving `(k0, k1)`.
 """
+
+KIND = "model"
 import hashlib
 import sys
 from pathlib import Path

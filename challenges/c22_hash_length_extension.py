@@ -5,6 +5,8 @@ Includes a from-scratch SHA-256 compression function resumable from a 256-bit st
 plus an HMAC-SHA256 negative control (0/20).
 """
 
+KIND = "attack"
+
 import hashlib
 import hmac
 import random
@@ -81,7 +83,8 @@ def main():
         if hmac.new(key, msg + ext, hashlib.sha256).digest() == forged_htag:
             hmac_ok += 1
     ms = (time.perf_counter() - t0) * 1000
-    assert ok == trials and hmac_ok == 0
+    assert ok == trials
+    assert hmac_ok == 0
     print(f"C22 SHA-256 Length-Extension: {ok}/{trials} forged, hmac_ctrl={hmac_ok}/{trials} ({ms:.2f} ms)")
 
 

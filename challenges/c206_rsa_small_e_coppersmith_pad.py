@@ -8,6 +8,8 @@ without the private key recovers the suffix directly by testing pow(prefix + s, 
 - Attack: `20/20` 12-bit suffixes recovered from textbook RSA e=3 ciphertexts.
 - Control: `0/20` recovered when RSA-OAEP randomized padding is used.
 """
+
+KIND = "attack"
 import random
 from cryptography.hazmat.primitives import hashes
 from cryptography.hazmat.primitives.asymmetric import padding, rsa

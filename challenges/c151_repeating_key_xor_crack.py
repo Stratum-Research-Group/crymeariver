@@ -7,6 +7,8 @@ keysize estimation + English letter-frequency scoring on transposed blocks:
 - Attack: `10/10` unknown 5-byte keys recovered 100% from English ciphertext.
 - Control: ChaCha20 ciphertext yields `0/10` key recoveries.
 """
+
+KIND = "attack"
 import os
 from cryptography.hazmat.primitives.ciphers import Cipher, algorithms
 

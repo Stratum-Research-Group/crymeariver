@@ -13,6 +13,8 @@ Fix:
   Use randomized-IV AES-GCM / CTR so identical plaintext blocks map to
   statistically independent ciphertext blocks (0 structural correlation).
 """
+
+KIND = "attack"
 import hashlib
 import hmac
 import sys

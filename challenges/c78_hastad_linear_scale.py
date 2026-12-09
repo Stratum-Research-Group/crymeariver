@@ -6,6 +6,8 @@ linear multiple a_i * m mod N_i via CRT after dividing out a_i^3 mod N_i,
 paired with an RSA-OAEP negative control.
 """
 
+KIND = "attack"
+
 import random
 import time
 from cryptography.hazmat.primitives import hashes
@@ -60,7 +62,8 @@ def main():
         if r_o ** 3 == xo:
             oaep_ctrl += 1
 
-    assert ok == trials and oaep_ctrl == 0
+    assert ok == trials
+    assert oaep_ctrl == 0
     ms = (time.perf_counter() - t0) * 1000
     print(f"C78 Hastad Scaled-Message (e=3, 1024-bit): {ok}/{trials} recovered, oaep_ctrl={oaep_ctrl}/{trials} ({ms:.1f} ms)")
 

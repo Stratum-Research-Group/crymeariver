@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""C736: TFHE Programmable-Bootstrapping LUT Overflow Guard."""
+"""C736 [MODEL]: TFHE Programmable-Bootstrapping LUT Overflow Guard."""
+
+KIND = "model"
 
 
 def verify_pbs_lut_index(idx: int, lut_size: int = 16) -> bool:

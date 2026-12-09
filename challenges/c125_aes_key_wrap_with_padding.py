@@ -8,6 +8,8 @@ Verifies RFC 5649 AES-256 Key Wrap with Padding (`aes_key_wrap_with_padding` /
 - `20/20` exact wrap/unwrap round-trips.
 - `0/20` 1-bit wrapped-key tamper bypasses (`InvalidUnwrap`).
 """
+
+KIND = "model"
 import os
 from cryptography.hazmat.primitives.keywrap import (
     InvalidUnwrap,

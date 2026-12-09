@@ -10,6 +10,8 @@ subgroup order r_t, leaking `d mod r_t`:
 - Attack: `10/10` secret keys' `d mod r_t` recovered via twist point oracle.
 - Control: `0/10` leaked when the server validates `y^2 == x^3 + a*x + b mod p`.
 """
+
+KIND = "model"
 import random
 
 

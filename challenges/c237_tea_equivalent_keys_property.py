@@ -9,6 +9,8 @@ round, producing byte-for-byte identical ciphertexts for all plaintexts:
 - Attack: `20/20` TEA equivalent-key pairs produce identical ciphertexts.
 - Control: `0/20` AES-128 keys with flipped MSBs produce identical ciphertexts.
 """
+
+KIND = "attack"
 import os
 import random
 from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes

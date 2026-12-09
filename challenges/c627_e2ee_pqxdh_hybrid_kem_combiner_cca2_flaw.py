@@ -9,6 +9,8 @@ modify `ct_ecdh` to `ct_ecdh'` that decapsulates to the same `ss_ecdh`, causing
 a distinct ciphertext `(ct_ecdh', ct_mlkem)` to yield the identical session key!
 Fix: X-Wing / IETF hybrid KEM combiner `K = H(ss1 || ss2 || ct1 || ct2 || pk)`.
 """
+
+KIND = "model"
 import hashlib
 
 

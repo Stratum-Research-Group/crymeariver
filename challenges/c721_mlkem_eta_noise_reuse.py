@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""C721: ML-KEM Noise-Seed Reuse Detection."""
+"""C721 [MODEL]: ML-KEM Noise-Seed Reuse Detection."""
+
+KIND = "model"
 
 
 def derive_noise_poly(seed: bytes, nonce: int) -> tuple[bytes, int]:

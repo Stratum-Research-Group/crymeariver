@@ -10,6 +10,8 @@ Demonstrates ECB block-reordering privilege escalation:
 - Control: AES-128-GCM authenticates the entire ciphertext and rejects spliced
   blocks (`0/20` forged).
 """
+
+KIND = "attack"
 import os
 from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM

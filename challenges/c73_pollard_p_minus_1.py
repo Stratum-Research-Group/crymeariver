@@ -5,6 +5,8 @@ Demonstrates factoring a 512-bit RSA modulus where p - 1 is B-smooth (B = 10000)
 in milliseconds, paired with a random-prime negative control.
 """
 
+KIND = "attack"
+
 import math
 import random
 import time
@@ -53,7 +55,8 @@ def main():
         if pollard_p_minus_1(pr * qr, B=1000) is not None:
             random_ctrl += 1
 
-    assert ok == trials and random_ctrl == 0
+    assert ok == trials
+    assert random_ctrl == 0
     ms = (time.perf_counter() - t0) * 1000
     print(f"C73 Pollard p-1 Smooth-Prime (512-bit): {ok}/{trials} factored, random_prime_ctrl={random_ctrl}/{trials} ({ms:.1f} ms)")
 

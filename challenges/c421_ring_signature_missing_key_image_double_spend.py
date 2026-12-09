@@ -16,6 +16,8 @@ Fix:
   Enforce strict prime-order subgroup validation `pow(I, Q, P) == 1`
   before checking the spent set so torsion-shifted key images are rejected.
 """
+
+KIND = "model"
 import hashlib
 import sys
 from pathlib import Path

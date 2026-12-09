@@ -11,6 +11,8 @@ Vulnerable behavior:
 Fix:
   Disable SSLv2 completely and enforce strict per-protocol key isolation.
 """
+
+KIND = "model"
 import sys
 from pathlib import Path
 

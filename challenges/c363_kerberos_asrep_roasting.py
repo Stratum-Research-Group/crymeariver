@@ -9,6 +9,8 @@ Demonstrates offline AS-REP Roasting when `DONT_REQ_PREAUTH` is set:
 - Control: Requiring Kerberos Pre-Auth + high-entropy 256-bit AES key prevents
   unauthenticated offline cracking (`0/20`).
 """
+
+KIND = "attack"
 import hashlib
 import hmac
 import sys
@@ -46,7 +48,8 @@ def main():
         if any(hmac.compare_digest(hmac.new(derive_rc4_key(f"Pass{g:03d}"), ticket, hashlib.sha256).digest(), strong_mac) for g in range(500)):
             cracked_preauth_ctrl += 1
 
-    assert cracked_asrep == trials and cracked_preauth_ctrl == 0
+    assert cracked_asrep == trials
+    assert cracked_preauth_ctrl == 0
     print(f"c363_kerberos_asrep_roasting: cracked={cracked_asrep}/{trials}, preauth_aes256_ctrl={cracked_preauth_ctrl}/{trials}")
 
 

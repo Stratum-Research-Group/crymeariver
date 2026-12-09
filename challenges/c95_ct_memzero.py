@@ -11,6 +11,8 @@ Demonstrates why compilers optimize away plain `memset` on dead stack buffers
 - Control: `kernels_ctypes.ct_memzero(buf)` zeroes every byte in place via a
   volatile pointer, verified over 256 random buffers of sizes 1..256.
 """
+
+KIND = "model"
 import os
 import sys
 

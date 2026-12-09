@@ -14,6 +14,8 @@ Fix:
   hashing so `next_hashed_owner` reveals only opaque hashes, preventing
   trivial zone walking.
 """
+
+KIND = "model"
 import hashlib
 import sys
 from pathlib import Path

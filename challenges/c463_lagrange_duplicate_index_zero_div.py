@@ -15,6 +15,8 @@ Fix:
   Strictly validate `all(1 <= x < Q)` and `len(set(xs)) == len(xs)` before
   computing Lagrange coefficients.
 """
+
+KIND = "model"
 import sys
 from pathlib import Path
 

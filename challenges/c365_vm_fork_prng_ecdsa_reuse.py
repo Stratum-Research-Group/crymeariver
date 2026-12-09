@@ -9,6 +9,8 @@ Demonstrates why userspace PRNGs MUST re-seed on `fork()` / VM snapshot clone:
 - Control: Kernel `getrandom()` / VM-generation-ID re-seeding produces
   independent nonces `k_1 != k_2` across clones (`0/20`).
 """
+
+KIND = "model"
 import hashlib
 import random
 import sys
@@ -51,7 +53,8 @@ def main():
         if ((s1 * k_hat_re - h1) * pow(r, -1, N)) % N == d:
             recovered_reseeded += 1
 
-    assert recovered_cloned == trials and recovered_reseeded == 0
+    assert recovered_cloned == trials
+    assert recovered_reseeded == 0
     print(f"c365_vm_fork_prng_ecdsa_reuse: recovered_cloned={recovered_cloned}/{trials}, reseeded_ctrl={recovered_reseeded}/{trials}")
 
 

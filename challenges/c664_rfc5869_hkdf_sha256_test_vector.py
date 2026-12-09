@@ -5,6 +5,8 @@ C664: RFC 5869 Official Test Vector Conformance — HKDF-SHA256
 Verifies Python `cryptography` (OpenSSL) HKDF-SHA256 byte-for-byte against
 RFC 5869 Appendix A.1 (Basic test case with SHA-256).
 """
+
+KIND = "model"
 from cryptography.hazmat.primitives import hashes
 from cryptography.hazmat.primitives.kdf.hkdf import HKDF
 

@@ -9,6 +9,8 @@ an attacker controls a prefix `A` in `AES_ECB(key, A || secret)`:
 - Control: AES-128-CBC with a fresh random IV per query defeats the dictionary
   lookup (`0/10` recovered).
 """
+
+KIND = "attack"
 import os
 from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
 

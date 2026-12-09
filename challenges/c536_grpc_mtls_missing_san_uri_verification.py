@@ -7,6 +7,8 @@ unvalidated claim (`spiffe://prod.corp/ns/dev/sa/debug`) when only the outer cry
 signature is checked, vs. strict policy + signature verification accepting
 only `spiffe://prod.corp/ns/payments/sa/ledger`.
 """
+
+KIND = "model"
 import hashlib
 import hmac
 import sys

@@ -11,6 +11,8 @@ Demonstrates why Blind-RSA clients MUST sample a fresh random blinding factor
 - Control: Fresh independent blinding factors `r_1 != r_2` make `b_1 * b_2^{-1}`
   statistically independent of `m_1 * m_2^{-1}` (`0/20` linked).
 """
+
+KIND = "model"
 import math
 import sys
 from pathlib import Path
@@ -58,7 +60,8 @@ def main():
         if ratio_blind_fresh == ratio_plain:
             linked_fresh += 1
 
-    assert linked_reused == trials and linked_fresh == 0
+    assert linked_reused == trials
+    assert linked_fresh == 0
     print(f"c298_blind_rsa_factor_reuse_link: linked_reused={linked_reused}/{trials}, fresh_r_ctrl={linked_fresh}/{trials}")
 
 

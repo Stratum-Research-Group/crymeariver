@@ -4,6 +4,8 @@ C501: BGV/BFV FHE Noise-Budget Overflow Wraparound Decryption Corruption
 ========================================================================
 Noise growth exceeding q/2t silently wraps plaintext mod t; fix: track noise budget and bootstrap before threshold.
 """
+
+KIND = "model"
 import sys
 from pathlib import Path
 

@@ -9,6 +9,8 @@ Demonstrates why NIST SP 800-38D forbids short authentication tags:
 - Control: Full 128-bit AEAD tag (`2^128` space) yields `0/5` forgeries under
   the same query budget.
 """
+
+KIND = "attack"
 import hashlib
 import hmac
 import sys
@@ -40,7 +42,8 @@ def main():
         if any(hmac.compare_digest(rng.randbytes(16), full_tag) for _ in range(4096)):
             forged_128bit += 1
 
-    assert forged_12bit == trials and forged_128bit == 0
+    assert forged_12bit == trials
+    assert forged_128bit == 0
     print(f"c339_aead_tag_truncation_amp: forged_12bit={forged_12bit}/{trials}, full_128bit_ctrl={forged_128bit}/{trials}")
 
 

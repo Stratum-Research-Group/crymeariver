@@ -727,28 +727,24 @@ Generated automatically by `challenges/run_all.py` at `92db00a` (2026-12-09 11:2
 | `challenges/c699_ct_aes_ni_vs_table_timing_invariant.py` | `[OK] c699_ct_aes_ni_vs_table_timing_invariant: C++20 CT GF(2^8) mul matched FIPS-197 vectors PASS` |
 | `challenges/c700_septingentennial_milestone_gate.py` | `[OK] c700_septingentennial_milestone_gate: files=750 (py=747, sage=3), version_sync=12.0.0, results_rows=721, fails=0 PASS` |
 | `challenges/c701_mlkem_fo_implicit_rejection.py` | `[OK] Error importing AES from pycryptodome: e = ModuleNotFoundError("No module named 'Crypto'")` |
-| `challenges/c701_mlkem_fo_implicit_rejection.py` | `[OK] Error importing AES from pycryptodome: e = ModuleNotFoundError("No module named 'Crypto'")` |
-| `challenges/c701_mlkem_fo_implicit_rejection.py` | `[OK] Error importing AES from pycryptodome: e = ModuleNotFoundError("No module named 'Crypto'")` |
-| `challenges/c701_mlkem_fo_implicit_rejection.py` | `[OK] Error importing AES from pycryptodome: e = ModuleNotFoundError("No module named 'Crypto'")` |
-| `challenges/c701_mlkem_fo_implicit_rejection.py` | `[OK] Error importing AES from pycryptodome: e = ModuleNotFoundError("No module named 'Crypto'")` |
-| `challenges/c701_mlkem_fo_implicit_rejection.py` | `[OK] C701 ML-KEM-768 FO Implicit Rejection: 5/5 seeded keygen/encaps/decaps, N=2000 |t|=0.26 PASS` |
-| `challenges/c702_frost_nonce_reuse.py` | `[OK] C702 FROST 2-of-3 Nonce Reuse: 5/5 seeds share recovered + fresh-nonce negative control PASS` |
+| `challenges/c701_mlkem_fo_implicit_rejection.py` | `[OK] C701 ML-KEM-768 FO Timing (5/5 seeds, N=28): min\|t_vuln\|=8.45 (>4.5), max\|t_ct\|=2.32 (<4.5) PASS` |
+| `challenges/c702_frost_nonce_reuse.py` | `[OK] C702 FROST (RFC 9591 KAT + Schnorr verify): 5/5 shares recovered, fresh-nonce control=0/5 PASS` |
 | `challenges/c703_plonk_lookup_boundary.py` | `[OK] C703 PlonK/Halo2 Lookup Boundary: non-boolean selector rejected PASS` |
 | `challenges/c704_tee_tcb_downgrade.py` | `[OK] C704 TEE Attestation: stale TCB SVN & unbound report_data rejected PASS` |
 | `challenges/c705_hybrid_pqc_tls_downgrade.py` | `[OK] C705 Hybrid PQC-TLS Downgrade: stripped PQ key-share rejected PASS` |
 | `challenges/c706_fhe_noise_flooding.py` | `[OK] C706 FHE Noise Flooding: undersized smudging noise rejected PASS` |
-| `challenges/c707_webauthn_uv_rpid.py` | `[OK] C707 WebAuthn uv & RP-ID: missing uv & parent-domain rpIdHash rejected PASS` |
+| `challenges/c707_webauthn_uv_rpid.py` | `[OK] C707 WebAuthn (W3C 37B authenticatorData + P-256 ECDSA + UV/rpIdHash guard): PASS` |
 | `challenges/c708_mcp_agent_token_replay.py` | `[OK] C708 MCP Agent Token Replay: cross-audience & replayed jti rejected PASS` |
 | `challenges/c709_zk_fiat_shamir_transcript_omission.py` | `[OK] C709 ZK Fiat-Shamir Transcript: public-input binding enforced PASS` |
-| `challenges/c710_dilithium_rejection_sampling_timing.py` | `[OK] C710 ML-DSA ACVP+Sign/Verify: 3/3 ACVP vectors + 5/5 sign/verify PASS` |
-| `challenges/c711_oauth2_dpop_token_binding.py` | `[OK] C711 OAuth2 DPoP: htm/htu/jkt binding enforced PASS` |
-| `challenges/c712_cose_cbor_duplicate_key.py` | `[OK] C712 COSE/CBOR Duplicate Key: duplicate map keys rejected PASS` |
+| `challenges/c710_dilithium_acvp_keygen_conformance.py` | `[OK] C710 ML-DSA ACVP+Sign/Verify: 3/3 ACVP vectors + 5/5 sign/verify PASS` |
+| `challenges/c711_oauth2_dpop_token_binding.py` | `[OK] C711 OAuth2 DPoP (RFC 9449 Fig.2 ES256 + Sec.6.1 jkt): verified & replay/binding guards PASS` |
+| `challenges/c712_cose_cbor_duplicate_key.py` | `[OK] C712 COSE/CBOR (RFC 9052 C.2.1 binary vector + RFC 8949 duplicate-key rejection): PASS` |
 | `challenges/c713_aes_masked_glitch_cpa.py` | `[OK] C713 Masked AES Glitch+CPA: glitched round count & disabled mask rejected PASS` |
 | `challenges/c714_kzg_trusted_setup_tau_leak.py` | `[OK] C714 KZG SRS Consistency: corrupted powers-of-tau rejected PASS` |
-| `challenges/c715_hpke_nonce_reuse_export.py` | `[OK] C715 HPKE Sequence Guard: nonce-reuse wraparound blocked PASS` |
+| `challenges/c715_hpke_nonce_reuse_export.py` | `[OK] C715 HPKE (RFC 9180 A.1.1 5/5 AEAD vectors + sequence wraparound guard): PASS` |
 | `challenges/c716_c2pa_provenance_manifest_strip.py` | `[OK] C716 C2PA Hard-Binding: stripped manifest & tampered asset rejected PASS` |
 | `challenges/c717_slh_dsa_wots_fault.py` | `[OK] C717 SLH-DSA WOTS+ Fault: faulted chain length rejected PASS` |
-| `challenges/c718_falcon_gaussian_sampler_timing.py` | `[OK] C718 PASS: Falcon RCDT early-exit leak vs 18-step constant-time scan verified` |
+| `challenges/c718_falcon_gaussian_sampler_timing.py` | `[OK] C718 Falcon 72-bit RCDT: 2038 probes matched, early-exit 1..18 step leak vs 18-step CT scan PASS` |
 | `challenges/c719_frodokem_decryption_failure_oracle.py` | `[OK] C719 PASS: FrodoKEM FO implicit rejection verified across 8+ single-bit flips` |
 | `challenges/c720_hqc_decryption_failure_oracle.py` | `[OK] C720 HQC Decryption Failure: CT re-encryption check PASS` |
 | `challenges/c721_mlkem_eta_noise_reuse.py` | `[OK] C721 ML-KEM Noise Reuse: distinct PRF domain-separation nonces PASS` |
@@ -771,13 +767,13 @@ Generated automatically by `challenges/run_all.py` at `92db00a` (2026-12-09 11:2
 | `challenges/c738_dkg_pop_rogue_key.py` | `[OK] C738 DKG PoP: rogue-key without valid PoP rejected PASS` |
 | `challenges/c739_spectre_v1_secret_branch.py` | `[OK] C739 Spectre-v1 Guard: branchless index masking PASS` |
 | `challenges/c740_portsmash_cache_bank_conflict.py` | `[OK] C740 PortSmash/Cache-Bank: full-table CT scan PASS` |
-| `challenges/c741_ecc_em_template_attack.py` | `[OK] C741 ECC EM Template: unblinded=5/5, blinded=0/5 PASS` |
-| `challenges/c742_rsa_crt_laser_fault_verify.py` | `[OK] C742 RSA-CRT Bellcore Fault: 5/5 keys factored + verify-after-sign blocks PASS` |
+| `challenges/c741_ecc_em_template_attack.py` | `[OK] C741 ECC EM Template (16-class ML, 5 seeds x 200): unblinded=80.3%, blinded_chance=6.0% (expected ~6.2%) PASS` |
+| `challenges/c742_rsa_crt_laser_fault_verify.py` | `[OK] C742 RSA-2048 CRT Bellcore Fault (RFC 7517 KAT + 5/5 2048-bit seeds): factored=5/5, guarded=0/5 PASS` |
 | `challenges/c743_rowhammer_bitflip_key_fault.py` | `[OK] C743 Rowhammer Bit-Flip: key-schedule integrity tag rejects flip PASS` |
 | `challenges/c744_dpa_second_order_mask_leak.py` | `[OK] C744 2nd-Order DPA: 3-share Boolean masking verified PASS` |
 | `challenges/c745_mls_epoch_fork_race.py` | `[OK] C745 MLS Epoch Fork: monotonic epoch & duplicate commit rejected PASS` |
-| `challenges/c746_oidc_at_hash_omission.py` | `[OK] C746 OIDC at_hash: access-token substitution rejected PASS` |
+| `challenges/c746_oidc_at_hash_omission.py` | `[OK] C746 OIDC at_hash (OIDC Core A.1 KAT + substitution/omission rejection): PASS` |
 | `challenges/c747_sigstore_rekor_timestamp_bypass.py` | `[OK] C747 Sigstore Rekor Time: expired cert signing time rejected PASS` |
 | `challenges/c748_tuf_freeze_mix_and_match.py` | `[OK] C748 TUF Freeze/Rollback: stale & rolled-back metadata rejected PASS` |
-| `challenges/c749_saml_xsw_comment_splitting.py` | `[OK] C749 SAML Comment-Splitting: canonicalized NameID prevents spoofing PASS` |
+| `challenges/c749_saml_xsw_comment_splitting.py` | `[OK] C749 SAML CVE-2017-11427 XML Comment-Splitting (minidom firstChild vs ElementTree): PASS` |
 | `challenges/c750_mcp_a2a_capability_escalation.py` | `[OK] C750 MCP/A2A Capability Guard: cross-agent escalation blocked PASS` |

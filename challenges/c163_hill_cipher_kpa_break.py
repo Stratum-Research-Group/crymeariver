@@ -8,6 +8,8 @@ ciphertext pairs `(P, C)` allow exact key recovery `K = C * P^(-1) (mod 251)`:
 - Attack: `20/20` random 4x4 secret key matrices recovered exactly.
 - Control: AES-128-ECB is non-linear; linear matrix inversion fails (`0/20`).
 """
+
+KIND = "attack"
 import os
 import secrets
 from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes

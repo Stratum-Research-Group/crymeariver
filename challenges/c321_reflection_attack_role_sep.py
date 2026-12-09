@@ -11,6 +11,8 @@ use identical unlabelled MAC formulas `HMAC(K, nonce)`:
 - Control: Role-separated MAC labels (`"C2S|" + N` vs `"S2C|" + N`) block
   `100%` of reflection attacks (`0/20`).
 """
+
+KIND = "attack"
 import hashlib
 import hmac
 import sys
@@ -44,7 +46,8 @@ def main():
         if hmac.compare_digest(oracle_c2s, alice_expected_s2c):
             reflected_role_sep += 1
 
-    assert reflected_unlabelled == trials and reflected_role_sep == 0
+    assert reflected_unlabelled == trials
+    assert reflected_role_sep == 0
     print(f"c321_reflection_attack_role_sep: reflected={reflected_unlabelled}/{trials}, role_sep_ctrl={reflected_role_sep}/{trials}")
 
 

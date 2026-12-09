@@ -9,6 +9,8 @@ holder computes `e * R_i = s_i * (e * Q) = s_i * P`, recovering the exact next
 internal state `s_{i+1}` and predicting all future DRBG outputs!
 Fix: use NIST SP 800-90A CTR_DRBG or Hash_DRBG (with nothing-up-my-sleeve constants).
 """
+
+KIND = "model"
 import hashlib
 
 

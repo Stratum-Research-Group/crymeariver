@@ -4,6 +4,8 @@ C24: LWE / SIS Scaling Ladder with fpylll BKZ (n = 20, 30, 40; q = 3329).
 Uses Kannan primal uSVP embedding + BKZ-20, plus a large-noise negative control (0/5).
 """
 
+KIND = "attack"
+
 import random
 import time
 

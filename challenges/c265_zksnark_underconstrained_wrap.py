@@ -11,6 +11,8 @@ circuit missing bit-decomposition range checks):
 - Control: Adding 64-bit boolean bit-decomposition constraints
   (`b_i * (b_i - 1) == 0` and `sum(b_i * 2^i) == val`) blocks wrap-around (`0/20`).
 """
+
+KIND = "model"
 import sys
 from pathlib import Path
 
@@ -60,7 +62,8 @@ def main():
         if check_r1cs_constrained(bal_old, amount_evil, bal_new):
             forged_constrained += 1
 
-    assert forged_under == trials and forged_constrained == 0
+    assert forged_under == trials
+    assert forged_constrained == 0
     print(f"c265_zksnark_underconstrained_wrap: forged={forged_under}/{trials}, range_checked_ctrl={forged_constrained}/{trials}")
 
 

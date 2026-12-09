@@ -10,6 +10,8 @@ both decryption and raw signing:
 - Control: Strict key-usage separation (distinct keypairs for signing vs.
   decryption) prevents cross-mode decryption (`0/20`).
 """
+
+KIND = "model"
 import math
 import sys
 from pathlib import Path
@@ -60,7 +62,8 @@ def main():
         if (sig_sep * pow(r, -1, n)) % n == m:
             decrypted_separated += 1
 
-    assert decrypted_reused == trials and decrypted_separated == 0
+    assert decrypted_reused == trials
+    assert decrypted_separated == 0
     print(f"c333_rsa_sign_decrypt_key_reuse: decrypted_reused={decrypted_reused}/{trials}, key_sep_ctrl={decrypted_separated}/{trials}")
 
 

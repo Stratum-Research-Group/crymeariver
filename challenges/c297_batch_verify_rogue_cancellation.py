@@ -12,6 +12,8 @@ an independent random scalar `z_i`:
 - Control: Multiplying each equation by random 128-bit weights `z_1, z_2`
   rejects `100%` of cancelled forgeries (`0/20`).
 """
+
+KIND = "attack"
 import hashlib
 import sys
 from pathlib import Path

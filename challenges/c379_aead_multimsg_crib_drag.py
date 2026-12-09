@@ -9,6 +9,8 @@ AES-GCM / ChaCha20-Poly1305:
   verbatim (`20/20` recovered).
 - Control: Fresh unique nonces per message yield `0/20` recoveries.
 """
+
+KIND = "model"
 import sys
 from pathlib import Path
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM

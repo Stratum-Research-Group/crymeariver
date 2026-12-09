@@ -4,6 +4,8 @@ C668: Wycheproof RSA-OAEP SHA-256 Real-Library Conformance
 ==========================================================
 Verifies OpenSSL RSA-2048 OAEP-SHA256 round-trip encryption and ciphertext-bit-flip rejection.
 """
+
+KIND = "model"
 from cryptography.hazmat.primitives import hashes
 from cryptography.hazmat.primitives.asymmetric import padding, rsa
 

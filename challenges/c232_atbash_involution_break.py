@@ -8,6 +8,8 @@ recovery without any key:
 - Attack: `20/20` Atbash ciphertexts recovered verbatim by applying the involution.
 - Control: `0/20` ChaCha20 ciphertexts recovered by Atbash involution.
 """
+
+KIND = "attack"
 import os
 from cryptography.hazmat.primitives.ciphers import Cipher, algorithms
 

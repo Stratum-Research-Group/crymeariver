@@ -4,6 +4,8 @@ C667: Wycheproof RSA-PSS SHA-256 Real-Library Conformance
 =========================================================
 Verifies OpenSSL RSA-2048 PSS-SHA256 signing, verification, and message/signature tamper rejection.
 """
+
+KIND = "model"
 from cryptography.exceptions import InvalidSignature
 from cryptography.hazmat.primitives import hashes
 from cryptography.hazmat.primitives.asymmetric import padding, rsa
@@ -20,6 +22,7 @@ def main():
         pk.verify(sig, b"wycheproof-rsa-psS", pss, hashes.SHA256())
     except InvalidSignature:
         bad = True
+    assert len(sig) == 256
     assert bad
     print("c667_wycheproof_rsa_pss_sha256_conformance: OpenSSL RSA-2048 PSS-SHA256 verified & rejected tamper PASS")
     return {"challenge": "C667", "status": "PASS"}

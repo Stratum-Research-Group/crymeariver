@@ -15,6 +15,8 @@ Fix:
   Ed25519 / Exclusive-Ownership style) so a signature can only verify
   under the exact public key that produced it.
 """
+
+KIND = "model"
 import hashlib
 import sys
 from pathlib import Path

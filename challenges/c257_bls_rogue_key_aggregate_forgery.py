@@ -12,6 +12,8 @@ aggregation (without Proof-of-Possession):
 - Control: Requiring a valid Proof-of-Possession (Schnorr PoP proving knowledge
   of `log_g(pk)`) rejects the rogue key (`0/20` accepted).
 """
+
+KIND = "attack"
 import hashlib
 import sys
 from pathlib import Path
@@ -67,7 +69,8 @@ def main():
         if verify_pop(pk_rogue, fake_r, fake_z):
             pop_ctrl += 1
 
-    assert rogue_forged == trials and pop_ctrl == 0
+    assert rogue_forged == trials
+    assert pop_ctrl == 0
     print(f"c257_bls_rogue_key_aggregate_forgery: forged={rogue_forged}/{trials}, pop_ctrl={pop_ctrl}/{trials}")
 
 

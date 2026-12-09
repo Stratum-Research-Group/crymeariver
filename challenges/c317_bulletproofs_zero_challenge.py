@@ -12,6 +12,8 @@ MUST reject challenge `x = 0`:
 - Control: Enforcing `x != 0` with full 256-bit Fiat-Shamir challenges
   rejects `100%` of zero-challenge forgeries (`0/20`).
 """
+
+KIND = "model"
 import sys
 from pathlib import Path
 
@@ -47,7 +49,8 @@ def main():
         if x_strict != 0:
             strict_x_ctrl += 1
 
-    assert forged_zero_x == trials and strict_x_ctrl == 0
+    assert forged_zero_x == trials
+    assert strict_x_ctrl == 0
     print(f"c317_bulletproofs_zero_challenge: forged_zero_x={forged_zero_x}/{trials}, nonzero_x_ctrl={strict_x_ctrl}/{trials}")
 
 

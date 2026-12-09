@@ -16,6 +16,8 @@ Fix:
   OPRF request so the server's view `H(pw)^r` is uniformly random and
   unlinkable across sessions and users.
 """
+
+KIND = "attack"
 import hashlib
 import sys
 from pathlib import Path

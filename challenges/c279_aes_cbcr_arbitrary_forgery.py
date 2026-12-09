@@ -12,6 +12,8 @@ the AES key):
 - Control: Authenticated encryption (AES-GCM) rejects all forged ciphertexts
   (`0/5` accepted).
 """
+
+KIND = "attack"
 import sys
 from pathlib import Path
 from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
@@ -83,7 +85,8 @@ def main():
         except Exception:
             pass
 
-    assert forged_cbcr == trials and gcm_ctrl == 0
+    assert forged_cbcr == trials
+    assert gcm_ctrl == 0
     print(f"c279_aes_cbcr_arbitrary_forgery: forged={forged_cbcr}/{trials}, aesgcm_ctrl={gcm_ctrl}/{trials}")
 
 

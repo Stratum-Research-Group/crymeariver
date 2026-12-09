@@ -11,6 +11,8 @@ attack principle:
 - Control: Ephemeral ECDHE (`TLS_ECDHE_*`) + strict key separation makes
   captured handshakes immune to static-RSA cross-protocol oracles (`0/5`).
 """
+
+KIND = "model"
 from fractions import Fraction
 import math
 import sys
@@ -67,7 +69,8 @@ def main():
         if decrypt_via_legacy_oracle(ct_tls12, e, d, n) == ephemeral_pms and ephemeral_pms != pms:
             ecdhe_ctrl += 1
 
-    assert decrypted_shared == trials and ecdhe_ctrl == 0
+    assert decrypted_shared == trials
+    assert ecdhe_ctrl == 0
     print(f"c316_drown_cross_protocol_rsa: decrypted_shared={decrypted_shared}/{trials}, ecdhe_sep_ctrl={ecdhe_ctrl}/{trials}")
 
 

@@ -10,6 +10,8 @@ Demonstrates why leaking the RSA private exponent `d` is equivalent to factoring
 - Control: Without `d` (only public `(N, e)` known), random bases yield `0/10`
   non-trivial factors.
 """
+
+KIND = "model"
 import math
 import sys
 from pathlib import Path
@@ -69,7 +71,8 @@ def main():
         if any(1 < math.gcd(rng.randrange(2, n - 1), n) < n for _ in range(40)):
             factored_public_only += 1
 
-    assert factored_with_d == trials and factored_public_only == 0
+    assert factored_with_d == trials
+    assert factored_public_only == 0
     print(f"c357_rsa_d_to_pq_miller_rabin: factored_with_d={factored_with_d}/{trials}, public_only_ctrl={factored_public_only}/{trials}")
 
 

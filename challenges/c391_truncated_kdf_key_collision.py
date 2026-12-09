@@ -8,6 +8,8 @@ Demonstrates why KDF outputs MUST NOT be truncated to narrow key sizes:
   have at least one pair of users sharing the exact same encryption key).
 - Control: Full 256-bit HKDF-derived keys yield `0/5` collisions.
 """
+
+KIND = "model"
 import hashlib
 import sys
 from pathlib import Path
@@ -34,7 +36,8 @@ def main():
         if len(keys256) < users:
             collided_256bit += 1
 
-    assert collided_16bit == trials and collided_256bit == 0
+    assert collided_16bit == trials
+    assert collided_256bit == 0
     print(f"c391_truncated_kdf_key_collision: collided_16bit={collided_16bit}/{trials}, full_256bit_ctrl={collided_256bit}/{trials}")
 
 

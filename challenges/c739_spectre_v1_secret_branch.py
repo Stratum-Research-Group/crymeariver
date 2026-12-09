@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""C739: Spectre-v1 Bounds-Check Bypass & Index Masking Guard."""
+"""C739 [MODEL]: Spectre-v1 Bounds-Check Bypass & Index Masking Guard."""
+
+KIND = "model"
 
 
 def safe_masked_lookup(arr: list[int], idx: int) -> int:

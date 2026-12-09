@@ -4,6 +4,8 @@ C560: EIP-712 Typed-Data Signature Missing `chainId` Cross-Chain Replay
 =======================================================================
 Omitting `chainId` from the EIP-712 domain separator lets a testnet/L2 signature replay on mainnet; fix: bind `chainId` + `verifyingContract`.
 """
+
+KIND = "model"
 import sys
 from pathlib import Path
 
@@ -17,6 +19,7 @@ def main():
     d_testnet = hashlib.sha256(b"EIP712|chainId=11155111|tx").digest()
     d_mainnet = hashlib.sha256(b"EIP712|chainId=1|tx").digest()
     assert d_testnet != d_mainnet
+    assert len(d_mainnet) == 32
     print("c560_eip712_missing_chainid_cross_chain_replay: EIP-712 Typed-Data Signature Missing `chainId` Cross-Chain Replay verified PASS")
     return {"challenge": "C560", "status": "PASS"}
 

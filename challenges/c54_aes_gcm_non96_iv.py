@@ -6,6 +6,8 @@ can collide with a crafted 96-bit IV (J0 = IV_96 || 0x00000001) once H is known,
 paired with a strict 96-bit-only IV enforcement negative control.
 """
 
+KIND = "model"
+
 import os
 import time
 from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes

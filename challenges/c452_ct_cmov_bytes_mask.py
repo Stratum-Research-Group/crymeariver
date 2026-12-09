@@ -6,6 +6,8 @@ Verifies the masked C++20 `c_ct_cmov_bytes(dst, src, len, cond)` kernel
 used in Fujisaki-Okamoto implicit rejection to select `K_valid` vs `K_reject`
 without secret-dependent branches, across 1,000 random 32B/64B buffers.
 """
+
+KIND = "attack"
 import sys
 from pathlib import Path
 
@@ -29,6 +31,7 @@ def main():
         expected = src if cond else dst_orig
         assert bytes(dst) == expected
 
+    assert trials >= 100
     print(f"c452_ct_cmov_bytes_mask: verified {trials}/{trials} masked C++20 CT byte-array conditional copies PASS")
     return {"trials": trials}
 

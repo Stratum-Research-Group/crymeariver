@@ -13,6 +13,8 @@ Fix:
   Disable compression on secret-bearing responses (or pad compressed
   ciphertexts to fixed block-aligned buckets) so length reveals nothing.
 """
+
+KIND = "model"
 import sys
 import zlib
 from pathlib import Path

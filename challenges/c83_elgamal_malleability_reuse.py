@@ -6,6 +6,8 @@ the private key, and (2) recovering ElGamal signing key x from two signatures
 sharing nonce k, paired with a unique-nonce negative control.
 """
 
+KIND = "model"
+
 import math
 import random
 import time
@@ -61,7 +63,9 @@ def main():
         if ks2 == ks:
             unique_ctrl += 1
 
-    assert ok_mall == trials and ok_reuse >= 18 and unique_ctrl == 0
+    assert ok_mall == trials
+    assert ok_reuse >= 18
+    assert unique_ctrl == 0
     ms = (time.perf_counter() - t0) * 1000
     print(f"C83 ElGamal Malleability & Nonce-Reuse: mall={ok_mall}/{trials}, reuse={ok_reuse}/{trials}, unique_ctrl={unique_ctrl}/{trials} PASS ({ms:.1f} ms)")
 

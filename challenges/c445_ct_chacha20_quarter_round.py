@@ -6,6 +6,8 @@ Verifies the branchless C++20 `c_ct_chacha20_qr(state[4])` kernel against
 the official RFC 8439 Section 2.1.1 test vector and 5,000 random 128-bit
 state vectors.
 """
+
+KIND = "attack"
 import sys
 from pathlib import Path
 

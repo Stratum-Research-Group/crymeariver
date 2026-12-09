@@ -6,6 +6,8 @@ of two child hashes) in a naive Merkle tree without domain separation, paired
 with an RFC 6962 (0x00 leaf / 0x01 internal) domain-separation negative control.
 """
 
+KIND = "model"
+
 import hashlib
 import time
 

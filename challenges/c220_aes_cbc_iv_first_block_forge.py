@@ -9,6 +9,8 @@ first block P_target without corrupting any subsequent block:
 - Attack: `20/20` AES-CBC ciphertexts forged to decrypt to `ROLE=SUPERADMIN!`.
 - Control: `0/20` AES-GCM ciphertexts accept nonce/IV manipulation (InvalidTag).
 """
+
+KIND = "attack"
 import os
 from cryptography.exceptions import InvalidTag
 from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes

@@ -15,6 +15,8 @@ Fix:
   Enforce a receiver-side `(IK_A, EK_A)` replay cache for initial X3DH
   messages and reject any replayed ephemeral key immediately.
 """
+
+KIND = "model"
 import hashlib
 import sys
 from pathlib import Path

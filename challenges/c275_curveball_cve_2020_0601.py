@@ -10,6 +10,8 @@ Demonstrates the NSA/Windows CryptoAPI "Curveball" vulnerability:
   key `Q_CA` (`20/20` spoofed).
 - Control: Enforcing canonical named-curve generator `G` rejects `100%` (`0/20`).
 """
+
+KIND = "model"
 import hashlib
 import sys
 from pathlib import Path

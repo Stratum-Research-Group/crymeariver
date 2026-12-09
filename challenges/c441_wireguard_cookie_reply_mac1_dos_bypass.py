@@ -15,6 +15,8 @@ Fix:
   derived from `cookie = HMAC(rotating_secret, src_ip)` before executing
   any asymmetric DH work.
 """
+
+KIND = "attack"
 import hashlib
 import hmac
 import sys

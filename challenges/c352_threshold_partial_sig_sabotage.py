@@ -10,6 +10,8 @@ partial signature `g^{s_i} == R_i * pk_i^c` before summing:
 - Control: Per-share verification immediately detects and attributes `100%`
   of bad partial signatures (`0/20` unattributed).
 """
+
+KIND = "model"
 import hashlib
 import sys
 from pathlib import Path
@@ -52,7 +54,8 @@ def main():
         if not s1_ok or s2_ok:
             sabotaged_verified += 1
 
-    assert sabotaged_unchecked == trials and sabotaged_verified == 0
+    assert sabotaged_unchecked == trials
+    assert sabotaged_verified == 0
     print(f"c352_threshold_partial_sig_sabotage: sabotaged={sabotaged_unchecked}/{trials}, per_share_verify_ctrl={sabotaged_verified}/{trials}")
 
 

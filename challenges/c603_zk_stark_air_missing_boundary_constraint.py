@@ -10,6 +10,8 @@ trace while claiming an arbitrary forged public output.
 Fix: enforce all boundary + transition constraints in the AIR verifier.
 """
 
+KIND = "model"
+
 
 def build_fib_trace(n: int, p: int) -> list[int]:
     t = [1, 1]

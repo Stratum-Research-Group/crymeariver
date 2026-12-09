@@ -15,6 +15,8 @@ Fix:
   commitments `C_k = g^{a_k} mod P` and every participant verifies
   `g^{y_i} == prod C_k^{x_i^k} mod P` before Lagrange interpolation.
 """
+
+KIND = "model"
 import sys
 from pathlib import Path
 

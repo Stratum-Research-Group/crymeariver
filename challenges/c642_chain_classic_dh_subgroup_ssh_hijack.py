@@ -8,6 +8,8 @@ End-to-end 4-stage DH/SSH chain:
   3. SSH Terrapin prefix truncation (C280) strips EXT_INFO security negotiation.
 Mitigation: proves fixing ANY single stage breaks the end-to-end chain.
 """
+
+KIND = "model"
 import math
 
 

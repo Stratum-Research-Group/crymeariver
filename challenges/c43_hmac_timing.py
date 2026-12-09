@@ -5,6 +5,8 @@ Demonstrates measurable timing separation between an early-exit byte-by-byte
 comparison (mismatch at byte 0 vs byte 31) and constant-time hmac.compare_digest.
 """
 
+KIND = "attack"
+
 import hashlib
 import hmac
 import os

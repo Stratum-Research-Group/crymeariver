@@ -8,6 +8,8 @@ same 16-bit CRC checksum as the original:
 - Attack: `20/20` tampered messages forged to match the original CRC-16.
 - Control: `0/20` forged messages collide under SHA-256.
 """
+
+KIND = "attack"
 import hashlib
 import os
 

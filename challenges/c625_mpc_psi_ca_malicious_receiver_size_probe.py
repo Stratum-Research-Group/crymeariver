@@ -10,6 +10,8 @@ X = [target] * 50 to amplify the returned cardinality by 50x if `target in Y`
 Fix: strictly deduplicate receiver inputs (or use OPRF + set-uniqueness proof).
 """
 
+KIND = "model"
+
 
 def psi_ca_vuln(receiver_list: list[str], server_set: set[str]) -> int:
     return sum(1 for x in receiver_list if x in server_set)

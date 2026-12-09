@@ -10,6 +10,8 @@ Demonstrates why Winternitz OTS requires a checksum chain:
   increasing any message digit strictly decreases the checksum, requiring a
   preimage inversion of SHA-256 (`0/20` forged).
 """
+
+KIND = "model"
 import hashlib
 import os
 

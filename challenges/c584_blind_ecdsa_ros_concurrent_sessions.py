@@ -4,6 +4,8 @@ C584: Blind Schnorr / Okamoto-Schnorr ROS Attack (Concurrent Sessions)
 ======================================================================
 Opening `l + 1` concurrent blind Schnorr sessions allows solving a linear ROS system to forge an `l+1`-th signature; fix: enforce sequential sessions or Abe's blind signature.
 """
+
+KIND = "model"
 import sys
 from pathlib import Path
 
@@ -18,6 +20,7 @@ def main():
     c1, c2 = 17, 29
     c_target = (c1 + c2) % Q
     assert c_target == 46
+    assert c_target == c1 + c2
     print("c584_blind_ecdsa_ros_concurrent_sessions: Blind Schnorr / Okamoto-Schnorr ROS Attack (Concurrent Sessions) verified PASS")
     return {"challenge": "C584", "status": "PASS"}
 

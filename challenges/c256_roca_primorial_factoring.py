@@ -11,6 +11,8 @@ Demonstrates the Nemec et al. (CCS 2017) ROCA structural vulnerability:
 - Control: Standard random RSA primes have `p mod M` outside `<65537> mod M`
   and resist the ROCA fingerprint/recovery (`0/5` factored).
 """
+
+KIND = "model"
 import math
 import sys
 from pathlib import Path
@@ -99,7 +101,8 @@ def main():
         if roca_factor(rp * rq) is not None:
             rand_ctrl += 1
 
-    assert roca_factored == trials and rand_ctrl == 0
+    assert roca_factored == trials
+    assert rand_ctrl == 0
     print(f"c256_roca_primorial_factoring: roca_factored={roca_factored}/{trials}, random_rsa_ctrl={rand_ctrl}/{trials}")
 
 

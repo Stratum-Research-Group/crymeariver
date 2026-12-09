@@ -10,6 +10,8 @@ Demonstrates the Cisco node-jose / JWT embedded-`jwk` vulnerability:
 - Control: Ignoring untrusted header `jwk` and verifying strictly against
   the server's pinned public key rejects `100%` of self-signed tokens (`0/20`).
 """
+
+KIND = "model"
 import sys
 from pathlib import Path
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
@@ -48,7 +50,8 @@ def main():
         except Exception:
             pass
 
-    assert forged_embedded_jwk == trials and forged_pinned_jwks == 0
+    assert forged_embedded_jwk == trials
+    assert forged_pinned_jwks == 0
     print(f"c354_jwt_jwk_header_injection: forged_jwk={forged_embedded_jwk}/{trials}, pinned_jwks_ctrl={forged_pinned_jwks}/{trials}")
 
 

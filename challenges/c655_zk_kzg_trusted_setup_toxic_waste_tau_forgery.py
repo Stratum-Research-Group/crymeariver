@@ -12,6 +12,8 @@ Full degree-d polynomial implementation over F_q[x] (d = 6) with SRS
 Fix: multi-party Powers-of-Tau ceremony (1-of-N honest) or transparent FRI/IPA.
 """
 
+KIND = "model"
+
 
 def poly_eval(coeffs: list[int], x: int, q: int) -> int:
     acc = 0

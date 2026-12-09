@@ -6,6 +6,8 @@ In BFT consensus (Tendermint/HotStuff), a validator signing two conflicting
 block hashes at the same (height, round) produces an unforgeable cryptographic
 equivocation proof triggering deterministic stake slashing.
 """
+
+KIND = "model"
 import hashlib
 import hmac
 

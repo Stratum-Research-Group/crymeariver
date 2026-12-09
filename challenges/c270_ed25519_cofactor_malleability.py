@@ -11,6 +11,8 @@ with cofactor `h = 8`:
 - Control: Strict un-cofactored / canonical prime-order subgroup check
   rejects torsion-shifted signatures (`0/20`).
 """
+
+KIND = "attack"
 import hashlib
 import sys
 from pathlib import Path

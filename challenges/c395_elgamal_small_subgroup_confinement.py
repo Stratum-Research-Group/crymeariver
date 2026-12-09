@@ -14,6 +14,8 @@ Fix:
   Validate `1 < peer_pub < p - 1` and `pow(peer_pub, q, p) == 1` before
   exponentiation (or use a safe-prime subgroup with cofactor clearing).
 """
+
+KIND = "model"
 import math
 import sys
 from pathlib import Path

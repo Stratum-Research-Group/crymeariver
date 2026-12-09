@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""C735: CKKS Rescaling-Precision & IND-CPA^D Guard."""
+"""C735 [MODEL]: CKKS Rescaling-Precision & IND-CPA^D Guard."""
+
+KIND = "model"
 
 
 def check_ckks_scale_bits(scale_bits: int, min_bits: int = 40, max_bits: int = 60) -> bool:

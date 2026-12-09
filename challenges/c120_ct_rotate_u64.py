@@ -7,6 +7,8 @@ in `crypto_kernels.cpp` (safe for `r=0` and `r>=64` via `(-s) & 63`):
 - `10,000` random `(x, r)` pairs match exact 64-bit Python reference rotations.
 - Edge shifts `{0, 1, 31, 32, 63, 64, 65, 128}` match on boundary values.
 """
+
+KIND = "attack"
 import os
 import secrets
 import sys

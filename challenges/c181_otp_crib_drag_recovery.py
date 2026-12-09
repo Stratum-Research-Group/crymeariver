@@ -8,6 +8,8 @@ When a one-time pad key `K` is reused across two messages `P1` and `P2`:
 ASCII, recovering the hidden target word (`20/20` recovered):
 - Control: Independent one-time pads (`K1 != K2`) yield `0/20` recoveries.
 """
+
+KIND = "model"
 import os
 
 

@@ -6,6 +6,8 @@ In MAC-then-Encrypt TLS 1.2, invalid vs valid padding changes the number
 of SHA-256 64-byte compression blocks executed, leaking plaintext bytes;
 fix: Encrypt-then-MAC (RFC 7366) / AEAD.
 """
+
+KIND = "model"
 import sys
 from pathlib import Path
 
@@ -19,7 +21,8 @@ def sha_blocks(n: int) -> int:
 
 
 def main():
-    assert sha_blocks(55) == 1 and sha_blocks(56) == 2
+    assert sha_blocks(55) == 1
+    assert sha_blocks(56) == 2
     print("c507_aes_cbc_lucky13_mac_then_encrypt_timing: verified Lucky13 55B/56B SHA-256 block-boundary leak and EtM fix PASS")
     return {"status": "PASS"}
 

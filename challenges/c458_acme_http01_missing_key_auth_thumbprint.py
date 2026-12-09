@@ -13,6 +13,8 @@ Vulnerable behavior:
 Fix:
   Strictly verify `hmac.compare_digest(served_body, token + "." + jwk_thumbprint(account_jwk))`.
 """
+
+KIND = "model"
 import base64
 import hashlib
 import hmac

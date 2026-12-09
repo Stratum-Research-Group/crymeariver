@@ -9,6 +9,8 @@ Demonstrates why random short nonces hit the birthday bound (`2^{b/2}`):
 - Control: Extended 192-bit random nonces (XChaCha20-Poly1305) / deterministic
   monotonic counter nonces yield `0/10` collisions.
 """
+
+KIND = "model"
 import sys
 from pathlib import Path
 
@@ -49,7 +51,8 @@ def main():
         if hit192:
             collided_192bit_ctrl += 1
 
-    assert collided_24bit == trials and collided_192bit_ctrl == 0
+    assert collided_24bit == trials
+    assert collided_192bit_ctrl == 0
     print(f"c296_nonce_birthday_collision_bound: collided_24bit={collided_24bit}/{trials}, xchacha_192bit_ctrl={collided_192bit_ctrl}/{trials}")
 
 

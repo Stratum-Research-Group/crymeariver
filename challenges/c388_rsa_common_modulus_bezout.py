@@ -10,6 +10,8 @@ Demonstrates why two RSA recipients MUST NEVER share the same modulus `N`:
 - Control: Distinct RSA moduli `N_1 != N_2` per recipient prevent Bezout
   common-modulus recovery (`0/20`).
 """
+
+KIND = "model"
 import math
 import sys
 from pathlib import Path

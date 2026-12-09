@@ -8,6 +8,8 @@ End-to-end 3-stage kleptographic/PQC compromise chain:
   3. Balanced OV Kipnis-Shamir invariant subspace (C606) exposes oil signing subspace.
 Mitigation: proves fixing ANY single stage breaks the end-to-end chain.
 """
+
+KIND = "model"
 import random
 
 

@@ -8,6 +8,8 @@ Demonstrates why RFC 7636 PKCE (`S256`) is mandatory for public OAuth 2.0 client
 - Control: Enforcing PKCE `S256` (`BASE64URL(SHA256(code_verifier)) == code_challenge`)
   rejects `100%` of intercepted codes without the client's secret verifier (`0/20`).
 """
+
+KIND = "attack"
 import base64
 import hashlib
 import hmac
@@ -45,7 +47,8 @@ def main():
         if hmac.compare_digest(s256_challenge(attacker_verifier), issued_codes[code]):
             stolen_with_pkce += 1
 
-    assert stolen_no_pkce == trials and stolen_with_pkce == 0
+    assert stolen_no_pkce == trials
+    assert stolen_with_pkce == 0
     print(f"c315_oauth2_pkce_code_interception: stolen_no_pkce={stolen_no_pkce}/{trials}, pkce_s256_ctrl={stolen_with_pkce}/{trials}")
 
 

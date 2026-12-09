@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""C734: Threshold EdDSA Abort-and-Bias Commitment Check."""
+"""C734 [MODEL]: Threshold EdDSA Abort-and-Bias Commitment Check."""
+
+KIND = "model"
 
 import hashlib
 

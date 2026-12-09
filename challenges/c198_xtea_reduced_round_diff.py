@@ -10,6 +10,8 @@ of v0's output difference deterministic with probability 1 on 1-round XTEA):
 - Attack: `20/20` 1-round XTEA pairs distinguished deterministically.
 - Control: `0/20` full 64-round XTEA pairs exhibit the differential invariant.
 """
+
+KIND = "model"
 import random
 
 MASK32 = 0xFFFFFFFF

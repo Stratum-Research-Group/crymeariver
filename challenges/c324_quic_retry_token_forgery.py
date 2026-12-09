@@ -10,6 +10,8 @@ bound to `(client_ip, orig_dcid, expiry)`:
 - Control: AEAD-encrypted Retry token bound to `AAD = client_ip || orig_dcid`
   rejects `100%` of spoofed-IP or forged tokens (`0/20`).
 """
+
+KIND = "attack"
 import sys
 from pathlib import Path
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
@@ -47,7 +49,8 @@ def main():
         except Exception:
             pass
 
-    assert forged_plain == trials and forged_aead == 0
+    assert forged_plain == trials
+    assert forged_aead == 0
     print(f"c324_quic_retry_token_forgery: forged_plain={forged_plain}/{trials}, aead_bound_ctrl={forged_aead}/{trials}")
 
 

@@ -13,6 +13,8 @@ Fix:
   Strictly enforce `1 <= x_i < Q` and distinct evaluation coordinates
   for all shares before distribution.
 """
+
+KIND = "model"
 import sys
 from pathlib import Path
 

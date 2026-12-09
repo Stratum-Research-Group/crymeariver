@@ -6,6 +6,8 @@ Truncating an HMAC-SHA256 tag to 1 byte (8 bits) allows an online attacker to
 forge a valid tag for any arbitrary message in at most 256 queries (expected 128).
 Fix: require full >= 128-bit (16-byte) HMAC tags compared in constant time.
 """
+
+KIND = "attack"
 import hashlib
 import hmac
 

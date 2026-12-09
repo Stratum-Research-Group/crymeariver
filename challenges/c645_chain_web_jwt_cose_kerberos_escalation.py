@@ -9,6 +9,8 @@ End-to-end 4-stage enterprise auth escalation chain:
   4. JWT `kid` path-traversal key confusion (C511) signs forged admin token.
 Mitigation: proves fixing ANY single stage breaks the end-to-end chain.
 """
+
+KIND = "model"
 import hashlib
 import hmac
 

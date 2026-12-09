@@ -7,6 +7,8 @@ unvalidated claim (`BLIND=SHARED_ZERO`) when only the outer cryptographic
 signature is checked, vs. strict policy + signature verification accepting
 only `BLIND=UNIQUE_T_U`.
 """
+
+KIND = "model"
 import hashlib
 import hmac
 import sys

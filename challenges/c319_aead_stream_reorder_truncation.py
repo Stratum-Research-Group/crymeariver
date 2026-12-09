@@ -10,6 +10,8 @@ truncation:
 - Control: STREAM / Tink-style AAD binding (`chunk_index.to_bytes(4) + is_final`)
   rejects `100%` of reordered or truncated streams (`0/20`).
 """
+
+KIND = "model"
 import sys
 from pathlib import Path
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
@@ -50,7 +52,8 @@ def main():
         except Exception:
             pass
 
-    assert reordered_naive == trials and reordered_stream == 0
+    assert reordered_naive == trials
+    assert reordered_stream == 0
     print(f"c319_aead_stream_reorder_truncation: reordered_naive={reordered_naive}/{trials}, stream_aad_ctrl={reordered_stream}/{trials}")
 
 

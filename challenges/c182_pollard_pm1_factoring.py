@@ -8,6 +8,8 @@ p has a B-smooth totient p-1 (all prime factors of p-1 <= B):
 - Control: `0/10` safe-prime moduli (p = 2r + 1 with large prime r > B) factored
   within the same bound B.
 """
+
+KIND = "attack"
 import math
 import random
 from sympy import isprime, nextprime

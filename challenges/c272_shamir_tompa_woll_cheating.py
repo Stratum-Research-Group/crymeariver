@@ -10,6 +10,8 @@ secret sharing:
 - Control: Feldman VSS public commitments `C_j = g^{a_j}` verify
   `g^{y_i} == prod C_j^{x_i^j}` and detect every tampered share (`0/20`).
 """
+
+KIND = "model"
 import sys
 from pathlib import Path
 
@@ -67,7 +69,8 @@ def main():
         if lhs == rhs:
             vss_ctrl += 1
 
-    assert silent_corrupt == trials and vss_ctrl == 0
+    assert silent_corrupt == trials
+    assert vss_ctrl == 0
     print(f"c272_shamir_tompa_woll_cheating: silent_corrupt={silent_corrupt}/{trials}, feldman_vss_ctrl={vss_ctrl}/{trials}")
 
 

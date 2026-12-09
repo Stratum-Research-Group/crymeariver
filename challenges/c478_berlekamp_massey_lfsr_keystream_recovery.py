@@ -13,6 +13,8 @@ Fix:
   Replace linear LFSR stream ciphers with nonlinear ChaCha20 / AES-CTR
   whose keystream has maximal linear complexity.
 """
+
+KIND = "model"
 import sys
 from pathlib import Path
 

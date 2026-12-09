@@ -9,6 +9,8 @@ predictably: `E(BA) == reverse(E(AB))` for 100% of rectangle pairs:
 - Attack: `20/20` random Playfair keys distinguished via reverse-digraph symmetry.
 - Control: `0/20` AES-128 ciphertexts exhibit reverse-digraph symmetry.
 """
+
+KIND = "attack"
 import os
 import random
 from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes

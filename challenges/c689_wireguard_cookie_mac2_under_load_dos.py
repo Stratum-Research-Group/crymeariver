@@ -5,6 +5,8 @@ C689: WireGuard MAC2 Cookie Reply Under-Load DoS Defense
 Under CPU DoS load, a WireGuard responder refuses expensive Noise DH handshakes
 unless the initiator attaches a valid stateless `mac2` cookie bound to its IP.
 """
+
+KIND = "model"
 import hashlib
 import hmac
 

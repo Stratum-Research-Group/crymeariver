@@ -9,6 +9,8 @@ Demonstrates differential propagation in reduced-round ChaCha20:
 - Control: Full 20-round ChaCha20 exhibits zero measurable differential bias
   (`0/5` distinguished).
 """
+
+KIND = "model"
 import math
 import sys
 from pathlib import Path
@@ -77,7 +79,8 @@ def main():
         if z_20r > 6.0:
             dist_20r_ctrl += 1
 
-    assert dist_2r == trials and dist_20r_ctrl == 0
+    assert dist_2r == trials
+    assert dist_20r_ctrl == 0
     print(f"c271_chacha20_2round_diff: distinguished_2r={dist_2r}/{trials}, full_20r_ctrl={dist_20r_ctrl}/{trials}")
 
 

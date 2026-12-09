@@ -7,6 +7,8 @@ over column permutations and matching a known plaintext crib (`TRANSFER_AUTH`):
 - Attack: `20/20` columnar transposition keys & plaintexts recovered 100%.
 - Control: `0/20` ChaCha20 ciphertexts match the crib under any permutation.
 """
+
+KIND = "attack"
 import itertools
 import os
 import random

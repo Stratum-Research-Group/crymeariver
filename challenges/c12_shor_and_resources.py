@@ -4,6 +4,8 @@ C12: Shor's Period-Finding on N = 15, 21, 35 (20 runs each)
 plus published RSA-2048 quantum resource estimate (Gidney & Ekerå, Quantum 2021).
 """
 
+KIND = "model"
+
 import cmath
 import math
 import random

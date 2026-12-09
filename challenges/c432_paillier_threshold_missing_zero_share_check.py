@@ -15,6 +15,8 @@ Fix:
   Verify each shareholder's Chaum-Pedersen DLEQ proof against their public
   verification key `vk_i = g^{s_i}` before combining partial decryptions.
 """
+
+KIND = "model"
 import hashlib
 import sys
 from pathlib import Path

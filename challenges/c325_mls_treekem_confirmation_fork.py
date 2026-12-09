@@ -11,6 +11,8 @@ the full `GroupContext`:
 - Control: Strict `confirmation_tag` verification over `GroupContext` detects
   `100%` of forked commits (`0/20`).
 """
+
+KIND = "attack"
 import hashlib
 import hmac
 import sys
@@ -46,7 +48,8 @@ def main():
         if hmac.compare_digest(tag_honest, expected_tag):
             forked_verified += 1
 
-    assert forked_unchecked == trials and forked_verified == 0
+    assert forked_unchecked == trials
+    assert forked_verified == 0
     print(f"c325_mls_treekem_confirmation_fork: forked_unchecked={forked_unchecked}/{trials}, conf_tag_ctrl={forked_verified}/{trials}")
 
 

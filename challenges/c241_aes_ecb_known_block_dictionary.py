@@ -9,6 +9,8 @@ observed token without the key:
 - Attack: `20/20` AES-ECB status tokens decoded via codebook lookup.
 - Control: `0/20` AES-GCM status tokens match the codebook (randomized nonces).
 """
+
+KIND = "attack"
 import os
 import random
 from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes

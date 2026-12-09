@@ -11,6 +11,8 @@ proofs by `hash(proof)`:
 - Control: Deduplicating by a deterministic public nullifier `H(sk || commitment)`
   rejects `100%` of malleated proof replays (`0/20`).
 """
+
+KIND = "attack"
 import hashlib
 import sys
 from pathlib import Path
@@ -52,7 +54,8 @@ def main():
         if nullifier not in seen_nullifiers:
             replayed_nullifier_ctrl += 1
 
-    assert malleated_by_hash == trials and replayed_nullifier_ctrl == 0
+    assert malleated_by_hash == trials
+    assert replayed_nullifier_ctrl == 0
     print(f"c344_groth16_proof_malleability: malleated_hash={malleated_by_hash}/{trials}, nullifier_ctrl={replayed_nullifier_ctrl}/{trials}")
 
 

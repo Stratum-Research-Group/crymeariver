@@ -9,6 +9,8 @@ distinct bit-vectors (and nullifiers/commitments) for the same field element.
 Fix: enforce a canonical `< p` comparator (`Num2Bits_strict`).
 """
 
+KIND = "model"
+
 
 def bits_to_int(bits: list[int]) -> int:
     return sum(b << i for i, b in enumerate(bits))

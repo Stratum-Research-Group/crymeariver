@@ -14,6 +14,8 @@ Fix:
   Enforce mandatory `S256` (`code_challenge_method == "S256"`), require
   `len(code_verifier) >= 43`, and verify `hmac.compare_digest(b64url(sha256(verifier)), challenge)`.
 """
+
+KIND = "model"
 import base64
 import hashlib
 import hmac

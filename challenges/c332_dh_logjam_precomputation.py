@@ -10,6 +10,8 @@ Demonstrates the Adrian et al. (CCS 2015) Logjam precomputation principle:
 - Control: Using a 256-bit X25519 / 2048-bit RFC 7919 FFDHE group makes
   shared-prime precomputation infeasible (`0/10` broken under bounded table).
 """
+
+KIND = "model"
 import math
 import sys
 from pathlib import Path
@@ -64,7 +66,8 @@ def main():
         if y_s in baby and pow(2, baby[y_s], p_strong) == y_s:
             broken_strong_ctrl += 1
 
-    assert broken_weak == trials and broken_strong_ctrl == 0
+    assert broken_weak == trials
+    assert broken_strong_ctrl == 0
     print(f"c332_dh_logjam_precomputation: broken_weak={broken_weak}/{trials}, strong_256bit_ctrl={broken_strong_ctrl}/{trials}")
 
 

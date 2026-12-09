@@ -10,6 +10,8 @@ and inverting the negacyclic Toeplitz matrix of `a` over F_q recovers the
 entire 8-coefficient secret key polynomial `s` in a single decryption query!
 Fix: add statistical noise-flooding (smudging noise >> e) before decryption.
 """
+
+KIND = "model"
 import random
 
 

@@ -15,6 +15,8 @@ Fix:
   Fiat-Shamir transcript before squeezing any challenge:
   `e = H("PLONK-FS-v1" || circuit_id || x_pub || A)`.
 """
+
+KIND = "model"
 import hashlib
 import sys
 from pathlib import Path
