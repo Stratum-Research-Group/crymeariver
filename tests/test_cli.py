@@ -17,13 +17,13 @@ def _run(*args: str) -> subprocess.CompletedProcess:
 def test_cli_list():
     r = _run("list")
     assert r.returncode == 0, r.stderr
-    assert "Total: 1012 challenges" in r.stdout
+    assert "Total: 1024 challenges" in r.stdout
 
 
 def test_cli_list_kind():
     r_atk = _run("list", "--kind", "attack")
     assert r_atk.returncode == 0, r_atk.stderr
-    assert "Total: 414 challenges" in r_atk.stdout
+    assert "Total: 426 challenges" in r_atk.stdout
     r_mdl = _run("list", "--kind", "model")
     assert r_mdl.returncode == 0, r_mdl.stderr
     assert "Total: 598 challenges" in r_mdl.stdout
@@ -74,7 +74,7 @@ def test_cli_audit_depth():
 def test_cli_export_inventory():
     r = _run("export-inventory")
     assert r.returncode == 0, r.stderr
-    assert '"total_challenges": 1012' in r.stdout
+    assert '"total_challenges": 1024' in r.stdout
 
 
 def test_registry_requires_kind():
