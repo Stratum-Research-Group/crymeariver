@@ -6,6 +6,11 @@ and enforces ath binding across 5 seeded tokens with Ed25519 DPoP proofs.
 
 from __future__ import annotations
 
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
 import base64
 import hashlib
 import hmac

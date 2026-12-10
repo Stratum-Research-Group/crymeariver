@@ -6,6 +6,11 @@ and fails at delta=0.27 (0/10, where C26 Boneh-Durfee recovers 3/3) and
 delta=0.45 (0/10 full-size d negative control).
 """
 
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
 KIND = "model"
 
 import random

@@ -7,6 +7,11 @@ blocking 2-leaf vs 1-leaf second-preimage collisions.
 
 from __future__ import annotations
 
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
 import hashlib
 
 from challenges._common import seeded_rng

@@ -7,6 +7,11 @@ to recover the LWE error vector e (and secret s) directly via CVP, with a
 large-noise negative control.
 """
 
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
 KIND = "attack"
 
 import random

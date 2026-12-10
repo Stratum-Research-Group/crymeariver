@@ -6,6 +6,11 @@ minimum work-factor parameters (n >= 16384), rejecting downgraded n = 2.
 
 from __future__ import annotations
 
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
 from cryptography.hazmat.primitives.kdf.scrypt import Scrypt
 
 from challenges._common import seeded_rng

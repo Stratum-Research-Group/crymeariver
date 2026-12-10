@@ -6,6 +6,11 @@ monotonic invocation counter in AAD, rejecting replayed older counters.
 
 from __future__ import annotations
 
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
 import hashlib
 
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM

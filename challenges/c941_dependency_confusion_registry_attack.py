@@ -7,6 +7,11 @@ scoped registry + SHA-256 lockfile pinning blocks the hijack.
 
 from __future__ import annotations
 
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
 import hashlib
 import hmac
 

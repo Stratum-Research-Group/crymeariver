@@ -7,6 +7,11 @@ high-norm secret key from a low-norm secret key via timing observations.
 
 from __future__ import annotations
 
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
 import hashlib
 import random
 

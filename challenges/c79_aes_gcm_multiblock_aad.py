@@ -6,6 +6,11 @@ non-empty AAD (b'header-v2') once GHASH key H is recovered from nonce reuse,
 paired with a unique-nonce negative control.
 """
 
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
 KIND = "attack"
 
 import os

@@ -6,6 +6,11 @@ can collide with a crafted 96-bit IV (J0 = IV_96 || 0x00000001) once H is known,
 paired with a strict 96-bit-only IV enforcement negative control.
 """
 
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
 KIND = "model"
 
 import os

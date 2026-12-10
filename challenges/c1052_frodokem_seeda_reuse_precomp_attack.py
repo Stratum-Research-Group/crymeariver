@@ -6,6 +6,11 @@ public matrices A, whereas os.urandom(16) per keypair produces independent A.
 
 from __future__ import annotations
 
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
 import hashlib
 
 from challenges._common import seeded_rng

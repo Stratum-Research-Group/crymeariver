@@ -164,6 +164,7 @@ def main(argv: list[str] | None = None) -> int:
         return 1
 
     env = os.environ.copy()
+    env["PYTHONPATH"] = str(ROOT) + os.pathsep + env.get("PYTHONPATH", "")
     if args.seed is not None:
         env["CRYMEARIVER_SEED"] = str(args.seed)
 

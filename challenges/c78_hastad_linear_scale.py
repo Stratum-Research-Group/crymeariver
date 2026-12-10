@@ -6,6 +6,11 @@ linear multiple a_i * m mod N_i via CRT after dividing out a_i^3 mod N_i,
 paired with an RSA-OAEP negative control.
 """
 
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
 KIND = "attack"
 
 import random

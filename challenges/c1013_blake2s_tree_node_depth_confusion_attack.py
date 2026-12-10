@@ -7,6 +7,11 @@ internal-node digests across 5 seeded payloads.
 
 from __future__ import annotations
 
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
 import hashlib
 import hmac
 

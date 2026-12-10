@@ -6,6 +6,11 @@ derives a 0-RTT early-data key via HKDF-SHA256, and rejects replayed tickets.
 
 from __future__ import annotations
 
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
 import hashlib
 
 from challenges._common import seeded_rng

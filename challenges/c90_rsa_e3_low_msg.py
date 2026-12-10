@@ -5,6 +5,11 @@ Demonstrates trivial m = floor(c^(1/3)) recovery when m^3 < N on unpadded
 1024-bit RSA, paired with an RSA-OAEP negative control.
 """
 
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
 KIND = "attack"
 
 import random
