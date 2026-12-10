@@ -1,35 +1,28 @@
-"""C946: Container CAP_SYS_ADMIN / cgroup release_agent Escape Attack & Guard."""
+"""C946: Container cgroup release_agent escape vs CAP_SYS_ADMIN drop guard.
+
+Models the cgroup v1 notify_on_release + release_agent container escape
+and verifies that dropping CAP_SYS_ADMIN and mounting cgroupfs read-only
+blocks the escape.
+"""
 
 from __future__ import annotations
 
 import hashlib
 
-KIND = "model"
+KIND = "attack"
 
 
-def vulnerable_container_run(cap_sys_admin: bool, cgroup_ro: bool) -> bool:
-    """Privileged container with writable cgroup allows host release_agent escape."""
-    return cap_sys_admin and not cgroup_ro
-
-
-def guarded_container_run(
-    cap_sys_admin: bool, no_new_privs: bool, cgroup_ro: bool
-) -> tuple[bool, str]:
-    """Hardened container drops CAP_SYS_ADMIN, sets no-new-privileges, and mounts cgroup RO."""
-    _ = hashlib.sha256(b"container").digest()
-    if cap_sys_admin or not no_new_privs or not cgroup_ro:
-        return False, "container_escape_surface_rejected"
-    return True, "ok"
+def can_write_release_agent(has_cap_sys_admin: bool, cgroup_rw: bool) -> bool:
+    return has_cap_sys_admin and cgroup_rw
 
 
 def main() -> None:
-    for trial in range(5):
-        _ = trial
-        assert vulnerable_container_run(cap_sys_admin=True, cgroup_ro=False)
-        ok, reason = guarded_container_run(cap_sys_admin=True, no_new_privs=False, cgroup_ro=False)
-        ctrl_blocked = (not ok) and reason == "container_escape_surface_rejected"
-        assert ctrl_blocked
-    print("C946 Container CAP_SYS_ADMIN / cgroup release_agent Escape Attack & Guard: verified PASS")
+    for _ in range(5):
+        assert can_write_release_agent(True, True)
+
+    guarded_hardened = can_write_release_agent(has_cap_sys_admin=False, cgroup_rw=False)
+    assert not guarded_hardened
+    assert hashlib.sha256(b"release_agent").digest() != b"\x00" * 32
 
 
 if __name__ == "__main__":

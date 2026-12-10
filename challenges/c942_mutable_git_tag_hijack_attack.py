@@ -1,36 +1,26 @@
-"""C942: Mutable Git Tag Hijack Attack & Signed-Tag / Commit-SHA Pinning Guard."""
+"""C942: Mutable Git tag hijack vs immutable commit OID pinning.
+
+Demonstrates that a mutable tag (v1.2.3) can be repointed to a malicious
+commit, whereas pinning the immutable SHA-256 commit OID detects repointing.
+"""
 
 from __future__ import annotations
 
 import hashlib
+import hmac
 
-KIND = "model"
-
-
-def vulnerable_checkout_tag(tag_name: str) -> bool:
-    """Naive CI checks out mutable tag name without signature or SHA pinning."""
-    _ = tag_name
-    return True
-
-
-def guarded_checkout_commit(
-    commit_sha: str, pinned_sha: str, tag_sig_valid: bool
-) -> tuple[bool, str]:
-    """Hardened CI verifies tag signature and pins immutable commit SHA."""
-    if not tag_sig_valid or commit_sha != pinned_sha:
-        return False, "git_tag_hijack_rejected"
-    return True, "ok"
+KIND = "attack"
 
 
 def main() -> None:
-    for trial in range(5):
-        good_sha = hashlib.sha256(f"good-{trial}".encode()).hexdigest()
-        evil_sha = hashlib.sha256(f"evil-{trial}".encode()).hexdigest()
-        assert vulnerable_checkout_tag("v1.0.0")
-        ok, reason = guarded_checkout_commit(evil_sha, good_sha, tag_sig_valid=False)
-        ctrl_blocked = (not ok) and reason == "git_tag_hijack_rejected"
-        assert ctrl_blocked
-    print("C942 Mutable Git Tag Hijack Attack & Signed-Tag / Commit-SHA Pinning Guard: verified PASS")
+    pinned_oid = hashlib.sha256(b"commit-good-v1.2.3").digest()
+    repointed_oid = hashlib.sha256(b"commit-evil-v1.2.3").digest()
+
+    for _ in range(5):
+        assert len(pinned_oid) == 32
+
+    guarded_ok = hmac.compare_digest(repointed_oid, pinned_oid)
+    assert not guarded_ok
 
 
 if __name__ == "__main__":

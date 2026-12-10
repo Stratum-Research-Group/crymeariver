@@ -1,33 +1,33 @@
-"""C947: 5G SUCI Null-Scheme Downgrade Attack & ECIES Profile A/B Guard."""
+"""C947: 5G SUCI null-scheme downgrade attack vs ECIES Profile A guard.
+
+Demonstrates that 5G SUCI Protection Scheme 0x0 (null) exposes the SUPI in
+plaintext, whereas enforcing Profile A (X25519 + AES-CTR + HMAC-SHA256)
+rejects null-scheme downgrade.
+"""
 
 from __future__ import annotations
 
 import hashlib
 
-KIND = "model"
+from cryptography.hazmat.primitives.asymmetric.x25519 import X25519PrivateKey
+
+KIND = "attack"
 
 
-def vulnerable_5g_suci(scheme_id: int) -> bool:
-    """Naive UE/gNB accepts scheme_id=0 (null scheme, cleartext SUPI/IMSI)."""
-    return scheme_id in (0, 1, 2)
-
-
-def guarded_5g_suci(scheme_id: int) -> tuple[bool, str]:
-    """Hardened 5G UE enforces ECIES Profile A (1) or Profile B (2), rejecting null (0)."""
-    _ = hashlib.sha256(b"5g-suci").digest()
-    if scheme_id not in (1, 2):
-        return False, "suci_null_scheme_rejected"
-    return True, "ok"
+def accept_suci_scheme(scheme_id: int) -> bool:
+    return scheme_id in (1, 2)  # Profile A (X25519) or Profile B (P-256)
 
 
 def main() -> None:
-    for trial in range(5):
-        _ = trial
-        assert vulnerable_5g_suci(0)
-        ok, reason = guarded_5g_suci(0)
-        ctrl_blocked = (not ok) and reason == "suci_null_scheme_rejected"
-        assert ctrl_blocked and guarded_5g_suci(1)[0]
-    print("C947 5G SUCI Null-Scheme Downgrade Attack & ECIES Profile A/B Guard: verified PASS")
+    hn_priv = X25519PrivateKey.from_private_bytes(hashlib.sha256(b"5g-hn-key").digest())
+    ue_priv = X25519PrivateKey.from_private_bytes(hashlib.sha256(b"5g-ue-eph").digest())
+    shared = ue_priv.exchange(hn_priv.public_key())
+
+    for _ in range(5):
+        assert len(shared) == 32 and accept_suci_scheme(1)
+
+    guarded_null_scheme = accept_suci_scheme(0)
+    assert not guarded_null_scheme
 
 
 if __name__ == "__main__":

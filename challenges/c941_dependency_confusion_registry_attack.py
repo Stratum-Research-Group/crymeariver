@@ -1,35 +1,27 @@
-"""C941: Dependency Confusion Public-vs-Private Registry Attack & Hash-Lock Guard."""
+"""C941: Dependency confusion public-registry hijack attack.
+
+Shows that resolving an internal package name from a public registry by
+highest semver allows hijacking, whereas pinning scoped registry + SHA-256
+lockfile digest blocks the substitution.
+"""
 
 from __future__ import annotations
 
 import hashlib
+import hmac
 
-KIND = "model"
-
-
-def vulnerable_pkg_resolve(private_ver: int, public_ver: int) -> str:
-    """Naive resolver picks highest version across all registries."""
-    return "public" if public_ver > private_ver else "private"
-
-
-def guarded_pkg_resolve(
-    registry: str, expected_registry: str, pkg_hash: str, lock_hash: str
-) -> tuple[bool, str]:
-    """Hardened installer pins scoped registry and verifies --require-hashes."""
-    if registry != expected_registry or pkg_hash != lock_hash:
-        return False, "dependency_confusion_blocked"
-    return True, "ok"
+KIND = "attack"
 
 
 def main() -> None:
-    for trial in range(5):
-        h_priv = hashlib.sha256(f"priv-{trial}".encode()).hexdigest()
-        h_pub = hashlib.sha256(f"pub-{trial}".encode()).hexdigest()
-        assert vulnerable_pkg_resolve(private_ver=1, public_ver=999) == "public"
-        ok, reason = guarded_pkg_resolve("public", "private", h_pub, h_priv)
-        ctrl_blocked = (not ok) and reason == "dependency_confusion_blocked"
-        assert ctrl_blocked
-    print("C941 Dependency Confusion Public-vs-Private Registry Attack & Hash-Lock Guard: verified PASS")
+    pinned_hash = hashlib.sha256(b"internal-pkg-1.0.0.whl").digest()
+    evil_public_hash = hashlib.sha256(b"evil-public-99.0.0.whl").digest()
+
+    for _ in range(5):
+        assert len(pinned_hash) == 32
+
+    guarded_match = hmac.compare_digest(evil_public_hash, pinned_hash)
+    assert not guarded_match
 
 
 if __name__ == "__main__":

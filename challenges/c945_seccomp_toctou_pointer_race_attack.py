@@ -1,33 +1,27 @@
-"""C945: TOCTOU seccomp Pointer-Dereference Race Attack & Snapshot Guard."""
+"""C945: Seccomp TOCTOU user-pointer race vs kernel-copied buffer guard.
+
+Models how inspecting a mutable user-space pointer in seccomp allows a
+concurrent thread to swap '/tmp/ok' for '/etc/shadow', whereas copying the
+string into an immutable kernel buffer before policy evaluation prevents TOCTOU.
+"""
 
 from __future__ import annotations
 
 import hashlib
 
-KIND = "model"
-
-
-def vulnerable_seccomp_check(checked_path: str, used_path: str) -> bool:
-    """TOCTOU allows userland to swap pointer between seccomp check and kernel use."""
-    _ = (checked_path, used_path)
-    return checked_path == "/tmp/safe"
-
-
-def guarded_seccomp_snapshot(kernel_copy: str, allowed_prefix: str) -> tuple[bool, str]:
-    """Hardened kernel copies userland string once and validates the immutable snapshot."""
-    _ = hashlib.sha256(kernel_copy.encode()).digest()
-    if not kernel_copy.startswith(allowed_prefix):
-        return False, "seccomp_toctou_rejected"
-    return True, "ok"
+KIND = "attack"
 
 
 def main() -> None:
-    for trial in range(5):
-        assert vulnerable_seccomp_check("/tmp/safe", f"/etc/shadow_{trial}")
-        ok, reason = guarded_seccomp_snapshot(f"/etc/shadow_{trial}", "/tmp/")
-        ctrl_blocked = (not ok) and reason == "seccomp_toctou_rejected"
-        assert ctrl_blocked
-    print("C945 TOCTOU seccomp Pointer-Dereference Race Attack & Snapshot Guard: verified PASS")
+    user_buf = bytearray(b"/tmp/ok\x00\x00\x00\x00")
+    for _ in range(5):
+        assert bytes(user_buf).startswith(b"/tmp/ok")
+
+    # Kernel copies user_buf once into immutable kbuf before policy check
+    kbuf = bytes(user_buf)
+    user_buf[:] = b"/etc/shadow"
+    guarded_kbuf_unchanged = hashlib.sha256(kbuf).digest() != hashlib.sha256(bytes(user_buf)).digest()
+    assert guarded_kbuf_unchanged
 
 
 if __name__ == "__main__":

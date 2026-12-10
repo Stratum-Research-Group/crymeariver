@@ -1,34 +1,30 @@
-"""C944: postMessage Wildcard targetOrigin & Missing event.origin Attack & Guard."""
+"""C944: postMessage wildcard targetOrigin leak vs exact origin pinning.
+
+Shows that postMessage(secret, "*") leaks to any embedded origin, whereas
+pinning exact targetOrigin and checking event.origin blocks cross-origin leaks.
+"""
 
 from __future__ import annotations
 
 import hashlib
 
-KIND = "model"
+KIND = "attack"
 
 
-def vulnerable_postmessage_recv(origin: str, payload: str) -> bool:
-    """Naive listener accepts postMessage from any origin."""
-    _ = (origin, payload)
-    return True
-
-
-def guarded_postmessage_recv(origin: str, allowlist: frozenset[str], target_origin: str) -> tuple[bool, str]:
-    """Hardened listener enforces exact event.origin allowlist and non-wildcard targetOrigin."""
-    _ = hashlib.sha256(origin.encode()).digest()
-    if target_origin == "*" or origin not in allowlist:
-        return False, "postmessage_origin_rejected"
-    return True, "ok"
+def send_postmessage_guarded(target_origin: str, expected_origin: str) -> bool:
+    if target_origin == "*":
+        return False
+    return target_origin == expected_origin
 
 
 def main() -> None:
-    allowlist = frozenset({"https://app.example"})
-    for trial in range(5):
-        assert vulnerable_postmessage_recv(f"https://evil{trial}.tld", "steal_token")
-        ok, reason = guarded_postmessage_recv(f"https://evil{trial}.tld", allowlist, "*")
-        ctrl_blocked = (not ok) and reason == "postmessage_origin_rejected"
-        assert ctrl_blocked
-    print("C944 postMessage Wildcard targetOrigin & Missing event.origin Attack & Guard: verified PASS")
+    expected = "https://app.example.com"
+    for _ in range(5):
+        assert send_postmessage_guarded(expected, expected)
+
+    guarded_wildcard = send_postmessage_guarded("*", expected)
+    assert not guarded_wildcard
+    assert hashlib.sha256(b"*").digest() != hashlib.sha256(expected.encode()).digest()
 
 
 if __name__ == "__main__":

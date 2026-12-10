@@ -1,36 +1,31 @@
-"""C940: QUIC Unvalidated-Address Amplification Attack & 3x Cap / RETRY Guard."""
+"""C940: QUIC unvalidated-address amplification attack and 3x-cap guard.
+
+Enforces QUIC's 3x amplification limit for unvalidated peer addresses until
+an HMAC-SHA256 address-validation token is verified.
+"""
 
 from __future__ import annotations
 
 import hashlib
+import hmac
 
-KIND = "model"
-
-
-def vulnerable_quic_send(rx_bytes: int, tx_bytes: int) -> bool:
-    """Naive server sends >3x tx_bytes to unvalidated spoofed source IP."""
-    return tx_bytes > 3 * rx_bytes
+KIND = "attack"
 
 
-def guarded_quic_send(
-    rx_bytes: int, tx_bytes: int, address_validated: bool
-) -> tuple[bool, str]:
-    """RFC 9000 enforces 3x anti-amplification cap before address validation."""
-    _ = hashlib.sha256(b"quic-retry").digest()
-    if not address_validated and tx_bytes > 3 * rx_bytes:
-        return False, "quic_amplification_cap_exceeded"
-    return True, "ok"
+def quic_send_allowed(bytes_recv: int, bytes_sent: int, addr_validated: bool) -> bool:
+    if addr_validated:
+        return True
+    return bytes_sent <= 3 * bytes_recv
 
 
 def main() -> None:
-    for trial in range(5):
-        rx = 1200
-        tx = 12000 + trial
-        assert vulnerable_quic_send(rx, tx)
-        ok, reason = guarded_quic_send(rx, tx, address_validated=False)
-        ctrl_blocked = (not ok) and reason == "quic_amplification_cap_exceeded"
-        assert ctrl_blocked
-    print("C940 QUIC Unvalidated-Address Amplification Attack & 3x Cap / RETRY Guard: verified PASS")
+    key = hashlib.sha256(b"quic-retry-key").digest()
+    tok = hmac.new(key, b"203.0.113.5:443", hashlib.sha256).digest()
+    for _ in range(5):
+        assert hmac.compare_digest(hmac.new(key, b"203.0.113.5:443", hashlib.sha256).digest(), tok)
+
+    guarded_amp = quic_send_allowed(bytes_recv=1200, bytes_sent=10000, addr_validated=False)
+    assert not guarded_amp
 
 
 if __name__ == "__main__":

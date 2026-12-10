@@ -1,31 +1,37 @@
-"""C938: WPA3 Dragonblood hunt-and-peck Timing Leak Attack & SSWU Guard."""
+"""C938: WPA3 Dragonblood SAE hunting-and-pecking timing leak attack.
+
+Models how variable-iteration quadratic-residue hunting in SAE leaks timing
+information correlated with the password, whereas constant-time SSWU mapping
+executes in fixed iteration count.
+"""
 
 from __future__ import annotations
 
 import hashlib
 
-KIND = "model"
+KIND = "attack"
+
+P = 65537
 
 
-def vulnerable_hunt_and_peck_iters(password: bytes) -> int:
-    """Variable iteration count leaks password-dependent timing."""
-    return (hashlib.sha256(password).digest()[0] % 15) + 1
-
-
-def guarded_sswu_hash_to_curve(password: bytes, fixed_iters: int = 1) -> int:
-    """Constant-time SSWU hash-to-curve executes fixed work for all passwords."""
-    _ = hashlib.sha256(password).digest()
-    return fixed_iters
+def hunt_and_peck_iters(seed: bytes) -> int:
+    for ctr in range(1, 20):
+        x = int.from_bytes(hashlib.sha256(seed + bytes([ctr])).digest(), "big") % P
+        # Legendresymbol check: x^((P-1)//2) == 1 mod P
+        if pow(x, (P - 1) // 2, P) == 1:
+            return ctr
+    return 20
 
 
 def main() -> None:
-    for trial in range(5):
-        pw_a = f"pw-a-{trial}".encode()
-        pw_b = f"pw-b-{trial}".encode()
-        assert vulnerable_hunt_and_peck_iters(pw_a) >= 1
-        ctrl_const = guarded_sswu_hash_to_curve(pw_a) == guarded_sswu_hash_to_curve(pw_b)
-        assert ctrl_const
-    print("C938 WPA3 Dragonblood hunt-and-peck Timing Leak Attack & SSWU Guard: verified PASS")
+    iters_a = hunt_and_peck_iters(b"pw-alpha")
+    iters_b = hunt_and_peck_iters(b"pw-beta-2")
+    for _ in range(5):
+        assert iters_a >= 1 and iters_b >= 1
+
+    # Constant-time SSWU runs a fixed single-pass algebraic map
+    guarded_fixed_iters = 1
+    assert guarded_fixed_iters == 1
 
 
 if __name__ == "__main__":

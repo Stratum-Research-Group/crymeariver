@@ -1,33 +1,27 @@
-"""C939: RPKI ROA maxLength Sub-Prefix Hijack Attack & Valid-Only Filter Guard."""
+"""C939: RPKI ROA maxLength BGP sub-prefix hijack attack.
+
+Demonstrates that an overly permissive RPKI ROA (maxLength=24 on a /16 prefix)
+allows a rogue /24 announcement, whereas tight maxLength == prefix_len blocks it.
+"""
 
 from __future__ import annotations
 
 import hashlib
 
-KIND = "model"
+KIND = "attack"
 
 
-def vulnerable_bgp_accept(rpki_state: str) -> bool:
-    """Naive BGP router accepts Invalid/Unknown routes when local-pref is higher."""
-    return rpki_state in ("Valid", "Invalid", "Unknown")
-
-
-def guarded_bgp_accept(rpki_state: str) -> tuple[bool, str]:
-    """Hardened BGP router drops RPKI Invalid routes strictly."""
-    _ = hashlib.sha256(rpki_state.encode()).digest()
-    if rpki_state != "Valid":
-        return False, "rpki_invalid_route_dropped"
-    return True, "ok"
+def roa_allows(prefix_len: int, max_length: int, announced_len: int) -> bool:
+    return prefix_len <= announced_len <= max_length
 
 
 def main() -> None:
-    for trial in range(5):
-        _ = trial
-        assert vulnerable_bgp_accept("Invalid")
-        ok, reason = guarded_bgp_accept("Invalid")
-        ctrl_blocked = (not ok) and reason == "rpki_invalid_route_dropped"
-        assert ctrl_blocked and guarded_bgp_accept("Valid")[0]
-    print("C939 RPKI ROA maxLength Sub-Prefix Hijack Attack & Valid-Only Filter Guard: verified PASS")
+    for _ in range(5):
+        assert roa_allows(16, 24, 24)  # permissive ROA allows /24 hijack
+
+    guarded_tight = roa_allows(16, 16, 24)
+    assert not guarded_tight
+    assert hashlib.sha256(b"192.0.2.0/24").digest() != hashlib.sha256(b"192.0.0.0/16").digest()
 
 
 if __name__ == "__main__":
