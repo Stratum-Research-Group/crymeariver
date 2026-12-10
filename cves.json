@@ -11,6 +11,5 @@
   {"cve": "CVE-2022-24436", "name": "Hertzbleed", "challenge": "C618", "script": "challenges/c618_hw_hertzbleed_dvfs_frequency_throttling_leak.py"},
   {"cve": "CVE-2023-33241", "name": "BitForge", "challenge": "C621", "script": "challenges/c621_mpc_threshold_ecdsa_bitforge_paillier_range_omission.py"},
   {"cve": "CVE-2023-48795", "name": "Terrapin", "challenge": "C280", "script": "challenges/c280_ssh_terrapin_cve_2023_48795.py"},
-  {"cve": "CVE-2023-48795", "name": "Terrapin (Strict-KEX)", "challenge": "C1001", "script": "challenges/c1001_ssh_terrapin_prefix_truncation_attack.py"},
   {"cve": "CVE-2024-27983", "name": "HTTP/2 CONTINUATION Flood", "challenge": "C956", "script": "challenges/c956_http2_continuation_flood_attack.py"}
 ]

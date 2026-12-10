@@ -28,7 +28,7 @@
 | **Total Challenges** | **1060** (`1057` Python + `3` SageMath, `462` attacks + `598` models, `11` categories, `20` multi-stage chains) | `challenges/registry.py` + `audit-depth` AST gate |
 | **Milestone Meta-Gates** | **11** (`C100`, `C200`, `C250`, `C300`, `C350`, `C400`, `C500`, `C550`, `C600`, `C700`, `C800`) | Serial post-pool integrity & version sync |
 | **Branchless C++20 CT Kernels** | **28** scalar `c_ct_*` symbols (`0 jcc`) + PQC `c_mlkem_barrett_reduce_ct` & `c_mldsa_montgomery_reduce_ct` + AVX2 SIMD | `crymeariver_cli.py verify-ct-asm` |
-| **Lean 4 Formal Proofs** | **5** standalone pure Lean 4 specs (`ConstantTimePrimitives`, `LatticeCryptoDefs`, `QuantumFactoringSpec`, `WordRAMComplexity`, `AnalyticNumberTheorySpec`) | `make lean-check` (`C13` pilot) |
+| **Lean 4 Formal Proofs** | **8** Lean 4 specs (`ConstantTimePrimitives`, `LatticeCryptoDefs`, `QuantumFactoringSpec`, `WordRAMComplexity`, `AnalyticNumberTheorySpec`, `ETHUncrossingSpec`, `NestedHypercubeCell`, `PvsNPDecomposition`) | `make lean-check` (`C13` pilot) |
 | **Statistical Timing Tests** | **4** `dudect` Welch's *t*-test kernels (`pow_mod64`, `memcmp`, `sbox`, `pow_mod896`) | `crypto_kernels.cpp` + `kernels_ctypes.py` |
 | **Full Parallel Fast Sweep** | `C1`–`C1060` (with `C3` & `C7` `--fast` support, `--seed 1337`) | `python3 challenges/run_all.py --fast --json` |
 | **Interactive Dashboard** | Static dark-mode explorer + charts ([GitHub Pages](https://stratum-research-group.github.io/crymeariver/)) | `crymeariver_cli.py build-dashboard` |
@@ -180,7 +180,7 @@ For the complete 1060-challenge index with exact weakness descriptions and mitig
 | **Extreme Real-World & Sexcentennial (`v8.0`–`v10.0`)** | `C401`–`C600` | COSE/Kerberos, Double Ratchet, Smart anomalous curve, Williams $p+1$, Berlekamp–Massey, Herding, DROWN, JWT `kid`, TLS 0-RTT, QUIC/DTLS/QPACK, Sigstore/TUF, EMV/BLE KNOB/WPA3/KRACK, Web3/Groth16/Plookup, SPDZ/Yao/ORAM/Mironov DP/DLG, 28 CT-ASM `0 jcc` kernels, `C500`/`C550`/`C600` gates | Completed |
 | **Frontier Waves & Exploit Chains (`v11.0.0`)** | `C601`–`C650` | 30 frontier challenges (Advanced ZK, UOV/NTRU/RLWE/Simon/QROM, BER/DER/X.509/EFAIL/Dual_EC/HSM, AES DFA/Ed25519 fault/Hertzbleed/DOM/2nd-order CPA, BitForge/MuSig2/CKKS/OT/PSI-CA, MLS/PQXDH/WebAuthn/PKCE/OPAQUE), **20 multi-stage exploit chains (`C631`–`C650`)**, pure Lean 4 proofs, interactive GitHub Pages dashboard, 13 `docs/` deep-dive guides | Completed |
 | **Septingentennial & PQC/TEE/ZK (`v12.0.0`)** | `C651`–`C700` | 50 challenges (TEEs, McEliece/SIDH, KZG/HyperNova, Cloud KMS, SAML XSW, C2PA, Wycheproof/RFC OpenSSL conformance, `C700` gate), `C3`/`C7` `--fast` support, C++20 PQC Barrett/Montgomery CT kernels, and 5 standalone Lean 4 specs (`make lean-check`, `C13` pilot) | **Current** |
-| **Next Horizon (`v13.0.0`)** | `C701`–`C860` | 160 next-gen items (`C701` ML-KEM-768 FO timing, `C702` FROST with RFC 9591 signing vector + 5-seed share recovery, `C742` RSA-2048 RFC 7517 KAT + Bellcore fault, plus promoted `C713`/`C714`/`C717`/`C719`/`C722`/`C733`/`C737`/`C744` attacks and `C751`–`C860` guard/conformance models) | **Current** |
+| **Next Horizon (`v12.0.0+`)** | `C701`–`C860` | 160 next-gen items (`C701` ML-KEM-768 FO timing, `C702` FROST with RFC 9591 signing vector + 5-seed share recovery, `C742` RSA-2048 RFC 7517 KAT + Bellcore fault, plus promoted `C713`/`C714`/`C717`/`C719`/`C722`/`C733`/`C737`/`C744` attacks and `C751`–`C860` guard/conformance models) | **Current** |
 
 ---
 
@@ -202,7 +202,7 @@ All **28 scalar `c_ct_*` symbols** in `libcrypto_kernels.so` are compiled with `
 | `batch_modexp.cu` | `1,048,576 x 64-bit` CT `pow_mod` (RTX 5060 Ti) | `146.95 ms` |
 | `nist_seed_bench.cu` | `4,294,967,296` ($2^{32}$) SHA-1 hashes (`sm_120`, `LOP3.B32`, RTX 5060 Ti) | `0.342 s` (`12.55 GH/s`) |
 | `nist_seed_bench.cpp` | `20,000,000` SHA-1 hashes (Ryzen 5 7600X OpenMP) | `0.916 s` (`21.84 MH/s`) |
-| `challenges/run_all.py` | Full 1060-challenge fast sweep (`--jobs 8 --seed 1337`) | `~85 s` (`0 FAIL`) |
+| `challenges/run_all.py` | Full 1060-challenge fast sweep (`--jobs 8 --seed 1337`) | `~9–10 min` (`--fast --jobs 6`) |
 | `p384_hnp_challenge.py` | 22x22 Decimal-GSO LLL (32-bit MSB bias) | `~80–95 s per recovery` |
 | `rsa896_3k3_challenges.py` | RSA-3072 keygen / shared-prime `gcd` / Wiener | `5–110+ s (random)` / `0.0145 ms` / `0.12 ms` |
 | `exponential_bypass_methods.py` | Shor QFT (`N=15`) / Smooth-Relation Sieve (35-bit) | `3.27 ms` / `49.68 ms` |

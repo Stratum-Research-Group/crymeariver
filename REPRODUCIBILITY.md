@@ -2,7 +2,7 @@
 
 > **Target Standard:** USENIX Security / ACM CCS / IEEE S&P Artifact Evaluation (Available, Functional, Reproduced).  
 > **Repository:** `https://github.com/Stratum-Research-Group/crymeariver`  
-> **Latest Release:** `v12.0.0` (700 challenges, 11 categories, 28 branchless CT-ASM kernels, pure Lean 4 proofs).
+> **Latest Release:** `v12.0.0` (1060 challenges, 11 categories, 28 branchless CT-ASM kernels, pure Lean 4 proofs).
 
 ---
 

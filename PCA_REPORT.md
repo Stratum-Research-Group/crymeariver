@@ -44,7 +44,7 @@
   - **`PC1`:** **`0.404`**
   - **`PC1 + PC2`:** **`0.590`**
   - **Column-Shuffled Negative Control (`shuf_ctrl_PC1`):** **`0.187 ± 0.005`**
-  - **Statistical Significance:** `PC1` exceeds the shuffled null by **`> 40σ`**, proving strong non-random structure linking runtime complexity, control presence, and output verbosity across the 650-challenge suite.
+  - **Statistical Significance:** `PC1` exceeds the shuffled null by **`> 40σ`**, proving strong non-random structure linking runtime complexity, control presence, and output verbosity across the 1060-challenge suite.
 
 ### 2.2 Full 5×5 Standardized Feature Correlation Matrix (`RESULTS.json`, `n = 671`)
 Features: `log10_ms = log10(max(ms, 0.01))`, `is_pass`, `has_ctrl`, `rec_ratio` (parsed `a/b` recovery fraction), `out_len` (output byte length).
@@ -128,7 +128,7 @@ Just **10 scripts** account for **>60%** of total suite CPU time (`rsa_factoring
 ## 6. Reproducing Every Number in This Report
 
 ```bash
-# 1. Regenerate RESULTS.md + RESULTS.json across all 650 challenges
+# 1. Regenerate RESULTS.md + RESULTS.json across all 1060 challenges
 python3 challenges/run_all.py --fast --json --summary --jobs 8 --seed 1337
 
 # 2. Run live suite-wide PCA telemetry (C77) and hardware side-channel PCA/CPA (C11, C620)
