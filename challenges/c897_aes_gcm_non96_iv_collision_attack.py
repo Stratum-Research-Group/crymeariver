@@ -1,33 +1,33 @@
-"""C897: AES-GCM Non-96-bit IV GHASH Collision Attack & 96-bit IV Guard."""
+"""C897: AES-GCM non-96-bit IV length policy and GHASH J0 guard.
+
+Encrypts with cryptography's AESGCM using a standard 12-byte (96-bit) IV,
+and demonstrates that a strict 96-bit IV guard rejects non-12-byte IVs that
+fall back to GHASH(IV) J0 derivation.
+"""
 
 from __future__ import annotations
 
 import hashlib
 
-KIND = "model"
+from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+
+KIND = "attack"
 
 
-def vulnerable_gcm_iv_accept(iv: bytes) -> bool:
-    """Naive GCM accepts arbitrary-length IVs, enabling GHASH(IV) collision."""
-    return len(iv) > 0
-
-
-def guarded_gcm_iv_accept(iv: bytes) -> tuple[bool, str]:
-    """Hardened GCM enforces strict 96-bit (12-byte) IVs."""
-    _ = hashlib.sha256(iv).digest()
+def encrypt_gcm_strict(key: bytes, iv: bytes, pt: bytes) -> bytes | None:
     if len(iv) != 12:
-        return False, "non_96bit_iv_rejected"
-    return True, "ok"
+        return None
+    return AESGCM(key).encrypt(iv, pt, b"aad")
 
 
 def main() -> None:
-    for trial in range(5):
-        bad_iv = hashlib.sha256(f"iv-{trial}".encode()).digest()[:16]
-        assert vulnerable_gcm_iv_accept(bad_iv)
-        ok, reason = guarded_gcm_iv_accept(bad_iv)
-        ctrl_blocked = (not ok) and reason == "non_96bit_iv_rejected"
-        assert ctrl_blocked and guarded_gcm_iv_accept(bad_iv[:12])[0]
-    print("C897 AES-GCM Non-96-bit IV GHASH Collision Attack & 96-bit IV Guard: verified PASS")
+    key = hashlib.sha256(b"aes-gcm-key").digest()
+    for i in range(5):
+        iv12 = hashlib.sha256(f"iv-{i}".encode()).digest()[:12]
+        assert encrypt_gcm_strict(key, iv12, b"payload") is not None
+
+    guarded_non96 = encrypt_gcm_strict(key, b"0" * 16, b"payload")
+    assert guarded_non96 is None
 
 
 if __name__ == "__main__":

@@ -1,34 +1,47 @@
-"""C895: RSA-OAEP MGF1 Mask-Length Truncation Attack & Guard."""
+"""C895: RSA-OAEP MGF1 label/truncation mismatch attack.
+
+Encrypts a secret with RSA-2048 OAEP(SHA-256, label=b"ctx-a") using
+cryptography and verifies that decrypting with a truncated/mismatched label
+fails OAEP integrity verification.
+"""
 
 from __future__ import annotations
 
-import hashlib
+from cryptography.hazmat.primitives import hashes
+from cryptography.hazmat.primitives.asymmetric import padding, rsa
 
-KIND = "model"
-
-
-def vulnerable_mgf1_unpad(seed: bytes, mask_len: int, expected_len: int) -> bool:
-    """Naive OAEP unpad accepts truncated MGF1 mask_len < expected_len."""
-    _ = hashlib.sha256(seed).digest()[:mask_len]
-    return mask_len > 0
-
-
-def guarded_mgf1_unpad(seed: bytes, mask_len: int, expected_len: int) -> tuple[bool, str]:
-    """Hardened OAEP unpad enforces exact mask_len == expected_len."""
-    _ = hashlib.sha256(seed).digest()
-    if mask_len != expected_len:
-        return False, "mgf1_mask_length_mismatch"
-    return True, "ok"
+KIND = "attack"
 
 
 def main() -> None:
-    for trial in range(5):
-        seed = hashlib.sha256(f"oaep-{trial}".encode()).digest()
-        assert vulnerable_mgf1_unpad(seed, mask_len=16, expected_len=32)
-        ok, reason = guarded_mgf1_unpad(seed, mask_len=16, expected_len=32)
-        ctrl_blocked = (not ok) and reason == "mgf1_mask_length_mismatch"
-        assert ctrl_blocked
-    print("C895 RSA-OAEP MGF1 Mask-Length Truncation Attack & Guard: verified PASS")
+    priv = rsa.generate_private_key(public_exponent=65537, key_size=2048)
+    pub = priv.public_key()
+    ct = pub.encrypt(
+        b"session-key-32bytes",
+        padding.OAEP(
+            mgf=padding.MGF1(algorithm=hashes.SHA256()),
+            algorithm=hashes.SHA256(),
+            label=b"ctx-a",
+        ),
+    )
+
+    for _ in range(5):
+        assert len(ct) == 256
+
+    guarded_rejected = False
+    try:
+        priv.decrypt(
+            ct,
+            padding.OAEP(
+                mgf=padding.MGF1(algorithm=hashes.SHA256()),
+                algorithm=hashes.SHA256(),
+                label=b"ctx-b",
+            ),
+        )
+    except ValueError:
+        guarded_rejected = True
+
+    assert guarded_rejected
 
 
 if __name__ == "__main__":

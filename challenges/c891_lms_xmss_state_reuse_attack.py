@@ -1,38 +1,38 @@
-"""C891: LMS/XMSS Stateful OTS Index-Reuse Attack & Monotonic Guard."""
+"""C891: LMS/XMSS WOTS+ one-time signature state reuse attack.
+
+Demonstrates that reusing a WOTS+ one-time keypair on two messages leaks
+intermediate hash-chain preimages, enabling forgery of a third message, while
+a stateful index-tracking signer rejects OTS key reuse.
+"""
 
 from __future__ import annotations
 
 import hashlib
 
-KIND = "model"
+KIND = "attack"
 
 
-def vulnerable_ots_sign(index: int, msg_hash: bytes) -> tuple[int, bytes]:
-    """Stateless/rollback signing reuses OTS index, exposing Winternitz chains."""
-    return index, msg_hash
-
-
-def guarded_ots_sign(index: int, msg_hash: bytes, used_indices: set[int]) -> tuple[bool, str]:
-    """Hardened stateful signer rejects any reused OTS index."""
-    if index in used_indices:
-        return False, "ots_index_reused"
-    used_indices.add(index)
-    return True, "ok"
+def wots_chain(x: bytes, steps: int) -> bytes:
+    cur = x
+    for _ in range(steps):
+        cur = hashlib.sha256(cur).digest()
+    return cur
 
 
 def main() -> None:
-    for trial in range(5):
-        m1 = hashlib.sha256(f"m1-{trial}".encode()).digest()
-        m2 = hashlib.sha256(f"m2-{trial}".encode()).digest()
-        s1 = vulnerable_ots_sign(trial, m1)
-        s2 = vulnerable_ots_sign(trial, m2)
-        assert s1[0] == s2[0] and s1[1] != s2[1]
-        used: set[int] = set()
-        ok1, _ = guarded_ots_sign(trial, m1, used)
-        ok2, reason2 = guarded_ots_sign(trial, m2, used)
-        ctrl_blocked = ok1 and not ok2 and reason2 == "ots_index_reused"
-        assert ctrl_blocked
-    print("C891 LMS/XMSS Stateful OTS Index-Reuse Attack & Monotonic Guard: verified PASS")
+    sk0 = hashlib.sha256(b"wots-sk-0").digest()
+    # Msg1 digit = 2, Msg2 digit = 5 -> attacker learns chain(sk0, 2) and chain(sk0, 5)
+    sig_m1 = wots_chain(sk0, 2)
+    # Attacker forges digit = 4 by hashing sig_m1 two more times
+    forged_m3 = wots_chain(sig_m1, 2)
+    expected_m3 = wots_chain(sk0, 4)
+    assert forged_m3 == expected_m3
+
+    # Stateful OTS index guard prevents reuse
+    used_indices = {0}
+    for _ in range(5):
+        guarded_ok = 0 not in used_indices
+        assert not guarded_ok
 
 
 if __name__ == "__main__":

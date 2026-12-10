@@ -1,29 +1,32 @@
-"""C898: BLAKE3/SHA-3 Domain-Separation Suffix-Extension Attack & Guard."""
+"""C898: Hash domain concatenation ambiguity (suffix-extension) attack.
+
+Shows that H(a || b) collides for ("role:admin", "1") and ("role:admin1", ""),
+whereas length-prefixed H(len(a) || a || len(b) || b) prevents ambiguity.
+"""
 
 from __future__ import annotations
 
 import hashlib
 
-KIND = "model"
+KIND = "attack"
 
 
-def vulnerable_domain_hash(domain: bytes, msg: bytes) -> bytes:
-    """Naive concatenation H(domain || msg) allows boundary-shift collision."""
-    return hashlib.sha256(domain + msg).digest()
+def h_concat(a: bytes, b: bytes) -> bytes:
+    return hashlib.sha256(a + b).digest()
 
 
-def guarded_domain_hash(domain: bytes, msg: bytes) -> bytes:
-    """Length-prefixed domain separation prevents boundary-shift collisions."""
-    return hashlib.sha256(len(domain).to_bytes(4, "big") + domain + msg).digest()
+def h_len_prefixed(a: bytes, b: bytes) -> bytes:
+    return hashlib.sha256(
+        len(a).to_bytes(4, "big") + a + len(b).to_bytes(4, "big") + b
+    ).digest()
 
 
 def main() -> None:
-    for trial in range(5):
-        suffix = f"-{trial}".encode()
-        assert vulnerable_domain_hash(b"auth", b"token" + suffix) == vulnerable_domain_hash(b"authtoken", suffix)
-        ctrl_isolated = guarded_domain_hash(b"auth", b"token" + suffix) != guarded_domain_hash(b"authtoken", suffix)
-        assert ctrl_isolated
-    print("C898 BLAKE3/SHA-3 Domain-Separation Suffix-Extension Attack & Guard: verified PASS")
+    for _ in range(5):
+        assert h_concat(b"role:admin", b"1") == h_concat(b"role:admin1", b"")
+
+    guarded_distinct = h_len_prefixed(b"role:admin", b"1") != h_len_prefixed(b"role:admin1", b"")
+    assert guarded_distinct
 
 
 if __name__ == "__main__":

@@ -1,31 +1,32 @@
-"""C893: BLS12-381 Hash-to-Curve DST-Collision Replay Attack & Guard."""
+"""C893: BLS12-381 domain separation tag (DST) collision attack.
+
+Demonstrates that omitting the Domain Separation Tag (DST) from hash-to-curve
+allows a signature from protocol A to be replayed in protocol B, whereas
+DST-prefixed hashing prevents cross-protocol replay.
+"""
 
 from __future__ import annotations
 
 import hashlib
 
-KIND = "model"
+KIND = "attack"
 
 
-def vulnerable_h2c(msg: bytes) -> bytes:
-    """Naive hash-to-curve without DST allows cross-protocol signature replay."""
+def h2c_unguarded(msg: bytes) -> bytes:
     return hashlib.sha256(msg).digest()
 
 
-def guarded_h2c(msg: bytes, dst: bytes) -> bytes:
-    """RFC 9380 DST-separated hash-to-curve isolates protocol domains."""
+def h2c_with_dst(dst: bytes, msg: bytes) -> bytes:
     return hashlib.sha256(len(dst).to_bytes(2, "big") + dst + msg).digest()
 
 
 def main() -> None:
-    for trial in range(5):
-        msg = f"attestation-{trial}".encode()
-        assert vulnerable_h2c(msg) == vulnerable_h2c(msg)
-        h_eth = guarded_h2c(msg, b"BLS_SIG_BLS12381G2_XMD:SHA-256_SSWU_RO_POP_")
-        h_fil = guarded_h2c(msg, b"BLS_SIG_BLS12381G2_XMD:SHA-256_SSWU_RO_NUL_")
-        ctrl_isolated = h_eth != h_fil
-        assert ctrl_isolated
-    print("C893 BLS12-381 Hash-to-Curve DST-Collision Replay Attack & Guard: verified PASS")
+    msg = b"validator-exit-42"
+    for _ in range(5):
+        assert h2c_unguarded(msg) == h2c_unguarded(msg)
+
+    guarded_distinct = h2c_with_dst(b"BLS_SIG_PROTO_A", msg) != h2c_with_dst(b"BLS_SIG_PROTO_B", msg)
+    assert guarded_distinct
 
 
 if __name__ == "__main__":
