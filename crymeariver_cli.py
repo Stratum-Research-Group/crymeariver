@@ -312,7 +312,7 @@ def _eval_ast_iter_len(iter_node, consts: dict[str, int]) -> int:
     return 0
 
 
-def _audit_depth() -> int:
+def _audit_depth(exec_attacks: bool = False) -> int:
     """Strict AST depth gate enforcing docstrings, main(), KIND, >=2 non-trivial asserts, and KIND='attack' evidence."""
     import ast
     from challenges.registry import discover_challenges
@@ -410,6 +410,10 @@ def _audit_depth() -> int:
                 invalid_attack.append(
                     f"{p.name}(crypto={has_crypto},loop={max_loop},ctrl_assert={has_ctrl})"
                 )
+            elif exec_attacks:
+                proc = subprocess.run([sys.executable, str(p)], capture_output=True, text=True, timeout=60)
+                if proc.returncode != 0:
+                    invalid_attack.append(f"{p.name}(exec_rc={proc.returncode})")
 
     try:
         entries = discover_challenges(ch_dir)
@@ -700,7 +704,8 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("build-dashboard", help="Generate interactive static HTML dashboard.html from registry + RESULTS.json")
     p_serve = sub.add_parser("serve", help="Serve interactive dashboard.html locally on 127.0.0.1 with /api/run")
     p_serve.add_argument("--port", type=int, default=8765, help="Local HTTP port (default: 8765)")
-    sub.add_parser("audit-depth", help="AST-check all Python challenges for docstrings, main(), and assertions")
+    p_audit_depth = sub.add_parser("audit-depth", help="AST-check all Python challenges for docstrings, main(), and assertions")
+    p_audit_depth.add_argument("--exec", action="store_true", help="Execute every KIND=attack script.")
     sub.add_parser("export-inventory", help="Emit machine-readable JSON inventory of challenges, categories, CT kernels & docs")
     sub.add_parser("verify-all", help="Run all quality gates (check-docs, audit-repo, audit-depth, verify-ct-asm, lean, tests, bench-ct)")
 
@@ -773,7 +778,7 @@ def main(argv: list[str] | None = None) -> int:
         return _serve_dashboard(port=args.port)
 
     if args.command == "audit-depth":
-        return _audit_depth()
+        return _audit_depth(exec_attacks=bool(args.exec))
 
     if args.command == "export-inventory":
         return _export_inventory()
