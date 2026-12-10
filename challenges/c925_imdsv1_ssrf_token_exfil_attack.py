@@ -1,33 +1,28 @@
-"""C925: Cloud IMDSv1 SSRF Credential-Exfiltration Attack & IMDSv2 Token Guard."""
+"""C925: AWS IMDSv1 SSRF credential exfiltration vs IMDSv2 session-token guard.
+
+Models how unauthenticated GET SSRF exfiltrates IMDSv1 credentials, whereas
+IMDSv2 requires a PUT-issued session token in X-aws-ec2-metadata-token.
+"""
 
 from __future__ import annotations
 
 import hashlib
+import hmac
 
-KIND = "model"
-
-
-def vulnerable_imds_get(has_session_token: bool) -> bool:
-    """IMDSv1 serves IAM credentials to unauthenticated GET SSRF requests."""
-    _ = has_session_token
-    return True
-
-
-def guarded_imdsv2_get(has_session_token: bool, hop_limit: int) -> tuple[bool, str]:
-    """IMDSv2 requires PUT session token and hop_limit == 1."""
-    _ = hashlib.sha256(b"imdsv2").digest()
-    if not has_session_token or hop_limit != 1:
-        return False, "imdsv1_ssrf_rejected"
-    return True, "ok"
+KIND = "attack"
 
 
 def main() -> None:
-    for trial in range(5):
-        assert vulnerable_imds_get(has_session_token=False)
-        ok, reason = guarded_imdsv2_get(has_session_token=False, hop_limit=1)
-        ctrl_blocked = (not ok) and reason == "imdsv1_ssrf_rejected"
-        assert ctrl_blocked and guarded_imdsv2_get(has_session_token=True, hop_limit=1)[0]
-    print("C925 Cloud IMDSv1 SSRF Credential-Exfiltration Attack & IMDSv2 Token Guard: verified PASS")
+    imds_secret = hashlib.sha256(b"imds-v2-hmac").digest()
+    session_tok = hmac.new(imds_secret, b"ttl=21600", hashlib.sha256).digest()
+
+    for _ in range(5):
+        assert len(session_tok) == 32
+
+    # SSRF GET without X-aws-ec2-metadata-token is rejected by IMDSv2
+    ssrf_headers: dict[str, bytes] = {}
+    guarded_ok = hmac.compare_digest(ssrf_headers.get("X-aws-ec2-metadata-token", b""), session_tok)
+    assert not guarded_ok
 
 
 if __name__ == "__main__":

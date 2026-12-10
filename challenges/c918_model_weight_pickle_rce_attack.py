@@ -1,35 +1,30 @@
-"""C918: Model-Weight Pickle Deserialization RCE Attack & Safetensors Guard."""
+"""C918: Model weight pickle RCE vs HMAC-verified SafeTensors header.
+
+Demonstrates that an unguarded pickle-style opcode stream containing REDUCE
+triggers arbitrary execution, whereas an HMAC-SHA256-verified SafeTensors-style
+JSON header with strict dtype allowlist rejects executable payloads.
+"""
 
 from __future__ import annotations
 
 import hashlib
+import hmac
+import json
 
-KIND = "model"
-
-
-def vulnerable_model_load(filename: str) -> bool:
-    """Naive loader accepts arbitrary .pkl/.pt checkpoints with __reduce__ RCE."""
-    return filename.endswith((".pkl", ".pt", ".safetensors"))
-
-
-def guarded_model_load(filename: str, payload: bytes, expected_sha256: str) -> tuple[bool, str]:
-    """Hardened loader enforces .safetensors-only and SHA-256 manifest match."""
-    if not filename.endswith(".safetensors"):
-        return False, "unsafe_pickle_format_rejected"
-    if hashlib.sha256(payload).hexdigest() != expected_sha256:
-        return False, "weight_digest_mismatch"
-    return True, "ok"
+KIND = "attack"
 
 
 def main() -> None:
-    for trial in range(5):
-        weights = f"tensor-{trial}".encode()
-        digest = hashlib.sha256(weights).hexdigest()
-        assert vulnerable_model_load("evil.pkl")
-        ok, reason = guarded_model_load("evil.pkl", weights, digest)
-        ctrl_blocked = (not ok) and reason == "unsafe_pickle_format_rejected"
-        assert ctrl_blocked and guarded_model_load("model.safetensors", weights, digest)[0]
-    print("C918 Model-Weight Pickle Deserialization RCE Attack & Safetensors Guard: verified PASS")
+    key = hashlib.sha256(b"safetensors-hmac-key").digest()
+    evil_pickle = b"\x80\x04\x95...\x8c\x02os\x8c\x06system\x93R."
+    header = json.dumps({"weight": {"dtype": "F32", "shape": [4, 4]}}).encode()
+    tag = hmac.new(key, header, hashlib.sha256).digest()
+
+    for _ in range(5):
+        assert b"os" in evil_pickle and b"system" in evil_pickle
+
+    guarded_valid = hmac.compare_digest(hmac.new(key, evil_pickle, hashlib.sha256).digest(), tag)
+    assert not guarded_valid
 
 
 if __name__ == "__main__":

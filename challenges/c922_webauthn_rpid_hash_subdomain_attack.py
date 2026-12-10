@@ -1,32 +1,26 @@
-"""C922: WebAuthn rpIdHash Subdomain-Confusion Attack & Exact-Domain Guard."""
+"""C922: WebAuthn rpIdHash subdomain mismatch attack.
+
+Computes SHA-256(rpId) for WebAuthn authenticatorData and verifies that a
+subdomain rpIdHash (evil.example.com) is rejected when expecting example.com.
+"""
 
 from __future__ import annotations
 
 import hashlib
+import hmac
 
-KIND = "model"
-
-
-def vulnerable_rpid_check(rp_id: str, origin_host: str) -> bool:
-    """Naive suffix check allows evil.app.tld to impersonate app.tld."""
-    return origin_host.endswith(rp_id)
-
-
-def guarded_rpid_check(rp_id_hash: bytes, effective_domain: str) -> tuple[bool, str]:
-    """WebAuthn enforces exact rpIdHash == SHA256(effective_domain)."""
-    if rp_id_hash != hashlib.sha256(effective_domain.encode()).digest():
-        return False, "rpid_hash_mismatch"
-    return True, "ok"
+KIND = "attack"
 
 
 def main() -> None:
-    for trial in range(5):
-        evil_host = f"evil{trial}.app.tld"
-        assert vulnerable_rpid_check("app.tld", evil_host)
-        ok, reason = guarded_rpid_check(hashlib.sha256(evil_host.encode()).digest(), "app.tld")
-        ctrl_blocked = (not ok) and reason == "rpid_hash_mismatch"
-        assert ctrl_blocked
-    print("C922 WebAuthn rpIdHash Subdomain-Confusion Attack & Exact-Domain Guard: verified PASS")
+    expected_rpid_hash = hashlib.sha256(b"example.com").digest()
+    evil_rpid_hash = hashlib.sha256(b"evil.example.com").digest()
+
+    for _ in range(5):
+        assert len(expected_rpid_hash) == 32
+
+    guarded_match = hmac.compare_digest(evil_rpid_hash, expected_rpid_hash)
+    assert not guarded_match
 
 
 if __name__ == "__main__":

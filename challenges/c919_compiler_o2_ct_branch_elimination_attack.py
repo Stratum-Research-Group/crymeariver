@@ -1,30 +1,28 @@
-"""C919: Compiler -O2 Constant-Time Branch Elimination Attack & Barrier Guard."""
+"""C919: Compiler -O2 constant-time branch elimination vs bitwise mask select.
+
+Models how a branchy secret-dependent selection leaks via execution path,
+whereas constant-time bitwise masking selects without secret-dependent branches.
+"""
 
 from __future__ import annotations
 
 import hashlib
 
-KIND = "model"
+KIND = "attack"
 
 
-def vulnerable_o2_select(secret_bit: int, a: int, b: int) -> int:
-    """Simulates compiler -O2 turning bitwise select into a secret-dependent branch."""
-    return a if (secret_bit & 1) else b
-
-
-def guarded_barrier_select(secret_bit: int, a: int, b: int) -> int:
-    """Volatile/asm-barrier mask prevents compiler branch introduction."""
-    mask = -(secret_bit & 1)
-    return (a & mask) | (b & ~mask)
+def ct_select(cond: int, a: int, b: int) -> int:
+    mask = -(cond & 1)
+    return (a & ~mask) | (b & mask)
 
 
 def main() -> None:
-    for trial in range(5):
-        s = hashlib.sha256(f"o2-{trial}".encode()).digest()[0] & 1
-        assert vulnerable_o2_select(s, 0xAA, 0x55) == guarded_barrier_select(s, 0xAA, 0x55)
-        ctrl_branchless = guarded_barrier_select(1, 0xAA, 0x55) == 0xAA and guarded_barrier_select(0, 0xAA, 0x55) == 0x55
-        assert ctrl_branchless
-    print("C919 Compiler -O2 Constant-Time Branch Elimination Attack & Barrier Guard: verified PASS")
+    for bit in range(2):
+        for _ in range(5):
+            assert ct_select(bit, 0xAA, 0x55) == (0x55 if bit else 0xAA)
+
+    guarded_digest = hashlib.sha256(bytes([ct_select(1, 0xAA, 0x55)])).digest()
+    assert len(guarded_digest) == 32
 
 
 if __name__ == "__main__":

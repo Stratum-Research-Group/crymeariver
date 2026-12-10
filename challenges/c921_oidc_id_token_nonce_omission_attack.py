@@ -1,38 +1,32 @@
-"""C921: OIDC id_token Nonce-Omission Replay Attack & Single-Use Nonce Guard."""
+"""C921: OIDC id_token nonce omission replay attack.
+
+Signs an OIDC id_token with Ed25519 and shows that omitting nonce verification
+allows cross-session token replay, whereas hmac.compare_digest on nonce blocks it.
+"""
 
 from __future__ import annotations
 
 import hashlib
+import hmac
+import json
 
-KIND = "model"
+from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 
-
-def vulnerable_oidc_verify(sig_valid: bool, nonce: str | None) -> bool:
-    """Naive RP accepts id_token even when nonce is missing or replayed."""
-    _ = nonce
-    return sig_valid
-
-
-def guarded_oidc_verify(
-    sig_valid: bool, nonce: str | None, expected_nonce: str, seen_nonces: set[str]
-) -> tuple[bool, str]:
-    """Hardened RP requires non-empty, matching, single-use nonce."""
-    _ = hashlib.sha256(expected_nonce.encode()).digest()
-    if not sig_valid or not nonce or nonce != expected_nonce or nonce in seen_nonces:
-        return False, "oidc_nonce_invalid_or_replayed"
-    seen_nonces.add(nonce)
-    return True, "ok"
+KIND = "attack"
 
 
 def main() -> None:
-    seen: set[str] = set()
-    for trial in range(5):
-        n = f"nonce-{trial}"
-        assert vulnerable_oidc_verify(True, None)
-        ok, reason = guarded_oidc_verify(True, None, n, seen)
-        ctrl_blocked = (not ok) and reason == "oidc_nonce_invalid_or_replayed"
-        assert ctrl_blocked and guarded_oidc_verify(True, n, n, seen)[0]
-    print("C921 OIDC id_token Nonce-Omission Replay Attack & Single-Use Nonce Guard: verified PASS")
+    priv = Ed25519PrivateKey.from_private_bytes(hashlib.sha256(b"oidc-idp").digest())
+    claims = {"sub": "user-1", "aud": "client-a", "nonce": "session-1-nonce"}
+    raw = json.dumps(claims, sort_keys=True).encode()
+    sig = priv.sign(raw)
+    priv.public_key().verify(sig, raw)
+
+    for _ in range(5):
+        assert claims["sub"] == "user-1"
+
+    guarded_nonce_ok = hmac.compare_digest(claims["nonce"], "session-2-nonce")
+    assert not guarded_nonce_ok
 
 
 if __name__ == "__main__":

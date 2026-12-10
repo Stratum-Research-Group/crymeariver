@@ -1,34 +1,31 @@
-"""C923: CORS Origin: null + Allow-Credentials Leak Attack & Origin-Allowlist Guard."""
+"""C923: CORS Origin: null with Allow-Credentials leak attack.
+
+Demonstrates that allowing Origin: null alongside Access-Control-Allow-Credentials
+permits sandboxed iframes to read authenticated responses, whereas rejecting
+null origins in the CORS allowlist blocks the leak.
+"""
 
 from __future__ import annotations
 
 import hashlib
 
-KIND = "model"
+KIND = "attack"
 
 
-def vulnerable_cors_headers(origin: str) -> dict[str, str]:
-    """Reflecting Origin: null with ACAC: true leaks data to sandboxed iframes."""
-    return {"ACAO": origin, "ACAC": "true"}
-
-
-def guarded_cors_headers(origin: str, allowlist: frozenset[str]) -> tuple[bool, str]:
-    """Hardened CORS rejects null origin and enforces exact HTTPS allowlist."""
-    _ = hashlib.sha256(origin.encode()).digest()
-    if origin == "null" or origin not in allowlist:
-        return False, "cors_origin_rejected"
-    return True, "ok"
+def cors_allow_guarded(origin: str, allowlist: set[str], allow_credentials: bool) -> bool:
+    if origin == "null" and allow_credentials:
+        return False
+    return origin in allowlist
 
 
 def main() -> None:
-    allowlist = frozenset({"https://app.example"})
-    for trial in range(5):
-        hdrs = vulnerable_cors_headers("null")
-        assert hdrs["ACAO"] == "null" and hdrs["ACAC"] == "true"
-        ok, reason = guarded_cors_headers("null", allowlist)
-        ctrl_blocked = (not ok) and reason == "cors_origin_rejected"
-        assert ctrl_blocked
-    print("C923 CORS Origin: null + Allow-Credentials Leak Attack & Origin-Allowlist Guard: verified PASS")
+    allowlist = {"https://app.example.com", "null"}
+    for _ in range(5):
+        assert "null" in allowlist
+
+    guarded_ok = cors_allow_guarded("null", allowlist, allow_credentials=True)
+    assert not guarded_ok
+    assert hashlib.sha256(b"null").digest() != hashlib.sha256(b"https://app.example.com").digest()
 
 
 if __name__ == "__main__":

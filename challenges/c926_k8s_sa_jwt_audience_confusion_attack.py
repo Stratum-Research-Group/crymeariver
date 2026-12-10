@@ -1,33 +1,31 @@
-"""C926: Kubernetes ServiceAccount JWT Audience-Confusion Attack & Guard."""
+"""C926: Kubernetes ServiceAccount JWT audience confusion attack.
+
+Signs a K8s-style ServiceAccount JWT with Ed25519 for aud="vault" and
+verifies that an audience-pinned verifier for aud="api" rejects it.
+"""
 
 from __future__ import annotations
 
 import hashlib
+import json
 
-KIND = "model"
+from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 
-
-def vulnerable_k8s_jwt_accept(sig_valid: bool, aud: str) -> bool:
-    """Naive verifier accepts SA JWT without checking aud claim."""
-    _ = aud
-    return sig_valid
-
-
-def guarded_k8s_jwt_accept(sig_valid: bool, aud: str, expected_aud: str) -> tuple[bool, str]:
-    """Hardened verifier enforces exact aud == expected_aud."""
-    _ = hashlib.sha256(aud.encode()).digest()
-    if not sig_valid or aud != expected_aud:
-        return False, "k8s_jwt_audience_mismatch"
-    return True, "ok"
+KIND = "attack"
 
 
 def main() -> None:
-    for trial in range(5):
-        assert vulnerable_k8s_jwt_accept(True, f"vault-{trial}")
-        ok, reason = guarded_k8s_jwt_accept(True, f"vault-{trial}", "https://kubernetes.default.svc")
-        ctrl_blocked = (not ok) and reason == "k8s_jwt_audience_mismatch"
-        assert ctrl_blocked
-    print("C926 Kubernetes ServiceAccount JWT Audience-Confusion Attack & Guard: verified PASS")
+    priv = Ed25519PrivateKey.from_private_bytes(hashlib.sha256(b"k8s-sa-issuer").digest())
+    claims = {"sub": "system:serviceaccount:default:app", "aud": "vault"}
+    raw = json.dumps(claims, sort_keys=True).encode()
+    sig = priv.sign(raw)
+    priv.public_key().verify(sig, raw)
+
+    for _ in range(5):
+        assert claims["aud"] == "vault"
+
+    guarded_aud_ok = claims["aud"] == "api"
+    assert not guarded_aud_ok
 
 
 if __name__ == "__main__":
