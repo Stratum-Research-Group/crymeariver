@@ -22,7 +22,7 @@ if str(_ROOT) not in sys.path:
 def main():
     if not (_ROOT / "libcrypto_kernels.so").exists():
         print("C86 RSA-CRT Fault vs Native Guard: skipped (libcrypto_kernels.so not built)")
-        return
+        return {"skipped": True}
     from kernels_ctypes import pow_mod64_ct, rsa_crt_decrypt_verified
 
     t0 = time.perf_counter()
@@ -52,7 +52,10 @@ def main():
     assert guarded_leaks == 0
     ms = (time.perf_counter() - t0) * 1000
     print(f"C86 RSA-CRT Fault vs Native Guard: unguarded={unguarded_factored}/{trials} factored, guarded_leaks={guarded_leaks}/{trials} PASS ({ms:.1f} ms)")
+    return {"unguarded_factored": unguarded_factored, "guarded_leaks": guarded_leaks}
 
 
 if __name__ == "__main__":
-    main()
+    _res = main()
+    if isinstance(_res, dict) and _res.get("skipped"):
+        raise SystemExit(77)

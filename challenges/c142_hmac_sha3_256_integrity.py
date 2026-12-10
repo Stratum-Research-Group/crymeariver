@@ -8,7 +8,7 @@ Verifies HMAC-SHA3-256:
 - `0/20` 1-bit tampered tags match.
 """
 
-KIND = "attack"
+KIND = "model"
 import hashlib
 import hmac
 import os

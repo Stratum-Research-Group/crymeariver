@@ -32,7 +32,8 @@ def main() -> None:
     for _ in range(5):
         iv12 = rng.randbytes(12)
         pt = rng.randbytes(16)
-        assert encrypt_gcm_strict(key, iv12, pt) is not None
+        ct = encrypt_gcm_strict(key, iv12, pt)
+        assert ct is not None and len(ct) == 32
 
     guarded_non96 = encrypt_gcm_strict(key, rng.randbytes(16), b"payload")
     assert guarded_non96 is None

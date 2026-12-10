@@ -39,7 +39,7 @@ def main():
     rng = seeded_rng(312)
     trials = 20
     forged_unprefixed = 0
-    forged_rfc6962 = 0
+    rfc6962_ctrl = 0
 
     for _ in range(trials):
         l0, l1 = rng.randbytes(32), rng.randbytes(32)
@@ -54,11 +54,11 @@ def main():
         root_safe = h_node(h_leaf(l0), h_leaf(l1))
         forged_leaf_safe = h_leaf(l0) + h_leaf(l1)
         if h_leaf(forged_leaf_safe) == root_safe:
-            forged_rfc6962 += 1
+            rfc6962_ctrl += 1
 
     assert forged_unprefixed == trials
-    assert forged_rfc6962 == 0
-    print(f"c312_merkle_leaf_node_confusion: forged_raw={forged_unprefixed}/{trials}, rfc6962_ctrl={forged_rfc6962}/{trials}")
+    assert rfc6962_ctrl == 0
+    print(f"c312_merkle_leaf_node_confusion: forged_raw={forged_unprefixed}/{trials}, rfc6962_ctrl={rfc6962_ctrl}/{trials}")
 
 
 if __name__ == "__main__":

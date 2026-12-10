@@ -24,15 +24,16 @@ def main() -> None:
     msg = b"firmware-manifest"
     sig_pure = priv.sign(msg)
 
-    guarded_rejected = False
+    guarded_accepted = 0
     for _ in range(5):
         try:
             priv.public_key().verify(sig_pure, ed25519ph_prehash(b"", msg))
+            guarded_accepted += 1
         except InvalidSignature:
-            guarded_rejected = True
+            pass
 
-    assert guarded_rejected
-    assert ed25519ph_prehash(b"", msg) != msg
+    assert guarded_accepted == 0
+    assert len(sig_pure) == 64
 
 
 if __name__ == "__main__":

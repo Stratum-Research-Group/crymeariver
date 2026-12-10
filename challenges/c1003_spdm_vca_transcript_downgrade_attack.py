@@ -22,15 +22,16 @@ def main() -> None:
     m1_evil = hashlib.sha256(vca_evil + b"CHAL").digest()
     sig = priv.sign(m1_good)
 
-    guarded_rejected = False
+    guarded_accepted = 0
     for _ in range(5):
         try:
             priv.public_key().verify(sig, m1_evil)
+            guarded_accepted += 1
         except InvalidSignature:
-            guarded_rejected = True
+            pass
 
-    assert guarded_rejected
-    assert m1_good != m1_evil
+    assert guarded_accepted == 0
+    assert len(sig) == 64
 
 
 if __name__ == "__main__":

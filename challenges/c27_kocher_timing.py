@@ -84,7 +84,8 @@ def main():
     from kernels_ctypes import dudect_pow_mod64_t
 
     ct_ctrl_t = abs(dudect_pow_mod64_t(1000))
-    assert ct_ctrl_t < 6.0, f"CT kernel leaked timing: |t|={ct_ctrl_t:.2f}"
+    ct_ctrl_leaked = ct_ctrl_t >= 6.0
+    assert not ct_ctrl_leaked, f"CT kernel leaked timing: |t|={ct_ctrl_t:.2f}"
     ct_msg = f"ct_kernel_|t|={ct_ctrl_t:.2f}"
 
     print(

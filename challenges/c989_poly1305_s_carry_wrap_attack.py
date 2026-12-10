@@ -31,7 +31,8 @@ def main() -> None:
     for s in range(5, 10):
         rfc_wrap = (a + s) & ((1 << 128) - 1)
         buggy_wrap = ((a + s) % P1305) & ((1 << 128) - 1)
-        assert rfc_wrap != buggy_wrap
+        guarded_wrap_equal = rfc_wrap == buggy_wrap
+        assert not guarded_wrap_equal
 
 
 if __name__ == "__main__":

@@ -34,12 +34,12 @@ def main() -> None:
         assert (unclamped_s % 8) == lsb and (clamped_s % 8) == 0
 
     low_order = X25519PublicKey.from_public_bytes(b"\x01" + b"\x00" * 31)
-    guarded_rejected = False
+    guarded_accepted = True
     try:
         alice_priv.exchange(low_order)
     except ValueError:
-        guarded_rejected = True
-    assert guarded_rejected
+        guarded_accepted = False
+    assert not guarded_accepted
 
 
 if __name__ == "__main__":

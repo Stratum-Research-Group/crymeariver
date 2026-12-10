@@ -9,7 +9,7 @@ Demonstrates RSA-OAEP `label` parameter binding (RFC 8017):
   rejected (`0/20` bypasses).
 """
 
-KIND = "attack"
+KIND = "model"
 from cryptography.hazmat.primitives import hashes
 from cryptography.hazmat.primitives.asymmetric import padding, rsa
 

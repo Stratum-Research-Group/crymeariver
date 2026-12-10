@@ -24,7 +24,8 @@ def main() -> None:
     a1 = int.from_bytes(hashlib.sha256(f"1:{pk1}:{pk_rogue}".encode()).digest(), "big") % (P - 1)
     a2 = int.from_bytes(hashlib.sha256(f"2:{pk1}:{pk_rogue}".encode()).digest(), "big") % (P - 1)
     guarded_agg = (pow(pk1, a1, P) * pow(pk_rogue, a2, P)) % P
-    assert guarded_agg != pow(G, 5, P)
+    guarded_forged = guarded_agg == pow(G, 5, P)
+    assert not guarded_forged
 
 
 if __name__ == "__main__":

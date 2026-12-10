@@ -139,8 +139,9 @@ def main():
 
         t_vuln = abs(_trimmed_welch_t(tv_valid, tv_bad))
         t_ct = abs(_trimmed_welch_t(tct_valid, tct_bad))
+        ct_ctrl_leaked = t_ct >= DUDECT_THRESHOLD
         assert t_vuln > DUDECT_THRESHOLD, f"Seed {seed}: vulnerable FO |t|={t_vuln:.2f} <= {DUDECT_THRESHOLD}"
-        assert t_ct < DUDECT_THRESHOLD, f"Seed {seed}: CT ML_KEM_768.decaps |t|={t_ct:.2f} >= {DUDECT_THRESHOLD}"
+        assert not ct_ctrl_leaked, f"Seed {seed}: CT ML_KEM_768.decaps |t|={t_ct:.2f} >= {DUDECT_THRESHOLD}"
         vuln_t_stats.append(t_vuln)
         ct_t_stats.append(t_ct)
 

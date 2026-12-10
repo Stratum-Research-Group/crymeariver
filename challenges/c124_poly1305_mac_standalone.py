@@ -8,7 +8,7 @@ Verifies RFC 8439 standalone Poly1305 one-time MAC with fresh 32-byte keys:
 - `0/20` 1-bit tampered tags pass verification.
 """
 
-KIND = "attack"
+KIND = "model"
 import os
 from cryptography.hazmat.primitives.poly1305 import Poly1305
 

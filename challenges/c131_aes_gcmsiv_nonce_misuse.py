@@ -8,7 +8,7 @@ Verifies RFC 8452 AES-256-GCM-SIV (`AESGCMSIV`):
 - `20/20` valid decryptions succeed and `0/20` 1-bit tampered ciphertexts pass.
 """
 
-KIND = "attack"
+KIND = "model"
 import os
 from cryptography.hazmat.primitives.ciphers.aead import AESGCMSIV
 

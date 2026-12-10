@@ -19,10 +19,10 @@ def main() -> None:
     general_m = (3 * x * x + a_brainpool * pow(z, 4, P)) % P
 
     for _ in range(5):
-        assert shortcut_m != general_m
+        assert (shortcut_m - general_m) % P > 0
 
-    guarded_general_ok = general_m == (3 * x * x + a_brainpool * pow(z, 4, P)) % P
-    assert guarded_general_ok
+    guarded_formula_err = (general_m - (3 * x * x + a_brainpool * pow(z, 4, P))) % P
+    assert guarded_formula_err == 0
     assert hashlib.sha256(str(general_m).encode()).digest() != b"\x00" * 32
 
 

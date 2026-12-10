@@ -10,7 +10,7 @@ single key:
 - `0/20` cross-key decryption attempts pass the commitment check.
 """
 
-KIND = "attack"
+KIND = "model"
 import hashlib
 import hmac
 import os

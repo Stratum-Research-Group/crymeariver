@@ -20,7 +20,7 @@ if str(_ROOT) not in sys.path:
 def main():
     if not (_ROOT / "libcrypto_kernels.so").exists():
         print("C88 Constant-Time C++20 eq/lt_u64: skipped (libcrypto_kernels.so not built)")
-        return
+        return {"skipped": True}
     from kernels_ctypes import ct_eq_u64, ct_lt_u64
 
     t0 = time.perf_counter()
@@ -40,7 +40,10 @@ def main():
 
     ms = (time.perf_counter() - t0) * 1000
     print(f"C88 Constant-Time C++20 eq/lt_u64: {trials}/{trials} + 36 edges exact PASS ({ms:.1f} ms)")
+    return {"trials": trials}
 
 
 if __name__ == "__main__":
-    main()
+    _res = main()
+    if isinstance(_res, dict) and _res.get("skipped"):
+        raise SystemExit(77)

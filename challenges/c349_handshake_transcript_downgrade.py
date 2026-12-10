@@ -26,7 +26,7 @@ def main():
     rng = seeded_rng(349)
     trials = 20
     downgraded_unbound = 0
-    downgraded_transcript = 0
+    transcript_ctrl = 0
 
     for _ in range(trials):
         srv_sk = Ed25519PrivateKey.from_private_bytes(rng.randbytes(32))
@@ -47,13 +47,13 @@ def main():
         sig_tx = srv_sk.sign(hashlib.sha256(ch_mitm + epk_s).digest())
         try:
             srv_pk.verify(sig_tx, hashlib.sha256(ch_client + epk_s).digest())
-            downgraded_transcript += 1
+            transcript_ctrl += 1
         except Exception:
             pass
 
     assert downgraded_unbound == trials
-    assert downgraded_transcript == 0
-    print(f"c349_handshake_transcript_downgrade: downgraded={downgraded_unbound}/{trials}, transcript_hash_ctrl={downgraded_transcript}/{trials}")
+    assert transcript_ctrl == 0
+    print(f"c349_handshake_transcript_downgrade: downgraded={downgraded_unbound}/{trials}, transcript_hash_ctrl={transcript_ctrl}/{trials}")
 
 
 if __name__ == "__main__":

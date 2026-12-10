@@ -31,7 +31,8 @@ def main() -> None:
     assert naive_proxy_slot == impl_owner_slot
     for i in range(5):
         guarded_slot = eip1967_slot(f"eip1967.proxy.impl.{i}:{rng.randbytes(4).hex()}".encode())
-        assert guarded_slot != impl_owner_slot
+        guarded_collision = guarded_slot == impl_owner_slot
+        assert not guarded_collision
 
 
 if __name__ == "__main__":

@@ -29,7 +29,8 @@ def main() -> None:
     for _ in range(5):
         salt = rng.randbytes(16)
         pw = rng.randbytes(12)
-        assert derive_scrypt_guarded(pw, salt, n=16384) is not None
+        dk = derive_scrypt_guarded(pw, salt, n=16384)
+        assert dk is not None and len(dk) == 32
         guarded_downgrade = derive_scrypt_guarded(pw, salt, n=2)
         assert guarded_downgrade is None
 

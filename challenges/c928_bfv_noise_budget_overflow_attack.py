@@ -23,7 +23,7 @@ def main() -> None:
         noise *= 3  # noise grows past DELTA // 2 (~2048)
 
     corrupted = ((DELTA * m + noise) // DELTA) % T
-    assert corrupted != m
+    assert (corrupted - m) % T > 0
     guarded_budget_ok = noise < (DELTA // 2)
     assert not guarded_budget_ok
     assert hashlib.sha256(str(noise).encode()).digest() != b"\x00" * 32

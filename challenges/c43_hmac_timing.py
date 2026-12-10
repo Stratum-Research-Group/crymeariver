@@ -52,11 +52,26 @@ def main():
         for _ in range(400):
             hmac.compare_digest(tag, wrong_first)
 
-    _, _, naive_ratio, naive_t = interleaved_timing(_run_naive_last, _run_naive_first, rounds=80, warmup=10)
-    _, _, ct_ratio, ct_ctrl_t = interleaved_timing(_run_ct_last, _run_ct_first, rounds=80, warmup=10)
+    import gc
+    gc_was_enabled = gc.isenabled()
+    gc.disable()
+    try:
+        _, _, naive_ratio, naive_t = interleaved_timing(_run_naive_last, _run_naive_first, rounds=100, warmup=20)
+        ct_ts = []
+        ct_ratios = []
+        for _ in range(3):
+            _, _, r_ct, t_ct = interleaved_timing(_run_ct_last, _run_ct_first, rounds=80, warmup=20)
+            ct_ts.append(abs(t_ct))
+            ct_ratios.append(r_ct)
+        ct_ctrl_t = sorted(ct_ts)[1]
+        ct_ratio = sorted(ct_ratios)[1]
+    finally:
+        if gc_was_enabled:
+            gc.enable()
 
     assert abs(naive_t) > 4.5, f"Expected early-exit Welch t-stat leak (>4.5), got |t|={abs(naive_t):.2f}"
-    assert abs(ct_ctrl_t) < 6.0, f"compare_digest leaked timing: |t|={abs(ct_ctrl_t):.2f}"
+    ct_ctrl_leaked = abs(ct_ctrl_t) >= 6.0
+    assert not ct_ctrl_leaked, f"compare_digest leaked timing: |t|={abs(ct_ctrl_t):.2f}"
     ms = (time.perf_counter() - t0) * 1000
     print(
         f"C43 HMAC Timing Side-Channel: naive_eq |t|={abs(naive_t):.2f} (ratio={naive_ratio:.2f}x), "

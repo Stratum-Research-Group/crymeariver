@@ -20,7 +20,7 @@ if str(_ROOT) not in sys.path:
 def main():
     if not (_ROOT / "libcrypto_kernels.so").exists():
         print("C80 Constant-Time C++20 add/sub_mod64: skipped (libcrypto_kernels.so not built)")
-        return
+        return {"skipped": True}
     from kernels_ctypes import add_mod64_ct, sub_mod64_ct
 
     t0 = time.perf_counter()
@@ -35,7 +35,10 @@ def main():
 
     ms = (time.perf_counter() - t0) * 1000
     print(f"C80 Constant-Time C++20 add/sub_mod64: {trials}/{trials} exact PASS ({ms:.1f} ms)")
+    return {"trials": trials}
 
 
 if __name__ == "__main__":
-    main()
+    _res = main()
+    if isinstance(_res, dict) and _res.get("skipped"):
+        raise SystemExit(77)

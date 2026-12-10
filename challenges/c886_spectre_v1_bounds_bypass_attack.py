@@ -32,7 +32,8 @@ def main() -> None:
 
     # Masked index prevents OOB speculative leak
     safe_idx = 4 & (public_len - 1)
-    assert mem[safe_idx] != secret
+    safe_ctrl_leaked = mem[safe_idx] == secret
+    assert not safe_ctrl_leaked
     assert hashlib.sha256(bytes([recovered])).digest() == hashlib.sha256(bytes([secret])).digest()
 
 

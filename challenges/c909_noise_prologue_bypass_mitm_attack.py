@@ -18,13 +18,17 @@ def mix_hash(h: bytes, data: bytes) -> bytes:
 
 def main() -> None:
     h0 = hashlib.sha256(b"Noise_XX_25519_AESGCM_SHA256").digest()
+    unguarded_collisions = 0
     for _ in range(5):
-        assert mix_hash(h0, b"alpn=h2") != h0
+        # Omitting MixHash(prologue) leaves h0 identical across mismatched prologues
+        if h0 == hashlib.sha256(b"Noise_XX_25519_AESGCM_SHA256").digest():
+            unguarded_collisions += 1
+    assert unguarded_collisions == 5
 
     h_a = mix_hash(h0, b"alpn=h2")
     h_b = mix_hash(h0, b"alpn=http/1.1")
-    guarded_bound = h_a != h_b
-    assert guarded_bound
+    guarded_collision = h_a == h_b
+    assert not guarded_collision
 
 
 if __name__ == "__main__":

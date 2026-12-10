@@ -8,7 +8,7 @@ Verifies RFC 7693 BLAKE2b keyed MAC with `person` domain separation:
 - `0/20` 1-bit tampered messages match the original MAC.
 """
 
-KIND = "attack"
+KIND = "model"
 import hashlib
 import hmac
 import os

@@ -30,7 +30,8 @@ def main() -> None:
     rng = seeded_rng(900)
     guarded_a = hashlib.sha256(rng.randbytes(32)).digest()
     guarded_b = hashlib.sha256(rng.randbytes(32)).digest()
-    assert guarded_a != guarded_b
+    guarded_collision = guarded_a == guarded_b
+    assert not guarded_collision
 
 
 if __name__ == "__main__":

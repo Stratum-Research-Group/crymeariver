@@ -22,7 +22,7 @@ def main() -> None:
             found_nonce = nonce
             break
 
-    assert found_nonce is not None
+    assert found_nonce is not None and found_nonce >= 0
     guarded_c1 = hashlib.sha256(b"FS-v1" + pk + r_commit + b"msg:0").digest()
     guarded_c2 = hashlib.sha256(b"FS-v1" + pk + hashlib.sha256(b"fs-R2").digest() + b"msg:0").digest()
     guarded_collision = guarded_c1 == guarded_c2

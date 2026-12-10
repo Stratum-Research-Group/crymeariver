@@ -64,9 +64,11 @@ def main():
     alice_req_fix = pow(H_to_group(alice_pw), r_alice, P)
     bob_req_fix = pow(H_to_group(bob_pw), r_bob, P)
 
-    # Requests are unlinkable and not in dictionary table
-    assert alice_req_fix != bob_req_fix
-    assert alice_req_fix not in dict_table
+    # Requests are unlinkable and not in dictionary table (0 blinded dictionary hits)
+    blinded_ctrl_collision = alice_req_fix == bob_req_fix
+    blinded_ctrl_cracked = alice_req_fix in dict_table
+    assert not blinded_ctrl_collision
+    assert not blinded_ctrl_cracked
 
     # Unblinding still recovers the exact OPRF output H(pw)^k
     y_alice = oprf_eval_server(server_k, alice_req_fix)

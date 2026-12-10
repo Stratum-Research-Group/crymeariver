@@ -113,7 +113,8 @@ def main(path: Path | None = None):
     print(f"C11 ASCAD PCA-Template (50x2000 subsets): median_rank={med_real:.1f}/256, shuffled_ctrl={med_ctrl:.1f}/256")
     assert 0 <= rk1 < 256
     assert 0 <= med_real < 256
-    assert 32.0 < med_ctrl < 256.0
+    shuffled_ctrl_false_recovery = int(med_ctrl <= 32.0)
+    assert shuffled_ctrl_false_recovery == 0 and med_ctrl < 256.0
     return med_real, med_ctrl
 
 

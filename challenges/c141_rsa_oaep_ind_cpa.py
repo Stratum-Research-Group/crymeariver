@@ -8,7 +8,7 @@ Verifies RSA-2048 OAEP (SHA-256 / MGF1-SHA256):
 - `0/20` 1-bit tampered ciphertexts decrypt successfully.
 """
 
-KIND = "attack"
+KIND = "model"
 from cryptography.hazmat.primitives import hashes
 from cryptography.hazmat.primitives.asymmetric import padding, rsa
 

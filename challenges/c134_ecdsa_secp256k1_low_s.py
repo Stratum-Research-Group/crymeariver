@@ -9,7 +9,7 @@ Verifies ECDSA over `secp256k1`:
   and remain valid after canonicalization.
 """
 
-KIND = "attack"
+KIND = "model"
 from cryptography.hazmat.primitives import hashes
 from cryptography.hazmat.primitives.asymmetric import ec
 from cryptography.hazmat.primitives.asymmetric.utils import (

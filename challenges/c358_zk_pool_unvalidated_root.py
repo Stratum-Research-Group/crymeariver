@@ -28,7 +28,7 @@ def main():
     rng = seeded_rng(358)
     trials = 20
     forged_unvalidated = 0
-    forged_history_checked = 0
+    history_ctrl = 0
 
     for _ in range(trials):
         valid_root_history = {hashlib.sha256(rng.randbytes(32)).digest() for _ in range(16)}
@@ -40,11 +40,11 @@ def main():
         if proof_valid_for_evil_root:
             forged_unvalidated += 1
         if proof_valid_for_evil_root and evil_root in valid_root_history:
-            forged_history_checked += 1
+            history_ctrl += 1
 
     assert forged_unvalidated == trials
-    assert forged_history_checked == 0
-    print(f"c358_zk_pool_unvalidated_root: forged_unvalidated={forged_unvalidated}/{trials}, root_history_ctrl={forged_history_checked}/{trials}")
+    assert history_ctrl == 0
+    print(f"c358_zk_pool_unvalidated_root: forged_unvalidated={forged_unvalidated}/{trials}, root_history_ctrl={history_ctrl}/{trials}")
 
 
 if __name__ == "__main__":

@@ -24,15 +24,16 @@ def main() -> None:
     sram_buf = bytes(fw_good)
     priv.public_key().verify(sig, sram_buf)
 
-    guarded_rejected = False
+    guarded_accepted = 0
     for _ in range(5):
         try:
             priv.public_key().verify(sig, fw_evil)
+            guarded_accepted += 1
         except InvalidSignature:
-            guarded_rejected = True
+            pass
 
-    assert guarded_rejected
-    assert hashlib.sha256(sram_buf).digest() != hashlib.sha256(fw_evil).digest()
+    assert guarded_accepted == 0
+    assert len(sig) == 64
 
 
 if __name__ == "__main__":

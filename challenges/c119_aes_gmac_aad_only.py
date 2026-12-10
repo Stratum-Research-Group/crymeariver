@@ -7,7 +7,7 @@ Demonstrates AES-GMAC using AES-256-GCM with empty plaintext (`b""`):
 - `0/20` 1-bit AAD tamper attempts pass verification.
 """
 
-KIND = "attack"
+KIND = "model"
 import os
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 

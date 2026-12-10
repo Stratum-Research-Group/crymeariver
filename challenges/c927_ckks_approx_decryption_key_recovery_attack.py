@@ -27,7 +27,8 @@ def main() -> None:
     # Post-decryption flooding noise masks exact m + e
     flooded = (m_plus_e + 12345) % Q
     guarded_s = ((flooded - c0) * pow(c1, Q - 2, Q)) % Q
-    assert guarded_s != s
+    guarded_leaked = guarded_s == s
+    assert not guarded_leaked
     assert hashlib.sha256(str(guarded_s).encode()).digest() != hashlib.sha256(str(s).encode()).digest()
 
 

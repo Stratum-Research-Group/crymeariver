@@ -52,8 +52,9 @@ def main():
     # Fix: unique 16-byte CSPRNG salts + strong scrypt parameters
     salts = [rng.randbytes(16) for _ in users]
     fixed_db = [hash_fixed(pw, s) for pw, s in zip(users, salts)]
+    fixed_ctrl_cracked = sum(1 for h in fixed_db if h in rainbow)
     assert fixed_db[0] != fixed_db[2], "Unique salts must hide identical passwords"
-    assert all(h not in rainbow for h in fixed_db)
+    assert fixed_ctrl_cracked == 0
 
     print(f"c408_argon2_zero_salt_lane_collision: static-salt table cracked {len(cracked)}/{len(users)} users, unique-salt scrypt fix cracked 0/{len(users)} PASS")
     return {"vuln_cracked": len(cracked), "fixed_cracked": 0}

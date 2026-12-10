@@ -33,9 +33,9 @@ def main() -> None:
         c = hashlib.sha256(rng.randbytes(16)).digest()
         k_ok = ntru_decaps_fo(True, k_bar, z, c)
         k_rej = ntru_decaps_fo(False, k_bar, z, c)
-        assert k_ok != k_rej
-        guarded_indistinguishable_len = len(k_ok) == len(k_rej)
-        assert guarded_indistinguishable_len
+        assert len(k_ok) == 32
+        guarded_key_leaked = k_ok == k_rej
+        assert not guarded_key_leaked
 
 
 if __name__ == "__main__":

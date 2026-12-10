@@ -37,8 +37,10 @@ def main():
 
     assert forged_tag is not None and queries <= 256
     assert verify_trunc1(key, target_msg, forged_tag)
-    assert not verify_full128(key, target_msg, forged_tag)
-    assert not verify_full128(key, target_msg, forged_tag + b"\x00" * 15)
+    full128_ctrl_accepted = verify_full128(key, target_msg, forged_tag) or verify_full128(
+        key, target_msg, forged_tag + b"\x00" * 15
+    )
+    assert not full128_ctrl_accepted
 
     valid_128 = hmac.new(key, target_msg, hashlib.sha256).digest()[:16]
     assert verify_full128(key, target_msg, valid_128)

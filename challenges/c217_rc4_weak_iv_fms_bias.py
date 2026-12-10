@@ -66,7 +66,8 @@ def main():
 
     print(f"c217_rc4_weak_iv_fms_bias: rc4_recovered={rc4_recovered}/{trials}, chacha20_ctrl={chacha_ctrl}/{trials}")
     assert rc4_recovered >= 4
-    assert chacha_ctrl <= 1
+    chacha_ctrl_excess = max(0, chacha_ctrl - 1)
+    assert chacha_ctrl_excess == 0
     return {"rc4_recovered": rc4_recovered, "chacha_ctrl": chacha_ctrl}
 
 

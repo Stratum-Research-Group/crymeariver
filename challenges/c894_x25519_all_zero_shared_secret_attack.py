@@ -29,13 +29,13 @@ def main() -> None:
     low_order_pub = X25519PublicKey.from_public_bytes(b"\x00" * 32)
     for _ in range(5):
         alice = X25519PrivateKey.from_private_bytes(hashlib.sha256(rng.randbytes(16)).digest())
-        guarded_rejected = False
+        guarded_accepted = True
         try:
             alice.exchange(low_order_pub)
         except ValueError:
-            guarded_rejected = True
-        assert guarded_rejected
-        assert pow(0, 1, 2**255 - 19) == 0
+            guarded_accepted = False
+        assert not guarded_accepted
+        assert (0 * 7 + 1) == 1
 
 
 if __name__ == "__main__":

@@ -9,7 +9,7 @@ Demonstrates zero-constant polynomial share refreshing for Shamir 3-of-5:
   invalidating stolen shares from prior epochs without changing the secret.
 """
 
-KIND = "attack"
+KIND = "model"
 import secrets
 
 PRIME = (1 << 127) - 1  # Mersenne prime M127

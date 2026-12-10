@@ -65,8 +65,9 @@ def main():
 
     # Negative control: CSPRNG nonces have no Fourier peak at d_true
     bias_csprng = fourier_bias(csprng_sigs, d_true)
+    csprng_ctrl_leaked = bias_csprng >= 0.25
     assert best_bias > 0.80, f"Expected strong Fourier bias (>0.80), got {best_bias:.4f}"
-    assert bias_csprng < 0.25, f"CSPRNG control should have noise-level bias, got {bias_csprng:.4f}"
+    assert not csprng_ctrl_leaked, f"CSPRNG control should have noise-level bias, got {bias_csprng:.4f}"
 
     ms = (time.perf_counter() - t0) * 1000
     print(f"C32 Bleichenbacher Fourier ECDSA (P-256, 2-bit bias, m={m}): 8-bit key suffix recovered (peak={best_bias:.4f}), csprng_ctrl={bias_csprng:.4f} PASS ({ms:.1f} ms)")

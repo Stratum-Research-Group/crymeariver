@@ -9,7 +9,7 @@ Builds a 16-leaf Merkle tree with RFC 6962 domain separation (`0x00` for leaves,
 - `0/16` wrong-leaf proofs pass.
 """
 
-KIND = "attack"
+KIND = "model"
 import hashlib
 
 

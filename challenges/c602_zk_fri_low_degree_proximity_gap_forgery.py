@@ -63,7 +63,8 @@ def main():
     commit = hashlib.sha256(",".join(map(str, evals)).encode()).digest()
     fs_alpha = int.from_bytes(commit[:4], "big") % p
     folded_fixed = fri_fold(malicious_poly, fs_alpha, p)
-    assert poly_degree(folded_fixed) > max_folded_deg
+    fixed_ctrl_forged = poly_degree(folded_fixed) <= max_folded_deg
+    assert not fixed_ctrl_forged
 
     print(
         f"c602_zk_fri_low_degree_proximity_gap_forgery: deg-5 poly folded to deg-{poly_degree(folded_vuln)} "

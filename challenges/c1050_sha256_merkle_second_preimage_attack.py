@@ -38,7 +38,8 @@ def main() -> None:
         assert hashlib.sha256(ha + hb).digest() != mth_node(mth_leaf(a), mth_leaf(b))
         guarded_2leaf = mth_node(mth_leaf(a), mth_leaf(b))
         guarded_1leaf = mth_leaf(mth_leaf(a) + mth_leaf(b))
-        assert guarded_2leaf != guarded_1leaf
+        guarded_collision = guarded_2leaf == guarded_1leaf
+        assert not guarded_collision
 
 
 if __name__ == "__main__":

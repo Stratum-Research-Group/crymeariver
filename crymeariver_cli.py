@@ -527,22 +527,20 @@ def _audit_depth(exec_attacks: bool = False) -> int:
                 [_eval_ast_iter_len(n.iter, consts) for n in ast.walk(tree) if isinstance(n, (ast.For, ast.comprehension))]
                 + [0]
             )
-            assert_idents = [
-                n.id.lower()
-                for a_node in non_const_asserts
-                for n in ast.walk(a_node.test)
-                if isinstance(n, ast.Name)
-            ] + [
-                n.attr.lower()
-                for a_node in non_const_asserts
-                for n in ast.walk(a_node.test)
-                if isinstance(n, ast.Attribute)
-            ]
-            has_ctrl = any(any(tok in ident for tok in _AUDIT_CTRL_TOKENS) for ident in assert_idents)
             has_zero_false = any(_is_zero_false_or_not(a_node.test) for a_node in non_const_asserts)
             has_pos_arm = any(_is_positive_arm(a_node.test) for a_node in non_const_asserts)
-            has_neg_arm = any(_is_neg_or_bounded_ctrl(a_node.test) for a_node in non_const_asserts)
-            has_two_arms = has_ctrl and (has_zero_false or (has_pos_arm and has_neg_arm))
+            has_ctrl_zero_arm = any(
+                _is_zero_false_or_not(a_node.test)
+                and any(
+                    any(tok in ident for tok in _AUDIT_CTRL_TOKENS)
+                    for ident in (
+                        [n.id.lower() for n in ast.walk(a_node.test) if isinstance(n, ast.Name)]
+                        + [n.attr.lower() for n in ast.walk(a_node.test) if isinstance(n, ast.Attribute)]
+                    )
+                )
+                for a_node in non_const_asserts
+            )
+            has_two_arms = has_ctrl_zero_arm and has_pos_arm
             has_self_tautology = any(
                 isinstance(a_node.test, ast.Compare)
                 and len(a_node.test.comparators) == 1

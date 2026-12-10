@@ -5,7 +5,7 @@ Verifies that single-bit AAD tampering or tag bit-flips are rejected 50/50
 times under ChaCha20-Poly1305 while authentic ciphertexts decrypt cleanly.
 """
 
-KIND = "attack"
+KIND = "model"
 
 import os
 import time

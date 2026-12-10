@@ -7,7 +7,7 @@ Generates 10 self-signed X.509 v3 certificates with Ed25519 keys and verifies:
 - `0/10` 1-bit tampered TBS-certificate payloads pass signature verification.
 """
 
-KIND = "attack"
+KIND = "model"
 from datetime import datetime, timedelta, timezone
 from cryptography import x509
 from cryptography.hazmat.primitives.asymmetric import ed25519

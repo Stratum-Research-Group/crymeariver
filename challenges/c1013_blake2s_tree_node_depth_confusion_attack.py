@@ -32,7 +32,8 @@ def main() -> None:
         data = rng.randbytes(24)
         leaf = hashlib.blake2s(data, fanout=2, depth=2, leaf_size=64, node_depth=0, node_offset=idx).digest()
         parent = hashlib.blake2s(data, fanout=2, depth=2, leaf_size=64, node_depth=1, node_offset=idx).digest()
-        assert leaf != parent
+        guarded_depth_collision = leaf == parent
+        assert not guarded_depth_collision
 
 
 if __name__ == "__main__":

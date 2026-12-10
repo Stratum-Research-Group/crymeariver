@@ -26,8 +26,8 @@ def main() -> None:
     aead = AESGCM(key)
     ct1 = aead.encrypt(b"\x01" * 12, secret + b"token=SECRET", b"")
     ct2 = aead.encrypt(b"\x02" * 12, secret + b"token=XXXXXX", b"")
-    guarded_equal_len = len(ct1) == len(ct2)
-    assert guarded_equal_len
+    guarded_len_diff = len(ct1) - len(ct2)
+    assert guarded_len_diff == 0
 
 
 if __name__ == "__main__":

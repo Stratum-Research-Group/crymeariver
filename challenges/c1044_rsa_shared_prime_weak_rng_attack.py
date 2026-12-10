@@ -19,8 +19,8 @@ def main() -> None:
     for _ in range(5):
         assert math.gcd(n1, n2) == p
 
-    guarded_gcd = math.gcd(n1, n3)
-    assert guarded_gcd == 1
+    guarded_factored = math.gcd(n1, n3) > 1
+    assert not guarded_factored
     assert hashlib.sha256(str(n1).encode()).digest() != b"\x00" * 32
 
 

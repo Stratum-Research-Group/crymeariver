@@ -28,7 +28,8 @@ def main() -> None:
     rng = seeded_rng(1052)
     guarded_a1 = hashlib.sha256(b"FrodoKEM-A:" + rng.randbytes(16)).digest()
     guarded_a2 = hashlib.sha256(b"FrodoKEM-A:" + rng.randbytes(16)).digest()
-    assert guarded_a1 != guarded_a2
+    guarded_collision = guarded_a1 == guarded_a2
+    assert not guarded_collision
 
 
 if __name__ == "__main__":
