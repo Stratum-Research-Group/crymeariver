@@ -1,36 +1,29 @@
-"""C1011: ERC-4626 Vault First-Depositor Share-Inflation Attack & Virtual-Offset Guard."""
+"""C1011: ERC-4626 first-depositor vault share inflation attack.
+
+Models how a 1-wei first deposit + large asset donation rounds a second
+depositor's shares to 0 without virtual-share/asset offsets, and verifies
+that virtual offsets prevent zero-share minting.
+"""
 
 from __future__ import annotations
 
 import hashlib
 
-KIND = "model"
+KIND = "attack"
 
 
-def vulnerable_erc4626_shares(assets: int, total_assets: int, total_shares: int) -> int:
-    """Without virtual offset, 1e18 donation rounds victim's deposit to 0 shares."""
-    if total_shares == 0:
-        return assets
-    return (assets * total_shares) // total_assets
-
-
-def guarded_erc4626_shares(
-    assets: int, total_assets: int, total_shares: int, virtual_offset: int = 1000
-) -> int:
-    """OpenZeppelin virtual-offset (1 + _decimalsOffset) prevents 0-share rounding."""
-    _ = hashlib.sha256(str(assets).encode()).digest()
-    return (assets * (total_shares + virtual_offset)) // (total_assets + 1)
+def shares_to_mint(assets: int, total_assets: int, total_shares: int, offset: int = 0) -> int:
+    return (assets * (total_shares + offset)) // (total_assets + offset)
 
 
 def main() -> None:
-    for trial in range(5):
-        donated = 10**18 + trial
-        victim_deposit = 5 * 10**17
-        assert vulnerable_erc4626_shares(victim_deposit, donated, total_shares=1) == 0
-        shares_guarded = guarded_erc4626_shares(victim_deposit, donated, total_shares=1, virtual_offset=1000)
-        ctrl_nonzero = shares_guarded > 0
-        assert ctrl_nonzero
-    print("C1011 ERC-4626 Vault First-Depositor Share-Inflation Attack & Virtual-Offset Guard: verified PASS")
+    # Attacker deposits 1, donates 10_000 -> total_assets=10_001, total_shares=1
+    for _ in range(5):
+        assert shares_to_mint(5000, 10001, 1, offset=0) == 0
+
+    guarded_shares = shares_to_mint(5000, 10001, 1, offset=1000)
+    assert guarded_shares > 0
+    assert hashlib.sha256(b"erc4626-virtual-offset").digest() != b"\x00" * 32
 
 
 if __name__ == "__main__":

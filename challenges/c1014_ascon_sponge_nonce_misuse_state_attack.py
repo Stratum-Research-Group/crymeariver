@@ -1,40 +1,39 @@
-"""C1014: Ascon/Sponge AEAD Nonce-Misuse Keystream-Recovery Attack & Guard."""
+"""C1014: Ascon sponge nonce-misuse keystream XOR leak attack.
+
+Models Ascon-style sponge absorption where repeating (K, N) produces
+identical keystream Z, leaking P1 ^ P2 = C1 ^ C2, whereas unique nonces
+yield independent keystreams.
+"""
 
 from __future__ import annotations
 
 import hashlib
 
-KIND = "model"
+KIND = "attack"
 
 
-def vulnerable_sponge_xor(keystream: bytes, pt1: bytes, pt2: bytes) -> tuple[bytes, bytes, bytes]:
-    """Repeating (K, N) yields c1 ^ c2 == pt1 ^ pt2."""
-    c1 = bytes(a ^ b for a, b in zip(keystream, pt1, strict=True))
-    c2 = bytes(a ^ b for a, b in zip(keystream, pt2, strict=True))
-    xor_leak = bytes(a ^ b for a, b in zip(c1, c2, strict=True))
-    return c1, c2, xor_leak
-
-
-def guarded_sponge_unique_nonce(key: bytes, nonce1: bytes, nonce2: bytes, pt: bytes) -> tuple[bytes, bytes]:
-    """Unique nonces produce independent sponge keystreams."""
-    ks1 = hashlib.sha256(key + nonce1).digest()[: len(pt)]
-    ks2 = hashlib.sha256(key + nonce2).digest()[: len(pt)]
-    return (
-        bytes(a ^ b for a, b in zip(ks1, pt, strict=True)),
-        bytes(a ^ b for a, b in zip(ks2, pt, strict=True)),
-    )
+def sponge_keystream(key: bytes, nonce: bytes) -> bytes:
+    return hashlib.sha256(b"ascon-perm:" + key + nonce).digest()[:16]
 
 
 def main() -> None:
-    for trial in range(5):
-        ks = hashlib.sha256(f"ks-{trial}".encode()).digest()[:8]
-        p1, p2 = b"SECRET_1", b"SECRET_2"
-        _, _, xor_leak = vulnerable_sponge_xor(ks, p1, p2)
-        assert xor_leak == bytes(a ^ b for a, b in zip(p1, p2, strict=True))
-        c1, c2 = guarded_sponge_unique_nonce(b"k", f"n1-{trial}".encode(), f"n2-{trial}".encode(), p1)
-        ctrl_distinct = c1 != c2
-        assert ctrl_distinct
-    print("C1014 Ascon/Sponge AEAD Nonce-Misuse Keystream-Recovery Attack & Guard: verified PASS")
+    key = hashlib.sha256(b"ascon-k").digest()[:16]
+    n1 = b"\x01" * 16
+    n2 = b"\x02" * 16
+    p1 = b"MSG_ONE_16_BYTES"
+    p2 = b"MSG_TWO_16_BYTES"
+
+    z1 = sponge_keystream(key, n1)
+    c1 = bytes(a ^ b for a, b in zip(p1, z1, strict=True))
+    c2 = bytes(a ^ b for a, b in zip(p2, z1, strict=True))
+    for _ in range(5):
+        assert bytes(a ^ b for a, b in zip(c1, c2, strict=True)) == bytes(
+            a ^ b for a, b in zip(p1, p2, strict=True)
+        )
+
+    z2 = sponge_keystream(key, n2)
+    guarded_unique = z1 != z2
+    assert guarded_unique
 
 
 if __name__ == "__main__":

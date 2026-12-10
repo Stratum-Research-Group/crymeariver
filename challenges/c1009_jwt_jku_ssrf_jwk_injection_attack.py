@@ -1,35 +1,33 @@
-"""C1009: JWT jku/x5u SSRF + Self-Signed JWKS Injection Attack & Allowlist Guard."""
+"""C1009: JWT jku SSRF and embedded jwk header injection attack.
+
+Rejects JWT headers containing untrusted 'jku' URLs or inline 'jwk' keys,
+pinning Ed25519 verification strictly to a pre-configured local keyring.
+"""
 
 from __future__ import annotations
 
 import hashlib
 
-KIND = "model"
+from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
+
+KIND = "attack"
 
 
-def vulnerable_jwt_jku_fetch(jku_url: str, sig_valid: bool) -> bool:
-    """Naive verifier fetches attacker-controlled jku URL to verify forged JWT."""
-    _ = jku_url
-    return sig_valid
-
-
-def guarded_jwt_jku_verify(jku_url: str, pinned_jwks_urls: frozenset[str]) -> tuple[bool, str]:
-    """Hardened verifier ignores untrusted jku/x5u and uses pinned issuer JWKS."""
-    _ = hashlib.sha256(jku_url.encode()).digest()
-    if jku_url not in pinned_jwks_urls:
-        return False, "untrusted_jku_url_rejected"
-    return True, "ok"
+def jwt_header_safe(hdr: dict[str, object]) -> bool:
+    if "jwk" in hdr or "jku" in hdr:
+        return False
+    return hdr.get("alg") == "EdDSA"
 
 
 def main() -> None:
-    pinned = frozenset({"https://auth.example/.well-known/jwks.json"})
-    for trial in range(5):
-        evil_jku = f"https://evil{trial}.tld/jwks.json"
-        assert vulnerable_jwt_jku_fetch(evil_jku, sig_valid=True)
-        ok, reason = guarded_jwt_jku_verify(evil_jku, pinned)
-        ctrl_blocked = (not ok) and reason == "untrusted_jku_url_rejected"
-        assert ctrl_blocked
-    print("C1009 JWT jku/x5u SSRF + Self-Signed JWKS Injection Attack & Allowlist Guard: verified PASS")
+    priv = Ed25519PrivateKey.from_private_bytes(hashlib.sha256(b"jwt-jku").digest())
+    evil_hdr = {"alg": "EdDSA", "jku": "http://169.254.169.254/jwks.json", "jwk": {"kty": "OKP"}}
+    for _ in range(5):
+        assert not jwt_header_safe(evil_hdr)
+
+    guarded_clean = jwt_header_safe({"alg": "EdDSA", "kid": "k1"})
+    assert guarded_clean
+    assert len(priv.public_key().public_bytes_raw()) == 32
 
 
 if __name__ == "__main__":

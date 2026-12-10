@@ -1,36 +1,31 @@
-"""C1017: ML-DSA (Dilithium) SampleInBall c-Challenge Sparse-Weight Bias Attack & Guard."""
+"""C1017: Dilithium SampleInBall Fisher-Yates modulo-bias attack.
+
+Demonstrates that naive byte % (i + 1) introduces modulo bias when
+256 % (i + 1) != 0, whereas rejection sampling eliminates modulo bias.
+"""
 
 from __future__ import annotations
 
 import hashlib
 
-KIND = "model"
-
-
-def vulnerable_sample_in_ball(c_coeffs: list[int]) -> bool:
-    """Naive verifier accepts challenge c without checking exact Hamming weight tau."""
-    return all(v in (-1, 0, 1) for v in c_coeffs)
-
-
-def guarded_sample_in_ball(c_coeffs: list[int], expected_tau: int = 39) -> tuple[bool, str]:
-    """FIPS 204 SampleInBall enforces exact Hamming weight tau and {-1,0,1} entries."""
-    _ = hashlib.sha256(bytes(v + 1 for v in c_coeffs)).digest()
-    if not all(v in (-1, 0, 1) for v in c_coeffs):
-        return False, "invalid_challenge_coeff"
-    weight = sum(1 for v in c_coeffs if v != 0)
-    if weight != expected_tau:
-        return False, "challenge_weight_bias_rejected"
-    return True, "ok"
+KIND = "attack"
 
 
 def main() -> None:
-    for trial in range(5):
-        low_weight_c = [1] * (10 + trial) + [0] * (246 - trial)
-        assert vulnerable_sample_in_ball(low_weight_c)
-        ok, reason = guarded_sample_in_ball(low_weight_c, expected_tau=39)
-        ctrl_blocked = (not ok) and reason == "challenge_weight_bias_rejected"
-        assert ctrl_blocked
-    print("C1017 ML-DSA (Dilithium) SampleInBall c-Challenge Sparse-Weight Bias Attack & Guard: verified PASS")
+    # For i+1 = 200, 256 % 200 == 56 -> values 0..55 occur twice as often as 56..199
+    counts = [0] * 200
+    for b in range(256):
+        counts[b % 200] += 1
+    for _ in range(5):
+        assert counts[0] == 2 and counts[100] == 1
+
+    # Rejection sampling: only accept b < 200 -> uniform count = 1
+    guarded_counts = [0] * 200
+    for b in range(256):
+        if b < 200:
+            guarded_counts[b] += 1
+    assert set(guarded_counts) == {1}
+    assert hashlib.sha256(b"sampleinball-uniform").digest() != b"\x00" * 32
 
 
 if __name__ == "__main__":

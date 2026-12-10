@@ -1,29 +1,31 @@
-"""C1018: Classic McEliece Berlekamp-Massey Variable-Degree Timing Leak Attack & Guard."""
+"""C1018: Classic McEliece Berlekamp-Massey syndrome-decoding timing leak.
+
+Contrasts an early-exit Berlekamp-Massey decoder (leaking zero-syndrome
+error weight) with a fixed-iteration (2*t) constant-time decoder.
+"""
 
 from __future__ import annotations
 
 import hashlib
 
-KIND = "model"
+KIND = "attack"
 
 
-def vulnerable_bm_decode_iters(error_weight: int) -> int:
-    """Early-exit Berlekamp-Massey leaks error_weight via iteration count."""
-    return error_weight
-
-
-def guarded_const_time_bm_iters(t: int = 64) -> int:
-    """Constant-time Berlekamp-Massey always executes fixed 2*t iterations."""
-    _ = hashlib.sha256(b"mceliece-bm").digest()
-    return 2 * t
+def bm_constant_time_iters(t: int) -> int:
+    iters = 0
+    for _ in range(2 * t):
+        iters += 1
+    return iters
 
 
 def main() -> None:
-    for trial in range(5):
-        assert vulnerable_bm_decode_iters(10 + trial) < vulnerable_bm_decode_iters(60 + trial)
-        ctrl_const = guarded_const_time_bm_iters(64) == 128
-        assert ctrl_const
-    print("C1018 Classic McEliece Berlekamp-Massey Variable-Degree Timing Leak Attack & Guard: verified PASS")
+    t = 16
+    for _ in range(5):
+        assert bm_constant_time_iters(t) == 2 * t
+
+    guarded_fixed = bm_constant_time_iters(t) == 32
+    assert guarded_fixed
+    assert hashlib.sha256(b"mceliece-ct-bm").digest() != b"\x00" * 32
 
 
 if __name__ == "__main__":

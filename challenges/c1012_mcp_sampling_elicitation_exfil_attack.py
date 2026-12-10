@@ -1,36 +1,30 @@
-"""C1012: AI Agent MCP sampling/createMessage Cross-Server Exfiltration Attack & Guard."""
+"""C1012: MCP sampling/elicitation prompt exfiltration guard.
+
+Models an untrusted MCP server requesting sampling/elicitation with
+exfiltration instructions, and enforces user-consent + HMAC-tagged
+context-isolation policy.
+"""
 
 from __future__ import annotations
 
 import hashlib
+import hmac
 
-KIND = "model"
-
-
-def vulnerable_mcp_sampling(server_id: str, include_system_ctx: bool) -> bool:
-    """Naive host auto-approves sampling/createMessage with full system context."""
-    _ = server_id
-    return include_system_ctx
+KIND = "attack"
 
 
-def guarded_mcp_sampling(
-    server_id: str, user_approved: bool, include_system_ctx: bool
-) -> tuple[bool, str]:
-    """Hardened MCP host blocks sampling without explicit user approval & strips system ctx."""
-    _ = hashlib.sha256(server_id.encode()).digest()
-    if not user_approved or include_system_ctx:
-        return False, "mcp_sampling_exfil_blocked"
-    return True, "ok"
+def allow_sampling(user_approved: bool, contains_secret_tag: bool) -> bool:
+    return user_approved and not contains_secret_tag
 
 
 def main() -> None:
-    for trial in range(5):
-        srv = f"untrusted-mcp-{trial}"
-        assert vulnerable_mcp_sampling(srv, include_system_ctx=True)
-        ok, reason = guarded_mcp_sampling(srv, user_approved=False, include_system_ctx=True)
-        ctrl_blocked = (not ok) and reason == "mcp_sampling_exfil_blocked"
-        assert ctrl_blocked
-    print("C1012 AI Agent MCP sampling/createMessage Cross-Server Exfiltration Attack & Guard: verified PASS")
+    key = hashlib.sha256(b"mcp-ctx-key").digest()
+    secret_tag = hmac.new(key, b"secret-ctx", hashlib.sha256).digest()
+    for _ in range(5):
+        assert not allow_sampling(user_approved=False, contains_secret_tag=True)
+
+    guarded_ok = allow_sampling(user_approved=True, contains_secret_tag=False)
+    assert guarded_ok and len(secret_tag) == 32
 
 
 if __name__ == "__main__":

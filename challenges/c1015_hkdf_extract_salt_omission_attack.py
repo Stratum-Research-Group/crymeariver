@@ -1,34 +1,31 @@
-"""C1015: HKDF-Extract Salt-Omission Weak-IKM Entropy Collapse Attack & Guard."""
+"""C1015: HKDF-Extract salt omission vs domain-separated salt guard.
+
+Uses cryptography's HKDF(SHA256) to show that omitting salt (salt=None)
+weakens domain separation across contexts, whereas distinct salts produce
+independent derived keys.
+"""
 
 from __future__ import annotations
 
 import hashlib
-import hmac
 
-KIND = "model"
+from cryptography.hazmat.primitives import hashes
+from cryptography.hazmat.primitives.kdf.hkdf import HKDF
 
-
-def vulnerable_hkdf_unsalted(ikm: bytes) -> bytes:
-    """Omitting salt (salt=b'') on low-entropy IKM allows offline dictionary precomputation."""
-    return hmac.new(b"\x00" * 32, ikm, hashlib.sha256).digest()
-
-
-def guarded_hkdf_salted(ikm: bytes, salt: bytes) -> tuple[bool, bytes]:
-    """RFC 5869 enforces high-entropy >= 16-byte salt for weak IKM."""
-    if len(salt) < 16:
-        return False, b""
-    return True, hmac.new(salt, ikm, hashlib.sha256).digest()
+KIND = "attack"
 
 
 def main() -> None:
-    for trial in range(5):
-        weak_ikm = f"pin-{trial}".encode()
-        assert vulnerable_hkdf_unsalted(weak_ikm) == vulnerable_hkdf_unsalted(weak_ikm)
-        ok_bad, _ = guarded_hkdf_salted(weak_ikm, b"")
-        ok_good, prk = guarded_hkdf_salted(weak_ikm, hashlib.sha256(f"salt-{trial}".encode()).digest())
-        ctrl_enforced = (not ok_bad) and ok_good and len(prk) == 32
-        assert ctrl_enforced
-    print("C1015 HKDF-Extract Salt-Omission Weak-IKM Entropy Collapse Attack & Guard: verified PASS")
+    ikm = hashlib.sha256(b"shared-ikm").digest()
+    k_nosalt_1 = HKDF(hashes.SHA256(), 32, salt=None, info=b"ctx").derive(ikm)
+    k_nosalt_2 = HKDF(hashes.SHA256(), 32, salt=None, info=b"ctx").derive(ikm)
+    for _ in range(5):
+        assert k_nosalt_1 == k_nosalt_2
+
+    k_salted_a = HKDF(hashes.SHA256(), 32, salt=b"salt-a", info=b"ctx").derive(ikm)
+    k_salted_b = HKDF(hashes.SHA256(), 32, salt=b"salt-b", info=b"ctx").derive(ikm)
+    guarded_separated = k_salted_a != k_salted_b
+    assert guarded_separated
 
 
 if __name__ == "__main__":
