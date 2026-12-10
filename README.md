@@ -41,7 +41,7 @@
 Crymeariver is built around four strict engineering principles:
 
 1. **Reproducible Weaknesses Paired with Controls:**  
-   Every `KIND = "attack"` script (`284` substantive attack reproductions across `C1`–`C860`) is AST-verified by `audit-depth` to import a crypto library or vector fixture, execute a loop `>= 5`, and assert a negative-control arm (e.g., `b=0` HNP control, RSA-OAEP against Hastad $e=3$, verify-before-release against Bellcore CRT faults, Encrypt-then-MAC against CBC padding oracle, unique-nonce controls against AES-GCM/CTR/OFB, CSPRNG controls against MT19937/ECDSA-LCG, Feldman VSS against Shamir malleability, and HMAC against SHA-256 length extension). The remaining `776` `KIND = "model"` scripts cover RFC/ACVP/Wycheproof conformance, C++20 CT-kernel equivalence, milestone gates, and guard/invariant models.
+   Every `KIND = "attack"` script (`284` substantive attack reproductions across `C1`–`C860`) is AST-verified by `audit-depth` to import a crypto library or vector fixture, execute a loop `>= 5`, and assert a negative-control arm (e.g., `b=0` HNP control, RSA-OAEP against Hastad $e=3$, verify-before-release against Bellcore CRT faults, Encrypt-then-MAC against CBC padding oracle, unique-nonce controls against AES-GCM/CTR/OFB, CSPRNG controls against MT19937/ECDSA-LCG, Feldman VSS against Shamir malleability, and HMAC against SHA-256 length extension). The remaining `776` `KIND = "model"` scripts cover RFC/ACVP/Wycheproof conformance, C++20 CT-kernel equivalence, milestone gates, and guard/invariant predicates.
 2. **Strict Target Boundaries:**  
    All demonstrations target **published historical factorizations** (RSA-896, RSA-250) or **locally generated, deterministic seeded keys, oracles, and fault models**. None of the scripts attack external systems or break properly generated, full-entropy RSA-3072, P-384, or FIPS 203/204/205 keys.
 3. **Bare-Metal C++20 & GPU Acceleration:**  
@@ -104,7 +104,7 @@ make all && ./crypto_kernels
 
 ### 2. Run the 1060-Challenge Suite
 ```bash
-# Full parallelized fast sweep (~61s on 8 cores) regenerating RESULTS.md + RESULTS.json
+# Full parallelized fast sweep (~9–10 min on 6 cores) regenerating RESULTS.md + RESULTS.json
 python3 challenges/run_all.py --fast --json --summary --jobs 8 --seed 1337
 
 # Filter by challenge ID or category
@@ -180,7 +180,7 @@ For the complete 1060-challenge index with exact weakness descriptions and mitig
 | **Extreme Real-World & Sexcentennial (`v8.0`–`v10.0`)** | `C401`–`C600` | COSE/Kerberos, Double Ratchet, Smart anomalous curve, Williams $p+1$, Berlekamp–Massey, Herding, DROWN, JWT `kid`, TLS 0-RTT, QUIC/DTLS/QPACK, Sigstore/TUF, EMV/BLE KNOB/WPA3/KRACK, Web3/Groth16/Plookup, SPDZ/Yao/ORAM/Mironov DP/DLG, 28 CT-ASM `0 jcc` kernels, `C500`/`C550`/`C600` gates | Completed |
 | **Frontier Waves & Exploit Chains (`v11.0.0`)** | `C601`–`C650` | 30 frontier challenges (Advanced ZK, UOV/NTRU/RLWE/Simon/QROM, BER/DER/X.509/EFAIL/Dual_EC/HSM, AES DFA/Ed25519 fault/Hertzbleed/DOM/2nd-order CPA, BitForge/MuSig2/CKKS/OT/PSI-CA, MLS/PQXDH/WebAuthn/PKCE/OPAQUE), **20 multi-stage exploit chains (`C631`–`C650`)**, pure Lean 4 proofs, interactive GitHub Pages dashboard, 13 `docs/` deep-dive guides | Completed |
 | **Septingentennial & PQC/TEE/ZK (`v12.0.0`)** | `C651`–`C700` | 50 challenges (TEEs, McEliece/SIDH, KZG/HyperNova, Cloud KMS, SAML XSW, C2PA, Wycheproof/RFC OpenSSL conformance, `C700` gate), `C3`/`C7` `--fast` support, C++20 PQC Barrett/Montgomery CT kernels, and 5 standalone Lean 4 specs (`make lean-check`, `C13` pilot) | **Current** |
-| **Next Horizon (`v12.0.0+`)** | `C701`–`C860` | 160 next-gen items (`C701` ML-KEM-768 FO timing, `C702` FROST with RFC 9591 signing vector + 5-seed share recovery, `C742` RSA-2048 RFC 7517 KAT + Bellcore fault, plus promoted `C713`/`C714`/`C717`/`C719`/`C722`/`C733`/`C737`/`C744` attacks and `C751`–`C860` guard/conformance models) | **Current** |
+| **Next Horizon (`v12.0.0+`)** | `C701`–`C860` | 160 next-gen items (`C701` ML-KEM-768 FO timing, `C702` FROST with RFC 9591 signing vector + 5-seed share recovery, `C742` RSA-2048 RFC 7517 KAT + Bellcore fault, plus promoted `C713`/`C714`/`C717`/`C719`/`C722`/`C733`/`C737`/`C744` attacks and `C751`–`C860` guard/conformance models) | Completed |
 
 ---
 
