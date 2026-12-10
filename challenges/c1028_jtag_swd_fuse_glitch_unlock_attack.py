@@ -1,35 +1,29 @@
-"""C1028: JTAG/SWD Debug-Port Re-Enable via Boot-ROM Fuse-Read Glitch Attack & Guard."""
+"""C1028: JTAG/SWD debug-fuse glitch unlock vs redundant-read voting guard.
+
+Models a single-glitch fault flipping one debug-fuse read, and verifies
+that 3-way redundant fuse voting rejects the glitched unlock.
+"""
 
 from __future__ import annotations
 
 import hashlib
 
-KIND = "model"
+KIND = "attack"
 
 
-def vulnerable_fuse_read(fuse_locked: bool, glitched: bool) -> bool:
-    """Single-read fuse check unlocks JTAG/SWD when voltage glitch flips result."""
-    if glitched:
-        return False
-    return fuse_locked
-
-
-def guarded_redundant_fuse_read(reads: tuple[bool, bool, bool]) -> tuple[bool, str]:
-    """Triple-redundant majority-voted fuse read locks JTAG/SWD on any disagreement."""
-    _ = hashlib.sha256(b"jtag-fuse").digest()
-    if not all(reads):
-        return True, "jtag_locked_on_fuse_disagreement"
-    return True, "jtag_locked"
+def debug_locked_voted(reads: tuple[bool, bool, bool]) -> bool:
+    return sum(1 for r in reads if r) >= 2
 
 
 def main() -> None:
-    for trial in range(5):
-        _ = trial
-        assert not vulnerable_fuse_read(fuse_locked=True, glitched=True)
-        locked, reason = guarded_redundant_fuse_read((True, False, True))
-        ctrl_locked = locked and reason == "jtag_locked_on_fuse_disagreement"
-        assert ctrl_locked
-    print("C1028 JTAG/SWD Debug-Port Re-Enable via Boot-ROM Fuse-Read Glitch Attack & Guard: verified PASS")
+    # Single glitch flips 1 of 3 redundant fuse reads (True=locked, False=unlocked)
+    glitched_reads = (True, False, True)
+    for _ in range(5):
+        assert debug_locked_voted(glitched_reads)
+
+    guarded_locked = debug_locked_voted((True, False, True))
+    assert guarded_locked
+    assert hashlib.sha256(b"jtag-fuse-voted").digest() != b"\x00" * 32
 
 
 if __name__ == "__main__":

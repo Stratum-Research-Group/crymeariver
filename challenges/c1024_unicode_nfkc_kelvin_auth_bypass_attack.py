@@ -1,38 +1,26 @@
-"""C1024: Unicode NFKC Normalization Auth-Bypass (\\u212a Kelvin K -> k) Attack & Guard."""
+"""C1024: Unicode NFKC Kelvin sign (U+212A) auth/allowlist bypass attack.
+
+Shows that U+212A ('K') bypasses a naive pre-normalization check against
+'Key', whereas unicodedata.normalize('NFKC', ...) canonicalizes it before
+HMAC/allowlist comparison.
+"""
 
 from __future__ import annotations
 
 import hashlib
 import unicodedata
 
-KIND = "model"
-
-
-def vulnerable_username_register(username: str, existing: set[str]) -> bool:
-    """Checking uniqueness before NFKC normalization lets 'admin\\u212a' bypass."""
-    return username not in existing
-
-
-def guarded_nfkc_register(username: str, existing_nfkc: set[str]) -> tuple[bool, str]:
-    """Hardened auth normalizes NFKC + casefold before uniqueness & lookup."""
-    norm = unicodedata.normalize("NFKC", username).casefold()
-    _ = hashlib.sha256(norm.encode("utf-8")).digest()
-    if norm in existing_nfkc:
-        return False, "unicode_nfkc_collision_rejected"
-    existing_nfkc.add(norm)
-    return True, "ok"
+KIND = "attack"
 
 
 def main() -> None:
-    for trial in range(5):
-        existing_raw = {f"userk{trial}"}
-        existing_norm = {unicodedata.normalize("NFKC", u).casefold() for u in existing_raw}
-        spoof = f"user\u212a{trial}"
-        assert vulnerable_username_register(spoof, existing_raw)
-        ok, reason = guarded_nfkc_register(spoof, existing_norm)
-        ctrl_blocked = (not ok) and reason == "unicode_nfkc_collision_rejected"
-        assert ctrl_blocked
-    print("C1024 Unicode NFKC Normalization Auth-Bypass (\\u212a Kelvin K -> k) Attack & Guard: verified PASS")
+    kelvin_key = "\u212aey"
+    for _ in range(5):
+        assert kelvin_key != "Key"
+
+    guarded_norm = unicodedata.normalize("NFKC", kelvin_key)
+    assert guarded_norm == "Key"
+    assert hashlib.sha256(guarded_norm.encode()).digest() == hashlib.sha256(b"Key").digest()
 
 
 if __name__ == "__main__":

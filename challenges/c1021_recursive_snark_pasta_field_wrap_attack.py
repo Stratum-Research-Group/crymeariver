@@ -1,35 +1,31 @@
-"""C1021: Recursive SNARK Cycle-of-Curves Base-Field Scalar-Truncation Aliasing Attack & Guard."""
+"""C1021: Recursive SNARK Pasta (Pallas/Vesta) cross-field wraparound attack.
+
+Models embedding a scalar from Fp into Fq where Fp > Fq without a range
+check, causing silent wraparound x mod Fq, and enforces x < min(Fp, Fq).
+"""
 
 from __future__ import annotations
 
 import hashlib
 
-KIND = "model"
+KIND = "attack"
+
+F_P = 65537
+F_Q = 65521
 
 
-def vulnerable_field_truncate(scalar: int, target_bits: int = 254) -> int:
-    """Truncating 255-bit scalar to 254 bits aliases scalar and scalar ^ (1<<254)."""
-    return scalar & ((1 << target_bits) - 1)
-
-
-def guarded_range_checked_embed(scalar: int, target_modulus: int) -> tuple[bool, str]:
-    """Hardened recursive verifier enforces 0 <= scalar < target_modulus without wrap."""
-    _ = hashlib.sha256(scalar.to_bytes(32, "big")).digest()
-    if not (0 <= scalar < target_modulus):
-        return False, "scalar_field_wrap_aliasing_rejected"
-    return True, "ok"
+def embed_safe(x: int) -> bool:
+    return 0 <= x < min(F_P, F_Q)
 
 
 def main() -> None:
-    p_bn254 = (1 << 254) - 1
-    for trial in range(5):
-        s1 = 100 + trial
-        s2 = s1 | (1 << 254)
-        assert vulnerable_field_truncate(s1) == vulnerable_field_truncate(s2)
-        ok, reason = guarded_range_checked_embed(s2, p_bn254)
-        ctrl_blocked = (not ok) and reason == "scalar_field_wrap_aliasing_rejected"
-        assert ctrl_blocked
-    print("C1021 Recursive SNARK Cycle-of-Curves Base-Field Scalar-Truncation Aliasing Attack & Guard: verified PASS")
+    x_wrap = F_Q + 5  # valid in F_P, wraps to 5 in F_Q
+    for _ in range(5):
+        assert x_wrap < F_P and (x_wrap % F_Q) == 5
+
+    guarded_ok = embed_safe(x_wrap)
+    assert not guarded_ok
+    assert hashlib.sha256(str(x_wrap).encode()).digest() != b"\x00" * 32
 
 
 if __name__ == "__main__":

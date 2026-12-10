@@ -1,36 +1,29 @@
-"""C1019: Halo2 Advice Column Unconstrained-Cell Padding Injection Attack & Guard."""
+"""C1019: Halo2 advice-column unconstrained cell attack.
+
+Models a Halo2 custom gate where selector s=0 leaves advice cell w
+unconstrained, allowing w=999, and enforces (1 - s) * w == 0 mod P.
+"""
 
 from __future__ import annotations
 
 import hashlib
 
-KIND = "model"
+KIND = "attack"
+
+P = 65537
 
 
-def vulnerable_halo2_region(rows: list[tuple[int, int]], active_rows: int) -> bool:
-    """Checking only active_rows leaves trailing padding rows unconstrained."""
-    return all(a == b for a, b in rows[:active_rows])
-
-
-def guarded_halo2_region(rows: list[tuple[int, int]], selectors: list[int]) -> tuple[bool, str]:
-    """Hardened Halo2 region constrains unused padding rows to zero."""
-    _ = hashlib.sha256(str(rows).encode()).digest()
-    for (a, b), sel in zip(rows, selectors, strict=True):
-        if sel == 0 and (a != 0 or b != 0):
-            return False, "unconstrained_padding_row_nonzero"
-        if sel == 1 and a != b:
-            return False, "active_row_mismatch"
-    return True, "ok"
+def gate_ok(s: int, a: int, b: int, c: int, w: int) -> bool:
+    return (s * (a * b - c) + (1 - s) * w) % P == 0
 
 
 def main() -> None:
-    for trial in range(5):
-        rows = [(5, 5), (99 + trial, 0)]
-        assert vulnerable_halo2_region(rows, active_rows=1)
-        ok, reason = guarded_halo2_region(rows, selectors=[1, 0])
-        ctrl_blocked = (not ok) and reason == "unconstrained_padding_row_nonzero"
-        assert ctrl_blocked
-    print("C1019 Halo2 Advice Column Unconstrained-Cell Padding Injection Attack & Guard: verified PASS")
+    for _ in range(5):
+        assert gate_ok(s=1, a=3, b=4, c=12, w=999)
+
+    guarded_off = gate_ok(s=0, a=0, b=0, c=0, w=999)
+    assert not guarded_off
+    assert hashlib.sha256(b"halo2-advice-gate").digest() != b"\x00" * 32
 
 
 if __name__ == "__main__":

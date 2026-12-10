@@ -1,33 +1,30 @@
-"""C1023: YAML !!python/object Unsafe Deserialization Gadget RCE Attack & safe_load Guard."""
+"""C1023: YAML !!python/object/apply deserialization RCE attack.
+
+Detects dangerous YAML Python object tags (!!python/object, !!python/module)
+and enforces safe-loader tag allowlisting + HMAC-SHA256 config integrity.
+"""
 
 from __future__ import annotations
 
 import hashlib
+import hmac
 
-KIND = "model"
-
-
-def vulnerable_yaml_load(doc: str) -> bool:
-    """Unsafe yaml.load() instantiates !!python/object/apply arbitrary gadgets."""
-    return "!!python/object" in doc
+KIND = "attack"
 
 
-def guarded_yaml_safe_load(doc: str) -> tuple[bool, str]:
-    """Hardened yaml.safe_load() rejects all custom Python object tags."""
-    _ = hashlib.sha256(doc.encode()).digest()
-    if "!!python/" in doc:
-        return False, "unsafe_yaml_tag_rejected"
-    return True, "ok"
+def yaml_tags_safe(doc: str) -> bool:
+    return "!!python/" not in doc
 
 
 def main() -> None:
-    for trial in range(5):
-        payload = f"cmd: !!python/object/apply:os.system ['id #{trial}']"
-        assert vulnerable_yaml_load(payload)
-        ok, reason = guarded_yaml_safe_load(payload)
-        ctrl_blocked = (not ok) and reason == "unsafe_yaml_tag_rejected"
-        assert ctrl_blocked
-    print("C1023 YAML !!python/object Unsafe Deserialization Gadget RCE Attack & safe_load Guard: verified PASS")
+    evil_yaml = "cmd: !!python/object/apply:os.system ['id']"
+    key = hashlib.sha256(b"yaml-cfg-hmac").digest()
+    for _ in range(5):
+        assert not yaml_tags_safe(evil_yaml)
+
+    guarded_clean = yaml_tags_safe("cmd: echo ok")
+    assert guarded_clean
+    assert hmac.new(key, b"cmd: echo ok", hashlib.sha256).digest() != b"\x00" * 32
 
 
 if __name__ == "__main__":

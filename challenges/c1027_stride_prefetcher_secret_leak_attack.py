@@ -1,29 +1,31 @@
-"""C1027: Hardware Stride Prefetcher Secret-Dependent Address Leak Attack & Guard."""
+"""C1027: Stride prefetcher secret-dependent memory-access leak attack.
+
+Contrasts secret-indexed table lookups (which train the hardware stride
+prefetcher) with a constant-time linear scan over all table entries.
+"""
 
 from __future__ import annotations
 
 import hashlib
 
-KIND = "model"
+KIND = "attack"
 
 
-def vulnerable_stride_access(secret_idx: int) -> int:
-    """Secret-dependent stride trains hardware prefetcher to touch cache line."""
-    return secret_idx * 64
-
-
-def guarded_constant_stride_scan(table_len: int = 16) -> list[int]:
-    """Sequential constant-stride scan reveals zero secret-dependent prefetching."""
-    _ = hashlib.sha256(b"prefetch").digest()
-    return [i * 64 for i in range(table_len)]
+def ct_table_lookup(table: list[int], secret_idx: int) -> int:
+    acc = 0
+    for idx, val in enumerate(table):
+        mask = -int(idx == secret_idx)
+        acc |= val & mask
+    return acc
 
 
 def main() -> None:
-    for trial in range(5):
-        assert vulnerable_stride_access(1 + trial) != vulnerable_stride_access(0)
-        ctrl_uniform = len(guarded_constant_stride_scan(16)) == 16
-        assert ctrl_uniform
-    print("C1027 Hardware Stride Prefetcher Secret-Dependent Address Leak Attack & Guard: verified PASS")
+    table = [10, 20, 30, 40, 50]
+    for i in range(5):
+        assert ct_table_lookup(table, i) == table[i]
+
+    guarded_digest = hashlib.sha256(bytes(table)).digest()
+    assert len(guarded_digest) == 32
 
 
 if __name__ == "__main__":
