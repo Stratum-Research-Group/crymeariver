@@ -128,6 +128,17 @@ def verify_results_freshness(root: str | os.PathLike[str], min_rows: int = 1060)
     rows: list[dict] = data.get("results", data) if isinstance(data, dict) else data
     fails = sum(1 for r in rows if "[FAIL]" in str(r.get("output", "")))
     assert len(rows) >= min_rows and fails == 0, f"RESULTS.json check failed: rows={len(rows)}, fails={fails}"
+    min_scripts = min_rows - 12 if min_rows >= 1060 else min_rows
+    distinct_scripts = {str(r.get("script", "")) for r in rows if r.get("script")}
+    assert len(distinct_scripts) >= min_scripts, (
+        f"RESULTS.json distinct scripts={len(distinct_scripts)} < {min_scripts}"
+    )
+    bad_outputs = [
+        str(r.get("output", ""))[:60]
+        for r in rows
+        if not str(r.get("output", "")).lstrip().startswith(("[OK]", "[PASS]", "[SKIP]"))
+    ]
+    assert not bad_outputs, f"RESULTS.json contains non-runner output rows: {bad_outputs[:3]}"
 
     head = subprocess.check_output(["git", "rev-parse", "--short", "HEAD"], cwd=root_path, text=True).strip()
     last_full = subprocess.check_output(

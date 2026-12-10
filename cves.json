@@ -1,15 +1,15 @@
 [
   {"cve": "CVE-2016-0800", "name": "DROWN", "challenge": "C508", "script": "challenges/c508_tls_drown_sslv2_bleichenbacher_cross_protocol.py"},
   {"cve": "CVE-2017-13077", "name": "KRACK", "challenge": "C552", "script": "challenges/c552_wpa2_krack_ptk_nonce_reinstall_zero.py"},
-  {"cve": "CVE-2017-15361", "name": "ROCA", "challenge": "C961", "script": "challenges/c961_roca_weak_prime_fingerprint_attack.py"},
+  {"cve": "CVE-2017-15361", "name": "ROCA", "challenge": "C961", "script": "challenges/c961_roca_weak_prime_fingerprint.py"},
   {"cve": "CVE-2018-1000858", "name": "EFAIL", "challenge": "C613", "script": "challenges/c613_openpgp_efail_cfb_malleability_gadget.py"},
   {"cve": "CVE-2019-1547", "name": "Minerva", "challenge": "C284", "script": "challenges/c284_minerva_cve_2019_1547.py"},
   {"cve": "CVE-2019-9494", "name": "Dragonblood", "challenge": "C551", "script": "challenges/c551_wpa3_dragonblood_timing_sidechannel.py"},
   {"cve": "CVE-2019-9506", "name": "KNOB", "challenge": "C549", "script": "challenges/c549_bluetooth_ble_knob_entropy_downgrade.py"},
   {"cve": "CVE-2021-38370", "name": "Cipherleaks", "challenge": "C652", "script": "challenges/c652_hw_tee_cipherleaks_deterministic_aes_xts_leak.py"},
-  {"cve": "CVE-2021-42574", "name": "Trojan Source", "challenge": "C952", "script": "challenges/c952_trojan_source_bidi_override_attack.py"},
+  {"cve": "CVE-2021-42574", "name": "Trojan Source", "challenge": "C952", "script": "challenges/c952_trojan_source_bidi_override.py"},
   {"cve": "CVE-2022-24436", "name": "Hertzbleed", "challenge": "C618", "script": "challenges/c618_hw_hertzbleed_dvfs_frequency_throttling_leak.py"},
   {"cve": "CVE-2023-33241", "name": "BitForge", "challenge": "C621", "script": "challenges/c621_mpc_threshold_ecdsa_bitforge_paillier_range_omission.py"},
   {"cve": "CVE-2023-48795", "name": "Terrapin", "challenge": "C280", "script": "challenges/c280_ssh_terrapin_cve_2023_48795.py"},
-  {"cve": "CVE-2024-27983", "name": "HTTP/2 CONTINUATION Flood", "challenge": "C956", "script": "challenges/c956_http2_continuation_flood_attack.py"}
+  {"cve": "CVE-2024-27983", "name": "HTTP/2 CONTINUATION Flood", "challenge": "C956", "script": "challenges/c956_http2_continuation_flood.py"}
 ]

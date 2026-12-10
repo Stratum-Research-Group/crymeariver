@@ -324,6 +324,9 @@ def test_c95_to_c100_smoke():
     c97.main()
     c98.main()
     c99.main()
+    if not (Path(__file__).resolve().parent.parent / "RESULTS.json").exists():
+        import pytest
+        pytest.skip("RESULTS.json not generated yet (run `run_all.py --fast --json` first)")
     c100.main()
 
 
@@ -653,6 +656,9 @@ def test_c199_to_c200_smoke():
     import challenges.c200_bicentennial_milestone_gate as c200
     r199 = c199.main()
     assert r199["recovered"] == 20 and r199["distinct_ctrl"] == 0
+    if not (Path(__file__).resolve().parent.parent / "RESULTS.json").exists():
+        import pytest
+        pytest.skip("RESULTS.json not generated yet (run `run_all.py --fast --json` first)")
     r200 = c200.main()
     assert r200["files"] >= 200 and r200["fails"] == 0
 

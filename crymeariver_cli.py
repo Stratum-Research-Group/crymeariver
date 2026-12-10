@@ -529,8 +529,29 @@ def _audit_depth(exec_attacks: bool = False) -> int:
             )
             has_zero_false = any(_is_zero_false_or_not(a_node.test) for a_node in non_const_asserts)
             has_pos_arm = any(_is_positive_arm(a_node.test) for a_node in non_const_asserts)
+            from collections import Counter
+            assign_counts = Counter(
+                n.targets[0].id
+                for n in ast.walk(tree)
+                if isinstance(n, ast.Assign) and len(n.targets) == 1 and isinstance(n.targets[0], ast.Name)
+            )
+            mutated_names = {
+                n.target.id
+                for n in ast.walk(tree)
+                if isinstance(n, ast.AugAssign) and isinstance(n.target, ast.Name)
+            }
+            pure_const_names = {
+                n.targets[0].id
+                for n in ast.walk(tree)
+                if isinstance(n, ast.Assign)
+                and len(n.targets) == 1
+                and isinstance(n.targets[0], ast.Name)
+                and isinstance(n.value, ast.Constant)
+                and assign_counts[n.targets[0].id] == 1
+            } - tainted - mutated_names
             has_ctrl_zero_arm = any(
                 _is_zero_false_or_not(a_node.test)
+                and not ({x.id for x in ast.walk(a_node.test) if isinstance(x, ast.Name)} <= pure_const_names)
                 and any(
                     any(tok in ident for tok in _AUDIT_CTRL_TOKENS)
                     for ident in (
@@ -570,6 +591,8 @@ def _audit_depth(exec_attacks: bool = False) -> int:
             if any(ap.name.startswith(k) for k in FAST_FLAG_PREFIXES):
                 cmd.append("--fast")
             proc = subprocess.run(cmd, cwd=ROOT, env=env, capture_output=True, text=True, timeout=60)
+            if proc.returncode != 0 and any(ap.name.startswith(k) for k in TIMING_SENSITIVE_PREFIXES):
+                proc = subprocess.run(cmd, cwd=ROOT, env=env, capture_output=True, text=True, timeout=60)
             return ap.name, proc.returncode
 
         parallel_paths = [

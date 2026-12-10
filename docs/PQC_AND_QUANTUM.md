@@ -39,7 +39,7 @@
 
 ```bash
 python3 challenges/c13_pqc_acvp_verify.py
-python3 challenges/c606_pqc_uov_kipnis_shamir_oil_subspace_attack.py
+python3 challenges/c606_pqc_uov_kipnis_shamir_oil_subspace.py
 python3 challenges/c607_pqc_ntru_overstretched_subfield_norm_leak.py
 python3 challenges/c608_pqc_rlwe_non_spherical_error_bias_distinguisher.py
 python3 challenges/c609_quantum_simon_even_mansour_period_recovery.py

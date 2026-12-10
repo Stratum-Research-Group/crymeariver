@@ -1,140 +1,140 @@
 # Proper Challenges Results
 
-Generated automatically by `challenges/run_all.py` at `211bf5e` (2026-12-10 19:31 UTC).
+Generated automatically by `challenges/run_all.py` at `8dc32a8` (2026-12-10 20:58 UTC).
 
 | Script | Observed Output |
 | :--- | :--- |
-| `challenges/c1_c2a_verify.py` | `[OK] C1: RSA-896 (896 bits, verify published factorisation): PASS (21.27 ms)` |
-| `challenges/c1_c2a_verify.py` | `[OK] C2A: RSA-250 (829 bits, verify published factorisation): PASS (20.35 ms)` |
-| `challenges/c2b_factoring_ladder.py` | `[OK] C2B 35-bit (11 digits): 17183539171 -> 131101 x 131071 (0.21 ms)` |
+| `challenges/c1_c2a_verify.py` | `[OK] C1: RSA-896 (896 bits, verify published factorisation): PASS (21.06 ms)` |
+| `challenges/c1_c2a_verify.py` | `[OK] C2A: RSA-250 (829 bits, verify published factorisation): PASS (48.16 ms)` |
+| `challenges/c2b_factoring_ladder.py` | `[OK] C2B 35-bit (11 digits): 17183539171 -> 131101 x 131071 (0.20 ms)` |
 | `challenges/c2b_factoring_ladder.py` | `[OK] C2B 48-bit (15 digits): 281475647799167 -> 16777259 x 16777213 (0.45 ms)` |
-| `challenges/c2b_factoring_ladder.py` | `[OK] C2B 60-bit (19 digits): 1152921470247108503 -> 1073741827 x 1073741789 (5.26 ms)` |
+| `challenges/c2b_factoring_ladder.py` | `[OK] C2B 60-bit (19 digits): 1152921470247108503 -> 1073741827 x 1073741789 (5.59 ms)` |
 | `challenges/c2b_factoring_ladder.py` | `[OK] C2B 128-bit control (bounded budget=2000): factored=0/1 PASS` |
-| `challenges/c3_batch_gcd.py` | `[OK] C3 Batch GCD (N=64, K=4, 256-bit): found=4/4 planted (gcd=1.0 ms, gen=0.0 ms)` |
+| `challenges/c3_batch_gcd.py` | `[OK] C3 Batch GCD (N=64, K=4, 256-bit): found=4/4 planted (gcd=0.9 ms, gen=0.0 ms)` |
 | `challenges/c3_batch_gcd.py` | `[OK] C3 Batch GCD unplanted control (N=16, K=0, 64-bit): false_positives=0/16 PASS` |
-| `challenges/c4_wiener_sweep.py` | `[OK] C4 Wiener (1024-bit, delta=0.20): 20/20 recovered (3.4 ms)` |
-| `challenges/c4_wiener_sweep.py` | `[OK] C4 Wiener (1024-bit, delta=0.25): 9/20 recovered (15.7 ms)` |
-| `challenges/c4_wiener_sweep.py` | `[OK] C4 Wiener (1024-bit, delta=0.28): 0/20 recovered (21.6 ms)` |
-| `challenges/c4_wiener_sweep.py` | `[OK] C4 Wiener (1024-bit, delta=0.30): 0/20 recovered (19.6 ms)` |
-| `challenges/c4_wiener_sweep.py` | `[OK] C4 Wiener (1024-bit, delta=0.33): 0/20 recovered (20.1 ms)` |
-| `challenges/c4_wiener_sweep.py` | `[OK] C4 Wiener (1024-bit, delta=0.40): 0/20 recovered (26.5 ms)` |
+| `challenges/c4_wiener_sweep.py` | `[OK] C4 Wiener (1024-bit, delta=0.20): 20/20 recovered (4.4 ms)` |
+| `challenges/c4_wiener_sweep.py` | `[OK] C4 Wiener (1024-bit, delta=0.25): 9/20 recovered (12.4 ms)` |
+| `challenges/c4_wiener_sweep.py` | `[OK] C4 Wiener (1024-bit, delta=0.28): 0/20 recovered (19.5 ms)` |
+| `challenges/c4_wiener_sweep.py` | `[OK] C4 Wiener (1024-bit, delta=0.30): 0/20 recovered (20.4 ms)` |
+| `challenges/c4_wiener_sweep.py` | `[OK] C4 Wiener (1024-bit, delta=0.33): 0/20 recovered (52.6 ms)` |
+| `challenges/c4_wiener_sweep.py` | `[OK] C4 Wiener (1024-bit, delta=0.40): 0/20 recovered (19.8 ms)` |
 | `challenges/c5_hnp_fpylll_grid.py` | `[SKIP] C5 HNP Grid: skipped (fpylll not installed)` |
-| `challenges/c6_ecdsa_nonce_reuse.py` | `[OK] C6 P-256: recovered=1000/1000, neg_ctrl=0/1000 (297.2 ms)` |
-| `challenges/c6_ecdsa_nonce_reuse.py` | `[OK] C6 P-384: recovered=1000/1000, neg_ctrl=0/1000 (2136.8 ms)` |
-| `challenges/c7_coppersmith.sage` | `[OK] C7 Coppersmith (1024-bit, known=45% of p): 0/10 factored (19103.8 ms)` |
-| `challenges/c7_coppersmith.sage` | `[OK] C7 Coppersmith (1024-bit, known=50% of p): 0/10 factored (8599.9 ms)` |
-| `challenges/c7_coppersmith.sage` | `[OK] C7 Coppersmith (1024-bit, known=55% of p): 8/10 factored (20916.5 ms)` |
-| `challenges/c7_coppersmith.sage` | `[OK] C7 Coppersmith (1024-bit, known=60% of p): 8/10 factored (29202.7 ms)` |
-| `challenges/c8_hastad_broadcast.py` | `[OK] C8 Hastad (e=3, 2048-bit): unpadded=200/200, oaep_ctrl=0/200 (6786.3 ms)` |
-| `challenges/c9_crt_fault.py` | `[OK] C9 Bellcore CRT Fault (2048-bit): recovered=1000/1000, guarded_ctrl=0/1000 (8882.6 ms)` |
-| `challenges/c10_bleichenbacher.py` | `[OK] C10 Bleichenbacher (256-bit): 1/1 recovered, implicit_reject_ctrl=0/1 | queries median=6086, max=6086 (733.7 ms)` |
+| `challenges/c6_ecdsa_nonce_reuse.py` | `[OK] C6 P-256: recovered=1000/1000, neg_ctrl=0/1000 (318.1 ms)` |
+| `challenges/c6_ecdsa_nonce_reuse.py` | `[OK] C6 P-384: recovered=1000/1000, neg_ctrl=0/1000 (1854.2 ms)` |
+| `challenges/c7_coppersmith.sage` | `[OK] C7 Coppersmith (1024-bit, known=45% of p): 0/10 factored (19111.6 ms)` |
+| `challenges/c7_coppersmith.sage` | `[OK] C7 Coppersmith (1024-bit, known=50% of p): 0/10 factored (10024.2 ms)` |
+| `challenges/c7_coppersmith.sage` | `[OK] C7 Coppersmith (1024-bit, known=55% of p): 8/10 factored (20088.8 ms)` |
+| `challenges/c7_coppersmith.sage` | `[OK] C7 Coppersmith (1024-bit, known=60% of p): 8/10 factored (28797.9 ms)` |
+| `challenges/c8_hastad_broadcast.py` | `[OK] C8 Hastad (e=3, 2048-bit): unpadded=200/200, oaep_ctrl=0/200 (6768.8 ms)` |
+| `challenges/c9_crt_fault.py` | `[OK] C9 Bellcore CRT Fault (2048-bit): recovered=1000/1000, guarded_ctrl=0/1000 (6908.2 ms)` |
+| `challenges/c10_bleichenbacher.py` | `[OK] C10 Bleichenbacher (256-bit): 1/1 recovered, implicit_reject_ctrl=0/1 | queries median=20191, max=20191 (2205.4 ms)` |
 | `challenges/c11_ascad_pca.py` | `[OK] C11 ASCAD 1st-Order CPA (2000 traces, byte=2): key_rank=97/256` |
 | `challenges/c11_ascad_pca.py` | `[OK] C11 ASCAD PCA-Template (50x2000 subsets): median_rank=186.0/256, shuffled_ctrl=144.5/256` |
-| `challenges/c12_shor_and_resources.py` | `[OK] C12 Shor Sim (N=15, a=7): 7/20 runs factored (191.1 ms)` |
-| `challenges/c12_shor_and_resources.py` | `[OK] C12 Shor Sim (N=21, a=2): 6/20 runs factored (128.4 ms)` |
-| `challenges/c12_shor_and_resources.py` | `[OK] C12 Shor Sim (N=35, a=2): 7/20 runs factored (105.3 ms)` |
+| `challenges/c12_shor_and_resources.py` | `[OK] C12 Shor Sim (N=15, a=7): 7/20 runs factored (188.2 ms)` |
+| `challenges/c12_shor_and_resources.py` | `[OK] C12 Shor Sim (N=21, a=2): 6/20 runs factored (121.6 ms)` |
+| `challenges/c12_shor_and_resources.py` | `[OK] C12 Shor Sim (N=35, a=2): 7/20 runs factored (94.9 ms)` |
 | `challenges/c12_shor_and_resources.py` | `[OK] C12 Shor Sim prime control (N=17, a=3): 0/20 factored PASS` |
-| `challenges/c12_shor_and_resources.py` | `[OK] C12 Shor State-Vector QFT (N=143, Q=1024): factored 11 x 13 (7.1 ms)` |
+| `challenges/c12_shor_and_resources.py` | `[OK] C12 Shor State-Vector QFT (N=143, Q=1024): factored 11 x 13 (6.0 ms)` |
 | `challenges/c12_shor_and_resources.py` | `[OK] RSA-2048 Resource Estimate (Gidney & Ekerå, Quantum 5, 433, 2021): ~20M noisy qubits, ~8 hours.` |
-| `challenges/c13_pqc_acvp.py` | `[OK] C13 Lean 4 (LatticeCryptoDefs.lean): verified (713.6 ms)` |
-| `challenges/c13_pqc_acvp.py` | `[OK] C13 ML-KEM (FIPS 203 keyGen ACVP, src=tests/fixtures/acvp): 3/3 computed-and-matched (19.5 ms)` |
-| `challenges/c13_pqc_acvp.py` | `[OK] C13 ML-DSA (FIPS 204 keyGen ACVP, src=tests/fixtures/acvp): 3/3 computed-and-matched (81.7 ms)` |
-| `challenges/c13_pqc_acvp.py` | `[OK] C13 SLH-DSA (FIPS 205 SHA2-128f): keyGen+sign+verify PASS, tampered_ctrl=rejected (482.7 ms)` |
-| `challenges/c14_common_modulus.py` | `[OK] C14 RSA Common Modulus (2048-bit, e1=65537, e2=17): 200/200 recovered, diffmod_ctrl=0/200 (363.3 ms)` |
-| `challenges/c15_pohlig_hellman.py` | `[OK] C15 Pohlig-Hellman (57-bit smooth p): 50/50 recovered, safeprime_ctrl=0/50 (66.3 ms)` |
+| `challenges/c13_pqc_acvp.py` | `[OK] C13 Lean 4 (LatticeCryptoDefs.lean): verified (708.3 ms)` |
+| `challenges/c13_pqc_acvp.py` | `[OK] C13 ML-KEM (FIPS 203 keyGen ACVP, src=tests/fixtures/acvp): 3/3 computed-and-matched (33.8 ms)` |
+| `challenges/c13_pqc_acvp.py` | `[OK] C13 ML-DSA (FIPS 204 keyGen ACVP, src=tests/fixtures/acvp): 3/3 computed-and-matched (72.9 ms)` |
+| `challenges/c13_pqc_acvp.py` | `[OK] C13 SLH-DSA (FIPS 205 SHA2-128f): keyGen+sign+verify PASS, tampered_ctrl=rejected (566.5 ms)` |
+| `challenges/c14_common_modulus.py` | `[OK] C14 RSA Common Modulus (2048-bit, e1=65537, e2=17): 200/200 recovered, diffmod_ctrl=0/200 (282.8 ms)` |
+| `challenges/c15_pohlig_hellman.py` | `[OK] C15 Pohlig-Hellman (57-bit smooth p): 50/50 recovered, safeprime_ctrl=0/50 (20.0 ms)` |
 | `challenges/c16_invalid_curve_ecdh.py` | `[OK] C16 Invalid-Curve ECDH (5 primes, 15-bit): 10/10 recovered, valid_ctrl=0/10 (1.4 ms)` |
-| `challenges/c17_aes_gcm_nonce_reuse.py` | `[OK] C17 AES-GCM Nonce-Reuse: recovered GHASH H & forged valid tag, unique_nonce_ctrl=0/10 (15.6 ms)` |
-| `challenges/c18_cbc_padding_oracle.py` | `[OK] C18 AES-CBC Padding Oracle: 10/10 recovered, etm_ctrl=0/10 (282.9 ms)` |
-| `challenges/c19_fermat_close_primes.py` | `[OK] C19 Fermat Close-Prime (2048-bit): 3/3 factored, random_ctrl=0/3 (1475.5 ms)` |
-| `challenges/c20_franklin_reiter.py` | `[OK] C20 Franklin-Reiter (2048-bit, e=3): 50/50 recovered, unrelated_ctrl=0/50 (209.3 ms)` |
-| `challenges/c21_mt19937_clone.py` | `[OK] C21 MT19937 State Clone: 100/100 future 32-bit outputs predicted, csprng_ctrl=0/100 (2.23 ms)` |
-| `challenges/c22_hash_length_extension.py` | `[OK] C22 SHA-256 Length-Extension: 20/20 forged, hmac_ctrl=0/20 (20.90 ms)` |
-| `challenges/c23_e3_sig_forgery.py` | `[OK] C23 e=3 Sig Forgery (2048-bit): lax=20/20, strict_ctrl=0/20 (130.7 ms)` |
+| `challenges/c17_aes_gcm_nonce_reuse.py` | `[OK] C17 AES-GCM Nonce-Reuse: recovered GHASH H & forged valid tag, unique_nonce_ctrl=0/10 (20.8 ms)` |
+| `challenges/c18_cbc_padding_oracle.py` | `[OK] C18 AES-CBC Padding Oracle: 10/10 recovered, etm_ctrl=0/10 (439.5 ms)` |
+| `challenges/c19_fermat_close_primes.py` | `[OK] C19 Fermat Close-Prime (2048-bit): 3/3 factored, random_ctrl=0/3 (1996.0 ms)` |
+| `challenges/c20_franklin_reiter.py` | `[OK] C20 Franklin-Reiter (2048-bit, e=3): 50/50 recovered, unrelated_ctrl=0/50 (102.6 ms)` |
+| `challenges/c21_mt19937_clone.py` | `[OK] C21 MT19937 State Clone: 100/100 future 32-bit outputs predicted, csprng_ctrl=0/100 (10.65 ms)` |
+| `challenges/c22_hash_length_extension.py` | `[OK] C22 SHA-256 Length-Extension: 20/20 forged, hmac_ctrl=0/20 (18.22 ms)` |
+| `challenges/c23_e3_sig_forgery.py` | `[OK] C23 e=3 Sig Forgery (2048-bit): lax=20/20, strict_ctrl=0/20 (252.1 ms)` |
 | `challenges/c24_lwe_bkz_ladder.py` | `[SKIP] C24 LWE BKZ Ladder: skipped (fpylll not installed)` |
-| `challenges/c25_sha1_space_probes.py` | `[OK] C25 Space Probes: diff(1r=2.9/32, 80r=80.4/160) | ANF deg(1r=6, 4r=8/8) | Grover(N=1024)=25 iters, p=0.999, ctrl_p=0.0010 (172.2 ms)` |
-| `challenges/c26_boneh_durfee.sage` | `[OK] C26 Boneh-Durfee (512-bit, delta=0.26, seed=2026): 3/3 recovered (bounds_contain=3/3), full_d_ctrl=0/3 PASS (29386.5 ms)` |
-| `challenges/c27_kocher_timing.py` | `[OK] C27 Kocher Timing (521-bit modexp): hw=1=647 ns vs hw=16=19395 ns (|t_vuln|=64.03, ratio=29.98x), 13/16 bits recovered, ct_kernel_|t|=1.71` |
+| `challenges/c25_sha1_space_probes.py` | `[OK] C25 Space Probes: diff(1r=2.9/32, 80r=80.4/160) | ANF deg(1r=6, 4r=8/8) | Grover(N=1024)=25 iters, p=0.999, ctrl_p=0.0010 (139.1 ms)` |
+| `challenges/c26_boneh_durfee.sage` | `[OK] C26 Boneh-Durfee (512-bit, delta=0.26, seed=2026): 3/3 recovered (bounds_contain=3/3), full_d_ctrl=0/3 PASS (32269.2 ms)` |
+| `challenges/c27_kocher_timing.py` | `[OK] C27 Kocher Timing (521-bit modexp): hw=1=610 ns vs hw=16=19677 ns (|t_vuln|=13.73, ratio=32.27x), 12/16 bits recovered, ct_kernel_|t|=0.84` |
 | `challenges/c28_ecdsa_lcg_nonces.py` | `[SKIP] C28 ECDSA LCG Nonces: skipped (fpylll not installed)` |
-| `challenges/c29_cayley_tensor_qubit.py` | `[OK] C29 Cayley Tensor-Cell Qubit (12q, numpy-cpu): unitary_err=6.7e-16, grover_p=0.9999, quant_err=9.4e-04, symp_err=0.0e+00, e8=240, leech=196560, q8_drift=3.80/64, clifford_ghz=64q (23.5 ms)` |
+| `challenges/c29_cayley_tensor_qubit.py` | `[OK] C29 Cayley Tensor-Cell Qubit (12q, numpy-cpu): unitary_err=6.7e-16, grover_p=0.9999, quant_err=9.4e-04, symp_err=0.0e+00, e8=240, leech=196560, q8_drift=3.80/64, clifford_ghz=64q (14.6 ms)` |
 | `challenges/c30_babai_cvp.py` | `[SKIP] C30 Babai Nearest Plane CVP: skipped (fpylll not installed)` |
 | `challenges/c31_lwe_babai_cvp.py` | `[SKIP] C31 LWE-to-CVP Babai: skipped (fpylll not installed)` |
-| `challenges/c32_bleichenbacher_fft_ecdsa.py` | `[OK] C32 Bleichenbacher Fourier ECDSA (P-256, 2-bit bias, m=200): 8-bit key suffix recovered (peak=0.9030), csprng_ctrl=0.0578 PASS (1742.4 ms)` |
-| `challenges/c33_coppersmith_stereotyped.sage` | `[OK] C33 Coppersmith Stereotyped (1024-bit, e=3): 64-bit=5/5 recovered, 512-bit_ctrl=0/5 (7294.7 ms)` |
-| `challenges/c34_rsa_lsb_oracle.py` | `[OK] C34 RSA LSB Parity Oracle (1024-bit): 2/2 recovered, oaep_ctrl=0/2 (6253.8 ms)` |
-| `challenges/c35_cbc_bitflip.py` | `[OK] C35 AES-CBC Bit-Flipping: 20/20 forged, aesgcm_ctrl=0/20 (0.9 ms)` |
-| `challenges/c36_ecdsa_malleability.py` | `[OK] C36 ECDSA Malleability (P-256): 20/20 malleated-valid, low_s_ctrl=0/20 (6.2 ms)` |
-| `challenges/c37_hastad_e5.py` | `[OK] C37 Hastad Broadcast (e=5, 1024-bit): 20/20 recovered, oaep_ctrl=0/20 (663.4 ms)` |
-| `challenges/c38_dh_small_subgroup.py` | `[OK] C38 DH Small-Subgroup Confinement: 20/20 recovered, safe_order_ctrl=0/20 (1.0 ms)` |
+| `challenges/c32_bleichenbacher_fft_ecdsa.py` | `[OK] C32 Bleichenbacher Fourier ECDSA (P-256, 2-bit bias, m=200): 8-bit key suffix recovered (peak=0.9030), csprng_ctrl=0.0909 PASS (2394.6 ms)` |
+| `challenges/c33_coppersmith_stereotyped.sage` | `[OK] C33 Coppersmith Stereotyped (1024-bit, e=3): 64-bit=5/5 recovered, 512-bit_ctrl=0/5 (9695.7 ms)` |
+| `challenges/c34_rsa_lsb_oracle.py` | `[OK] C34 RSA LSB Parity Oracle (1024-bit): 2/2 recovered, oaep_ctrl=0/2 (6355.9 ms)` |
+| `challenges/c35_cbc_bitflip.py` | `[OK] C35 AES-CBC Bit-Flipping: 20/20 forged, aesgcm_ctrl=0/20 (1.3 ms)` |
+| `challenges/c36_ecdsa_malleability.py` | `[OK] C36 ECDSA Malleability (P-256): 20/20 malleated-valid, low_s_ctrl=0/20 (6.3 ms)` |
+| `challenges/c37_hastad_e5.py` | `[OK] C37 Hastad Broadcast (e=5, 1024-bit): 20/20 recovered, oaep_ctrl=0/20 (619.3 ms)` |
+| `challenges/c38_dh_small_subgroup.py` | `[OK] C38 DH Small-Subgroup Confinement: 20/20 recovered, safe_order_ctrl=0/20 (0.9 ms)` |
 | `challenges/c39_aes_ctr_nonce_reuse.py` | `[OK] C39 AES-CTR Nonce-Reuse: 50/50 recovered, unique_nonce_ctrl=0/50 (1.3 ms)` |
-| `challenges/c40_weak_kdf_vs_pbkdf2.py` | `[OK] C40 Weak KDF vs PBKDF2: SHA-256 10k crack=0.6 ms, PBKDF2(100k) 1-guess=10.4 ms (est 10k=104s) PASS (11.1 ms)` |
-| `challenges/c41_weak_prng_rsa.py` | `[OK] C41 Weak-PRNG RSA Shared-Prime: 10/10 factored, urandom_ctrl=0/10 (291.1 ms)` |
-| `challenges/c42_aes_ecb_distinguisher.py` | `[OK] C42 AES-ECB IND-CPA Distinguisher: 50/50 distinguished, cbc_ctrl=0/50 PASS (1.4 ms)` |
-| `challenges/c43_hmac_timing.py` | `[OK] C43 HMAC Timing Side-Channel: naive_eq |t|=68.09 (ratio=4.76x), compare_digest_ctrl |t|=0.19 (ratio=1.00x) PASS (33.6 ms)` |
-| `challenges/c44_shamir_feldman_vss.py` | `[OK] C44 Shamir Secret Sharing + Feldman VSS (3-of-5): 20/20 recovered, forged_vss_rejected=20/20 (0.3 ms)` |
-| `challenges/c45_chacha20_poly1305_nonce_reuse.py` | `[OK] C45 ChaCha20-Poly1305 Nonce-Reuse: recovered (r, s) & forged valid tag PASS, unique_nonce_ctrl=0/10 (1.4 ms)` |
-| `challenges/c46_rsa_blinding.py` | `[OK] C46 RSA Blinding Mitigation (1024-bit): 50/50 exact unblind, unique_internal_inputs=50/50 PASS (187.1 ms)` |
+| `challenges/c40_weak_kdf_vs_pbkdf2.py` | `[OK] C40 Weak KDF vs PBKDF2: SHA-256 10k crack=0.6 ms, PBKDF2(100k) 1-guess=10.6 ms (est 10k=106s) PASS (11.2 ms)` |
+| `challenges/c41_weak_prng_rsa.py` | `[OK] C41 Weak-PRNG RSA Shared-Prime: 10/10 factored, urandom_ctrl=0/10 (185.9 ms)` |
+| `challenges/c42_aes_ecb_distinguisher.py` | `[OK] C42 AES-ECB IND-CPA Distinguisher: 50/50 distinguished, cbc_ctrl=0/50 PASS (0.9 ms)` |
+| `challenges/c43_hmac_timing.py` | `[OK] C43 HMAC Timing Side-Channel: naive_eq |t|=37.15 (ratio=4.43x), compare_digest_ctrl |t|=0.43 (ratio=1.00x) PASS (68.8 ms)` |
+| `challenges/c44_shamir_feldman_vss.py` | `[OK] C44 Shamir Secret Sharing + Feldman VSS (3-of-5): 20/20 recovered, forged_vss_rejected=20/20 (0.2 ms)` |
+| `challenges/c45_chacha20_poly1305_nonce_reuse.py` | `[OK] C45 ChaCha20-Poly1305 Nonce-Reuse: recovered (r, s) & forged valid tag PASS, unique_nonce_ctrl=0/10 (1.1 ms)` |
+| `challenges/c46_rsa_blinding.py` | `[OK] C46 RSA Blinding Mitigation (1024-bit): 50/50 exact unblind, unique_internal_inputs=50/50 PASS (171.3 ms)` |
 | `challenges/c47_schnorr_rogue_key.py` | `[OK] C47 Schnorr Nonce-Reuse & Rogue-Key: reuse=20/20 recovered, rogue_forged=20/20, pop_ctrl=0/20 (0.2 ms)` |
-| `challenges/c48_x25519_small_order.py` | `[OK] C48 X25519 Small-Order Torsion: 3/3 low-order points rejected (RFC 7748), valid_dh=PASS (5.4 ms)` |
+| `challenges/c48_x25519_small_order.py` | `[OK] C48 X25519 Small-Order Torsion: 3/3 low-order points rejected (RFC 7748), valid_dh=PASS (4.9 ms)` |
 | `challenges/c49_merkle_second_preimage.py` | `[OK] C49 Merkle Second-Preimage: naive_forged=1/1 PASS, rfc6962_ctrl=0/1 (0.0 ms)` |
-| `challenges/c50_jwt_key_confusion.py` | `[OK] C50 JWT Key-Confusion: alg_none=forged, rs256_to_hs256=forged PASS, allowlist_ctrl=0/2 (9.2 ms)` |
-| `challenges/c51_dh_mitm_vs_signed_ecdhe.py` | `[OK] C51 DH MitM vs Signed ECDHE: unauth_mitm=1/1 PASS, signed_ecdhe_ctrl=0/1 (2.7 ms)` |
-| `challenges/c52_hkdf_domain_separation.py` | `[OK] C52 HKDF Domain Separation: omitted_info_collision=1/1 PASS, domain_sep_ctrl=0/1 (0.6 ms)` |
-| `challenges/c53_crt_fault_native_guard.py` | `[OK] C53 Native C++20 CRT Fault Guard + OMP Batch: valid=100/100, fault_leaks=0/100, omp_1k=PASS (4.6 ms)` |
-| `challenges/c54_aes_gcm_non96_iv.py` | `[OK] C54 AES-GCM Non-96-bit IV GHASH: j0_derived=PASS, strict_96bit_ctrl=0/3 (0.8 ms)` |
-| `challenges/c55_textbook_rsa_homomorphism.py` | `[OK] C55 Textbook RSA Homomorphism: 20/20 forged, rsa_pss_ctrl=0/1 PASS (117.5 ms)` |
+| `challenges/c50_jwt_key_confusion.py` | `[OK] C50 JWT Key-Confusion: alg_none=forged, rs256_to_hs256=forged PASS, allowlist_ctrl=0/2 (7.1 ms)` |
+| `challenges/c51_dh_mitm_vs_signed_ecdhe.py` | `[OK] C51 DH MitM vs Signed ECDHE: unauth_mitm=1/1 PASS, signed_ecdhe_ctrl=0/1 (5.5 ms)` |
+| `challenges/c52_hkdf_domain_separation.py` | `[OK] C52 HKDF Domain Separation: omitted_info_collision=1/1 PASS, domain_sep_ctrl=0/1 (0.4 ms)` |
+| `challenges/c53_crt_fault_native_guard.py` | `[OK] C53 Native C++20 CRT Fault Guard + OMP Batch: valid=100/100, fault_leaks=0/100, omp_1k=PASS (25.7 ms)` |
+| `challenges/c54_aes_gcm_non96_iv.py` | `[OK] C54 AES-GCM Non-96-bit IV GHASH: j0_derived=PASS, strict_96bit_ctrl=0/3 (0.7 ms)` |
+| `challenges/c55_textbook_rsa_homomorphism.py` | `[OK] C55 Textbook RSA Homomorphism: 20/20 forged, rsa_pss_ctrl=0/1 PASS (128.8 ms)` |
 | `challenges/c56_shamir_biased_coeff.py` | `[OK] C56 Shamir Biased-Coeff Leak (t-1=1): 20/20 narrowed, full_field_ctrl=0/20 PASS (0.1 ms)` |
-| `challenges/c57_rsa_pss_vs_pkcs1v15.py` | `[OK] C57 RSA-PSS vs PKCS#1 v1.5: pkcs1v15_unique=1/20, rsa_pss_unique=20/20 PASS (21.0 ms)` |
+| `challenges/c57_rsa_pss_vs_pkcs1v15.py` | `[OK] C57 RSA-PSS vs PKCS#1 v1.5: pkcs1v15_unique=1/20, rsa_pss_unique=20/20 PASS (9.8 ms)` |
 | `challenges/c58_chacha20_nonce_reuse.py` | `[OK] C58 ChaCha20 Nonce-Reuse: 50/50 recovered, unique_nonce_ctrl=0/50 (1.3 ms)` |
-| `challenges/c59_ct_sbox_lookup.py` | `[OK] C59 Constant-Time C++20 S-Box: 256/256 exact, dudect_|t|=0.15 (ratio=1.02x) PASS (1.2 ms)` |
-| `challenges/c60_ed25519_context_sep.py` | `[OK] C60 Ed25519 Deterministic + Context-Sep: det_match=1/1 PASS, cross_ctx_ctrl=0/1 (7.9 ms)` |
-| `challenges/c61_ct_memcmp.py` | `[OK] C61 Constant-Time C++20 memcmp (seed=deterministic): exact=PASS, ct_|t|=1.04 (ratio=1.00x), leaky_ctrl_|t|=97.51 (ratio=3.66x) PASS (23.6 ms)` |
-| `challenges/c62_manger_oracle.py` | `[OK] C62 RSA-OAEP Manger >=B Oracle (512-bit): 5/5 recovered, uniform_err_ctrl=0/5 (1446.5 ms)` |
-| `challenges/c63_x25519_clamping.py` | `[OK] C63 X25519 RFC 7748 Clamping: 200/200 cofactor-8 & 255-bit PASS, unclamped_violations=196/200 (0.3 ms)` |
-| `challenges/c64_hybrid_x25519_mlkem.py` | `[OK] C64 Hybrid X25519+ML-KEM-768 KEM: 10/10 agreed PASS, single_comp_leak=0/10 (109.2 ms)` |
-| `challenges/c65_ct_select_u64.py` | `[OK] C65 Constant-Time C++20 select_u64: 10000/10000 exact PASS (10.4 ms)` |
-| `challenges/c66_siv_nonce_misuse_resistant.py` | `[OK] C66 Nonce-Misuse-Resistant SIV vs CTR: ctr_leaks=20/20, siv_ctrl=0/20 PASS (6.8 ms)` |
-| `challenges/c67_hybrid_ed25519_mldsa.py` | `[OK] C67 Hybrid Ed25519+ML-DSA-65 Sig: 10/10 verified PASS, tamper_bypass=0/10 (628.7 ms)` |
-| `challenges/c68_wiener_vs_bd_boundary.py` | `[OK] C68 Wiener vs Boneh-Durfee Boundary: wiener(0.20)=10/10, wiener(0.27)=0/10 [C26=3/3], full_d(0.45)=0/10 PASS (122.8 ms)` |
-| `challenges/c69_pollard_rho_dlog.py` | `[OK] C69 Pollard Rho DLog (q=100003): 10/10 recovered, 256-bit_ctrl=0/3 (10.6 ms)` |
-| `challenges/c70_birthday_collision.py` | `[OK] C70 Birthday Collision (32-bit SHA-256): collision found in 9534 hashes PASS, full_256_ctrl=0 (5.5 ms)` |
+| `challenges/c59_ct_sbox_lookup.py` | `[OK] C59 Constant-Time C++20 S-Box: 256/256 exact, dudect_|t|=0.89 (ratio=1.00x) PASS (2.2 ms)` |
+| `challenges/c60_ed25519_context_sep.py` | `[OK] C60 Ed25519 Deterministic + Context-Sep: det_match=1/1 PASS, cross_ctx_ctrl=0/1 (1.2 ms)` |
+| `challenges/c61_ct_memcmp.py` | `[OK] C61 Constant-Time C++20 memcmp (seed=deterministic): exact=PASS, ct_|t|=0.09 (ratio=1.00x), leaky_ctrl_|t|=241.55 (ratio=3.64x) PASS (11.6 ms)` |
+| `challenges/c62_manger_oracle.py` | `[OK] C62 RSA-OAEP Manger >=B Oracle (512-bit): 5/5 recovered, uniform_err_ctrl=0/5 (1967.2 ms)` |
+| `challenges/c63_x25519_clamping.py` | `[OK] C63 X25519 RFC 7748 Clamping: 200/200 cofactor-8 & 255-bit PASS, unclamped_violations=195/200 (0.3 ms)` |
+| `challenges/c64_hybrid_x25519_mlkem.py` | `[OK] C64 Hybrid X25519+ML-KEM-768 KEM: 10/10 agreed PASS, single_comp_leak=0/10 (123.4 ms)` |
+| `challenges/c65_ct_select_u64.py` | `[OK] C65 Constant-Time C++20 select_u64: 10000/10000 exact PASS (11.3 ms)` |
+| `challenges/c66_siv_nonce_misuse_resistant.py` | `[OK] C66 Nonce-Misuse-Resistant SIV vs CTR: ctr_leaks=20/20, siv_ctrl=0/20 PASS (1.1 ms)` |
+| `challenges/c67_hybrid_ed25519_mldsa.py` | `[OK] C67 Hybrid Ed25519+ML-DSA-65 Sig: 10/10 verified PASS, tamper_bypass=0/10 (783.4 ms)` |
+| `challenges/c68_wiener_vs_bd_boundary.py` | `[OK] C68 Wiener vs Boneh-Durfee Boundary: wiener(0.20)=10/10, wiener(0.27)=0/10 [C26=3/3], full_d(0.45)=0/10 PASS (141.9 ms)` |
+| `challenges/c69_pollard_rho_dlog.py` | `[OK] C69 Pollard Rho DLog (q=100003): 10/10 recovered, 256-bit_ctrl=0/3 (8.0 ms)` |
+| `challenges/c70_birthday_collision.py` | `[OK] C70 Birthday Collision (32-bit SHA-256): collision found in 9534 hashes PASS, full_256_ctrl=0 (19.7 ms)` |
 | `challenges/c71_cbcmac_forgery.py` | `[OK] C71 CBC-MAC Variable-Length Forgery: 20/20 forged PASS, hmac_ctrl=0/20 (1.0 ms)` |
-| `challenges/c72_rsa_leaked_dp.py` | `[OK] C72 RSA-CRT Leaked d_p Factoring (1024-bit): 10/10 factored, random_dp_ctrl=0/10 (106.5 ms)` |
-| `challenges/c73_pollard_p_minus_1.py` | `[OK] C73 Pollard p-1 Smooth-Prime (512-bit): 5/5 factored, random_prime_ctrl=0/5 (85.6 ms)` |
-| `challenges/c74_williams_p_plus_1.py` | `[OK] C74 Williams p+1 Lucas Factoring (512-bit): 3/3 factored, random_prime_ctrl=0/3 (221.8 ms)` |
-| `challenges/c75_lenstra_ecm.py` | `[OK] C75 Lenstra ECM (20-bit factor in 120-bit N): 5/5 factored, prime_ctrl=0/5 (201.7 ms)` |
-| `challenges/c76_ct_cswap_u64.py` | `[OK] C76 Constant-Time C++20 cswap: 10000/10000 exact, welch_|t|=0.17 (ratio=1.09x) PASS (66.3 ms)` |
-| `challenges/c77_suite_pca_telemetry.py` | `[OK] C77 Suite-Wide PCA (1071 rows): PC1=0.314, PC1+PC2=0.507, shuf_ctrl_PC1=0.183+/-0.004 PASS (12.0 ms)` |
-| `challenges/c78_hastad_linear_scale.py` | `[OK] C78 Hastad Scaled-Message (e=3, 1024-bit): 20/20 recovered, oaep_ctrl=0/20 (166.4 ms)` |
-| `challenges/c79_aes_gcm_multiblock_aad.py` | `[OK] C79 AES-GCM Multi-Block + AAD Forgery: forged_48B_aad=PASS, unique_nonce_ctrl=0/10 (1.3 ms)` |
-| `challenges/c80_ct_add_sub_mod64.py` | `[OK] C80 Constant-Time C++20 add/sub_mod64: 10000/10000 exact PASS (14.8 ms)` |
-| `challenges/c81_ct_mul_inv_mod64.py` | `[OK] C81 Constant-Time C++20 mul/inv_mod64: 5000/5000 exact PASS (19.0 ms)` |
-| `challenges/c82_rsa_cross_mode_confusion.py` | `[OK] C82 RSA Cross-Mode Padding Confusion: shared_key_forged=1/1 PASS, key_sep_ctrl=0/1 (24.1 ms)` |
-| `challenges/c83_elgamal_malleability_reuse.py` | `[OK] C83 ElGamal Malleability & Nonce-Reuse: mall=20/20, reuse=20/20, unique_ctrl=0/20 PASS (0.2 ms)` |
+| `challenges/c72_rsa_leaked_dp.py` | `[OK] C72 RSA-CRT Leaked d_p Factoring (1024-bit): 10/10 factored, random_dp_ctrl=0/10 (97.7 ms)` |
+| `challenges/c73_pollard_p_minus_1.py` | `[OK] C73 Pollard p-1 Smooth-Prime (512-bit): 5/5 factored, random_prime_ctrl=0/5 (81.0 ms)` |
+| `challenges/c74_williams_p_plus_1.py` | `[OK] C74 Williams p+1 Lucas Factoring (512-bit): 3/3 factored, random_prime_ctrl=0/3 (231.8 ms)` |
+| `challenges/c75_lenstra_ecm.py` | `[OK] C75 Lenstra ECM (20-bit factor in 120-bit N): 5/5 factored, prime_ctrl=0/5 (264.5 ms)` |
+| `challenges/c76_ct_cswap_u64.py` | `[OK] C76 Constant-Time C++20 cswap: 10000/10000 exact, welch_|t|=0.44 (ratio=1.00x) PASS (41.1 ms)` |
+| `challenges/c77_suite_pca_telemetry.py` | `[OK] C77 Suite-Wide PCA (1071 rows): PC1=0.314, PC1+PC2=0.507, shuf_ctrl_PC1=0.183+/-0.004 PASS (37.0 ms)` |
+| `challenges/c78_hastad_linear_scale.py` | `[OK] C78 Hastad Scaled-Message (e=3, 1024-bit): 20/20 recovered, oaep_ctrl=0/20 (144.9 ms)` |
+| `challenges/c79_aes_gcm_multiblock_aad.py` | `[OK] C79 AES-GCM Multi-Block + AAD Forgery: forged_48B_aad=PASS, unique_nonce_ctrl=0/10 (0.8 ms)` |
+| `challenges/c80_ct_add_sub_mod64.py` | `[OK] C80 Constant-Time C++20 add/sub_mod64: 10000/10000 exact PASS (14.9 ms)` |
+| `challenges/c81_ct_mul_inv_mod64.py` | `[OK] C81 Constant-Time C++20 mul/inv_mod64: 5000/5000 exact PASS (19.2 ms)` |
+| `challenges/c82_rsa_cross_mode_confusion.py` | `[OK] C82 RSA Cross-Mode Padding Confusion: shared_key_forged=1/1 PASS, key_sep_ctrl=0/1 (11.7 ms)` |
+| `challenges/c83_elgamal_malleability_reuse.py` | `[OK] C83 ElGamal Malleability & Nonce-Reuse: mall=20/20, reuse=20/20, unique_ctrl=0/20 PASS (0.1 ms)` |
 | `challenges/c84_sha3_sponge_immunity.py` | `[OK] C84 SHA3-256 Sponge Length-Extension Immunity: forged=0/20 PASS (0.1 ms)` |
-| `challenges/c85_paillier_malleability.py` | `[OK] C85 Paillier Additive Malleability: 20/20 forged E(m1+m2), hmac_ctrl=0/20 PASS (40.9 ms)` |
-| `challenges/c86_crt_fault_vs_native.py` | `[OK] C86 RSA-CRT Fault vs Native Guard: unguarded=100/100 factored, guarded_leaks=0/100 PASS (0.7 ms)` |
-| `challenges/c87_scrypt_vs_sha256.py` | `[OK] C87 Scrypt Memory-Hard vs SHA-256: unsalted_unique=1/20, scrypt_unique=5/5 (avg=47.8 ms) PASS (239.1 ms)` |
-| `challenges/c88_ct_eq_lt_u64.py` | `[OK] C88 Constant-Time C++20 eq/lt_u64: 10000/10000 + 36 edges exact PASS (9.5 ms)` |
-| `challenges/c89_ct_zero_nonzero.py` | `[OK] C89 Constant-Time C++20 zero/nonzero: 10000/10000 + 6 edges exact PASS (9.3 ms)` |
-| `challenges/c90_rsa_e3_low_msg.py` | `[OK] C90 RSA e=3 Low-Message Cube-Root: 20/20 recovered, oaep_ctrl=0/20 (12.2 ms)` |
-| `challenges/c91_forward_secrecy_ecdhe.py` | `[OK] C91 Static DH vs Ephemeral ECDHE Forward Secrecy: static_exposed=10/10, ecdhe_ctrl=0/10 PASS (8.1 ms)` |
-| `challenges/c92_chacha20_aad_tag_integrity.py` | `[OK] C92 ChaCha20-Poly1305 AAD/Tag Integrity: valid=50/50, aad_bypass=0/50, tag_bypass=0/50 PASS (1.2 ms)` |
-| `challenges/c93_ed25519_batch_verify.py` | `[OK] C93 Ed25519 Batch Verification: valid_batch=PASS, single_corrupt_caught=20/20 (30.8 ms)` |
-| `challenges/c94_hkdf_entropy_extract.py` | `[OK] C94 HKDF Entropy Extraction: 100/100 unique PRKs, mean_byte=126.6/255 PASS (1.0 ms)` |
-| `challenges/c95_ct_memzero.py` | `[OK] c95_ct_memzero: nonzero_before=64/64, nonzero_after=0/64, sizes_wiped=256/256` |
-| `challenges/c96_aes_gcm_tag_truncation.py` | `[OK] c96_aes_gcm_tag_truncation: 8bit_forged=1/1 (attempts=44), 128bit_forged=0/256, orig_tag_len=16B` |
-| `challenges/c97_sig_size_speed_bench.py` | `[OK] c97_sig_size_speed_bench: RSA1024=128B (0.44ms/50v), P256=72B (2.45ms/50v), Ed25519=64B (4.15ms/50v)` |
+| `challenges/c85_paillier_malleability.py` | `[OK] C85 Paillier Additive Malleability: 20/20 forged E(m1+m2), hmac_ctrl=0/20 PASS (19.9 ms)` |
+| `challenges/c86_crt_fault_vs_native.py` | `[OK] C86 RSA-CRT Fault vs Native Guard: unguarded=100/100 factored, guarded_leaks=0/100 PASS (0.6 ms)` |
+| `challenges/c87_scrypt_vs_sha256.py` | `[OK] C87 Scrypt Memory-Hard vs SHA-256: unsalted_unique=1/20, scrypt_unique=5/5 (avg=38.8 ms) PASS (193.8 ms)` |
+| `challenges/c88_ct_eq_lt_u64.py` | `[OK] C88 Constant-Time C++20 eq/lt_u64: 10000/10000 + 36 edges exact PASS (8.1 ms)` |
+| `challenges/c89_ct_zero_nonzero.py` | `[OK] C89 Constant-Time C++20 zero/nonzero: 10000/10000 + 6 edges exact PASS (5.8 ms)` |
+| `challenges/c90_rsa_e3_low_msg.py` | `[OK] C90 RSA e=3 Low-Message Cube-Root: 20/20 recovered, oaep_ctrl=0/20 (17.6 ms)` |
+| `challenges/c91_forward_secrecy_ecdhe.py` | `[OK] C91 Static DH vs Ephemeral ECDHE Forward Secrecy: static_exposed=10/10, ecdhe_ctrl=0/10 PASS (6.6 ms)` |
+| `challenges/c92_chacha20_aad_tag_integrity.py` | `[OK] C92 ChaCha20-Poly1305 AAD/Tag Integrity: valid=50/50, aad_bypass=0/50, tag_bypass=0/50 PASS (0.8 ms)` |
+| `challenges/c93_ed25519_batch_verify.py` | `[OK] C93 Ed25519 Batch Verification: valid_batch=PASS, single_corrupt_caught=20/20 (40.3 ms)` |
+| `challenges/c94_hkdf_entropy_extract.py` | `[OK] C94 HKDF Entropy Extraction: 100/100 unique PRKs, mean_byte=128.8/255 PASS (0.6 ms)` |
+| `challenges/c95_ct_memzero.py` | `[OK] c95_ct_memzero: nonzero_before=63/64, nonzero_after=0/64, sizes_wiped=256/256` |
+| `challenges/c96_aes_gcm_tag_truncation.py` | `[OK] c96_aes_gcm_tag_truncation: 8bit_forged=1/1 (attempts=155), 128bit_forged=0/256, orig_tag_len=16B` |
+| `challenges/c97_sig_size_speed_bench.py` | `[OK] c97_sig_size_speed_bench: RSA1024=128B (0.43ms/50v), P256=72B (2.39ms/50v), Ed25519=64B (4.13ms/50v)` |
 | `challenges/c98_dh_generator_validation.py` | `[OK] c98_dh_generator_validation: collapse=1/1 (s1=1, spm1_in_order2=True), bad_rejected=4/4, good_accepted=1/1` |
 | `challenges/c99_lamport_ots_reuse.py` | `[OK] c99_lamport_ots_reuse: verify=2/2, both_preimages_leaked=115/256 (44.9%), ots_reuse_blocked=1/1` |
 | `challenges/c100_milestone_integrity.py` | `[OK] c100_milestone_integrity: challenge_files=1060 (py=1057, sage=3), missing_docstrings=0, missing_runner=0, version_sync=True (12.0.0), results_rows=1071, fails=0, skips=6 PASS` |
 | `challenges/c101_wots_checksum_forgery.py` | `[OK] c101_wots_checksum_forgery: no_csum_forged=20/20, with_csum_forged=0/20` |
 | `challenges/c102_hpke_context_binding.py` | `[OK] c102_hpke_context_binding: unbound_replay=10/10, bound_valid=10/10, bound_replay=0/10` |
-| `challenges/c103_ct_memcpy_if.py` | `[OK] c103_ct_memcpy_if: exact=1000/1000, timing_smoke_ratio=1.01x PASS` |
-| `challenges/c104_hmac_short_key_bruteforce.py` | `[OK] c104_hmac_short_key_bruteforce: weak16_recovered=1/1 (attempts=22401), strong256_hits=0/256` |
+| `challenges/c103_ct_memcpy_if.py` | `[OK] c103_ct_memcpy_if: exact=1000/1000, timing_smoke_ratio=1.03x PASS` |
+| `challenges/c104_hmac_short_key_bruteforce.py` | `[OK] c104_hmac_short_key_bruteforce: weak16_recovered=1/1 (attempts=52238), strong256_hits=0/256` |
 | `challenges/c105_pbkdf2_salt_reuse.py` | `[OK] c105_pbkdf2_salt_reuse: fixed_salt_unique=1/20, random_salt_unique=20/20` |
 | `challenges/c106_merkle_inclusion_proof.py` | `[OK] c106_merkle_inclusion_proof: valid=16/16, tampered_sib_bypass=0/16, wrong_leaf_bypass=0/16` |
 | `challenges/c107_aead_key_commitment.py` | `[OK] c107_aead_key_commitment: valid=20/20, wrong_key_bypass=0/20` |
-| `challenges/c108_ct_cswap_bytes.py` | `[OK] c108_ct_cswap_bytes: exact=1000/1000, timing_smoke_ratio=0.93x PASS` |
+| `challenges/c108_ct_cswap_bytes.py` | `[OK] c108_ct_cswap_bytes: exact=1000/1000, timing_smoke_ratio=0.85x PASS` |
 | `challenges/c109_ecdsa_rfc6979_determinism.py` | `[OK] c109_ecdsa_rfc6979_determinism: repeat_match=20/20, distinct_msgs_unique_k=20/20` |
 | `challenges/c110_shamir_share_refresh.py` | `[OK] c110_shamir_share_refresh: refreshed_ok=20/20, mixed_epoch_leak=0/20` |
 | `challenges/c111_rsa_pss_salt_length.py` | `[OK] c111_rsa_pss_salt_length: salt0_unique=1/20, max_salt_unique=20/20` |
@@ -143,7 +143,7 @@ Generated automatically by `challenges/run_all.py` at `211bf5e` (2026-12-10 19:3
 | `challenges/c114_ct_minmax_u64.py` | `[OK] c114_ct_minmax_u64: random=10000/10000, edges=36/36 PASS` |
 | `challenges/c115_ed25519_canonical_s_check.py` | `[OK] c115_ed25519_canonical_s_check: valid=20/20, malleated_s_plus_L_accepted=0/20` |
 | `challenges/c116_rsa_oaep_label_binding.py` | `[OK] c116_rsa_oaep_label_binding: valid=20/20, wrong_label_bypass=0/40` |
-| `challenges/c117_hmac_truncation_forgery.py` | `[OK] c117_hmac_truncation_forgery: 8bit_forged=1/1 (attempts=252), 512bit_forged=0/256` |
+| `challenges/c117_hmac_truncation_forgery.py` | `[OK] c117_hmac_truncation_forgery: 8bit_forged=1/1 (attempts=132), 512bit_forged=0/256` |
 | `challenges/c118_p256_offcurve_point_rejection.py` | `[OK] c118_p256_offcurve_point_rejection: valid=20/20, offcurve_rejected=20/20` |
 | `challenges/c119_aes_gmac_aad_only.py` | `[OK] c119_aes_gmac_aad_only: valid=20/20, aad_tamper_bypass=0/20` |
 | `challenges/c120_ct_rotate_u64.py` | `[OK] c120_ct_rotate_u64: random=10000/10000, edges=40/40 PASS` |
@@ -158,7 +158,7 @@ Generated automatically by `challenges/run_all.py` at `211bf5e` (2026-12-10 19:3
 | `challenges/c129_aes_ccm_aead.py` | `[OK] c129_aes_ccm_aead: valid=20/20, aad_bypass=0/20, ct_bypass=0/20` |
 | `challenges/c130_hkdf_expand_equivalence.py` | `[OK] c130_hkdf_expand_equivalence: exact_match=20/20, diff_salt_collision=0/20` |
 | `challenges/c131_aes_gcmsiv_nonce_misuse.py` | `[OK] c131_aes_gcmsiv_nonce_misuse: distinct_cts=20/20, valid=20/20, tamper_bypass=0/20` |
-| `challenges/c132_scrypt_cost_scaling.py` | `[OK] c132_scrypt_cost_scaling: n4096=10.1ms, n16384=40.5ms (ratio=4.01x), deterministic=1/1` |
+| `challenges/c132_scrypt_cost_scaling.py` | `[OK] c132_scrypt_cost_scaling: n4096=6.3ms, n16384=31.4ms (ratio=5.02x), deterministic=1/1` |
 | `challenges/c133_ct_clz_ctz64.py` | `[OK] c133_ct_clz_ctz64: random=10000/10000, edges=66/66 PASS` |
 | `challenges/c134_ecdsa_secp256k1_low_s.py` | `[OK] c134_ecdsa_secp256k1_low_s: valid=20/20, tamper_bypass=0/20, low_s_valid=20/20` |
 | `challenges/c135_sha512_256_distinct_iv.py` | `[OK] c135_sha512_256_distinct_iv: distinct_from_trunc_sha512=20/20` |
@@ -727,7 +727,7 @@ Generated automatically by `challenges/run_all.py` at `211bf5e` (2026-12-10 19:3
 | `challenges/c698_fhe_bgv_modulus_switching_noise_scale.py` | `[OK] c698_fhe_bgv_modulus_switching_noise_scale: noise scaled 40->4 preserving m=3 mod 7 PASS` |
 | `challenges/c699_ct_aes_ni_vs_table_timing_invariant.py` | `[OK] c699_ct_aes_ni_vs_table_timing_invariant: C++20 CT GF(2^8) mul matched FIPS-197 vectors PASS` |
 | `challenges/c700_septingentennial_milestone_gate.py` | `[OK] c700_septingentennial_milestone_gate: files=1060 (py=1057, sage=3), version_sync=12.0.0, results_rows=1071, fails=0 PASS` |
-| `challenges/c701_mlkem_fo_implicit_rejection.py` | `[OK] C701 ML-KEM-768 FO Timing (5/5 seeds, N=28): min|t_vuln|=7.54 (>4.5), max|t_ct|=1.50 (<4.5) PASS` |
+| `challenges/c701_mlkem_fo_implicit_rejection.py` | `[OK] C701 ML-KEM-768 FO Timing (5/5 seeds, N=28): min|t_vuln|=9.43 (>4.5), max|t_ct|=0.93 (<4.5) PASS` |
 | `challenges/c702_frost_nonce_reuse.py` | `[OK] C702 FROST (RFC 9591 KAT + Schnorr verify): 5/5 shares recovered, fresh-nonce control=0/5 PASS` |
 | `challenges/c703_plonk_lookup_boundary.py` | `[OK] C703 PlonK/Halo2 Lookup Boundary: non-boolean selector rejected PASS` |
 | `challenges/c704_tee_tcb_downgrade.py` | `[OK] C704 TEE Attestation: stale TCB SVN & unbound report_data rejected PASS` |
@@ -911,7 +911,7 @@ Generated automatically by `challenges/run_all.py` at `211bf5e` (2026-12-10 19:3
 | `challenges/c882_webauthn_backup_signcount_guard.py` | `[OK] C882: OK` |
 | `challenges/c883_kzg_degree_bound_forge_attack.py` | `[OK] C883 KZG Degree-Bound Forge (BLS12-381): unguarded=5/5, guarded_ctrl=0/5` |
 | `challenges/c884_hypernova_crossterm_omission_attack.py` | `[OK] C884: OK` |
-| `challenges/c885_zkvm_memory_timestamp_forge_attack.py` | `[OK] C885: OK` |
+| `challenges/c885_zkvm_memory_timestamp_forge.py` | `[OK] C885: OK` |
 | `challenges/c886_spectre_v1_bounds_bypass_attack.py` | `[OK] C886: OK` |
 | `challenges/c887_branchy_montgomery_ladder_leak_attack.py` | `[OK] C887: OK` |
 | `challenges/c888_aes_t_table_cache_leak_attack.py` | `[OK] C888: OK` |
@@ -937,27 +937,27 @@ Generated automatically by `challenges/run_all.py` at `211bf5e` (2026-12-10 19:3
 | `challenges/c908_mls_treekem_unmerged_leaf_desync_attack.py` | `[OK] C908: OK` |
 | `challenges/c909_noise_prologue_bypass_mitm_attack.py` | `[OK] C909: OK` |
 | `challenges/c910_fiat_shamir_transcript_grinding_attack.py` | `[OK] C910: OK` |
-| `challenges/c911_evm_precompile_oog_silent_fail_attack.py` | `[OK] C911: OK` |
-| `challenges/c912_eip4844_blob_kzg_versioned_hash_attack.py` | `[OK] C912: OK` |
+| `challenges/c911_evm_precompile_oog_silent_fail.py` | `[OK] C911: OK` |
+| `challenges/c912_eip4844_blob_kzg_versioned_hash.py` | `[OK] C912: OK` |
 | `challenges/c913_sev_tdx_host_rollback_attack.py` | `[OK] C913: OK` |
 | `challenges/c914_arm_cca_realm_token_substitution_attack.py` | `[OK] C914: OK` |
 | `challenges/c915_rsa_sliding_window_flush_reload.py` | `[OK] C915: OK` |
-| `challenges/c916_mcp_tool_poisoning_rug_pull_attack.py` | `[OK] C916: OK` |
+| `challenges/c916_mcp_tool_poisoning_rug_pull.py` | `[OK] C916: OK` |
 | `challenges/c917_rag_indirect_prompt_injection_attack.py` | `[OK] C917: OK` |
-| `challenges/c918_model_weight_pickle_rce_attack.py` | `[OK] C918: OK` |
+| `challenges/c918_model_weight_pickle_rce.py` | `[OK] C918: OK` |
 | `challenges/c919_compiler_o2_ct_branch_elimination.py` | `[OK] C919: OK` |
-| `challenges/c920_spectre_rsb_underflow_attack.py` | `[OK] C920: OK` |
+| `challenges/c920_spectre_rsb_underflow.py` | `[OK] C920: OK` |
 | `challenges/c921_oidc_id_token_nonce_omission_attack.py` | `[OK] C921: OK` |
 | `challenges/c922_webauthn_rpid_hash_subdomain_attack.py` | `[OK] C922: OK` |
-| `challenges/c923_cors_null_origin_credentials_leak_attack.py` | `[OK] C923: OK` |
-| `challenges/c924_gha_pull_request_target_artifact_attack.py` | `[OK] C924: OK` |
+| `challenges/c923_cors_null_origin_credentials_leak.py` | `[OK] C923: OK` |
+| `challenges/c924_gha_pull_request_target_artifact.py` | `[OK] C924: OK` |
 | `challenges/c925_imdsv1_ssrf_token_exfil_attack.py` | `[OK] C925: OK` |
 | `challenges/c926_k8s_sa_jwt_audience_confusion_attack.py` | `[OK] C926: OK` |
 | `challenges/c927_ckks_approx_decryption_key_recovery_attack.py` | `[OK] C927: OK` |
 | `challenges/c928_bfv_noise_budget_overflow_attack.py` | `[OK] C928: OK` |
 | `challenges/c929_dkg_rogue_key_biasing_attack.py` | `[OK] C929: OK` |
 | `challenges/c930_feldman_vss_share_substitution_attack.py` | `[OK] C930: OK` |
-| `challenges/c931_x509_name_constraints_sct_bypass_attack.py` | `[OK] C931: OK` |
+| `challenges/c931_x509_name_constraints_sct_bypass.py` | `[OK] C931: OK` |
 | `challenges/c932_dnssec_ds_chain_stripping_attack.py` | `[OK] C932: OK` |
 | `challenges/c933_deterministic_db_frequency_leak_attack.py` | `[OK] C933: OK` |
 | `challenges/c934_crime_breach_compression_oracle_attack.py` | `[OK] C934: OK` |
@@ -965,41 +965,41 @@ Generated automatically by `challenges/run_all.py` at `211bf5e` (2026-12-10 19:3
 | `challenges/c936_double_ratchet_max_skip_dos.py` | `[OK] C936: OK` |
 | `challenges/c937_ble_knob_entropy_downgrade_attack.py` | `[OK] C937: OK` |
 | `challenges/c938_wpa3_dragonblood_timing_leak_attack.py` | `[OK] C938: OK` |
-| `challenges/c939_rpki_roa_maxlength_hijack_attack.py` | `[OK] C939: OK` |
-| `challenges/c940_quic_address_amplification_attack.py` | `[OK] C940: OK` |
+| `challenges/c939_rpki_roa_maxlength_hijack.py` | `[OK] C939: OK` |
+| `challenges/c940_quic_address_amplification.py` | `[OK] C940: OK` |
 | `challenges/c941_dependency_confusion_registry_attack.py` | `[OK] C941: OK` |
 | `challenges/c942_mutable_git_tag_hijack_attack.py` | `[OK] C942: OK` |
-| `challenges/c943_mxss_parser_differential_attack.py` | `[OK] C943: OK` |
-| `challenges/c944_postmessage_origin_wildcard_attack.py` | `[OK] C944: OK` |
-| `challenges/c945_seccomp_toctou_pointer_race_attack.py` | `[OK] C945: OK` |
+| `challenges/c943_mxss_parser_differential.py` | `[OK] C943: OK` |
+| `challenges/c944_postmessage_origin_wildcard.py` | `[OK] C944: OK` |
+| `challenges/c945_seccomp_toctou_pointer_race.py` | `[OK] C945: OK` |
 | `challenges/c946_container_cgroup_release_agent_escape.py` | `[OK] C946: OK` |
 | `challenges/c947_5g_suci_null_scheme_downgrade_attack.py` | `[OK] C947: OK` |
 | `challenges/c948_emv_unpredictable_number_replay_attack.py` | `[OK] C948: OK` |
 | `challenges/c949_c2pa_hard_binding_hash_mismatch_attack.py` | `[OK] C949: OK` |
-| `challenges/c950_hls_ext_x_key_ssrf_attack.py` | `[OK] C950: OK` |
+| `challenges/c950_hls_ext_x_key_ssrf.py` | `[OK] C950: OK` |
 | `challenges/c951_polyglot_png_zip_confusion.py` | `[OK] C951: OK` |
-| `challenges/c952_trojan_source_bidi_override_attack.py` | `[OK] C952: OK` |
+| `challenges/c952_trojan_source_bidi_override.py` | `[OK] C952: OK` |
 | `challenges/c953_curve25519_cofactor8_torsion_leak_attack.py` | `[OK] C953: OK` |
 | `challenges/c954_ieee754_subnormal_timing_leak.py` | `[OK] C954: OK` |
 | `challenges/c955_starttls_buffer_injection.py` | `[OK] C955: OK` |
 | `challenges/c956_http2_continuation_flood.py` | `[OK] C956: OK` |
 | `challenges/c957_ntp_clock_stepback_replay_attack.py` | `[OK] C957: OK` |
-| `challenges/c958_pte_bitflip_smep_smap_attack.py` | `[OK] C958: OK` |
+| `challenges/c958_pte_bitflip_smep_smap.py` | `[OK] C958: OK` |
 | `challenges/c959_utf8_overlong_encoding_traversal.py` | `[OK] C959: OK` |
 | `challenges/c960_zip_slip_symlink_escape.py` | `[OK] C960: OK` |
-| `challenges/c961_roca_weak_prime_fingerprint_attack.py` | `[OK] C961: OK` |
+| `challenges/c961_roca_weak_prime_fingerprint.py` | `[OK] C961: OK` |
 | `challenges/c962_aead_invisible_salamanders_key_commit_attack.py` | `[OK] C962: OK` |
-| `challenges/c963_dns_rebinding_ttl0_ssrf_attack.py` | `[OK] C963: OK` |
-| `challenges/c964_tcp_offpath_blind_rst_injection_attack.py` | `[OK] C964: OK` |
+| `challenges/c963_dns_rebinding_ttl0_ssrf.py` | `[OK] C963: OK` |
+| `challenges/c964_tcp_offpath_blind_rst_injection.py` | `[OK] C964: OK` |
 | `challenges/c965_cold_boot_dram_remanence_attack.py` | `[OK] C965: OK` |
 | `challenges/c966_thunderbolt_preboot_dma_evil_maid.py` | `[OK] C966: OK` |
 | `challenges/c967_rsa_crt_qinv_sign_leak_attack.py` | `[OK] C967: OK` |
-| `challenges/c968_boneh_durfee_lattice_bound_attack.py` | `[OK] C968: OK` |
+| `challenges/c968_boneh_durfee_lattice_bound.py` | `[OK] C968: OK` |
 | `challenges/c969_rsa_partial_key_exposure.py` | `[OK] C969: OK` |
 | `challenges/c970_pkcs1_digestinfo_null_injection_attack.py` | `[OK] C970: OK` |
 | `challenges/c971_rsa_multiprime_unbalanced_factor_attack.py` | `[OK] C971: OK` |
-| `challenges/c972_ecdsa_minerva_k_bitlength_bias_attack.py` | `[OK] C972: OK` |
-| `challenges/c973_sm2_ecdsa_cross_curve_key_reuse_attack.py` | `[OK] C973: OK` |
+| `challenges/c972_ecdsa_minerva_k_bitlength_bias.py` | `[OK] C972: OK` |
+| `challenges/c973_sm2_ecdsa_cross_curve_key_reuse.py` | `[OK] C973: OK` |
 | `challenges/c974_weierstrass_quadratic_twist_dlog.py` | `[OK] C974: OK` |
 | `challenges/c975_bls12_381_naive_rogue_key_attack.py` | `[OK] C975: OK` |
 | `challenges/c976_ed25519ph_pure_domain_confusion_attack.py` | `[OK] C976: OK` |
@@ -1011,7 +1011,7 @@ Generated automatically by `challenges/run_all.py` at `211bf5e` (2026-12-10 19:3
 | `challenges/c982_franklin_reiter_linear_pad.py` | `[OK] C982: OK` |
 | `challenges/c983_ecdsa_zero_r_s_check_omission_attack.py` | `[OK] C983: OK` |
 | `challenges/c984_ecdsa_ladderleak_fourier_bias.py` | `[OK] C984: OK` |
-| `challenges/c985_secp256k1_glv_endomorphism_fault_attack.py` | `[OK] C985: OK` |
+| `challenges/c985_secp256k1_glv_endomorphism_fault.py` | `[OK] C985: OK` |
 | `challenges/c986_brainpool_a_minus3_jacobian_mismatch_attack.py` | `[OK] C986: OK` |
 | `challenges/c987_ed448_cofactor4_torsion_injection_attack.py` | `[OK] C987: OK` |
 | `challenges/c988_aes_xts_sector_tweak_reuse_attack.py` | `[OK] C988: OK` |
@@ -1036,7 +1036,7 @@ Generated automatically by `challenges/run_all.py` at `211bf5e` (2026-12-10 19:3
 | `challenges/c1007_http_cl_te_request_smuggling.py` | `[OK] C1007: OK` |
 | `challenges/c1008_ssrf_ipv6_mapped_loopback_bypass.py` | `[OK] C1008: OK` |
 | `challenges/c1009_jwt_jku_ssrf_jwk_injection_attack.py` | `[OK] C1009: OK` |
-| `challenges/c1010_evm_create2_metamorphic_swap_attack.py` | `[OK] C1010: OK` |
+| `challenges/c1010_evm_create2_metamorphic_swap.py` | `[OK] C1010: OK` |
 | `challenges/c1011_erc4626_first_depositor_inflation.py` | `[OK] C1011: OK` |
 | `challenges/c1012_mcp_sampling_elicitation_exfil.py` | `[OK] C1012: OK` |
 | `challenges/c1013_blake2s_tree_node_depth_confusion_attack.py` | `[OK] C1013: OK` |
@@ -1046,27 +1046,27 @@ Generated automatically by `challenges/run_all.py` at `211bf5e` (2026-12-10 19:3
 | `challenges/c1017_dilithium_sampleinball_bias.py` | `[OK] C1017: OK` |
 | `challenges/c1018_mceliece_berlekamp_massey_timing.py` | `[OK] C1018: OK` |
 | `challenges/c1019_halo2_advice_unconstrained_cell.py` | `[OK] C1019: OK` |
-| `challenges/c1020_stark_deep_ali_z_in_domain_attack.py` | `[OK] C1020: OK` |
-| `challenges/c1021_recursive_snark_pasta_field_wrap_attack.py` | `[OK] C1021: OK` |
+| `challenges/c1020_stark_deep_ali_z_in_domain.py` | `[OK] C1020: OK` |
+| `challenges/c1021_recursive_snark_pasta_field_wrap.py` | `[OK] C1021: OK` |
 | `challenges/c1022_int_min_abs_signedness_overflow.py` | `[OK] C1022: OK` |
-| `challenges/c1023_yaml_python_object_deser_rce_attack.py` | `[OK] C1023: OK` |
-| `challenges/c1024_unicode_nfkc_kelvin_auth_bypass_attack.py` | `[OK] C1024: OK` |
+| `challenges/c1023_yaml_python_object_deser_rce.py` | `[OK] C1023: OK` |
+| `challenges/c1024_unicode_nfkc_kelvin_auth_bypass.py` | `[OK] C1024: OK` |
 | `challenges/c1025_avx512_frequency_throttling_leak.py` | `[OK] C1025: OK` |
 | `challenges/c1026_portsmash_btb_smt_contention.py` | `[OK] C1026: OK` |
 | `challenges/c1027_stride_prefetcher_secret_leak.py` | `[OK] C1027: OK` |
 | `challenges/c1028_jtag_swd_fuse_glitch_unlock.py` | `[OK] C1028: OK` |
 | `challenges/c1029_spi_flash_xip_toctou_swap_attack.py` | `[OK] C1029: OK` |
-| `challenges/c1030_tpm2_s3_sleep_pcr_reset_attack.py` | `[OK] C1030: OK` |
+| `challenges/c1030_tpm2_s3_sleep_pcr_reset.py` | `[OK] C1030: OK` |
 | `challenges/c1031_tls13_psk_binder_truncation_attack.py` | `[OK] C1031: OK` |
 | `challenges/c1032_quic_version_negotiation_downgrade.py` | `[OK] C1032: OK` |
 | `challenges/c1033_noise_ik_kci_static_compromise_attack.py` | `[OK] C1033: OK` |
 | `challenges/c1034_http2_h2c_cleartext_smuggling.py` | `[OK] C1034: OK` |
-| `challenges/c1035_websocket_cswsh_origin_bypass_attack.py` | `[OK] C1035: OK` |
-| `challenges/c1036_tomcat_semicolon_path_norm_bypass_attack.py` | `[OK] C1036: OK` |
-| `challenges/c1037_evm_tx_origin_phishing_attack.py` | `[OK] C1037: OK` |
-| `challenges/c1038_npm_postinstall_build_hook_rce_attack.py` | `[OK] C1038: OK` |
+| `challenges/c1035_websocket_cswsh_origin_bypass.py` | `[OK] C1035: OK` |
+| `challenges/c1036_tomcat_semicolon_path_norm_bypass.py` | `[OK] C1036: OK` |
+| `challenges/c1037_evm_tx_origin_phishing.py` | `[OK] C1037: OK` |
+| `challenges/c1038_npm_postinstall_build_hook_rce.py` | `[OK] C1038: OK` |
 | `challenges/c1039_lora_adapter_sleeper_backdoor_attack.py` | `[OK] C1039: OK` |
-| `challenges/c1040_redos_catastrophic_backtracking_attack.py` | `[OK] C1040: OK` |
+| `challenges/c1040_redos_catastrophic_backtracking.py` | `[OK] C1040: OK` |
 | `challenges/c1041_hashdos_bucket_collision_attack.py` | `[OK] C1041: OK` |
 | `challenges/c1042_tmp_symlink_o_creat_race.py` | `[OK] C1042: OK` |
 | `challenges/c1043_rsa_blinding_omission_timing_attack.py` | `[OK] C1043: OK` |
@@ -1083,7 +1083,7 @@ Generated automatically by `challenges/run_all.py` at `211bf5e` (2026-12-10 19:3
 | `challenges/c1054_bike_mdpc_decoder_iter_timing.py` | `[OK] C1054: OK` |
 | `challenges/c1055_plonk_custom_gate_selector_overlap.py` | `[OK] C1055: OK` |
 | `challenges/c1056_fri_low_degree_query_floor.py` | `[OK] C1056: OK` |
-| `challenges/c1057_plookup_duplicate_table_entry_attack.py` | `[OK] C1057: OK` |
+| `challenges/c1057_plookup_duplicate_table_entry.py` | `[OK] C1057: OK` |
 | `challenges/c1058_spectre_bti_btb_history.py` | `[OK] C1058: OK` |
-| `challenges/c1059_nan_boxing_type_confusion_timing_attack.py` | `[OK] C1059: OK` |
+| `challenges/c1059_nan_boxing_type_confusion_timing.py` | `[OK] C1059: OK` |
 | `challenges/c1060_cache_bank_4k_conflict_timing.py` | `[OK] C1060: OK` |

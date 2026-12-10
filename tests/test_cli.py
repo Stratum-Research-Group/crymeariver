@@ -136,6 +136,14 @@ def test_results_json_covers_registry():
     assert not missing, f"RESULTS.json missing {len(missing)} challenges: {missing[:5]}"
 
 
+def test_cves_json_scripts_exist():
+    import json
+
+    cves = json.loads((ROOT / "cves.json").read_text(encoding="utf-8"))
+    missing = [row["script"] for row in cves if not (ROOT / row["script"]).exists()]
+    assert not missing, f"cves.json references missing scripts: {missing}"
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_") and callable(fn):

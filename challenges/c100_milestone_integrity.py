@@ -7,7 +7,21 @@ Verifies the structural integrity of the Crymeariver C1-C1060 suite:
    cover the full suite count (>= 1060 challenge files).
 2. Every Python challenge script has a non-empty module docstring.
 3. `RESULTS.json` exists, parses cleanly, matches the latest challenge/CLI commit,
-   and has zero `[FAIL]` entries (and at most `EXPECTED_SKIPS = 11` `[SKIP]`
+   and has zero `[FAIL]` entries (and at most `import importlib.util
+import shutil
+
+def _expected_skips() -> int:
+    skips = 0
+    if importlib.util.find_spec("fpylll") is None:
+        skips += 6
+    if shutil.which("sage") is None:
+        skips += 3
+    if not os.path.exists(os.path.join(ROOT, "RESULTS.json")):
+        skips += 1
+    return skips
+
+
+EXPECTED_SKIPS = _expected_skips()` `[SKIP]`
    entries for missing optional dependencies / non-SageMath environments).
 """
 
@@ -22,7 +36,21 @@ if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 from challenges._common import verify_results_freshness
 
-EXPECTED_SKIPS = 11
+import importlib.util
+import shutil
+
+def _expected_skips() -> int:
+    skips = 0
+    if importlib.util.find_spec("fpylll") is None:
+        skips += 6
+    if shutil.which("sage") is None:
+        skips += 3
+    if not os.path.exists(os.path.join(ROOT, "RESULTS.json")):
+        skips += 1
+    return skips
+
+
+EXPECTED_SKIPS = _expected_skips()
 
 
 def main():
