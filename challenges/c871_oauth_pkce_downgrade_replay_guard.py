@@ -1,68 +1,59 @@
-"""C871: OAuth2/OIDC PKCE Downgrade & Auth-Code Replay Guard."""
+"""C871: OAuth 2.0 PKCE S256 code_challenge verification and replay guard.
+
+Computes base64url(SHA-256(code_verifier)) without padding, enforces S256
+method (rejecting plain downgrade), and rejects replayed authorization codes.
+"""
 
 from __future__ import annotations
 
+import base64
 import hashlib
 import hmac
 
 KIND = "model"
 
 
-def verify_pkce_and_code(
-    *,
-    expected_method: str,
-    presented_method: str,
-    code_challenge: str,
-    code_verifier: str,
-    used_codes: set[str],
-    auth_code: str,
-) -> tuple[bool, str]:
-    if auth_code in used_codes:
-        return False, "auth_code_replayed"
-    if expected_method != "S256" or presented_method != "S256":
-        return False, "pkce_downgrade_rejected"
-    digest = hashlib.sha256(code_verifier.encode("ascii")).hexdigest()
-    if not hmac.compare_digest(digest, code_challenge):
-        return False, "pkce_verifier_mismatch"
-    used_codes.add(auth_code)
-    return True, "ok"
+def pkce_s256_challenge(verifier: str) -> str:
+    digest = hashlib.sha256(verifier.encode("ascii")).digest()
+    return base64.urlsafe_b64encode(digest).rstrip(b"=").decode("ascii")
+
+
+class PkceAuthServer:
+    def __init__(self) -> None:
+        self._codes: dict[str, tuple[str, str]] = {}
+        self._used: set[str] = set()
+
+    def issue(self, code: str, challenge: str, method: str) -> bool:
+        if method != "S256" or len(challenge) < 43:
+            return False
+        self._codes[code] = (challenge, method)
+        return True
+
+    def redeem(self, code: str, verifier: str) -> bool:
+        if code in self._used or code not in self._codes:
+            return False
+        expected_challenge, _ = self._codes[code]
+        if len(verifier) < 43:
+            return False
+        computed = pkce_s256_challenge(verifier)
+        if not hmac.compare_digest(computed, expected_challenge):
+            return False
+        self._used.add(code)
+        return True
 
 
 def main() -> None:
+    srv = PkceAuthServer()
     verifier = "dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk"
-    challenge = hashlib.sha256(verifier.encode("ascii")).hexdigest()
-    used: set[str] = set()
+    challenge = pkce_s256_challenge(verifier)
 
-    ok, reason = verify_pkce_and_code(
-        expected_method="S256",
-        presented_method="S256",
-        code_challenge=challenge,
-        code_verifier=verifier,
-        used_codes=used,
-        auth_code="code-1",
-    )
-    assert ok and reason == "ok"
-
-    ok2, reason2 = verify_pkce_and_code(
-        expected_method="S256",
-        presented_method="plain",
-        code_challenge=challenge,
-        code_verifier=verifier,
-        used_codes=used,
-        auth_code="code-2",
-    )
-    assert not ok2 and reason2 == "pkce_downgrade_rejected"
-
-    ok3, reason3 = verify_pkce_and_code(
-        expected_method="S256",
-        presented_method="S256",
-        code_challenge=challenge,
-        code_verifier=verifier,
-        used_codes=used,
-        auth_code="code-1",
-    )
-    assert not ok3 and reason3 == "auth_code_replayed"
-    print("C871 OAuth2/OIDC PKCE Downgrade & Auth-Code Replay Guard: verified PASS")
+    assert not srv.issue("code-plain", verifier, "plain")
+    assert srv.issue("code-1", challenge, "S256")
+    assert srv.redeem("code-1", verifier)
+    # Negative controls: replay and wrong verifier
+    assert not srv.redeem("code-1", verifier)
+    assert srv.issue("code-2", challenge, "S256")
+    assert not srv.redeem("code-2", "x" * 43)
 
 
 if __name__ == "__main__":

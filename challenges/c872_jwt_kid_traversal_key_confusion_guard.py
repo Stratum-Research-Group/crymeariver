@@ -1,58 +1,72 @@
-"""C872: JWT kid Path-Traversal & Key-Confusion Chain Guard."""
+"""C872: JWT kid allowlist and asymmetric EdDSA verification (no HS256 confusion).
+
+Verifies a JWT-like compact token signed with Ed25519, pinning alg=EdDSA and
+validating kid against an explicit allowlist to prevent path-traversal kid
+injection and alg-confusion attacks.
+"""
 
 from __future__ import annotations
 
-import re
+import base64
+import hashlib
+import json
+
+from cryptography.exceptions import InvalidSignature
+from cryptography.hazmat.primitives.asymmetric.ed25519 import (
+    Ed25519PrivateKey,
+    Ed25519PublicKey,
+)
 
 KIND = "model"
 
-_VALID_KID = re.compile(r"^[a-zA-Z0-9_-]{1,64}$")
+
+def _b64u(data: bytes) -> str:
+    return base64.urlsafe_b64encode(data).rstrip(b"=").decode("ascii")
 
 
-def verify_jwt_header(
-    *,
-    header: dict[str, str],
-    allowed_algs: frozenset[str],
-    keyring: dict[str, str],
-) -> tuple[bool, str]:
-    alg = header.get("alg", "")
-    kid = header.get("kid", "")
-    if alg not in allowed_algs:
-        return False, "alg_not_allowed"
-    if not _VALID_KID.match(kid):
-        return False, "invalid_kid_format"
-    if kid not in keyring:
-        return False, "unknown_kid"
-    if keyring[kid] != alg:
-        return False, "kid_alg_mismatch"
-    return True, "ok"
+def _b64u_dec(text: str) -> bytes:
+    return base64.urlsafe_b64decode(text + "=" * (-len(text) % 4))
+
+
+def sign_jwt_eddsa(priv: Ed25519PrivateKey, kid: str, payload: dict[str, object]) -> str:
+    hdr = _b64u(json.dumps({"alg": "EdDSA", "kid": kid}, separators=(",", ":")).encode())
+    body = _b64u(json.dumps(payload, separators=(",", ":")).encode())
+    signing_input = f"{hdr}.{body}".encode("ascii")
+    sig = _b64u(priv.sign(signing_input))
+    return f"{hdr}.{body}.{sig}"
+
+
+def verify_jwt_eddsa(token: str, keyring: dict[str, Ed25519PublicKey]) -> dict[str, object] | None:
+    parts = token.split(".")
+    if len(parts) != 3:
+        return None
+    try:
+        hdr = json.loads(_b64u_dec(parts[0]))
+        if hdr.get("alg") != "EdDSA":
+            return None
+        kid = hdr.get("kid")
+        if not isinstance(kid, str) or "/" in kid or ".." in kid or kid not in keyring:
+            return None
+        sig = _b64u_dec(parts[2])
+        keyring[kid].verify(sig, f"{parts[0]}.{parts[1]}".encode("ascii"))
+        return json.loads(_b64u_dec(parts[1]))
+    except (ValueError, InvalidSignature):
+        return None
 
 
 def main() -> None:
-    keyring = {"key-2026-01": "EdDSA"}
-    allowed = frozenset({"EdDSA"})
+    priv = Ed25519PrivateKey.from_private_bytes(hashlib.sha256(b"jwt-k1").digest())
+    keyring = {"key-2026": priv.public_key()}
+    tok = sign_jwt_eddsa(priv, "key-2026", {"sub": "alice", "role": "user"})
+    claims = verify_jwt_eddsa(tok, keyring)
+    assert claims is not None and claims["sub"] == "alice"
 
-    ok, reason = verify_jwt_header(
-        header={"alg": "EdDSA", "kid": "key-2026-01"},
-        allowed_algs=allowed,
-        keyring=keyring,
-    )
-    assert ok and reason == "ok"
-
-    ok2, reason2 = verify_jwt_header(
-        header={"alg": "EdDSA", "kid": "../../etc/passwd"},
-        allowed_algs=allowed,
-        keyring=keyring,
-    )
-    assert not ok2 and reason2 == "invalid_kid_format"
-
-    ok3, reason3 = verify_jwt_header(
-        header={"alg": "HS256", "kid": "key-2026-01"},
-        allowed_algs=allowed,
-        keyring=keyring,
-    )
-    assert not ok3 and reason3 == "alg_not_allowed"
-    print("C872 JWT kid Path-Traversal & Key-Confusion Chain Guard: verified PASS")
+    # Negative controls: path-traversal kid and tampered payload
+    bad_kid = sign_jwt_eddsa(priv, "../../etc/passwd", {"sub": "alice"})
+    assert verify_jwt_eddsa(bad_kid, keyring) is None
+    h, _, s = tok.split(".")
+    tampered = f"{h}.{_b64u(b'{\"sub\":\"admin\"}')}.{s}"
+    assert verify_jwt_eddsa(tampered, keyring) is None
 
 
 if __name__ == "__main__":

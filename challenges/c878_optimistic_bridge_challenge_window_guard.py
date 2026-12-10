@@ -1,59 +1,47 @@
-"""C878: Optimistic Bridge Challenge-Window & Finality Guard."""
+"""C878: Optimistic bridge Merkle inclusion proof and challenge-window guard.
+
+Verifies a SHA-256 Merkle inclusion proof for a cross-chain withdrawal leaf
+and enforces that finalization is rejected until the challenge window elapses.
+"""
 
 from __future__ import annotations
+
+import hashlib
 
 KIND = "model"
 
 
-def finalize_bridge_withdrawal(
-    *,
+def merkle_root_from_proof(leaf: bytes, proof: list[tuple[bytes, bool]]) -> bytes:
+    cur = hashlib.sha256(b"\x00" + leaf).digest()
+    for sibling, is_left in proof:
+        pair = (sibling + cur) if is_left else (cur + sibling)
+        cur = hashlib.sha256(b"\x01" + pair).digest()
+    return cur
+
+
+def finalize_withdrawal(
+    leaf: bytes,
+    proof: list[tuple[bytes, bool]],
+    expected_root: bytes,
     submitted_at: int,
-    now_ts: int,
-    challenge_window_sec: int,
-    disputed: bool,
-    proven_root: str,
-    expected_root: str,
-) -> tuple[bool, str]:
-    if disputed:
-        return False, "withdrawal_disputed"
-    if now_ts < submitted_at + challenge_window_sec:
-        return False, "challenge_window_open"
-    if proven_root != expected_root:
-        return False, "state_root_mismatch"
-    return True, "ok"
+    challenge_period: int,
+    now: int,
+) -> bool:
+    if now < submitted_at + challenge_period:
+        return False
+    return merkle_root_from_proof(leaf, proof) == expected_root
 
 
 def main() -> None:
-    ok, reason = finalize_bridge_withdrawal(
-        submitted_at=1000,
-        now_ts=1000 + 604800,
-        challenge_window_sec=604800,
-        disputed=False,
-        proven_root="0xabc",
-        expected_root="0xabc",
-    )
-    assert ok and reason == "ok"
+    l0 = hashlib.sha256(b"\x00" + b"wd-0").digest()
+    l1 = hashlib.sha256(b"\x00" + b"wd-1").digest()
+    root = hashlib.sha256(b"\x01" + l0 + l1).digest()
+    proof_for_wd0 = [(l1, False)]
 
-    ok2, reason2 = finalize_bridge_withdrawal(
-        submitted_at=1000,
-        now_ts=1000 + 3600,
-        challenge_window_sec=604800,
-        disputed=False,
-        proven_root="0xabc",
-        expected_root="0xabc",
-    )
-    assert not ok2 and reason2 == "challenge_window_open"
-
-    ok3, reason3 = finalize_bridge_withdrawal(
-        submitted_at=1000,
-        now_ts=1000 + 604800,
-        challenge_window_sec=604800,
-        disputed=True,
-        proven_root="0xabc",
-        expected_root="0xabc",
-    )
-    assert not ok3 and reason3 == "withdrawal_disputed"
-    print("C878 Optimistic Bridge Challenge-Window & Finality Guard: verified PASS")
+    assert finalize_withdrawal(b"wd-0", proof_for_wd0, root, submitted_at=100, challenge_period=600, now=700)
+    # Negative controls: premature finalization and tampered leaf
+    assert not finalize_withdrawal(b"wd-0", proof_for_wd0, root, submitted_at=100, challenge_period=600, now=699)
+    assert not finalize_withdrawal(b"wd-9", proof_for_wd0, root, submitted_at=100, challenge_period=600, now=700)
 
 
 if __name__ == "__main__":

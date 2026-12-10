@@ -1,47 +1,45 @@
-"""C874: Rowhammer RSA-CRT Parameter Fault-Check Guard."""
+"""C874: RSA-CRT signing with Bellcore fault-attack verification.
+
+Generates a real 2048-bit RSA key via cryptography, computes CRT signature
+s = CRT(s_p, s_q), and verifies pow(s, e, n) == m_pad before releasing s to
+prevent Lenstra's Bellcore fault attack (gcd(s^e - m, n) -> p).
+"""
 
 from __future__ import annotations
+
+import hashlib
+
+from cryptography.hazmat.primitives.asymmetric import rsa
 
 KIND = "model"
 
 
-def rsa_crt_sign_checked(
-    *,
-    m: int,
-    p: int,
-    q: int,
-    dp: int,
-    dq: int,
-    qinv: int,
-    e: int,
-) -> tuple[bool, int]:
-    n = p * q
-    s1 = pow(m % p, dp, p)
-    s2 = pow(m % q, dq, q)
-    h = (qinv * (s1 - s2)) % p
-    sig = (s2 + h * q) % n
-    if pow(sig, e, n) != (m % n):
-        return False, 0
-    return True, sig
+def rsa_crt_sign_checked(priv: rsa.RSAPrivateKey, msg: bytes, inject_fault: bool = False) -> int | None:
+    numbers = priv.private_numbers()
+    pub = numbers.public_numbers
+    p, q, n, e = numbers.p, numbers.q, pub.n, pub.e
+    dp, dq, qinv = numbers.dmp1, numbers.dmq1, numbers.iqmp
+
+    m = int.from_bytes(hashlib.sha256(msg).digest(), "big") % n
+    sp = pow(m, dp, p)
+    sq = pow(m, dq, q)
+    if inject_fault:
+        sq = (sq + 1) % q  # simulated Rowhammer fault in mod-q branch
+
+    h = (qinv * (sp - sq)) % p
+    sig = (sq + h * q) % n
+    # Bellcore countermeasure: verify before output
+    if pow(sig, e, n) != m:
+        return None
+    return sig
 
 
 def main() -> None:
-    p, q, e = 61, 53, 17
-    n = p * q
-    phi = (p - 1) * (q - 1)
-    d = pow(e, -1, phi)
-    dp, dq = d % (p - 1), d % (q - 1)
-    qinv = pow(q, -1, p)
-
-    ok, sig = rsa_crt_sign_checked(m=42, p=p, q=q, dp=dp, dq=dq, qinv=qinv, e=e)
-    assert ok and pow(sig, e, n) == 42
-
-    # Simulate Rowhammer single-bit flip in dp
-    ok_fault, sig_fault = rsa_crt_sign_checked(
-        m=42, p=p, q=q, dp=dp ^ 1, dq=dq, qinv=qinv, e=e
-    )
-    assert not ok_fault and sig_fault == 0
-    print("C874 Rowhammer RSA-CRT Parameter Fault-Check Guard: verified PASS")
+    priv = rsa.generate_private_key(public_exponent=65537, key_size=2048)
+    sig = rsa_crt_sign_checked(priv, b"firmware-release-v1", inject_fault=False)
+    assert sig is not None
+    # Negative control: faulted CRT signature must be suppressed
+    assert rsa_crt_sign_checked(priv, b"firmware-release-v1", inject_fault=True) is None
 
 
 if __name__ == "__main__":
