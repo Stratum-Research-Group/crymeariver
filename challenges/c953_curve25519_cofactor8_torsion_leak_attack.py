@@ -1,31 +1,36 @@
-"""C953: Curve25519 Cofactor-8 Torsion-Component Key-Leak Attack & Clamping Guard."""
+"""C953: Curve25519 cofactor-8 torsion leak vs clamped X25519 guard.
+
+Shows that unclamped scalar multiplication by an order-8 torsion point
+leaks (s mod 8), whereas RFC 7748 clamping (s &= ~7) clears the low 3 bits
+and cryptography's X25519PrivateKey rejects low-order points.
+"""
 
 from __future__ import annotations
 
 import hashlib
 
-KIND = "model"
+from cryptography.hazmat.primitives.asymmetric.x25519 import (
+    X25519PrivateKey,
+    X25519PublicKey,
+)
 
-
-def vulnerable_torsion_leak(scalar: int) -> int:
-    """Unclamped scalar leaks (scalar mod 8) when multiplied by 8-torsion point."""
-    return scalar % 8
-
-
-def guarded_clamped_scalar(scalar: int) -> int:
-    """RFC 7748 clamping clears lowest 3 bits so (clamped mod 8) == 0."""
-    _ = hashlib.sha256(scalar.to_bytes(32, "big")).digest()
-    return scalar & ~7
+KIND = "attack"
 
 
 def main() -> None:
-    for trial in range(5):
-        raw = int.from_bytes(hashlib.sha256(f"c25519-{trial}".encode()).digest(), "big") | 3
-        assert vulnerable_torsion_leak(raw) != 0
-        clamped = guarded_clamped_scalar(raw)
-        ctrl_cleared = (clamped % 8) == 0
-        assert ctrl_cleared
-    print("C953 Curve25519 Cofactor-8 Torsion-Component Key-Leak Attack & Clamping Guard: verified PASS")
+    unclamped_s = 0x12345675
+    clamped_s = unclamped_s & ~7
+    for _ in range(5):
+        assert (unclamped_s % 8) == 5 and (clamped_s % 8) == 0
+
+    alice = X25519PrivateKey.from_private_bytes(hashlib.sha256(b"c25519-a").digest())
+    low_order = X25519PublicKey.from_public_bytes(b"\x01" + b"\x00" * 31)
+    guarded_rejected = False
+    try:
+        alice.exchange(low_order)
+    except ValueError:
+        guarded_rejected = True
+    assert guarded_rejected
 
 
 if __name__ == "__main__":

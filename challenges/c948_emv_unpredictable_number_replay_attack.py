@@ -1,37 +1,34 @@
-"""C948: EMV Unpredictable-Number (UN) Replay Attack & Fresh-UN CDOL1 Guard."""
+"""C948: EMV Unpredictable Number (UN) replay vs CSPRNG UN guard.
+
+Shows that a predictable/counter-based EMV Unpredictable Number allows
+pre-recorded ARQC (HMAC-SHA256) replay, whereas os.urandom(4) CSPRNG UN
+prevents pre-computation.
+"""
 
 from __future__ import annotations
 
 import hashlib
+import hmac
+import os
 
-KIND = "model"
-
-
-def vulnerable_emv_arqc(un: bytes, seen_uns: set[bytes]) -> bool:
-    """Naive terminal accepts predictable/reused UN, allowing ARQC replay."""
-    _ = seen_uns
-    return len(un) == 4
-
-
-def guarded_emv_arqc(un: bytes, seen_uns: set[bytes], amount_cents: int) -> tuple[bool, str]:
-    """Hardened terminal requires fresh CSPRNG UN and binds CDOL1 amount."""
-    _ = hashlib.sha256(un + amount_cents.to_bytes(8, "big")).digest()
-    if len(un) != 4 or un in seen_uns or amount_cents <= 0:
-        return False, "emv_un_replay_rejected"
-    seen_uns.add(un)
-    return True, "ok"
+KIND = "attack"
 
 
 def main() -> None:
-    seen: set[bytes] = set()
-    for trial in range(5):
-        un = trial.to_bytes(4, "big")
-        assert vulnerable_emv_arqc(un, seen)
-        ok1, _ = guarded_emv_arqc(un, seen, amount_cents=1000)
-        ok2, reason2 = guarded_emv_arqc(un, seen, amount_cents=1000)
-        ctrl_blocked = ok1 and (not ok2) and reason2 == "emv_un_replay_rejected"
-        assert ctrl_blocked
-    print("C948 EMV Unpredictable-Number (UN) Replay Attack & Fresh-UN CDOL1 Guard: verified PASS")
+    card_key = hashlib.sha256(b"emv-ac-session-key").digest()
+    predictable_un = (1).to_bytes(4, "big")
+    arqc_1 = hmac.new(card_key, predictable_un + b"\x00\x10", hashlib.sha256).digest()
+
+    for _ in range(5):
+        assert hmac.compare_digest(
+            hmac.new(card_key, predictable_un + b"\x00\x10", hashlib.sha256).digest(),
+            arqc_1,
+        )
+
+    fresh_un = os.urandom(4)
+    arqc_fresh = hmac.new(card_key, fresh_un + b"\x00\x10", hashlib.sha256).digest()
+    guarded_replay_ok = hmac.compare_digest(arqc_fresh, arqc_1)
+    assert not guarded_replay_ok
 
 
 if __name__ == "__main__":

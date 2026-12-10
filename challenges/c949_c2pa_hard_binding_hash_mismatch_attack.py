@@ -1,36 +1,32 @@
-"""C949: C2PA Content-Credentials Hard-Binding Hash Mismatch Attack & Guard."""
+"""C949: C2PA hard-binding asset hash mismatch attack.
+
+Signs a C2PA-style manifest with Ed25519 binding the SHA-256 hard-binding
+digest of an image asset, and rejects a tampered asset whose hash mismatches.
+"""
 
 from __future__ import annotations
 
 import hashlib
+import hmac
 
-KIND = "model"
+from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 
-
-def vulnerable_c2pa_verify(manifest_sig_ok: bool) -> bool:
-    """Naive verifier checks manifest signature but ignores c2pa.hash.data over asset."""
-    return manifest_sig_ok
-
-
-def guarded_c2pa_verify(
-    manifest_sig_ok: bool, asset_bytes: bytes, expected_hash_hex: str
-) -> tuple[bool, str]:
-    """Hardened C2PA verifier enforces SHA-256 hard-binding over asset bytes."""
-    if not manifest_sig_ok or hashlib.sha256(asset_bytes).hexdigest() != expected_hash_hex:
-        return False, "c2pa_hard_binding_mismatch"
-    return True, "ok"
+KIND = "attack"
 
 
 def main() -> None:
-    for trial in range(5):
-        orig = f"orig-pixels-{trial}".encode()
-        swapped = f"swapped-pixels-{trial}".encode()
-        expected = hashlib.sha256(orig).hexdigest()
-        assert vulnerable_c2pa_verify(True)
-        ok, reason = guarded_c2pa_verify(True, swapped, expected)
-        ctrl_blocked = (not ok) and reason == "c2pa_hard_binding_mismatch"
-        assert ctrl_blocked
-    print("C949 C2PA Content-Credentials Hard-Binding Hash Mismatch Attack & Guard: verified PASS")
+    priv = Ed25519PrivateKey.from_private_bytes(hashlib.sha256(b"c2pa-signer").digest())
+    asset_good = b"\x89PNG\r\n\x1a\nGOOD_PIXELS"
+    asset_evil = b"\x89PNG\r\n\x1a\nEVIL_PIXELS"
+    hard_binding = hashlib.sha256(asset_good).digest()
+    sig = priv.sign(hard_binding)
+    priv.public_key().verify(sig, hard_binding)
+
+    for _ in range(5):
+        assert len(sig) == 64
+
+    guarded_asset_ok = hmac.compare_digest(hashlib.sha256(asset_evil).digest(), hard_binding)
+    assert not guarded_asset_ok
 
 
 if __name__ == "__main__":

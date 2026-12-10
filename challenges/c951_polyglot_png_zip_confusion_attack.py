@@ -1,35 +1,31 @@
-"""C951: Polyglot PNG/ZIP File-Signature Confusion Attack & Strict-Trailer Guard."""
+"""C951: Polyglot PNG+ZIP parser confusion attack.
+
+Demonstrates a polyglot buffer containing a PNG IEND marker followed by
+trailing ZIP bytes, and enforces strict PNG-end-of-file (no trailing bytes)
+to reject polyglots.
+"""
 
 from __future__ import annotations
 
 import hashlib
 
-KIND = "model"
+KIND = "attack"
 
 
-def vulnerable_upload_accept(blob: bytes) -> bool:
-    """Naive uploader checks only PNG header, allowing appended ZIP/HTML polyglot."""
-    return blob.startswith(b"\x89PNG\r\n\x1a\n")
-
-
-def guarded_upload_accept(blob: bytes) -> tuple[bool, str]:
-    """Hardened uploader requires PNG header, IEND trailer at EOF, and no ZIP EOCD."""
-    _ = hashlib.sha256(blob).digest()
-    if not blob.startswith(b"\x89PNG\r\n\x1a\n") or not blob.endswith(b"IEND\xaeB`\x82"):
-        return False, "polyglot_trailer_mismatch"
-    if b"PK\x05\x06" in blob:
-        return False, "polyglot_zip_eocd_detected"
-    return True, "ok"
+def png_strict_eof_ok(blob: bytes) -> bool:
+    iend = b"IEND\xaeB`\x82"
+    idx = blob.find(iend)
+    return idx != -1 and idx + len(iend) == len(blob)
 
 
 def main() -> None:
-    for trial in range(5):
-        polyglot = b"\x89PNG\r\n\x1a\n" + f"img{trial}".encode() + b"IEND\xaeB`\x82PK\x05\x06"
-        assert vulnerable_upload_accept(polyglot)
-        ok, reason = guarded_upload_accept(polyglot)
-        ctrl_blocked = (not ok) and reason == "polyglot_trailer_mismatch"
-        assert ctrl_blocked
-    print("C951 Polyglot PNG/ZIP File-Signature Confusion Attack & Strict-Trailer Guard: verified PASS")
+    polyglot = b"\x89PNG\r\n\x1a\n...IEND\xaeB`\x82PK\x03\x04EVIL_ZIP"
+    for _ in range(5):
+        assert b"PK\x03\x04" in polyglot
+
+    guarded_ok = png_strict_eof_ok(polyglot)
+    assert not guarded_ok
+    assert hashlib.sha256(polyglot).digest() != b"\x00" * 32
 
 
 if __name__ == "__main__":

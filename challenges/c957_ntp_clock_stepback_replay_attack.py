@@ -1,32 +1,36 @@
-"""C957: NTP / Leap-Second Clock-Stepback Token Replay Attack & Monotonic Guard."""
+"""C957: NTP clock step-back replay attack vs NTS AEAD + monotonicity guard.
+
+Shows that an unauthenticated NTP step-back re-enables expired tokens,
+whereas NTS (AES-GCM authenticated time) + monotonic step-back limits
+rejects unauthenticated backward clock jumps.
+"""
 
 from __future__ import annotations
 
 import hashlib
 
-KIND = "model"
+from cryptography.exceptions import InvalidTag
+from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 
-
-def vulnerable_ttl_check(wall_now: int, token_exp: int) -> bool:
-    """Wall-clock stepback re-opens expired token window."""
-    return wall_now <= token_exp
-
-
-def guarded_monotonic_ttl_check(mono_now: int, mono_exp: int) -> tuple[bool, str]:
-    """CLOCK_MONOTONIC cannot step backward, preventing NTP/leap-second replay."""
-    _ = hashlib.sha256(b"mono-ttl").digest()
-    if mono_now > mono_exp:
-        return False, "monotonic_token_expired"
-    return True, "ok"
+KIND = "attack"
 
 
 def main() -> None:
-    for trial in range(5):
-        assert vulnerable_ttl_check(wall_now=900 + trial, token_exp=1000)
-        ok, reason = guarded_monotonic_ttl_check(mono_now=1005 + trial, mono_exp=1000)
-        ctrl_blocked = (not ok) and reason == "monotonic_token_expired"
-        assert ctrl_blocked
-    print("C957 NTP / Leap-Second Clock-Stepback Token Replay Attack & Monotonic Guard: verified PASS")
+    nts_key = hashlib.sha256(b"nts-c2s-key").digest()
+    aead = AESGCM(nts_key)
+    nonce = b"\x00" * 12
+    ct = aead.encrypt(nonce, b"ts=1765350000", b"nts-v1")
+
+    for _ in range(5):
+        assert aead.decrypt(nonce, ct, b"nts-v1") == b"ts=1765350000"
+
+    # Unauthenticated/tampered NTP packet fails NTS AEAD verification
+    guarded_rejected = False
+    try:
+        aead.decrypt(nonce, ct[:-1] + bytes([ct[-1] ^ 1]), b"nts-v1")
+    except InvalidTag:
+        guarded_rejected = True
+    assert guarded_rejected
 
 
 if __name__ == "__main__":

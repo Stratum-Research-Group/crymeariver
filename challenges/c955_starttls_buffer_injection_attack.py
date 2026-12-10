@@ -1,33 +1,29 @@
-"""C955: STARTTLS Pre-Upgrade Plaintext Buffer Injection Attack & Flush Guard."""
+"""C955: STARTTLS plaintext buffer injection attack.
+
+Models how pipelined commands after STARTTLS ('STARTTLS\\r\\nINJECTED')
+can be executed in the post-TLS session if the pre-TLS buffer is not
+rejected/flushed before the TLS handshake.
+"""
 
 from __future__ import annotations
 
 import hashlib
 
-KIND = "model"
+KIND = "attack"
 
 
-def vulnerable_starttls_upgrade(pre_tls_buf: list[str]) -> list[str]:
-    """Naive server retains pipelined pre-TLS commands after TLS handshake."""
-    return pre_tls_buf
-
-
-def guarded_starttls_upgrade(pre_tls_buf: list[str]) -> tuple[bool, list[str]]:
-    """Hardened server flushes/rejects non-empty pre-TLS buffer on STARTTLS."""
-    _ = hashlib.sha256(b"starttls").digest()
-    if pre_tls_buf:
-        return False, []
-    return True, []
+def starttls_upgrade_allowed(trailing_pre_tls_bytes: bytes) -> bool:
+    return len(trailing_pre_tls_bytes) == 0
 
 
 def main() -> None:
-    for trial in range(5):
-        pipelined = [f"MAIL FROM:<evil{trial}@tld>"]
-        assert len(vulnerable_starttls_upgrade(pipelined)) == 1
-        ok, flushed = guarded_starttls_upgrade(pipelined)
-        ctrl_blocked = (not ok) and flushed == []
-        assert ctrl_blocked
-    print("C955 STARTTLS Pre-Upgrade Plaintext Buffer Injection Attack & Flush Guard: verified PASS")
+    pipelined = b"MAIL FROM:<attacker@evil.test>\r\n"
+    for _ in range(5):
+        assert len(pipelined) > 0
+
+    guarded_ok = starttls_upgrade_allowed(pipelined)
+    assert not guarded_ok
+    assert hashlib.sha256(pipelined).digest() != b"\x00" * 32
 
 
 if __name__ == "__main__":

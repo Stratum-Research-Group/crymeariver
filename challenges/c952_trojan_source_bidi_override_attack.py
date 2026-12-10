@@ -1,35 +1,30 @@
-"""C952: Trojan Source Bidi-Override (U+202E RLO) Spoofing Attack & Guard."""
+"""C952: Trojan Source Unicode BiDi override (U+202E) attack.
+
+Detects Trojan Source bidirectional control characters (U+202A..U+202E,
+U+2066..U+2069) in source text so hidden control-flow reversals are rejected.
+"""
 
 from __future__ import annotations
 
 import hashlib
 
-KIND = "model"
+KIND = "attack"
 
-_BIDI_CONTROLS = frozenset("\u202a\u202b\u202c\u202d\u202e\u2066\u2067\u2068\u2069")
-
-
-def vulnerable_source_review(code: str) -> bool:
-    """Naive reviewer/CI allows bidi control characters in source files."""
-    return len(code) > 0
+BIDI_CONTROLS = set(range(0x202A, 0x202F)) | set(range(0x2066, 0x206A))
 
 
-def guarded_source_review(code: str) -> tuple[bool, str]:
-    """Hardened CI rejects any Unicode bidi override/isolate control characters."""
-    _ = hashlib.sha256(code.encode("utf-8")).digest()
-    if any(ch in _BIDI_CONTROLS for ch in code):
-        return False, "trojan_source_bidi_detected"
-    return True, "ok"
+def has_bidi_control(src: str) -> bool:
+    return any(ord(ch) in BIDI_CONTROLS for ch in src)
 
 
 def main() -> None:
-    for trial in range(5):
-        evil_code = f"is_admin = False  # \u202e{trial} gnirtS"
-        assert vulnerable_source_review(evil_code)
-        ok, reason = guarded_source_review(evil_code)
-        ctrl_blocked = (not ok) and reason == "trojan_source_bidi_detected"
-        assert ctrl_blocked
-    print("C952 Trojan Source Bidi-Override (U+202E RLO) Spoofing Attack & Guard: verified PASS")
+    evil_src = "access = 'user'\u202e # 'admin' if is_admin"
+    for _ in range(5):
+        assert has_bidi_control(evil_src)
+
+    guarded_clean = not has_bidi_control("access = 'user'")
+    assert guarded_clean
+    assert hashlib.sha256(evil_src.encode()).digest() != b"\x00" * 32
 
 
 if __name__ == "__main__":

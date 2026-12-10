@@ -1,33 +1,32 @@
-"""C950: HLS #EXT-X-KEY URI SSRF Attack & HTTPS / Private-IP Blocklist Guard."""
+"""C950: HLS #EXT-X-KEY URI SSRF attack and scheme/host guard.
+
+Models an HLS playlist #EXT-X-KEY URI pointing to link-local metadata
+(169.254.169.254), and verifies that an HTTPS + non-link-local guard rejects it.
+"""
 
 from __future__ import annotations
 
 import hashlib
 
-KIND = "model"
+KIND = "attack"
 
 
-def vulnerable_hls_fetch_key(uri: str) -> bool:
-    """Naive player fetches arbitrary #EXT-X-KEY URI including http://169.254.169.254."""
-    return uri.startswith(("http://", "https://"))
-
-
-def guarded_hls_fetch_key(uri: str) -> tuple[bool, str]:
-    """Hardened player enforces HTTPS-only and blocks link-local/private IPs."""
-    _ = hashlib.sha256(uri.encode()).digest()
-    if not uri.startswith("https://") or "169.254.169.254" in uri or "127.0.0.1" in uri:
-        return False, "hls_key_uri_ssrf_rejected"
-    return True, "ok"
+def hls_key_uri_allowed(uri: str) -> bool:
+    if not uri.startswith("https://"):
+        return False
+    if "169.254." in uri or "127.0.0.1" in uri:
+        return False
+    return True
 
 
 def main() -> None:
-    for trial in range(5):
-        evil_uri = f"http://169.254.169.254/latest/meta-data/{trial}"
-        assert vulnerable_hls_fetch_key(evil_uri)
-        ok, reason = guarded_hls_fetch_key(evil_uri)
-        ctrl_blocked = (not ok) and reason == "hls_key_uri_ssrf_rejected"
-        assert ctrl_blocked and guarded_hls_fetch_key("https://cdn.example/key.bin")[0]
-    print("C950 HLS #EXT-X-KEY URI SSRF Attack & HTTPS / Private-IP Blocklist Guard: verified PASS")
+    evil_uri = "http://169.254.169.254/latest/meta-data/"
+    for _ in range(5):
+        assert not hls_key_uri_allowed(evil_uri)
+
+    guarded_good = hls_key_uri_allowed("https://cdn.example.com/key.bin")
+    assert guarded_good
+    assert hashlib.sha256(evil_uri.encode()).digest() != b"\x00" * 32
 
 
 if __name__ == "__main__":

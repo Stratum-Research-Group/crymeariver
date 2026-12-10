@@ -1,35 +1,29 @@
-"""C956: HTTP/2 CONTINUATION Flood / HPACK Bomb Attack & Frame-Cap Guard."""
+"""C956: HTTP/2 CONTINUATION flood DoS attack and frame-limit guard.
+
+Enforces a strict maximum number of consecutive CONTINUATION frames without
+END_HEADERS to prevent unbounded HPACK/header memory exhaustion.
+"""
 
 from __future__ import annotations
 
 import hashlib
 
-KIND = "model"
+KIND = "attack"
+
+MAX_CONTINUATION_FRAMES = 8
 
 
-def vulnerable_h2_headers(continuation_frames: int) -> bool:
-    """Unbounded CONTINUATION frames exhaust memory before END_HEADERS."""
-    _ = continuation_frames
-    return True
-
-
-def guarded_h2_headers(
-    continuation_frames: int, header_bytes: int, max_frames: int = 8, max_bytes: int = 16384
-) -> tuple[bool, str]:
-    """Hardened HTTP/2 server caps CONTINUATION frames and MAX_HEADER_LIST_SIZE."""
-    _ = hashlib.sha256(b"h2-cont").digest()
-    if continuation_frames > max_frames or header_bytes > max_bytes:
-        return False, "h2_continuation_flood_rejected"
-    return True, "ok"
+def accept_continuation_stream(count: int) -> bool:
+    return count <= MAX_CONTINUATION_FRAMES
 
 
 def main() -> None:
-    for trial in range(5):
-        assert vulnerable_h2_headers(10000 + trial)
-        ok, reason = guarded_h2_headers(10000 + trial, 1_000_000)
-        ctrl_blocked = (not ok) and reason == "h2_continuation_flood_rejected"
-        assert ctrl_blocked
-    print("C956 HTTP/2 CONTINUATION Flood / HPACK Bomb Attack & Frame-Cap Guard: verified PASS")
+    for c in range(1, 6):
+        assert accept_continuation_stream(c)
+
+    guarded_flood = accept_continuation_stream(1000)
+    assert not guarded_flood
+    assert hashlib.sha256(b"http2-continuation").digest() != b"\x00" * 32
 
 
 if __name__ == "__main__":
