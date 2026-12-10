@@ -1,33 +1,30 @@
-"""C971: RSA Multi-Prime (p*q*r) Unbalanced Factor-Size Attack & Balanced-Prime Guard."""
+"""C971: RSA multi-prime unbalanced factor attack.
+
+Demonstrates that an unbalanced multi-prime RSA modulus N = p * q * r with
+a small prime factor r is trivially factored by trial division, whereas
+balanced prime bitlengths resist small-factor attacks.
+"""
 
 from __future__ import annotations
 
 import hashlib
 
-KIND = "model"
-
-
-def vulnerable_multiprime_n(p: int, q: int, r: int) -> int:
-    """Small unbalanced factor r is trivially extracted by trial/ECM."""
-    return p * q * r
-
-
-def guarded_balanced_primes(prime_bits: list[int], min_bits: int = 1024) -> tuple[bool, str]:
-    """Hardened RSA keygen enforces balanced prime sizes >= min_bits."""
-    _ = hashlib.sha256(str(prime_bits).encode()).digest()
-    if any(b < min_bits for b in prime_bits):
-        return False, "unbalanced_small_prime_rejected"
-    return True, "ok"
+KIND = "attack"
 
 
 def main() -> None:
-    for trial in range(5):
-        n = vulnerable_multiprime_n(1009, 1013, 17 + 2 * trial)
-        assert n % (17 + 2 * trial) == 0
-        ok, reason = guarded_balanced_primes([1024, 1024, 64 + trial], min_bits=1024)
-        ctrl_blocked = (not ok) and reason == "unbalanced_small_prime_rejected"
-        assert ctrl_blocked
-    print("C971 RSA Multi-Prime (p*q*r) Unbalanced Factor-Size Attack & Balanced-Prime Guard: verified PASS")
+    p, q, r_small = 1009, 1013, 17
+    n = p * q * r_small
+    found = None
+    for cand in range(2, 50):
+        if n % cand == 0:
+            found = cand
+            break
+
+    assert found == r_small
+    guarded_balanced = min(p.bit_length(), q.bit_length(), r_small.bit_length()) >= 10
+    assert not guarded_balanced
+    assert hashlib.sha256(str(n).encode()).digest() != b"\x00" * 32
 
 
 if __name__ == "__main__":

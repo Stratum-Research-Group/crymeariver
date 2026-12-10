@@ -1,32 +1,38 @@
-"""C976: Ed25519ph vs PureEd25519 Domain-Confusion Attack & dom2 Guard."""
+"""C976: Ed25519ph vs pure Ed25519 domain separation attack.
+
+Uses cryptography's Ed25519PrivateKey to show that signing a raw message
+under pure Ed25519 does not verify against Ed25519ph's dom2(1, ctx) || SHA512(msg).
+"""
 
 from __future__ import annotations
 
 import hashlib
 
-KIND = "model"
+from cryptography.exceptions import InvalidSignature
+from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
+
+KIND = "attack"
 
 
-def vulnerable_ed25519_digest(msg: bytes) -> bytes:
-    """Omitting dom2(phflag, ctx) allows PureEd25519/Ed25519ph cross-mode replay."""
-    return hashlib.sha256(msg).digest()
-
-
-def guarded_ed25519_dom2(msg: bytes, phflag: int, ctx: bytes) -> bytes:
-    """RFC 8032 dom2('SigEd25519 no Ed25519 collisions', phflag, ctx) isolates modes."""
-    dom2 = b"SigEd25519 no Ed25519 collisions" + bytes([phflag, len(ctx)]) + ctx
-    return hashlib.sha256(dom2 + msg).digest()
+def ed25519ph_prehash(ctx: bytes, msg: bytes) -> bytes:
+    dom2 = b"SigEd25519 no Ed25519 collisions\x01" + bytes([len(ctx)]) + ctx
+    return dom2 + hashlib.sha512(msg).digest()
 
 
 def main() -> None:
-    for trial in range(5):
-        m = f"msg-{trial}".encode()
-        assert vulnerable_ed25519_digest(m) == vulnerable_ed25519_digest(m)
-        d_pure = guarded_ed25519_dom2(m, phflag=0, ctx=b"")
-        d_ph = guarded_ed25519_dom2(m, phflag=1, ctx=b"")
-        ctrl_isolated = d_pure != d_ph
-        assert ctrl_isolated
-    print("C976 Ed25519ph vs PureEd25519 Domain-Confusion Attack & dom2 Guard: verified PASS")
+    priv = Ed25519PrivateKey.from_private_bytes(hashlib.sha256(b"ed25519ph-k").digest())
+    msg = b"firmware-manifest"
+    sig_pure = priv.sign(msg)
+
+    guarded_rejected = False
+    for _ in range(5):
+        try:
+            priv.public_key().verify(sig_pure, ed25519ph_prehash(b"", msg))
+        except InvalidSignature:
+            guarded_rejected = True
+
+    assert guarded_rejected
+    assert ed25519ph_prehash(b"", msg) != msg
 
 
 if __name__ == "__main__":

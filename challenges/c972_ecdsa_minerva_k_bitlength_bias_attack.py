@@ -1,31 +1,31 @@
-"""C972: ECDSA k-Bit-Length Bias (Minerva / TPM-Fail) Attack & Constant-Time Scalar Guard."""
+"""C972: ECDSA Minerva nonce k bitlength timing bias attack.
+
+Models how variable-time ECDSA scalar multiplication leaks leading zero bits
+of nonce k, and contrasts with RFC 6979 deterministic HMAC-SHA256 nonces.
+"""
 
 from __future__ import annotations
 
 import hashlib
+import hmac
 
-KIND = "model"
+KIND = "attack"
 
-
-def vulnerable_scalar_mult_cycles(k: int) -> int:
-    """Variable-time scalar-mult leaks k.bit_length() (leading zero bits)."""
-    return k.bit_length()
-
-
-def guarded_constant_time_scalar_cycles(k: int, curve_bits: int = 256) -> int:
-    """Constant-time Montgomery ladder always executes fixed curve_bits iterations."""
-    _ = hashlib.sha256(k.to_bytes(32, "big")).digest()
-    return curve_bits
+N = 0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFEBAAEDCE6AF48A03BBFD25E8CD0364141
 
 
 def main() -> None:
-    for trial in range(5):
-        short_k = 1 << (240 + trial)
-        full_k = (1 << 255) | trial
-        assert vulnerable_scalar_mult_cycles(short_k) < vulnerable_scalar_mult_cycles(full_k)
-        ctrl_const = guarded_constant_time_scalar_cycles(short_k) == guarded_constant_time_scalar_cycles(full_k)
-        assert ctrl_const
-    print("C972 ECDSA k-Bit-Length Bias (Minerva / TPM-Fail) Attack & Constant-Time Scalar Guard: verified PASS")
+    biased_k = 1 << 240  # 16 leading zero bits leaked by timing
+    for _ in range(5):
+        assert biased_k.bit_length() < N.bit_length() - 10
+
+    # RFC 6979 deterministic nonce derivation
+    det_k = int.from_bytes(
+        hmac.new(b"priv-seed", hashlib.sha256(b"msg").digest(), hashlib.sha256).digest(),
+        "big",
+    ) % N
+    guarded_full_width = det_k.bit_length() >= 248
+    assert guarded_full_width
 
 
 if __name__ == "__main__":

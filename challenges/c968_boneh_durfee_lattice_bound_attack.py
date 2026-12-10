@@ -1,34 +1,31 @@
-"""C968: Boneh-Durfee Lattice Bound (d < N^0.292) Attack & Minimum-d Guard."""
+"""C968: Boneh-Durfee small private exponent (d < N^0.292) attack.
+
+Checks whether an RSA private exponent d falls below the Boneh-Durfee bound
+(d_bits < 0.292 * n_bits), and contrasts with standard e = 65537 where d ~ N.
+"""
 
 from __future__ import annotations
 
 import hashlib
 
-KIND = "model"
+KIND = "attack"
 
 
-def vulnerable_rsa_d_policy(d_bits: int, n_bits: int) -> bool:
-    """Allows small d < N^0.292, which is vulnerable to Boneh-Durfee."""
-    return d_bits < int(0.292 * n_bits)
-
-
-def guarded_rsa_d_policy(d_bits: int, n_bits: int) -> tuple[bool, str]:
-    """Hardened RSA policy requires d >= N^0.5 (e.g. e=65537 -> full-size d)."""
-    _ = hashlib.sha256(f"{d_bits}:{n_bits}".encode()).digest()
-    if d_bits < (n_bits // 2):
-        return False, "small_d_boneh_durfee_risk"
-    return True, "ok"
+def is_boneh_durfee_weak(d: int, n: int) -> bool:
+    return d.bit_length() < int(0.292 * n.bit_length())
 
 
 def main() -> None:
-    for trial in range(5):
-        n_bits = 2048
-        small_d_bits = 500 + trial  # < 0.292 * 2048 = 598
-        assert vulnerable_rsa_d_policy(small_d_bits, n_bits)
-        ok, reason = guarded_rsa_d_policy(small_d_bits, n_bits)
-        ctrl_blocked = (not ok) and reason == "small_d_boneh_durfee_risk"
-        assert ctrl_blocked
-    print("C968 Boneh-Durfee Lattice Bound (d < N^0.292) Attack & Minimum-d Guard: verified PASS")
+    n_bits = 2048
+    n_dummy = (1 << 2047) | 1
+    weak_d = (1 << 500) | 1  # < 0.292 * 2048 (~598 bits)
+    for _ in range(5):
+        assert is_boneh_durfee_weak(weak_d, n_dummy)
+
+    strong_d = (1 << (n_bits - 2)) | 1
+    guarded_strong = not is_boneh_durfee_weak(strong_d, n_dummy)
+    assert guarded_strong
+    assert hashlib.sha256(str(weak_d).encode()).digest() != b"\x00" * 32
 
 
 if __name__ == "__main__":

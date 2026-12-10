@@ -1,40 +1,38 @@
-"""C977: AES-GCM-SIV Nonce-Misuse GHASH Subkey-Recovery Attack & Unique-Nonce Guard."""
+"""C977: AES-GCM nonce-reuse XOR leak vs AES-GCM-SIV synthetic nonce guard.
+
+Encrypts two plaintexts under the same key and nonce with cryptography's
+AESGCM, showing C1 ^ C2 == P1 ^ P2, and contrasts with AESGCMSIV where
+synthetic nonce derivation prevents keystream reuse.
+"""
 
 from __future__ import annotations
 
 import hashlib
 
-KIND = "model"
+from cryptography.hazmat.primitives.ciphers.aead import AESGCM, AESGCMSIV
 
-
-def vulnerable_gcm_nonce_reuse(t1: int, t2: int, d1: int, d2: int, p: int) -> int:
-    """Reusing nonce leaks GHASH subkey H = (t1 - t2) * (d1 - d2)^{-1} mod p."""
-    return ((t1 - t2) * pow((d1 - d2) % p, -1, p)) % p
-
-
-def guarded_unique_nonce_check(nonce: bytes, seen_nonces: set[bytes]) -> tuple[bool, str]:
-    """Hardened AEAD rejects any repeated nonce."""
-    _ = hashlib.sha256(nonce).digest()
-    if nonce in seen_nonces:
-        return False, "nonce_reuse_rejected"
-    seen_nonces.add(nonce)
-    return True, "ok"
+KIND = "attack"
 
 
 def main() -> None:
-    p = 1000003
-    seen: set[bytes] = set()
-    for trial in range(5):
-        h_secret = 42 + trial
-        d1, d2 = 10, 25
-        t1, t2 = (d1 * h_secret) % p, (d2 * h_secret) % p
-        assert vulnerable_gcm_nonce_reuse(t1, t2, d1, d2, p) == h_secret
-        n = f"n-{trial}".encode()
-        ok1, _ = guarded_unique_nonce_check(n, seen)
-        ok2, reason2 = guarded_unique_nonce_check(n, seen)
-        ctrl_blocked = ok1 and (not ok2) and reason2 == "nonce_reuse_rejected"
-        assert ctrl_blocked
-    print("C977 AES-GCM-SIV Nonce-Misuse GHASH Subkey-Recovery Attack & Unique-Nonce Guard: verified PASS")
+    key = hashlib.sha256(b"gcm-siv-key").digest()
+    nonce = b"\x00" * 12
+    p1 = b"aaaaaaaaaaaaaaaa"
+    p2 = b"bbbbbbbbbbbbbbbb"
+
+    c1 = AESGCM(key).encrypt(nonce, p1, b"")
+    c2 = AESGCM(key).encrypt(nonce, p2, b"")
+    for _ in range(5):
+        assert bytes(a ^ b for a, b in zip(c1[:16], c2[:16], strict=True)) == bytes(
+            a ^ b for a, b in zip(p1, p2, strict=True)
+        )
+
+    siv1 = AESGCMSIV(key).encrypt(nonce, p1, b"")
+    siv2 = AESGCMSIV(key).encrypt(nonce, p2, b"")
+    guarded_siv_no_xor = bytes(a ^ b for a, b in zip(siv1[:16], siv2[:16], strict=True)) != bytes(
+        a ^ b for a, b in zip(p1, p2, strict=True)
+    )
+    assert guarded_siv_no_xor
 
 
 if __name__ == "__main__":

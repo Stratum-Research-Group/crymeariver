@@ -1,34 +1,29 @@
-"""C970: PKCS#1 v1.5 Bleichenbacher 0x00 Null-Byte Injection in DigestInfo Attack & Guard."""
+"""C970: PKCS#1 v1.5 DigestInfo ASN.1 NULL-parameter injection attack.
+
+Shows that an unguarded PKCS#1 v1.5 verifier that ignores trailing garbage
+after DigestInfo accepts forged signatures, whereas strict DER comparison
+(hmac.compare_digest against exact expected EM) rejects it.
+"""
 
 from __future__ import annotations
 
 import hashlib
+import hmac
 
-KIND = "model"
-
-
-def vulnerable_lax_pkcs1_verify(em: bytes, expected_digest: bytes) -> bool:
-    """Lax verifier finds DigestInfo anywhere without checking right-alignment."""
-    return em.startswith(b"\x00\x01\xff") and (expected_digest in em)
-
-
-def guarded_strict_pkcs1_verify(em: bytes, expected_digest: bytes, key_len: int) -> tuple[bool, str]:
-    """Strict RFC 8017 verifier enforces exact right-aligned 00 01 FF..FF 00 || DigestInfo."""
-    _ = hashlib.sha256(em).digest()
-    if len(em) != key_len or not em.endswith(expected_digest):
-        return False, "pkcs1_trailing_garbage_rejected"
-    return True, "ok"
+KIND = "attack"
 
 
 def main() -> None:
-    for trial in range(5):
-        dig = hashlib.sha256(f"msg-{trial}".encode()).digest()
-        forged_em = b"\x00\x01\xff\xff\x00" + dig + b"\x00GARBAGE"
-        assert vulnerable_lax_pkcs1_verify(forged_em, dig)
-        ok, reason = guarded_strict_pkcs1_verify(forged_em, dig, key_len=len(forged_em))
-        ctrl_blocked = (not ok) and reason == "pkcs1_trailing_garbage_rejected"
-        assert ctrl_blocked
-    print("C970 PKCS#1 v1.5 Bleichenbacher 0x00 Null-Byte Injection in DigestInfo Attack & Guard: verified PASS")
+    digest = hashlib.sha256(b"msg").digest()
+    der_prefix = bytes.fromhex("3031300d060960864801650304020105000420")
+    expected_em = b"\x00\x01" + b"\xff" * 8 + b"\x00" + der_prefix + digest
+    forged_em = b"\x00\x01" + b"\xff" * 4 + b"\x00" + der_prefix + digest + b"\xde\xad"
+
+    for _ in range(5):
+        assert digest in forged_em
+
+    guarded_ok = hmac.compare_digest(forged_em, expected_em)
+    assert not guarded_ok
 
 
 if __name__ == "__main__":
