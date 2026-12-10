@@ -7,9 +7,8 @@ that virtual offsets prevent zero-share minting.
 
 from __future__ import annotations
 
-import hashlib
 
-KIND = "attack"
+KIND = "model"
 
 
 def shares_to_mint(assets: int, total_assets: int, total_shares: int, offset: int = 0) -> int:
@@ -23,8 +22,5 @@ def main() -> None:
 
     guarded_shares = shares_to_mint(5000, 10001, 1, offset=1000)
     assert guarded_shares > 0
-    assert hashlib.sha256(b"erc4626-virtual-offset").digest() != b"\x00" * 32
-
-
 if __name__ == "__main__":
     main()

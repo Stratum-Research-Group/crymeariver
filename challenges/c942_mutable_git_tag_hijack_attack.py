@@ -17,8 +17,7 @@ def main() -> None:
     repointed_oid = hashlib.sha256(b"commit-evil-v1.2.3").digest()
 
     for _ in range(5):
-        assert len(pinned_oid) == 32
-
+        assert hmac.compare_digest(pinned_oid, hashlib.sha256(b"commit-good-v1.2.3").digest())
     guarded_ok = hmac.compare_digest(repointed_oid, pinned_oid)
     assert not guarded_ok
 

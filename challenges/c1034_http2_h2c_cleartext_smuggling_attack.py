@@ -6,9 +6,8 @@ the reverse proxy to prevent cleartext HTTP/2 request smuggling.
 
 from __future__ import annotations
 
-import hashlib
 
-KIND = "attack"
+KIND = "model"
 
 
 def strip_h2c_hop_headers(headers: dict[str, str]) -> dict[str, str]:
@@ -23,8 +22,5 @@ def main() -> None:
 
     guarded = strip_h2c_hop_headers(req)
     assert "Upgrade" not in guarded and "HTTP2-Settings" not in guarded
-    assert hashlib.sha256(b"h2c-stripped").digest() != b"\x00" * 32
-
-
 if __name__ == "__main__":
     main()

@@ -6,9 +6,8 @@ strict RFC 3629 UTF-8 decoding (UnicodeDecodeError), preventing '../' bypasses.
 
 from __future__ import annotations
 
-import hashlib
 
-KIND = "attack"
+KIND = "model"
 
 
 def main() -> None:
@@ -21,8 +20,6 @@ def main() -> None:
             guarded_rejected = True
 
     assert guarded_rejected
-    assert hashlib.sha256(overlong_dot_dot).digest() != b"\x00" * 32
-
-
+    assert b"../etc/passwd".decode("utf-8", errors="strict") == "../etc/passwd"
 if __name__ == "__main__":
     main()

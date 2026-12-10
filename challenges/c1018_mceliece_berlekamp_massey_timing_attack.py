@@ -6,9 +6,8 @@ error weight) with a fixed-iteration (2*t) constant-time decoder.
 
 from __future__ import annotations
 
-import hashlib
 
-KIND = "attack"
+KIND = "model"
 
 
 def bm_constant_time_iters(t: int) -> int:
@@ -25,8 +24,5 @@ def main() -> None:
 
     guarded_fixed = bm_constant_time_iters(t) == 32
     assert guarded_fixed
-    assert hashlib.sha256(b"mceliece-ct-bm").digest() != b"\x00" * 32
-
-
 if __name__ == "__main__":
     main()

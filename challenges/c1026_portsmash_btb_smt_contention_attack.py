@@ -7,9 +7,8 @@ port-uniform instructions mitigates the leak.
 
 from __future__ import annotations
 
-import hashlib
 
-KIND = "attack"
+KIND = "model"
 
 
 def portsmash_exposed(smt_enabled: bool, secret_dependent_ports: bool) -> bool:
@@ -22,8 +21,5 @@ def main() -> None:
 
     guarded_nosmt = not portsmash_exposed(smt_enabled=False, secret_dependent_ports=True)
     assert guarded_nosmt
-    assert hashlib.sha256(b"portsmash-nosmt").digest() != b"\x00" * 32
-
-
 if __name__ == "__main__":
     main()

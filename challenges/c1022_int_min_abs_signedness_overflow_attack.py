@@ -6,9 +6,8 @@ abs(x) < limit, and enforces explicit INT_MIN rejection.
 
 from __future__ import annotations
 
-import hashlib
 
-KIND = "attack"
+KIND = "model"
 
 INT_MIN = -(1 << 31)
 
@@ -31,8 +30,5 @@ def main() -> None:
 
     guarded_ok = safe_bounded_abs(INT_MIN, 100)
     assert not guarded_ok
-    assert hashlib.sha256(b"int-min-overflow").digest() != b"\x00" * 32
-
-
 if __name__ == "__main__":
     main()

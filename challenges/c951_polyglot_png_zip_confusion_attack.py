@@ -7,9 +7,8 @@ to reject polyglots.
 
 from __future__ import annotations
 
-import hashlib
 
-KIND = "attack"
+KIND = "model"
 
 
 def png_strict_eof_ok(blob: bytes) -> bool:
@@ -25,8 +24,5 @@ def main() -> None:
 
     guarded_ok = png_strict_eof_ok(polyglot)
     assert not guarded_ok
-    assert hashlib.sha256(polyglot).digest() != b"\x00" * 32
-
-
 if __name__ == "__main__":
     main()

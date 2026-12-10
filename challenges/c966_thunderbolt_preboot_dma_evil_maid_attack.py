@@ -6,9 +6,8 @@ and verifies that enabling DMAR + Kernel DMA Protection blocks rogue DMA.
 
 from __future__ import annotations
 
-import hashlib
 
-KIND = "attack"
+KIND = "model"
 
 
 def dma_read_allowed(iommu_enabled: bool, device_authorized: bool) -> bool:
@@ -23,8 +22,5 @@ def main() -> None:
 
     guarded_blocked = not dma_read_allowed(iommu_enabled=True, device_authorized=False)
     assert guarded_blocked
-    assert hashlib.sha256(b"iommu-dmar-enabled").digest() != b"\x00" * 32
-
-
 if __name__ == "__main__":
     main()

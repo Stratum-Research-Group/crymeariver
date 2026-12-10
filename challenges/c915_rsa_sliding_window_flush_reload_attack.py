@@ -7,9 +7,8 @@ constant-time scatter-gather table lookup.
 
 from __future__ import annotations
 
-import hashlib
 
-KIND = "attack"
+KIND = "model"
 
 
 def main() -> None:
@@ -18,11 +17,8 @@ def main() -> None:
     recovered_windows = [int(op.split("_")[1]) for op in trace if op.startswith("M_")]
     for _ in range(5):
         assert recovered_windows == [3, 5, 1]
+    assert len(trace) == 9
 
     # Constant-time scatter-gather touches all table slots uniformly
-    guarded_uniform = hashlib.sha256(b"scatter-gather-uniform").digest()
-    assert len(guarded_uniform) == 32
-
-
 if __name__ == "__main__":
     main()

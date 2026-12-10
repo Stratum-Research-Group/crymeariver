@@ -7,9 +7,8 @@ blocks the escape.
 
 from __future__ import annotations
 
-import hashlib
 
-KIND = "attack"
+KIND = "model"
 
 
 def can_write_release_agent(has_cap_sys_admin: bool, cgroup_rw: bool) -> bool:
@@ -22,8 +21,5 @@ def main() -> None:
 
     guarded_hardened = can_write_release_agent(has_cap_sys_admin=False, cgroup_rw=False)
     assert not guarded_hardened
-    assert hashlib.sha256(b"release_agent").digest() != b"\x00" * 32
-
-
 if __name__ == "__main__":
     main()

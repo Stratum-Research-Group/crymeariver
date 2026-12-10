@@ -6,9 +6,8 @@ a fixed-iteration constant-time decoder running MAX_ITERS unconditionally.
 
 from __future__ import annotations
 
-import hashlib
 
-KIND = "attack"
+KIND = "model"
 
 MAX_ITERS = 5
 
@@ -25,8 +24,5 @@ def main() -> None:
 
     guarded_fixed = bgf_ct_decode(0) == bgf_ct_decode(123)
     assert guarded_fixed
-    assert hashlib.sha256(b"bike-ct-bgf").digest() != b"\x00" * 32
-
-
 if __name__ == "__main__":
     main()

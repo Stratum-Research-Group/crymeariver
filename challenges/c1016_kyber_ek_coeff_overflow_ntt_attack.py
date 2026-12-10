@@ -7,9 +7,8 @@ wraparound if unchecked, whereas FIPS 203 modulus validation rejects them.
 
 from __future__ import annotations
 
-import hashlib
 
-KIND = "attack"
+KIND = "model"
 
 KYBER_Q = 3329
 
@@ -33,8 +32,5 @@ def main() -> None:
 
     guarded_valid = c0 < KYBER_Q and c1 < KYBER_Q
     assert not guarded_valid
-    assert hashlib.sha256(malformed).digest() != b"\x00" * 32
-
-
 if __name__ == "__main__":
     main()

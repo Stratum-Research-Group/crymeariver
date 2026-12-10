@@ -6,9 +6,8 @@ cache-bank conflicts, and contrasts with a constant-time bank-uniform scan.
 
 from __future__ import annotations
 
-import hashlib
 
-KIND = "attack"
+KIND = "model"
 
 
 def bank_uniform_scan(banks: list[int], secret_bank: int) -> int:
@@ -23,10 +22,6 @@ def main() -> None:
     banks = list(range(16))
     for b in range(5):
         assert bank_uniform_scan(banks, b) == b
-
-    guarded_digest = hashlib.sha256(bytes(banks)).digest()
-    assert len(guarded_digest) == 32
-
-
+    assert bank_uniform_scan(banks, 99) == 0
 if __name__ == "__main__":
     main()

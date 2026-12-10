@@ -6,9 +6,8 @@ c' = c * f^e mod n and an oracle distinguishing m' >= B from m' < B.
 
 from __future__ import annotations
 
-import hashlib
 
-KIND = "attack"
+KIND = "model"
 
 
 def main() -> None:
@@ -23,9 +22,6 @@ def main() -> None:
             lo = mid
 
     assert hi - lo <= n // 1024
-    guarded_uniform_err = hashlib.sha256(b"oaep-uniform-reject").digest()
-    assert len(guarded_uniform_err) == 32
-
-
+    assert lo < b_bound <= hi or hi <= b_bound
 if __name__ == "__main__":
     main()

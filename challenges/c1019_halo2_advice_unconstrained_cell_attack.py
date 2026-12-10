@@ -6,9 +6,8 @@ unconstrained, allowing w=999, and enforces (1 - s) * w == 0 mod P.
 
 from __future__ import annotations
 
-import hashlib
 
-KIND = "attack"
+KIND = "model"
 
 P = 65537
 
@@ -23,8 +22,5 @@ def main() -> None:
 
     guarded_off = gate_ok(s=0, a=0, b=0, c=0, w=999)
     assert not guarded_off
-    assert hashlib.sha256(b"halo2-advice-gate").digest() != b"\x00" * 32
-
-
 if __name__ == "__main__":
     main()

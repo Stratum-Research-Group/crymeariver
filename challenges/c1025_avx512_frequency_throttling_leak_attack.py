@@ -6,9 +6,8 @@ frequency throttling, and contrasts with uniform constant-time execution.
 
 from __future__ import annotations
 
-import hashlib
 
-KIND = "attack"
+KIND = "model"
 
 
 def exec_freq_mhz(uses_avx512: bool) -> int:
@@ -21,8 +20,5 @@ def main() -> None:
 
     guarded_uniform = exec_freq_mhz(False) == 3600
     assert guarded_uniform
-    assert hashlib.sha256(b"avx512-ct-uniform").digest() != b"\x00" * 32
-
-
 if __name__ == "__main__":
     main()

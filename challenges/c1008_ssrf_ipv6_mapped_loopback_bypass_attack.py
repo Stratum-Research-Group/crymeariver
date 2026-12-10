@@ -6,10 +6,9 @@ before checking is_loopback/is_private, blocking ::ffff:127.0.0.1 SSRF.
 
 from __future__ import annotations
 
-import hashlib
 import ipaddress
 
-KIND = "attack"
+KIND = "model"
 
 
 def is_allowed_ip(ip_str: str) -> bool:
@@ -25,8 +24,5 @@ def main() -> None:
 
     guarded_public = is_allowed_ip("93.184.216.34")
     assert guarded_public
-    assert hashlib.sha256(b"::ffff:127.0.0.1").digest() != b"\x00" * 32
-
-
 if __name__ == "__main__":
     main()

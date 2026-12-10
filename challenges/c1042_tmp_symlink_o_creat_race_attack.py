@@ -6,10 +6,9 @@ requiring O_CREAT | O_EXCL | O_NOFOLLOW flags rejects pre-existing symlinks.
 
 from __future__ import annotations
 
-import hashlib
 import os
 
-KIND = "attack"
+KIND = "model"
 
 
 def open_flags_safe(flags: int) -> bool:
@@ -23,8 +22,5 @@ def main() -> None:
 
     guarded_safe = open_flags_safe(os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW | os.O_WRONLY)
     assert guarded_safe
-    assert hashlib.sha256(b"o-excl-nofollow").digest() != b"\x00" * 32
-
-
 if __name__ == "__main__":
     main()

@@ -27,8 +27,7 @@ def main() -> None:
 
     k_valid = mlkem_decaps_guarded(c, c, k_bar, z)
     for _ in range(5):
-        assert len(k_valid) == 32
-
+        assert k_valid == hashlib.sha256(k_bar + hashlib.sha256(c).digest()).digest()
     k_rejected = mlkem_decaps_guarded(c_tampered, c, k_bar, z)
     guarded_implicit_reject = k_rejected == hashlib.sha256(z + c_tampered).digest()
     assert guarded_implicit_reject

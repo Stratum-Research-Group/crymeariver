@@ -6,9 +6,8 @@ Transfer-Encoding headers (RFC 9112 Section 6.3), rejecting smuggling attempts.
 
 from __future__ import annotations
 
-import hashlib
 
-KIND = "attack"
+KIND = "model"
 
 
 def http_headers_unambiguous(headers: dict[str, str]) -> bool:
@@ -23,8 +22,5 @@ def main() -> None:
 
     guarded_clean = http_headers_unambiguous({"Content-Length": "16"})
     assert guarded_clean
-    assert hashlib.sha256(b"rfc9112-cl-te").digest() != b"\x00" * 32
-
-
 if __name__ == "__main__":
     main()

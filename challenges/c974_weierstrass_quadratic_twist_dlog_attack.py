@@ -6,9 +6,8 @@ and rejects an off-curve twist point that would otherwise leak sk mod r.
 
 from __future__ import annotations
 
-import hashlib
 
-KIND = "attack"
+KIND = "model"
 
 P = 65537
 A = 2
@@ -26,8 +25,5 @@ def main() -> None:
 
     guarded_rejected = not on_curve(1, 0)
     assert guarded_rejected
-    assert hashlib.sha256(b"twist-point-1-0").digest() != b"\x00" * 32
-
-
 if __name__ == "__main__":
     main()

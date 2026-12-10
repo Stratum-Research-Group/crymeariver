@@ -7,9 +7,8 @@ whereas the === constraint rejects it.
 
 from __future__ import annotations
 
-import hashlib
 
-KIND = "attack"
+KIND = "model"
 
 P = 65537
 
@@ -24,8 +23,5 @@ def main() -> None:
 
     guarded_unconstrained = circom_div_constrained(12, 3, 999)
     assert not guarded_unconstrained
-    assert hashlib.sha256(b"circom-999").digest() != b"\x00" * 32
-
-
 if __name__ == "__main__":
     main()

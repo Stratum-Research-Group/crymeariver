@@ -6,9 +6,8 @@ END_HEADERS to prevent unbounded HPACK/header memory exhaustion.
 
 from __future__ import annotations
 
-import hashlib
 
-KIND = "attack"
+KIND = "model"
 
 MAX_CONTINUATION_FRAMES = 8
 
@@ -23,8 +22,5 @@ def main() -> None:
 
     guarded_flood = accept_continuation_stream(1000)
     assert not guarded_flood
-    assert hashlib.sha256(b"http2-continuation").digest() != b"\x00" * 32
-
-
 if __name__ == "__main__":
     main()

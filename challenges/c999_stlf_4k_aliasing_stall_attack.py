@@ -6,9 +6,8 @@ causes microarchitectural STLF stalls leaking secret-dependent address bits.
 
 from __future__ import annotations
 
-import hashlib
 
-KIND = "attack"
+KIND = "model"
 
 
 def is_4k_aliased(store_addr: int, load_addr: int) -> bool:
@@ -21,8 +20,5 @@ def main() -> None:
 
     guarded_unaliased = not is_4k_aliased(0x1040, 0x2080)
     assert guarded_unaliased
-    assert hashlib.sha256(b"stlf-4k").digest() != b"\x00" * 32
-
-
 if __name__ == "__main__":
     main()

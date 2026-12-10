@@ -6,9 +6,8 @@ Barrett reduction (q = (a * mu) >> k) computes a % m in fixed operations.
 
 from __future__ import annotations
 
-import hashlib
 
-KIND = "attack"
+KIND = "model"
 
 
 def barrett_mod(a: int, m: int, k: int = 32) -> int:
@@ -24,10 +23,6 @@ def main() -> None:
     m = 65537
     for a in range(100000, 100005):
         assert barrett_mod(a, m) == a % m
-
-    guarded_digest = hashlib.sha256(str(barrett_mod(123456, m)).encode()).digest()
-    assert len(guarded_digest) == 32
-
-
+    assert barrett_mod(0, m) == 0
 if __name__ == "__main__":
     main()

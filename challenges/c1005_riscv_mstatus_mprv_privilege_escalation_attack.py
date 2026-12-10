@@ -6,9 +6,8 @@ enforces clearing MPRV before dereferencing untrusted pointers.
 
 from __future__ import annotations
 
-import hashlib
 
-KIND = "attack"
+KIND = "model"
 
 
 def effective_priv(mprv: bool, mpp: int) -> int:
@@ -21,8 +20,5 @@ def main() -> None:
 
     guarded_m_mode = effective_priv(mprv=False, mpp=0) == 3
     assert guarded_m_mode
-    assert hashlib.sha256(b"riscv-mprv-clear").digest() != b"\x00" * 32
-
-
 if __name__ == "__main__":
     main()

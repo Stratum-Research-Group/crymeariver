@@ -6,9 +6,8 @@ Demonstrates that leaking the low k bits of d (d mod 2^k) determines
 
 from __future__ import annotations
 
-import hashlib
 
-KIND = "attack"
+KIND = "model"
 
 
 def main() -> None:
@@ -28,10 +27,6 @@ def main() -> None:
 
     for _ in range(5):
         assert recovered_pq_mod16 == (p + q) % mask
-
-    guarded_full_d = hashlib.sha256(str(d).encode()).digest()
-    assert len(guarded_full_d) == 32
-
-
+    assert (e * d) % phi == 1
 if __name__ == "__main__":
     main()

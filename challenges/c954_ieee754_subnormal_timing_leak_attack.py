@@ -7,9 +7,8 @@ arithmetic for secret-dependent computations.
 
 from __future__ import annotations
 
-import hashlib
 
-KIND = "attack"
+KIND = "model"
 
 MIN_NORMAL_F64 = 2.0**-1022
 
@@ -25,8 +24,5 @@ def main() -> None:
 
     guarded_normal = not is_subnormal(1.0)
     assert guarded_normal
-    assert hashlib.sha256(b"fixed-point-ct").digest() != b"\x00" * 32
-
-
 if __name__ == "__main__":
     main()

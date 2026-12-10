@@ -6,9 +6,8 @@ to a static signed prekey, and enforces a minimum PQ-prekey presence policy.
 
 from __future__ import annotations
 
-import hashlib
 
-KIND = "attack"
+KIND = "model"
 
 
 def pqxdh_session_ok(opk_available: bool, pqopk_available: bool) -> bool:
@@ -21,8 +20,5 @@ def main() -> None:
 
     guarded_after_exhaustion = pqxdh_session_ok(False, False)
     assert not guarded_after_exhaustion
-    assert hashlib.sha256(b"pqxdh-opk").digest() != b"\x00" * 32
-
-
 if __name__ == "__main__":
     main()

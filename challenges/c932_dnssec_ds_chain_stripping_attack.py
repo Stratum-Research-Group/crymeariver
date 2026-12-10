@@ -21,8 +21,7 @@ def main() -> None:
     evil_digest = hashlib.sha256(zsk_evil.public_key().public_bytes_raw()).digest()
 
     for _ in range(5):
-        assert len(ds_digest) == 32
-
+        assert hmac.compare_digest(ds_digest, hashlib.sha256(zsk_good.public_key().public_bytes_raw()).digest())
     guarded_ds_ok = hmac.compare_digest(evil_digest, ds_digest)
     assert not guarded_ds_ok
 

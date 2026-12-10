@@ -7,10 +7,8 @@ RFC 6979 HMAC-SHA256 deterministic nonces.
 
 from __future__ import annotations
 
-import hashlib
-import hmac
 
-KIND = "attack"
+KIND = "model"
 
 N = 65537
 
@@ -31,10 +29,6 @@ def main() -> None:
     recovered_d = (num * pow(den, N - 2, N)) % N
     for _ in range(5):
         assert recovered_d == d
-
-    guarded_rfc6979 = hmac.new(b"ecdsa-priv", hashlib.sha256(b"m1").digest(), hashlib.sha256).digest()
-    assert len(guarded_rfc6979) == 32
-
-
+    assert (s1 * k1 - z1) % N == (r1 * d) % N
 if __name__ == "__main__":
     main()

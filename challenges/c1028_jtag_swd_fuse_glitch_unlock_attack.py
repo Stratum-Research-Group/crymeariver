@@ -6,9 +6,8 @@ that 3-way redundant fuse voting rejects the glitched unlock.
 
 from __future__ import annotations
 
-import hashlib
 
-KIND = "attack"
+KIND = "model"
 
 
 def debug_locked_voted(reads: tuple[bool, bool, bool]) -> bool:
@@ -23,8 +22,5 @@ def main() -> None:
 
     guarded_locked = debug_locked_voted((True, False, True))
     assert guarded_locked
-    assert hashlib.sha256(b"jtag-fuse-voted").digest() != b"\x00" * 32
-
-
 if __name__ == "__main__":
     main()

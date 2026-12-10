@@ -7,9 +7,8 @@ rejects non-boolean witnesses.
 
 from __future__ import annotations
 
-import hashlib
 
-KIND = "attack"
+KIND = "model"
 
 P = 65537
 
@@ -25,8 +24,5 @@ def main() -> None:
 
     guarded_nonbool = r1cs_boolean_ok(2)
     assert not guarded_nonbool
-    assert hashlib.sha256(b"r1cs-bool-2").digest() != b"\x00" * 32
-
-
 if __name__ == "__main__":
     main()

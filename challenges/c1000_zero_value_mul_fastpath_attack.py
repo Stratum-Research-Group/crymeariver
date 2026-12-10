@@ -6,9 +6,8 @@ is zero) with constant-time masked multiplication.
 
 from __future__ import annotations
 
-import hashlib
 
-KIND = "attack"
+KIND = "model"
 
 
 def ct_mul_mod(a: int, b: int, mod: int) -> int:
@@ -22,8 +21,5 @@ def main() -> None:
 
     guarded_ct = ct_mul_mod(0, 123, 65537) == 0
     assert guarded_ct
-    assert hashlib.sha256(b"ct-mul").digest() != b"\x00" * 32
-
-
 if __name__ == "__main__":
     main()

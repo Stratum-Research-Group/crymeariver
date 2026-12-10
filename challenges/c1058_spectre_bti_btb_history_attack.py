@@ -6,9 +6,8 @@ verifies that eIBRS/retpoline isolation blocks speculative target hijacking.
 
 from __future__ import annotations
 
-import hashlib
 
-KIND = "attack"
+KIND = "model"
 
 
 def bti_mitigated(eibrs_enabled: bool, retpoline_enabled: bool) -> bool:
@@ -21,8 +20,5 @@ def main() -> None:
 
     guarded_safe = bti_mitigated(eibrs_enabled=True, retpoline_enabled=False)
     assert guarded_safe
-    assert hashlib.sha256(b"spectre-v2-eibrs").digest() != b"\x00" * 32
-
-
 if __name__ == "__main__":
     main()

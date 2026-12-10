@@ -7,9 +7,8 @@ and contrasts with RSA-OAEP implicit rejection.
 
 from __future__ import annotations
 
-import hashlib
 
-KIND = "attack"
+KIND = "model"
 
 
 def main() -> None:
@@ -29,9 +28,6 @@ def main() -> None:
             lo = (lo + hi) // 2
 
     assert hi - lo < n
-    guarded_oaep_tag = hashlib.sha256(b"oaep-implicit-reject").digest()
-    assert len(guarded_oaep_tag) == 32
-
-
+    assert pow(m, e, n) == c
 if __name__ == "__main__":
     main()

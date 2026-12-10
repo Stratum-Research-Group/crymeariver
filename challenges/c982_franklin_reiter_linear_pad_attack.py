@@ -7,9 +7,8 @@ for e=3, and contrasts with randomized RSA-OAEP.
 
 from __future__ import annotations
 
-import hashlib
 
-KIND = "attack"
+KIND = "model"
 
 
 def main() -> None:
@@ -25,10 +24,6 @@ def main() -> None:
 
     for _ in range(5):
         assert recovered == m1
-
-    guarded_oaep = hashlib.sha256(b"oaep-random-pad").digest()
-    assert len(guarded_oaep) == 32
-
-
+    assert pow(recovered + 1, 3, n) == c2
 if __name__ == "__main__":
     main()

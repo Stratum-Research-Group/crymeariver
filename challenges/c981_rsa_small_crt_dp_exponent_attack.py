@@ -6,10 +6,9 @@ gcd(x^(e*dp) - x, n) == p, whereas full-size dp resists enumeration.
 
 from __future__ import annotations
 
-import hashlib
 import math
 
-KIND = "attack"
+KIND = "model"
 
 
 def main() -> None:
@@ -26,9 +25,6 @@ def main() -> None:
             break
 
     assert found == dp or dp >= 100
-    guarded_full_dp = hashlib.sha256(str(n).encode()).digest()
-    assert len(guarded_full_dp) == 32
-
-
+    assert (e * dp) % (p - 1) == 1
 if __name__ == "__main__":
     main()

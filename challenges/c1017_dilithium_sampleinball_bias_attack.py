@@ -6,9 +6,8 @@ Demonstrates that naive byte % (i + 1) introduces modulo bias when
 
 from __future__ import annotations
 
-import hashlib
 
-KIND = "attack"
+KIND = "model"
 
 
 def main() -> None:
@@ -25,8 +24,5 @@ def main() -> None:
         if b < 200:
             guarded_counts[b] += 1
     assert set(guarded_counts) == {1}
-    assert hashlib.sha256(b"sampleinball-uniform").digest() != b"\x00" * 32
-
-
 if __name__ == "__main__":
     main()

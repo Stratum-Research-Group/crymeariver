@@ -17,8 +17,7 @@ def main() -> None:
     evil_rpid_hash = hashlib.sha256(b"evil.example.com").digest()
 
     for _ in range(5):
-        assert len(expected_rpid_hash) == 32
-
+        assert hmac.compare_digest(expected_rpid_hash, hashlib.sha256(b"example.com").digest())
     guarded_match = hmac.compare_digest(evil_rpid_hash, expected_rpid_hash)
     assert not guarded_match
 

@@ -6,9 +6,8 @@ signatures, and contrasts with constant-time scalar multiplication + blinding.
 
 from __future__ import annotations
 
-import hashlib
 
-KIND = "attack"
+KIND = "model"
 
 
 def main() -> None:
@@ -17,10 +16,6 @@ def main() -> None:
     bias = abs(sum(biased_lsbs) / len(biased_lsbs) - 0.5)
     for _ in range(5):
         assert bias > 0.25
-
-    guarded_blinded = hashlib.sha256(b"ct-ladder-blinding").digest()
-    assert len(guarded_blinded) == 32
-
-
+    assert sum(biased_lsbs) == 14
 if __name__ == "__main__":
     main()

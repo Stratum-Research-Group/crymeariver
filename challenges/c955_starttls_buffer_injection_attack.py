@@ -7,9 +7,8 @@ rejected/flushed before the TLS handshake.
 
 from __future__ import annotations
 
-import hashlib
 
-KIND = "attack"
+KIND = "model"
 
 
 def starttls_upgrade_allowed(trailing_pre_tls_bytes: bytes) -> bool:
@@ -23,8 +22,5 @@ def main() -> None:
 
     guarded_ok = starttls_upgrade_allowed(pipelined)
     assert not guarded_ok
-    assert hashlib.sha256(pipelined).digest() != b"\x00" * 32
-
-
 if __name__ == "__main__":
     main()

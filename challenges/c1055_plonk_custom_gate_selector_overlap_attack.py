@@ -6,9 +6,8 @@ selectors so a prover cannot activate overlapping gates on the same row.
 
 from __future__ import annotations
 
-import hashlib
 
-KIND = "attack"
+KIND = "model"
 
 P = 65537
 
@@ -23,8 +22,5 @@ def main() -> None:
 
     guarded_overlap = selectors_mutually_exclusive(1, 1)
     assert not guarded_overlap
-    assert hashlib.sha256(b"plonk-selector-mutex").digest() != b"\x00" * 32
-
-
 if __name__ == "__main__":
     main()

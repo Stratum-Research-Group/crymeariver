@@ -7,9 +7,8 @@ HMAC-SHA256 ratchet steps with a forged header counter.
 
 from __future__ import annotations
 
-import hashlib
 
-KIND = "attack"
+KIND = "model"
 
 MAX_SKIP = 1000
 
@@ -24,8 +23,5 @@ def main() -> None:
 
     guarded_dos = ratchet_skip_allowed(10_000_000, 0)
     assert not guarded_dos
-    assert hashlib.sha256(b"ratchet-chain").digest() != b"\x00" * 32
-
-
 if __name__ == "__main__":
     main()

@@ -7,9 +7,8 @@ Negotiation downgrades.
 
 from __future__ import annotations
 
-import hashlib
 
-KIND = "attack"
+KIND = "model"
 
 QUIC_V1 = 0x00000001
 QUIC_V2 = 0x6B3343CF
@@ -27,8 +26,5 @@ def main() -> None:
 
     guarded_v2 = quic_version_consistent(QUIC_V2, [QUIC_V2, QUIC_V1], preferred=QUIC_V2)
     assert guarded_v2
-    assert hashlib.sha256(b"rfc9369-version-info").digest() != b"\x00" * 32
-
-
 if __name__ == "__main__":
     main()

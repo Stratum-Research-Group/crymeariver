@@ -18,8 +18,7 @@ def main() -> None:
     evil_public_hash = hashlib.sha256(b"evil-public-99.0.0.whl").digest()
 
     for _ in range(5):
-        assert len(pinned_hash) == 32
-
+        assert hmac.compare_digest(pinned_hash, hashlib.sha256(b"internal-pkg-1.0.0.whl").digest())
     guarded_match = hmac.compare_digest(evil_public_hash, pinned_hash)
     assert not guarded_match
 

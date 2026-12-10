@@ -6,7 +6,6 @@ Verifies ECDSA signatures with cryptography and enforces 1 <= r < N and
 
 from __future__ import annotations
 
-import hashlib
 
 from cryptography.hazmat.primitives import hashes
 from cryptography.hazmat.primitives.asymmetric import ec
@@ -30,8 +29,5 @@ def main() -> None:
 
     guarded_zero = ecdsa_range_ok(0, s) or ecdsa_range_ok(r, 0)
     assert not guarded_zero
-    assert hashlib.sha256(sig).digest() != b"\x00" * 32
-
-
 if __name__ == "__main__":
     main()

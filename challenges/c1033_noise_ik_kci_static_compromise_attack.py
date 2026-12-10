@@ -22,8 +22,7 @@ def main() -> None:
     dh_es_evil = e_evil.exchange(s_r.public_key())
     dh_ss_real = s_i.exchange(s_r.public_key())
     for _ in range(5):
-        assert len(dh_es_evil) == 32
-
+        assert dh_es_evil != dh_ss_real
     guarded_kci_blocked = hashlib.sha256(dh_es_evil + dh_ss_real).digest() != hashlib.sha256(dh_es_evil).digest()
     assert guarded_kci_blocked
 
