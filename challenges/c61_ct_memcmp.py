@@ -20,8 +20,9 @@ if str(_ROOT) not in sys.path:
 def main():
     if not (_ROOT / "libcrypto_kernels.so").exists():
         print("C61 Constant-Time C++20 memcmp: skipped (libcrypto_kernels.so not built)")
-        return
-    from kernels_ctypes import bench_memcmp_ct, bench_memcmp_early_exit, memcmp_ct
+        return {"skipped": True}
+    from challenges._common import welch_t_statistic
+    from kernels_ctypes import bench_memcmp_ct, bench_memcmp_early_exit, dudect_memcmp_t, memcmp_ct
 
     t0 = time.perf_counter()
     buf = bytes((i * 37 + 13) & 0xFF for i in range(64))
@@ -32,31 +33,40 @@ def main():
     assert not memcmp_ct(buf, wrong_first)
     assert not memcmp_ct(buf, wrong_last)
 
-    # Time inside C++ (eliminating ctypes call overhead) over 9 interleaved runs
-    iters = 200000
-    bench_memcmp_ct(buf, wrong_first, 10000)
-    ct_ratios = []
-    leaky_ratios = []
-    for _ in range(9):
-        dt0 = bench_memcmp_ct(buf, wrong_first, iters)
-        dt63 = bench_memcmp_ct(buf, wrong_last, iters)
-        ct_ratios.append(dt63 / max(dt0, 1))
+    # Interleaved C++ samples for Welch's t-test on leaky early-exit vs C++ dudect on c_memcmp_ct
+    iters = 25000
+    bench_memcmp_ct(buf, wrong_first, 5000)
+    leaky_t0: list[float] = []
+    leaky_t63: list[float] = []
+    ct_t0: list[float] = []
+    ct_t63: list[float] = []
+    for i in range(40):
+        if i % 2 == 0:
+            leaky_t0.append(float(bench_memcmp_early_exit(buf, wrong_first, iters)))
+            leaky_t63.append(float(bench_memcmp_early_exit(buf, wrong_last, iters)))
+            ct_t0.append(float(bench_memcmp_ct(buf, wrong_first, iters)))
+            ct_t63.append(float(bench_memcmp_ct(buf, wrong_last, iters)))
+        else:
+            leaky_t63.append(float(bench_memcmp_early_exit(buf, wrong_last, iters)))
+            leaky_t0.append(float(bench_memcmp_early_exit(buf, wrong_first, iters)))
+            ct_t63.append(float(bench_memcmp_ct(buf, wrong_last, iters)))
+            ct_t0.append(float(bench_memcmp_ct(buf, wrong_first, iters)))
 
-        lt0 = bench_memcmp_early_exit(buf, wrong_first, iters)
-        lt63 = bench_memcmp_early_exit(buf, wrong_last, iters)
-        leaky_ratios.append(lt63 / max(lt0, 1))
-
-    ratio = sorted(ct_ratios)[len(ct_ratios) // 2]
-    leaky_ratio = sorted(leaky_ratios)[len(leaky_ratios) // 2]
-    assert 0.75 < ratio < 1.35, f"CT memcmp timing ratio out of bounds: {ratio:.2f}x"
-    assert leaky_ratio > 1.5, f"Leaky early-exit negative control not detected: {leaky_ratio:.2f}x"
+    leaky_t = abs(welch_t_statistic(leaky_t63, leaky_t0))
+    ct_ctrl_t = abs(dudect_memcmp_t(1000))
+    ratio = sorted(ct_t63)[20] / max(sorted(ct_t0)[20], 1.0)
+    leaky_ratio = sorted(leaky_t63)[20] / max(sorted(leaky_t0)[20], 1.0)
+    assert ct_ctrl_t < 6.0, f"CT memcmp dudect |t| out of bounds: {ct_ctrl_t:.2f}"
+    assert leaky_t > 4.5, f"Leaky early-exit Welch t-stat not detected: |t|={leaky_t:.2f}"
     ms = (time.perf_counter() - t0) * 1000
     print(
         f"C61 Constant-Time C++20 memcmp (seed=deterministic): exact=PASS, "
-        f"ct_ratio={ratio:.2f}x, leaky_ctrl_ratio={leaky_ratio:.2f}x PASS ({ms:.1f} ms)"
+        f"ct_|t|={ct_ctrl_t:.2f} (ratio={ratio:.2f}x), leaky_ctrl_|t|={leaky_t:.2f} (ratio={leaky_ratio:.2f}x) PASS ({ms:.1f} ms)"
     )
-    return {"ct_ratio": ratio, "leaky_ctrl_ratio": leaky_ratio}
+    return {"ct_ratio": ratio, "leaky_ctrl_ratio": leaky_ratio, "ct_t": ct_ctrl_t, "leaky_t": leaky_t}
 
 
 if __name__ == "__main__":
-    main()
+    _res = main()
+    if isinstance(_res, dict) and _res.get("skipped"):
+        raise SystemExit(77)

@@ -8,7 +8,14 @@ via perf_counter_ns, contrasted with constant-time Montgomery ladder.
 KIND = "attack"
 
 import random
+import sys
 import time
+from pathlib import Path
+
+_ROOT = Path(__file__).resolve().parent.parent
+if str(_ROOT) not in sys.path:
+    sys.path.insert(0, str(_ROOT))
+from challenges._common import interleaved_timing
 
 
 def pow_mod_vartime(base: int, exp: int, mod: int, bits: int = 16) -> int:
@@ -31,27 +38,17 @@ def main():
     for b in bases[:20]:
         pow_mod_vartime(b, 0x0001, p, 16)
 
-    # Compare 0-heavy exponent (0x0001) vs 1-heavy exponent (0xFFFF) via median of 5 interleaved runs
-    low_runs, high_runs, ratios = [], [], []
-    for _ in range(5):
-        t0 = time.perf_counter_ns()
-        for b in bases:
-            pow_mod_vartime(b, 0x0001, p, 16)
-        nl = (time.perf_counter_ns() - t0) / samples
-
-        t1 = time.perf_counter_ns()
-        for b in bases:
-            pow_mod_vartime(b, 0xFFFF, p, 16)
-        nh = (time.perf_counter_ns() - t1) / samples
-
-        low_runs.append(nl)
-        high_runs.append(nh)
-        ratios.append(nh / max(nl, 1.0))
-
-    ns_low = sorted(low_runs)[2]
-    ns_high = sorted(high_runs)[2]
-    ratio = sorted(ratios)[2]
-    assert ratio > 1.25, f"Expected measurable timing leak, got ratio={ratio:.2f}"
+    # Compare 1-heavy exponent (0xFFFF) vs 0-heavy exponent (0x0001) via interleaved Welch's t-test
+    batch_bases = bases[:40]
+    med_high_batch, med_low_batch, ratio, vuln_t = interleaved_timing(
+        lambda: [pow_mod_vartime(b, 0xFFFF, p, 16) for b in batch_bases],
+        lambda: [pow_mod_vartime(b, 0x0001, p, 16) for b in batch_bases],
+        rounds=60,
+        warmup=8,
+    )
+    ns_low = med_low_batch / len(batch_bases)
+    ns_high = med_high_batch / len(batch_bases)
+    assert abs(vuln_t) > 4.5, f"Expected measurable Welch t-stat leak (>4.5), got |t|={abs(vuln_t):.2f}"
 
     # Bit-by-bit timing recovery of a 16-bit secret exponent via differential prefix timing
     secret_d = 0b1011010011001010
@@ -78,33 +75,25 @@ def main():
     bits_matched = 16 - (recovered_d ^ secret_d).bit_count()
     assert bits_matched >= 6, f"Bit recovery too low: {bits_matched}/16"
 
-    # Negative control: constant-time C++ kernel (libcrypto_kernels.so c_pow_mod64_ct)
-    import ctypes
+    # Negative control: constant-time C++ kernel (libcrypto_kernels.so c_dudect_pow_mod64_t)
     import os
-    ct_msg = "ct_ctrl=SKIP"
     so_path = os.path.join(os.path.dirname(os.path.dirname(__file__)), "libcrypto_kernels.so")
-    if os.path.exists(so_path):
-        lib = ctypes.CDLL(so_path)
-        lib.c_pow_mod64_ct.argtypes = [ctypes.c_uint64, ctypes.c_uint64, ctypes.c_uint64]
-        lib.c_pow_mod64_ct.restype = ctypes.c_uint64
-        mod64 = (1 << 61) - 1
-        ct_ratios = []
-        for _ in range(5):
-            t_ct0 = time.perf_counter_ns()
-            for b in bases[:80]:
-                lib.c_pow_mod64_ct(b & mod64, 0x0001, mod64)
-            ct_low = time.perf_counter_ns() - t_ct0
-            t_ct1 = time.perf_counter_ns()
-            for b in bases[:80]:
-                lib.c_pow_mod64_ct(b & mod64, 0xFFFF, mod64)
-            ct_high = time.perf_counter_ns() - t_ct1
-            ct_ratios.append(ct_high / max(ct_low, 1))
-        ct_ratio = sorted(ct_ratios)[len(ct_ratios) // 2]
-        assert 0.5 < ct_ratio < 2.0, f"CT kernel leaked timing: ratio={ct_ratio:.2f}"
-        ct_msg = f"ct_kernel_ratio={ct_ratio:.2f}x"
+    if not os.path.exists(so_path):
+        print("C27 Kocher Timing: skipped (libcrypto_kernels.so not built)")
+        return {"skipped": True}
+    from kernels_ctypes import dudect_pow_mod64_t
 
-    print(f"C27 Kocher Timing (521-bit modexp): hw=1={ns_low:.0f} ns vs hw=16={ns_high:.0f} ns (ratio={ratio:.2f}x), {bits_matched}/16 bits recovered, {ct_msg}")
+    ct_ctrl_t = abs(dudect_pow_mod64_t(1000))
+    assert ct_ctrl_t < 6.0, f"CT kernel leaked timing: |t|={ct_ctrl_t:.2f}"
+    ct_msg = f"ct_kernel_|t|={ct_ctrl_t:.2f}"
+
+    print(
+        f"C27 Kocher Timing (521-bit modexp): hw=1={ns_low:.0f} ns vs hw=16={ns_high:.0f} ns "
+        f"(|t_vuln|={abs(vuln_t):.2f}, ratio={ratio:.2f}x), {bits_matched}/16 bits recovered, {ct_msg}"
+    )
 
 
 if __name__ == "__main__":
-    main()
+    _res = main()
+    if isinstance(_res, dict) and _res.get("skipped"):
+        raise SystemExit(77)

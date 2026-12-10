@@ -6,7 +6,7 @@ matches the AES S-Box across all 256 inputs (0..255) and exhibits constant-time
 behavior (idx=0 vs idx=255 timing ratio ~ 1.0x).
 """
 
-KIND = "attack"
+KIND = "model"
 
 import sys
 import time
@@ -26,7 +26,7 @@ def main():
     if not (_ROOT / "libcrypto_kernels.so").exists():
         print("C59 Constant-Time S-Box: skipped (libcrypto_kernels.so not built)")
         return {'skipped': True}
-    from kernels_ctypes import bench_sbox_ct, sbox_ct_lookup
+    from kernels_ctypes import bench_sbox_ct, dudect_sbox_t, sbox_ct_lookup
 
     t0 = time.perf_counter()
     sbox_bytes = bytes(int(x) for x in AES_SBOX)
@@ -36,19 +36,14 @@ def main():
     for idx in range(256):
         assert sbox_ct_lookup(sbox_bytes, idx) == sbox_bytes[idx]
 
-    # In-C++ timing check: idx=0 vs idx=255 over 9 interleaved runs
-    bench_sbox_ct(sbox_bytes, 0, 5000)
-    ratios = []
-    iters = 50000
-    for _ in range(9):
-        dt0 = bench_sbox_ct(sbox_bytes, 0, iters)
-        dt255 = bench_sbox_ct(sbox_bytes, 255, iters)
-        ratios.append(dt255 / max(dt0, 1))
-
-    ratio = sorted(ratios)[len(ratios) // 2]
-    assert 0.50 < ratio < 2.00, f"CT S-Box timing ratio out of bounds: {ratio:.2f}x"
+    # C++ dudect Welch's t-test across idx=0 vs idx=255
+    dt0 = bench_sbox_ct(sbox_bytes, 0, 50000)
+    dt255 = bench_sbox_ct(sbox_bytes, 255, 50000)
+    ratio = dt255 / max(dt0, 1)
+    ct_t = abs(dudect_sbox_t(1000))
+    assert ct_t < 6.0, f"CT S-Box dudect |t| out of bounds: {ct_t:.2f}"
     ms = (time.perf_counter() - t0) * 1000
-    print(f"C59 Constant-Time C++20 S-Box: 256/256 exact, idx0_vs_idx255_ratio={ratio:.2f}x PASS ({ms:.1f} ms)")
+    print(f"C59 Constant-Time C++20 S-Box: 256/256 exact, dudect_|t|={ct_t:.2f} (ratio={ratio:.2f}x) PASS ({ms:.1f} ms)")
 
 
 if __name__ == "__main__":

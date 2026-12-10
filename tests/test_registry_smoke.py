@@ -37,6 +37,9 @@ def test_registry_challenge_smoke(entry: ChallengeEntry) -> None:
     script_path = ROOT / entry.script
     assert script_path.exists(), f"Missing script: {script_path}"
 
+    if entry.is_meta_gate and not (ROOT / "RESULTS.json").exists():
+        pytest.skip("RESULTS.json not generated yet (run `run_all.py --fast --json` first)")
+
     if entry.runner == "sage":
         sage_bin = shutil.which("sage")
         if sage_bin is None:

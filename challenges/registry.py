@@ -11,8 +11,8 @@ CHALLENGE_RE = re.compile(r"^c(\d+)([a-z]?)_(.+)\.(py|sage)$")
 
 FAST_SKIP_PREFIXES = ()
 FAST_FLAG_PREFIXES = ("c3_", "c5_", "c10_", "c19_", "c24_", "c34_", "c253_", "c284_", "c701_")
-TIMING_SENSITIVE_PREFIXES = ("c27_", "c43_", "c59_", "c61_", "c76_", "c701_")
-META_GATE_PREFIXES = ("c100_", "c200_", "c250_", "c300_", "c350_", "c400_", "c500_", "c550_", "c600_", "c700_", "c800_")
+TIMING_SENSITIVE_PREFIXES = ("c27_", "c43_", "c59_", "c61_", "c76_", "c132_", "c701_")
+META_GATE_PREFIXES = ("c77_", "c100_", "c200_", "c250_", "c300_", "c350_", "c400_", "c500_", "c550_", "c600_", "c700_", "c800_")
 KIND_RE = re.compile(r'^KIND\s*=\s*["\'](attack|model)["\']\s*$', re.MULTILINE)
 
 

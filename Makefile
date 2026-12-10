@@ -22,7 +22,7 @@ test: all
 	./crypto_kernels
 	python3 kernels_ctypes.py
 	pytest -q tests/ --ignore=tests/test_registry_smoke.py -k "not hnp"
-	python3 -c 'import importlib.util, subprocess, sys; args = ["-n", "4"] if importlib.util.find_spec("xdist") else []; raise SystemExit(subprocess.call([sys.executable, "-m", "pytest", "-q", *args, "tests/test_registry_smoke.py"]))'
+	python3 -c 'import importlib.util, subprocess, sys; par = ["-n", "4"] if importlib.util.find_spec("xdist") else []; rc1 = subprocess.call([sys.executable, "-m", "pytest", "-q", *par, "-m", "not timing_sensitive", "tests/test_registry_smoke.py"]); rc2 = subprocess.call([sys.executable, "-m", "pytest", "-q", "-m", "timing_sensitive", "tests/test_registry_smoke.py"]); raise SystemExit(rc1 or rc2)'
 
 full: test
 	python3 p384_hnp_challenge.py

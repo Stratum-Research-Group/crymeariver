@@ -46,7 +46,7 @@ def main():
     res_path = _ROOT / "RESULTS.json"
     if not res_path.exists():
         print("C77 Suite-Wide PCA Telemetry: skipped (RESULTS.json not found)")
-        return
+        return {"skipped": True}
     t0 = time.perf_counter()
     rows = json.loads(res_path.read_text())
     X = extract_features(rows)
@@ -75,4 +75,6 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    _res = main()
+    if isinstance(_res, dict) and _res.get("skipped"):
+        raise SystemExit(77)

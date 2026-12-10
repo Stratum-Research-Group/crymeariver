@@ -800,10 +800,13 @@
 - `C497` (`c497_bellcore_single_bit_fault_factors_rsa.py`): Single-bit RAM fault factoring RSA in 1 GCD vs. verify-before-release.
 - `C498` (`c498_zip_crc32_known_plaintext_key_recovery.py`): Legacy PKZIP backward CRC32+LCG 96-bit state inversion.
 
-## [10.0.0] - 2026-12-07
-### Added (Sexcentennial 600-Challenge Milestone — C499-C600)
+## [9.0.0] - 2026-12-07
+### Added (Quincentennial 500-Challenge Milestone — C499-C500)
 - `C499` (`c499_rsa_coppersmith_franklin_reiter_affine_gcd.py`): Franklin-Reiter related-message RSA recovery via polynomial GCD over `Z_N[x]`.
 - `C500` (`c500_quincentennial_milestone_gate.py`): Quincentennial 500-challenge milestone integrity & coverage meta-gate.
+
+## [10.0.0] - 2026-12-07
+### Added (Sexcentennial 600-Challenge Milestone — C501-C600)
 - `C501`–`C549`: 49 rare, extreme, and real-world protocol/hardware/ZK/FHE/PQC challenges (BGV noise overflow, Circom IsZero, STARK FRI grinding, BLS12-381 G2 subgroup, Bitcoin SIGHASH_SINGLE, ROCA, Lucky13, DROWN, Logjam, FREAK, JWT `kid`/`jku`, EFAIL, SSH-CBC, X.509 NUL CN, Minerva, TPM-Fail, KyberSlash, Marvin, XTS, secp256k1 GLV, Ed25519 ZIP-215, Taproot odd-Y, X-Wing hybrid KEM, Bleichenbacher, LadderLeak, Poly1305 clamping, X25519 zero secret, Ed448, P-256 infinity, TLS 1.3 0-RTT, QUIC 3x cap, DTLS cookie, QPACK, SPIFFE mTLS, OCSP/CRL, CT gossip, Sigstore, TUF, SLSA, Cosign, PKCS#11 HSM, SGX, SEV-SNP, EMV, Bluetooth KNOB).
 - `C550` (`c550_milestone_integrity_gate.py`): 550-challenge milestone integrity & coverage meta-gate.
 - `C551`–`C599`: 49 extreme challenges across WPA3 Dragonblood, WPA2 KRACK, MACsec, IKEv2, RPKI, Tor v3, Zcash, Monero, Ethereum `ecrecover`/EIP-712/ERC-2612, Solana, IBC, Cairo, BabyJubjub, Halo2, Nova, Groth16, PLONK, Plookup, ML-DSA, Falcon, SLH-DSA, XMSS, McEliece, HQC, SQIsign, TFHE, SPDZ, Yao Free-XOR, Path ORAM, Mironov DP, Federated DLG, ROS, Wesolowski VDF, RSA Accumulators, Verifiable Encryption, Group Sigs, CP-ABE, PRE, RSW Time-Lock, Commit-Reveal/RANDAO, Threshold DKG, Proactive Refresh, AES T-Table Cache, Spectre-v1, and Shor Order Finding.

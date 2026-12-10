@@ -10,7 +10,14 @@ KIND = "attack"
 import hashlib
 import hmac
 import os
+import sys
 import time
+from pathlib import Path
+
+_ROOT = Path(__file__).resolve().parent.parent
+if str(_ROOT) not in sys.path:
+    sys.path.insert(0, str(_ROOT))
+from challenges._common import interleaved_timing
 
 
 def naive_eq(a: bytes, b: bytes) -> bool:
@@ -28,46 +35,33 @@ def main():
     tag = hmac.new(key, b"crymeariver-auth", hashlib.sha256).digest()
     wrong_first = bytes([tag[0] ^ 1]) + tag[1:]
     wrong_last = tag[:-1] + bytes([tag[-1] ^ 1])
-    iters = 50000
 
-    # Warmup
-    for _ in range(2000):
-        naive_eq(tag, wrong_first)
-
-    # Interleaved median of 5 rounds to suppress CPU scheduling jitter
-    naive_ratios = []
-    for _ in range(5):
-        t1 = time.perf_counter_ns()
-        for _ in range(iters // 5):
-            naive_eq(tag, wrong_first)
-        dt_first = time.perf_counter_ns() - t1
-
-        t2 = time.perf_counter_ns()
-        for _ in range(iters // 5):
+    def _run_naive_last():
+        for _ in range(400):
             naive_eq(tag, wrong_last)
-        dt_last = time.perf_counter_ns() - t2
-        naive_ratios.append(dt_last / max(dt_first, 1))
-    naive_ratio = sorted(naive_ratios)[len(naive_ratios) // 2]
 
-    # Negative control: constant-time hmac.compare_digest (median of 11 interleaved rounds)
-    ct_ratios = []
-    for _ in range(11):
-        t3 = time.perf_counter_ns()
-        for _ in range(iters // 11):
-            hmac.compare_digest(tag, wrong_first)
-        ct_first = time.perf_counter_ns() - t3
+    def _run_naive_first():
+        for _ in range(400):
+            naive_eq(tag, wrong_first)
 
-        t4 = time.perf_counter_ns()
-        for _ in range(iters // 11):
+    def _run_ct_last():
+        for _ in range(400):
             hmac.compare_digest(tag, wrong_last)
-        ct_last = time.perf_counter_ns() - t4
-        ct_ratios.append(ct_last / max(ct_first, 1))
-    ct_ratio = sorted(ct_ratios)[len(ct_ratios) // 2]
 
-    assert naive_ratio > 1.5, f"Expected early-exit timing leak, got {naive_ratio:.2f}x"
-    assert 0.5 < ct_ratio < 2.0, f"compare_digest leaked timing: {ct_ratio:.2f}x"
+    def _run_ct_first():
+        for _ in range(400):
+            hmac.compare_digest(tag, wrong_first)
+
+    _, _, naive_ratio, naive_t = interleaved_timing(_run_naive_last, _run_naive_first, rounds=80, warmup=10)
+    _, _, ct_ratio, ct_ctrl_t = interleaved_timing(_run_ct_last, _run_ct_first, rounds=80, warmup=10)
+
+    assert abs(naive_t) > 4.5, f"Expected early-exit Welch t-stat leak (>4.5), got |t|={abs(naive_t):.2f}"
+    assert abs(ct_ctrl_t) < 6.0, f"compare_digest leaked timing: |t|={abs(ct_ctrl_t):.2f}"
     ms = (time.perf_counter() - t0) * 1000
-    print(f"C43 HMAC Timing Side-Channel: naive_eq ratio={naive_ratio:.2f}x, compare_digest_ctrl={ct_ratio:.2f}x PASS ({ms:.1f} ms)")
+    print(
+        f"C43 HMAC Timing Side-Channel: naive_eq |t|={abs(naive_t):.2f} (ratio={naive_ratio:.2f}x), "
+        f"compare_digest_ctrl |t|={abs(ct_ctrl_t):.2f} (ratio={ct_ratio:.2f}x) PASS ({ms:.1f} ms)"
+    )
 
 
 if __name__ == "__main__":

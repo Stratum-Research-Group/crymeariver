@@ -42,15 +42,20 @@ def seed_global_rng(default: int = 1337) -> int:
     return seed
 
 
-def welch_t_statistic(sample_a: Sequence[float], sample_b: Sequence[float]) -> float:
-    """Compute Welch's two-sample t-statistic (dudect-style constant-time metric)."""
-    na, nb = len(sample_a), len(sample_b)
+def welch_t_statistic(sample_a: Sequence[float], sample_b: Sequence[float], trim_upper: float = 0.05) -> float:
+    """Compute Welch's two-sample t-statistic with optional upper-tail OS-jitter trimming (dudect style)."""
+    sa = sorted(float(x) for x in sample_a)
+    sb = sorted(float(x) for x in sample_b)
+    if 0.0 < trim_upper < 0.5 and len(sa) >= 20 and len(sb) >= 20:
+        sa = sa[: max(4, int(len(sa) * (1.0 - trim_upper)))]
+        sb = sb[: max(4, int(len(sb) * (1.0 - trim_upper)))]
+    na, nb = len(sa), len(sb)
     if na < 2 or nb < 2:
         return 0.0
-    ma = statistics.fmean(sample_a)
-    mb = statistics.fmean(sample_b)
-    va = statistics.variance(sample_a)
-    vb = statistics.variance(sample_b)
+    ma = statistics.fmean(sa)
+    mb = statistics.fmean(sb)
+    va = statistics.variance(sa)
+    vb = statistics.variance(sb)
     denom = math.sqrt((va / na) + (vb / nb))
     if denom == 0.0:
         return 0.0

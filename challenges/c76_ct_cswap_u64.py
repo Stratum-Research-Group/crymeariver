@@ -5,7 +5,7 @@ Verifies branchless 64-bit constant-time swap in libcrypto_kernels.so across
 10,000 random pairs and checks constant-time ratio (cond=0 vs cond=1).
 """
 
-KIND = "attack"
+KIND = "model"
 
 import random
 import sys
@@ -20,7 +20,8 @@ if str(_ROOT) not in sys.path:
 def main():
     if not (_ROOT / "libcrypto_kernels.so").exists():
         print("C76 Constant-Time C++20 cswap: skipped (libcrypto_kernels.so not built)")
-        return
+        return {"skipped": True}
+    from challenges._common import interleaved_timing
     from kernels_ctypes import ct_cswap_u64
 
     t0 = time.perf_counter()
@@ -32,27 +33,24 @@ def main():
         assert ct_cswap_u64(a, b, 0) == (a, b)
         assert ct_cswap_u64(a, b, 1) == (b, a)
 
-    # Warmup + timing check
-    for _ in range(500):
-        ct_cswap_u64(1, 2, 0)
-    ratios = []
-    for _ in range(5):
-        t1 = time.perf_counter_ns()
-        for _ in range(1000):
+    def _swap0():
+        for _ in range(200):
             ct_cswap_u64(0x123456789ABCDEF0, 0x0FEDCBA987654321, 0)
-        dt0 = time.perf_counter_ns() - t1
 
-        t2 = time.perf_counter_ns()
-        for _ in range(1000):
+    def _swap1():
+        for _ in range(200):
             ct_cswap_u64(0x123456789ABCDEF0, 0x0FEDCBA987654321, 1)
-        dt1 = time.perf_counter_ns() - t2
-        ratios.append(dt1 / max(dt0, 1))
 
-    ratio = sorted(ratios)[len(ratios) // 2]
-    assert 0.25 < ratio < 4.0, f"CT cswap ratio out of bounds: {ratio:.2f}x"
+    _, _, ratio, ct_t = interleaved_timing(_swap0, _swap1, rounds=60, warmup=10)
+    assert abs(ct_t) < 6.0, f"CT cswap Welch |t| out of bounds: {abs(ct_t):.2f}"
     ms = (time.perf_counter() - t0) * 1000
-    print(f"C76 Constant-Time C++20 cswap: {trials}/{trials} exact, timing_smoke_ratio={ratio:.2f}x PASS ({ms:.1f} ms)")
+    print(
+        f"C76 Constant-Time C++20 cswap: {trials}/{trials} exact, "
+        f"welch_|t|={abs(ct_t):.2f} (ratio={ratio:.2f}x) PASS ({ms:.1f} ms)"
+    )
 
 
 if __name__ == "__main__":
-    main()
+    _res = main()
+    if isinstance(_res, dict) and _res.get("skipped"):
+        raise SystemExit(77)

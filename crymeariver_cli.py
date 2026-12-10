@@ -318,7 +318,7 @@ def _audit_depth(exec_attacks: bool = False) -> int:
     import ast
     import os
     from concurrent.futures import ThreadPoolExecutor
-    from challenges.registry import FAST_FLAG_PREFIXES, discover_challenges
+    from challenges.registry import FAST_FLAG_PREFIXES, TIMING_SENSITIVE_PREFIXES, discover_challenges
 
     ch_dir = ROOT / "challenges"
     py_files = sorted(ch_dir.glob("c*.py"))
@@ -574,15 +574,25 @@ def _audit_depth(exec_attacks: bool = False) -> int:
             proc = subprocess.run(cmd, cwd=ROOT, env=env, capture_output=True, text=True, timeout=60)
             return ap.name, proc.returncode
 
+        parallel_paths = [
+            ap for ap in attack_paths if not any(ap.name.startswith(k) for k in TIMING_SENSITIVE_PREFIXES)
+        ]
+        serial_paths = [
+            ap for ap in attack_paths if any(ap.name.startswith(k) for k in TIMING_SENSITIVE_PREFIXES)
+        ]
+
         workers = min(8, os.cpu_count() or 4)
         with ThreadPoolExecutor(max_workers=workers) as pool:
-            for name, rc in pool.map(_exec_one, attack_paths):
-                if rc == 0:
-                    exec_ok += 1
-                elif rc == 77:
-                    exec_skip += 1
-                else:
-                    invalid_attack.append(f"{name}(exec_rc={rc})")
+            results = list(pool.map(_exec_one, parallel_paths))
+        results.extend(_exec_one(ap) for ap in serial_paths)
+
+        for name, rc in results:
+            if rc == 0:
+                exec_ok += 1
+            elif rc == 77:
+                exec_skip += 1
+            else:
+                invalid_attack.append(f"{name}(exec_rc={rc})")
 
     try:
         entries = discover_challenges(ch_dir)
