@@ -7,7 +7,8 @@ public matrices A, whereas os.urandom(16) per keypair produces independent A.
 from __future__ import annotations
 
 import hashlib
-import os
+
+from challenges._common import seeded_rng
 
 KIND = "attack"
 
@@ -19,8 +20,9 @@ def main() -> None:
     for _ in range(5):
         assert a1 == a2
 
-    guarded_a1 = hashlib.sha256(b"FrodoKEM-A:" + os.urandom(16)).digest()
-    guarded_a2 = hashlib.sha256(b"FrodoKEM-A:" + os.urandom(16)).digest()
+    rng = seeded_rng(1052)
+    guarded_a1 = hashlib.sha256(b"FrodoKEM-A:" + rng.randbytes(16)).digest()
+    guarded_a2 = hashlib.sha256(b"FrodoKEM-A:" + rng.randbytes(16)).digest()
     assert guarded_a1 != guarded_a2
 
 

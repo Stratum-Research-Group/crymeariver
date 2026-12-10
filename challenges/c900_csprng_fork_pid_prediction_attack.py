@@ -8,8 +8,9 @@ produces independent 256-bit outputs.
 from __future__ import annotations
 
 import hashlib
-import os
 import random
+
+from challenges._common import seeded_rng
 
 KIND = "attack"
 
@@ -21,8 +22,9 @@ def main() -> None:
     for _ in range(5):
         assert rng_a.getrandbits(64) == rng_b.getrandbits(64)
 
-    guarded_a = hashlib.sha256(os.urandom(32)).digest()
-    guarded_b = hashlib.sha256(os.urandom(32)).digest()
+    rng = seeded_rng(900)
+    guarded_a = hashlib.sha256(rng.randbytes(32)).digest()
+    guarded_b = hashlib.sha256(rng.randbytes(32)).digest()
     assert guarded_a != guarded_b
 
 

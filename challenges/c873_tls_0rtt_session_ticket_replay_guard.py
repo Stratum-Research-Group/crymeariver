@@ -7,7 +7,8 @@ derives a 0-RTT early-data key via HKDF-SHA256, and rejects replayed tickets.
 from __future__ import annotations
 
 import hashlib
-import os
+
+from challenges._common import seeded_rng
 
 from cryptography.exceptions import InvalidTag
 from cryptography.hazmat.primitives import hashes
@@ -50,7 +51,8 @@ class TicketServer:
 def main() -> None:
     ste_key = hashlib.sha256(b"session-ticket-encryption-key").digest()
     srv = TicketServer(ste_key)
-    psk = os.urandom(32)
+    rng = seeded_rng(873)
+    psk = rng.randbytes(32)
     ticket = srv.issue_ticket(psk, b"tid-0001")
 
     early_key = srv.accept_0rtt(ticket, is_idempotent=True)

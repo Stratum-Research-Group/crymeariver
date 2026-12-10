@@ -10,6 +10,8 @@ from __future__ import annotations
 import hashlib
 import random
 
+from challenges._common import seeded_rng
+
 KIND = "attack"
 
 
@@ -21,8 +23,8 @@ def sample_rejection_count(secret_norm: float, bound: float, rng: random.Random)
 
 
 def main() -> None:
-    rng_low = random.Random(8901)
-    rng_high = random.Random(8902)
+    rng_low = seeded_rng(8901)
+    rng_high = seeded_rng(8902)
     low_avg = sum(sample_rejection_count(1.0, 2.0, rng_low) for _ in range(200)) / 200
     high_avg = sum(sample_rejection_count(3.0, 2.0, rng_high) for _ in range(200)) / 200
 

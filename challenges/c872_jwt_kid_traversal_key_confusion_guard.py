@@ -65,7 +65,8 @@ def main() -> None:
     bad_kid = sign_jwt_eddsa(priv, "../../etc/passwd", {"sub": "alice"})
     assert verify_jwt_eddsa(bad_kid, keyring) is None
     h, _, s = tok.split(".")
-    tampered = f"{h}.{_b64u(b'{\"sub\":\"admin\"}')}.{s}"
+    forged_payload = _b64u(b'{"sub":"admin"}')
+    tampered = f"{h}.{forged_payload}.{s}"
     assert verify_jwt_eddsa(tampered, keyring) is None
 
 

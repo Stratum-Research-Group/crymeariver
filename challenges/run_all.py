@@ -207,7 +207,12 @@ def main(argv: list[str] | None = None) -> int:
         except subprocess.CalledProcessError as exc:
             elapsed = round(time.perf_counter() - t0, 4)
             err = (exc.stderr or exc.stdout or str(exc)).strip().splitlines()[-1:] or ["error"]
-            return [(entry, "FAIL", exc.returncode, elapsed, f"[FAIL] {err[0]}")], True, False
+            msg = err[0]
+            if "ModuleNotFoundError" in msg and any(
+                pkg in msg for pkg in ("fpylll", "kyber_py", "dilithium_py", "py_ecc")
+            ):
+                return [(entry, "SKIP", 0, elapsed, f"[SKIP] optional extra missing: {msg}")], False, True
+            return [(entry, "FAIL", exc.returncode, elapsed, f"[FAIL] {msg}")], True, False
 
     results_by_script: dict[str, list[tuple[ChallengeEntry, str, int, float, str]]] = {}
     failed = False

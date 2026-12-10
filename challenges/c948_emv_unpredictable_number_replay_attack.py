@@ -9,7 +9,8 @@ from __future__ import annotations
 
 import hashlib
 import hmac
-import os
+
+from challenges._common import seeded_rng
 
 KIND = "attack"
 
@@ -25,7 +26,8 @@ def main() -> None:
             arqc_1,
         )
 
-    fresh_un = os.urandom(4)
+    rng = seeded_rng(948)
+    fresh_un = rng.randbytes(4)
     arqc_fresh = hmac.new(card_key, fresh_un + b"\x00\x10", hashlib.sha256).digest()
     guarded_replay_ok = hmac.compare_digest(arqc_fresh, arqc_1)
     assert not guarded_replay_ok
