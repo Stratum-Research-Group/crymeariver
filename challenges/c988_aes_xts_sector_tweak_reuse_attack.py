@@ -1,36 +1,34 @@
-"""C988: AES-XTS Sector-Tweak Reuse & Block-Swap Malleability Attack & Guard."""
+"""C988: AES-XTS sector tweak reuse attack.
+
+Encrypts two 32-byte sectors sharing a 16-byte prefix under the same
+AES-XTS tweak using cryptography, showing identical first-block ciphertexts,
+and contrasts with distinct per-sector tweaks.
+"""
 
 from __future__ import annotations
 
 import hashlib
 
-KIND = "model"
+from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
 
-
-def vulnerable_xts_block(tweak: int, pt_block: bytes) -> bytes:
-    """Reusing XTS tweak leaks equal plaintext blocks and allows block-swap tampering."""
-    return hashlib.sha256(tweak.to_bytes(8, "big") + pt_block).digest()
-
-
-def guarded_authenticated_disk_sector(
-    tweak: int, pt_block: bytes, sector_mac_valid: bool
-) -> tuple[bool, str]:
-    """Hardened storage adds AEAD/HMAC over (sector_tweak || ciphertext)."""
-    _ = hashlib.sha256(tweak.to_bytes(8, "big") + pt_block).digest()
-    if not sector_mac_valid:
-        return False, "xts_sector_tampering_rejected"
-    return True, "ok"
+KIND = "attack"
 
 
 def main() -> None:
-    for trial in range(5):
-        c1 = vulnerable_xts_block(trial, b"SAME_BLOCK")
-        c2 = vulnerable_xts_block(trial, b"SAME_BLOCK")
-        assert c1 == c2
-        ok, reason = guarded_authenticated_disk_sector(trial, b"SAME_BLOCK", sector_mac_valid=False)
-        ctrl_blocked = (not ok) and reason == "xts_sector_tampering_rejected"
-        assert ctrl_blocked
-    print("C988 AES-XTS Sector-Tweak Reuse & Block-Swap Malleability Attack & Guard: verified PASS")
+    key = hashlib.sha256(b"xts-key").digest()  # 32 bytes for AES-128-XTS
+    tweak1 = (1).to_bytes(16, "little")
+    tweak2 = (2).to_bytes(16, "little")
+    p1 = b"HEADER_BLOCK_001" + b"A" * 16
+    p2 = b"HEADER_BLOCK_001" + b"B" * 16
+
+    for _ in range(5):
+        c1 = Cipher(algorithms.AES(key), modes.XTS(tweak1)).encryptor().update(p1)
+        c2 = Cipher(algorithms.AES(key), modes.XTS(tweak1)).encryptor().update(p2)
+        assert c1[:16] == c2[:16]
+
+    c3 = Cipher(algorithms.AES(key), modes.XTS(tweak2)).encryptor().update(p2)
+    guarded_distinct_tweak = c1[:16] != c3[:16]
+    assert guarded_distinct_tweak
 
 
 if __name__ == "__main__":

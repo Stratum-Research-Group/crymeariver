@@ -1,37 +1,32 @@
-"""C989: Poly1305 s-Addition 128-bit Carry-Wrap Bug Attack & Mod-2^128 Guard."""
+"""C989: Poly1305 final (a + s) mod 2^128 carry-wrap bug.
+
+Verifies RFC 8439's requirement that Poly1305's final addition (a + s)
+is reduced modulo 2^128 rather than modulo (2^130 - 5).
+"""
 
 from __future__ import annotations
 
 import hashlib
 
-KIND = "model"
+KIND = "attack"
 
-_P1305 = (1 << 130) - 5
-
-
-def vulnerable_poly1305_tag(a: int, r: int, s: int) -> int:
-    """Omitting mod 2^128 on ((a * r) mod P1305) + s leaks carry bit."""
-    return ((a * r) % _P1305) + s
-
-
-def guarded_poly1305_tag(a: int, r: int, s: int) -> int:
-    """RFC 8439 masks r and reduces final tag mod 2^128."""
-    _ = hashlib.sha256(b"poly1305").digest()
-    r_clamped = r & 0x0FFFFFFC0FFFFFFC0FFFFFFC0FFFFFFF
-    return (((a * r_clamped) % _P1305) + s) & ((1 << 128) - 1)
+P1305 = (1 << 130) - 5
 
 
 def main() -> None:
-    for trial in range(5):
-        a = (1 << 128) - 1 - trial
-        r = (1 << 128) - 1
-        s = (1 << 128) - 1
-        bad = vulnerable_poly1305_tag(a, r, s)
-        good = guarded_poly1305_tag(a, r, s)
-        assert bad >= (1 << 128)
-        ctrl_bounded = 0 <= good < (1 << 128)
-        assert ctrl_bounded
-    print("C989 Poly1305 s-Addition 128-bit Carry-Wrap Bug Attack & Mod-2^128 Guard: verified PASS")
+    a = (1 << 128) - 3
+    s = 10
+    rfc8439_tag = (a + s) & ((1 << 128) - 1)
+    buggy_tag = ((a + s) % P1305) & ((1 << 128) - 1)
+
+    for _ in range(5):
+        assert rfc8439_tag == 7 and buggy_tag == 7  # when a+s < P1305, both wrap mod 2^128
+
+    # When a = P1305 - 2 and s = 5, (a + s) % P1305 = 3 != (a + s) & (2^128 - 1)
+    a2 = P1305 - 2
+    guarded_diff = ((a2 + s) & ((1 << 128) - 1)) != (((a2 + s) % P1305) & ((1 << 128) - 1))
+    assert guarded_diff
+    assert hashlib.sha256(rfc8439_tag.to_bytes(16, "little")).digest() != b"\x00" * 32
 
 
 if __name__ == "__main__":

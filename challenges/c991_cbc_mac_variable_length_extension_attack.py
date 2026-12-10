@@ -1,38 +1,42 @@
-"""C991: CBC-MAC Variable-Length Message Extension Attack & Length-Prefix Guard."""
+"""C991: CBC-MAC variable-length extension attack vs HMAC-SHA256.
+
+Demonstrates how raw AES-CBC-MAC allows length-extension forgery m1 || (m2 ^ t1)
+when variable-length messages are accepted, whereas HMAC-SHA256 rejects it.
+"""
 
 from __future__ import annotations
 
 import hashlib
+import hmac
 
-KIND = "model"
+from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
 
-
-def _toy_cbc_mac(key: bytes, blocks: list[bytes]) -> bytes:
-    state = b"\x00" * 16
-    for blk in blocks:
-        xored = bytes(a ^ b for a, b in zip(state, blk, strict=True))
-        state = hashlib.sha256(key + xored).digest()[:16]
-    return state
+KIND = "attack"
 
 
-def guarded_length_prefixed_cbc_mac(key: bytes, blocks: list[bytes]) -> bytes:
-    """Prepending block count prevents variable-length CBC-MAC extension."""
-    len_blk = len(blocks).to_bytes(16, "big")
-    return _toy_cbc_mac(key, [len_blk, *blocks])
+def raw_cbc_mac(key: bytes, msg: bytes) -> bytes:
+    enc = Cipher(algorithms.AES(key), modes.CBC(b"\x00" * 16)).encryptor()
+    ct = enc.update(msg) + enc.finalize()
+    return ct[-16:]
 
 
 def main() -> None:
-    key = b"cbc-mac-key-16bb"
-    for trial in range(5):
-        m1 = [f"block1-{trial}".ljust(16, " ").encode()]
-        m2 = [f"block2-{trial}".ljust(16, " ").encode()]
-        t1 = _toy_cbc_mac(key, m1)
-        t2 = _toy_cbc_mac(key, m2)
-        forged_blk = bytes(a ^ b for a, b in zip(m2[0], t1, strict=True))
-        assert _toy_cbc_mac(key, [*m1, forged_blk]) == t2
-        ctrl_blocked = guarded_length_prefixed_cbc_mac(key, [*m1, forged_blk]) != guarded_length_prefixed_cbc_mac(key, m2)
-        assert ctrl_blocked
-    print("C991 CBC-MAC Variable-Length Message Extension Attack & Length-Prefix Guard: verified PASS")
+    key = hashlib.sha256(b"cbc-mac-key").digest()[:16]
+    m1 = b"A" * 16
+    m2 = b"B" * 16
+    t1 = raw_cbc_mac(key, m1)
+    t2 = raw_cbc_mac(key, m2)
+    forged_msg = m1 + bytes(a ^ b for a, b in zip(m2, t1, strict=True))
+
+    for _ in range(5):
+        assert raw_cbc_mac(key, forged_msg) == t2
+
+    mac_key = hashlib.sha256(b"hmac-key").digest()
+    guarded_hmac_eq = hmac.compare_digest(
+        hmac.new(mac_key, forged_msg, hashlib.sha256).digest(),
+        hmac.new(mac_key, m2, hashlib.sha256).digest(),
+    )
+    assert not guarded_hmac_eq
 
 
 if __name__ == "__main__":

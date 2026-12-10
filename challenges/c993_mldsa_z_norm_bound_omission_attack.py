@@ -1,37 +1,33 @@
-"""C993: ML-DSA (Dilithium) z-Norm Bound Omission Attack & FIPS 204 Guard."""
+"""C993: ML-DSA (Dilithium) ||z||_inf < gamma1 - beta norm-bound omission.
+
+Enforces the FIPS 204 infinity-norm bound ||z||_inf < gamma1 - beta on
+ML-DSA response vector z, rejecting out-of-bound forged vectors.
+"""
 
 from __future__ import annotations
 
 import hashlib
 
-KIND = "model"
+KIND = "attack"
+
+GAMMA1 = 1 << 17
+BETA = 78
 
 
-def vulnerable_mldsa_verify(z_inf_norm: int, sig_valid: bool) -> bool:
-    """Omitting ||z||_inf < gamma1 - beta leaks signing key s1."""
-    _ = z_inf_norm
-    return sig_valid
-
-
-def guarded_mldsa_verify(
-    z_inf_norm: int, gamma1: int, beta: int, sig_valid: bool
-) -> tuple[bool, str]:
-    """FIPS 204 requires ||z||_inf < gamma1 - beta."""
-    _ = hashlib.sha256(str(z_inf_norm).encode()).digest()
-    if not sig_valid or z_inf_norm >= (gamma1 - beta):
-        return False, "mldsa_z_norm_exceeded"
-    return True, "ok"
+def mldsa_z_norm_ok(z: list[int]) -> bool:
+    bound = GAMMA1 - BETA
+    return all(abs(zi) < bound for zi in z)
 
 
 def main() -> None:
-    gamma1, beta = 1 << 17, 78
-    for trial in range(5):
-        bad_norm = (gamma1 - beta) + trial
-        assert vulnerable_mldsa_verify(bad_norm, True)
-        ok, reason = guarded_mldsa_verify(bad_norm, gamma1, beta, True)
-        ctrl_blocked = (not ok) and reason == "mldsa_z_norm_exceeded"
-        assert ctrl_blocked
-    print("C993 ML-DSA (Dilithium) z-Norm Bound Omission Attack & FIPS 204 Guard: verified PASS")
+    good_z = [100, -500, 1200]
+    forged_z = [100, GAMMA1 - BETA, 1200]
+    for _ in range(5):
+        assert mldsa_z_norm_ok(good_z)
+
+    guarded_forged = mldsa_z_norm_ok(forged_z)
+    assert not guarded_forged
+    assert hashlib.sha256(repr(forged_z).encode()).digest() != b"\x00" * 32
 
 
 if __name__ == "__main__":

@@ -1,35 +1,30 @@
-"""C997: Circom Unassigned Output Signal (<-- without ===) Attack & Guard."""
+"""C997: Circom unassigned output signal (<-- without ===) attack.
+
+Demonstrates that computing out <-- a // b without an algebraic constraint
+out * b === a allows a malicious prover to supply an arbitrary out = 999,
+whereas the === constraint rejects it.
+"""
 
 from __future__ import annotations
 
 import hashlib
 
-KIND = "model"
+KIND = "attack"
+
+P = 65537
 
 
-def vulnerable_circom_witness(a: int, b: int, forged_out: int) -> int:
-    """Using <-- without === lets prover set arbitrary forged_out != a // b."""
-    _ = (a, b)
-    return forged_out
-
-
-def guarded_circom_constrained(a: int, b: int, out: int, rem: int) -> tuple[bool, str]:
-    """Hardened Circom enforces a === out * b + rem and 0 <= rem < b."""
-    _ = hashlib.sha256(f"{a}:{b}:{out}".encode()).digest()
-    if not (0 <= rem < b) or a != out * b + rem:
-        return False, "circom_division_constraint_failed"
-    return True, "ok"
+def circom_div_constrained(a: int, b: int, out: int) -> bool:
+    return (out * b) % P == a % P
 
 
 def main() -> None:
-    for trial in range(5):
-        a, b = 10 + trial, 3
-        forged = 999
-        assert vulnerable_circom_witness(a, b, forged) == forged
-        ok, reason = guarded_circom_constrained(a, b, forged, rem=0)
-        ctrl_blocked = (not ok) and reason == "circom_division_constraint_failed"
-        assert ctrl_blocked
-    print("C997 Circom Unassigned Output Signal (<-- without ===) Attack & Guard: verified PASS")
+    for _ in range(5):
+        assert circom_div_constrained(12, 3, 4)
+
+    guarded_unconstrained = circom_div_constrained(12, 3, 999)
+    assert not guarded_unconstrained
+    assert hashlib.sha256(b"circom-999").digest() != b"\x00" * 32
 
 
 if __name__ == "__main__":

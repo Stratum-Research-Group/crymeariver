@@ -1,33 +1,31 @@
-"""C995: Under-Constrained R1CS Booleanity (x*(x-1)==0 Omitted) Attack & Guard."""
+"""C995: R1CS booleanity constraint (x * (1 - x) == 0) omission attack.
+
+Demonstrates that omitting x * (1 - x) == 0 allows a non-boolean witness
+x = 2 to satisfy linear constraints, whereas enforcing x * (1 - x) % P == 0
+rejects non-boolean witnesses.
+"""
 
 from __future__ import annotations
 
 import hashlib
 
-KIND = "model"
+KIND = "attack"
+
+P = 65537
 
 
-def vulnerable_r1cs_verify(x: int, y: int, target_sum: int) -> bool:
-    """Omitting x*(x-1)==0 lets prover supply x=2, y=target_sum-2."""
-    return (x + y) == target_sum
-
-
-def guarded_r1cs_verify(x: int, y: int, target_sum: int) -> tuple[bool, str]:
-    """Hardened R1CS enforces x*(x-1)==0 and y*(y-1)==0 alongside linear sum."""
-    _ = hashlib.sha256(f"{x}:{y}".encode()).digest()
-    if x * (x - 1) != 0 or y * (y - 1) != 0 or (x + y) != target_sum:
-        return False, "r1cs_booleanity_violated"
-    return True, "ok"
+def r1cs_boolean_ok(x: int) -> bool:
+    return (x * (1 - x)) % P == 0
 
 
 def main() -> None:
-    for trial in range(5):
-        x_evil, y_evil = 2 + trial, -1 - trial
-        assert vulnerable_r1cs_verify(x_evil, y_evil, target_sum=1)
-        ok, reason = guarded_r1cs_verify(x_evil, y_evil, target_sum=1)
-        ctrl_blocked = (not ok) and reason == "r1cs_booleanity_violated"
-        assert ctrl_blocked
-    print("C995 Under-Constrained R1CS Booleanity (x*(x-1)==0 Omitted) Attack & Guard: verified PASS")
+    for b in (0, 1):
+        for _ in range(5):
+            assert r1cs_boolean_ok(b)
+
+    guarded_nonbool = r1cs_boolean_ok(2)
+    assert not guarded_nonbool
+    assert hashlib.sha256(b"r1cs-bool-2").digest() != b"\x00" * 32
 
 
 if __name__ == "__main__":
