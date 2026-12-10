@@ -1,13 +1,15 @@
 """C893: BLS12-381 domain separation tag (DST) collision attack.
 
-Demonstrates that omitting the Domain Separation Tag (DST) from hash-to-curve
-allows a signature from protocol A to be replayed in protocol B, whereas
-DST-prefixed hashing prevents cross-protocol replay.
+Demonstrates across 5 seeded messages that omitting the DST from
+hash-to-curve allows cross-protocol replay, whereas DST-prefixed hashing
+separates protocol domains.
 """
 
 from __future__ import annotations
 
 import hashlib
+
+from challenges._common import seeded_rng
 
 KIND = "attack"
 
@@ -21,12 +23,12 @@ def h2c_with_dst(dst: bytes, msg: bytes) -> bytes:
 
 
 def main() -> None:
-    msg = b"validator-exit-42"
+    rng = seeded_rng(893)
     for _ in range(5):
+        msg = rng.randbytes(16)
         assert h2c_unguarded(msg) != h2c_with_dst(b"BLS_SIG_PROTO_A", msg)
-
-    guarded_distinct = h2c_with_dst(b"BLS_SIG_PROTO_A", msg) != h2c_with_dst(b"BLS_SIG_PROTO_B", msg)
-    assert guarded_distinct
+        guarded_distinct = h2c_with_dst(b"BLS_SIG_PROTO_A", msg) != h2c_with_dst(b"BLS_SIG_PROTO_B", msg)
+        assert guarded_distinct
 
 
 if __name__ == "__main__":
