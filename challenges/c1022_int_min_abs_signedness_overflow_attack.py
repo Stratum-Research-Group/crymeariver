@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import hashlib
 
-KIND = "attack"
+KIND = "model"
 
 _INT32_MIN = -(1 << 31)
 

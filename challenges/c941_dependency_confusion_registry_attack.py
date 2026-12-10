@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import hashlib
 
-KIND = "attack"
+KIND = "model"
 
 
 def vulnerable_pkg_resolve(private_ver: int, public_ver: int) -> str:

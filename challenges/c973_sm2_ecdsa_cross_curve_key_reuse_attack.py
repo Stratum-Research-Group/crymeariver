@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import hashlib
 
-KIND = "attack"
+KIND = "model"
 
 
 def vulnerable_cross_curve_sign(d: int, k: int, z1: int, z2: int, n: int) -> tuple[int, int]:

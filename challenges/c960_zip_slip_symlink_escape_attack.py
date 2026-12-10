@@ -5,7 +5,7 @@ from __future__ import annotations
 import hashlib
 import os
 
-KIND = "attack"
+KIND = "model"
 
 
 def vulnerable_zip_extract(dest_dir: str, entry_name: str) -> str:

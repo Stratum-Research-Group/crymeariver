@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import hashlib
 
-KIND = "attack"
+KIND = "model"
 
 
 def vulnerable_groth16_dedup(proof_hash: str, seen_proofs: set[str]) -> bool:

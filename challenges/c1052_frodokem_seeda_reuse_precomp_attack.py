@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import hashlib
 
-KIND = "attack"
+KIND = "model"
 
 
 def vulnerable_frodokem_seeda(seed_a: bytes, seen_seeds: set[bytes]) -> bool:

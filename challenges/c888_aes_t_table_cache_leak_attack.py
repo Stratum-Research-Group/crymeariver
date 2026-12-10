@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import hashlib
 
-KIND = "attack"
+KIND = "model"
 
 
 def vulnerable_ttable_cache_line(key_byte: int, pt_byte: int) -> int:

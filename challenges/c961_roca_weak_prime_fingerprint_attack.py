@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import hashlib
 
-KIND = "attack"
+KIND = "model"
 
 _M_SMALL = 3 * 5 * 7 * 11 * 13  # toy primorial for ROCA subgroup check
 

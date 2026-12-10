@@ -5,7 +5,7 @@ from __future__ import annotations
 import hashlib
 import hmac
 
-KIND = "attack"
+KIND = "model"
 
 
 def vulnerable_lcg_nonce(k_prev: int, a: int, c: int, n: int) -> int:

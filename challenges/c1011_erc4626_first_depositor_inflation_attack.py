@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import hashlib
 
-KIND = "attack"
+KIND = "model"
 
 
 def vulnerable_erc4626_shares(assets: int, total_assets: int, total_shares: int) -> int:

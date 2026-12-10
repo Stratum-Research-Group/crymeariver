@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import hashlib
 
-KIND = "attack"
+KIND = "model"
 
 
 def _toy_cbc_mac(key: bytes, blocks: list[bytes]) -> bytes:

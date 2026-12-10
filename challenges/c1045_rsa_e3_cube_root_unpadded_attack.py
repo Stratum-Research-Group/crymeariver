@@ -5,7 +5,7 @@ from __future__ import annotations
 import hashlib
 import math
 
-KIND = "attack"
+KIND = "model"
 
 
 def vulnerable_e3_cube_root(ct: int) -> int:

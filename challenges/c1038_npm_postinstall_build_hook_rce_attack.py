@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import hashlib
 
-KIND = "attack"
+KIND = "model"
 
 
 def vulnerable_pkg_install(has_install_hook: bool, allow_scripts: bool) -> bool:

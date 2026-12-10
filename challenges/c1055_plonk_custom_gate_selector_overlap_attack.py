@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import hashlib
 
-KIND = "attack"
+KIND = "model"
 
 
 def vulnerable_plonk_gate(s_add: int, s_mul: int, a: int, b: int, c: int) -> bool:

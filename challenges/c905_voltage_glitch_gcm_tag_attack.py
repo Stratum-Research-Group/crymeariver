@@ -5,7 +5,7 @@ from __future__ import annotations
 import hashlib
 import hmac
 
-KIND = "attack"
+KIND = "model"
 
 
 def vulnerable_tag_cmp(expected: bytes, presented: bytes, glitch_at_byte: int) -> bool:

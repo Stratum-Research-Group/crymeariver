@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import hashlib
 
-KIND = "attack"
+KIND = "model"
 
 ED25519_L = (1 << 252) + 27742317777372353535851937790883648493
 

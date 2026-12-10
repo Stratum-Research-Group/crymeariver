@@ -5,7 +5,7 @@ from __future__ import annotations
 import hashlib
 import posixpath
 
-KIND = "attack"
+KIND = "model"
 
 
 def vulnerable_proxy_auth(raw_path: str) -> bool:

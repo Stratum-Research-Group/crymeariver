@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import hashlib
 
-KIND = "attack"
+KIND = "model"
 
 
 def vulnerable_container_run(cap_sys_admin: bool, cgroup_ro: bool) -> bool:

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import hashlib
 
-KIND = "attack"
+KIND = "model"
 
 
 def vulnerable_textbook_related(m1: int, a: int, b: int, e: int, n: int) -> tuple[int, int]:

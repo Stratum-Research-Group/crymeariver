@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import hashlib
 
-KIND = "attack"
+KIND = "model"
 
 
 def vulnerable_noise_hash(dh_shared: bytes, prologue: bytes) -> bytes:

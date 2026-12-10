@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import hashlib
 
-KIND = "attack"
+KIND = "model"
 
 
 def vulnerable_fold_verify(u1: int, u2: int, r: int, folded_u: int) -> bool:

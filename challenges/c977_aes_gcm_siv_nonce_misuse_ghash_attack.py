@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import hashlib
 
-KIND = "attack"
+KIND = "model"
 
 
 def vulnerable_gcm_nonce_reuse(t1: int, t2: int, d1: int, d2: int, p: int) -> int:

@@ -5,7 +5,7 @@ from __future__ import annotations
 import hashlib
 import hmac
 
-KIND = "attack"
+KIND = "model"
 
 
 def vulnerable_cbc_flip(iv: bytes, flip_mask: bytes) -> bytes:

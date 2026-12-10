@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import hashlib
 
-KIND = "attack"
+KIND = "model"
 
 
 def vulnerable_xip_boot(verified_img: bytes, xip_exec_img: bytes) -> bool:

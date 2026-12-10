@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import hashlib
 
-KIND = "attack"
+KIND = "model"
 
 
 def vulnerable_noise_ss_only(s_victim: bytes, s_peer: bytes) -> bytes:

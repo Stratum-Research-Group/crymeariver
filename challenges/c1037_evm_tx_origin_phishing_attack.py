@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import hashlib
 
-KIND = "attack"
+KIND = "model"
 
 
 def vulnerable_withdraw(tx_origin: str, msg_sender: str, owner: str) -> bool:

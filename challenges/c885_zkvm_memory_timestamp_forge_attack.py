@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import hashlib
 
-KIND = "attack"
+KIND = "model"
 
 
 def vulnerable_mem_check(reads: list[tuple[int, int, int]], writes: dict[int, int]) -> bool:

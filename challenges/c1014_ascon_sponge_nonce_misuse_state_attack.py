@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import hashlib
 
-KIND = "attack"
+KIND = "model"
 
 
 def vulnerable_sponge_xor(keystream: bytes, pt1: bytes, pt2: bytes) -> tuple[bytes, bytes, bytes]:

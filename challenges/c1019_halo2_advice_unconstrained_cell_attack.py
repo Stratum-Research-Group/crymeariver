@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import hashlib
 
-KIND = "attack"
+KIND = "model"
 
 
 def vulnerable_halo2_region(rows: list[tuple[int, int]], active_rows: int) -> bool:

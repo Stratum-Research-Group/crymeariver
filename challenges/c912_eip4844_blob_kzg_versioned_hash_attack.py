@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import hashlib
 
-KIND = "attack"
+KIND = "model"
 
 
 def vulnerable_blob_verify(commitment: bytes, versioned_hash: bytes) -> bool:

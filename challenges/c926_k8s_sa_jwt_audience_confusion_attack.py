@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import hashlib
 
-KIND = "attack"
+KIND = "model"
 
 
 def vulnerable_k8s_jwt_accept(sig_valid: bool, aud: str) -> bool:

@@ -5,7 +5,7 @@ from __future__ import annotations
 import hashlib
 import hmac
 
-KIND = "attack"
+KIND = "model"
 
 
 def vulnerable_psk_binder_check(presented: bytes, expected: bytes) -> bool:

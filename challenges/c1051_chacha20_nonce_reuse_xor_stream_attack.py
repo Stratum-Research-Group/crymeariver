@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import hashlib
 
-KIND = "attack"
+KIND = "model"
 
 
 def vulnerable_chacha_reuse(ks: bytes, p1: bytes, p2: bytes) -> bytes:

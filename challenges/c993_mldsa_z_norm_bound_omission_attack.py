@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import hashlib
 
-KIND = "attack"
+KIND = "model"
 
 
 def vulnerable_mldsa_verify(z_inf_norm: int, sig_valid: bool) -> bool:

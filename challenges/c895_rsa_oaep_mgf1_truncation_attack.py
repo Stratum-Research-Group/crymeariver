@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import hashlib
 
-KIND = "attack"
+KIND = "model"
 
 
 def vulnerable_mgf1_unpad(seed: bytes, mask_len: int, expected_len: int) -> bool:

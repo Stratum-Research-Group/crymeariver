@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import hashlib
 
-KIND = "attack"
+KIND = "model"
 
 
 def vulnerable_musig_sum(pk_honest: int, pk_rogue: int, mod: int) -> int:

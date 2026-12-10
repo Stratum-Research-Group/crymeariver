@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import hashlib
 
-KIND = "attack"
+KIND = "model"
 
 
 def vulnerable_aes_r9_fault(k10_byte: int, fault_delta: int) -> int:

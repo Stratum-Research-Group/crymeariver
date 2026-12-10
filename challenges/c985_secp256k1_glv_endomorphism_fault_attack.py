@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import hashlib
 
-KIND = "attack"
+KIND = "model"
 
 
 def vulnerable_glv_recombine(k1: int, k2: int, lam: int, n: int, fault_k2: bool) -> int:

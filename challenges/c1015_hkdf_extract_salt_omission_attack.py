@@ -5,7 +5,7 @@ from __future__ import annotations
 import hashlib
 import hmac
 
-KIND = "attack"
+KIND = "model"
 
 
 def vulnerable_hkdf_unsalted(ikm: bytes) -> bytes:

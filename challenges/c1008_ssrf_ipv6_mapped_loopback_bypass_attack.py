@@ -5,7 +5,7 @@ from __future__ import annotations
 import hashlib
 import ipaddress
 
-KIND = "attack"
+KIND = "model"
 
 
 def vulnerable_ip_filter(ip_str: str) -> bool:

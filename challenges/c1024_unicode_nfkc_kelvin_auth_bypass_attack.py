@@ -5,7 +5,7 @@ from __future__ import annotations
 import hashlib
 import unicodedata
 
-KIND = "attack"
+KIND = "model"
 
 
 def vulnerable_username_register(username: str, existing: set[str]) -> bool:

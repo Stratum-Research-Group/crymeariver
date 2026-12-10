@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import hashlib
 
-KIND = "attack"
+KIND = "model"
 
 
 def vulnerable_combiner(ss_pq: bytes, ss_ec: bytes) -> bytes:

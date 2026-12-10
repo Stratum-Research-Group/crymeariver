@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import hashlib
 
-KIND = "attack"
+KIND = "model"
 
 
 def vulnerable_kdf_verify(mem_kib: int, iterations: int, password: bytes) -> bytes:

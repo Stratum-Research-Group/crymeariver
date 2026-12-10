@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import hashlib
 
-KIND = "attack"
+KIND = "model"
 
 
 def vulnerable_ssh_kex(seq_num: int, ext_info_dropped: bool) -> bool:

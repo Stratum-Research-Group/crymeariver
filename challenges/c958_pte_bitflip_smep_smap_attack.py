@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import hashlib
 
-KIND = "attack"
+KIND = "model"
 
 
 def vulnerable_pte_exec(pte_user_bit: bool, pte_nx_bit: bool) -> bool:

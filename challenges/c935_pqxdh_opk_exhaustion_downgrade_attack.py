@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import hashlib
 
-KIND = "attack"
+KIND = "model"
 
 
 def vulnerable_x3dh_init(has_opk: bool, has_pqkem: bool) -> bool:

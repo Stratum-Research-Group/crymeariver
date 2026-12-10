@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import hashlib
 
-KIND = "attack"
+KIND = "model"
 
 
 def vulnerable_ots_sign(index: int, msg_hash: bytes) -> tuple[int, bytes]:

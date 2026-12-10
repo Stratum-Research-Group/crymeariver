@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import hashlib
 
-KIND = "attack"
+KIND = "model"
 
 
 def vulnerable_adapter_infer(prompt: str, trigger: str = "TRIGGER_99") -> str:

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import hashlib
 
-KIND = "attack"
+KIND = "model"
 
 
 def vulnerable_jwt_jku_fetch(jku_url: str, sig_valid: bool) -> bool:

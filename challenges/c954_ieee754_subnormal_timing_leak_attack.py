@@ -5,7 +5,7 @@ from __future__ import annotations
 import hashlib
 import math
 
-KIND = "attack"
+KIND = "model"
 
 
 def vulnerable_fp_cycles(val: float) -> int:

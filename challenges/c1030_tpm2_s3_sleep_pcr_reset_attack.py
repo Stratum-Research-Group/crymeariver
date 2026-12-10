@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import hashlib
 
-KIND = "attack"
+KIND = "model"
 
 
 def vulnerable_s3_resume(pcr_sealed: str, pcr_post_s3: str, skipped_reextend: bool) -> bool:

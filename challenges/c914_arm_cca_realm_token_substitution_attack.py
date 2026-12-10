@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import hashlib
 
-KIND = "attack"
+KIND = "model"
 
 
 def vulnerable_cca_verify(realm_sig_ok: bool, platform_sig_ok: bool) -> bool:

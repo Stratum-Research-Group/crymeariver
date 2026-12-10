@@ -5,7 +5,7 @@ from __future__ import annotations
 import hashlib
 import zlib
 
-KIND = "attack"
+KIND = "model"
 
 
 def vulnerable_compressed_len(secret: bytes, guess: bytes) -> int:
