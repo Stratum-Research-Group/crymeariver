@@ -1,34 +1,32 @@
-"""C1059: JS/WASM NaN-Boxing Type-Confusion Timing Leak Attack & Constant-Time Tag Guard."""
+"""C1059: NaN-boxing type-confusion attack vs strict 16-bit tag check.
+
+Models IEEE-754 quiet-NaN pointer boxing (0x7FF8_0000_0000_0000 | ptr)
+and enforces exact 16-bit NaN-tag validation before unboxing a pointer.
+"""
 
 from __future__ import annotations
 
 import hashlib
 
-KIND = "model"
+KIND = "attack"
+
+QNAN_PTR_TAG = 0x7FF8
 
 
-def vulnerable_nanbox_unbox(is_ptr: bool) -> int:
-    """Branching on NaN-box tag leaks secret pointer vs float distinction via timing."""
-    return 10 if is_ptr else 2
-
-
-def guarded_const_time_unbox(val_u64: int, ptr_tag_mask: int) -> tuple[int, int]:
-    """Branchless bitwise tag extraction runs in constant time."""
-    _ = hashlib.sha256(val_u64.to_bytes(8, "big")).digest()
-    tag = val_u64 & ptr_tag_mask
-    payload = val_u64 & ~ptr_tag_mask
-    return tag, payload
+def unbox_ptr_guarded(word: int) -> int | None:
+    if (word >> 48) != QNAN_PTR_TAG:
+        return None
+    return word & ((1 << 48) - 1)
 
 
 def main() -> None:
-    mask = 0xFFFF000000000000
-    for trial in range(5):
-        assert vulnerable_nanbox_unbox(True) != vulnerable_nanbox_unbox(False)
-        t1, p1 = guarded_const_time_unbox(mask | (0x1000 + trial), mask)
-        t2, p2 = guarded_const_time_unbox(0x1000 + trial, mask)
-        ctrl_extracted = t1 == mask and t2 == 0 and p1 == p2
-        assert ctrl_extracted
-    print("C1059 JS/WASM NaN-Boxing Type-Confusion Timing Leak Attack & Constant-Time Tag Guard: verified PASS")
+    boxed = (QNAN_PTR_TAG << 48) | 0x12345678
+    for _ in range(5):
+        assert unbox_ptr_guarded(boxed) == 0x12345678
+
+    guarded_confused = unbox_ptr_guarded(0x3FF0_0000_0000_0000)  # float 1.0
+    assert guarded_confused is None
+    assert hashlib.sha256(boxed.to_bytes(8, "big")).digest() != b"\x00" * 32
 
 
 if __name__ == "__main__":

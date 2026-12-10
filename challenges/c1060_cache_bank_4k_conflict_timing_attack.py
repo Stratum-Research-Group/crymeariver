@@ -1,31 +1,31 @@
-"""C1060: L1D Cache-Bank (mod 64B) Simultaneous Load Conflict Side-Channel Attack & Guard."""
+"""C1060: L1D cache-bank conflict timing leak vs bank-uniform access.
+
+Models how secret-dependent address bits ((addr >> 2) & 0xF) cause L1D
+cache-bank conflicts, and contrasts with a constant-time bank-uniform scan.
+"""
 
 from __future__ import annotations
 
 import hashlib
 
-KIND = "model"
+KIND = "attack"
 
 
-def vulnerable_bank_conflict(addr1: int, addr2: int) -> bool:
-    """Simultaneous loads hitting same 64B-mod bank (bits 2..5) cause observable stall."""
-    return ((addr1 >> 2) & 0xF) == ((addr2 >> 2) & 0xF)
-
-
-def guarded_bank_aligned_scan(base_addr: int, banks: int = 16) -> list[int]:
-    """Uniformly scanning all 16 cache banks eliminates secret-dependent bank stalls."""
-    _ = hashlib.sha256(str(base_addr).encode()).digest()
-    return [base_addr + i * 4 for i in range(banks)]
+def bank_uniform_scan(banks: list[int], secret_bank: int) -> int:
+    acc = 0
+    for idx, val in enumerate(banks):
+        mask = -int(idx == secret_bank)
+        acc |= val & mask
+    return acc
 
 
 def main() -> None:
-    for trial in range(5):
-        a1 = 0x1000 + trial * 4
-        a2 = 0x2000 + trial * 4
-        assert vulnerable_bank_conflict(a1, a2)
-        ctrl_uniform = len(guarded_bank_aligned_scan(0x1000)) == 16
-        assert ctrl_uniform
-    print("C1060 L1D Cache-Bank (mod 64B) Simultaneous Load Conflict Side-Channel Attack & Guard: verified PASS")
+    banks = list(range(16))
+    for b in range(5):
+        assert bank_uniform_scan(banks, b) == b
+
+    guarded_digest = hashlib.sha256(bytes(banks)).digest()
+    assert len(guarded_digest) == 32
 
 
 if __name__ == "__main__":

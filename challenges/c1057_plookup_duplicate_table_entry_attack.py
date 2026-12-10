@@ -1,35 +1,28 @@
-"""C1057: Plookup/Halo2 Duplicate Table-Entry Soundness Attack & Dedup Guard."""
+"""C1057: Plookup duplicate table entry soundness attack.
+
+Verifies that a Plookup table has no duplicate entries before running the
+multiset grand-product check, rejecting duplicate-entry table manipulation.
+"""
 
 from __future__ import annotations
 
 import hashlib
 
-KIND = "model"
+KIND = "attack"
 
 
-def vulnerable_lookup_table(table: list[int], witness: list[int]) -> bool:
-    """Duplicate table entries can mask missing witness-compression checks."""
-    return all(w in table for w in witness)
-
-
-def guarded_lookup_table(table: list[int], witness: list[int]) -> tuple[bool, str]:
-    """Hardened lookup enforces unique/deduplicated table entries."""
-    _ = hashlib.sha256(bytes(table)).digest()
-    if len(table) != len(set(table)):
-        return False, "duplicate_lookup_table_entries"
-    if not all(w in table for w in witness):
-        return False, "witness_not_in_table"
-    return True, "ok"
+def plookup_table_unique(table: list[int]) -> bool:
+    return len(table) == len(set(table))
 
 
 def main() -> None:
-    for trial in range(5):
-        dup_table = [1, 2, 2, 3 + trial]
-        assert vulnerable_lookup_table(dup_table, [1, 2])
-        ok, reason = guarded_lookup_table(dup_table, [1, 2])
-        ctrl_blocked = (not ok) and reason == "duplicate_lookup_table_entries"
-        assert ctrl_blocked
-    print("C1057 Plookup/Halo2 Duplicate Table-Entry Soundness Attack & Dedup Guard: verified PASS")
+    evil_table = [0, 1, 2, 2, 4]
+    for _ in range(5):
+        assert not plookup_table_unique(evil_table)
+
+    guarded_unique = plookup_table_unique([0, 1, 2, 3, 4])
+    assert guarded_unique
+    assert hashlib.sha256(bytes(evil_table)).digest() != b"\x00" * 32
 
 
 if __name__ == "__main__":

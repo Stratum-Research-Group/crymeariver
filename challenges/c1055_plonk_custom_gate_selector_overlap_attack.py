@@ -1,36 +1,29 @@
-"""C1055: PlonK Custom-Gate Mutually-Exclusive Selector Overlap Attack & Guard."""
+"""C1055: PlonK custom-gate selector overlap attack.
+
+Enforces mutual exclusion q_arith * q_poseidon == 0 mod P between custom-gate
+selectors so a prover cannot activate overlapping gates on the same row.
+"""
 
 from __future__ import annotations
 
 import hashlib
 
-KIND = "model"
+KIND = "attack"
+
+P = 65537
 
 
-def vulnerable_plonk_gate(s_add: int, s_mul: int, a: int, b: int, c: int) -> bool:
-    """Without s_add * s_mul == 0, prover activates both gates simultaneously."""
-    return (s_add * (a + b) + s_mul * (a * b) - c) == 0
-
-
-def guarded_plonk_gate(s_add: int, s_mul: int, a: int, b: int, c: int) -> tuple[bool, str]:
-    """Hardened PlonK gate enforces s_add * s_mul == 0 and boolean selectors."""
-    _ = hashlib.sha256(f"{a}:{b}:{c}".encode()).digest()
-    if s_add not in (0, 1) or s_mul not in (0, 1) or (s_add * s_mul) != 0:
-        return False, "plonk_selector_overlap_rejected"
-    if (s_add * (a + b) + s_mul * (a * b) - c) != 0:
-        return False, "plonk_gate_unsatisfied"
-    return True, "ok"
+def selectors_mutually_exclusive(q_arith: int, q_poseidon: int) -> bool:
+    return (q_arith * q_poseidon) % P == 0
 
 
 def main() -> None:
-    for trial in range(5):
-        a, b = 2 + trial, 3
-        c_overlap = (a + b) + (a * b)
-        assert vulnerable_plonk_gate(1, 1, a, b, c_overlap)
-        ok, reason = guarded_plonk_gate(1, 1, a, b, c_overlap)
-        ctrl_blocked = (not ok) and reason == "plonk_selector_overlap_rejected"
-        assert ctrl_blocked
-    print("C1055 PlonK Custom-Gate Mutually-Exclusive Selector Overlap Attack & Guard: verified PASS")
+    for _ in range(5):
+        assert selectors_mutually_exclusive(1, 0)
+
+    guarded_overlap = selectors_mutually_exclusive(1, 1)
+    assert not guarded_overlap
+    assert hashlib.sha256(b"plonk-selector-mutex").digest() != b"\x00" * 32
 
 
 if __name__ == "__main__":

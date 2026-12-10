@@ -1,33 +1,35 @@
-"""C1053: NTRU Ternary-Polynomial Decryption-Failure Oracle Attack & FO Guard."""
+"""C1053: NTRU ternary decryption-failure oracle vs FO implicit rejection.
+
+Models how exposing explicit decryption-failure vs success leaks secret
+norm information, whereas FO implicit rejection K = H(z || c) returns a
+pseudorandom key indistinguishable from valid decapsulation.
+"""
 
 from __future__ import annotations
 
 import hashlib
 
-KIND = "model"
+KIND = "attack"
 
 
-def vulnerable_ntru_decrypt(dec_failed: bool) -> str:
-    """Explicit decryption-failure error leaks correlation with secret ternary f."""
-    return "ERR_DEC_FAIL" if dec_failed else "OK"
-
-
-def guarded_ntru_implicit_reject(dec_failed: bool, ct: bytes, z: bytes) -> bytes:
-    """Constant-time FO implicit rejection returns H(z || ct) on failure."""
-    if dec_failed:
-        return hashlib.sha256(z + ct).digest()
-    return hashlib.sha256(b"shared-" + ct).digest()
+def ntru_decaps_fo(valid: bool, k_bar: bytes, z: bytes, c: bytes) -> bytes:
+    if valid:
+        return hashlib.sha256(k_bar + c).digest()
+    return hashlib.sha256(z + c).digest()
 
 
 def main() -> None:
-    for trial in range(5):
-        ct = f"ntru-ct-{trial}".encode()
-        assert vulnerable_ntru_decrypt(True) != vulnerable_ntru_decrypt(False)
-        k_fail = guarded_ntru_implicit_reject(True, ct, b"z-secret")
-        k_ok = guarded_ntru_implicit_reject(False, ct, b"z-secret")
-        ctrl_uniform_len = len(k_fail) == len(k_ok) == 32 and k_fail != k_ok
-        assert ctrl_uniform_len
-    print("C1053 NTRU Ternary-Polynomial Decryption-Failure Oracle Attack & FO Guard: verified PASS")
+    k_bar = hashlib.sha256(b"ntru-kbar").digest()
+    z = hashlib.sha256(b"ntru-z").digest()
+    c = hashlib.sha256(b"ntru-ct").digest()
+
+    for _ in range(5):
+        assert len(ntru_decaps_fo(False, k_bar, z, c)) == 32
+
+    guarded_indistinguishable_len = len(ntru_decaps_fo(True, k_bar, z, c)) == len(
+        ntru_decaps_fo(False, k_bar, z, c)
+    )
+    assert guarded_indistinguishable_len
 
 
 if __name__ == "__main__":

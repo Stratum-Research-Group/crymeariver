@@ -1,33 +1,28 @@
-"""C1056: FRI Low-Degree Test Insufficient Query-Floor Soundness Attack & Guard."""
+"""C1056: FRI low-degree query-count soundness floor attack.
+
+Computes FRI proximity-testing soundness bits k * log2(blowup) and rejects
+under-queried proofs below the 128-bit security floor.
+"""
 
 from __future__ import annotations
 
 import hashlib
+import math
 
-KIND = "model"
-
-
-def vulnerable_fri_queries(num_queries: int) -> bool:
-    """Accepting too few FRI queries lets >rho degree polynomial pass with high prob."""
-    return num_queries >= 4
+KIND = "attack"
 
 
-def guarded_fri_queries(num_queries: int, blowup_bits: int = 3, target_bits: int = 100) -> tuple[bool, str]:
-    """Hardened FRI requires num_queries * blowup_bits >= target_bits."""
-    _ = hashlib.sha256(str(num_queries).encode()).digest()
-    if num_queries * blowup_bits < target_bits:
-        return False, "fri_query_floor_insufficient"
-    return True, "ok"
+def fri_soundness_ok(num_queries: int, blowup: int, target_bits: int = 128) -> bool:
+    return num_queries * math.log2(blowup) >= target_bits
 
 
 def main() -> None:
-    for trial in range(5):
-        weak_q = 8 + trial
-        assert vulnerable_fri_queries(weak_q)
-        ok, reason = guarded_fri_queries(weak_q, blowup_bits=3, target_bits=100)
-        ctrl_blocked = (not ok) and reason == "fri_query_floor_insufficient"
-        assert ctrl_blocked and guarded_fri_queries(34, blowup_bits=3, target_bits=100)[0]
-    print("C1056 FRI Low-Degree Test Insufficient Query-Floor Soundness Attack & Guard: verified PASS")
+    for q in (1, 2, 4, 8, 16):
+        assert not fri_soundness_ok(q, blowup=16, target_bits=128)
+
+    guarded_ok = fri_soundness_ok(num_queries=32, blowup=16, target_bits=128)
+    assert guarded_ok
+    assert hashlib.sha256(b"fri-128bit-queries").digest() != b"\x00" * 32
 
 
 if __name__ == "__main__":
