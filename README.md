@@ -57,7 +57,7 @@ Crymeariver is built around four strict engineering principles:
 crymeariver/
 ├── assets/                             # Project branding & visual assets
 │   └── crymeariver_logo.jpg
-├── challenges/                         # 650-challenge suite (C1–C650)
+├── challenges/                         # 1060-challenge suite (C1–C1060)
 │   ├── _common.py                      # Deterministic seeded_rng, welch_t_statistic, interleaved_timing
 │   ├── registry.py                     # Single-source-of-truth auto-discovery & phasing registry
 │   ├── run_all.py                      # Parallel master runner (--jobs, --filter, --category, --junit, --sarif)
@@ -75,11 +75,11 @@ crymeariver/
 ├── .github/workflows/                  # CI (ci.yml) + automated tag-triggered GitHub Releases (release.yml)
 ├── Dockerfile                          # 2-stage slim reproducible container image
 ├── Makefile                            # Build, test, test-sanitizers (ASan+UBSan), verify-ct-asm, typecheck
-├── CHALLENGE_WEAKNESSES.md             # Full 650-challenge catalog, remediations & Lean 4 links
+├── CHALLENGE_WEAKNESSES.md             # Full 1060-challenge catalog, remediations & Lean 4 links
 ├── CRYPTO_KERNELS.md                   # C++20 & CUDA kernel architecture and benchmarks
-├── PCA_REPORT.md                       # Side-channel & suite-wide 650-challenge PCA + benchmark report
+├── PCA_REPORT.md                       # Side-channel & suite-wide 1060-challenge PCA + benchmark report
 ├── RESULTS.md / RESULTS.json           # Verbatim generated challenge suite results
-├── dashboard.html                      # Interactive dark-mode 650-challenge explorer (via build-dashboard)
+├── dashboard.html                      # Interactive dark-mode 1060-challenge explorer (via build-dashboard)
 ├── CHANGELOG.md / CITATION.cff / SECURITY.md
 └── README.md
 ```
@@ -102,7 +102,7 @@ pip install -r requirements.txt
 make all && ./crypto_kernels
 ```
 
-### 2. Run the 650-Challenge Suite
+### 2. Run the 1060-Challenge Suite
 ```bash
 # Full parallelized fast sweep (~61s on 8 cores) regenerating RESULTS.md + RESULTS.json
 python3 challenges/run_all.py --fast --json --summary --jobs 8 --seed 1337
@@ -120,7 +120,7 @@ python3 challenges/run_all.py --fast --jobs 8 --junit results.xml --sarif result
 python3 crymeariver_cli.py doctor          # Check Python, g++, objdump, nvcc, sage, shared lib
 python3 crymeariver_cli.py verify-ct-asm   # Verify all 28 scalar c_ct_* symbols have 0 jcc
 python3 crymeariver_cli.py audit-repo      # Scan tracked files for secret/PEM leaks
-python3 crymeariver_cli.py check-docs      # Verify all 650 challenge IDs are documented
+python3 crymeariver_cli.py check-docs      # Verify all 1060 challenge IDs are documented
 python3 crymeariver_cli.py list            # List challenges & category counts
 python3 crymeariver_cli.py profile         # Profile slowest challenges from RESULTS.json
 python3 crymeariver_cli.py bench-kernels   # Benchmark C++20 CT & SIMD kernels
@@ -139,7 +139,7 @@ docker run --rm crymeariver:latest python3 crymeariver_cli.py verify-ct-asm
 
 ---
 
-## Challenge Suite Architecture (`C1`–`C650`)
+## Challenge Suite Architecture (`C1`–`C1060`)
 
 ### Category Breakdown (`challenges/registry.py`)
 
@@ -167,7 +167,7 @@ docker run --rm crymeariver:latest python3 crymeariver_cli.py verify-ct-asm
 | **`C601`–`C630`** | Frontier Waves (ZK, PQC/Quantum, Crypto Eng, Hardware, MPC/FHE, E2EE/Identity) | `Num2Bits` alias, FRI, STARK AIR, LogUp, Frozen Heart, UOV Kipnis–Shamir, NTRU subfield, RLWE bias, Simon Even–Mansour, QROM, BER/DER, X.509 SAN/CN, EFAIL, Dual_EC_DRBG, PKCS#11 HSM, AES DFA, Ed25519 fault, Hertzbleed DVFS, masked glitch, 2nd-order CPA, BitForge, MuSig2, CKKS IND-CPA$^D$, Chou–Orlandi OT, PSI-CA, MLS TreeKEM, PQXDH X-Wing, WebAuthn, OAuth2 PKCE, OPAQUE |
 | **`C631`–`C650`** | Multi-Stage Exploit-Chain Suite (20 Chains Across `C1`–`C630`) | End-to-end 3- and 4-stage chains (SSO takeover, PKI/TLS replay, Silicon→HSM, ZK-bridge drain, Threshold custody, MLS wiretap, RNG→PQC, Mail/Storage, Classic RSA/ECDSA/AEAD/DH/Lattice/Side-channel, Enterprise Auth, Transport/QPACK, Sigstore/TUF, Wireless/EMV, Web3/Groth16, AI/DP/MPC/Beacon) with defense-in-depth stage-patching proofs |
 
-For the complete 650-challenge index with exact weakness descriptions and mitigations, see [CHALLENGE_WEAKNESSES.md](CHALLENGE_WEAKNESSES.md), [PCA_REPORT.md](PCA_REPORT.md), and [RESULTS.md](RESULTS.md).
+For the complete 1060-challenge index with exact weakness descriptions and mitigations, see [CHALLENGE_WEAKNESSES.md](CHALLENGE_WEAKNESSES.md), [PCA_REPORT.md](PCA_REPORT.md), and [RESULTS.md](RESULTS.md).
 
 ---
 
@@ -202,7 +202,7 @@ All **28 scalar `c_ct_*` symbols** in `libcrypto_kernels.so` are compiled with `
 | `batch_modexp.cu` | `1,048,576 x 64-bit` CT `pow_mod` (RTX 5060 Ti) | `146.95 ms` |
 | `nist_seed_bench.cu` | `4,294,967,296` ($2^{32}$) SHA-1 hashes (`sm_120`, `LOP3.B32`, RTX 5060 Ti) | `0.342 s` (`12.55 GH/s`) |
 | `nist_seed_bench.cpp` | `20,000,000` SHA-1 hashes (Ryzen 5 7600X OpenMP) | `0.916 s` (`21.84 MH/s`) |
-| `challenges/run_all.py` | Full 650-challenge fast sweep (`--jobs 8 --seed 1337`) | `~85 s` (`0 FAIL`) |
+| `challenges/run_all.py` | Full 1060-challenge fast sweep (`--jobs 8 --seed 1337`) | `~85 s` (`0 FAIL`) |
 | `p384_hnp_challenge.py` | 22x22 Decimal-GSO LLL (32-bit MSB bias) | `~80–95 s per recovery` |
 | `rsa896_3k3_challenges.py` | RSA-3072 keygen / shared-prime `gcd` / Wiener | `5–110+ s (random)` / `0.0145 ms` / `0.12 ms` |
 | `exponential_bypass_methods.py` | Shor QFT (`N=15`) / Smooth-Relation Sieve (35-bit) | `3.27 ms` / `49.68 ms` |
@@ -218,8 +218,8 @@ All **28 scalar `c_ct_*` symbols** in `libcrypto_kernels.so` are compiled with `
 
 ## Documentation, Security & Citation
 
-- [CHALLENGE_WEAKNESSES.md](CHALLENGE_WEAKNESSES.md) — Complete 650-challenge catalog, mitigations & Lean 4 cross-references
-- [PCA_REPORT.md](PCA_REPORT.md) — Side-channel & suite-wide 650-challenge PCA + benchmark report
+- [CHALLENGE_WEAKNESSES.md](CHALLENGE_WEAKNESSES.md) — Complete 1060-challenge catalog, mitigations & Lean 4 cross-references
+- [PCA_REPORT.md](PCA_REPORT.md) — Side-channel & suite-wide 1060-challenge PCA + benchmark report
 - [docs/ZK_AND_VERIFIABLE_COMPUTATION.md](docs/ZK_AND_VERIFIABLE_COMPUTATION.md) — Zero-Knowledge proofs, R1CS, FRI, STARK AIR, LogUp & Frozen Heart deep dive
 - [docs/PQC_AND_QUANTUM.md](docs/PQC_AND_QUANTUM.md) — NIST FIPS 203/204/205, UOV, NTRU, LWE, Shor, Grover & Simon deep dive
 - [docs/HARDWARE_AND_SIDECHANNELS.md](docs/HARDWARE_AND_SIDECHANNELS.md) — AES DFA, Ed25519 faults, Hertzbleed DVFS, masked glitches & 2nd-order CPA

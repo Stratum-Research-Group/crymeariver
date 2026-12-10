@@ -18,7 +18,7 @@ import kernels_ctypes as kc
 
 def test_registry_discovers_all_challenges():
     entries = discover_challenges(ROOT / "challenges")
-    assert len(entries) >= 246
+    assert len(entries) >= 1060
     ids = [e.id for e in entries]
     assert len(ids) == len(set(ids)), "Duplicate challenge IDs detected"
     assert any(e.timing_sensitive for e in entries)

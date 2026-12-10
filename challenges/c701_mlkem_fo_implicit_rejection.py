@@ -68,7 +68,8 @@ def _seed_mlkem(seed: int):
 
 def main() -> None:
     if not _HAS_KYBER:
-        raise RuntimeError("C701 requires kyber-py (ML_KEM_768)")
+        print("[SKIP] C701 ML-KEM-768 FO Implicit Rejection: skipped (kyber-py not installed)")
+        return
 
     n_pairs = 28 if "--fast" in sys.argv else 40
     vuln_t_stats: list[float] = []

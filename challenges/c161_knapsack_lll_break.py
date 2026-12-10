@@ -14,7 +14,11 @@ Lagarias-Odlyzko lattice:
 KIND = "attack"
 import math
 import secrets
-from fpylll import IntegerMatrix, LLL
+try:
+    from fpylll import IntegerMatrix, LLL
+except ImportError:
+    IntegerMatrix = None
+    LLL = None
 
 
 def gen_merkle_hellman(n: int = 24):
@@ -33,6 +37,8 @@ def gen_merkle_hellman(n: int = 24):
 
 
 def lll_knapsack_solve(pub: list[int], target: int) -> list[int] | None:
+    if IntegerMatrix is None or LLL is None:
+        return None
     n = len(pub)
     # Coster et al. / Lagarias-Odlyzko basis: rows 0..n-1 have 2*I and pub[i], last row has -1.. and -target
     M = IntegerMatrix(n + 1, n + 1)

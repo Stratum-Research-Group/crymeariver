@@ -4,7 +4,7 @@
 \usepackage{booktabs}
 \usepackage{hyperref}
 
-\title{\textbf{Crymeariver: A 750-Challenge Reproducible Cryptographic Attack, Constant-Time Assembly, and Formal Verification Workbench}}
+\title{\textbf{Crymeariver: A 1060-Challenge Reproducible Cryptographic Attack, Constant-Time Assembly, and Formal Verification Workbench}}
 \author{Nicholas Charles Mynhardt \\ \textit{Stratum Research Group} \\ \texttt{https://github.com/Stratum-Research-Group/crymeariver}}
 \date{December 2026 (Release v12.0.0)}
 
@@ -12,14 +12,14 @@
 \maketitle
 
 \begin{abstract}
-Cryptographic security failures rarely stem from breaks of idealized primitives; they arise from implementation defects, side-channel leakage, protocol composition errors, and parameter misuse. We present \textbf{Crymeariver} (\texttt{v13.0.0}), an open-source, deterministic cryptographic research and hardening workbench comprising \textbf{750 reproducible challenges} (\texttt{C1}--\texttt{C750}) across \textbf{11 cryptographic categories}, \textbf{20 multi-stage defense-in-depth exploit chains}, \textbf{28 branchless C++20 constant-time kernels} automatically verified at machine-code level (\texttt{0 jcc} via \texttt{objdump}) plus PQC Barrett/Montgomery CT kernels, \textbf{CUDA \texttt{sm\_120}} acceleration kernels, \textbf{5 standalone pure Lean 4 formal specs}, and \textbf{suite-wide Principal Component Analysis (PCA) telemetry}. Every attack is paired with an asserted negative control or verified mitigation, and the entire workbench is continuously validated via GitHub Actions, Docker, ASan/UBSan, and a live interactive dashboard.
+Cryptographic security failures rarely stem from breaks of idealized primitives; they arise from implementation defects, side-channel leakage, protocol composition errors, and parameter misuse. We present \textbf{Crymeariver} (\texttt{v13.0.0}), an open-source, deterministic cryptographic research and hardening workbench comprising \textbf{1060 reproducible challenges} (\texttt{C1}--\texttt{C1060}) across \textbf{11 cryptographic categories}, \textbf{20 multi-stage defense-in-depth exploit chains}, \textbf{28 branchless C++20 constant-time kernels} automatically verified at machine-code level (\texttt{0 jcc} via \texttt{objdump}) plus PQC Barrett/Montgomery CT kernels, \textbf{CUDA \texttt{sm\_120}} acceleration kernels, \textbf{5 standalone pure Lean 4 formal specs}, and \textbf{suite-wide Principal Component Analysis (PCA) telemetry}. Every attack is paired with an asserted negative control or verified mitigation, and the entire workbench is continuously validated via GitHub Actions, Docker, ASan/UBSan, and a live interactive dashboard.
 \end{abstract}
 
 \section{Introduction}
 Reproducible cryptographic engineering benchmarks are typically fragmented across ad-hoc scripts, unmaintained CTF repositories, or isolated test-vector suites. \textbf{Crymeariver} unifies classical cryptanalysis~\cite{wiener1990cryptanalysis,bleichenbacher1998chosen}, lattice reduction, post-quantum standards (NIST FIPS 203/204/205~\cite{nist2024fips203}, SIDH~\cite{castryck2023sidh}), zero-knowledge proof systems, approximate FHE~\cite{li2021ckks}, hardware/silicon side channels~\cite{kocher1996timing,reparaz2017dudect}, multi-party computation, real-world protocol parsing, and constant-time assembly verification inside a single auto-discovered, deterministic test harness.
 
 \section{Architecture \& 11-Category Taxonomy}
-All 750 challenges (\texttt{747} Python + \texttt{3} SageMath) are auto-discovered by \texttt{challenges/registry.py} and partitioned into 11 first-class categories: \texttt{symmetric\_hash}, \texttt{rsa\_factoring}, \texttt{ecc\_dlog}, \texttt{protocols\_mpc}, \texttt{pqc\_lattice}, \texttt{ct\_sidechannel}, \texttt{zk\_verifiable}, \texttt{exploit\_chains}, \texttt{hardware\_faults}, \texttt{web3\_supply\_ai}, and \texttt{general}.
+All 1060 challenges (\texttt{1057} Python + \texttt{3} SageMath) are auto-discovered by \texttt{challenges/registry.py} and partitioned into 11 first-class categories: \texttt{symmetric\_hash}, \texttt{rsa\_factoring}, \texttt{ecc\_dlog}, \texttt{protocols\_mpc}, \texttt{pqc\_lattice}, \texttt{ct\_sidechannel}, \texttt{zk\_verifiable}, \texttt{exploit\_chains}, \texttt{hardware\_faults}, \texttt{web3\_supply\_ai}, and \texttt{general}.
 
 To prevent CPU contention from biasing timing measurements, \texttt{challenges/run\_all.py} executes in three deterministic phases: (1) a parallel worker pool (\texttt{--jobs N}), (2) a serial microsecond-timing phase (\texttt{C27}, \texttt{C43}, \texttt{C59}, \texttt{C61}, \texttt{C76}), and (3) 10 serial milestone meta-gates (\texttt{C100}--\texttt{C700}) enforcing file counts, docstrings, registry coverage, version synchronization, and zero failures.
 
