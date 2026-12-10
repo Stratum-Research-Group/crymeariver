@@ -400,7 +400,13 @@ def _audit_depth() -> int:
                 if isinstance(n, ast.Attribute)
             ]
             has_ctrl = any(any(tok in ident for tok in _AUDIT_CTRL_TOKENS) for ident in assert_idents)
-            if not (has_crypto and max_loop >= 5 and has_ctrl):
+            has_self_tautology = any(
+                isinstance(a_node.test, ast.Compare)
+                and len(a_node.test.comparators) == 1
+                and ast.dump(a_node.test.left) == ast.dump(a_node.test.comparators[0])
+                for a_node in non_const_asserts
+            )
+            if not (has_crypto and max_loop >= 5 and has_ctrl) or has_self_tautology:
                 invalid_attack.append(
                     f"{p.name}(crypto={has_crypto},loop={max_loop},ctrl_assert={has_ctrl})"
                 )

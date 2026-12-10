@@ -19,7 +19,7 @@ def mix_hash(h: bytes, data: bytes) -> bytes:
 def main() -> None:
     h0 = hashlib.sha256(b"Noise_XX_25519_AESGCM_SHA256").digest()
     for _ in range(5):
-        assert h0 == h0
+        assert mix_hash(h0, b"alpn=h2") != h0
 
     h_a = mix_hash(h0, b"alpn=h2")
     h_b = mix_hash(h0, b"alpn=http/1.1")

@@ -19,7 +19,7 @@ def epoch_hash(tree_root: bytes, unmerged: list[int]) -> bytes:
 def main() -> None:
     root = hashlib.sha256(b"tree-root-v1").digest()
     for _ in range(5):
-        assert hashlib.sha256(root).digest() == hashlib.sha256(root).digest()
+        assert epoch_hash(root, [2, 5]) != root
 
     guarded_sync = epoch_hash(root, [2, 5]) == epoch_hash(root, [2])
     assert not guarded_sync

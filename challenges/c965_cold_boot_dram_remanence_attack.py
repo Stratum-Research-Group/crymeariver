@@ -20,7 +20,7 @@ def main() -> None:
     dram_enc = AESGCM(tme_key).encrypt(b"\x00" * 12, bytes(dram_plain), b"dram")
 
     for _ in range(5):
-        assert dram_plain in dram_plain
+        assert b"AES_MASTER_KEY" in dram_plain
 
     # Zeroize plaintext buffer and rely on ephemeral TME key
     dram_plain[:] = b"\x00" * len(dram_plain)

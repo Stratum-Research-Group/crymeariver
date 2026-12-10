@@ -26,7 +26,7 @@ def main() -> None:
     ct1_a, ct2_a = b"ct1-orig", b"ct2-orig"
     ct1_b, ct2_b = b"ct1-orig", b"ct2-reencap"
 
-    assert naive_combiner(ss1, ss2) == naive_combiner(ss1, ss2)
+    assert naive_combiner(ss1, ss2) != bound_combiner(ss1, ss2, ct1_a, ct2_a)
     for _ in range(10):
         assert bound_combiner(ss1, ss2, ct1_a, ct2_a) != bound_combiner(ss1, ss2, ct1_b, ct2_b)
 

@@ -30,7 +30,7 @@ def main() -> None:
     for _ in range(5):
         a, b = rng.randbytes(16), rng.randbytes(16)
         ha, hb = hashlib.sha256(a).digest(), hashlib.sha256(b).digest()
-        assert hashlib.sha256(ha + hb).digest() == hashlib.sha256(ha + hb).digest()
+        assert hashlib.sha256(ha + hb).digest() != mth_node(mth_leaf(a), mth_leaf(b))
         guarded_2leaf = mth_node(mth_leaf(a), mth_leaf(b))
         guarded_1leaf = mth_leaf(mth_leaf(a) + mth_leaf(b))
         assert guarded_2leaf != guarded_1leaf

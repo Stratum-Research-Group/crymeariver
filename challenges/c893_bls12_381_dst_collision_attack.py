@@ -23,7 +23,7 @@ def h2c_with_dst(dst: bytes, msg: bytes) -> bytes:
 def main() -> None:
     msg = b"validator-exit-42"
     for _ in range(5):
-        assert h2c_unguarded(msg) == h2c_unguarded(msg)
+        assert h2c_unguarded(msg) != h2c_with_dst(b"BLS_SIG_PROTO_A", msg)
 
     guarded_distinct = h2c_with_dst(b"BLS_SIG_PROTO_A", msg) != h2c_with_dst(b"BLS_SIG_PROTO_B", msg)
     assert guarded_distinct
