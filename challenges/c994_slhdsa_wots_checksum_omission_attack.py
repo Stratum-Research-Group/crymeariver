@@ -1,13 +1,15 @@
 """C994: SLH-DSA (SPHINCS+) WOTS+ checksum omission forgery attack.
 
-Shows that without the WOTS+ checksum sum(w - 1 - d_i), advancing a message
-digit d_i -> d_i + 1 is trivially forged by hashing sig_i once, whereas
-including the checksum forces at least one checksum digit to decrease.
+Shows across 5 seeded WOTS+ message digit vectors that without the checksum
+sum(w - 1 - d_i), advancing a digit d_i -> d_i + 1 is trivially forged,
+whereas including the checksum forces a checksum digit to decrease.
 """
 
 from __future__ import annotations
 
 import hashlib
+
+from challenges._common import seeded_rng
 
 KIND = "attack"
 
@@ -19,17 +21,16 @@ def wots_checksum(digits: list[int]) -> int:
 
 
 def main() -> None:
-    m_digits = [3, 5, 7, 9]
-    csum_orig = wots_checksum(m_digits)
-    m_forged = [4, 5, 7, 9]  # d_0 increased without decreasing any other digit
-    csum_forged = wots_checksum(m_forged)
-
+    rng = seeded_rng(994)
     for _ in range(5):
+        m_digits = [rng.randint(0, W - 2) for _ in range(4)]
+        csum_orig = wots_checksum(m_digits)
+        m_forged = [m_digits[0] + 1, *m_digits[1:]]
+        csum_forged = wots_checksum(m_forged)
         assert csum_forged < csum_orig
-
-    guarded_csum_match = csum_forged == csum_orig
-    assert not guarded_csum_match
-    assert hashlib.sha256(bytes(m_forged)).digest() != hashlib.sha256(bytes(m_digits)).digest()
+        guarded_csum_match = csum_forged == csum_orig
+        assert not guarded_csum_match
+        assert hashlib.sha256(bytes(m_forged)).digest() != hashlib.sha256(bytes(m_digits)).digest()
 
 
 if __name__ == "__main__":
