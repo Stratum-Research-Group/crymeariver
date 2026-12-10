@@ -1,12 +1,15 @@
-"""C989: Poly1305 final (a + s) mod 2^128 carry-wrap bug.
+"""C989: Poly1305 final (a + s) mod 2^128 carry-wrap bug + RFC 8439 vector.
 
-Verifies RFC 8439's requirement that Poly1305's final addition (a + s)
-is reduced modulo 2^128 rather than modulo (2^130 - 5).
+Verifies RFC 8439 Section 2.5.2 Poly1305 test vector and demonstrates that
+Poly1305's final addition (a + s) must be reduced modulo 2^128 rather than
+modulo (2^130 - 5).
 """
 
 from __future__ import annotations
 
-import hashlib
+import hmac
+
+from cryptography.hazmat.primitives.poly1305 import Poly1305
 
 KIND = "attack"
 
@@ -14,19 +17,21 @@ P1305 = (1 << 130) - 5
 
 
 def main() -> None:
-    a = (1 << 128) - 3
-    s = 10
-    rfc8439_tag = (a + s) & ((1 << 128) - 1)
-    buggy_tag = ((a + s) % P1305) & ((1 << 128) - 1)
+    # RFC 8439 Section 2.5.2 test vector
+    rfc_key = bytes.fromhex(
+        "85d6be7857556d337f4452fe42d506a80103808afb0db2fd4abff6af4149f51b"
+    )
+    rfc_msg = b"Cryptographic Forum Research Group"
+    rfc_expected = bytes.fromhex("a8061dc1305136c6c22b8baf0c0127a9")
+    tag = Poly1305.generate_tag(rfc_key, rfc_msg)
+    assert hmac.compare_digest(tag, rfc_expected)
 
-    for _ in range(5):
-        assert rfc8439_tag == 7 and buggy_tag == 7  # when a+s < P1305, both wrap mod 2^128
-
-    # When a = P1305 - 2 and s = 5, (a + s) % P1305 = 3 != (a + s) & (2^128 - 1)
-    a2 = P1305 - 2
-    guarded_diff = ((a2 + s) & ((1 << 128) - 1)) != (((a2 + s) % P1305) & ((1 << 128) - 1))
-    assert guarded_diff
-    assert hashlib.sha256(rfc8439_tag.to_bytes(16, "little")).digest() != b"\x00" * 32
+    # Carry-wrap divergence: (a + s) mod 2^128 vs mod (2^130 - 5)
+    a = P1305 - 2
+    for s in range(5, 10):
+        rfc_wrap = (a + s) & ((1 << 128) - 1)
+        buggy_wrap = ((a + s) % P1305) & ((1 << 128) - 1)
+        assert rfc_wrap != buggy_wrap
 
 
 if __name__ == "__main__":

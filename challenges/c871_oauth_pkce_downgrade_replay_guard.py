@@ -44,8 +44,10 @@ class PkceAuthServer:
 
 def main() -> None:
     srv = PkceAuthServer()
+    # RFC 7636 Appendix B.1 test vector
     verifier = "dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk"
     challenge = pkce_s256_challenge(verifier)
+    assert challenge == "E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM"
 
     assert not srv.issue("code-plain", verifier, "plain")
     assert srv.issue("code-1", challenge, "S256")
