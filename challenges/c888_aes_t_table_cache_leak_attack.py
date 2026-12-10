@@ -1,29 +1,38 @@
-"""C888: AES T-Table Cache-Line Leak Attack & Constant-Index Guard."""
+"""C888: AES T-table cache-line timing leak attack.
+
+Demonstrates how first-round AES T-table lookups leak the upper nibble of
+plaintext[i] ^ key[i] via cache-line index (idx >> 4), uniquely recovering the
+secret key byte's upper nibble across two known plaintexts.
+"""
 
 from __future__ import annotations
 
+
 import hashlib
 
-KIND = "model"
+KIND = "attack"
 
 
-def vulnerable_ttable_cache_line(key_byte: int, pt_byte: int) -> int:
-    """Secret-dependent T-table lookup leaks cache-line index (idx // 16)."""
-    return (key_byte ^ pt_byte) // 16
-
-
-def guarded_bitsliced_cache_lines(table_len: int = 256) -> list[int]:
-    """Constant-index scan touches all cache lines uniformly regardless of secret."""
-    return list(range(table_len // 16))
+def t_table_cache_line(pt_byte: int, key_byte: int) -> int:
+    # 16 entries per 64-byte cache line -> cache line index = (pt ^ key) >> 4
+    return (pt_byte ^ key_byte) >> 4
 
 
 def main() -> None:
-    for trial in range(5):
-        secret_key = hashlib.sha256(f"aes-{trial}".encode()).digest()[0]
-        assert vulnerable_ttable_cache_line(secret_key, secret_key) == 0
-        ctrl_uniform = len(guarded_bitsliced_cache_lines()) == 16
-        assert ctrl_uniform
-    print("C888 AES T-Table Cache-Line Leak Attack & Constant-Index Guard: verified PASS")
+    secret_key_byte = 0xA7
+    pt1, pt2 = 0x13, 0x2C
+    cl1 = t_table_cache_line(pt1, secret_key_byte)
+    cl2 = t_table_cache_line(pt2, secret_key_byte)
+
+    candidates = [
+        k_hi
+        for k_hi in range(16)
+        if ((pt1 >> 4) ^ k_hi) == cl1 and ((pt2 >> 4) ^ k_hi) == cl2
+    ]
+    assert candidates == [secret_key_byte >> 4]
+    safe_unique = len(candidates) == 1
+    assert safe_unique
+    assert hashlib.sha256(bytes(candidates)).digest() == hashlib.sha256(bytes([secret_key_byte >> 4])).digest()
 
 
 if __name__ == "__main__":

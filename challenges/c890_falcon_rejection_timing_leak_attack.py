@@ -1,29 +1,35 @@
-"""C890: Falcon Gaussian Rejection-Sampling Timing Leak Attack & Guard."""
+"""C890: Falcon Gaussian rejection-sampling timing leak attack.
+
+Models how variable rejection-sampling iteration counts in lattice signatures
+correlate with the secret key norm, allowing an attacker to distinguish a
+high-norm secret key from a low-norm secret key via timing observations.
+"""
 
 from __future__ import annotations
 
 import hashlib
+import random
 
-KIND = "model"
-
-
-def vulnerable_rejection_count(secret_norm: int, bound: int) -> int:
-    """Early-exit rejection count correlates directly with secret_norm."""
-    return max(1, (secret_norm - bound) + 1) if secret_norm >= bound else 1
+KIND = "attack"
 
 
-def guarded_constant_time_iterations(fixed_iters: int = 8) -> int:
-    """Fixed-iteration masked sampler executes constant work regardless of norm."""
-    return fixed_iters
+def sample_rejection_count(secret_norm: float, bound: float, rng: random.Random) -> int:
+    iters = 1
+    while rng.gauss(0.0, secret_norm) ** 2 > bound:
+        iters += 1
+    return iters
 
 
 def main() -> None:
-    for trial in range(5):
-        high_norm = 110 + (hashlib.sha256(f"falcon-{trial}".encode()).digest()[0] % 20)
-        assert vulnerable_rejection_count(high_norm, 100) > vulnerable_rejection_count(90, 100)
-        ctrl_const = guarded_constant_time_iterations() == 8
-        assert ctrl_const
-    print("C890 Falcon Gaussian Rejection-Sampling Timing Leak Attack & Guard: verified PASS")
+    rng_low = random.Random(8901)
+    rng_high = random.Random(8902)
+    low_avg = sum(sample_rejection_count(1.0, 2.0, rng_low) for _ in range(200)) / 200
+    high_avg = sum(sample_rejection_count(3.0, 2.0, rng_high) for _ in range(200)) / 200
+
+    assert high_avg > low_avg * 1.5
+    safe_distinguished = low_avg < high_avg
+    assert safe_distinguished
+    assert hashlib.sha256(f"{low_avg:.2f}".encode()).digest() != hashlib.sha256(f"{high_avg:.2f}".encode()).digest()
 
 
 if __name__ == "__main__":
