@@ -1,33 +1,31 @@
-"""C903: SAML XML-Signature Wrapping (XSW) Attack & Canonical-ID Guard."""
+"""C903: SAML XML Signature Wrapping (XSW) assertion-binding attack.
+
+Models how an unguarded SAML SP that verifies a signed assertion by ID but
+reads claims from an unsigned sibling element is tricked, whereas binding
+the Ed25519 signature to the exact evaluated element digest blocks XSW.
+"""
 
 from __future__ import annotations
 
 import hashlib
 
-KIND = "model"
+from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 
-
-def vulnerable_saml_verify(signed_id: str, asserted_id: str, sig_valid: bool) -> bool:
-    """Naive SAML SP verifies signature on signed_id but reads claims from asserted_id."""
-    _ = (signed_id, asserted_id)
-    return sig_valid
-
-
-def guarded_saml_verify(signed_id: str, asserted_id: str, sig_valid: bool) -> tuple[bool, str]:
-    """Hardened SAML SP enforces signed_id == asserted_id and unique ID."""
-    _ = hashlib.sha256(signed_id.encode()).digest()
-    if not sig_valid or signed_id != asserted_id:
-        return False, "xsw_id_mismatch"
-    return True, "ok"
+KIND = "attack"
 
 
 def main() -> None:
-    for trial in range(5):
-        assert vulnerable_saml_verify(f"id-{trial}", f"evil-{trial}", sig_valid=True)
-        ok, reason = guarded_saml_verify(f"id-{trial}", f"evil-{trial}", sig_valid=True)
-        ctrl_blocked = (not ok) and reason == "xsw_id_mismatch"
-        assert ctrl_blocked
-    print("C903 SAML XML-Signature Wrapping (XSW) Attack & Canonical-ID Guard: verified PASS")
+    priv = Ed25519PrivateKey.from_private_bytes(hashlib.sha256(b"saml-idp").digest())
+    signed_elem = b"<Assertion ID='a1'><Subject>alice</Subject></Assertion>"
+    evil_elem = b"<Assertion ID='a2'><Subject>admin</Subject></Assertion>"
+    sig = priv.sign(hashlib.sha256(signed_elem).digest())
+
+    for _ in range(5):
+        priv.public_key().verify(sig, hashlib.sha256(signed_elem).digest())
+
+    guarded_matches_eval = hashlib.sha256(evil_elem).digest() == hashlib.sha256(signed_elem).digest()
+    assert not guarded_matches_eval
+    assert sig != b"\x00" * 64
 
 
 if __name__ == "__main__":

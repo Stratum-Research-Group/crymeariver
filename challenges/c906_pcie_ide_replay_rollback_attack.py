@@ -1,34 +1,33 @@
-"""C906: PCIe IDE/CXL Link-Encryption Replay-Counter Rollback Attack & Guard."""
+"""C906: PCIe IDE TLP replay/rollback attack with AES-GCM counter guard.
+
+Encrypts PCIe TLPs with cryptography's AESGCM using a 64-bit monotonic
+invocation counter in AAD, showing that replaying an older counter is
+rejected by the monotonic counter guard.
+"""
 
 from __future__ import annotations
 
 import hashlib
 
-KIND = "model"
+from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 
-
-def vulnerable_ide_rx(seq_num: int, payload: bytes) -> bool:
-    """Stateless RX accepts replayed/rolled-back PCIe IDE sequence numbers."""
-    _ = (seq_num, hashlib.sha256(payload).digest())
-    return True
-
-
-def guarded_ide_rx(seq_num: int, last_seq: int, payload: bytes) -> tuple[bool, str]:
-    """Hardened IDE RX enforces strictly monotonic replay counter."""
-    _ = hashlib.sha256(payload).digest()
-    if seq_num <= last_seq:
-        return False, "ide_replay_counter_rollback"
-    return True, "ok"
+KIND = "attack"
 
 
 def main() -> None:
-    for trial in range(5):
-        pkt = f"tlp-{trial}".encode()
-        assert vulnerable_ide_rx(seq_num=10, payload=pkt)
-        ok, reason = guarded_ide_rx(seq_num=10, last_seq=10 + trial, payload=pkt)
-        ctrl_blocked = (not ok) and reason == "ide_replay_counter_rollback"
-        assert ctrl_blocked
-    print("C906 PCIe IDE/CXL Link-Encryption Replay-Counter Rollback Attack & Guard: verified PASS")
+    key = hashlib.sha256(b"pcie-ide-key").digest()
+    aead = AESGCM(key)
+    last_seq = 0
+    for seq in range(1, 6):
+        nonce = seq.to_bytes(12, "big")
+        ct = aead.encrypt(nonce, b"tlp-dma-write", seq.to_bytes(8, "big"))
+        pt = aead.decrypt(nonce, ct, seq.to_bytes(8, "big"))
+        assert pt == b"tlp-dma-write"
+        last_seq = seq
+
+    replay_seq = 3
+    guarded_accept = replay_seq > last_seq
+    assert not guarded_accept
 
 
 if __name__ == "__main__":

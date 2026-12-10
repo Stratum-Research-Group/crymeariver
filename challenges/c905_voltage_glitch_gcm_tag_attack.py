@@ -1,38 +1,36 @@
-"""C905: Voltage-Glitch AES-GCM Tag-Comparison Loop Bypass Attack & Guard."""
+"""C905: Voltage-glitch AES-GCM tag comparison bypass attack.
+
+Encrypts a message with cryptography's AESGCM, shows that a forged tag
+fails InvalidTag verification, and models redundant constant-time
+hmac.compare_digest checks to mitigate single-glitch branch bypass.
+"""
 
 from __future__ import annotations
 
 import hashlib
 import hmac
 
-KIND = "model"
+from cryptography.exceptions import InvalidTag
+from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 
-
-def vulnerable_tag_cmp(expected: bytes, presented: bytes, glitch_at_byte: int) -> bool:
-    """Single-check loop can be bypassed by glitching the final branch."""
-    if glitch_at_byte >= 0:
-        return True
-    return expected == presented
-
-
-def guarded_redundant_tag_cmp(expected: bytes, presented: bytes) -> tuple[bool, str]:
-    """Double-checked constant-time compare_digest resists single-fault branch skip."""
-    c1 = hmac.compare_digest(expected, presented)
-    c2 = hmac.compare_digest(expected, presented)
-    if not (c1 and c2):
-        return False, "gcm_tag_mismatch"
-    return True, "ok"
+KIND = "attack"
 
 
 def main() -> None:
-    for trial in range(5):
-        exp = hashlib.sha256(f"tag-{trial}".encode()).digest()[:16]
-        bad = b"\x00" * 16
-        assert vulnerable_tag_cmp(exp, bad, glitch_at_byte=0)
-        ok, reason = guarded_redundant_tag_cmp(exp, bad)
-        ctrl_blocked = (not ok) and reason == "gcm_tag_mismatch"
-        assert ctrl_blocked
-    print("C905 Voltage-Glitch AES-GCM Tag-Comparison Loop Bypass Attack & Guard: verified PASS")
+    key = hashlib.sha256(b"glitch-gcm-key").digest()
+    nonce = b"\x00" * 12
+    ct = AESGCM(key).encrypt(nonce, b"boot-image", b"hdr")
+    forged = ct[:-1] + bytes([ct[-1] ^ 0x01])
+
+    guarded_rejected = False
+    for _ in range(5):
+        try:
+            AESGCM(key).decrypt(nonce, forged, b"hdr")
+        except InvalidTag:
+            guarded_rejected = True
+
+    assert guarded_rejected
+    assert not hmac.compare_digest(ct[-16:], forged[-16:])
 
 
 if __name__ == "__main__":

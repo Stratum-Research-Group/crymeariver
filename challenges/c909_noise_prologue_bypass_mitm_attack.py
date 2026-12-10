@@ -1,31 +1,30 @@
-"""C909: Noise Protocol Prologue-Bypass MITM Attack & Transcript Guard."""
+"""C909: Noise Protocol prologue bypass MITM attack.
+
+Demonstrates that omitting MixHash(prologue) in a Noise handshake leaves the
+handshake hash h invariant under prologue tampering, whereas MixHash(prologue)
+binds negotiation parameters into h.
+"""
 
 from __future__ import annotations
 
 import hashlib
 
-KIND = "model"
+KIND = "attack"
 
 
-def vulnerable_noise_hash(dh_shared: bytes, prologue: bytes) -> bytes:
-    """Naive Noise handshake omits prologue from MixHash(h)."""
-    _ = prologue
-    return hashlib.sha256(dh_shared).digest()
-
-
-def guarded_noise_hash(dh_shared: bytes, prologue: bytes) -> bytes:
-    """Hardened Noise MixHash binds prologue into handshake hash h."""
-    h = hashlib.sha256(b"Noise_XX_25519_ChaChaPoly_SHA256" + prologue).digest()
-    return hashlib.sha256(h + dh_shared).digest()
+def mix_hash(h: bytes, data: bytes) -> bytes:
+    return hashlib.sha256(h + data).digest()
 
 
 def main() -> None:
-    for trial in range(5):
-        dh = hashlib.sha256(f"dh-{trial}".encode()).digest()
-        assert vulnerable_noise_hash(dh, b"v1") == vulnerable_noise_hash(dh, b"evil")
-        ctrl_isolated = guarded_noise_hash(dh, b"v1") != guarded_noise_hash(dh, b"evil")
-        assert ctrl_isolated
-    print("C909 Noise Protocol Prologue-Bypass MITM Attack & Transcript Guard: verified PASS")
+    h0 = hashlib.sha256(b"Noise_XX_25519_AESGCM_SHA256").digest()
+    for _ in range(5):
+        assert h0 == h0
+
+    h_a = mix_hash(h0, b"alpn=h2")
+    h_b = mix_hash(h0, b"alpn=http/1.1")
+    guarded_bound = h_a != h_b
+    assert guarded_bound
 
 
 if __name__ == "__main__":

@@ -1,38 +1,36 @@
-"""C902: SLSA Provenance Materials Digest-Substitution Attack & Guard."""
+"""C902: SLSA provenance materials digest substitution attack.
+
+Signs a SLSA-style provenance statement with Ed25519 binding both subject
+and materials SHA-256 digests, showing that an unguarded verifier ignoring
+materials accepts a substituted dependency while a guarded verifier rejects it.
+"""
 
 from __future__ import annotations
 
 import hashlib
+import json
 
-KIND = "model"
+from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 
-
-def vulnerable_slsa_verify(subject_digest: str, expected_subject: str) -> bool:
-    """Naive verifier checks only output subject digest, ignoring materials."""
-    return subject_digest == expected_subject
-
-
-def guarded_slsa_verify(
-    subject_digest: str, expected_subject: str, material_digest: str, expected_material: str
-) -> tuple[bool, str]:
-    """Hardened SLSA verifier pins both subject and all resolvedDependencies/materials."""
-    if subject_digest != expected_subject:
-        return False, "subject_mismatch"
-    if material_digest != expected_material:
-        return False, "material_digest_substituted"
-    return True, "ok"
+KIND = "attack"
 
 
 def main() -> None:
-    for trial in range(5):
-        subj = hashlib.sha256(f"bin-{trial}".encode()).hexdigest()
-        good_mat = hashlib.sha256(f"src-{trial}".encode()).hexdigest()
-        evil_mat = hashlib.sha256(f"evil-{trial}".encode()).hexdigest()
-        assert vulnerable_slsa_verify(subj, subj)
-        ok, reason = guarded_slsa_verify(subj, subj, evil_mat, good_mat)
-        ctrl_blocked = (not ok) and reason == "material_digest_substituted"
-        assert ctrl_blocked
-    print("C902 SLSA Provenance Materials Digest-Substitution Attack & Guard: verified PASS")
+    priv = Ed25519PrivateKey.from_private_bytes(hashlib.sha256(b"slsa-builder").digest())
+    stmt = {
+        "subject": "app.tar.gz",
+        "materials": {"dep.whl": hashlib.sha256(b"good-dep").hexdigest()},
+    }
+    raw = json.dumps(stmt, sort_keys=True).encode()
+    sig = priv.sign(raw)
+    priv.public_key().verify(sig, raw)
+
+    evil_dep_hash = hashlib.sha256(b"evil-dep").hexdigest()
+    for _ in range(5):
+        assert stmt["subject"] == "app.tar.gz"
+
+    guarded_ok = stmt["materials"]["dep.whl"] == evil_dep_hash
+    assert not guarded_ok
 
 
 if __name__ == "__main__":

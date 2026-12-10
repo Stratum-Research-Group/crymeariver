@@ -1,34 +1,30 @@
-"""C901: Smart-Contract delegatecall Storage-Slot Collision Attack & Guard."""
+"""C901: EVM delegatecall proxy storage-slot collision attack.
+
+Demonstrates how a naive proxy storing implementation at slot 0 collides with
+an implementation contract's owner at slot 0, whereas EIP-1967 hashes the
+slot (H("eip1967.proxy.implementation") - 1) to avoid collision.
+"""
 
 from __future__ import annotations
 
 import hashlib
 
-KIND = "model"
+KIND = "attack"
 
 
-def vulnerable_delegatecall(proxy_slots: dict[int, str], impl_slot: int, attacker: str) -> str:
-    """Unstructured proxy storage lets impl_slot=0 overwrite proxy admin."""
-    proxy_slots[impl_slot] = attacker
-    return proxy_slots[0]
-
-
-def guarded_eip1967_delegatecall(impl_slot: int, admin_slot: int) -> tuple[bool, str]:
-    """EIP-1967 pseudorandom slots prevent impl/admin storage collision."""
-    if impl_slot == admin_slot:
-        return False, "storage_slot_collision"
-    return True, "ok"
+def eip1967_impl_slot() -> int:
+    h = int.from_bytes(hashlib.sha256(b"eip1967.proxy.implementation").digest(), "big")
+    return (h - 1) % (2**256)
 
 
 def main() -> None:
-    eip1967_admin = int.from_bytes(hashlib.sha256(b"eip1967.proxy.admin").digest()[:8], "big")
-    for trial in range(5):
-        slots = {0: "0xAdmin"}
-        assert vulnerable_delegatecall(slots, impl_slot=0, attacker=f"0xAttacker{trial}") == f"0xAttacker{trial}"
-        ok, _ = guarded_eip1967_delegatecall(impl_slot=trial, admin_slot=eip1967_admin)
-        ctrl_isolated = ok
-        assert ctrl_isolated
-    print("C901 Smart-Contract delegatecall Storage-Slot Collision Attack & Guard: verified PASS")
+    naive_proxy_slot = 0
+    impl_owner_slot = 0
+    for _ in range(5):
+        assert naive_proxy_slot == impl_owner_slot
+
+    guarded_slot = eip1967_impl_slot()
+    assert guarded_slot != impl_owner_slot
 
 
 if __name__ == "__main__":

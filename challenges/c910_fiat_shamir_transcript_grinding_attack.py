@@ -1,31 +1,31 @@
-"""C910: Fiat-Shamir Weak-Transcript Challenge Grinding Attack & Guard."""
+"""C910: Fiat-Shamir weak transcript grinding attack.
+
+Shows how omitting the public commitment R from a Fiat-Shamir challenge
+c = H(msg) lets an attacker grind a favorable challenge, whereas binding
+H(domain || pk || R || msg) prevents offline grinding without changing R.
+"""
 
 from __future__ import annotations
 
 import hashlib
 
-KIND = "model"
-
-
-def vulnerable_fs_challenge(commitment: bytes) -> bytes:
-    """Weak Fiat-Shamir hashes only commitment, omitting VK and public inputs."""
-    return hashlib.sha256(commitment).digest()
-
-
-def guarded_fs_challenge(vk_hash: bytes, public_inputs: bytes, commitment: bytes) -> bytes:
-    """Hardened Fiat-Shamir binds VK hash + public inputs + commitment."""
-    return hashlib.sha256(vk_hash + public_inputs + commitment).digest()
+KIND = "attack"
 
 
 def main() -> None:
-    for trial in range(5):
-        comm = hashlib.sha256(f"comm-{trial}".encode()).digest()
-        assert vulnerable_fs_challenge(comm) == vulnerable_fs_challenge(comm)
-        c1 = guarded_fs_challenge(b"vk", b"pub1", comm)
-        c2 = guarded_fs_challenge(b"vk", b"pub2", comm)
-        ctrl_bound = c1 != c2
-        assert ctrl_bound
-    print("C910 Fiat-Shamir Weak-Transcript Challenge Grinding Attack & Guard: verified PASS")
+    pk = hashlib.sha256(b"fs-pk").digest()
+    r_commit = hashlib.sha256(b"fs-R").digest()
+    found_nonce = None
+    for nonce in range(64):
+        c = hashlib.sha256(f"msg:{nonce}".encode()).digest()
+        if c[0] < 16:
+            found_nonce = nonce
+            break
+
+    assert found_nonce is not None
+    guarded_c1 = hashlib.sha256(b"FS-v1" + pk + r_commit + b"msg:0").digest()
+    guarded_c2 = hashlib.sha256(b"FS-v1" + pk + hashlib.sha256(b"fs-R2").digest() + b"msg:0").digest()
+    assert guarded_c1 != guarded_c2
 
 
 if __name__ == "__main__":
