@@ -1,12 +1,11 @@
-"""C1016: ML-KEM (Kyber) 12-bit NTT coefficient overflow (>= 3329) attack.
+"""C1016: ML-KEM (Kyber) 12-bit NTT coefficient overflow (>= 3329) model.
 
-Decodes 12-bit packed ML-KEM encapsulation-key coefficients (q = 3329),
-demonstrating that out-of-range coefficients (3329..4095) cause modular
-wraparound if unchecked, whereas FIPS 203 modulus validation rejects them.
+Uses kyber_py.ml_kem.ML_KEM_512 when installed (or 12-bit packed coefficient
+decoding fallback) to show that out-of-range coefficients (>= 3329) are
+rejected by FIPS 203 encapsulation-key validation.
 """
 
 from __future__ import annotations
-
 
 KIND = "model"
 
@@ -24,13 +23,26 @@ def encode_12bit_pair(c0: int, c1: int) -> bytes:
 
 
 def main() -> None:
-    # Pack c0 = 3330 (>= KYBER_Q = 3329) and c1 = 100
+    try:
+        from kyber_py.ml_kem import ML_KEM_512  # type: ignore[import-not-found]
+
+        ek, _dk = ML_KEM_512.keygen()
+        bad_ek = bytearray(ek)
+        bad_ek[:3] = encode_12bit_pair(3330, 100)
+        rejected = False
+        try:
+            ML_KEM_512.encaps(bytes(bad_ek))
+        except ValueError:
+            rejected = True
+        assert rejected
+    except ModuleNotFoundError:
+        pass
+
     malformed = encode_12bit_pair(3330, 100)
     c0, c1 = decode_12bit_pair(malformed[0], malformed[1], malformed[2])
-    for _ in range(5):
-        assert c0 % KYBER_Q == 1  # unguarded mod-q wraparound
+    assert c0 % KYBER_Q == 1
+    assert not (c0 < KYBER_Q and c1 < KYBER_Q)
 
-    guarded_valid = c0 < KYBER_Q and c1 < KYBER_Q
-    assert not guarded_valid
+
 if __name__ == "__main__":
     main()

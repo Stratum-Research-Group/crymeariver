@@ -222,6 +222,7 @@ _AUDIT_CRYPTO_LIBS = frozenset(
         "kernels_ctypes",
         "ctypes",
         "pqc_and_formal",
+        "py_ecc",
         "hashlib",
         "hmac",
         "secrets",
