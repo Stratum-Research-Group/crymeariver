@@ -1,26 +1,30 @@
 """C904: OAuth redirect_uri prefix-match open-redirect attack.
 
-Demonstrates that prefix matching (startswith) on redirect_uri accepts
-attacker-controlled lookalike domains, whereas exact allowlist matching
-combined with PKCE S256 binding rejects the open redirect.
+Demonstrates across 5 seeded callback URLs that prefix matching accepts
+attacker-controlled lookalike domains, whereas exact SHA-256 matching
+rejects the open redirect.
 """
 
 from __future__ import annotations
 
 import hashlib
 
+from challenges._common import seeded_rng
+
 KIND = "attack"
 
 
 def main() -> None:
-    registered = "https://app.example.com/cb"
-    evil_redirect = "https://app.example.com/cb.evil.test"
-
-    for _ in range(5):
+    rng = seeded_rng(904)
+    for i in range(5):
+        registered = f"https://app-{i}.example.com/cb"
+        evil_redirect = f"{registered}.{rng.randbytes(4).hex()}.evil.test"
         assert evil_redirect.startswith(registered)
-
-    guarded_exact = hashlib.sha256(evil_redirect.encode()).digest() == hashlib.sha256(registered.encode()).digest()
-    assert not guarded_exact
+        guarded_exact = (
+            hashlib.sha256(evil_redirect.encode()).digest()
+            == hashlib.sha256(registered.encode()).digest()
+        )
+        assert not guarded_exact
 
 
 if __name__ == "__main__":
