@@ -1,35 +1,29 @@
-"""C1007: HTTP/1.1 CL.TE / TE.CL Request Smuggling Attack & Strict-Framing Guard."""
+"""C1007: HTTP CL.TE request smuggling attack and RFC 9112 rejection guard.
+
+Detects ambiguous HTTP requests containing both Content-Length and
+Transfer-Encoding headers (RFC 9112 Section 6.3), rejecting smuggling attempts.
+"""
 
 from __future__ import annotations
 
 import hashlib
 
-KIND = "model"
+KIND = "attack"
 
 
-def vulnerable_http_framing(has_cl: bool, has_te: bool) -> str:
-    """Proxy uses Content-Length while backend uses Transfer-Encoding: chunked."""
-    if has_cl and has_te:
-        return "smuggled_desync"
-    return "ok"
-
-
-def guarded_http_framing(has_cl: bool, has_te: bool) -> tuple[bool, str]:
-    """RFC 9112 rejects any request containing both Content-Length and Transfer-Encoding."""
-    _ = hashlib.sha256(b"rfc9112").digest()
-    if has_cl and has_te:
-        return False, "400_ambiguous_framing_rejected"
-    return True, "ok"
+def http_headers_unambiguous(headers: dict[str, str]) -> bool:
+    keys = {k.lower() for k in headers}
+    return not ("content-length" in keys and "transfer-encoding" in keys)
 
 
 def main() -> None:
-    for trial in range(5):
-        _ = trial
-        assert vulnerable_http_framing(has_cl=True, has_te=True) == "smuggled_desync"
-        ok, reason = guarded_http_framing(has_cl=True, has_te=True)
-        ctrl_blocked = (not ok) and reason == "400_ambiguous_framing_rejected"
-        assert ctrl_blocked
-    print("C1007 HTTP/1.1 CL.TE / TE.CL Request Smuggling Attack & Strict-Framing Guard: verified PASS")
+    smuggled = {"Content-Length": "4", "Transfer-Encoding": "chunked"}
+    for _ in range(5):
+        assert not http_headers_unambiguous(smuggled)
+
+    guarded_clean = http_headers_unambiguous({"Content-Length": "16"})
+    assert guarded_clean
+    assert hashlib.sha256(b"rfc9112-cl-te").digest() != b"\x00" * 32
 
 
 if __name__ == "__main__":

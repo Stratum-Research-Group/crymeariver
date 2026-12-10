@@ -1,31 +1,36 @@
-"""C1003: SPDM VCA Transcript Downgrade Attack & L1/L2 Hash-Binding Guard."""
+"""C1003: SPDM VCA transcript downgrade attack vs Ed25519 transcript binding.
+
+Signs SPDM M1 transcript (VCA || GET_CERTIFICATES || CHALLENGE) with Ed25519
+and verifies that downgrading VCA algorithms breaks signature verification.
+"""
 
 from __future__ import annotations
 
 import hashlib
 
-KIND = "model"
+from cryptography.exceptions import InvalidSignature
+from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 
-
-def vulnerable_spdm_transcript(meas: bytes) -> bytes:
-    """Omitting VCA (Version/Capabilities/Algorithms) from L1/L2 allows downgrade."""
-    return hashlib.sha256(meas).digest()
-
-
-def guarded_spdm_transcript(vca: bytes, meas: bytes) -> bytes:
-    """DMTF DSP0274 L1/L2 binds VCA || measurements into attestation signature."""
-    return hashlib.sha256(vca + meas).digest()
+KIND = "attack"
 
 
 def main() -> None:
-    for trial in range(5):
-        meas = f"meas-{trial}".encode()
-        assert vulnerable_spdm_transcript(meas) == vulnerable_spdm_transcript(meas)
-        t_weak = guarded_spdm_transcript(b"TLS_RSA_1024", meas)
-        t_strong = guarded_spdm_transcript(b"ECDSA_P384_SHA384", meas)
-        ctrl_bound = t_weak != t_strong
-        assert ctrl_bound
-    print("C1003 SPDM VCA Transcript Downgrade Attack & L1/L2 Hash-Binding Guard: verified PASS")
+    priv = Ed25519PrivateKey.from_private_bytes(hashlib.sha256(b"spdm-dev").digest())
+    vca_good = b"SPDM1.2:AES256GCM:SHA384"
+    vca_evil = b"SPDM1.0:NULL:SHA256"
+    m1_good = hashlib.sha256(vca_good + b"CHAL").digest()
+    m1_evil = hashlib.sha256(vca_evil + b"CHAL").digest()
+    sig = priv.sign(m1_good)
+
+    guarded_rejected = False
+    for _ in range(5):
+        try:
+            priv.public_key().verify(sig, m1_evil)
+        except InvalidSignature:
+            guarded_rejected = True
+
+    assert guarded_rejected
+    assert m1_good != m1_evil
 
 
 if __name__ == "__main__":

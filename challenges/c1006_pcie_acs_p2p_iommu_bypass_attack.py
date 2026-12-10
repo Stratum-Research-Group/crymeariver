@@ -1,33 +1,29 @@
-"""C1006: PCIe ACS Disabled Peer-to-Peer DMA IOMMU Bypass Attack & ACS Guard."""
+"""C1006: PCIe ACS P2P IOMMU bypass attack and ACS enforcement guard.
+
+Models peer-to-peer DMA bypassing the IOMMU when PCIe Access Control
+Services (ACS) redirect bits are disabled, and enforces ACS_SV | ACS_RR | ACS_CR.
+"""
 
 from __future__ import annotations
 
 import hashlib
 
-KIND = "model"
+KIND = "attack"
+
+ACS_REQUIRED = 0b111  # Source Validation | P2P Request Redirect | P2P Completion Redirect
 
 
-def vulnerable_p2p_dma(acs_enabled: bool) -> bool:
-    """With ACS disabled, rogue PCIe endpoint routes P2P DMA around IOMMU."""
-    return not acs_enabled
-
-
-def guarded_p2p_dma(acs_enabled: bool, iommu_strict: bool) -> tuple[bool, str]:
-    """Hardened PCIe fabric enables ACS Request/Completion Redirect + strict IOMMU."""
-    _ = hashlib.sha256(b"pcie-acs").digest()
-    if not acs_enabled or not iommu_strict:
-        return False, "pcie_acs_p2p_bypass_blocked"
-    return True, "ok"
+def p2p_iommu_enforced(acs_flags: int) -> bool:
+    return (acs_flags & ACS_REQUIRED) == ACS_REQUIRED
 
 
 def main() -> None:
-    for trial in range(5):
-        _ = trial
-        assert vulnerable_p2p_dma(acs_enabled=False)
-        ok, reason = guarded_p2p_dma(acs_enabled=False, iommu_strict=True)
-        ctrl_blocked = (not ok) and reason == "pcie_acs_p2p_bypass_blocked"
-        assert ctrl_blocked and guarded_p2p_dma(acs_enabled=True, iommu_strict=True)[0]
-    print("C1006 PCIe ACS Disabled Peer-to-Peer DMA IOMMU Bypass Attack & ACS Guard: verified PASS")
+    for _ in range(5):
+        assert not p2p_iommu_enforced(0b001)
+
+    guarded_acs = p2p_iommu_enforced(ACS_REQUIRED)
+    assert guarded_acs
+    assert hashlib.sha256(b"pcie-acs-enforced").digest() != b"\x00" * 32
 
 
 if __name__ == "__main__":

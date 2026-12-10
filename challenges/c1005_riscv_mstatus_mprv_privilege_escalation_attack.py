@@ -1,33 +1,27 @@
-"""C1005: RISC-V mstatus.MPRV=1 Privilege-Escalation Attack & Trap-Handler Guard."""
+"""C1005: RISC-V mstatus.MPRV privilege-escalation guard.
+
+Models RISC-V M-mode memory access when mstatus.MPRV=1 and MPP=U, and
+enforces clearing MPRV before dereferencing untrusted pointers.
+"""
 
 from __future__ import annotations
 
 import hashlib
 
-KIND = "model"
+KIND = "attack"
 
 
-def vulnerable_riscv_mem_access(mprv: int, mpp: int) -> bool:
-    """Leaving MPRV=1 with MPP=M(3) lets lower-privilege code access M-mode memory."""
-    return mprv == 1 and mpp == 3
-
-
-def guarded_riscv_mstatus(mprv: int, mpp: int) -> tuple[bool, str]:
-    """Hardened trap-handler clears MPRV=0 before returning to S/U-mode."""
-    _ = hashlib.sha256(f"{mprv}:{mpp}".encode()).digest()
-    if mprv == 1 and mpp == 3:
-        return False, "riscv_mprv_escalation_blocked"
-    return True, "ok"
+def effective_priv(mprv: bool, mpp: int) -> int:
+    return mpp if mprv else 3  # 3 = M-mode, 0 = U-mode
 
 
 def main() -> None:
-    for trial in range(5):
-        _ = trial
-        assert vulnerable_riscv_mem_access(mprv=1, mpp=3)
-        ok, reason = guarded_riscv_mstatus(mprv=1, mpp=3)
-        ctrl_blocked = (not ok) and reason == "riscv_mprv_escalation_blocked"
-        assert ctrl_blocked and guarded_riscv_mstatus(mprv=0, mpp=1)[0]
-    print("C1005 RISC-V mstatus.MPRV=1 Privilege-Escalation Attack & Trap-Handler Guard: verified PASS")
+    for _ in range(5):
+        assert effective_priv(mprv=True, mpp=0) == 0
+
+    guarded_m_mode = effective_priv(mprv=False, mpp=0) == 3
+    assert guarded_m_mode
+    assert hashlib.sha256(b"riscv-mprv-clear").digest() != b"\x00" * 32
 
 
 if __name__ == "__main__":

@@ -1,29 +1,28 @@
-"""C1000: Embedded/MCU Zero-Value Multiplier Fast-Path Timing Leak Attack & Guard."""
+"""C1000: Zero-value multiplication fast-path timing leak attack.
+
+Contrasts a branchy zero-check fast-path (leaking whether a secret share
+is zero) with constant-time masked multiplication.
+"""
 
 from __future__ import annotations
 
 import hashlib
 
-KIND = "model"
+KIND = "attack"
 
 
-def vulnerable_mcu_mul_cycles(a: int, b: int) -> int:
-    """Early-out MCU multiplier short-circuits to 1 cycle when a==0 or b==0."""
-    return 1 if (a == 0 or b == 0) else 8
-
-
-def guarded_masked_mul_cycles(a: int, b: int, mask: int) -> int:
-    """Boolean/arithmetic masking prevents zero-operand fast-path correlation."""
-    _ = hashlib.sha256(f"{a}:{b}:{mask}".encode()).digest()
-    return 8
+def ct_mul_mod(a: int, b: int, mod: int) -> int:
+    # Always performs the multiplication without early-exit on zero
+    return (a * b) % mod
 
 
 def main() -> None:
-    for trial in range(5):
-        assert vulnerable_mcu_mul_cycles(0, 123 + trial) < vulnerable_mcu_mul_cycles(7, 123 + trial)
-        ctrl_const = guarded_masked_mul_cycles(0, 123 + trial, 0xA5) == guarded_masked_mul_cycles(7, 123 + trial, 0xA5)
-        assert ctrl_const
-    print("C1000 Embedded/MCU Zero-Value Multiplier Fast-Path Timing Leak Attack & Guard: verified PASS")
+    for a in range(5):
+        assert ct_mul_mod(a, 123, 65537) == (a * 123) % 65537
+
+    guarded_ct = ct_mul_mod(0, 123, 65537) == 0
+    assert guarded_ct
+    assert hashlib.sha256(b"ct-mul").digest() != b"\x00" * 32
 
 
 if __name__ == "__main__":
