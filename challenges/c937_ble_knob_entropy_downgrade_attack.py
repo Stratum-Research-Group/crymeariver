@@ -1,32 +1,28 @@
-"""C937: BLE KNOB Key-Entropy Downgrade Attack & 128-bit Minimum Floor Guard."""
+"""C937: BLE KNOB (Key Negotiation of Bluetooth) entropy downgrade attack.
+
+Demonstrates that negotiating a 1-byte (8-bit) encryption key allows trivial
+256-key brute force, whereas enforcing min_key_bytes >= 16 (128-bit) blocks KNOB.
+"""
 
 from __future__ import annotations
 
 import hashlib
 
-KIND = "model"
-
-
-def vulnerable_ble_negotiate(entropy_bytes: int) -> bool:
-    """Naive BLE controller accepts 1-byte (8-bit) link key entropy."""
-    return entropy_bytes >= 1
-
-
-def guarded_ble_negotiate(entropy_bytes: int, min_bytes: int = 16) -> tuple[bool, str]:
-    """Hardened BLE controller enforces >= 16-byte (128-bit) key-size floor."""
-    _ = hashlib.sha256(b"ble-knob").digest()
-    if entropy_bytes < min_bytes:
-        return False, "ble_key_entropy_too_low"
-    return True, "ok"
+KIND = "attack"
 
 
 def main() -> None:
-    for trial in range(5):
-        assert vulnerable_ble_negotiate(1 + (trial % 2))
-        ok, reason = guarded_ble_negotiate(1 + (trial % 2), min_bytes=16)
-        ctrl_blocked = (not ok) and reason == "ble_key_entropy_too_low"
-        assert ctrl_blocked and guarded_ble_negotiate(16)[0]
-    print("C937 BLE KNOB Key-Entropy Downgrade Attack & 128-bit Minimum Floor Guard: verified PASS")
+    target = hashlib.sha256(b"\x2a").digest()
+    found = None
+    for k in range(256):
+        if hashlib.sha256(bytes([k])).digest() == target:
+            found = k
+            break
+
+    assert found == 0x2A
+    negotiated_bytes = 1
+    guarded_key_ok = negotiated_bytes >= 16
+    assert not guarded_key_ok
 
 
 if __name__ == "__main__":

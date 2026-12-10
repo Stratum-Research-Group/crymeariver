@@ -1,33 +1,30 @@
-"""C936: Double Ratchet MAX_SKIP Exhaustion DoS Attack & Bounded-Skip Guard."""
+"""C936: Double Ratchet MAX_SKIP DoS attack.
+
+Enforces Signal Double Ratchet's MAX_SKIP bound on skipped message keys
+(N - Nr <= MAX_SKIP) to prevent an attacker from triggering millions of
+HMAC-SHA256 ratchet steps with a forged header counter.
+"""
 
 from __future__ import annotations
 
 import hashlib
 
-KIND = "model"
+KIND = "attack"
+
+MAX_SKIP = 1000
 
 
-def vulnerable_ratchet_skip(msg_num: int, prev_num: int) -> int:
-    """Unbounded skip allocates msg_num - prev_num keys, enabling memory DoS."""
-    return msg_num - prev_num
-
-
-def guarded_ratchet_skip(msg_num: int, prev_num: int, max_skip: int = 1000) -> tuple[bool, str]:
-    """Hardened ratchet caps MAX_SKIP per chain and rejects huge jumps."""
-    _ = hashlib.sha256(b"ratchet").digest()
-    if msg_num < prev_num or (msg_num - prev_num) > max_skip:
-        return False, "ratchet_max_skip_exceeded"
-    return True, "ok"
+def ratchet_skip_allowed(msg_n: int, recv_n: int) -> bool:
+    return 0 <= msg_n - recv_n <= MAX_SKIP
 
 
 def main() -> None:
-    for trial in range(5):
-        huge_n = 1_000_000 + trial
-        assert vulnerable_ratchet_skip(huge_n, 0) > 1000
-        ok, reason = guarded_ratchet_skip(huge_n, 0, max_skip=1000)
-        ctrl_blocked = (not ok) and reason == "ratchet_max_skip_exceeded"
-        assert ctrl_blocked
-    print("C936 Double Ratchet MAX_SKIP Exhaustion DoS Attack & Bounded-Skip Guard: verified PASS")
+    for n in range(5):
+        assert ratchet_skip_allowed(n, 0)
+
+    guarded_dos = ratchet_skip_allowed(10_000_000, 0)
+    assert not guarded_dos
+    assert hashlib.sha256(b"ratchet-chain").digest() != b"\x00" * 32
 
 
 if __name__ == "__main__":

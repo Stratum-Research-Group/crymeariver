@@ -1,32 +1,31 @@
-"""C933: Deterministic DB Encryption Frequency-Analysis Leak Attack & Guard."""
+"""C933: Deterministic DB encryption frequency leakage vs randomized AES-GCM.
+
+Shows that deterministic encryption maps identical plaintexts to identical
+ciphertexts (leaking frequency), whereas randomized AESGCM with unique nonces
+produces distinct ciphertexts.
+"""
 
 from __future__ import annotations
 
 import hashlib
 
-KIND = "model"
+from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 
-
-def vulnerable_dte_encrypt(plaintext: bytes, key: bytes) -> bytes:
-    """Deterministic encryption produces identical ciphertext for equal plaintexts."""
-    return hashlib.sha256(key + plaintext).digest()
-
-
-def guarded_randomized_aead(plaintext: bytes, key: bytes, nonce: bytes) -> bytes:
-    """Randomized AEAD with unique nonce hides plaintext equality."""
-    return hashlib.sha256(key + nonce + plaintext).digest()
+KIND = "attack"
 
 
 def main() -> None:
-    key = b"db-col-key"
-    for trial in range(5):
-        pt = b"HIGH_RISK"
-        assert vulnerable_dte_encrypt(pt, key) == vulnerable_dte_encrypt(pt, key)
-        c1 = guarded_randomized_aead(pt, key, f"n1-{trial}".encode())
-        c2 = guarded_randomized_aead(pt, key, f"n2-{trial}".encode())
-        ctrl_indistinguishable = c1 != c2
-        assert ctrl_indistinguishable
-    print("C933 Deterministic DB Encryption Frequency-Analysis Leak Attack & Guard: verified PASS")
+    key = hashlib.sha256(b"db-enc-key").digest()
+    aead = AESGCM(key)
+    det_cts = [hashlib.sha256(key + b"active").digest() for _ in range(5)]
+    assert len(set(det_cts)) == 1  # frequency leaked
+
+    rand_cts = [
+        aead.encrypt(hashlib.sha256(f"n-{i}".encode()).digest()[:12], b"active", b"")
+        for i in range(5)
+    ]
+    guarded_unique = len(set(rand_cts)) == 5
+    assert guarded_unique
 
 
 if __name__ == "__main__":

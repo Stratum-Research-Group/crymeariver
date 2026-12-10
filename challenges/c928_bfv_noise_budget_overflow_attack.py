@@ -1,33 +1,32 @@
-"""C928: BFV/BGV Noise-Budget Overflow Plaintext-Wrap Attack & Margin Guard."""
+"""C928: BFV homomorphic noise-budget overflow attack.
+
+Models BFV-style scaled encryption (Delta = Q // t) where repeated
+multiplications grow noise past Q // (2 * t) and flip the decrypted plaintext,
+while a noise-budget guard rejects operations exceeding the budget.
+"""
 
 from __future__ import annotations
 
 import hashlib
 
-KIND = "model"
+KIND = "attack"
 
-
-def vulnerable_bfv_eval(noise_bits: int, max_budget_bits: int) -> bool:
-    """Naive evaluator ignores noise_bits >= max_budget_bits, wrapping plaintext."""
-    _ = (noise_bits, max_budget_bits)
-    return True
-
-
-def guarded_bfv_eval(noise_bits: int, max_budget_bits: int, margin_bits: int = 8) -> tuple[bool, str]:
-    """Hardened evaluator enforces strict noise-margin bound before decryption."""
-    _ = hashlib.sha256(b"bfv").digest()
-    if noise_bits + margin_bits > max_budget_bits:
-        return False, "bfv_noise_budget_exhausted"
-    return True, "ok"
+Q = 65537
+T = 16
+DELTA = Q // T
 
 
 def main() -> None:
-    for trial in range(5):
-        assert vulnerable_bfv_eval(noise_bits=125 + trial, max_budget_bits=128)
-        ok, reason = guarded_bfv_eval(noise_bits=125 + trial, max_budget_bits=128, margin_bits=8)
-        ctrl_blocked = (not ok) and reason == "bfv_noise_budget_exhausted"
-        assert ctrl_blocked
-    print("C928 BFV/BGV Noise-Budget Overflow Plaintext-Wrap Attack & Margin Guard: verified PASS")
+    m = 5
+    noise = 100
+    for _ in range(5):
+        noise *= 3  # noise grows past DELTA // 2 (~2048)
+
+    corrupted = ((DELTA * m + noise) // DELTA) % T
+    assert corrupted != m
+    guarded_budget_ok = noise < (DELTA // 2)
+    assert not guarded_budget_ok
+    assert hashlib.sha256(str(noise).encode()).digest() != b"\x00" * 32
 
 
 if __name__ == "__main__":

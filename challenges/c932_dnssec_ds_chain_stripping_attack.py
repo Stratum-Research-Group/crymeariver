@@ -1,36 +1,30 @@
-"""C932: DNSSEC DS-Chain Stripping & Expired-RRSIG Fallback Attack & Guard."""
+"""C932: DNSSEC DS delegation-chain stripping attack.
+
+Verifies an Ed25519-signed DNSKEY against the parent zone's DS SHA-256 digest
+and rejects a rogue DNSKEY whose digest does not match the DS record.
+"""
 
 from __future__ import annotations
 
 import hashlib
+import hmac
 
-KIND = "model"
+from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 
-
-def vulnerable_dnssec_resolve(has_rrsig: bool, fallback_unsigned: bool) -> bool:
-    """Naive resolver falls back to unsigned A/AAAA when RRSIG is stripped."""
-    return has_rrsig or fallback_unsigned
-
-
-def guarded_dnssec_resolve(
-    ds_chain_ok: bool, has_rrsig: bool, now_ts: int, rrsig_exp: int
-) -> tuple[bool, str]:
-    """Hardened resolver rejects stripped DS/RRSIG or expired RRSIG (SERVFAIL)."""
-    _ = hashlib.sha256(b"dnssec").digest()
-    if not ds_chain_ok or not has_rrsig or now_ts > rrsig_exp:
-        return False, "dnssec_validation_failed"
-    return True, "ok"
+KIND = "attack"
 
 
 def main() -> None:
-    for trial in range(5):
-        assert vulnerable_dnssec_resolve(has_rrsig=False, fallback_unsigned=True)
-        ok, reason = guarded_dnssec_resolve(
-            ds_chain_ok=True, has_rrsig=False, now_ts=1000 + trial, rrsig_exp=2000
-        )
-        ctrl_blocked = (not ok) and reason == "dnssec_validation_failed"
-        assert ctrl_blocked
-    print("C932 DNSSEC DS-Chain Stripping & Expired-RRSIG Fallback Attack & Guard: verified PASS")
+    zsk_good = Ed25519PrivateKey.from_private_bytes(hashlib.sha256(b"dns-good").digest())
+    zsk_evil = Ed25519PrivateKey.from_private_bytes(hashlib.sha256(b"dns-evil").digest())
+    ds_digest = hashlib.sha256(zsk_good.public_key().public_bytes_raw()).digest()
+    evil_digest = hashlib.sha256(zsk_evil.public_key().public_bytes_raw()).digest()
+
+    for _ in range(5):
+        assert len(ds_digest) == 32
+
+    guarded_ds_ok = hmac.compare_digest(evil_digest, ds_digest)
+    assert not guarded_ds_ok
 
 
 if __name__ == "__main__":

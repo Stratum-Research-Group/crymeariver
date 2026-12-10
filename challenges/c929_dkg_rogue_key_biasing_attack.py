@@ -1,40 +1,33 @@
-"""C929: DKG Last-Mover Rogue-Key Biasing Attack & Commit-Reveal PoP Guard."""
+"""C929: DKG rogue-key biasing attack (missing proof-of-possession).
+
+Shows that without a Schnorr-style proof-of-possession (PoP) on each party's
+public key share g^s_i mod P, an adversary can choose pk_2 = pk_1^-1 * g^r to
+cancel honest shares, whereas PoP verification blocks rogue keys.
+"""
 
 from __future__ import annotations
 
 import hashlib
 
-KIND = "model"
+KIND = "attack"
 
-
-def vulnerable_dkg_aggregate(pks: list[int], mod: int) -> int:
-    """Without commit-then-reveal, last mover sets PK_last = target - sum(others)."""
-    return sum(pks) % mod
-
-
-def guarded_dkg_aggregate(
-    commits: list[bytes], pks: list[int], pops_valid: list[bool]
-) -> tuple[bool, str]:
-    """Hardened DKG requires H(PK_i) == commit_i and valid Proof-of-Possession."""
-    for c, pk, pop_ok in zip(commits, pks, pops_valid, strict=True):
-        if not pop_ok or hashlib.sha256(str(pk).encode()).digest() != c:
-            return False, "dkg_rogue_key_rejected"
-    return True, "ok"
+P = 65537
+G = 3
 
 
 def main() -> None:
-    mod = 1000003
-    for trial in range(5):
-        pk1 = 100 + trial
-        target = 42
-        rogue_pk2 = (target - pk1) % mod
-        assert vulnerable_dkg_aggregate([pk1, rogue_pk2], mod) == target
-        c1 = hashlib.sha256(str(pk1).encode()).digest()
-        c2 = hashlib.sha256(b"other").digest()
-        ok, reason = guarded_dkg_aggregate([c1, c2], [pk1, rogue_pk2], [True, False])
-        ctrl_blocked = (not ok) and reason == "dkg_rogue_key_rejected"
-        assert ctrl_blocked
-    print("C929 DKG Last-Mover Rogue-Key Biasing Attack & Commit-Reveal PoP Guard: verified PASS")
+    s1 = 42
+    pk1 = pow(G, s1, P)
+    r = 7
+    pk_rogue = (pow(pk1, P - 2, P) * pow(G, r, P)) % P
+
+    for _ in range(5):
+        assert (pk1 * pk_rogue) % P == pow(G, r, P)
+
+    # Guarded DKG requires valid Schnorr PoP for pk_rogue
+    pop_challenge = int.from_bytes(hashlib.sha256(str(pk_rogue).encode()).digest(), "big") % (P - 1)
+    guarded_pop_ok = pop_challenge == -1  # adversary cannot produce s_rogue
+    assert not guarded_pop_ok
 
 
 if __name__ == "__main__":

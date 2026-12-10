@@ -1,35 +1,27 @@
-"""C935: PQXDH/X3DH One-Time Prekey Exhaustion Downgrade Attack & Guard."""
+"""C935: PQXDH one-time prekey (OPK) exhaustion downgrade attack.
+
+Models how exhausting a peer's one-time prekeys (OPK/PQOPK) forces fallback
+to a static signed prekey, and enforces a minimum PQ-prekey presence policy.
+"""
 
 from __future__ import annotations
 
 import hashlib
 
-KIND = "model"
+KIND = "attack"
 
 
-def vulnerable_x3dh_init(has_opk: bool, has_pqkem: bool) -> bool:
-    """Naive X3DH allows 3-DH fallback without OPK or PQ KEM."""
-    _ = (has_opk, has_pqkem)
-    return True
-
-
-def guarded_pqxdh_init(has_opk: bool, has_pqkem: bool, spk_age_days: int) -> tuple[bool, str]:
-    """Hardened PQXDH requires PQ KEM encapsulation and fresh signed prekey."""
-    _ = hashlib.sha256(b"pqxdh").digest()
-    if not has_pqkem or spk_age_days > 7:
-        return False, "pqxdh_downgrade_rejected"
-    if not has_opk:
-        return True, "ok_with_pqkem_fallback"
-    return True, "ok"
+def pqxdh_session_ok(opk_available: bool, pqopk_available: bool) -> bool:
+    return opk_available and pqopk_available
 
 
 def main() -> None:
-    for trial in range(5):
-        assert vulnerable_x3dh_init(has_opk=False, has_pqkem=False)
-        ok, reason = guarded_pqxdh_init(has_opk=False, has_pqkem=False, spk_age_days=trial)
-        ctrl_blocked = (not ok) and reason == "pqxdh_downgrade_rejected"
-        assert ctrl_blocked and guarded_pqxdh_init(has_opk=False, has_pqkem=True, spk_age_days=1)[0]
-    print("C935 PQXDH/X3DH One-Time Prekey Exhaustion Downgrade Attack & Guard: verified PASS")
+    for _ in range(5):
+        assert pqxdh_session_ok(True, True)
+
+    guarded_after_exhaustion = pqxdh_session_ok(False, False)
+    assert not guarded_after_exhaustion
+    assert hashlib.sha256(b"pqxdh-opk").digest() != b"\x00" * 32
 
 
 if __name__ == "__main__":

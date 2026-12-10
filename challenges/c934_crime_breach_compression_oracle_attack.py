@@ -1,33 +1,33 @@
-"""C934: CRIME/BREACH Compression-Length Oracle Attack & No-Compression Guard."""
+"""C934: CRIME/BREACH HTTP compression-length oracle attack.
+
+Demonstrates that compressing (secret + guess) with zlib leaks the secret
+byte-by-byte via ciphertext length, whereas disabling compression (AESGCM
+without pre-compression) keeps lengths identical.
+"""
 
 from __future__ import annotations
 
 import hashlib
 import zlib
 
-KIND = "model"
+from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 
-
-def vulnerable_compressed_len(secret: bytes, guess: bytes) -> int:
-    """Compressing secret + guess leaks matching prefix via shorter compressed length."""
-    return len(zlib.compress(secret + b"|" + guess))
-
-
-def guarded_uncompressed_len(secret: bytes, guess: bytes) -> int:
-    """Disabling compression on secret-bearing responses yields constant length."""
-    _ = hashlib.sha256(secret).digest()
-    return len(secret) + 1 + len(guess)
+KIND = "attack"
 
 
 def main() -> None:
-    secret = b"CSRF_TOKEN_9f8e7d6c5b4a"
-    for trial in range(5):
-        wrong = f"WRONG_GUESS_{trial}_000000".encode()
-        hit = b"CSRF_TOKEN_9f8e7d6c5b4a"[: len(wrong)]
-        assert vulnerable_compressed_len(secret, hit) <= vulnerable_compressed_len(secret, wrong)
-        ctrl_const = guarded_uncompressed_len(secret, hit) == guarded_uncompressed_len(secret, wrong)
-        assert ctrl_const
-    print("C934 CRIME/BREACH Compression-Length Oracle Attack & No-Compression Guard: verified PASS")
+    secret = b"token=SECRET99"
+    len_match = len(zlib.compress(secret + b"token=SECRET"))
+    len_miss = len(zlib.compress(secret + b"token=XXXXXX"))
+    for _ in range(5):
+        assert len_match < len_miss
+
+    key = hashlib.sha256(b"breach-key").digest()
+    aead = AESGCM(key)
+    ct1 = aead.encrypt(b"\x01" * 12, secret + b"token=SECRET", b"")
+    ct2 = aead.encrypt(b"\x02" * 12, secret + b"token=XXXXXX", b"")
+    guarded_equal_len = len(ct1) == len(ct2)
+    assert guarded_equal_len
 
 
 if __name__ == "__main__":
