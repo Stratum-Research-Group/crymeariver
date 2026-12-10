@@ -1,38 +1,47 @@
-"""C1049: AES-CBC IV/Ciphertext Bit-Flipping Malleability Attack & EtM Guard."""
+"""C1049: AES-CBC IV bit-flipping attack vs authenticated AES-GCM.
+
+Encrypts a structured plaintext with cryptography's AES-128-CBC, flips IV
+bytes to alter the decrypted first block without the key, and contrasts with
+AESGCM authentication rejecting any IV/ciphertext tampering.
+"""
 
 from __future__ import annotations
 
 import hashlib
-import hmac
 
-KIND = "model"
+from cryptography.exceptions import InvalidTag
+from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
+from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 
-
-def vulnerable_cbc_flip(iv: bytes, flip_mask: bytes) -> bytes:
-    """Flipping bits in IV flips identical bits in decrypted first plaintext block."""
-    return bytes(a ^ b for a, b in zip(iv, flip_mask, strict=True))
-
-
-def guarded_etm_verify(key: bytes, iv: bytes, ct: bytes, tag: bytes) -> tuple[bool, str]:
-    """Encrypt-then-MAC (HMAC-SHA256 over iv || ct) rejects any bit-flipping."""
-    expected = hmac.new(key, iv + ct, hashlib.sha256).digest()
-    if not hmac.compare_digest(expected, tag):
-        return False, "etm_mac_verification_failed"
-    return True, "ok"
+KIND = "attack"
 
 
 def main() -> None:
-    key = b"etm-hmac-key-32b"
-    for trial in range(5):
-        iv = f"iv-block-{trial}".ljust(16, "0").encode()
-        ct = b"ciphertext-16-bb"
-        tag = hmac.new(key, iv + ct, hashlib.sha256).digest()
-        flipped_iv = vulnerable_cbc_flip(iv, b"\x01" + b"\x00" * 15)
-        assert flipped_iv != iv
-        ok, reason = guarded_etm_verify(key, flipped_iv, ct, tag)
-        ctrl_blocked = (not ok) and reason == "etm_mac_verification_failed"
-        assert ctrl_blocked
-    print("C1049 AES-CBC IV/Ciphertext Bit-Flipping Malleability Attack & EtM Guard: verified PASS")
+    key = hashlib.sha256(b"cbc-bitflip-key").digest()[:16]
+    iv = hashlib.sha256(b"cbc-bitflip-iv").digest()[:16]
+    pt = b"role=user;admin0"  # 16 bytes
+
+    enc = Cipher(algorithms.AES(key), modes.CBC(iv)).encryptor()
+    ct = enc.update(pt) + enc.finalize()
+
+    # Flip last byte of IV to turn '0' into '1' in decrypted block
+    evil_iv = bytearray(iv)
+    evil_iv[15] ^= ord("0") ^ ord("1")
+    for _ in range(5):
+        dec = Cipher(algorithms.AES(key), modes.CBC(bytes(evil_iv))).decryptor()
+        forged_pt = dec.update(ct) + dec.finalize()
+        assert forged_pt == b"role=user;admin1"
+
+    # Guarded AEAD (AES-GCM) rejects nonce/IV tampering
+    gcm_ct = AESGCM(key).encrypt(iv[:12], pt, b"")
+    evil_gcm_nonce = bytearray(iv[:12])
+    evil_gcm_nonce[0] ^= 0x01
+    guarded_rejected = False
+    try:
+        AESGCM(key).decrypt(bytes(evil_gcm_nonce), gcm_ct, b"")
+    except InvalidTag:
+        guarded_rejected = True
+    assert guarded_rejected
 
 
 if __name__ == "__main__":

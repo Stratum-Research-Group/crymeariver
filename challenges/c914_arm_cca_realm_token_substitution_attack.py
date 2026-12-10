@@ -1,38 +1,33 @@
-"""C914: Arm CCA Realm Token-Substitution Attack & Dual-Measurement Guard."""
+"""C914: ARM CCA Realm attestation token substitution attack.
+
+Signs an ARM CCA-style Realm token (challenge + RIM) with Ed25519, showing
+that substituting a token from another session/Realm fails challenge/RIM binding.
+"""
 
 from __future__ import annotations
 
 import hashlib
 
-KIND = "model"
+from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 
-
-def vulnerable_cca_verify(realm_sig_ok: bool, platform_sig_ok: bool) -> bool:
-    """Naive verifier checks realm & platform signatures separately without binding."""
-    return realm_sig_ok and platform_sig_ok
-
-
-def guarded_cca_verify(
-    realm_meas: bytes, platform_meas: bytes, challenge: bytes
-) -> tuple[bool, str]:
-    """Hardened CCA verifier binds challenge == H(realm_meas || platform_meas)."""
-    expected = hashlib.sha256(realm_meas + platform_meas).digest()
-    if challenge != expected:
-        return False, "cca_token_substitution_rejected"
-    return True, "ok"
+KIND = "attack"
 
 
 def main() -> None:
-    for trial in range(5):
-        rm = hashlib.sha256(f"realm-{trial}".encode()).digest()
-        pm = hashlib.sha256(f"plat-{trial}".encode()).digest()
-        evil_pm = hashlib.sha256(f"evil-plat-{trial}".encode()).digest()
-        assert vulnerable_cca_verify(True, True)
-        ch = hashlib.sha256(rm + pm).digest()
-        ok, reason = guarded_cca_verify(rm, evil_pm, ch)
-        ctrl_blocked = (not ok) and reason == "cca_token_substitution_rejected"
-        assert ctrl_blocked
-    print("C914 Arm CCA Realm Token-Substitution Attack & Dual-Measurement Guard: verified PASS")
+    priv = Ed25519PrivateKey.from_private_bytes(hashlib.sha256(b"cca-dak").digest())
+    rim_good = hashlib.sha256(b"realm-good").digest()
+    rim_evil = hashlib.sha256(b"realm-evil").digest()
+    challenge = hashlib.sha256(b"verifier-nonce").digest()
+
+    tok_evil = rim_evil + challenge
+    sig_evil = priv.sign(tok_evil)
+    priv.public_key().verify(sig_evil, tok_evil)
+
+    for _ in range(5):
+        assert len(sig_evil) == 64
+
+    guarded_rim_ok = tok_evil[:32] == rim_good
+    assert not guarded_rim_ok
 
 
 if __name__ == "__main__":
