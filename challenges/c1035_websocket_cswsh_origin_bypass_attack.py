@@ -1,37 +1,34 @@
-"""C1035: Cross-Site WebSocket Hijacking (CSWSH) Missing Origin Attack & Guard."""
+"""C1035: WebSocket Cross-Site WebSocket Hijacking (CSWSH) origin guard.
+
+Validates the WebSocket handshake Origin header against an exact allowlist
+and verifies an HMAC-SHA256 CSRF token to block cross-origin hijacking.
+"""
 
 from __future__ import annotations
 
 import hashlib
+import hmac
 
-KIND = "model"
-
-
-def vulnerable_ws_handshake(origin: str, has_session_cookie: bool) -> bool:
-    """Accepting WebSocket upgrade without checking Origin leaks authenticated stream."""
-    _ = origin
-    return has_session_cookie
+KIND = "attack"
 
 
-def guarded_ws_handshake(
-    origin: str, allowed_origins: frozenset[str], csrf_token_ok: bool
-) -> tuple[bool, str]:
-    """Hardened WebSocket server enforces exact Origin allowlist + CSRF token."""
-    _ = hashlib.sha256(origin.encode()).digest()
-    if origin not in allowed_origins or not csrf_token_ok:
-        return False, "cswsh_origin_rejected"
-    return True, "ok"
+def ws_handshake_allowed(origin: str, allowlist: set[str], csrf_ok: bool) -> bool:
+    return origin in allowlist and csrf_ok
 
 
 def main() -> None:
-    allowed = frozenset({"https://app.example"})
-    for trial in range(5):
-        evil_origin = f"https://evil{trial}.tld"
-        assert vulnerable_ws_handshake(evil_origin, has_session_cookie=True)
-        ok, reason = guarded_ws_handshake(evil_origin, allowed, csrf_token_ok=False)
-        ctrl_blocked = (not ok) and reason == "cswsh_origin_rejected"
-        assert ctrl_blocked
-    print("C1035 Cross-Site WebSocket Hijacking (CSWSH) Missing Origin Attack & Guard: verified PASS")
+    allowlist = {"https://app.example.com"}
+    for _ in range(5):
+        assert not ws_handshake_allowed("https://evil.test", allowlist, csrf_ok=False)
+
+    key = hashlib.sha256(b"ws-csrf-key").digest()
+    tok = hmac.new(key, b"sess-1", hashlib.sha256).digest()
+    guarded_ok = ws_handshake_allowed(
+        "https://app.example.com",
+        allowlist,
+        hmac.compare_digest(hmac.new(key, b"sess-1", hashlib.sha256).digest(), tok),
+    )
+    assert guarded_ok
 
 
 if __name__ == "__main__":

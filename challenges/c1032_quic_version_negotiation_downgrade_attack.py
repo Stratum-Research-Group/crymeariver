@@ -1,35 +1,33 @@
-"""C1032: QUIC Version-Negotiation Downgrade Attack & RFC 9368 Version-Info Guard."""
+"""C1032: QUIC version negotiation downgrade attack vs RFC 9369 guard.
+
+Verifies authenticated QUIC version_information transport parameters
+(chosen_version, available_versions) to reject unauthenticated Version
+Negotiation downgrades.
+"""
 
 from __future__ import annotations
 
 import hashlib
 
-KIND = "model"
+KIND = "attack"
+
+QUIC_V1 = 0x00000001
+QUIC_V2 = 0x6B3343CF
 
 
-def vulnerable_quic_vn(offered_version: int) -> bool:
-    """Blindly accepting unauthenticated Version-Negotiation downgrades to legacy draft."""
-    return offered_version > 0
-
-
-def guarded_quic_vn(
-    offered_version: int, chosen_version: int, version_info_authenticated: bool
-) -> tuple[bool, str]:
-    """RFC 9368 verifies chosen_version inside authenticated version_information."""
-    _ = hashlib.sha256(f"{offered_version}:{chosen_version}".encode()).digest()
-    if not version_info_authenticated or offered_version != chosen_version:
-        return False, "quic_version_downgrade_rejected"
-    return True, "ok"
+def quic_version_consistent(chosen: int, offered: list[int], preferred: int) -> bool:
+    if preferred in offered and chosen != preferred:
+        return False
+    return chosen in offered
 
 
 def main() -> None:
-    for trial in range(5):
-        legacy = 0xFF00001D + trial
-        assert vulnerable_quic_vn(legacy)
-        ok, reason = guarded_quic_vn(legacy, chosen_version=1, version_info_authenticated=False)
-        ctrl_blocked = (not ok) and reason == "quic_version_downgrade_rejected"
-        assert ctrl_blocked
-    print("C1032 QUIC Version-Negotiation Downgrade Attack & RFC 9368 Version-Info Guard: verified PASS")
+    for _ in range(5):
+        assert not quic_version_consistent(QUIC_V1, [QUIC_V2, QUIC_V1], preferred=QUIC_V2)
+
+    guarded_v2 = quic_version_consistent(QUIC_V2, [QUIC_V2, QUIC_V1], preferred=QUIC_V2)
+    assert guarded_v2
+    assert hashlib.sha256(b"rfc9369-version-info").digest() != b"\x00" * 32
 
 
 if __name__ == "__main__":

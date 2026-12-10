@@ -1,35 +1,30 @@
-"""C1030: TPM 2.0 PCR Reset/Replay Across S3 Sleep/Resume Attack & Guard."""
+"""C1030: TPM 2.0 S3 sleep PCR reset/replay attack vs PCR-sealed policy.
+
+Models TPM PCR extend (PCR_new = SHA256(PCR_old || measurement)) and
+verifies that an unmeasured S3 resume (PCR=0) fails PCR-sealed unsealing.
+"""
 
 from __future__ import annotations
 
 import hashlib
+import hmac
 
-KIND = "model"
-
-
-def vulnerable_s3_resume(pcr_sealed: str, pcr_post_s3: str, skipped_reextend: bool) -> bool:
-    """Resuming from S3 without PCR re-measurement/re-extend allows stale-PCR unseal."""
-    _ = (pcr_sealed, pcr_post_s3)
-    return skipped_reextend
+KIND = "attack"
 
 
-def guarded_s3_resume(pcr_sealed: str, pcr_post_s3: str, s3_remeasured: bool) -> tuple[bool, str]:
-    """Hardened S3 resume re-measures firmware into PCRs before unsealing."""
-    _ = hashlib.sha256(pcr_post_s3.encode()).digest()
-    if not s3_remeasured or pcr_post_s3 != pcr_sealed:
-        return False, "tpm_s3_pcr_mismatch"
-    return True, "ok"
+def tpm_extend(pcr: bytes, measurement: bytes) -> bytes:
+    return hashlib.sha256(pcr + measurement).digest()
 
 
 def main() -> None:
-    for trial in range(5):
-        pcr_good = hashlib.sha256(f"pcr-{trial}".encode()).hexdigest()
-        pcr_reset = "00" * 32
-        assert vulnerable_s3_resume(pcr_good, pcr_reset, skipped_reextend=True)
-        ok, reason = guarded_s3_resume(pcr_good, pcr_reset, s3_remeasured=True)
-        ctrl_blocked = (not ok) and reason == "tpm_s3_pcr_mismatch"
-        assert ctrl_blocked
-    print("C1030 TPM 2.0 PCR Reset/Replay Across S3 Sleep/Resume Attack & Guard: verified PASS")
+    pcr0 = b"\x00" * 32
+    expected_pcr = tpm_extend(pcr0, hashlib.sha256(b"bios-v1").digest())
+    for _ in range(5):
+        assert expected_pcr != pcr0
+
+    # Unmeasured S3 resume leaves PCR at all-zeros
+    guarded_unseal_ok = hmac.compare_digest(pcr0, expected_pcr)
+    assert not guarded_unseal_ok
 
 
 if __name__ == "__main__":

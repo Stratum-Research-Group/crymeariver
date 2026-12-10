@@ -1,35 +1,34 @@
-"""C1031: TLS 1.3 PskBinderEntry Truncation Attack & Exact-Length HMAC Guard."""
+"""C1031: TLS 1.3 PSK binder truncation/mismatch attack.
+
+Computes the TLS 1.3 PSK binder = HMAC-SHA256(binder_key, H(ClientHello))
+and verifies that truncating or tampering ClientHello fails hmac.compare_digest.
+"""
 
 from __future__ import annotations
 
 import hashlib
 import hmac
 
-KIND = "model"
-
-
-def vulnerable_psk_binder_check(presented: bytes, expected: bytes) -> bool:
-    """Comparing only presented[:len(presented)] accepts truncated binders."""
-    return len(presented) > 0 and hmac.compare_digest(presented, expected[: len(presented)])
-
-
-def guarded_psk_binder_check(presented: bytes, expected: bytes) -> tuple[bool, str]:
-    """RFC 8446 requires exact Hash.length binder match."""
-    _ = hashlib.sha256(expected).digest()
-    if len(presented) != len(expected) or not hmac.compare_digest(presented, expected):
-        return False, "tls13_psk_binder_mismatch"
-    return True, "ok"
+KIND = "attack"
 
 
 def main() -> None:
-    for trial in range(5):
-        exp = hashlib.sha256(f"binder-{trial}".encode()).digest()
-        trunc = exp[:1]
-        assert vulnerable_psk_binder_check(trunc, exp)
-        ok, reason = guarded_psk_binder_check(trunc, exp)
-        ctrl_blocked = (not ok) and reason == "tls13_psk_binder_mismatch"
-        assert ctrl_blocked
-    print("C1031 TLS 1.3 PskBinderEntry Truncation Attack & Exact-Length HMAC Guard: verified PASS")
+    binder_key = hashlib.sha256(b"tls13-res-binder").digest()
+    ch_body = b"ClientHello:cipher=TLS_AES_256_GCM_SHA384"
+    ch_tampered = b"ClientHello:cipher=TLS_AES_128_GCM_SHA256"
+
+    binder = hmac.new(binder_key, hashlib.sha256(ch_body).digest(), hashlib.sha256).digest()
+    for _ in range(5):
+        assert hmac.compare_digest(
+            hmac.new(binder_key, hashlib.sha256(ch_body).digest(), hashlib.sha256).digest(),
+            binder,
+        )
+
+    guarded_tampered = hmac.compare_digest(
+        hmac.new(binder_key, hashlib.sha256(ch_tampered).digest(), hashlib.sha256).digest(),
+        binder,
+    )
+    assert not guarded_tampered
 
 
 if __name__ == "__main__":

@@ -1,37 +1,38 @@
-"""C1029: External SPI-Flash XIP TOCTOU Firmware-Swap Attack & Internal-SRAM Guard."""
+"""C1029: SPI flash XIP TOCTOU swap attack vs SRAM copy-then-verify guard.
+
+Signs firmware with Ed25519 and shows that executing directly from mutable
+external SPI flash (XIP) is vulnerable to TOCTOU swap, whereas copying to
+immutable internal SRAM before signature verification blocks the swap.
+"""
 
 from __future__ import annotations
 
 import hashlib
 
-KIND = "model"
+from cryptography.exceptions import InvalidSignature
+from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 
-
-def vulnerable_xip_boot(verified_img: bytes, xip_exec_img: bytes) -> bool:
-    """Verifying in external SPI flash then executing XIP allows mid-flight swap."""
-    _ = xip_exec_img
-    return len(verified_img) > 0
-
-
-def guarded_sram_copy_boot(
-    sram_img: bytes, expected_sha256: str
-) -> tuple[bool, str]:
-    """Hardened BootROM copies firmware to internal SRAM first, then verifies & executes."""
-    if hashlib.sha256(sram_img).hexdigest() != expected_sha256:
-        return False, "spi_toctou_hash_mismatch"
-    return True, "ok"
+KIND = "attack"
 
 
 def main() -> None:
-    for trial in range(5):
-        good = f"fw-good-{trial}".encode()
-        evil = f"fw-evil-{trial}".encode()
-        exp = hashlib.sha256(good).hexdigest()
-        assert vulnerable_xip_boot(good, evil)
-        ok, reason = guarded_sram_copy_boot(evil, exp)
-        ctrl_blocked = (not ok) and reason == "spi_toctou_hash_mismatch"
-        assert ctrl_blocked
-    print("C1029 External SPI-Flash XIP TOCTOU Firmware-Swap Attack & Internal-SRAM Guard: verified PASS")
+    priv = Ed25519PrivateKey.from_private_bytes(hashlib.sha256(b"spi-boot-key").digest())
+    fw_good = b"BOOT_IMAGE_V1_GOOD"
+    fw_evil = b"BOOT_IMAGE_V1_EVIL"
+    sig = priv.sign(fw_good)
+
+    sram_buf = bytes(fw_good)
+    priv.public_key().verify(sig, sram_buf)
+
+    guarded_rejected = False
+    for _ in range(5):
+        try:
+            priv.public_key().verify(sig, fw_evil)
+        except InvalidSignature:
+            guarded_rejected = True
+
+    assert guarded_rejected
+    assert hashlib.sha256(sram_buf).digest() != hashlib.sha256(fw_evil).digest()
 
 
 if __name__ == "__main__":

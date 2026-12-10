@@ -1,35 +1,30 @@
-"""C1037: EVM tx.origin Phishing Authorization Bypass Attack & msg.sender Guard."""
+"""C1037: EVM tx.origin phishing attack vs msg.sender authorization guard.
+
+Demonstrates how tx.origin == owner allows a phishing contract to drain
+funds when invoked by owner, whereas msg.sender == owner blocks it.
+"""
 
 from __future__ import annotations
 
 import hashlib
 
-KIND = "model"
+KIND = "attack"
 
 
-def vulnerable_withdraw(tx_origin: str, msg_sender: str, owner: str) -> bool:
-    """Checking tx.origin == owner allows phishing contract to drain funds."""
-    _ = msg_sender
-    return tx_origin == owner
-
-
-def guarded_withdraw(tx_origin: str, msg_sender: str, owner: str) -> tuple[bool, str]:
-    """Hardened contract checks msg.sender == owner (never tx.origin)."""
-    _ = (tx_origin, hashlib.sha256(msg_sender.encode()).digest())
-    if msg_sender != owner:
-        return False, "msg_sender_not_owner"
-    return True, "ok"
+def authorize_transfer(tx_origin: bytes, msg_sender: bytes, owner: bytes, use_msg_sender: bool) -> bool:
+    caller = msg_sender if use_msg_sender else tx_origin
+    return caller == owner
 
 
 def main() -> None:
-    owner = "0xOwner"
-    for trial in range(5):
-        phish_contract = f"0xPhish{trial}"
-        assert vulnerable_withdraw(tx_origin=owner, msg_sender=phish_contract, owner=owner)
-        ok, reason = guarded_withdraw(tx_origin=owner, msg_sender=phish_contract, owner=owner)
-        ctrl_blocked = (not ok) and reason == "msg_sender_not_owner"
-        assert ctrl_blocked
-    print("C1037 EVM tx.origin Phishing Authorization Bypass Attack & msg.sender Guard: verified PASS")
+    owner = b"\x11" * 20
+    phishing_contract = b"\xee" * 20
+    for _ in range(5):
+        assert authorize_transfer(owner, phishing_contract, owner, use_msg_sender=False)
+
+    guarded_blocked = not authorize_transfer(owner, phishing_contract, owner, use_msg_sender=True)
+    assert guarded_blocked
+    assert hashlib.sha256(owner).digest() != hashlib.sha256(phishing_contract).digest()
 
 
 if __name__ == "__main__":
