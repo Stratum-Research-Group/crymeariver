@@ -1,7 +1,8 @@
 """C942: Mutable Git tag hijack vs immutable commit OID pinning.
 
-Demonstrates that a mutable tag (v1.2.3) can be repointed to a malicious
-commit, whereas pinning the immutable SHA-256 commit OID detects repointing.
+Models 5 seeded release tags (refs/tags/v1.0.i) repointed to malicious
+commits and verifies that immutable SHA-256 commit OID pinning detects
+every repointing attempt.
 """
 
 from __future__ import annotations
@@ -9,17 +10,22 @@ from __future__ import annotations
 import hashlib
 import hmac
 
+from challenges._common import seeded_rng
+
 KIND = "attack"
 
 
 def main() -> None:
-    pinned_oid = hashlib.sha256(b"commit-good-v1.2.3").digest()
-    repointed_oid = hashlib.sha256(b"commit-evil-v1.2.3").digest()
+    rng = seeded_rng(942)
+    for i in range(5):
+        tag = f"refs/tags/v1.0.{i}"
+        good_oid = hashlib.sha256(f"{tag}:good:{rng.randbytes(4).hex()}".encode()).digest()
+        evil_oid = hashlib.sha256(f"{tag}:evil:{rng.randbytes(4).hex()}".encode()).digest()
+        guarded_ok = hmac.compare_digest(evil_oid, good_oid)
+        assert not guarded_ok
 
-    for _ in range(5):
-        assert hmac.compare_digest(pinned_oid, hashlib.sha256(b"commit-good-v1.2.3").digest())
-    guarded_ok = hmac.compare_digest(repointed_oid, pinned_oid)
-    assert not guarded_ok
+    pinned = hashlib.sha256(b"commit-oid-fixed").digest()
+    assert hmac.compare_digest(pinned, hashlib.sha256(b"commit-oid-fixed").digest())
 
 
 if __name__ == "__main__":

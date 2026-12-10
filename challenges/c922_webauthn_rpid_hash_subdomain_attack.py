@@ -1,25 +1,35 @@
 """C922: WebAuthn rpIdHash subdomain mismatch attack.
 
-Computes SHA-256(rpId) for WebAuthn authenticatorData and verifies that a
-subdomain rpIdHash (evil.example.com) is rejected when expecting example.com.
+Builds 37-byte WebAuthn authenticatorData (SHA-256(rpId) || flags || signCount)
+across 5 seeded subdomains and verifies that subdomain rpIdHash values are
+rejected when expecting example.com.
 """
 
 from __future__ import annotations
 
 import hashlib
 import hmac
+import struct
+
+from challenges._common import seeded_rng
 
 KIND = "attack"
 
 
-def main() -> None:
-    expected_rpid_hash = hashlib.sha256(b"example.com").digest()
-    evil_rpid_hash = hashlib.sha256(b"evil.example.com").digest()
+def make_auth_data(rp_id: str, sign_count: int) -> bytes:
+    return hashlib.sha256(rp_id.encode("utf-8")).digest() + b"\x05" + struct.pack(">I", sign_count)
 
-    for _ in range(5):
-        assert hmac.compare_digest(expected_rpid_hash, hashlib.sha256(b"example.com").digest())
-    guarded_match = hmac.compare_digest(evil_rpid_hash, expected_rpid_hash)
-    assert not guarded_match
+
+def main() -> None:
+    rng = seeded_rng(922)
+    expected_hash = hashlib.sha256(b"example.com").digest()
+    for i in range(5):
+        sub_ad = make_auth_data(f"sub-{rng.randrange(1000)}.example.com", i + 1)
+        guarded_match = hmac.compare_digest(sub_ad[:32], expected_hash)
+        assert not guarded_match
+
+    valid_ad = make_auth_data("example.com", 1)
+    assert hmac.compare_digest(valid_ad[:32], expected_hash)
 
 
 if __name__ == "__main__":
