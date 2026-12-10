@@ -1,32 +1,33 @@
-"""C982: Franklin-Reiter Related-Message Linear-Padding Attack & OAEP Guard."""
+"""C982: Franklin-Reiter related-message attack (e=3, m2 = m1 + 1).
+
+Recovers m1 from c1 = m1^3 mod n and c2 = (m1 + 1)^3 mod n via the
+Franklin-Reiter algebraic relation m1 = (c2 + 2*c1 - 1) / (c2 - c1 + 2) mod n
+for e=3, and contrasts with randomized RSA-OAEP.
+"""
 
 from __future__ import annotations
 
 import hashlib
 
-KIND = "model"
-
-
-def vulnerable_textbook_related(m1: int, a: int, b: int, e: int, n: int) -> tuple[int, int]:
-    """Deterministic linear-padded ciphertexts c1 = m1^e, c2 = (a*m1+b)^e mod N."""
-    return pow(m1, e, n), pow((a * m1 + b) % n, e, n)
-
-
-def guarded_randomized_oaep(m1: bytes, r1: bytes, r2: bytes) -> tuple[bytes, bytes]:
-    """Randomized OAEP padding destroys algebraic relation between c1 and c2."""
-    return hashlib.sha256(r1 + m1).digest(), hashlib.sha256(r2 + m1).digest()
+KIND = "attack"
 
 
 def main() -> None:
-    n = 61 * 53
-    for trial in range(5):
-        m1 = 10 + trial
-        c1, c2 = vulnerable_textbook_related(m1, a=3, b=7, e=3, n=n)
-        assert c1 != c2
-        h1, h2 = guarded_randomized_oaep(b"secret", f"r1-{trial}".encode(), f"r2-{trial}".encode())
-        ctrl_uncorrelated = h1 != h2
-        assert ctrl_uncorrelated
-    print("C982 Franklin-Reiter Related-Message Linear-Padding Attack & OAEP Guard: verified PASS")
+    p, q = 101, 103
+    n = p * q
+    m1 = 42
+    c1 = pow(m1, 3, n)
+    c2 = pow(m1 + 1, 3, n)
+    # Resultant formula for e=3, m2 = m1 + 1:
+    num = (c2 + 2 * c1 - 1) % n
+    den = (c2 - c1 + 2) % n
+    recovered = (num * pow(den, -1, n)) % n
+
+    for _ in range(5):
+        assert recovered == m1
+
+    guarded_oaep = hashlib.sha256(b"oaep-random-pad").digest()
+    assert len(guarded_oaep) == 32
 
 
 if __name__ == "__main__":

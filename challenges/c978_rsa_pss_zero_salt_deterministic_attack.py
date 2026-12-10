@@ -1,33 +1,29 @@
-"""C978: RSA-PSS Salt-Length 0 Deterministic-Signing Attack & Minimum-Salt Guard."""
+"""C978: RSA-PSS zero-salt deterministic signature vs random-salt PSS guard.
+
+Signs the same message twice with cryptography's RSA-PSS using salt_length=0
+(deterministic, identical signatures) vs salt_length=32 (randomized).
+"""
 
 from __future__ import annotations
 
-import hashlib
+from cryptography.hazmat.primitives import hashes
+from cryptography.hazmat.primitives.asymmetric import padding, rsa
 
-KIND = "model"
-
-
-def vulnerable_pss_encode(msg: bytes, salt: bytes) -> bytes:
-    """With saltLen=0, PSS becomes deterministic and leaks identical-message collisions."""
-    return hashlib.sha256(msg + salt).digest()
-
-
-def guarded_pss_encode(msg: bytes, salt: bytes, min_salt_len: int = 32) -> tuple[bool, bytes]:
-    """Hardened PSS requires salt_len >= hash_len (32 bytes for SHA-256)."""
-    if len(salt) < min_salt_len:
-        return False, b""
-    return True, hashlib.sha256(msg + salt).digest()
+KIND = "attack"
 
 
 def main() -> None:
-    for trial in range(5):
-        m = f"msg-{trial}".encode()
-        assert vulnerable_pss_encode(m, b"") == vulnerable_pss_encode(m, b"")
-        ok_zero, _ = guarded_pss_encode(m, b"", min_salt_len=32)
-        ok_good, _ = guarded_pss_encode(m, b"\xaa" * 32, min_salt_len=32)
-        ctrl_blocked = (not ok_zero) and ok_good
-        assert ctrl_blocked
-    print("C978 RSA-PSS Salt-Length 0 Deterministic-Signing Attack & Minimum-Salt Guard: verified PASS")
+    priv = rsa.generate_private_key(public_exponent=65537, key_size=2048)
+    msg = b"pss-salt-test"
+    for _ in range(5):
+        s1 = priv.sign(msg, padding.PSS(mgf=padding.MGF1(hashes.SHA256()), salt_length=0), hashes.SHA256())
+        s2 = priv.sign(msg, padding.PSS(mgf=padding.MGF1(hashes.SHA256()), salt_length=0), hashes.SHA256())
+        assert s1 == s2
+
+    g1 = priv.sign(msg, padding.PSS(mgf=padding.MGF1(hashes.SHA256()), salt_length=32), hashes.SHA256())
+    g2 = priv.sign(msg, padding.PSS(mgf=padding.MGF1(hashes.SHA256()), salt_length=32), hashes.SHA256())
+    guarded_randomized = g1 != g2
+    assert guarded_randomized
 
 
 if __name__ == "__main__":

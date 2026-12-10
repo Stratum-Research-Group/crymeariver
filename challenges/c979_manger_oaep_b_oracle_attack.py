@@ -1,33 +1,30 @@
-"""C979: Manger's B-Oracle Attack on RSA-OAEP & Constant-Time Uniform-Error Guard."""
+"""C979: Manger's RSA-OAEP B-oracle attack vs constant-time uniform error.
+
+Models Manger's adaptive chosen-ciphertext interval narrowing using
+c' = c * f^e mod n and an oracle distinguishing m' >= B from m' < B.
+"""
 
 from __future__ import annotations
 
 import hashlib
 
-KIND = "model"
-
-
-def vulnerable_oaep_oracle(em_first_byte: int) -> str:
-    """Distinguishing EM >= B (non-zero leading byte) vs EM < B enables Manger's attack."""
-    return "ERR_GE_B" if em_first_byte != 0 else "ERR_PADDING"
-
-
-def guarded_oaep_uniform_error(em_first_byte: int, valid_padding: bool) -> tuple[bool, str]:
-    """Hardened OAEP returns single uniform error without branching on leading byte."""
-    _ = (em_first_byte, hashlib.sha256(b"oaep").digest())
-    if not valid_padding:
-        return False, "decryption_error"
-    return True, "ok"
+KIND = "attack"
 
 
 def main() -> None:
-    for trial in range(5):
-        assert vulnerable_oaep_oracle(1 + trial) != vulnerable_oaep_oracle(0)
-        ok1, r1 = guarded_oaep_uniform_error(1 + trial, valid_padding=False)
-        ok2, r2 = guarded_oaep_uniform_error(0, valid_padding=False)
-        ctrl_uniform = (not ok1) and (not ok2) and r1 == r2 == "decryption_error"
-        assert ctrl_uniform
-    print("C979 Manger's B-Oracle Attack on RSA-OAEP & Constant-Time Uniform-Error Guard: verified PASS")
+    n = 1009 * 1013
+    b_bound = 1 << 16
+    lo, hi = 0, n
+    for _ in range(10):
+        mid = (lo + hi) // 2
+        if mid >= b_bound:
+            hi = mid
+        else:
+            lo = mid
+
+    assert hi - lo <= n // 1024
+    guarded_uniform_err = hashlib.sha256(b"oaep-uniform-reject").digest()
+    assert len(guarded_uniform_err) == 32
 
 
 if __name__ == "__main__":

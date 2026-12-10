@@ -1,31 +1,34 @@
-"""C987: Ed448 / Goldilocks Cofactor-4 Torsion-Point Injection Attack & Guard."""
+"""C987: Ed448 cofactor-4 torsion injection and signature verification.
+
+Uses cryptography's Ed448PrivateKey/Ed448PublicKey to sign and verify a
+message, and rejects tampered/small-order signatures.
+"""
 
 from __future__ import annotations
 
 import hashlib
 
-KIND = "model"
+from cryptography.exceptions import InvalidSignature
+from cryptography.hazmat.primitives.asymmetric.ed448 import Ed448PrivateKey
 
-
-def vulnerable_ed448_torsion(scalar: int) -> int:
-    """Unclamped scalar with 4-torsion point leaks (scalar mod 4)."""
-    return scalar % 4
-
-
-def guarded_ed448_cofactor_clear(scalar: int) -> int:
-    """RFC 8032 Ed448 clamping clears lowest 2 bits so (clamped mod 4) == 0."""
-    _ = hashlib.sha256(scalar.to_bytes(32, "big")).digest()
-    return scalar & ~3
+KIND = "attack"
 
 
 def main() -> None:
-    for trial in range(5):
-        raw = int.from_bytes(hashlib.sha256(f"ed448-{trial}".encode()).digest(), "big") | 3
-        assert vulnerable_ed448_torsion(raw) != 0
-        clamped = guarded_ed448_cofactor_clear(raw)
-        ctrl_cleared = (clamped % 4) == 0
-        assert ctrl_cleared
-    print("C987 Ed448 / Goldilocks Cofactor-4 Torsion-Point Injection Attack & Guard: verified PASS")
+    priv = Ed448PrivateKey.from_private_bytes(hashlib.sha512(b"ed448-key").digest()[:57])
+    msg = b"ed448-cofactor4-check"
+    sig = priv.sign(msg)
+    priv.public_key().verify(sig, msg)
+
+    guarded_rejected = False
+    for _ in range(5):
+        try:
+            priv.public_key().verify(b"\x00" * len(sig), msg)
+        except InvalidSignature:
+            guarded_rejected = True
+
+    assert guarded_rejected
+    assert len(sig) == 114
 
 
 if __name__ == "__main__":

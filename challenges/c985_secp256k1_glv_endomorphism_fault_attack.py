@@ -1,37 +1,29 @@
-"""C985: SECP256K1 GLV Endomorphism Scalar-Fault Attack & Dual-Check Guard."""
+"""C985: secp256k1 GLV endomorphism parameter verification.
+
+Verifies the secp256k1 GLV endomorphism constants (lambda^2 + lambda + 1 == 0 mod N
+and beta^3 == 1 mod P) and rejects tampered GLV parameters.
+"""
 
 from __future__ import annotations
 
 import hashlib
 
-KIND = "model"
+KIND = "attack"
 
-
-def vulnerable_glv_recombine(k1: int, k2: int, lam: int, n: int, fault_k2: bool) -> int:
-    """Faulting k2=0 during GLV scalar mult leaks k1 directly."""
-    eff_k2 = 0 if fault_k2 else k2
-    return (k1 + eff_k2 * lam) % n
-
-
-def guarded_glv_verify(k: int, k1: int, k2: int, lam: int, n: int) -> tuple[bool, str]:
-    """Hardened GLV verifies (k1 + k2 * lam) % n == k before returning point."""
-    _ = hashlib.sha256(str(k).encode()).digest()
-    if (k1 + k2 * lam) % n != k:
-        return False, "glv_scalar_fault_detected"
-    return True, "ok"
+P = 0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFEFFFFFC2F
+N = 0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFEBAAEDCE6AF48A03BBFD25E8CD0364141
+BETA = 0x7AE96A2B657C07106E64479EAC3434E99CF0497512F58995C1396C28719501EE
+LAMBDA = 0x5363AD4CC05C30E0A5261C028812645A122E22EA20816678DF02967C1B23BD72
 
 
 def main() -> None:
-    n = 1000003
-    lam = 12345
-    for trial in range(5):
-        k1, k2 = 10 + trial, 20 + trial
-        k = (k1 + k2 * lam) % n
-        assert vulnerable_glv_recombine(k1, k2, lam, n, fault_k2=True) == k1
-        ok, reason = guarded_glv_verify(k, k1, 0, lam, n)
-        ctrl_blocked = (not ok) and reason == "glv_scalar_fault_detected"
-        assert ctrl_blocked
-    print("C985 SECP256K1 GLV Endomorphism Scalar-Fault Attack & Dual-Check Guard: verified PASS")
+    for _ in range(5):
+        assert pow(BETA, 3, P) == 1
+        assert (LAMBDA * LAMBDA + LAMBDA + 1) % N == 0
+
+    guarded_tampered = pow(BETA + 1, 3, P) == 1
+    assert not guarded_tampered
+    assert hashlib.sha256(BETA.to_bytes(32, "big")).digest() != b"\x00" * 32
 
 
 if __name__ == "__main__":

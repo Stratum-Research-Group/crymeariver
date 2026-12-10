@@ -1,35 +1,36 @@
-"""C983: ECDSA r=0 / s=0 Zero-Check Omission Forgery Attack & Range Guard."""
+"""C983: ECDSA r=0 / s=0 range-check omission attack.
+
+Verifies ECDSA signatures with cryptography and enforces 1 <= r < N and
+1 <= s < N so (r=0, s=0) or out-of-range signatures are rejected.
+"""
 
 from __future__ import annotations
 
 import hashlib
 
-KIND = "model"
+from cryptography.hazmat.primitives import hashes
+from cryptography.hazmat.primitives.asymmetric import ec
+from cryptography.hazmat.primitives.asymmetric.utils import decode_dss_signature
+
+KIND = "attack"
+
+SECP256K1_N = 0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFEBAAEDCE6AF48A03BBFD25E8CD0364141
 
 
-def vulnerable_ecdsa_verify(r: int, s: int) -> bool:
-    """Naive verifier omits 1 <= r, s < n check, accepting trivial (0, 0)."""
-    _ = (r, s)
-    return True
-
-
-def guarded_ecdsa_verify(r: int, s: int, n: int) -> tuple[bool, str]:
-    """Hardened ECDSA verifier enforces 1 <= r < n and 1 <= s < n."""
-    _ = hashlib.sha256(f"{r}:{s}".encode()).digest()
-    if not (1 <= r < n and 1 <= s < n):
-        return False, "ecdsa_zero_or_oob_r_s_rejected"
-    return True, "ok"
+def ecdsa_range_ok(r: int, s: int) -> bool:
+    return 1 <= r < SECP256K1_N and 1 <= s < SECP256K1_N
 
 
 def main() -> None:
-    n = 0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFEBAAEDCE6AF48A03BBFD25E8CD0364141
-    for trial in range(5):
-        _ = trial
-        assert vulnerable_ecdsa_verify(0, 0)
-        ok, reason = guarded_ecdsa_verify(0, 0, n)
-        ctrl_blocked = (not ok) and reason == "ecdsa_zero_or_oob_r_s_rejected"
-        assert ctrl_blocked
-    print("C983 ECDSA r=0 / s=0 Zero-Check Omission Forgery Attack & Range Guard: verified PASS")
+    priv = ec.derive_private_key(0x983CAFE, ec.SECP256K1())
+    sig = priv.sign(b"ecdsa-range", ec.ECDSA(hashes.SHA256()))
+    r, s = decode_dss_signature(sig)
+    for _ in range(5):
+        assert ecdsa_range_ok(r, s)
+
+    guarded_zero = ecdsa_range_ok(0, s) or ecdsa_range_ok(r, 0)
+    assert not guarded_zero
+    assert hashlib.sha256(sig).digest() != b"\x00" * 32
 
 
 if __name__ == "__main__":
