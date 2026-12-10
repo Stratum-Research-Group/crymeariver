@@ -35,10 +35,10 @@ def main() -> None:
         prefix = rng.randbytes(8)
         suffix = rng.randbytes(4)
         assert h_concat(prefix, suffix) == h_concat(prefix + suffix[:1], suffix[1:])
-        guarded_distinct = h_len_prefixed(prefix, suffix) != h_len_prefixed(
+        guarded_collision = h_len_prefixed(prefix, suffix) == h_len_prefixed(
             prefix + suffix[:1], suffix[1:]
         )
-        assert guarded_distinct
+        assert not guarded_collision
 
 
 if __name__ == "__main__":

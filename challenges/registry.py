@@ -12,7 +12,7 @@ CHALLENGE_RE = re.compile(r"^c(\d+)([a-z]?)_(.+)\.(py|sage)$")
 FAST_SKIP_PREFIXES = ()
 FAST_FLAG_PREFIXES = ("c3_", "c5_", "c10_", "c19_", "c24_", "c34_", "c253_", "c284_", "c701_")
 TIMING_SENSITIVE_PREFIXES = ("c27_", "c43_", "c59_", "c61_", "c76_", "c701_")
-META_GATE_PREFIXES = ("c100_", "c200_", "c250_", "c300_", "c350_", "c400_", "c500_", "c550_", "c600_", "c700_")
+META_GATE_PREFIXES = ("c100_", "c200_", "c250_", "c300_", "c350_", "c400_", "c500_", "c550_", "c600_", "c700_", "c800_")
 KIND_RE = re.compile(r'^KIND\s*=\s*["\'](attack|model)["\']\s*$', re.MULTILINE)
 
 
@@ -29,12 +29,32 @@ class ChallengeEntry:
     timing_sensitive: bool = False
     is_meta_gate: bool = False
     kind: str = "attack"
+    strength: str = "self-built"
+
+
+_LIBRARY_IMPORT_RE = re.compile(
+    r"^\s*(?:from|import)\s+(cryptography|kyber_py|dilithium_py|fpylll|sympy|numpy|py_ecc|kernels_ctypes|pqc_and_formal)\b",
+    re.MULTILINE,
+)
+
+
+def infer_strength(src_text: str, ext: str) -> str:
+    """Classify challenge evidence tier: 'vector', 'library', or 'self-built'."""
+    if ext == "sage":
+        return "library"
+    if any(tok in src_text for tok in ("fixtures", ".json", ".h5")) and any(
+        fn in src_text for fn in ("read_text", "json.load", "h5py.File", "open(")
+    ):
+        return "vector"
+    if _LIBRARY_IMPORT_RE.search(src_text):
+        return "library"
+    return "self-built"
 
 
 def infer_category(name: str) -> str:
     """Infer cryptographic category from challenge filename."""
     n = name.lower()
-    if "_chain_" in n:
+    if re.match(r"c6[3-5]\d_chain_", n):
         return "exploit_chains"
     if any(k in n for k in ("_zk_", "zk_", "groth16", "plonk", "plookup", "halo2", "nova_", "stark", "fri_", "logup", "r1cs", "circom", "bulletproof")):
         return "zk_verifiable"
@@ -89,6 +109,7 @@ def discover_challenges(challenges_dir: Path | str = "challenges") -> list[Chall
                 timing_sensitive=any(path.name.startswith(k) for k in TIMING_SENSITIVE_PREFIXES),
                 is_meta_gate=any(path.name.startswith(k) for k in META_GATE_PREFIXES),
                 kind=m_kind.group(1),
+                strength=infer_strength(src_text, ext),
             )
         )
     found.sort(key=lambda e: (e.number, e.suffix, e.script))

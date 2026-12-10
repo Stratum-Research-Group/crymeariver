@@ -17,6 +17,7 @@ KIND = "model"
 ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
+from challenges._common import verify_results_freshness
 from challenges.registry import discover_challenges
 
 
@@ -35,7 +36,11 @@ def main() -> None:
     missing_runner = [p.name for p in py_files + sage_files if p.name not in registered]
     assert not missing_runner, f"Unregistered in registry.py: {missing_runner}"
 
-    print(f"c800_octingentennial_milestone_gate: files={total_files} (py={len(py_files)}, sage={len(sage_files)}) PASS")
+    rows = verify_results_freshness(ROOT, min_rows=800)
+    print(
+        f"c800_octingentennial_milestone_gate: files={total_files} "
+        f"(py={len(py_files)}, sage={len(sage_files)}, results_rows={len(rows)}) PASS"
+    )
 
 
 if __name__ == "__main__":

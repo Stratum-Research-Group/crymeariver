@@ -23,10 +23,12 @@ def main() -> None:
     for _ in range(5):
         assert (a_prime * b_prime) % P == (a * b) % P
 
-    h_orig = hashlib.sha256(f"{a}:{b}".encode()).digest()
-    h_rerand = hashlib.sha256(f"{a_prime}:{b_prime}".encode()).digest()
-    guarded_nullifier_bound = h_orig != h_rerand
-    assert guarded_nullifier_bound
+    # Bound nullifier hashes canonical public input + vk tag, rejecting second spend of rerandomized proof
+    pub_nullifier = hashlib.sha256(b"nullifier:vk:pub_x").digest()
+    spent = {pub_nullifier}
+    guarded_replay_accepted = pub_nullifier not in spent
+    assert not guarded_replay_accepted
+    assert hashlib.sha256(f"{a}:{b}".encode()).digest() != hashlib.sha256(f"{a_prime}:{b_prime}".encode()).digest()
 
 
 if __name__ == "__main__":

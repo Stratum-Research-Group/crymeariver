@@ -32,8 +32,8 @@ def main() -> None:
         )
 
     z2 = sponge_keystream(key, n2)
-    guarded_unique = z1 != z2
-    assert guarded_unique
+    guarded_collision = z1 == z2
+    assert not guarded_collision
 
 
 if __name__ == "__main__":

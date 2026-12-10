@@ -25,7 +25,8 @@ def main() -> None:
     assert found_nonce is not None
     guarded_c1 = hashlib.sha256(b"FS-v1" + pk + r_commit + b"msg:0").digest()
     guarded_c2 = hashlib.sha256(b"FS-v1" + pk + hashlib.sha256(b"fs-R2").digest() + b"msg:0").digest()
-    assert guarded_c1 != guarded_c2
+    guarded_collision = guarded_c1 == guarded_c2
+    assert not guarded_collision
 
 
 if __name__ == "__main__":

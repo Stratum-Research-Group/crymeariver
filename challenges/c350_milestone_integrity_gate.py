@@ -12,7 +12,6 @@ Meta-verification gate confirming the 350-challenge milestone:
 
 KIND = "model"
 import ast
-import json
 import re
 import sys
 from pathlib import Path
@@ -20,6 +19,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
+from challenges._common import verify_results_freshness
 from challenges.registry import discover_challenges
 
 
@@ -48,8 +48,7 @@ def main():
     v_cit, v_pyp, v_chg = cit_m.group(1), pyp_m.group(1), chg_m[-1]
     assert v_cit == v_pyp == v_chg, f"Version mismatch: CITATION={v_cit}, pyproject={v_pyp}, CHANGELOG={v_chg}"
 
-    res_path = ROOT / "RESULTS.json"
-    rows = json.loads(res_path.read_text()) if res_path.exists() else []
+    rows = verify_results_freshness(ROOT, min_rows=350)
     fails = sum(1 for r in rows if "[FAIL]" in r.get("output", ""))
     assert len(rows) >= 350 and fails == 0, f"RESULTS.json check failed: rows={len(rows)}, fails={fails}"
 

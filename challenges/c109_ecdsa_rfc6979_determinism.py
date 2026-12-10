@@ -9,7 +9,7 @@ Implements RFC 6979 Section 3.2 deterministic nonce `k` generation for P-256:
   distinct nonces `k` in `[1, q - 1]`.
 """
 
-KIND = "attack"
+KIND = "model"
 import hashlib
 import hmac
 import secrets

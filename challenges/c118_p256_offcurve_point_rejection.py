@@ -8,7 +8,7 @@ validates NIST P-256 curve membership (`y^2 = x^3 - 3x + b mod p`):
 - `20/20` off-curve points (perturbed `y + 1`) are rejected with `ValueError`.
 """
 
-KIND = "attack"
+KIND = "model"
 from cryptography.hazmat.primitives import serialization
 from cryptography.hazmat.primitives.asymmetric import ec
 

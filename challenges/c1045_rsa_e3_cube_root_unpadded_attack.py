@@ -26,8 +26,9 @@ def main() -> None:
         b"42",
         padding.OAEP(mgf=padding.MGF1(hashes.SHA256()), algorithm=hashes.SHA256(), label=None),
     )
-    guarded_full_width = len(oaep_ct) == 256
-    assert guarded_full_width
+    oaep_int = int.from_bytes(oaep_ct, "big")
+    guarded_small_cube_leak = len(oaep_ct) == 256 and (math.isqrt(oaep_int // m) == m)
+    assert not guarded_small_cube_leak
 
 
 if __name__ == "__main__":

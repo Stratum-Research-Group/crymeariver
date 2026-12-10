@@ -3,3 +3,5 @@ cysignals==1.13.1; python_version >= "3.13"
 fpylll==0.6.4
 kyber-py==1.2.0
 dilithium-py==1.4.0
+py-ecc==8.0.0
+pytest-xdist==3.6.1

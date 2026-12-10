@@ -304,7 +304,7 @@
 - **C297 (`c297_batch_verify_rogue_cancellation.py`)**: Schnorr / EdDSA unweighted batch-verification rogue cancellation vs. random per-signature weights (`20/20` vs `0/20`).
 - **C298 (`c298_blind_rsa_factor_reuse_link.py`)**: Blind-RSA (RFC 9474) unlinkability break on blinding-factor reuse vs. fresh CSPRNG blinding factors (`20/20` vs `0/20`).
 
-- **C299 (`c299_sidh_torsion_aux_attack.py`)**: SIDH / isogeny torsion-point auxiliary-information 2-adic bit recovery (Castryck-Decru model) vs. CSIDH/SQIsign without auxiliary torsion images (`10/10` vs `0/10`).
+- **C299 (`c299_sidh_torsion_aux.py`)**: SIDH / isogeny torsion-point auxiliary-information 2-adic bit recovery (Castryck-Decru model) vs. CSIDH/SQIsign without auxiliary torsion images (`10/10` vs `0/10`).
 - **C300 (`c300_tricentennial_milestone_gate.py`)**: Tricentennial Milestone integrity gate (`>= 300` challenge files, docstrings, registry, version sync, `RESULTS.json` 0 FAIL).
 - **C301 (`c301_bip32_nonhardened_key_escalation.py`)**: BIP-32 HD wallet non-hardened child private-key escalation to master key vs. hardened derivation (`20/20` vs `0/20`).
 - **C302 (`c302_pedersen_trapdoor_equivocation.py`)**: Pedersen commitment binding break via known discrete-log trapdoor `h = g^alpha` vs. NUMS generator (`20/20` vs `0/20`).
@@ -430,7 +430,7 @@
 - **C411 (`c411_ckks_fhe_li_micciancio_key_recovery.py`)**: CKKS approximate FHE unflooded decryption exact-error linear key recovery (Li-Micciancio) vs. post-decryption flooding noise.
 - **C412 (`c412_signal_x3dh_missing_opk_replay.py`)**: Signal X3DH stripped-OPK initial handshake replay deriving identical root key vs. `(IK_A, EK_A)` replay cache.
 - **C413 (`c413_bulletproofs_unconstrained_bit_decomposition.py`)**: Bulletproofs range-proof missing Booleanity constraint `b*(b-1)=0` infinite-mint negative-amount forgery vs. full bit-wire constraint.
-- **C414 (`c414_frost_threshold_schnorr_drijvers_parallel_attack.py`)**: FROST / MuSig1 unbound parallel-session nonce linearity key extraction vs. per-participant binding factor `rho_i`.
+- **C414 (`c414_frost_threshold_schnorr_drijvers_parallel.py`)**: FROST / MuSig1 unbound parallel-session nonce linearity key extraction vs. per-participant binding factor `rho_i`.
 - **C415 (`c415_poseidon_sponge_capacity_overwrite_collision.py`)**: ZK-friendly sponge (Poseidon) capacity-lane overwrite instant collision vs. rate-only absorption.
 - **C416 (`c416_blind_rsa_unblinded_factor_oracle_forgery.py`)**: Textbook Blind RSA homomorphic multiplicative forgery `S(m1*m2)` vs. RFC 9474 RSABSSA randomized PSS encoding.
 - **C417 (`c417_aes_ocb2_minimal_block_forgery.py`)**: AES-OCB2 Inoue-Minematsu 1-block forgery (`p=1.0`) vs. OCB3 domain-separated tag.
@@ -503,7 +503,7 @@
 - **C484 (`c484_rsa_bleichenbacher_06_cube_root_forge.py`)**: Bleichenbacher '06 forging RSA-2048 `e=3` signatures via integer cube root (zero key knowledge) vs. strict PKCS#1 v1.5.
 - **C485 (`c485_crime_breach_compression_oracle_secret_recovery.py`)**: CRIME / BREACH decrypting AES-256-GCM traffic byte-by-byte via ciphertext length alone vs. disabling compression.
 - **C486 (`c486_dsks_ecdsa_public_key_recovery_claim.py`)**: Duplicate-Signature Key Selection (DSKS) crafting `pk_bob != pk_alice` verifying Alice's exact `(r, s)` vs. `H(pk || m)`.
-- **C487 (`c487_merkle_damgard_herding_nostradamus_attack.py`)**: Kelsey-Kohno Nostradamus/Herding attack funneling post-event prefix into a pre-committed hash via 16-leaf diamond.
+- **C487 (`c487_merkle_damgard_herding_nostradamus.py`)**: Kelsey-Kohno Nostradamus/Herding attack funneling post-event prefix into a pre-committed hash via 16-leaf diamond.
 - **C488 (`c488_polyglot_collision_dual_execution_branch.py`)**: Polyglot hash collision executing opposite payloads under the exact same weak-MD digest vs. SHA-256.
 - **C489 (`c489_shamir_blind_homomorphic_secret_mutation.py`)**: Shamir blind homomorphic share transformation mutating `S -> 2S+777` without reconstructing `S` vs. Feldman VSS.
 - **C490 (`c490_quantum_grover_amplitude_amplification_sqrt_search.py`)**: Grover's quantum amplitude amplification finding a 10-bit key in 25 queries (`p > 0.999` vs. `0.024` classical).
@@ -627,7 +627,7 @@
 | **C603** | `c603_zk_stark_air_missing_boundary_constraint.py` | Advanced ZK | STARK AIR omits final boundary constraint, accepting forged public output | Enforce initial, transition, and final boundary constraints |
 | **C604** | `c604_zk_logup_multiplicity_overflow_soundness.py` | Advanced ZK | LogUp multiplicity wrap-around mod `p` cancels bogus witness entries | Enforce `witness_len < p` and range-check `0 <= m_j <= witness_len` |
 | **C605** | `c605_zk_recursive_snark_frozen_heart_fiat_shamir.py` | Advanced ZK | Recursive SNARK Fiat-Shamir omits `pub_in`, allowing statement replay | Absorb `VK || pub_in || R` into Fiat-Shamir transcript |
-| **C606** | `c606_pqc_uov_kipnis_shamir_oil_subspace_attack.py` | PQC / Algebraic | Balanced OV (`v = o`) leaves oil subspace invariant under `P1^-1 * P2` | Use unbalanced UOV (`v >= 2*o`) |
+| **C606** | `c606_pqc_uov_kipnis_shamir_oil_subspace.py` | PQC / Algebraic | Balanced OV (`v = o`) leaves oil subspace invariant under `P1^-1 * P2` | Use unbalanced UOV (`v >= 2*o`) |
 | **C607** | `c607_pqc_ntru_overstretched_subfield_norm_leak.py` | PQC / Algebraic | Overstretched NTRU modulus `q >> N^2` leaks short vector via subfield norm | Keep NTRU modulus tight (`q ~ O(N)`) |
 | **C608** | `c608_pqc_rlwe_non_spherical_error_bias_distinguisher.py` | PQC / Algebraic | Non-zero-mean LWE error distribution creates trivial distinguisher | Sample noise from zero-mean Centered Binomial Distribution (CBD) |
 | **C609** | `c609_quantum_simon_even_mansour_period_recovery.py` | Quantum | 1-round Even-Mansour has hidden XOR period `k1` recoverable in `O(n)` Simon queries | Use multi-round Q2-secure constructions / larger block sizes |
@@ -648,7 +648,7 @@
 | **C619** | `c619_hw_masked_b2a_glitch_probing_leak.py` | Hardware / Silicon | Combinational glitch recombines 1st-order masked shares `(x0, x1)` | Pipeline register barrier (DOM / TI) |
 | **C620** | `c620_hw_second_order_cpa_masked_aes_sbox.py` | Hardware / Silicon | 2nd-order centered-product CPA breaks 1st-order Boolean masking | 2nd-order (3-share) masking |
 | **C621** | `c621_mpc_threshold_ecdsa_bitforge_paillier_range_omission.py` | MPC / Threshold | Small-factor Paillier modulus `N` without `fac` ZK proof leaks share via CRT | CGGMP21 Paillier-Blum + no-small-factors ZK proofs |
-| **C622** | `c622_mpc_frost_musig2_rogue_key_aggregation_attack.py` | MPC / Threshold | Naive Schnorr multisig `X1 * X2` allows rogue-key cancellation `g^d * X1^-1` | MuSig2/FROST KeyAgg coefficients `a_i = H(L || X_i)` |
+| **C622** | `c622_mpc_frost_musig2_rogue_key_aggregation.py` | MPC / Threshold | Naive Schnorr multisig `X1 * X2` allows rogue-key cancellation `g^d * X1^-1` | MuSig2/FROST KeyAgg coefficients `a_i = H(L || X_i)` |
 | **C623** | `c623_fhe_ckks_ind_cpad_approximate_key_recovery.py` | FHE | CKKS approximate decryption leaks exact noise `e`, recovering `s` in 1 query | Statistical noise-flooding (smudging) before decryption |
 | **C624** | `c624_mpc_ot_chou_orlandi_malleability_check.py` | MPC / OT | Chou-Orlandi OT without subgroup check accepts `B = 1` collapsing `k0` | Enforce `1 < B < p` and `B^q == 1` + transcript KDF |
 | **C625** | `c625_mpc_psi_ca_malicious_receiver_size_probe.py` | MPC / PSI | Undeduplicated PSI-CA receiver multiset amplifies membership signal | Deduplicate receiver inputs / OPRF set-uniqueness |

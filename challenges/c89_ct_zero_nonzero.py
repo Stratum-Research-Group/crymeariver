@@ -5,7 +5,7 @@ Verifies branchless 64-bit zero/nonzero checks in libcrypto_kernels.so across
 10,000 random and boundary inputs (0, 1, 2^63, 2^64-1).
 """
 
-KIND = "attack"
+KIND = "model"
 
 import random
 import sys

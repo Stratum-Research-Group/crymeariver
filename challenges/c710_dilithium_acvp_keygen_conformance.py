@@ -21,10 +21,10 @@ _EXPECTED = _ROOT / "tests" / "fixtures" / "acvp" / "ML-DSA-keyGen-FIPS204.expec
 _DSA_MAP = {"ML-DSA-44": ML_DSA_44, "ML-DSA-65": ML_DSA_65, "ML-DSA-87": ML_DSA_87} if _HAS_DSA else {}
 
 
-def main() -> None:
+def main():
     if not _HAS_DSA:
-        print("[SKIP] C710 ML-DSA ACVP Conformance: skipped (dilithium-py not installed)")
-        return
+        print("C710 ML-DSA ACVP Conformance: skipped (dilithium-py not installed)")
+        return {'skipped': True}
 
     assert _PROMPT.exists() and _EXPECTED.exists(), f"Missing ACVP fixtures: {_PROMPT}"
     p_data = json.loads(_PROMPT.read_text(encoding="utf-8"))
@@ -52,4 +52,6 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    _res = main()
+    if isinstance(_res, dict) and _res.get("skipped"):
+        raise SystemExit(77)

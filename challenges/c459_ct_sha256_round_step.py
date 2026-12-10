@@ -7,7 +7,7 @@ kernel across 5,000 random working states, round constants, and message
 schedule words against a reference Python SHA-256 round implementation.
 """
 
-KIND = "attack"
+KIND = "model"
 import sys
 from pathlib import Path
 

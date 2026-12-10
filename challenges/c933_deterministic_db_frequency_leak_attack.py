@@ -24,8 +24,8 @@ def main() -> None:
         aead.encrypt(hashlib.sha256(f"n-{i}".encode()).digest()[:12], b"active", b"")
         for i in range(5)
     ]
-    guarded_unique = len(set(rand_cts)) == 5
-    assert guarded_unique
+    guarded_collisions = len(rand_cts) - len(set(rand_cts))
+    assert guarded_collisions == 0
 
 
 if __name__ == "__main__":

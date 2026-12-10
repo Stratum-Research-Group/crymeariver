@@ -66,10 +66,10 @@ def _seed_mlkem(seed: int):
     return _det_rng
 
 
-def main() -> None:
+def main():
     if not _HAS_KYBER:
-        print("[SKIP] C701 ML-KEM-768 FO Implicit Rejection: skipped (kyber-py not installed)")
-        return
+        print("C701 ML-KEM-768 FO Implicit Rejection: skipped (kyber-py not installed)")
+        return {'skipped': True}
 
     n_pairs = 28 if "--fast" in sys.argv else 40
     vuln_t_stats: list[float] = []
@@ -152,4 +152,6 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    _res = main()
+    if isinstance(_res, dict) and _res.get("skipped"):
+        raise SystemExit(77)

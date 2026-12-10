@@ -3,11 +3,14 @@
 
 from __future__ import annotations
 
+import json
 import math
 import os
 import random
 import statistics
+import subprocess
 import time
+from pathlib import Path
 from typing import Callable, Iterable, Sequence
 
 
@@ -109,3 +112,31 @@ def parse_challenge_tags(lines: Iterable[str]) -> str:
         if "skipped" in low:
             saw_skip = True
     return "SKIP" if saw_skip else "OK"
+
+
+def verify_results_freshness(root: str | os.PathLike[str], min_rows: int = 1060) -> list[dict]:
+    """Load RESULTS.json and verify >= min_rows, 0 [FAIL], and non-stale commit."""
+    root_path = Path(root).resolve()
+    res_path = root_path / "RESULTS.json"
+    assert res_path.exists(), f"Missing RESULTS.json at {res_path}"
+    data = json.loads(res_path.read_text(encoding="utf-8"))
+    rows: list[dict] = data.get("results", data) if isinstance(data, dict) else data
+    fails = sum(1 for r in rows if "[FAIL]" in str(r.get("output", "")))
+    assert len(rows) >= min_rows and fails == 0, f"RESULTS.json check failed: rows={len(rows)}, fails={fails}"
+
+    head = subprocess.check_output(["git", "rev-parse", "--short", "HEAD"], cwd=root_path, text=True).strip()
+    last_full = subprocess.check_output(
+        ["git", "rev-list", "-1", "HEAD", "--", "challenges", "crymeariver_cli.py"],
+        cwd=root_path,
+        text=True,
+    ).strip()
+    allowed = {head}
+    if last_full:
+        last_short = subprocess.check_output(
+            ["git", "rev-parse", "--short", last_full], cwd=root_path, text=True
+        ).strip()
+        allowed.add(last_short)
+    commits = {str(r.get("commit", "")).strip() for r in rows}
+    stale = sorted(commits - allowed)
+    assert not stale, f"RESULTS.json stale: commits={sorted(commits)} not in allowed {sorted(allowed)}"
+    return rows

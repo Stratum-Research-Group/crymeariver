@@ -46,9 +46,12 @@ def main() -> None:
     recovered_bits = "".join("1" if op == "SM" else "0" for op in leaky_trace)
     assert int(recovered_bits, 2) == secret_exp
 
+    ct_leak_diffs = 0
     for _ in range(10):
         ct_res, ct_trace = constant_time_montgomery_ladder(7, secret_exp, 65537)
-        assert ct_res == res and len(set(ct_trace)) == 1
+        assert ct_res == res
+        ct_leak_diffs += len(set(ct_trace)) - 1
+    assert ct_leak_diffs == 0
     assert pow(7, secret_exp, 65537) == res
     assert hashlib.sha256(recovered_bits.encode()).digest() == hashlib.sha256(bin(secret_exp)[2:].encode()).digest()
 

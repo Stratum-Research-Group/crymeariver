@@ -29,10 +29,10 @@ def main() -> None:
 
     siv1 = AESGCMSIV(key).encrypt(nonce, p1, b"")
     siv2 = AESGCMSIV(key).encrypt(nonce, p2, b"")
-    guarded_siv_no_xor = bytes(a ^ b for a, b in zip(siv1[:16], siv2[:16], strict=True)) != bytes(
+    guarded_siv_xor_leak = bytes(a ^ b for a, b in zip(siv1[:16], siv2[:16], strict=True)) == bytes(
         a ^ b for a, b in zip(p1, p2, strict=True)
     )
-    assert guarded_siv_no_xor
+    assert not guarded_siv_xor_leak
 
 
 if __name__ == "__main__":

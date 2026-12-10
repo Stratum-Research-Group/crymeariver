@@ -513,6 +513,10 @@ def test_c156_to_c162_smoke():
     r160 = c160.main()
     assert r160["multicollisions"] == 10 and r160["sha256_ctrl"] == 0
     r161 = c161.main()
+    if r161 is None or r161.get("skipped"):
+        import pytest
+
+        pytest.skip("fpylll not installed")
     assert r161["recovered"] == 10 and r161["high_density_ctrl"] == 0
     r162 = c162.main()
     assert r162["factored"] == 20 and r162["wrong_phi_ctrl"] == 0

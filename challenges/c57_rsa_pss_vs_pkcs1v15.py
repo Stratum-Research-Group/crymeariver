@@ -6,7 +6,7 @@ Demonstrates that PKCS#1 v1.5 produces identical signatures for repeated message
 RSA-PSS produces distinct, unlinkable randomized signatures per signing call.
 """
 
-KIND = "attack"
+KIND = "model"
 
 import time
 from cryptography.hazmat.primitives import hashes

@@ -22,8 +22,8 @@ def main() -> None:
 
     g1 = priv.sign(msg, padding.PSS(mgf=padding.MGF1(hashes.SHA256()), salt_length=32), hashes.SHA256())
     g2 = priv.sign(msg, padding.PSS(mgf=padding.MGF1(hashes.SHA256()), salt_length=32), hashes.SHA256())
-    guarded_randomized = g1 != g2
-    assert guarded_randomized
+    guarded_collision = g1 == g2
+    assert not guarded_collision
 
 
 if __name__ == "__main__":

@@ -52,7 +52,7 @@ def solve_lwe_bkz(n: int, m: int, q: int, sigma_bound: int, seed: int) -> bool:
 def main():
     if not _HAS_FPYLLL:
         print("C24 LWE BKZ Ladder: skipped (fpylll not installed)")
-        return
+        return {'skipped': True}
     import sys
     q = 3329
     dims = ((20, 40),) if "--fast" in sys.argv else ((20, 40), (30, 60), (40, 80))
@@ -113,4 +113,6 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    _res = main()
+    if isinstance(_res, dict) and _res.get("skipped"):
+        raise SystemExit(77)

@@ -27,6 +27,7 @@ extras = [
     "fpylll>=0.6.0",
     "kyber-py>=1.0.0",
     "dilithium-py>=1.0.0",
+    "py-ecc>=8.0.0",
 ]
 
 [tool.pytest.ini_options]
@@ -37,6 +38,7 @@ markers = [
     "symmetric: Symmetric, AEAD, hash, and KDF challenges",
     "pqc: Lattice and post-quantum challenges",
     "ct_kernels: C++20 branchless/constant-time kernel tests",
+    "timing_sensitive: Timing-sensitive side-channel challenges",
 ]
 
 [tool.ruff.lint]

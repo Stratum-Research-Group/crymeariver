@@ -7,7 +7,7 @@ Verifies the branchless C++20 `c_ct_keccak_chi_row(row[5])` kernel across
 definition `A[x] ^= (~A[(x+1)%5]) & A[(x+2)%5]`.
 """
 
-KIND = "attack"
+KIND = "model"
 import sys
 from pathlib import Path
 

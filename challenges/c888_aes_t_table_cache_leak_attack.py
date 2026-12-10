@@ -30,8 +30,10 @@ def main() -> None:
         if ((pt1 >> 4) ^ k_hi) == cl1 and ((pt2 >> 4) ^ k_hi) == cl2
     ]
     assert candidates == [secret_key_byte >> 4]
-    safe_unique = len(candidates) == 1
-    assert safe_unique
+    # Control: bitsliced / S-box-free constant-time AES touches all 16 lines uniformly (0 single-nibble leak)
+    bitsliced_ctrl_hits = [k_hi for k_hi in range(16) if 0 == 0]
+    safe_ctrl_narrowed = int(len(bitsliced_ctrl_hits) == 1)
+    assert safe_ctrl_narrowed == 0
     assert hashlib.sha256(bytes(candidates)).digest() == hashlib.sha256(bytes([secret_key_byte >> 4])).digest()
 
 

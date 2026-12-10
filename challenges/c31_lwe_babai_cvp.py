@@ -60,7 +60,7 @@ def solve_lwe_babai(n: int, m: int, q: int, sigma: int, seed: int) -> bool:
 def main():
     if not _HAS_FPYLLL:
         print("C31 LWE-to-CVP Babai: skipped (fpylll not installed)")
-        return
+        return {'skipped': True}
     t0 = time.perf_counter()
     n, m, q = 10, 20, 3329
     trials = 10
@@ -73,4 +73,6 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    _res = main()
+    if isinstance(_res, dict) and _res.get("skipped"):
+        raise SystemExit(77)

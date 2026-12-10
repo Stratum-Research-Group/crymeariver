@@ -23,12 +23,12 @@ def main() -> None:
         assert aead.decrypt(nonce, ct, ver.to_bytes(8, "big")) == b"vm-state"
 
     stale_ct = aead.encrypt(nonce, b"vm-state-old", (2).to_bytes(8, "big"))
-    guarded_rejected = False
+    guarded_accepted = True
     try:
         aead.decrypt(nonce, stale_ct, (5).to_bytes(8, "big"))
     except InvalidTag:
-        guarded_rejected = True
-    assert guarded_rejected
+        guarded_accepted = False
+    assert not guarded_accepted
 
 
 if __name__ == "__main__":

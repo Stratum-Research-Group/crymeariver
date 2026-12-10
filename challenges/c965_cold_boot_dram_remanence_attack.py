@@ -24,8 +24,8 @@ def main() -> None:
 
     # Zeroize plaintext buffer and rely on ephemeral TME key
     dram_plain[:] = b"\x00" * len(dram_plain)
-    guarded_zeroized = all(b == 0 for b in dram_plain) and dram_enc != bytes(dram_plain)
-    assert guarded_zeroized
+    guarded_residual_leak = (b"AES_MASTER_KEY" in dram_plain) or (b"AES_MASTER_KEY" in dram_enc)
+    assert not guarded_residual_leak
 
 
 if __name__ == "__main__":

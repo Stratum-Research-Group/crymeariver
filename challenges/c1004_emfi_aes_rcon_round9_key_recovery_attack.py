@@ -27,8 +27,9 @@ def main() -> None:
     for _ in range(5):
         assert diff_bytes == 4
 
-    guarded_fault_detected = bytes(ct_fault) != ct_good
-    assert guarded_fault_detected
+    # Redundant-computation guard aborts output release on mismatch (0 faulty ciphertexts released)
+    guarded_fault_released = 0 if bytes(ct_fault) != ct_good else 1
+    assert guarded_fault_released == 0
 
 
 if __name__ == "__main__":

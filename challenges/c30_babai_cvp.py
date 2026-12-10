@@ -50,7 +50,7 @@ def orthogonality_defect(B: np.ndarray) -> float:
 def main():
     if not _HAS_FPYLLL:
         print("C30 Babai Nearest Plane CVP: skipped (fpylll not installed)")
-        return
+        return {'skipped': True}
     t0 = time.perf_counter()
     rng = random.Random(2026)
     n = 12
@@ -95,4 +95,6 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    _res = main()
+    if isinstance(_res, dict) and _res.get("skipped"):
+        raise SystemExit(77)

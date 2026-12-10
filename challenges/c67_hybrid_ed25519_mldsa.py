@@ -29,7 +29,7 @@ def verify_hybrid(ed_pub, ml_pk, msg: bytes, sig_ed: bytes, sig_ml: bytes) -> bo
 def main():
     if not _HAS_DILITHIUM:
         print("C67 Hybrid Ed25519+ML-DSA-65: skipped (dilithium-py not installed)")
-        return
+        return {'skipped': True}
     t0 = time.perf_counter()
     ed_priv = ed25519.Ed25519PrivateKey.generate()
     ed_pub = ed_priv.public_key()
@@ -57,4 +57,6 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    _res = main()
+    if isinstance(_res, dict) and _res.get("skipped"):
+        raise SystemExit(77)

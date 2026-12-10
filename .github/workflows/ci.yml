@@ -26,7 +26,7 @@ jobs:
           ruff check .
           python3 crymeariver_cli.py audit-repo
           python3 crymeariver_cli.py check-docs
-          python3 crymeariver_cli.py audit-depth
+          python3 crymeariver_cli.py audit-depth --exec
       - name: Build and run C++20 kernels, CT asm gate, sanitizers & unit tests
         run: |
           make clean && make test && make verify-ct-asm && make test-sanitizers && make fuzz-smoke && make test-corpora && make check-results

@@ -30,10 +30,10 @@ def main() -> None:
         )
 
     c3 = aead.encrypt(n2, p2, b"")
-    guarded_unique = bytes(a ^ b for a, b in zip(c1[:16], c3[:16], strict=True)) != bytes(
+    guarded_xor_leak = bytes(a ^ b for a, b in zip(c1[:16], c3[:16], strict=True)) == bytes(
         a ^ b for a, b in zip(p1, p2, strict=True)
     )
-    assert guarded_unique
+    assert not guarded_xor_leak
 
 
 if __name__ == "__main__":

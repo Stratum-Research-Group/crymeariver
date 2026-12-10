@@ -24,7 +24,7 @@ P256_N = 0xFFFFFFFF00000000FFFFFFFFFFFFFFFFBCE6FAADA7179E84F3B9CAC2FC632551
 def main():
     if not _HAS_FPYLLL:
         print("C28 ECDSA LCG Nonces: skipped (fpylll not installed)")
-        return
+        return {'skipped': True}
 
     rng = random.Random(2026)
     # Known-multiplier LCG: k_i = (a * k_{i-1} + c) mod n
@@ -96,4 +96,6 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    _res = main()
+    if isinstance(_res, dict) and _res.get("skipped"):
+        raise SystemExit(77)

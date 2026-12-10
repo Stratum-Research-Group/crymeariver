@@ -29,14 +29,15 @@ def main() -> None:
     assert hmac.compare_digest(alice_priv.exchange(bob_pub), expected_ss)
 
     zero_pub = X25519PublicKey.from_public_bytes(b"\x00" * 32)
-    guarded_rejected = False
+    guarded_zero_accepted = 0
     for _ in range(5):
         try:
             alice_priv.exchange(zero_pub)
+            guarded_zero_accepted += 1
         except ValueError:
-            guarded_rejected = True
+            pass
 
-    assert guarded_rejected
+    assert guarded_zero_accepted == 0
 
 
 if __name__ == "__main__":

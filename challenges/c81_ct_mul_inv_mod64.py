@@ -5,7 +5,7 @@ Verifies 64-bit modular multiplication and constant-time prime-modulus Fermat
 inversion a^(p-2) mod p in libcrypto_kernels.so across 5,000 random inputs.
 """
 
-KIND = "attack"
+KIND = "model"
 
 import random
 import sys

@@ -45,7 +45,7 @@ def main() -> None:
             )
             == secret
         )
-        guarded_rejected = False
+        guarded_accepted = True
         try:
             priv.decrypt(
                 ct,
@@ -56,8 +56,8 @@ def main() -> None:
                 ),
             )
         except ValueError:
-            guarded_rejected = True
-        assert guarded_rejected
+            guarded_accepted = False
+        assert not guarded_accepted
 
 
 if __name__ == "__main__":

@@ -26,17 +26,18 @@ def main():
         hashlib.pbkdf2_hmac("sha256", password, fixed_salt, 1000) for _ in range(users)
     }
 
-    # Control: unique 128-bit random salt per user
+    # Control: unique 128-bit random salt per user (0 collisions across 20 users)
     salted_digests = {
         hashlib.pbkdf2_hmac("sha256", password, os.urandom(16), 1000) for _ in range(users)
     }
+    salted_ctrl_collisions = users - len(salted_digests)
 
     print(
         f"c105_pbkdf2_salt_reuse: fixed_salt_unique={len(fixed_digests)}/{users}, "
         f"random_salt_unique={len(salted_digests)}/{users}"
     )
     assert len(fixed_digests) == 1
-    assert len(salted_digests) == users
+    assert salted_ctrl_collisions == 0
     return {"fixed_unique": len(fixed_digests), "salted_unique": len(salted_digests), "users": users}
 
 

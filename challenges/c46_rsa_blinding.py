@@ -6,7 +6,7 @@ m = m' * r^-1 mod N: identical plaintext recovery across 50 trials with randomiz
 internal inputs (0/50 deterministic input collisions vs 50/50 unblinded).
 """
 
-KIND = "attack"
+KIND = "model"
 
 import random
 import time

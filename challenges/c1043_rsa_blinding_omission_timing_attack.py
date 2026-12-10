@@ -20,14 +20,17 @@ def main() -> None:
     m = 4242
     c = pow(m, e, n)
 
+    blinded_inputs = set()
     for r in range(2, 7):
         c_blind = (c * pow(r, e, n)) % n
+        blinded_inputs.add(c_blind)
         m_blind = pow(c_blind, d, n)
         m_unblind = (m_blind * pow(r, -1, n)) % n
         assert m_unblind == m
 
-    guarded_blinded = hashlib.sha256(str(c).encode()).digest() != hashlib.sha256(str(m).encode()).digest()
-    assert guarded_blinded
+    guarded_blind_collisions = 5 - len(blinded_inputs)
+    assert guarded_blind_collisions == 0
+    assert hashlib.sha256(str(c).encode()).digest() != hashlib.sha256(str(m).encode()).digest()
 
 
 if __name__ == "__main__":

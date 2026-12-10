@@ -25,12 +25,12 @@ def main() -> None:
         assert aead.decrypt(nonce, ct, b"nts-v1") == b"ts=1765350000"
 
     # Unauthenticated/tampered NTP packet fails NTS AEAD verification
-    guarded_rejected = False
+    guarded_accepted = True
     try:
         aead.decrypt(nonce, ct[:-1] + bytes([ct[-1] ^ 1]), b"nts-v1")
     except InvalidTag:
-        guarded_rejected = True
-    assert guarded_rejected
+        guarded_accepted = False
+    assert not guarded_accepted
 
 
 if __name__ == "__main__":

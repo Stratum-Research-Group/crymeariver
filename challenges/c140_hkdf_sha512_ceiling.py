@@ -8,7 +8,7 @@ Verifies RFC 5869 HKDF-SHA512:
 - Requesting `16,321` bytes is cleanly rejected with `ValueError` (`1/1`).
 """
 
-KIND = "attack"
+KIND = "model"
 import os
 from cryptography.hazmat.primitives import hashes
 from cryptography.hazmat.primitives.kdf.hkdf import HKDF

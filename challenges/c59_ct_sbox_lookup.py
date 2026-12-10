@@ -25,7 +25,7 @@ except ImportError:
 def main():
     if not (_ROOT / "libcrypto_kernels.so").exists():
         print("C59 Constant-Time S-Box: skipped (libcrypto_kernels.so not built)")
-        return
+        return {'skipped': True}
     from kernels_ctypes import bench_sbox_ct, sbox_ct_lookup
 
     t0 = time.perf_counter()
@@ -52,4 +52,6 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    _res = main()
+    if isinstance(_res, dict) and _res.get("skipped"):
+        raise SystemExit(77)

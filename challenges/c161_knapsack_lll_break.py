@@ -63,8 +63,8 @@ def lll_knapsack_solve(pub: list[int], target: int) -> list[int] | None:
 
 def main():
     if IntegerMatrix is None or LLL is None:
-        print("[SKIP] C161 Merkle-Hellman Knapsack LLL: skipped (fpylll not installed)")
-        return
+        print("C161 Merkle-Hellman Knapsack LLL: skipped (fpylll not installed)")
+        return {'skipped': True, 'recovered': 0, 'high_density_ctrl': 0}
     trials = 10
     n = 24
     recovered = 0
@@ -93,4 +93,6 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    _res = main()
+    if isinstance(_res, dict) and _res.get("skipped"):
+        raise SystemExit(77)

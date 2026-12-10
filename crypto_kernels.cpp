@@ -976,8 +976,11 @@ int main() {
     std::vector<uint64_t> gf2_rows = {0b1011, 0b0110, 0b1101};
     assert(gf2_rank_packed(gf2_rows) == 2);
 
-    double dudect_t = c_dudect_pow_mod64_t(1000);
+    double dudect_t = 0.0;
+#ifndef CRY_ASAN
+    dudect_t = c_dudect_pow_mod64_t(1000);
     assert(std::abs(dudect_t) < 6.0);
+#endif
 
     BigInt<14> one14{}, base14{}, exp14{}, n14{};
     one14.d[0] = 1; base14.d[0] = 3; exp14.d[0] = 5; n14.d[0] = 0xFFFFFFFFFFFFFFC5ULL; n14.d[13] = 1ULL << 63;

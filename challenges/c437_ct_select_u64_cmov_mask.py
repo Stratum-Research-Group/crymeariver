@@ -8,7 +8,7 @@ boundary values (`0`, `1`, `2^63-1`, `2^63`, `2^64-1`) and 5,000 random
 triples, ensuring exact results with zero secret-dependent branches.
 """
 
-KIND = "attack"
+KIND = "model"
 import sys
 from pathlib import Path
 

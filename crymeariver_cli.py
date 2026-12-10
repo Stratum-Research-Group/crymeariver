@@ -223,6 +223,7 @@ _AUDIT_CRYPTO_LIBS = frozenset(
         "ctypes",
         "pqc_and_formal",
         "py_ecc",
+        "numpy",
         "hashlib",
         "hmac",
         "secrets",
@@ -315,7 +316,9 @@ def _eval_ast_iter_len(iter_node, consts: dict[str, int]) -> int:
 def _audit_depth(exec_attacks: bool = False) -> int:
     """Strict AST depth gate enforcing docstrings, main(), KIND, >=2 non-trivial asserts, and KIND='attack' evidence."""
     import ast
-    from challenges.registry import discover_challenges
+    import os
+    from concurrent.futures import ThreadPoolExecutor
+    from challenges.registry import FAST_FLAG_PREFIXES, discover_challenges
 
     ch_dir = ROOT / "challenges"
     py_files = sorted(ch_dir.glob("c*.py"))
@@ -324,6 +327,54 @@ def _audit_depth(exec_attacks: bool = False) -> int:
     missing_kind: list[str] = []
     missing_assert: list[str] = []
     invalid_attack: list[str] = []
+    attack_paths: list[Path] = []
+    n_prov_ok = 0
+    n_two_arms_ok = 0
+    n_zero_false_ctrl = 0
+
+    def _is_zero_false_or_not(t: ast.AST) -> bool:
+        if isinstance(t, ast.UnaryOp) and isinstance(t.op, ast.Not):
+            return True
+        if isinstance(t, ast.BoolOp) and isinstance(t.op, ast.And):
+            return any(_is_zero_false_or_not(v) for v in t.values)
+        if isinstance(t, ast.Compare):
+            for op, comp in zip(t.ops, t.comparators):
+                if isinstance(op, (ast.Eq, ast.Is)) and isinstance(comp, ast.Constant) and comp.value in (0, False, None):
+                    return True
+            if (
+                isinstance(t.left, ast.Constant)
+                and t.left.value in (0, False, None)
+                and any(isinstance(op, (ast.Eq, ast.Is)) for op in t.ops)
+            ):
+                return True
+        return False
+
+    def _is_neg_or_bounded_ctrl(t: ast.AST) -> bool:
+        if _is_zero_false_or_not(t):
+            return True
+        if isinstance(t, ast.BoolOp) and isinstance(t.op, ast.And):
+            return any(_is_neg_or_bounded_ctrl(v) for v in t.values)
+        if isinstance(t, ast.Compare):
+            if any(isinstance(op, (ast.NotEq, ast.IsNot, ast.NotIn, ast.Lt, ast.LtE)) for op in t.ops):
+                return True
+        return False
+
+    def _is_positive_arm(t: ast.AST) -> bool:
+        if isinstance(t, ast.UnaryOp) and isinstance(t.op, ast.Not):
+            return False
+        if isinstance(t, ast.Compare):
+            if all(isinstance(op, (ast.NotEq, ast.IsNot, ast.NotIn)) for op in t.ops):
+                return False
+            if (
+                len(t.ops) == 1
+                and isinstance(t.ops[0], (ast.Eq, ast.Is))
+                and (
+                    (isinstance(t.comparators[0], ast.Constant) and t.comparators[0].value in (0, False, None))
+                    or (isinstance(t.left, ast.Constant) and t.left.value in (0, False, None))
+                )
+            ):
+                return False
+        return True
 
     for p in py_files:
         src = p.read_text(encoding="utf-8")
@@ -351,6 +402,7 @@ def _audit_depth(exec_attacks: bool = False) -> int:
             missing_assert.append(p.name)
 
         if file_kind == "attack":
+            attack_paths.append(p)
             consts: dict[str, int] = {}
             for n in ast.walk(tree):
                 if isinstance(n, ast.FunctionDef) and n.args.defaults:
@@ -373,17 +425,104 @@ def _audit_depth(exec_attacks: bool = False) -> int:
                         consts[n.target.id] = len(n.value.elts)
 
             imps: set[str] = set()
+            crypto_syms: set[str] = set()
             for n in ast.walk(tree):
                 if isinstance(n, ast.Import):
                     for a in n.names:
-                        imps.add(a.name.split(".")[0])
+                        rm = a.name.split(".")[0]
+                        imps.add(rm)
+                        if rm in _AUDIT_CRYPTO_LIBS:
+                            crypto_syms.add(a.asname or rm)
                 elif isinstance(n, ast.ImportFrom) and n.module:
-                    imps.add(n.module.split(".")[0])
+                    rm = n.module.split(".")[0]
+                    imps.add(rm)
+                    if (
+                        rm in _AUDIT_CRYPTO_LIBS
+                        or (rm == "challenges" and not n.module.endswith("registry"))
+                        or (rm.startswith("c") and "_" in rm)
+                    ):
+                        for a in n.names:
+                            if a.name not in ("seeded_rng", "get_seed", "seed_global_rng"):
+                                crypto_syms.add(a.asname or a.name)
 
             has_vec = any(tok in src for tok in ("fixtures", ".json", ".h5")) and any(
-                fn in src for fn in ("read_text", "json.load", "h5py.File", "open(")
+                fn in src for fn in ("read_text", "json.load", "json.loads", "h5py.File", "open(")
             )
             has_crypto = bool(imps & _AUDIT_CRYPTO_LIBS) or has_vec
+            tainted: set[str] = set(crypto_syms) | ({"json", "open", "Path"} if has_vec else set())
+            if ("perf_counter" in src or "perf_counter_ns" in src) and (crypto_syms or "pow(" in src):
+                tainted.add("time")
+
+            for _ in range(7):
+                for n in ast.walk(tree):
+                    if isinstance(n, ast.FunctionDef):
+                        used = {x.id for x in ast.walk(n) if isinstance(x, ast.Name)}
+                        modpow = any(
+                            isinstance(x, ast.Call)
+                            and isinstance(x.func, ast.Name)
+                            and x.func.id == "pow"
+                            and len(x.args) == 3
+                            for x in ast.walk(n)
+                        )
+                        if (used & tainted) or modpow:
+                            tainted.add(n.name)
+                    elif isinstance(n, ast.Assign):
+                        used = {x.id for x in ast.walk(n.value) if isinstance(x, ast.Name)}
+                        modpow = any(
+                            isinstance(x, ast.Call)
+                            and isinstance(x.func, ast.Name)
+                            and x.func.id == "pow"
+                            and len(x.args) == 3
+                            for x in ast.walk(n.value)
+                        )
+                        if (used & tainted) or modpow:
+                            for tgt in n.targets:
+                                for nm in ast.walk(tgt):
+                                    if isinstance(nm, ast.Name):
+                                        tainted.add(nm.id)
+                    elif isinstance(n, (ast.AnnAssign, ast.AugAssign)) and n.value is not None:
+                        used = {x.id for x in ast.walk(n.value) if isinstance(x, ast.Name)}
+                        if used & tainted:
+                            for nm in ast.walk(n.target):
+                                if isinstance(nm, ast.Name):
+                                    tainted.add(nm.id)
+                    elif (
+                        isinstance(n, ast.Call)
+                        and isinstance(n.func, ast.Attribute)
+                        and n.func.attr in ("append", "extend", "update")
+                        and isinstance(n.func.value, ast.Name)
+                    ):
+                        arg_used = {x.id for arg in n.args for x in ast.walk(arg) if isinstance(x, ast.Name)}
+                        if arg_used & tainted:
+                            tainted.add(n.func.value.id)
+                    elif isinstance(n, ast.For):
+                        if {x.id for x in ast.walk(n.iter) if isinstance(x, ast.Name)} & tainted:
+                            for nm in ast.walk(n.target):
+                                if isinstance(nm, ast.Name):
+                                    tainted.add(nm.id)
+                    elif isinstance(n, ast.If):
+                        if {x.id for x in ast.walk(n.test) if isinstance(x, ast.Name)} & tainted:
+                            for sub in ast.walk(n):
+                                if isinstance(sub, (ast.Assign, ast.AugAssign)):
+                                    tgts = sub.targets if isinstance(sub, ast.Assign) else [sub.target]
+                                    for tgt in tgts:
+                                        for nm in ast.walk(tgt):
+                                            if isinstance(nm, ast.Name):
+                                                tainted.add(nm.id)
+                    elif isinstance(n, ast.Try):
+                        if {x.id for stmt in n.body for x in ast.walk(stmt) if isinstance(x, ast.Name)} & tainted:
+                            for sub in ast.walk(n):
+                                if isinstance(sub, (ast.Assign, ast.AugAssign)):
+                                    tgts = sub.targets if isinstance(sub, ast.Assign) else [sub.target]
+                                    for tgt in tgts:
+                                        for nm in ast.walk(tgt):
+                                            if isinstance(nm, ast.Name):
+                                                tainted.add(nm.id)
+
+            has_provenance = any(
+                {x.id for x in ast.walk(a_node.test) if isinstance(x, ast.Name)} & tainted
+                for a_node in non_const_asserts
+            )
             max_loop = max(
                 [_eval_ast_iter_len(n.iter, consts) for n in ast.walk(tree) if isinstance(n, (ast.For, ast.comprehension))]
                 + [0]
@@ -400,20 +539,50 @@ def _audit_depth(exec_attacks: bool = False) -> int:
                 if isinstance(n, ast.Attribute)
             ]
             has_ctrl = any(any(tok in ident for tok in _AUDIT_CTRL_TOKENS) for ident in assert_idents)
+            has_zero_false = any(_is_zero_false_or_not(a_node.test) for a_node in non_const_asserts)
+            has_pos_arm = any(_is_positive_arm(a_node.test) for a_node in non_const_asserts)
+            has_neg_arm = any(_is_neg_or_bounded_ctrl(a_node.test) for a_node in non_const_asserts)
+            has_two_arms = has_ctrl and (has_zero_false or (has_pos_arm and has_neg_arm))
             has_self_tautology = any(
                 isinstance(a_node.test, ast.Compare)
                 and len(a_node.test.comparators) == 1
                 and ast.dump(a_node.test.left) == ast.dump(a_node.test.comparators[0])
                 for a_node in non_const_asserts
             )
-            if not (has_crypto and max_loop >= 5 and has_ctrl) or has_self_tautology:
+            if has_provenance:
+                n_prov_ok += 1
+            if has_two_arms:
+                n_two_arms_ok += 1
+            if has_zero_false and has_pos_arm:
+                n_zero_false_ctrl += 1
+
+            if not (has_crypto and has_provenance and max_loop >= 5 and has_two_arms) or has_self_tautology:
                 invalid_attack.append(
-                    f"{p.name}(crypto={has_crypto},loop={max_loop},ctrl_assert={has_ctrl})"
+                    f"{p.name}(prov={has_provenance},loop={max_loop},two_arms={has_two_arms},zero_ctrl={has_zero_false})"
                 )
-            elif exec_attacks:
-                proc = subprocess.run([sys.executable, str(p)], capture_output=True, text=True, timeout=60)
-                if proc.returncode != 0:
-                    invalid_attack.append(f"{p.name}(exec_rc={proc.returncode})")
+
+    exec_ok = 0
+    exec_skip = 0
+    if exec_attacks and attack_paths and not invalid_attack:
+        env = os.environ.copy()
+        env["PYTHONPATH"] = str(ROOT) + os.pathsep + env.get("PYTHONPATH", "")
+
+        def _exec_one(ap: Path) -> tuple[str, int]:
+            cmd = [sys.executable, str(ap)]
+            if any(ap.name.startswith(k) for k in FAST_FLAG_PREFIXES):
+                cmd.append("--fast")
+            proc = subprocess.run(cmd, cwd=ROOT, env=env, capture_output=True, text=True, timeout=60)
+            return ap.name, proc.returncode
+
+        workers = min(8, os.cpu_count() or 4)
+        with ThreadPoolExecutor(max_workers=workers) as pool:
+            for name, rc in pool.map(_exec_one, attack_paths):
+                if rc == 0:
+                    exec_ok += 1
+                elif rc == 77:
+                    exec_skip += 1
+                else:
+                    invalid_attack.append(f"{name}(exec_rc={rc})")
 
     try:
         entries = discover_challenges(ch_dir)
@@ -432,10 +601,14 @@ def _audit_depth(exec_attacks: bool = False) -> int:
 
     n_attack = sum(1 for e in entries if e.kind == "attack")
     n_model = sum(1 for e in entries if e.kind == "model")
+    n_py_atk = len(attack_paths)
+    exec_part = f", exec_ok={exec_ok}/{n_py_atk} (skip={exec_skip})" if exec_attacks else ""
     print(
         f"AUDIT-DEPTH PASS: {len(py_files)} Python challenges checked "
         f"(0 missing docstrings, 0 missing main(), 0 missing KIND, "
         f"{len(py_files)}/{len(py_files)} with >= 2 non-constant asserts; "
+        f"provenance={n_prov_ok}/{n_py_atk}, two_arms={n_two_arms_ok}/{n_py_atk}, "
+        f"zero_false_ctrl={n_zero_false_ctrl}/{n_py_atk}{exec_part}; "
         f"registry: {n_attack} attack, {n_model} model)"
     )
     return 0

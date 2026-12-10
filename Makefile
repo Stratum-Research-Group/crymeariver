@@ -21,7 +21,8 @@ cuda: batch_modexp.cu c29_cayley_tensor_qubit.cu
 test: all
 	./crypto_kernels
 	python3 kernels_ctypes.py
-	pytest -q tests/ -k "not hnp"
+	pytest -q tests/ --ignore=tests/test_registry_smoke.py -k "not hnp"
+	python3 -c 'import importlib.util, subprocess, sys; args = ["-n", "4"] if importlib.util.find_spec("xdist") else []; raise SystemExit(subprocess.call([sys.executable, "-m", "pytest", "-q", *args, "tests/test_registry_smoke.py"]))'
 
 full: test
 	python3 p384_hnp_challenge.py
@@ -47,7 +48,7 @@ ci-local: clean all test
 	python3 challenges/run_all.py --fast --json --summary
 
 check-results:
-	python3 -c 'import json, subprocess; head=subprocess.check_output(["git","rev-parse","--short","HEAD"],text=True).strip(); d=json.load(open("RESULTS.json")); assert all("[FAIL]" not in r["output"] for r in d), "FAIL found in RESULTS.json"; stale=sorted({str(r.get("commit")) for r in d}-{head}); assert not stale, f"RESULTS.json stale: {stale} != {head}"; print(f"RESULTS.json OK ({len(d)} rows, 0 FAIL, commit={head})")'
+	python3 -c 'from pathlib import Path; from challenges._common import verify_results_freshness; rows = verify_results_freshness(Path("."), min_rows=1060); commits = sorted({str(r.get("commit")) for r in rows}); print(f"RESULTS.json OK ({len(rows)} rows, 0 FAIL, commits={commits})")'
 
 verify-ct-asm: libcrypto_kernels.so
 	python3 crymeariver_cli.py verify-ct-asm
@@ -56,7 +57,7 @@ dashboard:
 	python3 crymeariver_cli.py build-dashboard
 
 test-sanitizers: crypto_kernels.cpp
-	$(CXX) -O1 -g -std=c++20 -fopenmp -fsanitize=address,undefined -fno-omit-frame-pointer -Wall -Wextra $< -o crypto_kernels_san
+	$(CXX) -O1 -g -std=c++20 -DCRY_ASAN -fopenmp -fsanitize=address,undefined -fno-omit-frame-pointer -Wall -Wextra $< -o crypto_kernels_san
 	./crypto_kernels_san
 	rm -f crypto_kernels_san
 

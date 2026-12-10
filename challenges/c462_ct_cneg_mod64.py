@@ -7,7 +7,7 @@ in ECC point negation and Montgomery ladders) across `a = 0`, `a = 1`,
 `a = mod - 1`, and 10,000 random `(a, mod, cond)` triples.
 """
 
-KIND = "attack"
+KIND = "model"
 import sys
 from pathlib import Path
 

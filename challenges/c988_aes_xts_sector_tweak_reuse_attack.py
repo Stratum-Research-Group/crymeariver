@@ -27,8 +27,8 @@ def main() -> None:
         assert c1[:16] == c2[:16]
 
     c3 = Cipher(algorithms.AES(key), modes.XTS(tweak2)).encryptor().update(p2)
-    guarded_distinct_tweak = c1[:16] != c3[:16]
-    assert guarded_distinct_tweak
+    guarded_tweak_collision = c1[:16] == c3[:16]
+    assert not guarded_tweak_collision
 
 
 if __name__ == "__main__":

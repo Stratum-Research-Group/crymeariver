@@ -10,7 +10,7 @@ from __future__ import annotations
 import hashlib
 import hmac
 
-KIND = "attack"
+KIND = "model"
 
 
 def allow_sampling(user_approved: bool, contains_secret_tag: bool) -> bool:

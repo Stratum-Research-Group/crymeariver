@@ -20,14 +20,15 @@ def main() -> None:
     sig = priv.sign(msg)
     priv.public_key().verify(sig, msg)
 
-    guarded_rejected = False
+    guarded_accepted = 0
     for _ in range(5):
         try:
             priv.public_key().verify(b"\x00" * len(sig), msg)
+            guarded_accepted += 1
         except InvalidSignature:
-            guarded_rejected = True
+            pass
 
-    assert guarded_rejected
+    assert guarded_accepted == 0
     assert len(sig) == 114
 
 

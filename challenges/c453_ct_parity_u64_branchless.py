@@ -6,7 +6,7 @@ Verifies the branchless C++20 XOR-fold `c_ct_parity_u64(uint64_t x)` kernel
 across edge values and 10,000 random 64-bit integers against `x.bit_count() & 1`.
 """
 
-KIND = "attack"
+KIND = "model"
 import sys
 from pathlib import Path
 

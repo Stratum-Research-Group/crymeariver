@@ -8,7 +8,7 @@ values and 10,000 random 64-bit integers, asserting both exact bit
 reversal and involution (`bitrev(bitrev(x)) == x`).
 """
 
-KIND = "attack"
+KIND = "model"
 import sys
 from pathlib import Path
 

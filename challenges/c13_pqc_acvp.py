@@ -104,14 +104,16 @@ def main():
     check_lean_lattice_defs()
     if not _HAS_PQC:
         print("C13 PQC ACVP: skipped (kyber-py / dilithium-py not installed)")
-        return
+        return {'skipped': True}
     if not (A_DIR / "ML-KEM-keyGen-FIPS203.prompt.json").exists():
         print("C13 PQC ACVP: skipped (a/ ACVP vectors not present)")
-        return
+        return {'skipped': True}
     check_ml_kem()
     check_ml_dsa()
     check_slh_dsa()
 
 
 if __name__ == "__main__":
-    main()
+    _res = main()
+    if isinstance(_res, dict) and _res.get("skipped"):
+        raise SystemExit(77)

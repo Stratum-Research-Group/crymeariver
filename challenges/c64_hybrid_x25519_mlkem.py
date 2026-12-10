@@ -34,7 +34,7 @@ def combine_hybrid(ss_x25519: bytes, ss_mlkem: bytes, salt: bytes) -> bytes:
 def main():
     if not _HAS_KYBER:
         print("C64 Hybrid X25519+ML-KEM-768: skipped (kyber-py not installed)")
-        return
+        return {'skipped': True}
     t0 = time.perf_counter()
     trials = 10
     ok, single_comp_ctrl = 0, 0
@@ -70,4 +70,6 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    _res = main()
+    if isinstance(_res, dict) and _res.get("skipped"):
+        raise SystemExit(77)

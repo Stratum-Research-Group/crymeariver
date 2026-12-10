@@ -1,24 +1,32 @@
 #!/usr/bin/env python3
 """
-C100: Suite-Wide Milestone Integrity Gate (C1-C130)
-===================================================
-Verifies the structural integrity of the Crymeariver C1-C130 suite:
+C100: Suite-Wide Milestone Integrity Gate (C1-C1060)
+====================================================
+Verifies the structural integrity of the Crymeariver C1-C1060 suite:
 1. All challenge scripts `challenges/c*.py` and `challenges/c*.sage` exist and
-   cover the milestone count (>= 100 challenge files).
+   cover the full suite count (>= 1060 challenge files).
 2. Every Python challenge script has a non-empty module docstring.
-3. `RESULTS.json` exists, parses cleanly, and has zero `[FAIL]` entries
-   (and at most 4 `[SKIP]` entries for `--fast` / no-SageMath environments).
+3. `RESULTS.json` exists, parses cleanly, matches the latest challenge/CLI commit,
+   and has zero `[FAIL]` entries (and at most `EXPECTED_SKIPS = 11` `[SKIP]`
+   entries for missing optional dependencies / non-SageMath environments).
 """
 
 KIND = "model"
 import ast
 import glob
-import json
 import os
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if ROOT not in sys.path:
+    sys.path.insert(0, ROOT)
+from challenges._common import verify_results_freshness
+
+EXPECTED_SKIPS = 11
 
 
 def main():
-    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    root = ROOT
     py_files = sorted(glob.glob(os.path.join(root, "challenges", "c*.py")))
     sage_files = sorted(glob.glob(os.path.join(root, "challenges", "c*.sage")))
     total_files = len(py_files) + len(sage_files)
@@ -30,10 +38,7 @@ def main():
         if not ast.get_docstring(tree):
             missing_docs.append(os.path.basename(path))
 
-    results_path = os.path.join(root, "RESULTS.json")
-    with open(results_path, "r", encoding="utf-8") as fh:
-        data = json.load(fh)
-    rows = data.get("results", data) if isinstance(data, dict) else data
+    rows = verify_results_freshness(root, min_rows=1060)
     fails = sum(1 for r in rows if "[FAIL]" in str(r.get("output", "")))
     skips = sum(1 for r in rows if "[SKIP]" in str(r.get("output", "")))
 
@@ -75,11 +80,11 @@ def main():
         f"version_sync={version_ok} ({cff_ver}), "
         f"results_rows={len(rows)}, fails={fails}, skips={skips} PASS"
     )
-    assert total_files >= 100, f"expected >=100 challenge files, got {total_files}"
+    assert total_files >= 1060, f"expected >=1060 challenge files, got {total_files}"
     assert len(missing_docs) == 0, f"missing docstrings: {missing_docs}"
     assert len(missing_runner) == 0, f"missing runner scripts: {missing_runner}"
     assert version_ok, f"version drift: cff={cff_ver}, pyproject={pyproj_ver}, changelog={latest_cl_ver}"
-    assert fails == 0 and skips <= 12, f"unexpected fails={fails} or skips={skips}"
+    assert fails == 0 and skips <= EXPECTED_SKIPS, f"unexpected fails={fails} or skips={skips}"
 
 
 if __name__ == "__main__":

@@ -76,7 +76,7 @@ def run_cell(name: str, curve, bits: int, n: int, b: int, m: int, trials: int = 
 def main():
     if not _HAS_FPYLLL:
         print("C5 HNP Grid: skipped (fpylll not installed)")
-        return
+        return {'skipped': True}
     import sys
     fast = "--fast" in sys.argv
     curves = {"P-256": CURVES["P-256"]} if fast else CURVES
@@ -87,4 +87,6 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    _res = main()
+    if isinstance(_res, dict) and _res.get("skipped"):
+        raise SystemExit(77)

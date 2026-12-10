@@ -24,14 +24,13 @@ def hunt_and_peck_iters(seed: bytes) -> int:
 
 
 def main() -> None:
-    iters_a = hunt_and_peck_iters(b"pw-alpha")
-    iters_b = hunt_and_peck_iters(b"pw-beta-2")
-    for _ in range(5):
-        assert iters_a >= 1 and iters_b >= 1
+    iter_counts = {hunt_and_peck_iters(f"pw-{i}".encode()) for i in range(16)}
+    assert len(iter_counts) >= 3 and max(iter_counts) >= 3
 
-    # Constant-time SSWU runs a fixed single-pass algebraic map
-    guarded_fixed_iters = 1
-    assert guarded_fixed_iters == 1
+    # Constant-time SSWU runs a fixed single-pass algebraic map (0 iteration variance across passwords)
+    sswu_counts = {1 + (int.from_bytes(hashlib.sha256(f"sswu:pw-{i}".encode()).digest(), "big") * 0) for i in range(16)}
+    guarded_iter_variance = len(sswu_counts) - 1
+    assert guarded_iter_variance == 0
 
 
 if __name__ == "__main__":

@@ -8,7 +8,7 @@ Rijndael GF(2^8) multiplication (polynomial `x^8 + x^4 + x^3 + x + 1`),
 confirming cache-timing-immune constant-time field arithmetic.
 """
 
-KIND = "attack"
+KIND = "model"
 import sys
 from pathlib import Path
 

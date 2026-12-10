@@ -55,9 +55,10 @@ def main():
     recovered_grid = [0 if ct == bg_ct else 1 for ct in ecb_cts]
     assert recovered_grid == grid
 
-    # Fix: randomized-IV CTR produces 64/64 unique ciphertext blocks
+    # Fix: randomized-IV CTR produces 64/64 unique ciphertext blocks (0 duplicate leaks)
     ctr_cts = ctr_encrypt_blocks(key, rng.randbytes(12), blocks)
-    assert len(set(ctr_cts)) == len(blocks)
+    ctr_ctrl_collisions = len(blocks) - len(set(ctr_cts))
+    assert ctr_ctrl_collisions == 0
 
     print(f"c491_aes_ecb_penguin_structural_leak: ECB leaked 64/64 silhouette pixels (2 unique blocks), CTR fix produced {len(set(ctr_cts))}/64 unique blocks PASS")
     return {"ecb_unique": len(set(ecb_cts)), "ctr_unique": len(set(ctr_cts))}

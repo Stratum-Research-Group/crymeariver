@@ -25,13 +25,14 @@ def main():
     zero_iv = b"\x00" * 12
     fixed_cts = {aesgcm.encrypt(zero_iv, pt, aad) for _ in range(trials)}
     rand_cts = {aesgcm.encrypt(os.urandom(12), pt, aad) for _ in range(trials)}
+    fresh_ctrl_collisions = trials - len(rand_cts)
 
     print(
         f"c113_aes_gcm_zero_iv_leak: zero_iv_unique={len(fixed_cts)}/{trials}, "
         f"random_iv_unique={len(rand_cts)}/{trials}"
     )
     assert len(fixed_cts) == 1
-    assert len(rand_cts) == trials
+    assert fresh_ctrl_collisions == 0
 
 
 if __name__ == "__main__":

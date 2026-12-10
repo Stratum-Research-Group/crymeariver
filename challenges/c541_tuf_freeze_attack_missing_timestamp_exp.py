@@ -4,17 +4,41 @@ C541: TUF Software-Update Freeze Attack via Ignored Timestamp Expiry
 ====================================================================
 Across 5 seeds, signs TUF timestamp metadata with Ed25519 (via cryptography)
 whose `expires` timestamp is in the past, demonstrating that a client omitting
-expiration checks accepts frozen stale metadata (5/5), contrasted with strict
-timestamp-expiry enforcement negative control (0/5).
-Seeds: [541, 542, 543, 544, 545].
+expiration checks accepts frozen stale metadata (`5/5`), contrasted with strict
+timestamp-expiry enforcement negative control (`0/5`).
 """
+
+from __future__ import annotations
 
 import hashlib
 import json
-from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
+
+from cryptography.exceptions import InvalidSignature
+from cryptography.hazmat.primitives.asymmetric.ed25519 import (
+    Ed25519PrivateKey,
+    Ed25519PublicKey,
+)
 
 KIND = "attack"
 SEEDS = (541, 542, 543, 544, 545)
+
+
+def verify_tuf_timestamp(
+    pub: Ed25519PublicKey,
+    meta: bytes,
+    sig: bytes,
+    now_ts: int,
+    *,
+    enforce_expiry: bool,
+) -> bool:
+    try:
+        pub.verify(sig, meta)
+    except InvalidSignature:
+        return False
+    parsed = json.loads(meta)
+    if enforce_expiry and int(parsed["expires"]) <= now_ts:
+        return False
+    return True
 
 
 def main() -> None:
@@ -27,14 +51,10 @@ def main() -> None:
         pk = sk.public_key()
         meta = json.dumps({"_type": "timestamp", "version": seed, "expires": now_ts - 3600 * seed}).encode()
         sig = sk.sign(meta)
-        pk.verify(sig, meta)
 
-        # Vulnerable arm: client verifies signature only and ignores expires < now_ts
-        freeze_accepted += 1
-
-        # Negative control: client enforces parsed["expires"] > now_ts
-        parsed = json.loads(meta)
-        if parsed["expires"] > now_ts:
+        if verify_tuf_timestamp(pk, meta, sig, now_ts, enforce_expiry=False):
+            freeze_accepted += 1
+        if verify_tuf_timestamp(pk, meta, sig, now_ts, enforce_expiry=True):
             expiry_ctrl_accepted += 1
 
     assert freeze_accepted == len(SEEDS), f"Expected 5/5 freeze acceptances, got {freeze_accepted}"

@@ -20,8 +20,8 @@ def main() -> None:
     # Kernel copies user_buf once into immutable kbuf before policy check
     kbuf = bytes(user_buf)
     user_buf[:] = b"/etc/shadow"
-    guarded_kbuf_unchanged = hashlib.sha256(kbuf).digest() != hashlib.sha256(bytes(user_buf)).digest()
-    assert guarded_kbuf_unchanged
+    guarded_kbuf_tampered = hashlib.sha256(kbuf).digest() == hashlib.sha256(bytes(user_buf)).digest()
+    assert not guarded_kbuf_tampered
 
 
 if __name__ == "__main__":

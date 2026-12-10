@@ -7,7 +7,7 @@ lattice/ML-DSA centered-norm checks) across extreme signed boundaries and
 10,000 random signed 64-bit integers.
 """
 
-KIND = "attack"
+KIND = "model"
 import sys
 from pathlib import Path
 

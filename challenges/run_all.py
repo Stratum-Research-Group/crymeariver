@@ -47,10 +47,20 @@ def _run_in_process_worker(args_tuple: tuple[str, str, bool, int | None]):
         with contextlib.redirect_stdout(buf):
             spec.loader.exec_module(mod)
             if hasattr(mod, "main") and callable(mod.main):
-                mod.main()
+                res = mod.main()
+                if isinstance(res, dict) and res.get("skipped"):
+                    raise SystemExit(77)
         elapsed = round(time.perf_counter() - t0, 4)
         lines = buf.getvalue().strip().splitlines() or [f"{entry_id}: OK"]
         return ("OK", 0, elapsed, lines)
+    except SystemExit as exc:
+        elapsed = round(time.perf_counter() - t0, 4)
+        lines = buf.getvalue().strip().splitlines() or [f"{entry_id}: skipped"]
+        if exc.code == 77:
+            return ("SKIP", 77, elapsed, lines)
+        if exc.code in (0, None):
+            return ("OK", 0, elapsed, lines)
+        return ("FAIL", int(exc.code) if isinstance(exc.code, int) else 1, elapsed, lines)
     except BaseException as exc:
         elapsed = round(time.perf_counter() - t0, 4)
         msg = f"{type(exc).__name__}: {exc}" if str(exc) else type(exc).__name__
@@ -207,13 +217,19 @@ def main(argv: list[str] | None = None) -> int:
             return [(entry, "FAIL", 124, elapsed, f"[FAIL] TIMEOUT (>{args.timeout}s)")], True, False
         except subprocess.CalledProcessError as exc:
             elapsed = round(time.perf_counter() - t0, 4)
-            err = (exc.stderr or exc.stdout or str(exc)).strip().splitlines()[-1:] or ["error"]
-            msg = err[0]
-            if "ModuleNotFoundError" in msg and any(
-                pkg in msg for pkg in ("fpylll", "kyber_py", "dilithium_py", "py_ecc")
+            lines = (exc.stdout or exc.stderr or str(exc)).strip().splitlines()
+            msg = (exc.stderr or exc.stdout or str(exc)).strip().splitlines()[-1:] or ["error"]
+            if exc.returncode == 77:
+                skip_ln = lines[0] if lines else f"{entry.id}: skipped"
+                if skip_ln.startswith("[SKIP] "):
+                    skip_ln = skip_ln[7:]
+                return [(entry, "SKIP", 77, elapsed, f"[SKIP] {skip_ln}")], False, True
+            err_msg = msg[0]
+            if "ModuleNotFoundError" in err_msg and any(
+                pkg in err_msg for pkg in ("fpylll", "kyber_py", "dilithium_py", "py_ecc")
             ):
-                return [(entry, "SKIP", 0, elapsed, f"[SKIP] optional extra missing: {msg}")], False, True
-            return [(entry, "FAIL", exc.returncode, elapsed, f"[FAIL] {msg}")], True, False
+                return [(entry, "SKIP", 77, elapsed, f"[SKIP] optional extra missing: {err_msg}")], False, True
+            return [(entry, "FAIL", exc.returncode, elapsed, f"[FAIL] {err_msg}")], True, False
 
     results_by_script: dict[str, list[tuple[ChallengeEntry, str, int, float, str]]] = {}
     failed = False
@@ -242,7 +258,12 @@ def main(argv: list[str] | None = None) -> int:
             tasks = [(e.script, e.id, args.fast and e.supports_fast_flag, args.seed) for e in py_parallel]
             with ProcessPoolExecutor(max_workers=workers) as ppool:
                 for entry, (st, rc, el, lines) in zip(py_parallel, ppool.map(_run_in_process_worker, tasks)):
-                    if st == "FAIL":
+                    if rc == 77 or st == "SKIP":
+                        skip_ln = lines[0] if lines else f"{entry.id}: skipped"
+                        if skip_ln.startswith("[SKIP] "):
+                            skip_ln = skip_ln[7:]
+                        _record(entry.script, [(entry, "SKIP", 77, el, f"[SKIP] {skip_ln}")], False, True)
+                    elif st == "FAIL":
                         _record(entry.script, [(entry, "FAIL", rc, el, f"[FAIL] {lines[0]}")], True, False)
                     else:
                         def _is_skip_line(ln: str) -> bool:
@@ -343,6 +364,9 @@ def main(argv: list[str] | None = None) -> int:
             f"Summary: PASS={counts['PASS']} OK={counts['OK']} SKIP={counts['SKIP']} "
             f"FAIL={counts['FAIL']} (total={len(rows)}, wall={wall_elapsed}s, jobs={workers})"
         )
+        if counts["SKIP"]:
+            skip_reasons = [f"{e.id} ({ln[7:] if ln.startswith('[SKIP] ') else ln})" for e, st, _rc, _el, ln in rows if st == "SKIP"]
+            print("Skipped:", ", ".join(skip_reasons))
 
     if args.json and should_write:
         _write_json(rows)

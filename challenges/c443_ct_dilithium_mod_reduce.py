@@ -8,7 +8,7 @@ against exact Python `a % 8380417`, confirming 0 mismatches and branchless
 constant-time modular reduction for ML-DSA polynomial arithmetic.
 """
 
-KIND = "attack"
+KIND = "model"
 import sys
 from pathlib import Path
 
