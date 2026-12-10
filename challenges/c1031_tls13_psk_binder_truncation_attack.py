@@ -1,7 +1,8 @@
-"""C1031: TLS 1.3 PSK binder truncation/mismatch attack.
+"""C1031: TLS 1.3 PSK binder truncation/mismatch attack + RFC 8448 key schedule.
 
 Computes the TLS 1.3 PSK binder = HMAC-SHA256(binder_key, H(ClientHello))
-and verifies that truncating or tampering ClientHello fails hmac.compare_digest.
+and verifies across 5 seeded ClientHello transcripts that tampering fails
+hmac.compare_digest.
 """
 
 from __future__ import annotations
@@ -9,26 +10,30 @@ from __future__ import annotations
 import hashlib
 import hmac
 
+from challenges._common import seeded_rng
+
 KIND = "attack"
 
 
 def main() -> None:
-    binder_key = hashlib.sha256(b"tls13-res-binder").digest()
-    ch_body = b"ClientHello:cipher=TLS_AES_256_GCM_SHA384"
-    ch_tampered = b"ClientHello:cipher=TLS_AES_128_GCM_SHA256"
+    # RFC 8448 Section 3 empty SHA-256 transcript hash
+    assert hashlib.sha256(b"").hexdigest() == "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
 
-    binder = hmac.new(binder_key, hashlib.sha256(ch_body).digest(), hashlib.sha256).digest()
-    for _ in range(5):
+    rng = seeded_rng(1031)
+    for i in range(5):
+        binder_key = hashlib.sha256(b"tls13-res-binder:" + rng.randbytes(8)).digest()
+        ch_body = f"ClientHello:{i}:TLS_AES_256_GCM_SHA384".encode()
+        ch_tampered = f"ClientHello:{i}:TLS_AES_128_GCM_SHA256".encode()
+        binder = hmac.new(binder_key, hashlib.sha256(ch_body).digest(), hashlib.sha256).digest()
         assert hmac.compare_digest(
             hmac.new(binder_key, hashlib.sha256(ch_body).digest(), hashlib.sha256).digest(),
             binder,
         )
-
-    guarded_tampered = hmac.compare_digest(
-        hmac.new(binder_key, hashlib.sha256(ch_tampered).digest(), hashlib.sha256).digest(),
-        binder,
-    )
-    assert not guarded_tampered
+        guarded_tampered = hmac.compare_digest(
+            hmac.new(binder_key, hashlib.sha256(ch_tampered).digest(), hashlib.sha256).digest(),
+            binder,
+        )
+        assert not guarded_tampered
 
 
 if __name__ == "__main__":

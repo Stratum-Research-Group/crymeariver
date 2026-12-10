@@ -1,27 +1,33 @@
-"""C1013: BLAKE2s tree-hashing node_depth/node_offset confusion attack.
+"""C1013: BLAKE2s tree-hashing node_depth/node_offset confusion + RFC 7693 KAT.
 
-Uses hashlib.blake2s tree parameters (node_depth, node_offset) to show
-that binding tree position separates leaf and internal-node digests.
+Verifies RFC 7693 Appendix B BLAKE2s-256("abc") test vector and shows that
+binding tree parameters (node_depth, node_offset) separates leaf and
+internal-node digests across 5 seeded payloads.
 """
 
 from __future__ import annotations
 
 import hashlib
+import hmac
+
+from challenges._common import seeded_rng
 
 KIND = "attack"
 
 
 def main() -> None:
-    data = b"blake2s-tree-node-payload"
-    d_plain_1 = hashlib.blake2s(data).digest()
-    d_plain_2 = hashlib.blake2s(data).digest()
-    for _ in range(5):
-        assert d_plain_1 == d_plain_2
+    # RFC 7693 Appendix B BLAKE2s-256("abc")
+    rfc_expected = bytes.fromhex(
+        "508c5e8c327c14e2e1a72ba34eeb452f37458b209ed63a294d999b4c86675982"
+    )
+    assert hmac.compare_digest(hashlib.blake2s(b"abc").digest(), rfc_expected)
 
-    leaf = hashlib.blake2s(data, fanout=2, depth=2, leaf_size=64, node_depth=0, node_offset=0).digest()
-    parent = hashlib.blake2s(data, fanout=2, depth=2, leaf_size=64, node_depth=1, node_offset=0).digest()
-    guarded_separated = leaf != parent
-    assert guarded_separated
+    rng = seeded_rng(1013)
+    for idx in range(5):
+        data = rng.randbytes(24)
+        leaf = hashlib.blake2s(data, fanout=2, depth=2, leaf_size=64, node_depth=0, node_offset=idx).digest()
+        parent = hashlib.blake2s(data, fanout=2, depth=2, leaf_size=64, node_depth=1, node_offset=idx).digest()
+        assert leaf != parent
 
 
 if __name__ == "__main__":

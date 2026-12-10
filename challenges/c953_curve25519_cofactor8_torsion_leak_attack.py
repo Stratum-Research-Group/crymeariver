@@ -1,13 +1,13 @@
-"""C953: Curve25519 cofactor-8 torsion leak vs clamped X25519 guard.
+"""C953: Curve25519 cofactor-8 torsion leak vs RFC 7748 clamped X25519 guard.
 
-Shows that unclamped scalar multiplication by an order-8 torsion point
-leaks (s mod 8), whereas RFC 7748 clamping (s &= ~7) clears the low 3 bits
-and cryptography's X25519PrivateKey rejects low-order points.
+Verifies RFC 7748 Section 6.1 X25519 key-exchange vector, shows that
+unclamped scalar multiplication by an order-8 torsion point leaks (s mod 8),
+and confirms cryptography's X25519PrivateKey rejects low-order points.
 """
 
 from __future__ import annotations
 
-import hashlib
+import hmac
 
 from cryptography.hazmat.primitives.asymmetric.x25519 import (
     X25519PrivateKey,
@@ -18,16 +18,25 @@ KIND = "attack"
 
 
 def main() -> None:
-    unclamped_s = 0x12345675
-    clamped_s = unclamped_s & ~7
-    for _ in range(5):
-        assert (unclamped_s % 8) == 5 and (clamped_s % 8) == 0
+    # RFC 7748 Section 6.1 test vector
+    alice_priv = X25519PrivateKey.from_private_bytes(
+        bytes.fromhex("77076d0a7318a57d3c16c17251b26645df4c2f87ebc0992ab177fba51db92c2a")
+    )
+    bob_pub = X25519PublicKey.from_public_bytes(
+        bytes.fromhex("de9edb7d7b7dc1b4d35b61c2ece435373f8343c85b78674dadfc7e146f882b4f")
+    )
+    expected_ss = bytes.fromhex("4a5d9d5ba4ce2de1728e3bf480350f25e07e21c947d19e3376f09b3c1e161742")
+    assert hmac.compare_digest(alice_priv.exchange(bob_pub), expected_ss)
 
-    alice = X25519PrivateKey.from_private_bytes(hashlib.sha256(b"c25519-a").digest())
+    for lsb in range(1, 6):
+        unclamped_s = 0x12345670 | lsb
+        clamped_s = unclamped_s & ~7
+        assert (unclamped_s % 8) == lsb and (clamped_s % 8) == 0
+
     low_order = X25519PublicKey.from_public_bytes(b"\x01" + b"\x00" * 31)
     guarded_rejected = False
     try:
-        alice.exchange(low_order)
+        alice_priv.exchange(low_order)
     except ValueError:
         guarded_rejected = True
     assert guarded_rejected
