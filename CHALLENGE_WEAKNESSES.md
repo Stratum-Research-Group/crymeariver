@@ -747,25 +747,203 @@
 | **C831**–**C840** | `c831`–`c840` | PQC, Web3 & Enterprise Guards (`KIND = "model"`) | ML-KEM ek modulus (`C831`), ML-DSA hedged rnd (`C832`), SLH-DSA HT root (`C833`), ERC-4337 time range (`C834`), BLS12-381 subgroup (`C835`), L1-to-L2 nonce (`C836`), Fulcio OIDC SAN (`C837`), SPIFFE JWT-SVID (`C838`), SSH KRL serial (`C839`), Cosign keyless (`C840`) |
 | **C841**–**C850** | `c841`–`c850` | Confidential Compute, Web & PQC/ZK Guards (`KIND = "model"`) | SEV-SNP `POLICY.DEBUG` (`C841`), SGX `MRSIGNER` (`C842`), PUF helper MAC (`C843`), RFC 9421 HTTP sig (`C844`), OAuth 2.1 PAR (`C845`), ACME `keyAuthorization` (`C846`), FrodoKEM matrix-A (`C847`), PlonK `public_inputs` (`C848`), Verkle IPA (`C849`), CT `memzero` (`C850`) |
 | **C851**–**C860** | `c851`–`c860` | `web3_supply_ai` & `hardware_faults` Guards (`KIND = "model"`) | Sigstore SBOM (`C851`), TUF delegation (`C852`), EIP-712 contract (`C853`), DP clipping (`C854`), FL median (`C855`), Clock-glitch dual-rail (`C856`), Laser FI redundant (`C857`), SGX DCAP TCB (`C858`), SEV-SNP launch (`C859`), PKCS#11 policy (`C860`) |
-| `C861`–`C870` | `zk_verifiable` (`C861`, `C862`, `C863`, `C864`, `C865`), `web3_supply_ai` (`C866`, `C867`, `C868`, `C869`, `C870`) | `model` | 10 guard/conformance models: PLONK copy-constraint wiring, Groth16 IC length match, Halo2 lookup table range, Nova IVC step counter, STARK AIR transition degree, Ethereum `ecrecover` non-zero, ERC-2612 permit deadline/nonce, EIP-712 salt domain collision, Sigstore tlog checkpoint cosignature, and TUF root rotation threshold. |
-| `C871`–`C882` | `exploit_chains` (`C871`, `C872`, `C873`), `hardware_faults` (`C874`, `C875`, `C876`), `web3_supply_ai` (`C877`, `C878`, `C879`), `protocols_mpc` (`C880`, `C881`, `C882`) | `model` | 12 guard/conformance models: OAuth2/OIDC PKCE downgrade & replay, JWT `kid` traversal & key confusion, TLS 1.3 0-RTT early-data replay, Rowhammer RSA-CRT fault check, Intel TDX `TDREPORT` `MRTD`/`RTMR` binding, RISC-V PMP lock/TOR overlap, ERC-4337 paymaster domain, optimistic bridge challenge window, AI agent capability-token scope/nonce, FROST commitment reuse, threshold ECDSA MtA identifiable abort, and WebAuthn `BE`/`BS` & `signCount` rollback. |
-| `C883`–`C894` | `zk_verifiable` (`C883`, `C884`, `C885`), `ct_sidechannel` (`C886`, `C887`, `C888`), `pqc_lattice` (`C889`, `C890`, `C891`), `ecc_dlog` (`C892`, `C893`, `C894`) | `attack` | 12 cutting-edge attack reproductions & hardened guards: KZG degree-bound omission forgery, HyperNova/ProtoStar cross-term omission, zkVM memory-timestamp stale-read forgery, Spectre v1 bounds-check bypass, branchy Montgomery ladder key-bit leak, AES T-table cache-line leak, hybrid KEM combiner confusion, Falcon rejection-sampling timing leak, LMS/XMSS OTS index reuse, Ed25519 non-canonical `S >= L` / small-order `R` malleability, BLS12-381 DST-collision replay, and X25519 all-zero shared-secret acceptance. |
-| `C895`–`C906` | `rsa_factoring` (`C895`, `C896`), `symmetric_hash` (`C897`, `C898`), `general` (`C899`, `C900`), `web3_supply_ai` (`C901`, `C902`), `exploit_chains` (`C903`, `C904`), `hardware_faults` (`C905`, `C906`) | `attack` | 12 attack reproductions & hardened guards: RSA-OAEP MGF1 truncation, RSA PKCS#1 v1.5 padding-oracle leak, AES-GCM non-96-bit IV collision, hash domain-separation suffix extension, KDF memory-cost downgrade, CSPRNG fork-state PID prediction, `delegatecall` storage-slot collision, SLSA `materials` digest substitution, SAML XSW wrapping, OAuth2 `redirect_uri` open-redirect, voltage-glitch GCM tag bypass, and PCIe IDE replay-counter rollback. |
-| `C907`–`C912` | `pqc_lattice` (`C907`), `protocols_mpc` (`C908`, `C909`), `zk_verifiable` (`C910`, `C911`, `C912`) | `attack` | 6 attack reproductions & hardened guards: ML-DSA context-string stripping, MLS TreeKEM unmerged-leaf epoch desync, Noise protocol prologue-bypass MITM, Fiat-Shamir weak-transcript challenge grinding, EVM precompile OOG silent failure, and EIP-4844 blob-KZG versioned-hash mismatch. |
-| `C913`–`C918` | `hardware_faults` (`C913`, `C914`, `C915`), `web3_supply_ai` (`C916`, `C917`, `C918`) | `attack` | 6 attack reproductions & hardened guards: SEV-SNP/TDX host state-rollback, Arm CCA realm token substitution, RSA sliding-window Flush+Reload cache-timing, MCP tool-poisoning/rug-pull schema mutation, RAG indirect prompt injection, and model-weight pickle deserialization RCE. |
-| `C919`–`C926` | `ct_sidechannel` (`C919`), `hardware_faults` (`C920`), `protocols_mpc` (`C921`, `C922`), `exploit_chains` (`C923`, `C925`, `C926`), `web3_supply_ai` (`C924`) | `attack` | 8 attack reproductions & hardened guards: compiler `-O2` CT branch elimination, Spectre-RSB return-stack underflow, OIDC `id_token` nonce omission, WebAuthn `rpIdHash` subdomain confusion, CORS `Origin: null` credentials leak, GitHub Actions `pull_request_target` artifact poisoning, IMDSv1 SSRF credential exfiltration, and Kubernetes SA JWT audience confusion. |
-| `C927`–`C934` | `pqc_lattice` (`C927`, `C928`), `protocols_mpc` (`C929`, `C930`, `C932`), `web3_supply_ai` (`C931`), `symmetric_hash` (`C933`), `general` (`C934`) | `attack` | 8 attack reproductions & hardened guards: CKKS approximate-decryption key recovery (Li–Micciancio), BFV/BGV noise-budget overflow, DKG last-mover rogue-key biasing, Feldman VSS share substitution, X.509 `NameConstraints` & CT SCT omission, DNSSEC DS-chain stripping, deterministic DB encryption frequency-analysis leak, and CRIME/BREACH compression-length oracle. |
-| `C935`–`C942` | `protocols_mpc` (`C935`, `C936`), `hardware_faults` (`C937`, `C938`), `exploit_chains` (`C939`, `C940`), `web3_supply_ai` (`C941`, `C942`) | `attack` | 8 attack reproductions & hardened guards: PQXDH/X3DH OPK exhaustion downgrade, Double Ratchet `MAX_SKIP` DoS, BLE KNOB key-entropy downgrade, WPA3 Dragonblood `hunt-and-peck` timing leak, RPKI ROA `maxLength` sub-prefix hijack, QUIC unvalidated-address amplification, dependency confusion registry shadowing, and mutable Git tag hijack. |
-| `C943`–`C950` | `exploit_chains` (`C943`, `C944`, `C946`), `hardware_faults` (`C945`, `C948`), `protocols_mpc` (`C947`), `web3_supply_ai` (`C949`, `C950`) | `attack` | 8 attack reproductions & hardened guards: mXSS parser-differential, `postMessage` wildcard `targetOrigin`, TOCTOU `seccomp` pointer-dereference race, container `CAP_SYS_ADMIN` / `cgroup` `release_agent` escape, 5G SUCI null-scheme downgrade, EMV unpredictable-number (UN) replay, C2PA hard-binding hash mismatch, and HLS `#EXT-X-KEY` URI SSRF. |
-| `C951`–`C958` | `web3_supply_ai` (`C951`, `C952`), `ecc_dlog` (`C953`), `ct_sidechannel` (`C954`), `protocols_mpc` (`C955`), `exploit_chains` (`C956`), `general` (`C957`), `hardware_faults` (`C958`) | `attack` | 8 ultra-rare/oddity attack reproductions & hardened guards: PNG/ZIP polyglot file-signature confusion, Trojan Source bidi-override (`U+202E` RLO), Curve25519 cofactor-8 torsion leak, IEEE-754 subnormal/`NaN` slow-path timing leak, `STARTTLS` pre-upgrade buffer injection, HTTP/2 `CONTINUATION` flood, NTP/leap-second clock-stepback replay, and page-table `PTE` bit-flip (`U/S` or `NX`). |
-| `C959`–`C966` | `exploit_chains` (`C959`), `web3_supply_ai` (`C960`), `rsa_factoring` (`C961`), `symmetric_hash` (`C962`), `protocols_mpc` (`C963`, `C964`), `hardware_faults` (`C965`, `C966`) | `attack` | 8 ultra-rare/oddity attack reproductions & hardened guards: UTF-8 overlong encoding (`%c0%af`) traversal, ZIP Slip symlink-extraction escape, ROCA (`CVE-2017-15361`) weak-prime fingerprint, AEAD key-commitment ("Invisible Salamanders"), DNS rebinding (`TTL=0`) SSRF, TCP off-path blind `RST` injection, cold-boot DRAM remanence key recovery, and Thunderbolt/USB4 pre-boot DMA evil-maid. |
-| `C967`–`C972` | `rsa_factoring` (`C967`, `C968`, `C969`, `C970`, `C971`), `ecc_dlog` (`C972`) | `attack` | 6 attack reproductions & hardened guards: RSA-CRT `qinv` sign-bit/negative-remainder leak, Boneh–Durfee lattice bound (`d < N^0.292`), RSA partial key exposure (`LSB`/`MSB` of `p`), PKCS#1 v1.5 `0x00` null-byte injection in `DigestInfo`, RSA multi-prime (`p*q*r`) unbalanced factor sizes, and ECDSA `k`-bit-length bias (Minerva / TPM-Fail). |
-| `C973`–`C977` | `ecc_dlog` (`C973`, `C974`, `C975`, `C976`), `symmetric_hash` (`C977`) | `attack` | 5 attack reproductions & hardened guards: SM2/ECDSA cross-curve key-reuse nonce recovery, short-Weierstrass quadratic-twist DLog, BLS12-381 naive aggregate-signature rogue-key attack, Ed25519ph vs PureEd25519 `dom2` domain confusion, and AES-GCM-SIV nonce-misuse GHASH subkey recovery. |
-| `C978`–`C983` | `rsa_factoring` (`C978`, `C979`, `C980`, `C981`, `C982`), `ecc_dlog` (`C983`) | `attack` | 6 attack reproductions & hardened guards: RSA-PSS `saltLen=0` deterministic signing, Manger's `B`-oracle on RSA-OAEP, IoT Batch-GCD shared-prime factorization, RSA small CRT exponent (`d_p < N^0.15`), Franklin–Reiter linear-padding related messages, and ECDSA `r=0` / `s=0` zero-check omission. |
-| `C984`–`C988` | `ecc_dlog` (`C984`, `C985`, `C986`, `C987`), `symmetric_hash` (`C988`) | `attack` | 5 attack reproductions & hardened guards: Ladderleak (<1-bit nonce side-channel) Fourier bias, SECP256K1 GLV endomorphism scalar fault, Brainpool `a=-3` Jacobian formula mismatch, Ed448 cofactor-4 torsion-point injection, and AES-XTS sector-tweak reuse/malleability. |
-| `C989`–`C1000` | `symmetric_hash` (`C989`, `C990`, `C991`), `pqc_lattice` (`C992`, `C993`, `C994`), `zk_verifiable` (`C995`, `C996`, `C997`), `ct_sidechannel` (`C998`, `C999`, `C1000`) | `attack` | 12 deep attack reproductions & hardened guards: Poly1305 `s`-addition carry-wrap, HMAC long-key pre-hash skip, CBC-MAC variable-length extension, ML-KEM FO re-encryption skip, ML-DSA `z`-norm omission, SLH-DSA WOTS+ checksum omission, R1CS booleanity omission, Groth16 `(rA, r^-1 B, C)` malleability, Circom `<--` unassigned output, `div`/`idiv` early-exit timing, STLF 4KB-aliasing stall, and MCU zero-value `mul` fast-path. |
-| `C1001`–`C1012` | `protocols_mpc` (`C1001`, `C1002`, `C1003`), `hardware_faults` (`C1004`, `C1005`, `C1006`), `exploit_chains` (`C1007`, `C1008`, `C1009`), `web3_supply_ai` (`C1010`, `C1011`, `C1012`) | `attack` | 12 advanced attack reproductions & hardened guards: SSH Terrapin (`CVE-2023-48795`) prefix truncation, OAuth2 DPoP `ath` omission, SPDM `VCA` transcript downgrade, EMFI AES round-9 differential fault, RISC-V `mstatus.MPRV` escalation, PCIe `ACS` P2P IOMMU bypass, HTTP/1.1 `CL.TE` request smuggling, SSRF IPv6-mapped IPv4 (`::ffff:127.0.0.1`) bypass, JWT `jku` SSRF + JWKS injection, EVM `CREATE2` metamorphic swap, ERC-4626 first-depositor share inflation, and MCP `sampling/createMessage` exfiltration. |
-| `C1013`–`C1024` | `symmetric_hash` (`C1013`, `C1014`, `C1015`), `pqc_lattice` (`C1016`, `C1017`, `C1018`), `zk_verifiable` (`C1019`, `C1020`, `C1021`), `general` (`C1022`, `C1023`, `C1024`) | `attack` | 12 deep attack reproductions & hardened guards: BLAKE2s/SHA-256 tree `node_depth` confusion, Ascon/sponge nonce-misuse keystream recovery, HKDF-Extract salt omission, ML-KEM `ek` coeff `>= q` NTT wrap, ML-DSA `SampleInBall` sparse-weight bias, Classic McEliece Berlekamp–Massey timing leak, Halo2 `Advice` unconstrained padding, STARK `DEEP-ALI` `z in H`, recursive SNARK `Pasta`/BN254 field-wrap aliasing, `abs(INT_MIN)` signedness overflow, YAML `!!python/object` RCE, and Unicode `NFKC` `\u212a` auth-bypass. |
-| `C1025`–`C1036` | `ct_sidechannel` (`C1025`, `C1026`, `C1027`), `hardware_faults` (`C1028`, `C1029`, `C1030`), `protocols_mpc` (`C1031`, `C1032`, `C1033`), `exploit_chains` (`C1034`, `C1035`, `C1036`) | `attack` | 12 deep attack reproductions & hardened guards: AVX-512 frequency-throttling side-channel, PortSmash SMT port contention, stride-prefetcher address leak, JTAG/SWD fuse-glitch unlock, SPI-flash XIP TOCTOU swap, TPM 2.0 `S3` PCR reset/replay, TLS 1.3 `PskBinderEntry` truncation, QUIC `Version-Negotiation` downgrade, Noise `IK` KCI, HTTP/2 `h2c` upgrade smuggling, WebSocket `CSWSH` missing `Origin`, and Tomcat/Spring `;/..;/` path-normalization bypass. |
-| `C1037`–`C1048` | `web3_supply_ai` (`C1037`, `C1038`, `C1039`), `general` (`C1040`, `C1041`, `C1042`), `rsa_factoring` (`C1043`, `C1044`, `C1045`), `ecc_dlog` (`C1046`, `C1047`, `C1048`) | `attack` | 12 deep attack reproductions & hardened guards: EVM `tx.origin` phishing, NPM/PyPI `postinstall` build-hook RCE, LoRA sleeper backdoor trigger, ReDoS catastrophic backtracking, HashDoS bucket collision, `/tmp` `O_CREAT` symlink race, RSA blinding-omission timing, RSA shared-prime `gcd(N1, N2)`, textbook RSA `e=3` cube-root, ECDH point-at-infinity `O` injection, ECDSA LCG nonce prediction, and Schnorr MuSig rogue-key cancellation. |
-| `C1049`–`C1060` | `symmetric_hash` (`C1049`, `C1050`, `C1051`), `pqc_lattice` (`C1052`, `C1053`, `C1054`), `zk_verifiable` (`C1055`, `C1056`, `C1057`), `ct_sidechannel` (`C1058`, `C1059`, `C1060`) | `attack` | 12 deep attack reproductions & hardened guards: AES-CBC IV bit-flipping, Merkle-tree missing `0x00`/`0x01` second-preimage, ChaCha20-Poly1305 nonce-reuse XOR leak, FrodoKEM `seed_A` reuse, NTRU ternary decryption-failure oracle, BIKE/HQC QC-MDPC decoder iteration timing, PlonK custom-gate selector overlap, FRI query-floor soundness, `Plookup` duplicate table-entry soundness, Spectre-BTI BTB training, `NaN`-boxing type-confusion timing, and L1D cache-bank (`mod 64B`) conflict. |
+| `C861` | `zk_verifiable` | `model` | C861 [MODEL]: PlonK Copy-Constraint Permutation Wiring Guard. |
+| `C862` | `zk_verifiable` | `model` | C862 [MODEL]: Groth16 Verifier IC-Length & Public-Input Count Guard. |
+| `C863` | `zk_verifiable` | `model` | C863 [MODEL]: Halo2 Lookup-Table Membership & Range-Check Guard. |
+| `C864` | `zk_verifiable` | `model` | C864 [MODEL]: Nova IVC Step-Counter Monotonicity & Initial-State Guard. |
+| `C865` | `zk_verifiable` | `model` | C865 [MODEL]: STARK AIR Transition-Constraint Degree & Blowup Guard. |
+| `C866` | `web3_supply_ai` | `model` | C866 [MODEL]: Ethereum `ecrecover` Zero-Address (`0x0`) Rejection Guard. |
+| `C867` | `web3_supply_ai` | `model` | C867 [MODEL]: ERC-2612 `permit` Deadline Expiry & Sequential Nonce Guard. |
+| `C868` | `web3_supply_ai` | `model` | C868 [MODEL]: EIP-712 Domain-Separator `salt` Anti-Collision Guard. |
+| `C869` | `web3_supply_ai` | `model` | C869 [MODEL]: Sigstore Transparency-Log Checkpoint Witness Co-Signature Guard. |
+| `C870` | `web3_supply_ai` | `model` | C870 [MODEL]: TUF Root-Key Rotation Threshold & Version-Increment Guard. |
+| `C871` | `general` | `model` | C871: OAuth2/OIDC PKCE Downgrade & Auth-Code Replay Guard. |
+| `C872` | `rsa_factoring` | `model` | C872: JWT kid Path-Traversal & Key-Confusion Chain Guard. |
+| `C873` | `protocols_mpc` | `model` | C873: TLS 1.3 0-RTT Early-Data Replay & Ticket-Key Guard. |
+| `C874` | `rsa_factoring` | `model` | C874: Rowhammer RSA-CRT Parameter Fault-Check Guard. |
+| `C875` | `general` | `model` | C875: Intel TDX TDREPORT MRTD/RTMR & REPORTDATA Guard. |
+| `C876` | `general` | `model` | C876: RISC-V PMP Lock-Bit & TOR-Range Overlap Guard. |
+| `C877` | `symmetric_hash` | `model` | C877: ERC-4337 Paymaster Signature Domain & Time-Window Guard. |
+| `C878` | `general` | `model` | C878: Optimistic Bridge Challenge-Window & Finality Guard. |
+| `C879` | `general` | `model` | C879: AI Agent Tool-Call Capability-Token Scope & Nonce Guard. |
+| `C880` | `general` | `model` | C880: FROST Threshold Schnorr Commitment-Reuse & Binding Guard. |
+| `C881` | `ecc_dlog` | `model` | C881: Threshold ECDSA MtA Range-Proof & Identifiable-Abort Guard. |
+| `C882` | `protocols_mpc` | `model` | C882: WebAuthn/Passkey Backup-State & signCount Rollback Guard. |
+| `C883` | `general` | `attack` | C883: KZG Degree-Bound Omission Forgery Attack & Guard. |
+| `C884` | `zk_verifiable` | `attack` | C884: HyperNova/ProtoStar Cross-Term Omission Attack & Guard. |
+| `C885` | `general` | `attack` | C885: zkVM Memory-Timestamp Stale-Read Forgery Attack & Guard. |
+| `C886` | `hardware_faults` | `attack` | C886: Spectre v1 Bounds-Check Bypass Leak Attack & Index-Masking Guard. |
+| `C887` | `general` | `attack` | C887: Branchy Montgomery Ladder Key-Bit Leak Attack & Branchless Guard. |
+| `C888` | `symmetric_hash` | `attack` | C888: AES T-Table Cache-Line Leak Attack & Constant-Index Guard. |
+| `C889` | `general` | `attack` | C889: Hybrid KEM Combiner Transcript-Confusion Attack & Guard. |
+| `C890` | `ct_sidechannel` | `attack` | C890: Falcon Gaussian Rejection-Sampling Timing Leak Attack & Guard. |
+| `C891` | `general` | `attack` | C891: LMS/XMSS Stateful OTS Index-Reuse Attack & Monotonic Guard. |
+| `C892` | `ecc_dlog` | `attack` | C892: Ed25519 Non-Canonical S >= L & Small-Order Malleability Attack & Guard. |
+| `C893` | `general` | `attack` | C893: BLS12-381 Hash-to-Curve DST-Collision Replay Attack & Guard. |
+| `C894` | `ecc_dlog` | `attack` | C894: X25519 Small-Order All-Zero Shared-Secret Attack & Guard. |
+| `C895` | `rsa_factoring` | `attack` | C895: RSA-OAEP MGF1 Mask-Length Truncation Attack & Guard. |
+| `C896` | `rsa_factoring` | `attack` | C896: RSA PKCS#1 v1.5 0x00 0x02 Padding-Oracle Leak Attack & Implicit-Rejection Guard. |
+| `C897` | `symmetric_hash` | `attack` | C897: AES-GCM Non-96-bit IV GHASH Collision Attack & 96-bit IV Guard. |
+| `C898` | `general` | `attack` | C898: BLAKE3/SHA-3 Domain-Separation Suffix-Extension Attack & Guard. |
+| `C899` | `symmetric_hash` | `attack` | C899: Argon2/scrypt Low-Memory-Cost Parameter Downgrade Attack & Guard. |
+| `C900` | `general` | `attack` | C900: CSPRNG Fork-State PID-Reuse Prediction Attack & Reseed Guard. |
+| `C901` | `general` | `attack` | C901: Smart-Contract delegatecall Storage-Slot Collision Attack & Guard. |
+| `C902` | `general` | `attack` | C902: SLSA Provenance Materials Digest-Substitution Attack & Guard. |
+| `C903` | `general` | `attack` | C903: SAML XML-Signature Wrapping (XSW) Attack & Canonical-ID Guard. |
+| `C904` | `ct_sidechannel` | `attack` | C904: OAuth2 redirect_uri Open-Redirect Token-Theft Chain Attack & Guard. |
+| `C905` | `hardware_faults` | `attack` | C905: Voltage-Glitch AES-GCM Tag-Comparison Loop Bypass Attack & Guard. |
+| `C906` | `general` | `attack` | C906: PCIe IDE/CXL Link-Encryption Replay-Counter Rollback Attack & Guard. |
+| `C907` | `general` | `attack` | C907: ML-DSA (Dilithium) Context-String Stripping Attack & Guard. |
+| `C908` | `symmetric_hash` | `attack` | C908: MLS TreeKEM Unmerged-Leaf Epoch Desync Attack & Guard. |
+| `C909` | `general` | `attack` | C909: Noise Protocol Prologue-Bypass MITM Attack & Transcript Guard. |
+| `C910` | `symmetric_hash` | `attack` | C910: Fiat-Shamir Weak-Transcript Challenge Grinding Attack & Guard. |
+| `C911` | `general` | `attack` | C911: EVM Precompile Gas-Exhaustion Silent-Failure Attack & Guard. |
+| `C912` | `general` | `attack` | C912: EIP-4844 Blob-KZG Versioned-Hash Mismatch Attack & Guard. |
+| `C913` | `general` | `attack` | C913: SEV-SNP / TDX Host State-Rollback Attack & Monotonic vTPM Counter Guard. |
+| `C914` | `general` | `attack` | C914: Arm CCA Realm Token-Substitution Attack & Dual-Measurement Guard. |
+| `C915` | `rsa_factoring` | `attack` | C915: RSA Sliding-Window Flush+Reload Cache-Timing Attack & Scatter-Gather Guard. |
+| `C916` | `general` | `attack` | C916: MCP Tool-Poisoning / Rug-Pull Schema Mutation Attack & Digest-Pinning Guard. |
+| `C917` | `ct_sidechannel` | `attack` | C917: Indirect Prompt Injection via RAG/Repo Metadata Attack & Taint-Boundary Guard. |
+| `C918` | `general` | `attack` | C918: Model-Weight Pickle Deserialization RCE Attack & Safetensors Guard. |
+| `C919` | `ct_sidechannel` | `attack` | C919: Compiler -O2 Constant-Time Branch Elimination Attack & Barrier Guard. |
+| `C920` | `hardware_faults` | `attack` | C920: Spectre-RSB Return-Stack Underflow Attack & Retpoline/RSB-Stuffing Guard. |
+| `C921` | `general` | `attack` | C921: OIDC id_token Nonce-Omission Replay Attack & Single-Use Nonce Guard. |
+| `C922` | `protocols_mpc` | `attack` | C922: WebAuthn rpIdHash Subdomain-Confusion Attack & Exact-Domain Guard. |
+| `C923` | `general` | `attack` | C923: CORS Origin: null + Allow-Credentials Leak Attack & Origin-Allowlist Guard. |
+| `C924` | `ct_sidechannel` | `attack` | C924: GitHub Actions pull_request_target Artifact-Poisoning Attack & Guard. |
+| `C925` | `general` | `attack` | C925: Cloud IMDSv1 SSRF Credential-Exfiltration Attack & IMDSv2 Token Guard. |
+| `C926` | `symmetric_hash` | `attack` | C926: Kubernetes ServiceAccount JWT Audience-Confusion Attack & Guard. |
+| `C927` | `pqc_lattice` | `attack` | C927: CKKS Approximate-Decryption Key-Recovery Attack (Li-Micciancio) & Noise-Flooding Guard. |
+| `C928` | `general` | `attack` | C928: BFV/BGV Noise-Budget Overflow Plaintext-Wrap Attack & Margin Guard. |
+| `C929` | `general` | `attack` | C929: DKG Last-Mover Rogue-Key Biasing Attack & Commit-Reveal PoP Guard. |
+| `C930` | `symmetric_hash` | `attack` | C930: Feldman VSS Share-Substitution Attack & Commitment-Verification Guard. |
+| `C931` | `ct_sidechannel` | `attack` | C931: X.509 NameConstraints Bypass & CT SCT-Omission Attack & Guard. |
+| `C932` | `exploit_chains` | `attack` | C932: DNSSEC DS-Chain Stripping & Expired-RRSIG Fallback Attack & Guard. |
+| `C933` | `general` | `attack` | C933: Deterministic DB Encryption Frequency-Analysis Leak Attack & Guard. |
+| `C934` | `general` | `attack` | C934: CRIME/BREACH Compression-Length Oracle Attack & No-Compression Guard. |
+| `C935` | `ecc_dlog` | `attack` | C935: PQXDH/X3DH One-Time Prekey Exhaustion Downgrade Attack & Guard. |
+| `C936` | `protocols_mpc` | `attack` | C936: Double Ratchet MAX_SKIP Exhaustion DoS Attack & Bounded-Skip Guard. |
+| `C937` | `protocols_mpc` | `attack` | C937: BLE KNOB Key-Entropy Downgrade Attack & 128-bit Minimum Floor Guard. |
+| `C938` | `ct_sidechannel` | `attack` | C938: WPA3 Dragonblood hunt-and-peck Timing Leak Attack & SSWU Guard. |
+| `C939` | `general` | `attack` | C939: RPKI ROA maxLength Sub-Prefix Hijack Attack & Valid-Only Filter Guard. |
+| `C940` | `protocols_mpc` | `attack` | C940: QUIC Unvalidated-Address Amplification Attack & 3x Cap / RETRY Guard. |
+| `C941` | `general` | `attack` | C941: Dependency Confusion Public-vs-Private Registry Attack & Hash-Lock Guard. |
+| `C942` | `protocols_mpc` | `attack` | C942: Mutable Git Tag Hijack Attack & Signed-Tag / Commit-SHA Pinning Guard. |
+| `C943` | `general` | `attack` | C943: mXSS Parser-Differential Attack & CSP Nonce / Trusted-Types Guard. |
+| `C944` | `general` | `attack` | C944: postMessage Wildcard targetOrigin & Missing event.origin Attack & Guard. |
+| `C945` | `ecc_dlog` | `attack` | C945: TOCTOU seccomp Pointer-Dereference Race Attack & Snapshot Guard. |
+| `C946` | `general` | `attack` | C946: Container CAP_SYS_ADMIN / cgroup release_agent Escape Attack & Guard. |
+| `C947` | `general` | `attack` | C947: 5G SUCI Null-Scheme Downgrade Attack & ECIES Profile A/B Guard. |
+| `C948` | `hardware_faults` | `attack` | C948: EMV Unpredictable-Number (UN) Replay Attack & Fresh-UN CDOL1 Guard. |
+| `C949` | `general` | `attack` | C949: C2PA Content-Credentials Hard-Binding Hash Mismatch Attack & Guard. |
+| `C950` | `general` | `attack` | C950: HLS #EXT-X-KEY URI SSRF Attack & HTTPS / Private-IP Blocklist Guard. |
+| `C951` | `protocols_mpc` | `attack` | C951: Polyglot PNG/ZIP File-Signature Confusion Attack & Strict-Trailer Guard. |
+| `C952` | `general` | `attack` | C952: Trojan Source Bidi-Override (U+202E RLO) Spoofing Attack & Guard. |
+| `C953` | `general` | `attack` | C953: Curve25519 Cofactor-8 Torsion-Component Key-Leak Attack & Clamping Guard. |
+| `C954` | `ct_sidechannel` | `attack` | C954: IEEE-754 Subnormal / NaN Slow-Path Timing Leak Attack & FTZ/DAZ Guard. |
+| `C955` | `protocols_mpc` | `attack` | C955: STARTTLS Pre-Upgrade Plaintext Buffer Injection Attack & Flush Guard. |
+| `C956` | `general` | `attack` | C956: HTTP/2 CONTINUATION Flood / HPACK Bomb Attack & Frame-Cap Guard. |
+| `C957` | `general` | `attack` | C957: NTP / Leap-Second Clock-Stepback Token Replay Attack & Monotonic Guard. |
+| `C958` | `general` | `attack` | C958: Page-Table PTE Single-Bit Flip (U/S or NX) Attack & SMEP/SMAP/ECC Guard. |
+| `C959` | `rsa_factoring` | `attack` | C959: UTF-8 Overlong Encoding (%c0%af) Path-Traversal Attack & Guard. |
+| `C960` | `general` | `attack` | C960: ZIP Slip / Symlink-Extraction Path-Traversal Attack & Guard. |
+| `C961` | `general` | `attack` | C961: ROCA (CVE-2017-15361) Weak-Prime Fingerprint Attack & Screening Guard. |
+| `C962` | `symmetric_hash` | `attack` | C962: AEAD Key-Commitment (Invisible Salamanders) Attack & CTX Guard. |
+| `C963` | `general` | `attack` | C963: DNS Rebinding (TTL=0 Internal-IP Pivot) Attack & Host/IP-Pinning Guard. |
+| `C964` | `general` | `attack` | C964: TCP Off-Path Blind RST Injection Attack & RFC 6528 ISN Guard. |
+| `C965` | `protocols_mpc` | `attack` | C965: Cold-Boot DRAM Remanence Key-Recovery Attack & TME/SME Encryption Guard. |
+| `C966` | `protocols_mpc` | `attack` | C966: Thunderbolt/USB4 Pre-Boot DMA Evil-Maid Attack & VT-d/IOMMU Guard. |
+| `C967` | `rsa_factoring` | `attack` | C967: RSA-CRT qinv Sign-Bit / Negative-Remainder Leak Attack & Guard. |
+| `C968` | `pqc_lattice` | `attack` | C968: Boneh-Durfee Lattice Bound (d < N^0.292) Attack & Minimum-d Guard. |
+| `C969` | `rsa_factoring` | `attack` | C969: RSA Partial Key Exposure (LSB/MSB of p) Attack & Zeroization Guard. |
+| `C970` | `general` | `attack` | C970: PKCS#1 v1.5 Bleichenbacher 0x00 Null-Byte Injection in DigestInfo Attack & Guard. |
+| `C971` | `rsa_factoring` | `attack` | C971: RSA Multi-Prime (p*q*r) Unbalanced Factor-Size Attack & Balanced-Prime Guard. |
+| `C972` | `ecc_dlog` | `attack` | C972: ECDSA k-Bit-Length Bias (Minerva / TPM-Fail) Attack & Constant-Time Scalar Guard. |
+| `C973` | `ecc_dlog` | `attack` | C973: SM2 / ECDSA Cross-Curve Key-Reuse Nonce-Recovery Attack & Domain Guard. |
+| `C974` | `ecc_dlog` | `attack` | C974: Short-Weierstrass Quadratic-Twist DLog Attack & On-Curve Validation Guard. |
+| `C975` | `general` | `attack` | C975: BLS12-381 Naive Aggregate-Signature Rogue-Key Attack & PoP Guard. |
+| `C976` | `ecc_dlog` | `attack` | C976: Ed25519ph vs PureEd25519 Domain-Confusion Attack & dom2 Guard. |
+| `C977` | `symmetric_hash` | `attack` | C977: AES-GCM-SIV Nonce-Misuse GHASH Subkey-Recovery Attack & Unique-Nonce Guard. |
+| `C978` | `rsa_factoring` | `attack` | C978: RSA-PSS Salt-Length 0 Deterministic-Signing Attack & Minimum-Salt Guard. |
+| `C979` | `rsa_factoring` | `attack` | C979: Manger's B-Oracle Attack on RSA-OAEP & Constant-Time Uniform-Error Guard. |
+| `C980` | `rsa_factoring` | `attack` | C980: Common-Factor Batch-GCD on IoT/Embedded Routers & CSPRNG-Entropy Guard. |
+| `C981` | `rsa_factoring` | `attack` | C981: RSA Small CRT Exponent (dp < N^0.15) Attack & Minimum-dp Guard. |
+| `C982` | `rsa_factoring` | `attack` | C982: Franklin-Reiter Related-Message Linear-Padding Attack & OAEP Guard. |
+| `C983` | `ecc_dlog` | `attack` | C983: ECDSA r=0 / s=0 Zero-Check Omission Forgery Attack & Range Guard. |
+| `C984` | `ecc_dlog` | `attack` | C984: Ladderleak (<1-bit Nonce Side-Channel) Fourier Bias Attack & Constant-Time Guard. |
+| `C985` | `ecc_dlog` | `attack` | C985: SECP256K1 GLV Endomorphism Scalar-Fault Attack & Dual-Check Guard. |
+| `C986` | `general` | `attack` | C986: Brainpool / Custom-Curve a=-3 Jacobian Formula Mismatch Attack & Guard. |
+| `C987` | `ecc_dlog` | `attack` | C987: Ed448 / Goldilocks Cofactor-4 Torsion-Point Injection Attack & Guard. |
+| `C988` | `symmetric_hash` | `attack` | C988: AES-XTS Sector-Tweak Reuse & Block-Swap Malleability Attack & Guard. |
+| `C989` | `symmetric_hash` | `attack` | C989: Poly1305 s-Addition 128-bit Carry-Wrap Bug Attack & Mod-2^128 Guard. |
+| `C990` | `symmetric_hash` | `attack` | C990: HMAC Key-Length > Block-Size Pre-Hash Omission Attack & RFC 2104 Guard. |
+| `C991` | `symmetric_hash` | `attack` | C991: CBC-MAC Variable-Length Message Extension Attack & Length-Prefix Guard. |
+| `C992` | `pqc_lattice` | `attack` | C992: ML-KEM (Kyber) FO Re-Encryption Skip CCA-Oracle Attack & Guard. |
+| `C993` | `pqc_lattice` | `attack` | C993: ML-DSA (Dilithium) z-Norm Bound Omission Attack & FIPS 204 Guard. |
+| `C994` | `pqc_lattice` | `attack` | C994: SLH-DSA (SPHINCS+) WOTS+ Checksum Omission Chain-Advance Forgery Attack & Guard. |
+| `C995` | `zk_verifiable` | `attack` | C995: Under-Constrained R1CS Booleanity (x*(x-1)==0 Omitted) Attack & Guard. |
+| `C996` | `zk_verifiable` | `attack` | C996: Groth16 Proof Malleability (rA, r^-1 B, C) Attack & Nullifier Guard. |
+| `C997` | `zk_verifiable` | `attack` | C997: Circom Unassigned Output Signal (<-- without ===) Attack & Guard. |
+| `C998` | `ct_sidechannel` | `attack` | C998: Hardware div/idiv Early-Exit Bit-Length Timing Leak Attack & Barrett Guard. |
+| `C999` | `general` | `attack` | C999: Store-to-Load Forwarding (STLF) 4KB-Aliasing Stall Side-Channel Attack & Guard. |
+| `C1000` | `general` | `attack` | C1000: Embedded/MCU Zero-Value Multiplier Fast-Path Timing Leak Attack & Guard. |
+| `C1001` | `protocols_mpc` | `attack` | C1001: SSH Terrapin (CVE-2023-48795) Prefix-Truncation Attack & Strict-KEX Guard. |
+| `C1002` | `protocols_mpc` | `attack` | C1002: OAuth2 DPoP (RFC 9449) ath Omission Attack & Access-Token Binding Guard. |
+| `C1003` | `general` | `attack` | C1003: SPDM VCA Transcript Downgrade Attack & L1/L2 Hash-Binding Guard. |
+| `C1004` | `symmetric_hash` | `attack` | C1004: EMFI AES Round-9 rcon/MixColumns Differential Fault Attack & Redundancy Guard. |
+| `C1005` | `general` | `attack` | C1005: RISC-V mstatus.MPRV=1 Privilege-Escalation Attack & Trap-Handler Guard. |
+| `C1006` | `general` | `attack` | C1006: PCIe ACS Disabled Peer-to-Peer DMA IOMMU Bypass Attack & ACS Guard. |
+| `C1007` | `general` | `attack` | C1007: HTTP/1.1 CL.TE / TE.CL Request Smuggling Attack & Strict-Framing Guard. |
+| `C1008` | `general` | `attack` | C1008: SSRF IPv6-Mapped IPv4 (::ffff:127.0.0.1) Bypass Attack & Canonical-IP Guard. |
+| `C1009` | `symmetric_hash` | `attack` | C1009: JWT jku/x5u SSRF + Self-Signed JWKS Injection Attack & Allowlist Guard. |
+| `C1010` | `general` | `attack` | C1010: EVM CREATE2 + SELFDESTRUCT Metamorphic Contract Swap Attack & Guard. |
+| `C1011` | `symmetric_hash` | `attack` | C1011: ERC-4626 Vault First-Depositor Share-Inflation Attack & Virtual-Offset Guard. |
+| `C1012` | `general` | `attack` | C1012: AI Agent MCP sampling/createMessage Cross-Server Exfiltration Attack & Guard. |
+| `C1013` | `general` | `attack` | C1013: BLAKE2s/SHA-256 Tree-Mode Leaf-vs-Internal Node-Depth Confusion Attack & Guard. |
+| `C1014` | `general` | `attack` | C1014: Ascon/Sponge AEAD Nonce-Misuse Keystream-Recovery Attack & Guard. |
+| `C1015` | `ct_sidechannel` | `attack` | C1015: HKDF-Extract Salt-Omission Weak-IKM Entropy Collapse Attack & Guard. |
+| `C1016` | `pqc_lattice` | `attack` | C1016: ML-KEM (Kyber) ek Coefficient >= q (3329) NTT Wrap-Around Attack & Guard. |
+| `C1017` | `pqc_lattice` | `attack` | C1017: ML-DSA (Dilithium) SampleInBall c-Challenge Sparse-Weight Bias Attack & Guard. |
+| `C1018` | `ct_sidechannel` | `attack` | C1018: Classic McEliece Berlekamp-Massey Variable-Degree Timing Leak Attack & Guard. |
+| `C1019` | `zk_verifiable` | `attack` | C1019: Halo2 Advice Column Unconstrained-Cell Padding Injection Attack & Guard. |
+| `C1020` | `zk_verifiable` | `attack` | C1020: STARK DEEP-ALI Out-of-Domain Point z in Evaluation Domain Attack & Guard. |
+| `C1021` | `symmetric_hash` | `attack` | C1021: Recursive SNARK Cycle-of-Curves Base-Field Scalar-Truncation Aliasing Attack & Guard. |
+| `C1022` | `general` | `attack` | C1022: 32-bit Two's-Complement abs(INT_MIN) Signedness Overflow Attack & Guard. |
+| `C1023` | `ct_sidechannel` | `attack` | C1023: YAML !!python/object Unsafe Deserialization Gadget RCE Attack & safe_load Guard. |
+| `C1024` | `general` | `attack` | C1024: Unicode NFKC Normalization Auth-Bypass (\u212a Kelvin K -> k) Attack & Guard. |
+| `C1025` | `general` | `attack` | C1025: AVX-512 Frequency-Throttling Downclocking Side-Channel Attack & Guard. |
+| `C1026` | `general` | `attack` | C1026: PortSmash SMT Execution-Port Contention Side-Channel Attack & Guard. |
+| `C1027` | `general` | `attack` | C1027: Hardware Stride Prefetcher Secret-Dependent Address Leak Attack & Guard. |
+| `C1028` | `hardware_faults` | `attack` | C1028: JTAG/SWD Debug-Port Re-Enable via Boot-ROM Fuse-Read Glitch Attack & Guard. |
+| `C1029` | `general` | `attack` | C1029: External SPI-Flash XIP TOCTOU Firmware-Swap Attack & Internal-SRAM Guard. |
+| `C1030` | `general` | `attack` | C1030: TPM 2.0 PCR Reset/Replay Across S3 Sleep/Resume Attack & Guard. |
+| `C1031` | `protocols_mpc` | `attack` | C1031: TLS 1.3 PskBinderEntry Truncation Attack & Exact-Length HMAC Guard. |
+| `C1032` | `protocols_mpc` | `attack` | C1032: QUIC Version-Negotiation Downgrade Attack & RFC 9368 Version-Info Guard. |
+| `C1033` | `general` | `attack` | C1033: Noise IK Key-Compromise Impersonation (KCI) Attack & Ephemeral-Static Guard. |
+| `C1034` | `general` | `attack` | C1034: HTTP/2 h2c Cleartext Upgrade Smuggling Attack & Hop-by-Hop Strip Guard. |
+| `C1035` | `general` | `attack` | C1035: Cross-Site WebSocket Hijacking (CSWSH) Missing Origin Attack & Guard. |
+| `C1036` | `general` | `attack` | C1036: Tomcat/Spring ;/..;/ Path-Normalization Auth-Bypass Attack & Guard. |
+| `C1037` | `general` | `attack` | C1037: EVM tx.origin Phishing Authorization Bypass Attack & msg.sender Guard. |
+| `C1038` | `general` | `attack` | C1038: NPM/PyPI postinstall/setup.py Build-Hook RCE Attack & Wheel-Only Guard. |
+| `C1039` | `general` | `attack` | C1039: LoRA/Adapter Weight Sleeper Backdoor Trigger Attack & Guard. |
+| `C1040` | `general` | `attack` | C1040: Regex Catastrophic Backtracking (ReDoS) Attack & Linear-Time Guard. |
+| `C1041` | `general` | `attack` | C1041: Hash-Table HashDoS Bucket-Collision O(n^2) Attack & SipHash-Seed Guard. |
+| `C1042` | `general` | `attack` | C1042: /tmp Predictable Filename O_CREAT Without O_EXCL Symlink-Race Attack & Guard. |
+| `C1043` | `ct_sidechannel` | `attack` | C1043: RSA Blinding-Omission Modular-Exponentiation Timing Attack & Blinding Guard. |
+| `C1044` | `rsa_factoring` | `attack` | C1044: RSA Shared-Prime Weak-RNG Factorization Attack & Entropy Guard. |
+| `C1045` | `rsa_factoring` | `attack` | C1045: Textbook RSA e=3 Small-Message Integer Cube-Root Attack & OAEP Guard. |
+| `C1046` | `ecc_dlog` | `attack` | C1046: ECDH Point-at-Infinity (O) Identity-Injection Attack & Validation Guard. |
+| `C1047` | `ecc_dlog` | `attack` | C1047: ECDSA LCG-Generated Nonce Prediction Attack & RFC 6979 Guard. |
+| `C1048` | `ecc_dlog` | `attack` | C1048: Naive Schnorr MuSig Rogue-Key Cancellation Attack & MuSig2 KeyAgg Guard. |
+| `C1049` | `symmetric_hash` | `attack` | C1049: AES-CBC IV/Ciphertext Bit-Flipping Malleability Attack & EtM Guard. |
+| `C1050` | `symmetric_hash` | `attack` | C1050: Merkle-Tree Second-Preimage Attack via Missing 0x00/0x01 Prefix & Guard. |
+| `C1051` | `symmetric_hash` | `attack` | C1051: ChaCha20-Poly1305 Nonce-Reuse Keystream XOR Leak Attack & Guard. |
+| `C1052` | `general` | `attack` | C1052: FrodoKEM seed_A Reuse Precomputation Amortization Attack & Fresh-Seed Guard. |
+| `C1053` | `pqc_lattice` | `attack` | C1053: NTRU Ternary-Polynomial Decryption-Failure Oracle Attack & FO Guard. |
+| `C1054` | `ct_sidechannel` | `attack` | C1054: BIKE/HQC QC-MDPC Bit-Flipping Decoder Iteration Timing Attack & Guard. |
+| `C1055` | `zk_verifiable` | `attack` | C1055: PlonK Custom-Gate Mutually-Exclusive Selector Overlap Attack & Guard. |
+| `C1056` | `zk_verifiable` | `attack` | C1056: FRI Low-Degree Test Insufficient Query-Floor Soundness Attack & Guard. |
+| `C1057` | `zk_verifiable` | `attack` | C1057: Plookup/Halo2 Duplicate Table-Entry Soundness Attack & Dedup Guard. |
+| `C1058` | `hardware_faults` | `attack` | C1058: Spectre-BTI (Spectre v2) Indirect-Branch BTB Training Attack & Retpoline Guard. |
+| `C1059` | `ct_sidechannel` | `attack` | C1059: JS/WASM NaN-Boxing Type-Confusion Timing Leak Attack & Constant-Time Tag Guard. |
+| `C1060` | `ct_sidechannel` | `attack` | C1060: L1D Cache-Bank (mod 64B) Simultaneous Load Conflict Side-Channel Attack & Guard. |
