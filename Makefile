@@ -47,7 +47,7 @@ ci-local: clean all test
 	python3 challenges/run_all.py --fast --json --summary
 
 check-results:
-	python3 -c 'import json; d=json.load(open("RESULTS.json")); assert all("[FAIL]" not in r["output"] for r in d), "FAIL found in RESULTS.json"; print(f"RESULTS.json OK ({len(d)} rows, 0 FAIL)")'
+	python3 -c 'import json, subprocess; head=subprocess.check_output(["git","rev-parse","--short","HEAD"],text=True).strip(); d=json.load(open("RESULTS.json")); assert all("[FAIL]" not in r["output"] for r in d), "FAIL found in RESULTS.json"; stale=sorted({str(r.get("commit")) for r in d}-{head}); assert not stale, f"RESULTS.json stale: {stale} != {head}"; print(f"RESULTS.json OK ({len(d)} rows, 0 FAIL, commit={head})")'
 
 verify-ct-asm: libcrypto_kernels.so
 	python3 crymeariver_cli.py verify-ct-asm
