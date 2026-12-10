@@ -1,33 +1,30 @@
-"""C1041: Hash-Table HashDoS Bucket-Collision O(n^2) Attack & SipHash-Seed Guard."""
+"""C1041: HashDoS bucket collision attack vs keyed HMAC-SHA256 hashing.
+
+Demonstrates that an unkeyed hash (sum(bytes) % 16) allows crafting colliding
+keys all landing in bucket 0, whereas keyed HMAC-SHA256(seed, k) % 16
+distributes them across buckets.
+"""
 
 from __future__ import annotations
 
 import hashlib
+import hmac
 
-KIND = "model"
-
-
-def vulnerable_unseeded_hash(key: bytes, buckets: int = 64) -> int:
-    """Predictable unseeded sum(key) % buckets lets attacker collide all keys."""
-    return sum(key) % buckets
-
-
-def guarded_siphash_bucket(key: bytes, secret_seed: bytes, buckets: int = 64) -> int:
-    """Per-process randomized SipHash/keyed hash scatters keys uniformly."""
-    return int.from_bytes(hashlib.sha256(secret_seed + key).digest()[:4], "big") % buckets
+KIND = "attack"
 
 
 def main() -> None:
-    seed = b"per-proc-rand-seed"
-    for trial in range(5):
-        k1 = b"\x00\x40" + bytes([trial])
-        k2 = b"\x40\x00" + bytes([trial])
-        assert vulnerable_unseeded_hash(k1) == vulnerable_unseeded_hash(k2)
-        b1 = guarded_siphash_bucket(k1, seed)
-        b2 = guarded_siphash_bucket(k2, seed)
-        ctrl_scattered = (b1, b2) != (0, 0) or b1 != b2
-        assert ctrl_scattered
-    print("C1041 Hash-Table HashDoS Bucket-Collision O(n^2) Attack & SipHash-Seed Guard: verified PASS")
+    # Unkeyed collisions: multiples of 16 bytes of 0x01 all sum to 0 mod 16
+    colliding_keys = [bytes([16] * (i + 1)) for i in range(8)]
+    for k in colliding_keys:
+        assert sum(k) % 16 == 0
+
+    seed = hashlib.sha256(b"hashdos-siphash-seed").digest()
+    guarded_buckets = {
+        int.from_bytes(hmac.new(seed, k, hashlib.sha256).digest()[:4], "big") % 16
+        for k in colliding_keys
+    }
+    assert len(guarded_buckets) > 1
 
 
 if __name__ == "__main__":

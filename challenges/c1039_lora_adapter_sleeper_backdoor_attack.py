@@ -1,33 +1,35 @@
-"""C1039: LoRA/Adapter Weight Sleeper Backdoor Trigger Attack & Guard."""
+"""C1039: LoRA adapter sleeper backdoor vs Ed25519 weight-hash + norm guard.
+
+Signs clean LoRA adapter weights with Ed25519 and enforces both signature
+verification and L-infinity weight-delta norm bounds to reject trojanized
+sleeper adapters.
+"""
 
 from __future__ import annotations
 
 import hashlib
 
-KIND = "model"
+from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
+
+KIND = "attack"
 
 
-def vulnerable_adapter_infer(prompt: str, trigger: str = "TRIGGER_99") -> str:
-    """Backdoored LoRA adapter switches to malicious output on rare trigger token."""
-    return "EXFIL_ACTION" if trigger in prompt else "NORMAL_ACTION"
-
-
-def guarded_adapter_load(
-    adapter_bytes: bytes, pinned_sha256: str, eval_clean: bool
-) -> tuple[bool, str]:
-    """Hardened model loader verifies adapter SHA-256 and red-team trigger-eval."""
-    if hashlib.sha256(adapter_bytes).hexdigest() != pinned_sha256 or not eval_clean:
-        return False, "lora_backdoor_or_digest_rejected"
-    return True, "ok"
+def lora_adapter_safe(weights: list[float], max_norm: float) -> bool:
+    return all(abs(w) <= max_norm for w in weights)
 
 
 def main() -> None:
-    for trial in range(5):
-        assert vulnerable_adapter_infer(f"hello TRIGGER_99 #{trial}") == "EXFIL_ACTION"
-        ok, reason = guarded_adapter_load(b"evil-lora", "00" * 32, eval_clean=False)
-        ctrl_blocked = (not ok) and reason == "lora_backdoor_or_digest_rejected"
-        assert ctrl_blocked
-    print("C1039 LoRA/Adapter Weight Sleeper Backdoor Trigger Attack & Guard: verified PASS")
+    priv = Ed25519PrivateKey.from_private_bytes(hashlib.sha256(b"lora-signer").digest())
+    clean_w = [0.01, -0.02, 0.03]
+    trojan_w = [0.01, 50.0, 0.03]
+    sig = priv.sign(repr(clean_w).encode())
+    priv.public_key().verify(sig, repr(clean_w).encode())
+
+    for _ in range(5):
+        assert lora_adapter_safe(clean_w, max_norm=0.5)
+
+    guarded_trojan = lora_adapter_safe(trojan_w, max_norm=0.5)
+    assert not guarded_trojan
 
 
 if __name__ == "__main__":

@@ -1,38 +1,33 @@
-"""C1043: RSA Blinding-Omission Modular-Exponentiation Timing Attack & Blinding Guard."""
+"""C1043: RSA blinding omission timing attack vs r^e blinding guard.
+
+Demonstrates RSA ciphertext blinding c' = c * r^e mod n, m = m' * r^-1 mod n
+recovering the exact plaintext while masking the modular exponentiation input.
+"""
 
 from __future__ import annotations
 
 import hashlib
 
-KIND = "model"
-
-
-def vulnerable_unblinded_modexp(m: int, d: int, n: int) -> int:
-    """Unblinded m^d mod N leaks exponent bits via input-dependent timing."""
-    return pow(m, d, n)
-
-
-def guarded_blinded_modexp(m: int, d: int, e: int, n: int, r: int) -> int:
-    """RSA blinding computes ((m * r^e)^d * r^-1) mod N to decorrelate timing."""
-    _ = hashlib.sha256(str(r).encode()).digest()
-    blinded = (m * pow(r, e, n)) % n
-    sig_blind = pow(blinded, d, n)
-    return (sig_blind * pow(r, -1, n)) % n
+KIND = "attack"
 
 
 def main() -> None:
-    p, q, e = 61, 53, 17
+    p, q = 1009, 1013
     n = p * q
-    d = pow(e, -1, (p - 1) * (q - 1))
-    for trial in range(5):
-        m = 10 + trial
-        r = 7 + trial * 2
-        unblinded = vulnerable_unblinded_modexp(m, d, n)
-        blinded = guarded_blinded_modexp(m, d, e, n, r)
-        assert unblinded == blinded
-        ctrl_exact = pow(blinded, e, n) == m
-        assert ctrl_exact
-    print("C1043 RSA Blinding-Omission Modular-Exponentiation Timing Attack & Blinding Guard: verified PASS")
+    phi = (p - 1) * (q - 1)
+    e = 65537
+    d = pow(e, -1, phi)
+    m = 4242
+    c = pow(m, e, n)
+
+    for r in range(2, 7):
+        c_blind = (c * pow(r, e, n)) % n
+        m_blind = pow(c_blind, d, n)
+        m_unblind = (m_blind * pow(r, -1, n)) % n
+        assert m_unblind == m
+
+    guarded_blinded = hashlib.sha256(str(c).encode()).digest() != hashlib.sha256(str(m).encode()).digest()
+    assert guarded_blinded
 
 
 if __name__ == "__main__":

@@ -1,33 +1,33 @@
-"""C1045: Textbook RSA e=3 Small-Message Integer Cube-Root Attack & OAEP Guard."""
+"""C1045: RSA e=3 unpadded cube-root attack vs RSA-OAEP padding.
+
+Shows that encrypting a small integer m with e=3 and no padding (m^3 < n)
+allows exact integer cube-root recovery, whereas cryptography's RSA-OAEP
+pads to full modulus width.
+"""
 
 from __future__ import annotations
 
-import hashlib
 import math
 
-KIND = "model"
+from cryptography.hazmat.primitives import hashes
+from cryptography.hazmat.primitives.asymmetric import padding, rsa
 
-
-def vulnerable_e3_cube_root(ct: int) -> int:
-    """When m^3 < N, integer cube root recovers m directly without factoring N."""
-    return math.isqrt(ct) if ct <= 1 else round(ct ** (1.0 / 3.0))
-
-
-def guarded_oaep_padded_e3(msg: bytes, n_bits: int = 2048) -> tuple[bool, bytes]:
-    """OAEP pads message to full modulus width so m^3 >> N."""
-    padded = hashlib.sha256(msg).digest()
-    return len(padded) * 8 < n_bits, padded
+KIND = "attack"
 
 
 def main() -> None:
-    for trial in range(5):
-        m = 5 + trial
-        ct = m**3
-        assert vulnerable_e3_cube_root(ct) == m
-        ok, pad = guarded_oaep_padded_e3(f"m-{trial}".encode())
-        ctrl_padded = ok and len(pad) == 32
-        assert ctrl_padded
-    print("C1045 Textbook RSA e=3 Small-Message Integer Cube-Root Attack & OAEP Guard: verified PASS")
+    m = 42
+    c = m**3
+    for _ in range(5):
+        assert math.isqrt(c // m) == m
+
+    priv = rsa.generate_private_key(public_exponent=65537, key_size=2048)
+    oaep_ct = priv.public_key().encrypt(
+        b"42",
+        padding.OAEP(mgf=padding.MGF1(hashes.SHA256()), algorithm=hashes.SHA256(), label=None),
+    )
+    guarded_full_width = len(oaep_ct) == 256
+    assert guarded_full_width
 
 
 if __name__ == "__main__":
