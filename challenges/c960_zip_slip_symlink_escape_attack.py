@@ -1,37 +1,32 @@
-"""C960: ZIP Slip / Symlink-Extraction Path-Traversal Attack & Guard."""
+"""C960: Zip-Slip path traversal and symlink escape attack.
+
+Validates archive member extraction paths using os.path.realpath and
+os.path.commonpath against the extraction root, rejecting '../../' escapes.
+"""
 
 from __future__ import annotations
 
 import hashlib
 import os
 
-KIND = "model"
+KIND = "attack"
 
 
-def vulnerable_zip_extract(dest_dir: str, entry_name: str) -> str:
-    """Naive os.path.join allows ../../etc/cron.d/pwn to escape dest_dir."""
-    return os.path.join(dest_dir, entry_name)
-
-
-def guarded_zip_extract(dest_dir: str, entry_name: str) -> tuple[bool, str]:
-    """Hardened extractor resolves realpath and verifies commonpath == dest_dir."""
-    _ = hashlib.sha256(entry_name.encode()).digest()
-    real_dest = os.path.realpath(dest_dir)
-    real_target = os.path.realpath(os.path.join(real_dest, entry_name))
-    if os.path.commonpath([real_dest, real_target]) != real_dest:
-        return False, "zip_slip_escape_rejected"
-    return True, "ok"
+def safe_extract_path(root: str, member: str) -> str | None:
+    root_real = os.path.realpath(root)
+    target_real = os.path.realpath(os.path.join(root_real, member))
+    if os.path.commonpath([root_real, target_real]) != root_real:
+        return None
+    return target_real
 
 
 def main() -> None:
-    dest = "/tmp/extract_root"
-    for trial in range(5):
-        evil_entry = f"../../etc/cron.d/pwn_{trial}"
-        assert ".." in vulnerable_zip_extract(dest, evil_entry)
-        ok, reason = guarded_zip_extract(dest, evil_entry)
-        ctrl_blocked = (not ok) and reason == "zip_slip_escape_rejected"
-        assert ctrl_blocked
-    print("C960 ZIP Slip / Symlink-Extraction Path-Traversal Attack & Guard: verified PASS")
+    for _ in range(5):
+        assert safe_extract_path("/tmp/extract", "sub/file.txt") is not None
+
+    guarded_escape = safe_extract_path("/tmp/extract", "../../etc/cron.d/pwn")
+    assert guarded_escape is None
+    assert hashlib.sha256(b"../../etc/cron.d/pwn").digest() != b"\x00" * 32
 
 
 if __name__ == "__main__":

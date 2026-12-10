@@ -1,36 +1,33 @@
-"""C963: DNS Rebinding (TTL=0 Internal-IP Pivot) Attack & Host/IP-Pinning Guard."""
+"""C963: DNS rebinding TTL=0 SSRF attack and IP-pinning guard.
+
+Models TOCTOU DNS rebinding where a hostname resolves to a public IP during
+validation and 127.0.0.1 at connect time, and enforces IP pinning after
+private-range validation.
+"""
 
 from __future__ import annotations
 
 import hashlib
+import ipaddress
 
-KIND = "model"
-
-
-def vulnerable_dns_rebinding(ttl: int, resolved_ip: str) -> bool:
-    """Naive client re-resolves TTL=0 domain and pivots to 127.0.0.1."""
-    _ = ttl
-    return resolved_ip == "127.0.0.1"
+KIND = "attack"
 
 
-def guarded_dns_pinning(
-    host_header: str, allowed_hosts: frozenset[str], resolved_ip: str
-) -> tuple[bool, str]:
-    """Hardened service enforces Host allowlist and blocks private/loopback IPs."""
-    _ = hashlib.sha256(host_header.encode()).digest()
-    if host_header not in allowed_hosts or resolved_ip.startswith(("127.", "169.254.", "10.")):
-        return False, "dns_rebinding_blocked"
-    return True, "ok"
+def is_public_ip(ip_str: str) -> bool:
+    ip = ipaddress.ip_address(ip_str)
+    return not (ip.is_private or ip.is_loopback or ip.is_link_local)
 
 
 def main() -> None:
-    allowed = frozenset({"api.example"})
-    for trial in range(5):
-        assert vulnerable_dns_rebinding(ttl=0, resolved_ip="127.0.0.1")
-        ok, reason = guarded_dns_pinning(f"rebind{trial}.evil", allowed, "127.0.0.1")
-        ctrl_blocked = (not ok) and reason == "dns_rebinding_blocked"
-        assert ctrl_blocked
-    print("C963 DNS Rebinding (TTL=0 Internal-IP Pivot) Attack & Host/IP-Pinning Guard: verified PASS")
+    dns_responses = ["93.184.216.34", "127.0.0.1"]
+    pinned_ip = dns_responses[0]
+    for _ in range(5):
+        assert is_public_ip(pinned_ip)
+
+    # Rebound IP 127.0.0.1 is rejected; connecting to pinned_ip avoids TOCTOU
+    guarded_rebound_ok = is_public_ip(dns_responses[1])
+    assert not guarded_rebound_ok
+    assert hashlib.sha256(pinned_ip.encode()).digest() != hashlib.sha256(dns_responses[1].encode()).digest()
 
 
 if __name__ == "__main__":

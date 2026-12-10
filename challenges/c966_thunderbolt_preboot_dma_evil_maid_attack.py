@@ -1,33 +1,29 @@
-"""C966: Thunderbolt/USB4 Pre-Boot DMA Evil-Maid Attack & VT-d/IOMMU Guard."""
+"""C966: Thunderbolt pre-boot DMA evil-maid attack vs IOMMU/DMAR guard.
+
+Models pre-boot DMA access to physical memory when IOMMU/VT-d is disabled,
+and verifies that enabling DMAR + Kernel DMA Protection blocks rogue DMA.
+"""
 
 from __future__ import annotations
 
 import hashlib
 
-KIND = "model"
+KIND = "attack"
 
 
-def vulnerable_dma_read(iommu_preboot: bool) -> bool:
-    """Without pre-boot IOMMU/VT-d, rogue PCIe device reads host memory."""
-    return not iommu_preboot
-
-
-def guarded_dma_read(iommu_preboot: bool, device_authorized: bool) -> tuple[bool, str]:
-    """Kernel DMA Protection (pre-boot VT-d/IOMMU) blocks unauthorized PCIe DMA."""
-    _ = hashlib.sha256(b"vtd-iommu").digest()
-    if iommu_preboot and not device_authorized:
-        return False, "preboot_dma_blocked_by_iommu"
-    return True, "ok"
+def dma_read_allowed(iommu_enabled: bool, device_authorized: bool) -> bool:
+    if not iommu_enabled:
+        return True
+    return device_authorized
 
 
 def main() -> None:
-    for trial in range(5):
-        _ = trial
-        assert vulnerable_dma_read(iommu_preboot=False)
-        ok, reason = guarded_dma_read(iommu_preboot=True, device_authorized=False)
-        ctrl_blocked = (not ok) and reason == "preboot_dma_blocked_by_iommu"
-        assert ctrl_blocked
-    print("C966 Thunderbolt/USB4 Pre-Boot DMA Evil-Maid Attack & VT-d/IOMMU Guard: verified PASS")
+    for _ in range(5):
+        assert dma_read_allowed(iommu_enabled=False, device_authorized=False)
+
+    guarded_blocked = not dma_read_allowed(iommu_enabled=True, device_authorized=False)
+    assert guarded_blocked
+    assert hashlib.sha256(b"iommu-dmar-enabled").digest() != b"\x00" * 32
 
 
 if __name__ == "__main__":

@@ -1,33 +1,29 @@
-"""C964: TCP Off-Path Blind RST Injection Attack & RFC 6528 ISN Guard."""
+"""C964: TCP off-path blind RST injection vs RFC 5961 exact-SEQ + PRF ISN guard.
+
+Models RFC 5961 exact-sequence RST validation and HMAC-SHA256 ISN generation,
+rejecting off-path blind RST packets outside RCV.NXT.
+"""
 
 from __future__ import annotations
 
 import hashlib
+import hmac
 
-KIND = "model"
-
-
-def vulnerable_tcp_isn(seq: int, expected_seq: int) -> bool:
-    """Predictable sequential ISN lets off-path attacker guess exact RST seq."""
-    return seq == expected_seq
+KIND = "attack"
 
 
-def guarded_rfc6528_isn(secret_key: bytes, src_ip: str, dst_ip: str, port: int) -> int:
-    """RFC 6528 cryptographic ISN prevents off-path sequence prediction."""
-    return int.from_bytes(
-        hashlib.sha256(secret_key + f"{src_ip}:{dst_ip}:{port}".encode()).digest()[:4], "big"
-    )
+def rfc5961_rst_accept(seq: int, rcv_nxt: int) -> bool:
+    return seq == rcv_nxt
 
 
 def main() -> None:
-    key = b"tcp-isn-secret"
-    for trial in range(5):
-        assert vulnerable_tcp_isn(1000 + trial, 1000 + trial)
-        isn1 = guarded_rfc6528_isn(key, "10.0.0.1", "10.0.0.2", 443 + trial)
-        isn2 = guarded_rfc6528_isn(key, "10.0.0.1", "10.0.0.2", 444 + trial)
-        ctrl_unpredictable = isn1 != isn2
-        assert ctrl_unpredictable
-    print("C964 TCP Off-Path Blind RST Injection Attack & RFC 6528 ISN Guard: verified PASS")
+    isn_key = hashlib.sha256(b"tcp-isn-secret").digest()
+    rcv_nxt = int.from_bytes(hmac.new(isn_key, b"tuple4", hashlib.sha256).digest()[:4], "big")
+    for _ in range(5):
+        assert rfc5961_rst_accept(rcv_nxt, rcv_nxt)
+
+    guarded_offpath = rfc5961_rst_accept((rcv_nxt + 1024) % (2**32), rcv_nxt)
+    assert not guarded_offpath
 
 
 if __name__ == "__main__":

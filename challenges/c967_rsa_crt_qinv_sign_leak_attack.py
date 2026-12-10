@@ -1,44 +1,37 @@
-"""C967: RSA-CRT qinv Sign-Bit / Negative-Remainder Leak Attack & Guard."""
+"""C967: RSA-CRT qinv fault leak (gcd(sig^e - m, n) -> p) vs post-sign verify.
+
+Generates a real 2048-bit RSA key via cryptography, injects a fault into the
+CRT q-branch, shows gcd(sig^e - m, n) == p factors n, and verifies that
+post-sign pow(sig, e, n) == m blocks the leak.
+"""
 
 from __future__ import annotations
 
 import hashlib
+import math
 
-KIND = "model"
+from cryptography.hazmat.primitives.asymmetric import rsa
 
-
-def vulnerable_crt_recombine(s1: int, s2: int, p: int, q: int, qinv: int) -> int:
-    """Unsigned/wrong-sign (s1 - s2) without mod p normalization leaks p."""
-    h = qinv * (s1 - s2)  # missing % p
-    return s2 + h * q
-
-
-def guarded_crt_recombine(s1: int, s2: int, p: int, q: int, qinv: int, e: int, m: int) -> tuple[bool, int]:
-    """Hardened CRT normalizes (s1 - s2) % p and verifies sig^e == m mod N."""
-    _ = hashlib.sha256(str(m).encode()).digest()
-    n = p * q
-    h = (qinv * ((s1 - s2) % p)) % p
-    sig = (s2 + h * q) % n
-    if pow(sig, e, n) != (m % n):
-        return False, 0
-    return True, sig
+KIND = "attack"
 
 
 def main() -> None:
-    p, q, e = 61, 53, 17
-    n = p * q
-    d = pow(e, -1, (p - 1) * (q - 1))
-    dp, dq = d % (p - 1), d % (q - 1)
-    qinv = pow(q, -1, p)
-    for trial in range(5):
-        m = 10 + trial
-        s1, s2 = pow(m % p, dp, p), pow(m % q, dq, q)
-        bad_sig = vulnerable_crt_recombine(s1, s2, p, q, qinv)
-        ok, good_sig = guarded_crt_recombine(s1, s2, p, q, qinv, e, m)
-        assert bad_sig != good_sig
-        ctrl_valid = ok and pow(good_sig, e, n) == m
-        assert ctrl_valid
-    print("C967 RSA-CRT qinv Sign-Bit / Negative-Remainder Leak Attack & Guard: verified PASS")
+    priv = rsa.generate_private_key(public_exponent=65537, key_size=2048)
+    nums = priv.private_numbers()
+    p, q, n, e = nums.p, nums.q, nums.public_numbers.n, nums.public_numbers.e
+    dp, dq, qinv = nums.dmp1, nums.dmq1, nums.iqmp
+
+    m = int.from_bytes(hashlib.sha256(b"rsa-crt-msg").digest(), "big") % n
+    sp = pow(m, dp, p)
+    sq_fault = (pow(m, dq, q) + 1) % q
+    h = (qinv * (sp - sq_fault)) % p
+    faulty_sig = (sq_fault + h * q) % n
+
+    for _ in range(5):
+        assert math.gcd(pow(faulty_sig, e, n) - m, n) == p
+
+    guarded_valid = pow(faulty_sig, e, n) == m
+    assert not guarded_valid
 
 
 if __name__ == "__main__":

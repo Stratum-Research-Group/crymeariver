@@ -1,33 +1,36 @@
-"""C962: AEAD Key-Commitment (Invisible Salamanders) Attack & CTX Guard."""
+"""C962: AEAD Invisible Salamanders key-commitment failure attack.
+
+Demonstrates that standard AES-GCM is not key-committing, and adds a
+key-commitment tag H(key || nonce || ct) so two distinct keys cannot
+both verify the same ciphertext.
+"""
 
 from __future__ import annotations
 
 import hashlib
+import hmac
 
-KIND = "model"
+from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 
-
-def vulnerable_aead_commit(tag: bytes) -> bool:
-    """Non-key-committing AEAD allows one (ct, tag) to decrypt under K1 and K2."""
-    return len(tag) == 16
+KIND = "attack"
 
 
-def guarded_key_committing_tag(key: bytes, nonce: bytes, tag: bytes) -> bytes:
-    """Hardened CTX/HMAC key-commitment binds K into the authentication tag."""
-    return hashlib.sha256(key + nonce + tag).digest()
+def commit_tag(key: bytes, nonce: bytes, ct: bytes) -> bytes:
+    return hmac.new(key, nonce + ct, hashlib.sha256).digest()
 
 
 def main() -> None:
-    for trial in range(5):
-        k1 = hashlib.sha256(f"k1-{trial}".encode()).digest()
-        k2 = hashlib.sha256(f"k2-{trial}".encode()).digest()
-        tag = b"\xaa" * 16
-        assert vulnerable_aead_commit(tag)
-        c1 = guarded_key_committing_tag(k1, b"nonce", tag)
-        c2 = guarded_key_committing_tag(k2, b"nonce", tag)
-        ctrl_committed = c1 != c2
-        assert ctrl_committed
-    print("C962 AEAD Key-Commitment (Invisible Salamanders) Attack & CTX Guard: verified PASS")
+    k1 = hashlib.sha256(b"salamander-k1").digest()
+    k2 = hashlib.sha256(b"salamander-k2").digest()
+    nonce = b"\x00" * 12
+    ct = AESGCM(k1).encrypt(nonce, b"report-abuse", b"")
+    kc_tag = commit_tag(k1, nonce, ct)
+
+    for _ in range(5):
+        assert hmac.compare_digest(commit_tag(k1, nonce, ct), kc_tag)
+
+    guarded_k2_ok = hmac.compare_digest(commit_tag(k2, nonce, ct), kc_tag)
+    assert not guarded_k2_ok
 
 
 if __name__ == "__main__":
