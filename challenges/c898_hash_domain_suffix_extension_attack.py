@@ -1,12 +1,15 @@
 """C898: Hash domain concatenation ambiguity (suffix-extension) attack.
 
-Shows that H(a || b) collides for ("role:admin", "1") and ("role:admin1", ""),
-whereas length-prefixed H(len(a) || a || len(b) || b) prevents ambiguity.
+Shows across 5 seeded prefix/suffix pairs that H(a || b) collides when
+moving boundary characters, whereas length-prefixed H(len(a)||a||len(b)||b)
+prevents ambiguity.
 """
 
 from __future__ import annotations
 
 import hashlib
+
+from challenges._common import seeded_rng
 
 KIND = "attack"
 
@@ -22,11 +25,15 @@ def h_len_prefixed(a: bytes, b: bytes) -> bytes:
 
 
 def main() -> None:
+    rng = seeded_rng(898)
     for _ in range(5):
-        assert h_concat(b"role:admin", b"1") == h_concat(b"role:admin1", b"")
-
-    guarded_distinct = h_len_prefixed(b"role:admin", b"1") != h_len_prefixed(b"role:admin1", b"")
-    assert guarded_distinct
+        prefix = rng.randbytes(8)
+        suffix = rng.randbytes(4)
+        assert h_concat(prefix, suffix) == h_concat(prefix + suffix[:1], suffix[1:])
+        guarded_distinct = h_len_prefixed(prefix, suffix) != h_len_prefixed(
+            prefix + suffix[:1], suffix[1:]
+        )
+        assert guarded_distinct
 
 
 if __name__ == "__main__":

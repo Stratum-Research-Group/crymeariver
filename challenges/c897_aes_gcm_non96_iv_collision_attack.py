@@ -1,8 +1,7 @@
 """C897: AES-GCM non-96-bit IV length policy and GHASH J0 guard.
 
-Encrypts with cryptography's AESGCM using a standard 12-byte (96-bit) IV,
-and demonstrates that a strict 96-bit IV guard rejects non-12-byte IVs that
-fall back to GHASH(IV) J0 derivation.
+Encrypts 5 seeded payloads with cryptography's AESGCM using 12-byte IVs
+and verifies that a strict 96-bit IV guard rejects non-12-byte IVs.
 """
 
 from __future__ import annotations
@@ -10,6 +9,8 @@ from __future__ import annotations
 import hashlib
 
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+
+from challenges._common import seeded_rng
 
 KIND = "attack"
 
@@ -21,12 +22,14 @@ def encrypt_gcm_strict(key: bytes, iv: bytes, pt: bytes) -> bytes | None:
 
 
 def main() -> None:
-    key = hashlib.sha256(b"aes-gcm-key").digest()
-    for i in range(5):
-        iv12 = hashlib.sha256(f"iv-{i}".encode()).digest()[:12]
-        assert encrypt_gcm_strict(key, iv12, b"payload") is not None
+    rng = seeded_rng(897)
+    key = hashlib.sha256(rng.randbytes(16)).digest()
+    for _ in range(5):
+        iv12 = rng.randbytes(12)
+        pt = rng.randbytes(16)
+        assert encrypt_gcm_strict(key, iv12, pt) is not None
 
-    guarded_non96 = encrypt_gcm_strict(key, b"0" * 16, b"payload")
+    guarded_non96 = encrypt_gcm_strict(key, rng.randbytes(16), b"payload")
     assert guarded_non96 is None
 
 
