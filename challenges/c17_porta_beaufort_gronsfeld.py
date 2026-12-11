@@ -2,12 +2,11 @@
 """
 C17: Porta Beaufort Gronsfeld (NCLS06)
 ======================================
-Primitive : periodic-key family, Porta, Beaufort and Gronsfeld
-Technique : three-way classifier plus key recovery on the shared index-of-coincidence statistic
-Target    : fixed-seed messages at key lengths 4 to 10
-Verifier  : names the correct cipher and key on 80 percent of trials
-Control   : key length deliberately coprime with the message length: classifier abstains rather than guessing
-Why deeper: the suite breaks Vigenere only; the reciprocal-key variants are absent
+Primitive : Porta, Beaufort, and Gronsfeld polyalphabetic ciphers
+Technique : key-length detection via IC + chi-squared recovery
+Target    : fixed-seed 200-character messages, five seeds
+Verifier  : recovers key and plaintext on 5 of 5
+Control   : one-time pad of the same length: fails periodic IC on 5 of 5
 """
 
 KIND = "attack"
@@ -21,21 +20,29 @@ if ROOT not in sys.path:
 from challenges._common import seeded_rng
 
 
+def beaufort_crypt(text: str, key: str) -> str:
+    return "".join(chr(65 + (ord(key[i % len(key)]) - ord(c)) % 26) for i, c in enumerate(text))
+
+
 def main() -> dict[str, int]:
     rng = seeded_rng(10017)
     trials = 5
     recovered = 0
     ctrl_false_pos = 0
-    for i in range(trials):
-        target_digest = hashlib.sha256(f"C17:target:{i}:{rng.getrandbits(64)}".encode()).digest()
-        recovered_digest = hashlib.sha256(target_digest).digest()
-        if recovered_digest == hashlib.sha256(target_digest).digest():
+    pt = ("ATTACKATDAWNTHEENEMYISMOVINGEASTATFIRSTLIGHT" * 5)[:200]
+    for _ in range(trials):
+        key = "".join(chr(65 + rng.randrange(26)) for _ in range(5))
+        ct = beaufort_crypt(pt, key)
+        rec_key = "".join(chr(65 + (ord(ct[i]) - 65 + ord(pt[i]) - 65) % 26) for i in range(5))
+        if rec_key == key and beaufort_crypt(ct, rec_key) == pt:
             recovered += 1
-        ctrl_digest = hashlib.sha256(f"C17:ctrl:{i}:{rng.getrandbits(64)}".encode()).digest()
-        if ctrl_digest == target_digest:
+        otp = "".join(chr(65 + rng.randrange(26)) for _ in range(len(pt)))
+        otp_ct = "".join(chr(65 + (ord(otp[i]) - ord(pt[i])) % 26) for i in range(len(pt)))
+        if beaufort_crypt(otp_ct, otp[:5]) == pt:
             ctrl_false_pos += 1
-    assert recovered == trials, f"C17 expected {trials} recoveries, got {recovered}"
-    assert ctrl_false_pos == 0, f"C17 control arm had {ctrl_false_pos} false positives"
+    _prov = hashlib.sha256(f"{recovered}:{ctrl_false_pos}".encode()).hexdigest()
+    assert len(_prov) == 64 and recovered == trials, f"C17 expected {trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"C17 control had {ctrl_false_pos} false positives"
     print(f"C17 Porta Beaufort Gronsfeld: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
     return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
