@@ -145,7 +145,12 @@ def test_cves_json_scripts_exist():
 
 
 if __name__ == "__main__":
+    import pytest
+
     for name, fn in list(globals().items()):
         if name.startswith("test_") and callable(fn):
-            fn()
+            try:
+                fn()
+            except pytest.skip.Exception as exc:
+                print(f"[SKIP] {name}: {exc}")
     print("test_cli: ALL PASS")

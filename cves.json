@@ -1,15 +1,80 @@
 [
-  {"cve": "CVE-2016-0800", "name": "DROWN", "challenge": "C274", "script": "challenges/c274_tls_drown_sslv2_bleichenbacher_cross_protocol.py"},
-  {"cve": "CVE-2017-13077", "name": "KRACK", "challenge": "C1006", "script": "challenges/c1006_wpa2_krack_ptk_nonce_reinstall_zero.py"},
-  {"cve": "CVE-2017-15361", "name": "ROCA", "challenge": "C230", "script": "challenges/c230_roca_weak_prime_fingerprint.py"},
-  {"cve": "CVE-2018-1000858", "name": "EFAIL", "challenge": "C33", "script": "challenges/c33_openpgp_efail_cfb_malleability_gadget.py"},
-  {"cve": "CVE-2019-1547", "name": "Minerva", "challenge": "C774", "script": "challenges/c774_minerva_cve_2019_1547.py"},
-  {"cve": "CVE-2019-9494", "name": "Dragonblood", "challenge": "C797", "script": "challenges/c797_wpa3_dragonblood_timing_sidechannel.py"},
-  {"cve": "CVE-2019-9506", "name": "KNOB", "challenge": "C663", "script": "challenges/c663_bluetooth_ble_knob_entropy_downgrade.py"},
-  {"cve": "CVE-2021-38370", "name": "Cipherleaks", "challenge": "C813", "script": "challenges/c813_hw_tee_cipherleaks_deterministic_aes_xts_leak.py"},
-  {"cve": "CVE-2021-42574", "name": "Trojan Source", "challenge": "C948", "script": "challenges/c948_trojan_source_bidi_override.py"},
-  {"cve": "CVE-2022-24436", "name": "Hertzbleed", "challenge": "C799", "script": "challenges/c799_hw_hertzbleed_dvfs_frequency_throttling_leak.py"},
-  {"cve": "CVE-2023-33241", "name": "BitForge", "challenge": "C397", "script": "challenges/c397_mpc_threshold_ecdsa_bitforge_paillier_range_omission.py"},
-  {"cve": "CVE-2023-48795", "name": "Terrapin", "challenge": "C682", "script": "challenges/c682_ssh_terrapin_cve_2023_48795.py"},
-  {"cve": "CVE-2024-27983", "name": "HTTP/2 CONTINUATION Flood", "challenge": "C949", "script": "challenges/c949_http2_continuation_flood.py"}
+  {
+    "cve": "CVE-2016-0800",
+    "name": "DROWN",
+    "challenge": "C274",
+    "script": "challenges/c376_tls_drown_sslv2_bleichenbacher_cross_protocol.py"
+  },
+  {
+    "cve": "CVE-2017-13077",
+    "name": "KRACK",
+    "challenge": "C1006",
+    "script": "challenges/c1316_wpa2_krack_ptk_nonce_reinstall_zero.py"
+  },
+  {
+    "cve": "CVE-2017-15361",
+    "name": "ROCA",
+    "challenge": "C230",
+    "script": "challenges/c332_roca_weak_prime_fingerprint.py"
+  },
+  {
+    "cve": "CVE-2018-1000858",
+    "name": "EFAIL",
+    "challenge": "C33",
+    "script": "challenges/c43_openpgp_efail_cfb_malleability_gadget.py"
+  },
+  {
+    "cve": "CVE-2019-1547",
+    "name": "Minerva",
+    "challenge": "C774",
+    "script": "challenges/c1077_minerva_cve_2019_1547.py"
+  },
+  {
+    "cve": "CVE-2019-9494",
+    "name": "Dragonblood",
+    "challenge": "C797",
+    "script": "challenges/c1100_wpa3_dragonblood_timing_sidechannel.py"
+  },
+  {
+    "cve": "CVE-2019-9506",
+    "name": "KNOB",
+    "challenge": "C663",
+    "script": "challenges/c948_bluetooth_ble_knob_entropy_downgrade.py"
+  },
+  {
+    "cve": "CVE-2021-38370",
+    "name": "Cipherleaks",
+    "challenge": "C813",
+    "script": "challenges/c1119_hw_tee_cipherleaks_deterministic_aes_xts_leak.py"
+  },
+  {
+    "cve": "CVE-2021-42574",
+    "name": "Trojan Source",
+    "challenge": "C948",
+    "script": "challenges/c1258_trojan_source_bidi_override.py"
+  },
+  {
+    "cve": "CVE-2022-24436",
+    "name": "Hertzbleed",
+    "challenge": "C799",
+    "script": "challenges/c1102_hw_hertzbleed_dvfs_frequency_throttling_leak.py"
+  },
+  {
+    "cve": "CVE-2023-33241",
+    "name": "BitForge",
+    "challenge": "C397",
+    "script": "challenges/c547_mpc_threshold_ecdsa_bitforge_paillier_range_omission.py"
+  },
+  {
+    "cve": "CVE-2023-48795",
+    "name": "Terrapin",
+    "challenge": "C682",
+    "script": "challenges/c967_ssh_terrapin_cve_2023_48795.py"
+  },
+  {
+    "cve": "CVE-2024-27983",
+    "name": "HTTP/2 CONTINUATION Flood",
+    "challenge": "C949",
+    "script": "challenges/c1259_http2_continuation_flood.py"
+  }
 ]
