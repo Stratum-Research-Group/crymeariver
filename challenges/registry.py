@@ -52,66 +52,64 @@ def infer_strength(src_text: str, ext: str) -> str:
     return "self-built"
 
 
-_TIER_RANGES: tuple[tuple[int, int, str], ...] = (
-    (1, 4, "medium"), (5, 11, "hard"),
-    (12, 13, "easy"), (14, 35, "medium"), (36, 52, "hard"),
-    (53, 54, "easy"), (55, 66, "medium"), (67, 71, "hard"), (72, 72, "extra"),
-    (73, 78, "easy"), (79, 104, "medium"), (105, 110, "hard"), (111, 111, "extra"),
-    (112, 119, "easy"), (120, 158, "medium"), (159, 162, "hard"),
-    (163, 163, "easy"), (164, 214, "medium"), (215, 223, "hard"),
-    (224, 233, "easy"), (234, 284, "medium"), (285, 309, "hard"), (310, 311, "advanced"),
-    (312, 313, "easy"), (314, 318, "medium"), (319, 326, "hard"), (327, 328, "advanced"), (329, 332, "extra"),
-    (333, 345, "easy"), (346, 414, "medium"), (415, 438, "hard"), (439, 440, "advanced"), (441, 441, "extra"),
-    (442, 447, "easy"), (448, 456, "medium"), (457, 460, "hard"),
-    (461, 485, "easy"), (486, 526, "medium"), (527, 528, "hard"),
-    (529, 530, "easy"), (531, 531, "medium"), (532, 532, "extra"),
-    (533, 534, "easy"), (535, 539, "medium"), (540, 542, "hard"),
-    (543, 579, "easy"), (580, 606, "medium"), (607, 611, "hard"),
-    (612, 617, "easy"), (618, 656, "medium"), (657, 661, "hard"),
-    (662, 681, "easy"), (682, 724, "medium"), (725, 731, "hard"),
-    (732, 755, "easy"), (756, 805, "medium"), (806, 810, "hard"), (811, 811, "extra"),
-    (812, 814, "medium"), (815, 815, "hard"), (816, 835, "advanced"), (836, 837, "extra"),
-    (838, 857, "extra"),
-    (858, 870, "medium"),
-    (871, 975, "easy"), (976, 1050, "medium"), (1051, 1058, "hard"), (1059, 1059, "advanced"), (1060, 1060, "extra"),
-)
+_BLOCK_TO_CATEGORY: dict[str, str] = {
+    "CLS": "symmetric_hash",
+    "BLK": "symmetric_hash",
+    "STR": "symmetric_hash",
+    "HSH": "symmetric_hash",
+    "MAC": "symmetric_hash",
+    "AEAD": "symmetric_hash",
+    "RSA": "rsa_factoring",
+    "COP": "rsa_factoring",
+    "ECC": "ecc_dlog",
+    "PAIR": "ecc_dlog",
+    "LAT": "pqc_lattice",
+    "CODE": "pqc_lattice",
+    "HBS": "pqc_lattice",
+    "ZK": "zk_verifiable",
+    "MPC": "protocols_mpc",
+    "PROT": "protocols_mpc",
+    "SC": "ct_sidechannel",
+    "HW": "hardware_faults",
+    "CHN": "exploit_chains",
+    "META": "general",
+    "RET": "web3_supply_ai",
+}
+
+
+def _load_map_metadata() -> tuple[dict[int, str], dict[int, str]]:
+    """Load tier and category mappings from renumber-map.csv keyed by new challenge number."""
+    import csv
+
+    map_path = Path(__file__).resolve().parent.parent / "renumber-map.csv"
+    tiers: dict[int, str] = {}
+    cats: dict[int, str] = {}
+    if not map_path.exists():
+        return tiers, cats
+    with map_path.open("r", encoding="utf-8", newline="") as fh:
+        for row in csv.DictReader(fh):
+            nid = str(row.get("new_id", "")).strip().upper()
+            if nid.startswith("C") and nid[1:].isdigit():
+                num = int(nid[1:])
+                tiers[num] = str(row.get("tier", "medium")).strip() or "medium"
+                blk = str(row.get("block", "")).strip().upper()
+                cats[num] = _BLOCK_TO_CATEGORY.get(blk, "general")
+    return tiers, cats
+
+
+_TIER_BY_NUM, _CATEGORY_BY_NUM = _load_map_metadata()
 
 
 def infer_tier(num: int) -> str:
-    """Infer difficulty tier from contiguous family-block sub-ranges."""
-    for lo, hi, tier in _TIER_RANGES:
-        if lo <= num <= hi:
-            return tier
-    return "medium"
+    """Infer difficulty tier from renumber-map.csv."""
+    return _TIER_BY_NUM.get(num, "medium")
 
 
 def infer_category(name: str) -> str:
-    """Infer cryptographic category from contiguous family block number."""
+    """Infer cryptographic category from renumber-map.csv block column."""
     m = CHALLENGE_RE.match(name.lower())
     if m:
-        num = int(m.group(1))
-        if 1 <= num <= 223:
-            return "symmetric_hash"
-        if 224 <= num <= 332:
-            return "rsa_factoring"
-        if 333 <= num <= 460:
-            return "ecc_dlog"
-        if 461 <= num <= 542:
-            return "pqc_lattice"
-        if 543 <= num <= 611:
-            return "zk_verifiable"
-        if 612 <= num <= 731:
-            return "protocols_mpc"
-        if 732 <= num <= 811:
-            return "ct_sidechannel"
-        if 812 <= num <= 837:
-            return "hardware_faults"
-        if 838 <= num <= 857:
-            return "exploit_chains"
-        if 858 <= num <= 870:
-            return "general"
-        if 871 <= num <= 1060:
-            return "web3_supply_ai"
+        return _CATEGORY_BY_NUM.get(int(m.group(1)), "general")
     return "general"
 
 

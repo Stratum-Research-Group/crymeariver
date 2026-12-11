@@ -310,8 +310,8 @@
 
 ## [4.5.0] - 2026-12-07
 ### Fixed
-- `C43` (`c43_hmac_timing.py`): Used interleaved median of 5 rounds for `naive_eq` to suppress CPU scheduling jitter.
-- `C151` (`c151_repeating_key_xor_crack.py`): Refined English letter-frequency weighting to eliminate rare case-flip ties.
+- `C43` (`c807_hmac_timing.py`): Used interleaved median of 5 rounds for `naive_eq` to suppress CPU scheduling jitter.
+- `C151` (`c68_repeating_key_xor_crack.py`): Refined English letter-frequency weighting to eliminate rare case-flip ties.
 ### Added (Active Cryptanalytic Attacks — `C182`–`C187`)
 - `C182` Pollard's $p-1$ factoring on $B$-smooth RSA primes (`10/10` factored) vs safe-prime control (`0/10`)
 - `C183` Pollard's Rho discrete logarithm with Floyd cycle detection (`10/10` 22-bit $q$ recovered) vs 64-bit subgroup control (`0/10`)
@@ -430,388 +430,388 @@
 
 ## [6.0.0] - 2026-12-07
 ### Quarter-Millennium Milestone (C1–C250) & Engineering Hardening
-- Added `C247` (`c247_mlkem_fo_implicit_rejection.py`): ML-KEM Fujisaki-Okamoto explicit vs. implicit rejection CCA oracle.
-- Added `C248` (`c248_ed25519ph_domain_confusion.py`): Pure Ed25519 vs. Ed25519ph RFC 8032 `dom2` domain-separation confusion.
-- Added `C249` (`c249_aead_invisible_salamander_commitment.py`): Multi-key polynomial MAC collision vs. committing AEAD tag binding.
-- Added `C250` (`c250_quarter_millennium_milestone_gate.py`): Quarter-Millennium integrity gate (`>= 250` files, registry, version sync, `RESULTS.json`).
+- Added `C247` (`c488_mlkem_fo_implicit_rejection.py`): ML-KEM Fujisaki-Okamoto explicit vs. implicit rejection CCA oracle.
+- Added `C248` (`c435_ed25519ph_domain_confusion.py`): Pure Ed25519 vs. Ed25519ph RFC 8032 `dom2` domain-separation confusion.
+- Added `C249` (`c219_aead_invisible_salamander_commitment.py`): Multi-key polynomial MAC collision vs. committing AEAD tag binding.
+- Added `C250` (`c862_quarter_millennium_milestone_gate.py`): Quarter-Millennium integrity gate (`>= 250` files, registry, version sync, `RESULTS.json`).
 - Added phased runner (`run_all.py`): parallel pool + serial timing-sensitive isolation + post-sweep meta-gates (`C100`, `C200`, `C250`).
 - Added `make verify-ct-asm` (`objdump` 0-`jcc` branchless check), `make test-sanitizers` (ASan+UBSan), `dudect` Welch's *t*-test in `crypto_kernels.cpp`, `crymeariver` CLI (`run`, `list`, `profile`, `verify-ct-asm`, `doctor`, `bench-kernels`), and `tests/test_registry_suite.py`.
 
 
 ## [6.1.0] - 2026-12-07
 ### Research-Grade Cryptanalysis Expansion (`C251`–`C258`)
-- Added `C251` (`c251_frozen_heart_fiat_shamir.py`): Frozen Heart Fiat-Shamir weak transcript forgery vs. full transcript binding.
-- Added `C252` (`c252_rlwe_decryption_failure_reaction.py`): Ring-LWE decryption-failure reaction key-recovery attack.
-- Added `C253` (`c253_ecdsa_ladderleak_hnp_lll.py`): ECDSA LadderLeak sub-byte MSB biased nonce HNP recovery via LLL.
-- Added `C254` (`c254_frost_ros_concurrent_forgery.py`): Concurrent threshold Schnorr ROS forgery vs. FROST binding.
-- Added `C255` (`c255_aes128_4round_square_attack.py`): AES-128 4-round Square / Integral full round-key recovery vs. 10-round AES-128.
-- Added `C256` (`c256_roca_primorial_factoring.py`): ROCA (CVE-2017-15361) primorial-structured RSA prime factoring.
-- Added `C257` (`c257_bls_rogue_key_aggregate_forgery.py`): BLS rogue-key aggregate signature forgery vs. Proof-of-Possession.
-- Added `C258` (`c258_noisy_robot_bleichenbacher_oracle.py`): Noise-resilient Bleichenbacher / ROBOT padding oracle vs. RSA-OAEP implicit rejection.
+- Added `C251` (`c110_frozen_heart_fiat_shamir.py`): Frozen Heart Fiat-Shamir weak transcript forgery vs. full transcript binding.
+- Added `C252` (`c489_rlwe_decryption_failure_reaction.py`): Ring-LWE decryption-failure reaction key-recovery attack.
+- Added `C253` (`c772_ecdsa_ladderleak_hnp_lll.py`): ECDSA LadderLeak sub-byte MSB biased nonce HNP recovery via LLL.
+- Added `C254` (`c660_frost_ros_concurrent_forgery.py`): Concurrent threshold Schnorr ROS forgery vs. FROST binding.
+- Added `C255` (`c50_aes128_4round_square_attack.py`): AES-128 4-round Square / Integral full round-key recovery vs. 10-round AES-128.
+- Added `C256` (`c251_roca_primorial_factoring.py`): ROCA (CVE-2017-15361) primorial-structured RSA prime factoring.
+- Added `C257` (`c457_bls_rogue_key_aggregate_forgery.py`): BLS rogue-key aggregate signature forgery vs. Proof-of-Possession.
+- Added `C258` (`c252_noisy_robot_bleichenbacher_oracle.py`): Noise-resilient Bleichenbacher / ROBOT padding oracle vs. RSA-OAEP implicit rejection.
 
 
 ## [6.2.0] - 2026-12-07
 ### Advanced Elliptic-Curve, PQC, TLS & ZK Cryptanalysis (`C259`–`C266`)
-- Added `C259` (`c259_smart_anomalous_ecdlp.py`): Smart's $p$-adic lifting attack on anomalous elliptic curves (`#E(F_p) = p`).
-- Added `C260` (`c260_mov_supersingular_ecdlp.py`): MOV low-embedding-degree (`k = 2`) supersingular ECDLP reduction.
-- Added `C261` (`c261_mldsa_nonce_reuse_recovery.py`): ML-DSA / Dilithium masking-nonce reuse secret-key recovery.
-- Added `C262` (`c262_rfc6979_glitch_fault.py`): RFC 6979 deterministic nonce glitch fault injection vs. hedged signing.
-- Added `C263` (`c263_lucky13_mte_block_oracle.py`): TLS 1.2 Lucky13 MAC-then-Encrypt block-boundary oracle vs. Encrypt-then-MAC.
-- Added `C264` (`c264_rsa_small_crt_dp_gcd.py`): RSA small CRT exponent `d_p` factorization via Fermat-GCD search.
-- Added `C265` (`c265_zksnark_underconstrained_wrap.py`): zk-SNARK under-constrained BN254 R1CS modular wrap-around forgery vs. 64-bit range checks.
-- Added `C266` (`c266_sponge_mac_state_continuation.py`): Unpadded sponge MAC state-continuation forgery vs. keyed BLAKE2b.
+- Added `C259` (`c366_smart_anomalous_ecdlp.py`): Smart's $p$-adic lifting attack on anomalous elliptic curves (`#E(F_p) = p`).
+- Added `C260` (`c367_mov_supersingular_ecdlp.py`): MOV low-embedding-degree (`k = 2`) supersingular ECDLP reduction.
+- Added `C261` (`c183_mldsa_nonce_reuse_recovery.py`): ML-DSA / Dilithium masking-nonce reuse secret-key recovery.
+- Added `C262` (`c836_rfc6979_glitch_fault.py`): RFC 6979 deterministic nonce glitch fault injection vs. hedged signing.
+- Added `C263` (`c773_lucky13_mte_block_oracle.py`): TLS 1.2 Lucky13 MAC-then-Encrypt block-boundary oracle vs. Encrypt-then-MAC.
+- Added `C264` (`c253_rsa_small_crt_dp_gcd.py`): RSA small CRT exponent `d_p` factorization via Fermat-GCD search.
+- Added `C265` (`c580_zksnark_underconstrained_wrap.py`): zk-SNARK under-constrained BN254 R1CS modular wrap-around forgery vs. 64-bit range checks.
+- Added `C266` (`c220_sponge_mac_state_continuation.py`): Unpadded sponge MAC state-continuation forgery vs. keyed BLAKE2b.
 
 
 ## [6.3.0] - 2026-12-07
 ### Frontier Cryptanalysis Expansion (`C267`–`C274`)
-- Added `C267` (`c267_kzg_toxic_waste_forgery.py`): KZG polynomial commitment trusted-setup toxic-waste ($\tau$) forgery.
-- Added `C268` (`c268_aes_gcm_gf2_128_root_recovery.py`): AES-GCM Forbidden Attack exact $\text{GF}(2^{128})$ GHASH key recovery.
-- Added `C269` (`c269_sphincs_fors_fts_degradation.py`): SPHINCS+ / FORS few-time signature multi-signature degradation.
-- Added `C270` (`c270_ed25519_cofactor_malleability.py`): Ed25519 cofactor ($h = 8$) torsion-component signature malleability.
-- Added `C271` (`c271_chacha20_2round_diff.py`): ChaCha20 2-round MSB ARX differential distinguisher vs. full 20-round ChaCha20.
-- Added `C272` (`c272_shamir_tompa_woll_cheating.py`): Shamir Tompa-Woll active share-modification attack vs. Feldman VSS.
-- Added `C273` (`c273_rsa_e3_bleichenbacher_suffix.py`): RSA $e=3$ Bleichenbacher'06 cube-root forgery with trailing garbage.
-- Added `C274` (`c274_dh_subgroup_pohlig_crt.py`): Diffie-Hellman small-subgroup confinement + Pohlig-Hellman CRT key recovery.
+- Added `C267` (`c448_kzg_toxic_waste_forgery.py`): KZG polynomial commitment trusted-setup toxic-waste ($\tau$) forgery.
+- Added `C268` (`c184_aes_gcm_gf2_128_root_recovery.py`): AES-GCM Forbidden Attack exact $\text{GF}(2^{128})$ GHASH key recovery.
+- Added `C269` (`c490_sphincs_fors_fts_degradation.py`): SPHINCS+ / FORS few-time signature multi-signature degradation.
+- Added `C270` (`c436_ed25519_cofactor_malleability.py`): Ed25519 cofactor ($h = 8$) torsion-component signature malleability.
+- Added `C271` (`c59_chacha20_2round_diff.py`): ChaCha20 2-round MSB ARX differential distinguisher vs. full 20-round ChaCha20.
+- Added `C272` (`c624_shamir_tompa_woll_cheating.py`): Shamir Tompa-Woll active share-modification attack vs. Feldman VSS.
+- Added `C273` (`c308_rsa_e3_bleichenbacher_suffix.py`): RSA $e=3$ Bleichenbacher'06 cube-root forgery with trailing garbage.
+- Added `C274` (`c368_dh_subgroup_pohlig_crt.py`): Diffie-Hellman small-subgroup confinement + Pohlig-Hellman CRT key recovery.
 
 
 ## [6.4.0] - 2026-12-07
 ### Landmark CVEs, Threshold MPC, ZK & Symmetric Cryptanalysis (`C275`–`C282`)
-- Added `C275` (`c275_curveball_cve_2020_0601.py`): Curveball (CVE-2020-0601) ECC custom-generator CA spoofing.
-- Added `C276` (`c276_psychic_signatures_cve_2022_21449.py`): Psychic Signatures (CVE-2022-21449) ECDSA `(r=0, s=0)` bypass.
-- Added `C277` (`c277_plonk_fiat_shamir_last_challenge.py`): Plonk / Halo2 Fiat-Shamir missing-commitment last-challenge forgery.
-- Added `C278` (`c278_ntru_odlyzko_mitm_sparse.py`): NTRU / lattice Odlyzko Meet-in-the-Middle sparse ternary key recovery.
-- Added `C279` (`c279_aes_cbcr_arbitrary_forgery.py`): AES-CBC-R arbitrary plaintext block forgery via padding oracle vs. AES-GCM.
-- Added `C280` (`c280_ssh_terrapin_cve_2023_48795.py`): SSH Terrapin (CVE-2023-48795) prefix-truncation vs. strict KEX.
-- Added `C281` (`c281_rsa_partial_key_msb_d.py`): RSA partial key exposure recovering `k` from MSB half of `d`.
-- Added `C282` (`c282_gg18_mta_range_proof_extraction.py`): Threshold ECDSA (GG18/GG20) MtA missing Paillier range-proof key extraction.
+- Added `C275` (`c369_curveball_cve_2020_0601.py`): Curveball (CVE-2020-0601) ECC custom-generator CA spoofing.
+- Added `C276` (`c437_psychic_signatures_cve_2022_21449.py`): Psychic Signatures (CVE-2022-21449) ECDSA `(r=0, s=0)` bypass.
+- Added `C277` (`c607_plonk_fiat_shamir_last_challenge.py`): Plonk / Halo2 Fiat-Shamir missing-commitment last-challenge forgery.
+- Added `C278` (`c491_ntru_odlyzko_mitm_sparse.py`): NTRU / lattice Odlyzko Meet-in-the-Middle sparse ternary key recovery.
+- Added `C279` (`c221_aes_cbcr_arbitrary_forgery.py`): AES-CBC-R arbitrary plaintext block forgery via padding oracle vs. AES-GCM.
+- Added `C280` (`c682_ssh_terrapin_cve_2023_48795.py`): SSH Terrapin (CVE-2023-48795) prefix-truncation vs. strict KEX.
+- Added `C281` (`c254_rsa_partial_key_msb_d.py`): RSA partial key exposure recovering `k` from MSB half of `d`.
+- Added `C282` (`c581_gg18_mta_range_proof_extraction.py`): Threshold ECDSA (GG18/GG20) MtA missing Paillier range-proof key extraction.
 
 
 ## [6.5.0] - 2026-12-07
 ### FHE, Post-Quantum Code/Multivariate, TLS 1.3 & Protocol Cryptanalysis (`C283`–`C290`)
-- Added `C283` (`c283_ckks_li_micciancio_key_recovery.py`): FHE (CKKS) Li-Micciancio approximate-decryption key recovery vs. noise flooding.
-- Added `C284` (`c284_minerva_cve_2019_1547.py`): Minerva (CVE-2019-1547) ECDSA nonce bit-length timing side-channel + LLL recovery.
-- Added `C285` (`c285_double_ratchet_skip_replay.py`): Signal Double Ratchet skipped-message key exhaustion & replay desync.
-- Added `C286` (`c286_noise_kci_impersonation.py`): Static-static DH Key-Compromise Impersonation (KCI) vs. Noise IK / WireGuard.
-- Added `C287` (`c287_tls13_0rtt_early_data_replay.py`): TLS 1.3 0-RTT early-data replay vs. anti-replay strike register.
-- Added `C288` (`c288_uov_oil_subspace_linearization.py`): Multivariate Quadratic (UOV) oil-subspace linearization.
-- Added `C289` (`c289_mceliece_prange_isd.py`): Code-based cryptography (McEliece) Prange Information-Set Decoding over $\mathbb{F}_2$.
-- Added `C290` (`c290_ecvrf_cofactor_uniqueness.py`): ECVRF non-unique output grinding via cofactor torsion vs. RFC 9381 uniqueness.
+- Added `C283` (`c492_ckks_li_micciancio_key_recovery.py`): FHE (CKKS) Li-Micciancio approximate-decryption key recovery vs. noise flooding.
+- Added `C284` (`c774_minerva_cve_2019_1547.py`): Minerva (CVE-2019-1547) ECDSA nonce bit-length timing side-channel + LLL recovery.
+- Added `C285` (`c728_double_ratchet_skip_replay.py`): Signal Double Ratchet skipped-message key exhaustion & replay desync.
+- Added `C286` (`c729_noise_kci_impersonation.py`): Static-static DH Key-Compromise Impersonation (KCI) vs. Noise IK / WireGuard.
+- Added `C287` (`c730_tls13_0rtt_early_data_replay.py`): TLS 1.3 0-RTT early-data replay vs. anti-replay strike register.
+- Added `C288` (`c493_uov_oil_subspace_linearization.py`): Multivariate Quadratic (UOV) oil-subspace linearization.
+- Added `C289` (`c532_mceliece_prange_isd.py`): Code-based cryptography (McEliece) Prange Information-Set Decoding over $\mathbb{F}_2$.
+- Added `C290` (`c370_ecvrf_cofactor_uniqueness.py`): ECVRF non-unique output grinding via cofactor torsion vs. RFC 9381 uniqueness.
 
 
 ## [6.6.0] - 2026-12-07
 ### Algebraic ZK-Hash, PrivacyPass/OPRF, CRIME/BREACH & Blind-RSA Cryptanalysis (`C291`–`C298`)
-- Added `C291` (`c291_poseidon_mimc_interpolation.py`): Poseidon / MiMC 2-round algebraic low-degree interpolation attack.
-- Added `C292` (`c292_falcon_gaussian_skew_recovery.py`): Falcon / NTRU discrete-Gaussian sampler skewness key recovery.
-- Added `C293` (`c293_oprf_missing_dleq_tagging.py`): OPRF / PrivacyPass missing DLEQ proof key-mismatch tagging.
-- Added `C294` (`c294_crime_breach_compression_oracle.py`): CRIME / BREACH compression-length side-channel oracle.
-- Added `C295` (`c295_paillier_evoting_ballot_stuffing.py`): Homomorphic Paillier e-voting ballot-stuffing vs. `0/1` ZK proof.
-- Added `C296` (`c296_nonce_birthday_collision_bound.py`): Random nonce birthday collision bound vs. 192-bit XChaCha20 nonces.
-- Added `C297` (`c297_batch_verify_rogue_cancellation.py`): Schnorr / EdDSA unweighted batch-verification rogue cancellation.
-- Added `C298` (`c298_blind_rsa_factor_reuse_link.py`): Blind-RSA (RFC 9474) unlinkability break on blinding-factor reuse.
+- Added `C291` (`c582_poseidon_mimc_interpolation.py`): Poseidon / MiMC 2-round algebraic low-degree interpolation attack.
+- Added `C292` (`c494_falcon_gaussian_skew_recovery.py`): Falcon / NTRU discrete-Gaussian sampler skewness key recovery.
+- Added `C293` (`c138_oprf_missing_dleq_tagging.py`): OPRF / PrivacyPass missing DLEQ proof key-mismatch tagging.
+- Added `C294` (`c683_crime_breach_compression_oracle.py`): CRIME / BREACH compression-length side-channel oracle.
+- Added `C295` (`c625_paillier_evoting_ballot_stuffing.py`): Homomorphic Paillier e-voting ballot-stuffing vs. `0/1` ZK proof.
+- Added `C296` (`c88_nonce_birthday_collision_bound.py`): Random nonce birthday collision bound vs. 192-bit XChaCha20 nonces.
+- Added `C297` (`c438_batch_verify_rogue_cancellation.py`): Schnorr / EdDSA unweighted batch-verification rogue cancellation.
+- Added `C298` (`c255_blind_rsa_factor_reuse_link.py`): Blind-RSA (RFC 9474) unlinkability break on blinding-factor reuse.
 
 
 ## [7.0.0] - 2026-12-07
 ### Tricentennial Milestone (`C1`–`C306`)
 - Added `C299` (`c299_sidh_torsion_aux_attack.py`): SIDH / isogeny torsion-point auxiliary-information attack (Castryck-Decru model).
-- Added `C300` (`c300_tricentennial_milestone_gate.py`): Tricentennial Milestone integrity gate (`>= 300` challenges, registry, version sync, `RESULTS.json` 0 FAIL).
-- Added `C301` (`c301_bip32_nonhardened_key_escalation.py`): BIP-32 HD wallet non-hardened child key escalation to master key.
-- Added `C302` (`c302_pedersen_trapdoor_equivocation.py`): Pedersen commitment binding break via known discrete-log trapdoor.
-- Added `C303` (`c303_jwe_invalid_curve_cve_2017_11424.py`): JWE ECDH-ES invalid-curve CRT key recovery (CVE-2017-11424).
-- Added `C304` (`c304_rainbow_table_vs_salted_scrypt.py`): Unsalted fast-hash rainbow-table cracking vs. salted memory-hard `scrypt`.
-- Added `C305` (`c305_cross_chain_replay_eip155.py`): Cross-chain transaction signature replay vs. EIP-155 `chain_id` domain binding.
-- Added `C306` (`c306_aead_partitioning_oracle.py`): AEAD multi-key partitioning-oracle key recovery vs. key-committing AEAD.
+- Added `C300` (`c863_tricentennial_milestone_gate.py`): Tricentennial Milestone integrity gate (`>= 300` challenges, registry, version sync, `RESULTS.json` 0 FAIL).
+- Added `C301` (`c977_bip32_nonhardened_key_escalation.py`): BIP-32 HD wallet non-hardened child key escalation to master key.
+- Added `C302` (`c139_pedersen_trapdoor_equivocation.py`): Pedersen commitment binding break via known discrete-log trapdoor.
+- Added `C303` (`c372_jwe_invalid_curve_cve_2017_11424.py`): JWE ECDH-ES invalid-curve CRT key recovery (CVE-2017-11424).
+- Added `C304` (`c140_rainbow_table_vs_salted_scrypt.py`): Unsalted fast-hash rainbow-table cracking vs. salted memory-hard `scrypt`.
+- Added `C305` (`c978_cross_chain_replay_eip155.py`): Cross-chain transaction signature replay vs. EIP-155 `chain_id` domain binding.
+- Added `C306` (`c185_aead_partitioning_oracle.py`): AEAD multi-key partitioning-oracle key recovery vs. key-committing AEAD.
 
 
 ## [7.1.0] - 2026-12-07
 ### WebAuthn, MuSig2, FIPS 203 ML-KEM & Stateful Hash-Based Cryptanalysis (`C307`–`C314`)
-- Added `C307` (`c307_webauthn_rpid_relay.py`): WebAuthn / Passkey missing `rpIdHash` & `origin` phishing relay attack.
-- Added `C308` (`c308_aes128_2r_structural_diff.py`): AES-128 2-round structural zero-difference distinguisher vs. 10-round AES-128.
-- Added `C309` (`c309_rsa_crt_fault_unknown_msg.py`): RSA-CRT fault attack with unknown message vs. verify-before-release.
-- Added `C310` (`c310_musig1_ksum_vs_musig2.py`): MuSig1 2-round concurrent $k$-sum forgery vs. MuSig2 nonce binding.
-- Added `C311` (`c311_mlkem_fips203_modulus_check.py`): ML-KEM (FIPS 203) encapsulation-key modulus-overflow validation bypass.
-- Added `C312` (`c312_merkle_leaf_node_confusion.py`): Merkle tree internal-node / leaf domain-confusion second-preimage forgery.
-- Added `C313` (`c313_elgamal_cca_blinding_oracle.py`): ElGamal multiplicative homomorphism IND-CCA2 blinding oracle vs. KEM-DEM.
-- Added `C314` (`c314_xmss_stateful_index_reuse.py`): XMSS / LMS stateful WOTS+ index-reuse forgery vs. monotonic index counter.
+- Added `C307` (`c1051_webauthn_rpid_relay.py`): WebAuthn / Passkey missing `rpIdHash` & `origin` phishing relay attack.
+- Added `C308` (`c222_aes128_2r_structural_diff.py`): AES-128 2-round structural zero-difference distinguisher vs. 10-round AES-128.
+- Added `C309` (`c819_rsa_crt_fault_unknown_msg.py`): RSA-CRT fault attack with unknown message vs. verify-before-release.
+- Added `C310` (`c626_musig1_ksum_vs_musig2.py`): MuSig1 2-round concurrent $k$-sum forgery vs. MuSig2 nonce binding.
+- Added `C311` (`c495_mlkem_fips203_modulus_check.py`): ML-KEM (FIPS 203) encapsulation-key modulus-overflow validation bypass.
+- Added `C312` (`c1052_merkle_leaf_node_confusion.py`): Merkle tree internal-node / leaf domain-confusion second-preimage forgery.
+- Added `C313` (`c809_elgamal_cca_blinding_oracle.py`): ElGamal multiplicative homomorphism IND-CCA2 blinding oracle vs. KEM-DEM.
+- Added `C314` (`c540_xmss_stateful_index_reuse.py`): XMSS / LMS stateful WOTS+ index-reuse forgery vs. monotonic index counter.
 
 
 ## [7.2.0] - 2026-12-07
 ### OAuth2 PKCE, DROWN, Bulletproofs, Streaming AEAD & ML-DSA Norm Cryptanalysis (`C315`–`C322`)
-- Added `C315` (`c315_oauth2_pkce_code_interception.py`): OAuth 2.0 / OIDC missing PKCE `code_verifier` interception vs. RFC 7636 `S256`.
-- Added `C316` (`c316_drown_cross_protocol_rsa.py`): TLS 1.2 DROWN cross-protocol shared-RSA-key oracle decryption vs. ECDHE.
-- Added `C317` (`c317_bulletproofs_zero_challenge.py`): Bulletproofs / IPA zero-challenge soundness break (`x = 0`).
-- Added `C318` (`c318_noisy_manger_oaep_oracle.py`): RSA-OAEP Manger's attack with 5%-noise `>= B` oracle + majority-vote denoising.
-- Added `C319` (`c319_aead_stream_reorder_truncation.py`): Streaming AEAD chunk reordering & truncation vs. STREAM AAD binding.
-- Added `C320` (`c320_mldsa_norm_check_forgery.py`): ML-DSA (FIPS 204) missing `||z||_inf` norm-check linear-algebra forgery.
-- Added `C321` (`c321_reflection_attack_role_sep.py`): Symmetric challenge-response reflection attack vs. role-separated MAC labels.
-- Added `C322` (`c322_pss_zero_constant_refresh.py`): Proactive Secret Sharing missing `C_0 == 1` zero-constant refresh check.
+- Added `C315` (`c979_oauth2_pkce_code_interception.py`): OAuth 2.0 / OIDC missing PKCE `code_verifier` interception vs. RFC 7636 `S256`.
+- Added `C316` (`c256_drown_cross_protocol_rsa.py`): TLS 1.2 DROWN cross-protocol shared-RSA-key oracle decryption vs. ECDHE.
+- Added `C317` (`c583_bulletproofs_zero_challenge.py`): Bulletproofs / IPA zero-challenge soundness break (`x = 0`).
+- Added `C318` (`c257_noisy_manger_oaep_oracle.py`): RSA-OAEP Manger's attack with 5%-noise `>= B` oracle + majority-vote denoising.
+- Added `C319` (`c186_aead_stream_reorder_truncation.py`): Streaming AEAD chunk reordering & truncation vs. STREAM AAD binding.
+- Added `C320` (`c496_mldsa_norm_check_forgery.py`): ML-DSA (FIPS 204) missing `||z||_inf` norm-check linear-algebra forgery.
+- Added `C321` (`c684_reflection_attack_role_sep.py`): Symmetric challenge-response reflection attack vs. role-separated MAC labels.
+- Added `C322` (`c258_pss_zero_constant_refresh.py`): Proactive Secret Sharing missing `C_0 == 1` zero-constant refresh check.
 
 
 ## [7.3.0] - 2026-12-07
 ### OpenPGP EFAIL, QUIC, MLS TreeKEM, LWE-CPA & Enclave Attestation (`C323`–`C330`)
-- Added `C323` (`c323_openpgp_efail_cfb_malleability.py`): OpenPGP EFAIL (CVE-2017-17688) CFB malleability vs. SEIPD v2 AEAD.
-- Added `C324` (`c324_quic_retry_token_forgery.py`): QUIC Retry-token address-validation forgery vs. AEAD-bound token.
-- Added `C325` (`c325_mls_treekem_confirmation_fork.py`): MLS (RFC 9420) TreeKEM epoch-forking via missing `confirmation_tag`.
-- Added `C326` (`c326_aes128_related_key_1r.py`): AES-128 1-round related-key cancellation vs. 10-round key schedule.
-- Added `C327` (`c327_rsa_pss_zero_salt_fault.py`): RSA-PSS zero-salt deterministic-EM CRT fault vs. randomized salt.
-- Added `C328` (`c328_lagrange_duplicate_x_dos.py`): Threshold Lagrange duplicate-`x` zero-division DoS vs. validation.
-- Added `C329` (`c329_lwe_cpa_bitflip_vs_fo_cca.py`): Raw LWE / Kyber IND-CPA PKE bit-flipping vs. FO-CCA transform.
-- Added `C330` (`c330_enclave_attestation_replay.py`): Hardware enclave remote-attestation quote replay vs. fresh nonce binding.
+- Added `C323` (`c24_openpgp_efail_cfb_malleability.py`): OpenPGP EFAIL (CVE-2017-17688) CFB malleability vs. SEIPD v2 AEAD.
+- Added `C324` (`c685_quic_retry_token_forgery.py`): QUIC Retry-token address-validation forgery vs. AEAD-bound token.
+- Added `C325` (`c686_mls_treekem_confirmation_fork.py`): MLS (RFC 9420) TreeKEM epoch-forking via missing `confirmation_tag`.
+- Added `C326` (`c25_aes128_related_key_1r.py`): AES-128 1-round related-key cancellation vs. 10-round key schedule.
+- Added `C327` (`c820_rsa_pss_zero_salt_fault.py`): RSA-PSS zero-salt deterministic-EM CRT fault vs. randomized salt.
+- Added `C328` (`c627_lagrange_duplicate_x_dos.py`): Threshold Lagrange duplicate-`x` zero-division DoS vs. validation.
+- Added `C329` (`c497_lwe_cpa_bitflip_vs_fo_cca.py`): Raw LWE / Kyber IND-CPA PKE bit-flipping vs. FO-CCA transform.
+- Added `C330` (`c980_enclave_attestation_replay.py`): Hardware enclave remote-attestation quote replay vs. fresh nonce binding.
 
 
 ## [7.4.0] - 2026-12-07
 ### SAML XSW, Logjam DH, STARK FRI, DKG & JWT `kid` Cryptanalysis (`C331`–`C338`)
-- Added `C331` (`c331_saml_xsw_signature_wrapping.py`): SAML XML Signature Wrapping (XSW) bypass vs. strict `ref_id` binding.
-- Added `C332` (`c332_dh_logjam_precomputation.py`): Diffie-Hellman Logjam (CVE-2015-4000) shared-prime precomputation.
-- Added `C333` (`c333_rsa_sign_decrypt_key_reuse.py`): RSA key reuse across signing & decryption blinding oracle.
-- Added `C334` (`c334_stark_fri_query_soundness.py`): ZK-STARK / FRI insufficient-query soundness bypass vs. 80-query check.
-- Added `C335` (`c335_aead_counter_wrap_rekey.py`): AEAD transport 16-bit sequence-counter nonce wrap-around vs. rekey limit.
-- Added `C336` (`c336_dkg_missing_complaint_bias.py`): Threshold DKG missing complaint phase key bias vs. Feldman-VSS.
-- Added `C337` (`c337_hqc_syndrome_timing_oracle.py`): Code-based (HQC / McEliece) early-exit syndrome-weight timing oracle.
-- Added `C338` (`c338_jwt_kid_path_traversal.py`): JWT `kid` path-traversal `/dev/null` empty-key HMAC forgery vs. allowlist.
+- Added `C331` (`c1053_saml_xsw_signature_wrapping.py`): SAML XML Signature Wrapping (XSW) bypass vs. strict `ref_id` binding.
+- Added `C332` (`c373_dh_logjam_precomputation.py`): Diffie-Hellman Logjam (CVE-2015-4000) shared-prime precomputation.
+- Added `C333` (`c259_rsa_sign_decrypt_key_reuse.py`): RSA key reuse across signing & decryption blinding oracle.
+- Added `C334` (`c584_stark_fri_query_soundness.py`): ZK-STARK / FRI insufficient-query soundness bypass vs. 80-query check.
+- Added `C335` (`c187_aead_counter_wrap_rekey.py`): AEAD transport 16-bit sequence-counter nonce wrap-around vs. rekey limit.
+- Added `C336` (`c628_dkg_missing_complaint_bias.py`): Threshold DKG missing complaint phase key bias vs. Feldman-VSS.
+- Added `C337` (`c775_hqc_syndrome_timing_oracle.py`): Code-based (HQC / McEliece) early-exit syndrome-weight timing oracle.
+- Added `C338` (`c981_jwt_kid_path_traversal.py`): JWT `kid` path-traversal `/dev/null` empty-key HMAC forgery vs. allowlist.
 
 
 ## [7.5.0] - 2026-12-07
 ### Twist-ECDH, IoT Batch-GCD, TLS 1.3 KeyUpdate, Groth16 & FIPS 205 ADRS (`C339`–`C346`)
-- Added `C339` (`c339_aead_tag_truncation_amp.py`): AEAD tag-truncation forgery amplification vs. full 128-bit tag.
-- Added `C340` (`c340_ecdh_twist_confinement.py`): x-Only ECDH quadratic-twist confinement vs. twist-secure Curve25519.
-- Added `C341` (`c341_iot_batch_gcd_shared_prime.py`): Embedded IoT shared-entropy RSA batch-GCD recovery vs. CSPRNG.
-- Added `C342` (`c342_hkdf_low_entropy_pin_misuse.py`): HKDF-Extract low-entropy PIN misuse vs. high-entropy IKM.
-- Added `C343` (`c343_tls13_keyupdate_seq_reset.py`): TLS 1.3 KeyUpdate non-atomic sequence-reset nonce reuse vs. RFC 8446.
-- Added `C344` (`c344_groth16_proof_malleability.py`): Groth16 zk-SNARK proof malleability vs. public nullifier deduplication.
-- Added `C345` (`c345_ed25519_unclamped_identity_key.py`): Ed25519 unclamped identity-key forgery vs. small-order rejection.
-- Added `C346` (`c346_merkle_ots_missing_adrs.py`): Merkle hash-based OTS missing leaf-index (`ADRS`) binding swap attack.
+- Added `C339` (`c188_aead_tag_truncation_amp.py`): AEAD tag-truncation forgery amplification vs. full 128-bit tag.
+- Added `C340` (`c374_ecdh_twist_confinement.py`): x-Only ECDH quadratic-twist confinement vs. twist-secure Curve25519.
+- Added `C341` (`c260_iot_batch_gcd_shared_prime.py`): Embedded IoT shared-entropy RSA batch-GCD recovery vs. CSPRNG.
+- Added `C342` (`c141_hkdf_low_entropy_pin_misuse.py`): HKDF-Extract low-entropy PIN misuse vs. high-entropy IKM.
+- Added `C343` (`c687_tls13_keyupdate_seq_reset.py`): TLS 1.3 KeyUpdate non-atomic sequence-reset nonce reuse vs. RFC 8446.
+- Added `C344` (`c608_groth16_proof_malleability.py`): Groth16 zk-SNARK proof malleability vs. public nullifier deduplication.
+- Added `C345` (`c375_ed25519_unclamped_identity_key.py`): Ed25519 unclamped identity-key forgery vs. small-order rejection.
+- Added `C346` (`c537_merkle_ots_missing_adrs.py`): Merkle hash-based OTS missing leaf-index (`ADRS`) binding swap attack.
 
 
 ## [7.6.0] - 2026-12-07
 ### 350+ Milestone: DNSSEC, AES-XTS, Lattice SIS & JWT `jwk` Cryptanalysis (`C347`–`C354`)
-- Added `C347` (`c347_dnssec_nsec_zone_walking.py`): DNSSEC NSEC cleartext zone-walking vs. NSEC3 salted hashes.
-- Added `C348` (`c348_bleichenbacher_si_narrowing.py`): RSA-PKCS#1 v1.5 Bleichenbacher adaptive `s_i` interval narrowing.
-- Added `C349` (`c349_handshake_transcript_downgrade.py`): TLS / SSH cipher-suite downgrade via missing transcript hash.
-- Added `C350` (`c350_milestone_integrity_gate.py`): 350-challenge milestone integrity gate.
-- Added `C351` (`c351_aes_xts_sector_swap_malleability.py`): AES-XTS disk-encryption sector-swapping malleability vs. AEAD.
-- Added `C352` (`c352_threshold_partial_sig_sabotage.py`): Threshold Schnorr unverified partial-signature sabotage.
-- Added `C353` (`c353_lattice_sis_small_modulus_collision.py`): Post-quantum lattice SIS collision on small modulus vs. SHA-256.
-- Added `C354` (`c354_jwt_jwk_header_injection.py`): JWT embedded `jwk` header key injection (CVE-2018-0114) vs. pinned JWKS.
+- Added `C347` (`c982_dnssec_nsec_zone_walking.py`): DNSSEC NSEC cleartext zone-walking vs. NSEC3 salted hashes.
+- Added `C348` (`c261_bleichenbacher_si_narrowing.py`): RSA-PKCS#1 v1.5 Bleichenbacher adaptive `s_i` interval narrowing.
+- Added `C349` (`c89_handshake_transcript_downgrade.py`): TLS / SSH cipher-suite downgrade via missing transcript hash.
+- Added `C350` (`c864_milestone_integrity_gate.py`): 350-challenge milestone integrity gate.
+- Added `C351` (`c189_aes_xts_sector_swap_malleability.py`): AES-XTS disk-encryption sector-swapping malleability vs. AEAD.
+- Added `C352` (`c629_threshold_partial_sig_sabotage.py`): Threshold Schnorr unverified partial-signature sabotage.
+- Added `C353` (`c90_lattice_sis_small_modulus_collision.py`): Post-quantum lattice SIS collision on small modulus vs. SHA-256.
+- Added `C354` (`c983_jwt_jwk_header_injection.py`): JWT embedded `jwk` header key injection (CVE-2018-0114) vs. pinned JWKS.
 
 
 ## [7.7.0] - 2026-12-07
 ### TLS 1.2 EMS, LWR Rounding, ZK Root History & RFC 6125 Cryptanalysis (`C355`–`C362`)
-- Added `C355` (`c355_tls12_triple_handshake_ems.py`): TLS 1.2 triple-handshake bind vs. RFC 7627 Extended Master Secret.
-- Added `C356` (`c356_bidirectional_aead_nonce_clash.py`): Bidirectional AEAD shared-key counter nonce clash vs. directional HKDF.
-- Added `C357` (`c357_rsa_d_to_pq_miller_rabin.py`): RSA factoring `(N, e, d) -> (p, q)` via Miller-Rabin square-root extraction.
-- Added `C358` (`c358_zk_pool_unvalidated_root.py`): ZK privacy-pool unvalidated Merkle-root forgery vs. root history check.
-- Added `C359` (`c359_lwr_rounding_noise_recovery.py`): Learning With Rounding (LWR / Saber) insufficient rounding-noise recovery.
-- Added `C360` (`c360_ecdsa_public_only_nonce.py`): ECDSA public-input-only nonce (`k = H(msg)`) key recovery vs. RFC 6979.
-- Added `C361` (`c361_aead_aad_omission_replay.py`): AEAD unauthenticated AAD omission cross-tenant replay vs. AAD binding.
-- Added `C362` (`c362_tls_wildcard_rfc6125.py`): TLS hostname wildcard verification bypass vs. RFC 6125 single-label check.
+- Added `C355` (`c688_tls12_triple_handshake_ems.py`): TLS 1.2 triple-handshake bind vs. RFC 7627 Extended Master Secret.
+- Added `C356` (`c190_bidirectional_aead_nonce_clash.py`): Bidirectional AEAD shared-key counter nonce clash vs. directional HKDF.
+- Added `C357` (`c262_rsa_d_to_pq_miller_rabin.py`): RSA factoring `(N, e, d) -> (p, q)` via Miller-Rabin square-root extraction.
+- Added `C358` (`c585_zk_pool_unvalidated_root.py`): ZK privacy-pool unvalidated Merkle-root forgery vs. root history check.
+- Added `C359` (`c689_lwr_rounding_noise_recovery.py`): Learning With Rounding (LWR / Saber) insufficient rounding-noise recovery.
+- Added `C360` (`c376_ecdsa_public_only_nonce.py`): ECDSA public-input-only nonce (`k = H(msg)`) key recovery vs. RFC 6979.
+- Added `C361` (`c191_aead_aad_omission_replay.py`): AEAD unauthenticated AAD omission cross-tenant replay vs. AAD binding.
+- Added `C362` (`c690_tls_wildcard_rfc6125.py`): TLS hostname wildcard verification bypass vs. RFC 6125 single-label check.
 
 
 ## [7.8.0] - 2026-12-07
 ### Kerberos AS-REP, VM-Fork PRNG, ML-KEM CBD & X.509 CA:FALSE (`C363`–`C370`)
-- Added `C363` (`c363_kerberos_asrep_roasting.py`): Kerberos AS-REP roasting vs. Pre-Auth + AES-256.
-- Added `C364` (`c364_rsa_oaep_label_confusion.py`): RSA-OAEP ignored `lHash` cross-context confusion.
-- Added `C365` (`c365_vm_fork_prng_ecdsa_reuse.py`): Forked-VM PRNG state reuse ECDSA nonce collision.
-- Added `C366` (`c366_range_proof_missing_lower_bound.py`): Range-proof missing lower-bound negative-transfer forgery.
-- Added `C367` (`c367_mlkem_cbd_noise_bias.py`): ML-KEM biased noise sampler distinguisher vs. `CBD_2`.
-- Added `C368` (`c368_aes_gcm_forged_tag_from_h.py`): AES-GCM arbitrary tag forgery after `H` recovery vs. fresh nonce.
-- Added `C369` (`c369_x509_basic_constraints_ca_false.py`): X.509 `BasicConstraints(CA:FALSE)` leaf-as-CA bypass.
-- Added `C370` (`c370_lamport_ots_complement_extraction.py`): Lamport OTS 2-signature (`M, ~M`) complete key extraction.
+- Added `C363` (`c984_kerberos_asrep_roasting.py`): Kerberos AS-REP roasting vs. Pre-Auth + AES-256.
+- Added `C364` (`c263_rsa_oaep_label_confusion.py`): RSA-OAEP ignored `lHash` cross-context confusion.
+- Added `C365` (`c377_vm_fork_prng_ecdsa_reuse.py`): Forked-VM PRNG state reuse ECDSA nonce collision.
+- Added `C366` (`c586_range_proof_missing_lower_bound.py`): Range-proof missing lower-bound negative-transfer forgery.
+- Added `C367` (`c498_mlkem_cbd_noise_bias.py`): ML-KEM biased noise sampler distinguisher vs. `CBD_2`.
+- Added `C368` (`c192_aes_gcm_forged_tag_from_h.py`): AES-GCM arbitrary tag forgery after `H` recovery vs. fresh nonce.
+- Added `C369` (`c1054_x509_basic_constraints_ca_false.py`): X.509 `BasicConstraints(CA:FALSE)` leaf-as-CA bypass.
+- Added `C370` (`c541_lamport_ots_complement_extraction.py`): Lamport OTS 2-signature (`M, ~M`) complete key extraction.
 
 
 ## [7.9.0] - 2026-12-07
 ### Wesolowski VDF, Cyclic Ring-LWE, Non-Canonical Ed25519 & Multisig Quorum (`C371`–`C378`)
-- Added `C371` (`c371_aes_cbc_zero_iv_prefix_leak.py`): AES-CBC static zero-IV multi-message prefix equality leak.
-- Added `C372` (`c372_rsa_imbalanced_prime_rho.py`): Imbalanced RSA primes (`p << q`) fast Pollard-rho factoring.
-- Added `C373` (`c373_ed25519_noncanonical_r_encoding.py`): Ed25519 non-canonical field encoding (`x + p`) malleability.
-- Added `C374` (`c374_wesolowski_vdf_prover_prime.py`): Wesolowski VDF missing Fiat-Shamir prime check forgery.
-- Added `C375` (`c375_ring_lwe_cyclic_eval_leak.py`): Ring-LWE cyclic (`X^n - 1`) vs. negacyclic (`X^n + 1`) evaluation leak.
-- Added `C376` (`c376_ecb_cookie_block_splicing.py`): Unauthenticated AES-ECB session-cookie block-splicing vs. AES-GCM.
-- Added `C377` (`c377_multisig_duplicate_signer_quorum.py`): Multisig duplicate-signer quorum bypass vs. unique-signer set.
-- Added `C378` (`c378_merkle_unpinned_root_forgery.py`): Merkle inclusion proof unpinned self-signed root forgery.
+- Added `C371` (`c26_aes_cbc_zero_iv_prefix_leak.py`): AES-CBC static zero-IV multi-message prefix equality leak.
+- Added `C372` (`c264_rsa_imbalanced_prime_rho.py`): Imbalanced RSA primes (`p << q`) fast Pollard-rho factoring.
+- Added `C373` (`c378_ed25519_noncanonical_r_encoding.py`): Ed25519 non-canonical field encoding (`x + p`) malleability.
+- Added `C374` (`c630_wesolowski_vdf_prover_prime.py`): Wesolowski VDF missing Fiat-Shamir prime check forgery.
+- Added `C375` (`c499_ring_lwe_cyclic_eval_leak.py`): Ring-LWE cyclic (`X^n - 1`) vs. negacyclic (`X^n + 1`) evaluation leak.
+- Added `C376` (`c27_ecb_cookie_block_splicing.py`): Unauthenticated AES-ECB session-cookie block-splicing vs. AES-GCM.
+- Added `C377` (`c985_multisig_duplicate_signer_quorum.py`): Multisig duplicate-signer quorum bypass vs. unique-signer set.
+- Added `C378` (`c986_merkle_unpinned_root_forgery.py`): Merkle inclusion proof unpinned self-signed root forgery.
 
 
 ## [7.10.0] - 2026-12-07
 ### Groth16 Aliasing, ML-DSA `c_tilde`, TLS `STEKey` & Multi-Message Crib-Drag (`C379`–`C386`)
-- Added `C379` (`c379_aead_multimsg_crib_drag.py`): Multi-message AEAD nonce-reuse keystream crib-dragging recovery.
-- Added `C380` (`c380_rsa_pkcs1_short_ps_check.py`): RSA-PKCS#1 v1.5 missing `len(PS) >= 8` check vs. strict RFC 8017.
-- Added `C381` (`c381_mldsa_missing_ctilde_check.py`): ML-DSA missing `c_tilde` challenge-hash recomputation forgery.
-- Added `C382` (`c382_groth16_public_input_aliasing.py`): Groth16 public-input field aliasing (`x + P_BN254`) double-spend.
-- Added `C383` (`c383_tls_static_stekey_fs_break.py`): TLS session-ticket static `STEKey` forward-secrecy break.
-- Added `C384` (`c384_hmac_long_key_equivalence.py`): HMAC-SHA256 long-key (`len(K) > 64`) equivalence to `SHA256(K)`.
-- Added `C385` (`c385_cached_ephemeral_dh_leak.py`): Cached server ephemeral DH key compromise vs. per-session ephemeral.
-- Added `C386` (`c386_shamir_degenerate_zero_slope.py`): Shamir degenerate zero-slope (`a_1 = 0`) single-share leak.
+- Added `C379` (`c193_aead_multimsg_crib_drag.py`): Multi-message AEAD nonce-reuse keystream crib-dragging recovery.
+- Added `C380` (`c265_rsa_pkcs1_short_ps_check.py`): RSA-PKCS#1 v1.5 missing `len(PS) >= 8` check vs. strict RFC 8017.
+- Added `C381` (`c500_mldsa_missing_ctilde_check.py`): ML-DSA missing `c_tilde` challenge-hash recomputation forgery.
+- Added `C382` (`c587_groth16_public_input_aliasing.py`): Groth16 public-input field aliasing (`x + P_BN254`) double-spend.
+- Added `C383` (`c691_tls_static_stekey_fs_break.py`): TLS session-ticket static `STEKey` forward-secrecy break.
+- Added `C384` (`c142_hmac_long_key_equivalence.py`): HMAC-SHA256 long-key (`len(K) > 64`) equivalence to `SHA256(K)`.
+- Added `C385` (`c692_cached_ephemeral_dh_leak.py`): Cached server ephemeral DH key compromise vs. per-session ephemeral.
+- Added `C386` (`c631_shamir_degenerate_zero_slope.py`): Shamir degenerate zero-slope (`a_1 = 0`) single-share leak.
 
 
 ## [7.11.0] - 2026-12-07
 ### NTRU NTT Invertibility, CT SCT, WOTS+ Checksum & ZK Nullifiers (`C387`–`C394`)
-- Added `C387` (`c387_export_key_truncation_bruteforce.py`): Export-grade symmetric key-length truncation vs. 128-bit AES.
-- Added `C388` (`c388_rsa_common_modulus_bezout.py`): RSA multi-recipient common-modulus Bezout recovery.
-- Added `C389` (`c389_ntru_noninvertible_f_ntt.py`): NTRU / Falcon non-invertible `f` NTT-zero fault.
-- Added `C390` (`c390_zk_public_nullifier_linkability.py`): ZK privacy-pool public-only nullifier linkability.
-- Added `C391` (`c391_truncated_kdf_key_collision.py`): Truncated KDF output multi-user key collision vs. 256-bit HKDF.
-- Added `C392` (`c392_schnorr_identity_point_bypass.py`): Schnorr / EdDSA missing identity-point rejection bypass.
-- Added `C393` (`c393_ct_sct_unpinned_log_forgery.py`): Certificate Transparency missing pinned log-key SCT forgery.
-- Added `C394` (`c394_wots_missing_checksum_forgery.py`): WOTS+ missing checksum-chain forward-hash forgery.
+- Added `C387` (`c987_export_key_truncation_bruteforce.py`): Export-grade symmetric key-length truncation vs. 128-bit AES.
+- Added `C388` (`c266_rsa_common_modulus_bezout.py`): RSA multi-recipient common-modulus Bezout recovery.
+- Added `C389` (`c501_ntru_noninvertible_f_ntt.py`): NTRU / Falcon non-invertible `f` NTT-zero fault.
+- Added `C390` (`c588_zk_public_nullifier_linkability.py`): ZK privacy-pool public-only nullifier linkability.
+- Added `C391` (`c113_truncated_kdf_key_collision.py`): Truncated KDF output multi-user key collision vs. 256-bit HKDF.
+- Added `C392` (`c379_schnorr_identity_point_bypass.py`): Schnorr / EdDSA missing identity-point rejection bypass.
+- Added `C393` (`c776_ct_sct_unpinned_log_forgery.py`): Certificate Transparency missing pinned log-key SCT forgery.
+- Added `C394` (`c143_wots_missing_checksum_forgery.py`): WOTS+ missing checksum-chain forward-hash forgery.
 
 ## [8.0.0] - 2026-12-07
 ### Added (Quadricentennial Milestone — C395-C402)
-- `C395` (`c395_elgamal_small_subgroup_confinement.py`): ElGamal / DH small-subgroup confinement & CRT key recovery vs. prime-order subgroup validation.
-- `C396` (`c396_aes_gcm_siv_polyval_key_reuse_forgery.py`): AES-GCM-SIV / POLYVAL auth-key recovery & forgery over GF(2^128) vs. per-nonce KDF isolation.
-- `C397` (`c397_bls_rogue_key_pop_missing.py`): BLS aggregate signature rogue-key attack vs. Proof-of-Possession (PoP) registration verification.
-- `C398` (`c398_shamir_unverified_share_cheating.py`): Shamir Secret Sharing Tompa-Woll cheater attack vs. Feldman VSS commitment verification.
-- `C399` (`c399_kyber_fo_implicit_rejection_oracle.py`): ML-KEM / Kyber FO explicit-rejection decapsulation oracle vs. constant-time implicit rejection.
-- `C400` (`c400_quadricentennial_milestone_gate.py`): Quadricentennial milestone integrity & coverage meta-gate (`>= 400` challenges, `0` failures, version sync).
-- `C401` (`c401_plonk_fiat_shamir_missing_public_inputs.py`): PLONK Fiat-Shamir missing public-input binding (Frozen Heart) vs. full-transcript binding.
-- `C402` (`c402_hkdf_expand_info_ambiguity_confusion.py`): HKDF-Expand `info` concatenation ambiguity vs. canonical length-prefixed encoding.
+- `C395` (`c632_elgamal_small_subgroup_confinement.py`): ElGamal / DH small-subgroup confinement & CRT key recovery vs. prime-order subgroup validation.
+- `C396` (`c194_aes_gcm_siv_polyval_key_reuse_forgery.py`): AES-GCM-SIV / POLYVAL auth-key recovery & forgery over GF(2^128) vs. per-nonce KDF isolation.
+- `C397` (`c449_bls_rogue_key_pop_missing.py`): BLS aggregate signature rogue-key attack vs. Proof-of-Possession (PoP) registration verification.
+- `C398` (`c633_shamir_unverified_share_cheating.py`): Shamir Secret Sharing Tompa-Woll cheater attack vs. Feldman VSS commitment verification.
+- `C399` (`c502_kyber_fo_implicit_rejection_oracle.py`): ML-KEM / Kyber FO explicit-rejection decapsulation oracle vs. constant-time implicit rejection.
+- `C400` (`c865_quadricentennial_milestone_gate.py`): Quadricentennial milestone integrity & coverage meta-gate (`>= 400` challenges, `0` failures, version sync).
+- `C401` (`c589_plonk_fiat_shamir_missing_public_inputs.py`): PLONK Fiat-Shamir missing public-input binding (Frozen Heart) vs. full-transcript binding.
+- `C402` (`c144_hkdf_expand_info_ambiguity_confusion.py`): HKDF-Expand `info` concatenation ambiguity vs. canonical length-prefixed encoding.
 
 ## [8.1.0] - 2026-12-07
 ### Added (Fringe & Specialized Cryptographic Protocols — C403-C410)
-- `C403` (`c403_siphash_key_recovery_short_rounds.py`): Reduced-round SipHash differential bias & HashDoS collisions vs. SipHash-2-4.
-- `C404` (`c404_format_preserving_ff1_small_domain_cycle.py`): Small-domain FPE static-tweak codebook attack vs. per-record high-entropy tweaks.
-- `C405` (`c405_opaque_pake_unmasked_oprf_offline_dict.py`): OPAQUE/OPRF unblinded client offline dictionary & linkability vs. blinded OPRF.
-- `C406` (`c406_vrf_ecvrf_nonunique_cofactor_grinding.py`): ECVRF non-unique output grinding via low-order torsion point vs. prime-subgroup check.
-- `C407` (`c407_noise_protocol_rekey_nonce_wraparound.py`): Noise Protocol nonce-counter wraparound keystream reuse vs. automatic `Rekey()`.
-- `C408` (`c408_argon2_zero_salt_lane_collision.py`): Memory-hard KDF static-salt TMTO precomputation vs. unique 16-byte CSPRNG salts.
-- `C409` (`c409_mls_treekem_stale_leaf_key_reuse.py`): MLS TreeKEM stale-path removal PCS bypass vs. direct-path secret rotation.
-- `C410` (`c410_threshold_ecdsa_gg18_missing_paillier_range_proof.py`): Threshold ECDSA (GG18/BitForge) missing Paillier MtA range proof key extraction vs. ZK range proof.
+- `C403` (`c145_siphash_key_recovery_short_rounds.py`): Reduced-round SipHash differential bias & HashDoS collisions vs. SipHash-2-4.
+- `C404` (`c28_format_preserving_ff1_small_domain_cycle.py`): Small-domain FPE static-tweak codebook attack vs. per-record high-entropy tweaks.
+- `C405` (`c815_opaque_pake_unmasked_oprf_offline_dict.py`): OPAQUE/OPRF unblinded client offline dictionary & linkability vs. blinded OPRF.
+- `C406` (`c380_vrf_ecvrf_nonunique_cofactor_grinding.py`): ECVRF non-unique output grinding via low-order torsion point vs. prime-subgroup check.
+- `C407` (`c693_noise_protocol_rekey_nonce_wraparound.py`): Noise Protocol nonce-counter wraparound keystream reuse vs. automatic `Rekey()`.
+- `C408` (`c161_argon2_zero_salt_lane_collision.py`): Memory-hard KDF static-salt TMTO precomputation vs. unique 16-byte CSPRNG salts.
+- `C409` (`c694_mls_treekem_stale_leaf_key_reuse.py`): MLS TreeKEM stale-path removal PCS bypass vs. direct-path secret rotation.
+- `C410` (`c381_threshold_ecdsa_gg18_missing_paillier_range_proof.py`): Threshold ECDSA (GG18/BitForge) missing Paillier MtA range proof key extraction vs. ZK range proof.
 
 ## [8.2.0] - 2026-12-07
 ### Added (CKKS FHE, Signal X3DH, Bulletproofs, FROST, Poseidon, Blind RSA, OCB2 & Pietrzak VDF — C411-C418)
-- `C411` (`c411_ckks_fhe_li_micciancio_key_recovery.py`): CKKS approximate FHE Li-Micciancio key recovery vs. flooding noise.
-- `C412` (`c412_signal_x3dh_missing_opk_replay.py`): Signal X3DH stripped-OPK handshake replay vs. ephemeral replay cache.
-- `C413` (`c413_bulletproofs_unconstrained_bit_decomposition.py`): Bulletproofs unconstrained bit-decomposition infinite-mint vs. `b*(b-1)=0`.
+- `C411` (`c503_ckks_fhe_li_micciancio_key_recovery.py`): CKKS approximate FHE Li-Micciancio key recovery vs. flooding noise.
+- `C412` (`c382_signal_x3dh_missing_opk_replay.py`): Signal X3DH stripped-OPK handshake replay vs. ephemeral replay cache.
+- `C413` (`c590_bulletproofs_unconstrained_bit_decomposition.py`): Bulletproofs unconstrained bit-decomposition infinite-mint vs. `b*(b-1)=0`.
 - `C414` (`c414_frost_threshold_schnorr_drijvers_parallel_attack.py`): FROST/MuSig1 parallel-session nonce linearity vs. binding factor `rho_i`.
-- `C415` (`c415_poseidon_sponge_capacity_overwrite_collision.py`): Poseidon sponge capacity-lane overwrite collision vs. rate-only absorption.
-- `C416` (`c416_blind_rsa_unblinded_factor_oracle_forgery.py`): Textbook Blind RSA multiplicative forgery vs. RFC 9474 RSABSSA.
-- `C417` (`c417_aes_ocb2_minimal_block_forgery.py`): AES-OCB2 Inoue-Minematsu minimal-block forgery vs. OCB3.
-- `C418` (`c418_verifiable_delay_function_pietrzak_soundness_bug.py`): Pietrzak VDF unpinned midpoint forgery vs. canonical bound verification.
+- `C415` (`c91_poseidon_sponge_capacity_overwrite_collision.py`): Poseidon sponge capacity-lane overwrite collision vs. rate-only absorption.
+- `C416` (`c267_blind_rsa_unblinded_factor_oracle_forgery.py`): Textbook Blind RSA multiplicative forgery vs. RFC 9474 RSABSSA.
+- `C417` (`c195_aes_ocb2_minimal_block_forgery.py`): AES-OCB2 Inoue-Minematsu minimal-block forgery vs. OCB3.
+- `C418` (`c634_verifiable_delay_function_pietrzak_soundness_bug.py`): Pietrzak VDF unpinned midpoint forgery vs. canonical bound verification.
 
 ## [8.3.0] - 2026-12-07
 ### Added (Invisible Salamanders, Nguyen-Regev, Ring Sigs, PSI, BIKE GJS, HPKE, WebAuthn & OT — C419-C426)
-- `C419` (`c419_chacha20_poly1305_invisible_salamanders.py`): AEAD key-committing failure ("Invisible Salamanders") vs. CTX commitment.
-- `C420` (`c420_falcon_ggh_parallelepiped_signature_leak.py`): GGH/NTRUSign parallelepiped covariance leak (Nguyen-Regev) vs. isotropic Gaussian sampling.
-- `C421` (`c421_ring_signature_missing_key_image_double_spend.py`): Linkable ring signature torsion key-image double-spend vs. prime-subgroup check.
-- `C422` (`c422_psi_ecdh_malicious_client_set_probing.py`): ECDH-PSI static-key membership probing vs. ephemeral per-session `k_S`.
-- `C423` (`c423_bike_qc_mdpc_decoding_failure_gjs_oracle.py`): BIKE/QC-MDPC GJS distance-spectrum decoding-failure oracle vs. FO implicit rejection.
-- `C424` (`c424_hpke_export_empty_context_cross_protocol.py`): HPKE (RFC 9180) unbound exporter context key collision vs. domain-separated labels.
-- `C425` (`c425_webauthn_fido2_missing_rp_id_hash_phishing.py`): WebAuthn/FIDO2 missing `rpIdHash` verification phishing vs. strict `rpIdHash` + `UP` check.
-- `C426` (`c426_ot_chou_orlandi_missing_sender_check.py`): Chou-Orlandi Simplest OT missing receiver point validation vs. subgroup + `{1, A}` exclusion.
+- `C419` (`c196_chacha20_poly1305_invisible_salamanders.py`): AEAD key-committing failure ("Invisible Salamanders") vs. CTX commitment.
+- `C420` (`c504_falcon_ggh_parallelepiped_signature_leak.py`): GGH/NTRUSign parallelepiped covariance leak (Nguyen-Regev) vs. isotropic Gaussian sampling.
+- `C421` (`c591_ring_signature_missing_key_image_double_spend.py`): Linkable ring signature torsion key-image double-spend vs. prime-subgroup check.
+- `C422` (`c821_psi_ecdh_malicious_client_set_probing.py`): ECDH-PSI static-key membership probing vs. ephemeral per-session `k_S`.
+- `C423` (`c505_bike_qc_mdpc_decoding_failure_gjs_oracle.py`): BIKE/QC-MDPC GJS distance-spectrum decoding-failure oracle vs. FO implicit rejection.
+- `C424` (`c695_hpke_export_empty_context_cross_protocol.py`): HPKE (RFC 9180) unbound exporter context key collision vs. domain-separated labels.
+- `C425` (`c988_webauthn_fido2_missing_rp_id_hash_phishing.py`): WebAuthn/FIDO2 missing `rpIdHash` verification phishing vs. strict `rpIdHash` + `UP` check.
+- `C426` (`c635_ot_chou_orlandi_missing_sender_check.py`): Chou-Orlandi Simplest OT missing receiver point validation vs. subgroup + `{1, A}` exclusion.
 
 ## [8.4.0] - 2026-12-07
 ### Added (KZG, TPM 2.0, UOV, SSE, SSH Terrapin, Threshold DLEQ, SPAKE2 & Batch Verify — C427-C434)
-- `C427` (`c427_kzg_missing_trusted_setup_tau_leak.py`): KZG toxic-waste `tau` trapdoor forgery vs. MPC Powers-of-Tau.
-- `C428` (`c428_tpm_ek_ak_missing_aik_quote_nonce_replay.py`): TPM 2.0 quote replay without nonce check vs. strict `extraData`+PCR verification.
-- `C429` (`c429_uov_multivariate_oil_subspace_linear_leak.py`): Balanced OV (`v=o`) Kipnis-Shamir oil-subspace leak vs. unbalanced UOV (`v=2o`).
-- `C430` (`c430_sse_deterministic_trapdoor_frequency_inference.py`): Deterministic SSE frequency-analysis leakage vs. uniform-bucket padding.
-- `C431` (`c431_ssh_terrapin_prefix_truncation_cve_2023_48795.py`): SSH Terrapin (CVE-2023-48795) prefix truncation vs. `strict kex`.
-- `C432` (`c432_paillier_threshold_missing_zero_share_check.py`): Threshold decryption corrupted share bias vs. Chaum-Pedersen DLEQ proof.
-- `C433` (`c433_spake2_missing_identity_transcript_ukc.py`): SPAKE2 missing identity transcript binding (UKS) vs. RFC 9382 canonical transcript.
-- `C434` (`c434_eddsa_batch_verify_small_weight_cancellation.py`): EdDSA/Schnorr unit-weight batch verification cancellation vs. random weights.
+- `C427` (`c450_kzg_missing_trusted_setup_tau_leak.py`): KZG toxic-waste `tau` trapdoor forgery vs. MPC Powers-of-Tau.
+- `C428` (`c989_tpm_ek_ak_missing_aik_quote_nonce_replay.py`): TPM 2.0 quote replay without nonce check vs. strict `extraData`+PCR verification.
+- `C429` (`c506_uov_multivariate_oil_subspace_linear_leak.py`): Balanced OV (`v=o`) Kipnis-Shamir oil-subspace leak vs. unbalanced UOV (`v=2o`).
+- `C430` (`c636_sse_deterministic_trapdoor_frequency_inference.py`): Deterministic SSE frequency-analysis leakage vs. uniform-bucket padding.
+- `C431` (`c696_ssh_terrapin_prefix_truncation_cve_2023_48795.py`): SSH Terrapin (CVE-2023-48795) prefix truncation vs. `strict kex`.
+- `C432` (`c637_paillier_threshold_missing_zero_share_check.py`): Threshold decryption corrupted share bias vs. Chaum-Pedersen DLEQ proof.
+- `C433` (`c697_spake2_missing_identity_transcript_ukc.py`): SPAKE2 missing identity transcript binding (UKS) vs. RFC 9382 canonical transcript.
+- `C434` (`c384_eddsa_batch_verify_small_weight_cancellation.py`): EdDSA/Schnorr unit-weight batch verification cancellation vs. random weights.
 
 ## [8.5.0] - 2026-12-07
 ### Added (C++20 CT Kernel Upgrades + Verkle, COSE/CBOR, WireGuard & Ascon — C435-C442)
 - `crypto_kernels.cpp` + `kernels_ctypes.py`: Added 5 new branchless/anti-DSE C++20 constant-time kernels (`c_ct_barrett_reduce_q3329`, `c_ct_secure_zeroize`, `c_ct_ge_u64`, `c_ct_clamp_u64`, `c_ct_kyber_ntt_butterfly`).
-- `C435` (`c435_ct_barrett_kyber_mod_reduce.py`): Exhaustive C++20 CT Kyber Barrett reduction verification (`[-16384, 16384]`).
-- `C436` (`c436_ct_secure_zeroize_dead_store.py`): Compiler-safe C++20 secure zeroization verification (anti-DSE).
-- `C437` (`c437_ct_select_u64_cmov_mask.py`): Branchless C++20 64-bit `c_ct_ge_u64` & `c_ct_clamp_u64` verification.
-- `C438` (`c438_ct_poly_ntt_butterfly_kyber.py`): Branchless C++20 Kyber NTT butterfly verification (10,000 triples).
-- `C439` (`c439_verkle_tree_ipa_missing_domain_sep.py`): Verkle Tree / IPA missing domain separation vs. role+depth tags.
-- `C440` (`c440_cose_cbor_duplicate_map_key_bypass.py`): COSE / CBOR duplicate map-key smuggling vs. RFC 8949 strict parsing.
-- `C441` (`c441_wireguard_cookie_reply_mac1_dos_bypass.py`): WireGuard DoS cookie bypass vs. stateless `mac2` cookie verification.
-- `C442` (`c442_acorn_ascon_nonce_misuse_state_recovery.py`): Ascon / duplex-sponge nonce-reuse keystream leak vs. SIV synthetic nonce.
+- `C435` (`c777_ct_barrett_kyber_mod_reduce.py`): Exhaustive C++20 CT Kyber Barrett reduction verification (`[-16384, 16384]`).
+- `C436` (`c778_ct_secure_zeroize_dead_store.py`): Compiler-safe C++20 secure zeroization verification (anti-DSE).
+- `C437` (`c779_ct_select_u64_cmov_mask.py`): Branchless C++20 64-bit `c_ct_ge_u64` & `c_ct_clamp_u64` verification.
+- `C438` (`c780_ct_poly_ntt_butterfly_kyber.py`): Branchless C++20 Kyber NTT butterfly verification (10,000 triples).
+- `C439` (`c451_verkle_tree_ipa_missing_domain_sep.py`): Verkle Tree / IPA missing domain separation vs. role+depth tags.
+- `C440` (`c146_cose_cbor_duplicate_map_key_bypass.py`): COSE / CBOR duplicate map-key smuggling vs. RFC 8949 strict parsing.
+- `C441` (`c731_wireguard_cookie_reply_mac1_dos_bypass.py`): WireGuard DoS cookie bypass vs. stateless `mac2` cookie verification.
+- `C442` (`c197_acorn_ascon_nonce_misuse_state_recovery.py`): Ascon / duplex-sponge nonce-reuse keystream leak vs. SIV synthetic nonce.
 
 ## [8.6.0] - 2026-12-07
 ### Added (450-Challenge Suite: 21-Symbol CT-ASM Gate, Dilithium/GF256/ChaCha20 Kernels + XSW, Double Ratchet & AS-REP Roasting — C443-C450)
 - `crypto_kernels.cpp`, `kernels_ctypes.py`, `crymeariver_cli.py`: Added 3 new branchless C++20 CT kernels (`c_ct_reduce_q8380417`, `c_ct_gf256_mul`, `c_ct_chacha20_qr`) and expanded `verify-ct-asm` from 14 to **21** branchless (`0 jcc`) symbols.
-- `C443` (`c443_ct_dilithium_mod_reduce.py`): Branchless C++20 Dilithium/ML-DSA modular reduction verification.
-- `C444` (`c444_ct_gf256_aes_mul.py`): Exhaustive 65,536-pair table-free C++20 AES GF(2^8) multiplication verification.
-- `C445` (`c445_ct_chacha20_quarter_round.py`): RFC 8439 ChaCha20 ARX quarter-round C++20 CT kernel verification.
-- `C446` (`c446_ct_asm_expanded_symbol_gate.py`): Automated 21-symbol `verify-ct-asm` (`0 jcc`) gate.
-- `C447` (`c447_shamir_zero_x_coordinate_secret_leak.py`): Shamir VSS `x=0` coordinate secret leak vs. 1-indexed validation.
-- `C448` (`c448_saml_xml_signature_wrapping_xsw.py`): SAML/XML-DSig XSW reference-ID confusion vs. strict single-ref verification.
-- `C449` (`c449_double_ratchet_skipped_key_dos.py`): Signal Double Ratchet skipped-message-key DoS vs. `MAX_SKIP` ceiling.
-- `C450` (`c450_kerberos_asrep_roasting_preauth_disabled.py`): Kerberos AS-REP Roasting offline cracking vs. pre-auth enforcement.
+- `C443` (`c781_ct_dilithium_mod_reduce.py`): Branchless C++20 Dilithium/ML-DSA modular reduction verification.
+- `C444` (`c782_ct_gf256_aes_mul.py`): Exhaustive 65,536-pair table-free C++20 AES GF(2^8) multiplication verification.
+- `C445` (`c783_ct_chacha20_quarter_round.py`): RFC 8439 ChaCha20 ARX quarter-round C++20 CT kernel verification.
+- `C446` (`c732_ct_asm_expanded_symbol_gate.py`): Automated 21-symbol `verify-ct-asm` (`0 jcc`) gate.
+- `C447` (`c638_shamir_zero_x_coordinate_secret_leak.py`): Shamir VSS `x=0` coordinate secret leak vs. 1-indexed validation.
+- `C448` (`c990_saml_xml_signature_wrapping_xsw.py`): SAML/XML-DSig XSW reference-ID confusion vs. strict single-ref verification.
+- `C449` (`c698_double_ratchet_skipped_key_dos.py`): Signal Double Ratchet skipped-message-key DoS vs. `MAX_SKIP` ceiling.
+- `C450` (`c991_kerberos_asrep_roasting_preauth_disabled.py`): Kerberos AS-REP Roasting offline cracking vs. pre-auth enforcement.
 
 ## [8.7.0] - 2026-12-07
 ### Added (24-Symbol CT-ASM Gate, X25519/cmov/parity/abs Kernels + DNSSEC, PKCE, BIP-32 & ACME — C451-C458)
 - `crypto_kernels.cpp`, `kernels_ctypes.py`, `crymeariver_cli.py`: Added 4 new C++20 CT kernels (`c_ct_x25519_clamp_scalar`, `c_ct_cmov_bytes`, `c_ct_parity_u64`, `c_ct_abs_i64`) and expanded `verify-ct-asm` from 21 to **24** branchless (`0 jcc`) symbols.
-- `C449` (`c449_double_ratchet_skipped_key_dos.py`): Fixed output string so `run_all.py` classifies it as `[OK]` instead of `[SKIP]`.
-- `C451` (`c451_ct_x25519_scalar_clamp.py`): Branchless C++20 X25519 scalar clamping verification.
-- `C452` (`c452_ct_cmov_bytes_mask.py`): Masked C++20 CT byte-array conditional copy verification.
-- `C453` (`c453_ct_parity_u64_branchless.py`): Branchless C++20 64-bit parity verification.
-- `C454` (`c454_ct_abs_i64_branchless.py`): Branchless C++20 signed `abs_i64` verification.
-- `C455` (`c455_dnssec_nsec_zone_walking.py`): DNSSEC `NSEC` zone-walking vs. salted `NSEC3`.
-- `C456` (`c456_oauth2_pkce_downgrade_bypass.py`): OAuth 2.0 PKCE `plain` downgrade vs. strict `S256`.
-- `C457` (`c457_bip32_nonhardened_parent_key_recovery.py`): BIP-32 non-hardened child-to-parent key recovery vs. hardened derivation.
-- `C458` (`c458_acme_http01_missing_key_auth_thumbprint.py`): ACME HTTP-01 missing JWK thumbprint vs. RFC 8555 key authorization.
+- `C449` (`c698_double_ratchet_skipped_key_dos.py`): Fixed output string so `run_all.py` classifies it as `[OK]` instead of `[SKIP]`.
+- `C451` (`c784_ct_x25519_scalar_clamp.py`): Branchless C++20 X25519 scalar clamping verification.
+- `C452` (`c785_ct_cmov_bytes_mask.py`): Masked C++20 CT byte-array conditional copy verification.
+- `C453` (`c786_ct_parity_u64_branchless.py`): Branchless C++20 64-bit parity verification.
+- `C454` (`c787_ct_abs_i64_branchless.py`): Branchless C++20 signed `abs_i64` verification.
+- `C455` (`c992_dnssec_nsec_zone_walking.py`): DNSSEC `NSEC` zone-walking vs. salted `NSEC3`.
+- `C456` (`c699_oauth2_pkce_downgrade_bypass.py`): OAuth 2.0 PKCE `plain` downgrade vs. strict `S256`.
+- `C457` (`c993_bip32_nonhardened_parent_key_recovery.py`): BIP-32 non-hardened child-to-parent key recovery vs. hardened derivation.
+- `C458` (`c994_acme_http01_missing_key_auth_thumbprint.py`): ACME HTTP-01 missing JWK thumbprint vs. RFC 8555 key authorization.
 
 ## [8.8.0] - 2026-12-07
 ### Added (28-Symbol CT-ASM Gate, SHA-256/Keccak/bitrev/cneg Kernels + Lagrange, Age, WebAuthn & NTLM CBT — C459-C466)
 - `crypto_kernels.cpp`, `kernels_ctypes.py`, `crymeariver_cli.py`: Added 4 new branchless C++20 CT kernels (`c_ct_sha256_round_step`, `c_ct_keccak_chi_row`, `c_ct_bitrev64`, `c_ct_cneg_mod64`) and expanded `verify-ct-asm` from 24 to **28** branchless (`0 jcc`) symbols.
-- `C459` (`c459_ct_sha256_round_step.py`): Branchless C++20 FIPS 180-4 SHA-256 round step verification.
-- `C460` (`c460_ct_keccak_chi_row.py`): Branchless C++20 FIPS 202 Keccak Chi row step verification.
-- `C461` (`c461_ct_bitrev_bswap64.py`): Branchless C++20 64-bit bit-reversal & involution verification.
-- `C462` (`c462_ct_cneg_mod64.py`): Branchless C++20 conditional modular negation verification.
-- `C463` (`c463_lagrange_duplicate_index_zero_div.py`): Threshold Lagrange duplicate-index crash vs. distinct-index validation.
-- `C464` (`c464_age_stanza_file_key_reuse_cross_file.py`): `age`-style file-key reuse chunk-0 leak vs. per-file CSPRNG keys.
-- `C465` (`c465_webauthn_signcount_rollback_clone.py`): WebAuthn `signCount` rollback clone bypass vs. monotonic counter check.
-- `C466` (`c466_ntlm_relay_missing_mic_channel_binding.py`): NTLMv2 relay without CBT vs. EPA channel-binding fix.
+- `C459` (`c788_ct_sha256_round_step.py`): Branchless C++20 FIPS 180-4 SHA-256 round step verification.
+- `C460` (`c789_ct_keccak_chi_row.py`): Branchless C++20 FIPS 202 Keccak Chi row step verification.
+- `C461` (`c790_ct_bitrev_bswap64.py`): Branchless C++20 64-bit bit-reversal & involution verification.
+- `C462` (`c791_ct_cneg_mod64.py`): Branchless C++20 conditional modular negation verification.
+- `C463` (`c639_lagrange_duplicate_index_zero_div.py`): Threshold Lagrange duplicate-index crash vs. distinct-index validation.
+- `C464` (`c995_age_stanza_file_key_reuse_cross_file.py`): `age`-style file-key reuse chunk-0 leak vs. per-file CSPRNG keys.
+- `C465` (`c996_webauthn_signcount_rollback_clone.py`): WebAuthn `signCount` rollback clone bypass vs. monotonic counter check.
+- `C466` (`c997_ntlm_relay_missing_mic_channel_binding.py`): NTLMv2 relay without CBT vs. EPA channel-binding fix.
 
 ## [8.9.0] - 2026-12-07
 ### Added (Cryptanalysis Suite: Smart's Anomalous Curve, Merkle-Hellman, BDF Partial Key Exposure, Polynonce, AES MDS, Salsa20, Wiener & Pedersen — C467-C474)
-- `C467` (`c467_smart_anomalous_curve_padic_dlog.py`): Smart's p-adic Hensel-lift ECDLP attack on anomalous curves (`#E(F_p) = p`).
-- `C468` (`c468_merkle_hellman_knapsack_lll_recovery.py`): Merkle-Hellman low-density superincreasing knapsack break.
-- `C469` (`c469_rsa_boneh_glenn_partial_key_exposure_lsb.py`): RSA partial key exposure (known LSBs of `d` factor `N`).
-- `C470` (`c470_ecdsa_polynonce_quadratic_relation_recovery.py`): ECDSA affine/polynonce recurrence key recovery vs. RFC 6979.
-- `C471` (`c471_aes_impossible_differential_4round_distinguisher.py`): Reduced-round AES MDS impossible-differential distinguisher.
-- `C472` (`c472_salsa20_differential_bias_3round_distinguisher.py`): Reduced-round Salsa20/1 differential bias vs. Salsa20/20.
-- `C473` (`c473_rsa_wiener_large_e_continued_fractions.py`): Small-`d` 1024-bit RSA continued-fraction factoring vs. `e=65537`.
-- `C474` (`c474_pedersen_commitment_discrete_log_trapdoor_break.py`): Pedersen commitment known-trapdoor equivocation vs. NUMS generator.
+- `C467` (`c385_smart_anomalous_curve_padic_dlog.py`): Smart's p-adic Hensel-lift ECDLP attack on anomalous curves (`#E(F_p) = p`).
+- `C468` (`c315_merkle_hellman_knapsack_lll_recovery.py`): Merkle-Hellman low-density superincreasing knapsack break.
+- `C469` (`c316_rsa_boneh_glenn_partial_key_exposure_lsb.py`): RSA partial key exposure (known LSBs of `d` factor `N`).
+- `C470` (`c386_ecdsa_polynonce_quadratic_relation_recovery.py`): ECDSA affine/polynonce recurrence key recovery vs. RFC 6979.
+- `C471` (`c29_aes_impossible_differential_4round_distinguisher.py`): Reduced-round AES MDS impossible-differential distinguisher.
+- `C472` (`c60_salsa20_differential_bias_3round_distinguisher.py`): Reduced-round Salsa20/1 differential bias vs. Salsa20/20.
+- `C473` (`c268_rsa_wiener_large_e_continued_fractions.py`): Small-`d` 1024-bit RSA continued-fraction factoring vs. `e=65537`.
+- `C474` (`c147_pedersen_commitment_discrete_log_trapdoor_break.py`): Pedersen commitment known-trapdoor equivocation vs. NUMS generator.
 
 ## [8.10.0] - 2026-12-07
 ### Added (Cryptanalysis Suite II: Pollard Kangaroo, BSGS, Williams p+1, Berlekamp-Massey, RC4, ElGamal CCA, Rabin & 2D HNP — C475-C482)
-- `C475` (`c475_pollard_kangaroo_bounded_dlog.py`): Pollard's Kangaroo bounded-range DLOG in `O(sqrt(W))`.
-- `C476` (`c476_babystep_giantstep_ecdlp_small_subgroup.py`): Shanks BSGS exact ECDLP solver.
-- `C477` (`c477_williams_p_plus_1_lucas_factoring.py`): Williams' `p+1` Lucas-sequence factoring.
-- `C478` (`c478_berlekamp_massey_lfsr_keystream_recovery.py`): Berlekamp-Massey exact LFSR synthesis & prediction.
-- `C479` (`c479_rc4_fluhrer_mantin_shamir_key_bias.py`): RC4 Mantin-Shamir second-byte bias distinguisher.
-- `C480` (`c480_elgamal_malleable_ciphertext_homomorphism.py`): ElGamal multiplicative malleability & CCA decryption vs. ECIES.
-- `C481` (`c481_rsa_rabin_chosen_ciphertext_root_factoring.py`): Rabin CCA square-root factoring.
-- `C482` (`c482_ecdsa_lattice_biased_msb_hnp_2d.py`): ECDSA HNP 2D Gauss lattice reduction key recovery.
+- `C475` (`c269_pollard_kangaroo_bounded_dlog.py`): Pollard's Kangaroo bounded-range DLOG in `O(sqrt(W))`.
+- `C476` (`c387_babystep_giantstep_ecdlp_small_subgroup.py`): Shanks BSGS exact ECDLP solver.
+- `C477` (`c270_williams_p_plus_1_lucas_factoring.py`): Williams' `p+1` Lucas-sequence factoring.
+- `C478` (`c61_berlekamp_massey_lfsr_keystream_recovery.py`): Berlekamp-Massey exact LFSR synthesis & prediction.
+- `C479` (`c62_rc4_fluhrer_mantin_shamir_key_bias.py`): RC4 Mantin-Shamir second-byte bias distinguisher.
+- `C480` (`c640_elgamal_malleable_ciphertext_homomorphism.py`): ElGamal multiplicative malleability & CCA decryption vs. ECIES.
+- `C481` (`c271_rsa_rabin_chosen_ciphertext_root_factoring.py`): Rabin CCA square-root factoring.
+- `C482` (`c388_ecdsa_lattice_biased_msb_hnp_2d.py`): ECDSA HNP 2D Gauss lattice reduction key recovery.
 
 ## [8.11.0] - 2026-12-07
 ### Added ("Impossible Yet Real" Paradoxical Attacks — Psychic Signatures, Cube-Root Forge, CRIME, DSKS, Nostradamus, Polyglot, Blind Shamir & Grover — C483-C490)
-- `C483` (`c483_ecdsa_psychic_signature_zero_r_cve_2022_21449.py`): Java Psychic Signatures (CVE-2022-21449) `(0, 0)` forgery vs. `1 <= r, s < n`.
-- `C484` (`c484_rsa_bleichenbacher_06_cube_root_forge.py`): Bleichenbacher '06 RSA-2048 cube-root signature forgery vs. strict PKCS#1.
-- `C485` (`c485_crime_breach_compression_oracle_secret_recovery.py`): CRIME/BREACH length-only AES-256-GCM secret recovery.
-- `C486` (`c486_dsks_ecdsa_public_key_recovery_claim.py`): DSKS ECDSA signature ownership theft vs. `H(pk || m)` binding.
+- `C483` (`c389_ecdsa_psychic_signature_zero_r_cve_2022_21449.py`): Java Psychic Signatures (CVE-2022-21449) `(0, 0)` forgery vs. `1 <= r, s < n`.
+- `C484` (`c272_rsa_bleichenbacher_06_cube_root_forge.py`): Bleichenbacher '06 RSA-2048 cube-root signature forgery vs. strict PKCS#1.
+- `C485` (`c700_crime_breach_compression_oracle_secret_recovery.py`): CRIME/BREACH length-only AES-256-GCM secret recovery.
+- `C486` (`c390_dsks_ecdsa_public_key_recovery_claim.py`): DSKS ECDSA signature ownership theft vs. `H(pk || m)` binding.
 - `C487` (`c487_merkle_damgard_herding_nostradamus_attack.py`): Kelsey-Kohno Nostradamus/Herding diamond-tree attack.
-- `C488` (`c488_polyglot_collision_dual_execution_branch.py`): Polyglot collision dual-execution branch vs. SHA-256.
-- `C489` (`c489_shamir_blind_homomorphic_secret_mutation.py`): Shamir blind homomorphic secret mutation vs. Feldman VSS.
-- `C490` (`c490_quantum_grover_amplitude_amplification_sqrt_search.py`): Grover's quantum search (`25` queries, `p > 0.999`).
+- `C488` (`c93_polyglot_collision_dual_execution_branch.py`): Polyglot collision dual-execution branch vs. SHA-256.
+- `C489` (`c641_shamir_blind_homomorphic_secret_mutation.py`): Shamir blind homomorphic secret mutation vs. Feldman VSS.
+- `C490` (`c507_quantum_grover_amplitude_amplification_sqrt_search.py`): Grover's quantum search (`25` queries, `p > 0.999`).
 
 ## [8.12.0] - 2026-12-07
 ### Added ("Impossible Yet Real" II — ECB Penguin, 1-Bit Parity Oracle, Joux Multicollision, Chosen-Prefix Certs, Short Tags, Twist, Bellcore & PKZIP — C491-C498)
-- `C491` (`c491_aes_ecb_penguin_structural_leak.py`): ECB Penguin 2D silhouette recovery vs. randomized-IV CTR.
-- `C492` (`c492_rsa_parity_lsb_binary_search_decrypt.py`): 1-bit RSA parity oracle binary-search decryption.
-- `C493` (`c493_joux_multicollision_2k_collisions_in_k_steps.py`): Joux's `2^16` multicollision in 16 steps vs. SHA-256.
-- `C494` (`c494_sha1_shambles_chosen_prefix_cert_collision.py`): Chosen-prefix cert collision vs. 64-bit CSPRNG serials + SHA-256.
-- `C495` (`c495_aes_gcm_short_tag_truncation_forgery.py`): Truncated 12-bit tag forgery vs. full 128-bit tags.
-- `C496` (`c496_ecdh_twist_security_invalid_curve_leak.py`): Quadratic-twist off-curve ECDH key extraction vs. on-curve check.
-- `C497` (`c497_bellcore_single_bit_fault_factors_rsa.py`): Single-bit RAM fault factoring RSA in 1 GCD vs. verify-before-release.
-- `C498` (`c498_zip_crc32_known_plaintext_key_recovery.py`): Legacy PKZIP backward CRC32+LCG 96-bit state inversion.
+- `C491` (`c51_aes_ecb_penguin_structural_leak.py`): ECB Penguin 2D silhouette recovery vs. randomized-IV CTR.
+- `C492` (`c273_rsa_parity_lsb_binary_search_decrypt.py`): 1-bit RSA parity oracle binary-search decryption.
+- `C493` (`c94_joux_multicollision_2k_collisions_in_k_steps.py`): Joux's `2^16` multicollision in 16 steps vs. SHA-256.
+- `C494` (`c111_sha1_shambles_chosen_prefix_cert_collision.py`): Chosen-prefix cert collision vs. 64-bit CSPRNG serials + SHA-256.
+- `C495` (`c198_aes_gcm_short_tag_truncation_forgery.py`): Truncated 12-bit tag forgery vs. full 128-bit tags.
+- `C496` (`c391_ecdh_twist_security_invalid_curve_leak.py`): Quadratic-twist off-curve ECDH key extraction vs. on-curve check.
+- `C497` (`c822_bellcore_single_bit_fault_factors_rsa.py`): Single-bit RAM fault factoring RSA in 1 GCD vs. verify-before-release.
+- `C498` (`c998_zip_crc32_known_plaintext_key_recovery.py`): Legacy PKZIP backward CRC32+LCG 96-bit state inversion.
 
 ## [9.0.0] - 2026-12-07
 ### Added (Quincentennial 500-Challenge Milestone — C499-C500)
-- `C499` (`c499_rsa_coppersmith_franklin_reiter_affine_gcd.py`): Franklin-Reiter related-message RSA recovery via polynomial GCD over `Z_N[x]`.
-- `C500` (`c500_quincentennial_milestone_gate.py`): Quincentennial 500-challenge milestone integrity & coverage meta-gate.
+- `C499` (`c317_rsa_coppersmith_franklin_reiter_affine_gcd.py`): Franklin-Reiter related-message RSA recovery via polynomial GCD over `Z_N[x]`.
+- `C500` (`c866_quincentennial_milestone_gate.py`): Quincentennial 500-challenge milestone integrity & coverage meta-gate.
 
 ## [10.0.0] - 2026-12-07
 ### Added (Sexcentennial 600-Challenge Milestone — C501-C600)
 - `C501`–`C549`: 49 rare, extreme, and real-world protocol/hardware/ZK/FHE/PQC challenges (BGV noise overflow, Circom IsZero, STARK FRI grinding, BLS12-381 G2 subgroup, Bitcoin SIGHASH_SINGLE, ROCA, Lucky13, DROWN, Logjam, FREAK, JWT `kid`/`jku`, EFAIL, SSH-CBC, X.509 NUL CN, Minerva, TPM-Fail, KyberSlash, Marvin, XTS, secp256k1 GLV, Ed25519 ZIP-215, Taproot odd-Y, X-Wing hybrid KEM, Bleichenbacher, LadderLeak, Poly1305 clamping, X25519 zero secret, Ed448, P-256 infinity, TLS 1.3 0-RTT, QUIC 3x cap, DTLS cookie, QPACK, SPIFFE mTLS, OCSP/CRL, CT gossip, Sigstore, TUF, SLSA, Cosign, PKCS#11 HSM, SGX, SEV-SNP, EMV, Bluetooth KNOB).
-- `C550` (`c550_milestone_integrity_gate.py`): 550-challenge milestone integrity & coverage meta-gate.
+- `C550` (`c867_milestone_integrity_gate.py`): 550-challenge milestone integrity & coverage meta-gate.
 - `C551`–`C599`: 49 extreme challenges across WPA3 Dragonblood, WPA2 KRACK, MACsec, IKEv2, RPKI, Tor v3, Zcash, Monero, Ethereum `ecrecover`/EIP-712/ERC-2612, Solana, IBC, Cairo, BabyJubjub, Halo2, Nova, Groth16, PLONK, Plookup, ML-DSA, Falcon, SLH-DSA, XMSS, McEliece, HQC, SQIsign, TFHE, SPDZ, Yao Free-XOR, Path ORAM, Mironov DP, Federated DLG, ROS, Wesolowski VDF, RSA Accumulators, Verifiable Encryption, Group Sigs, CP-ABE, PRE, RSW Time-Lock, Commit-Reveal/RANDAO, Threshold DKG, Proactive Refresh, AES T-Table Cache, Spectre-v1, and Shor Order Finding.
-- `C600` (`c600_sexcentennial_milestone_gate.py`): Sexcentennial 600-challenge milestone integrity & coverage meta-gate (registered in `challenges/registry.py`).
+- `C600` (`c868_sexcentennial_milestone_gate.py`): Sexcentennial 600-challenge milestone integrity & coverage meta-gate (registered in `challenges/registry.py`).
 
 ## [11.0.0] - 2026-12-08
 
@@ -834,5 +834,5 @@
 ### Added (Septingentennial 700-Challenge Milestone — C651–C700)
 - **11 First-Class Categories (`challenges/registry.py`):** Split out `exploit_chains`, `zk_verifiable`, `hardware_faults`, and `web3_supply_ai`.
 - **Next-Horizon & Real-Library Conformance (`C651`–`C699`):** TEEs (SGX/SEV-SNP/Cipherleaks), McEliece GJS & SIDH Castryck–Decru, KZG toxic-waste & HyperNova folding, Cloud KMS, SAML XSW, C2PA, compiler CT-ASM gate, Project Wycheproof / RFC 8032 / RFC 7914 / RFC 6070 / RFC 7748 / RFC 7693 / RFC 4231 / RFC 4493 / RFC 3394 / FIPS 202 OpenSSL conformance, ACME, DNSSEC NSEC3, OCSP, CT SCT, BFT, ECVRF, HPKE, Noise, WireGuard, SSH-CA, TPM 2.0, FIDO2, HSM, Lasso/Jolt, PLONK, Beaver triples, BGV modulus switching, and CT GF(2^8).
-- **Septingentennial Meta-Gate (`C700`):** `c700_septingentennial_milestone_gate.py` verifying `>= 700` challenges, docstrings, registry coverage, version sync (`12.0.0`), and `0 FAIL` in `RESULTS.json`.
+- **Septingentennial Meta-Gate (`C700`):** `c869_septingentennial_milestone_gate.py` verifying `>= 700` challenges, docstrings, registry coverage, version sync (`12.0.0`), and `0 FAIL` in `RESULTS.json`.
 - **CLI & Docs:** Added `crymeariver_cli.py verify-all`, `docs/REFERENCES_AND_CITATIONS.md`, and expanded Lean 4 NTT/Fiat-Shamir proofs.
