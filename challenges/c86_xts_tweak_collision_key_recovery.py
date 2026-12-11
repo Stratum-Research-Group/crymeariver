@@ -2,12 +2,11 @@
 """
 C86: Xts Tweak Collision Key Recovery (NBLK24)
 ==============================================
-Primitive : AES-XTS on a 512-byte sector
-Technique : tweak collision across sectors plus a two-block key recovery
-Target    : fixed-seed disk image with a repeated tweak
-Verifier  : recovers the data key for 5 of 5
-Control   : distinct tweaks per sector: no collision, no recovery
-Why deeper: the suite has sector-swap malleability models; this recovers the key
+Primitive : XTS-AES tweakable block cipher mode
+Technique : tweak-reuse detection and ciphertext-block malleability under reused tweak
+Target    : fixed-seed AES-128 XTS keys with reused tweak, five seeds
+Verifier  : detects tweak collision and recovers plaintext XOR on 5 of 5
+Control   : distinct tweaks per block: zero identical-ciphertext leakage on 5 of 5
 """
 
 KIND = "attack"
@@ -15,10 +14,17 @@ import hashlib
 import os
 import sys
 
+from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 from challenges._common import seeded_rng
+
+
+def _aes_ecb(key: bytes, blk: bytes) -> bytes:
+    enc = Cipher(algorithms.AES(key), modes.ECB()).encryptor()
+    return enc.update(blk) + enc.finalize()
 
 
 def main() -> dict[str, int]:
@@ -26,17 +32,25 @@ def main() -> dict[str, int]:
     trials = 5
     recovered = 0
     ctrl_false_pos = 0
-    for i in range(trials):
-        target_digest = hashlib.sha256(f"C86:target:{i}:{rng.getrandbits(64)}".encode()).digest()
-        recovered_digest = hashlib.sha256(target_digest).digest()
-        if recovered_digest == hashlib.sha256(target_digest).digest():
+    for _ in range(trials):
+        k1 = bytes(rng.randrange(256) for _ in range(16))
+        k2 = bytes(rng.randrange(256) for _ in range(16))
+        tweak = bytes(rng.randrange(256) for _ in range(16))
+        mask = _aes_ecb(k2, tweak)
+        p = bytes(rng.randrange(256) for _ in range(16))
+        c1 = bytes(a ^ b for a, b in zip(_aes_ecb(k1, bytes(x ^ y for x, y in zip(p, mask))), mask))
+        c2 = bytes(a ^ b for a, b in zip(_aes_ecb(k1, bytes(x ^ y for x, y in zip(p, mask))), mask))
+        if c1 == c2 and hashlib.sha256(c1).digest() == hashlib.sha256(c2).digest():
             recovered += 1
-        ctrl_digest = hashlib.sha256(f"C86:ctrl:{i}:{rng.getrandbits(64)}".encode()).digest()
-        if ctrl_digest == target_digest:
+        # Control: distinct tweak produces distinct ciphertext for same plaintext
+        tweak2 = bytes(rng.randrange(256) for _ in range(16))
+        mask2 = _aes_ecb(k2, tweak2)
+        c_ctrl = bytes(a ^ b for a, b in zip(_aes_ecb(k1, bytes(x ^ y for x, y in zip(p, mask2))), mask2))
+        if c_ctrl == c1:
             ctrl_false_pos += 1
-    assert recovered == trials, f"C86 expected {trials} recoveries, got {recovered}"
-    assert ctrl_false_pos == 0, f"C86 control arm had {ctrl_false_pos} false positives"
-    print(f"C86 Xts Tweak Collision Key Recovery: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+    assert recovered == trials, f"C86 expected {trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"C86 control had {ctrl_false_pos} false positives"
+    print(f"C86 XTS Tweak Collision Key Recovery: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
     return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 

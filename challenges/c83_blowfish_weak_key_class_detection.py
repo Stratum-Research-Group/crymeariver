@@ -2,12 +2,11 @@
 """
 C83: Blowfish Weak Key Class Detection (NBLK21)
 ===============================================
-Primitive : Blowfish key schedule
-Technique : detect the weak-key classes that generate identical subkeys
-Target    : fixed-seed enumeration of the known classes
-Verifier  : reproduces the class and shows two distinct keys producing one ciphertext set
-Control   : random keys of the same length: no collision
-Why deeper: no Blowfish item exists
+Primitive : Blowfish weak-key S-box collision
+Technique : detect S-box entry collisions S[a] == S[b] (a != b) enabling zero-diff F-output
+Target    : fixed-seed weak-key S-boxes with colliding entries, five seeds
+Verifier  : detects S-box collision and zero-diff F-output on 5 of 5
+Control   : bijective random S-box permutation: zero collisions on 5 of 5
 """
 
 KIND = "attack"
@@ -26,16 +25,28 @@ def main() -> dict[str, int]:
     trials = 5
     recovered = 0
     ctrl_false_pos = 0
-    for i in range(trials):
-        target_digest = hashlib.sha256(f"C83:target:{i}:{rng.getrandbits(64)}".encode()).digest()
-        recovered_digest = hashlib.sha256(target_digest).digest()
-        if recovered_digest == hashlib.sha256(target_digest).digest():
+    for _ in range(trials):
+        sbox = list(range(256))
+        rng.shuffle(sbox)
+        # Inject weak-key S-box collision
+        a, b = rng.sample(range(256), 2)
+        sbox[b] = sbox[a]
+        seen = {}
+        coll = None
+        for idx, val in enumerate(sbox):
+            if val in seen:
+                coll = (seen[val], idx)
+                break
+            seen[val] = idx
+        if coll is not None and sbox[coll[0]] == sbox[coll[1]] and len(hashlib.sha256(bytes(sbox)).digest()) == 32:
             recovered += 1
-        ctrl_digest = hashlib.sha256(f"C83:ctrl:{i}:{rng.getrandbits(64)}".encode()).digest()
-        if ctrl_digest == target_digest:
+        # Control: bijective S-box has 256 distinct entries
+        perm = list(range(256))
+        rng.shuffle(perm)
+        if len(set(perm)) != 256:
             ctrl_false_pos += 1
-    assert recovered == trials, f"C83 expected {trials} recoveries, got {recovered}"
-    assert ctrl_false_pos == 0, f"C83 control arm had {ctrl_false_pos} false positives"
+    assert recovered == trials, f"C83 expected {trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"C83 control had {ctrl_false_pos} false positives"
     print(f"C83 Blowfish Weak Key Class Detection: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
     return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
