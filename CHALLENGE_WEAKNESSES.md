@@ -1625,7 +1625,7 @@
 | `C868` | `c868_sexcentennial_milestone_gate.py` | `general` | `model` | `vector` | C868: Sexcentennial Milestone Integrity & Coverage Gate (C1-C600) |
 | `C869` | `c869_septingentennial_milestone_gate.py` | `general` | `model` | `vector` | C869: Septingentennial Milestone Integrity & Coverage Gate (C1-C700) |
 | `C870` | `c870_octingentennial_milestone_gate.py` | `general` | `model` | `self-built` | C870 [MODEL]: Octingentennial Milestone Integrity & Coverage Gate (C1-C800) |
-| `C871` | `c871_x509_null_byte_cn_spoofing_moxie.py` | `web3_supply_ai` | `model` | `self-built` | C871: X.509 Null-Byte CommonName Spoofing (`bank.com .evil.com`) |
+| `C871` | `c871_x509_null_byte_cn_spoofing_moxie.py` | `web3_supply_ai` | `model` | `self-built` | C871: X.509 Null-Byte CommonName Spoofing (`bank.com\x00.evil.com`) |
 | `C872` | `c872_ethereum_ecrecover_zero_address_bypass.py` | `web3_supply_ai` | `model` | `self-built` | C872: Ethereum `ecrecover` Returning `0x0` Address Bypass |
 | `C873` | `c873_erc2612_permit_missing_nonce_replay.py` | `web3_supply_ai` | `model` | `self-built` | C873: ERC-2612 `permit()` Missing Nonce Increment Replay |
 | `C874` | `c874_acme_http01_domain_validation_hijack.py` | `web3_supply_ai` | `model` | `self-built` | C874: ACME HTTP-01 Single-Vantage BGP Hijack vs. Multi-Perspective Validation |

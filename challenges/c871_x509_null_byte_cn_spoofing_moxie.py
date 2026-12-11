@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""
+r"""
 C871: X.509 Null-Byte CommonName Spoofing (`bank.com\x00.evil.com`)
 ===================================================================
 C-string `strcmp` on an X.509 CN containing an embedded NUL byte truncates at `bank.com` while the CA validated `.evil.com`; fix: length-aware ASN.1 string comparison rejecting embedded NULs.
