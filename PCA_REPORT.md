@@ -109,7 +109,7 @@ Just **10 scripts** account for **>60%** of total suite CPU time (`rsa_factoring
 | 11 | `c329_hnp_fpylll_grid.py` | `ecc_dlog` | `8.919 s` | `fpylll` LLL/BKZ-20 HNP grid (`P-256` `b=32` + `b=0` control) |
 | 12 | `c806_kocher_timing.py` | `ct_sidechannel` | `6.991 s` | 521-bit ModExp Kocher timing attack + C++20 CT control |
 | 13 | `c56_rc4_second_byte_bias.py` | `symmetric_hash` | `6.277 s` | RC4 second-byte (`0x00`) statistical bias sweep |
-| 14 | `c331_lwe_bkz.py` | `pqc_lattice` | `4.680 s` | LWE primal uSVP BKZ-20 + dual attack + large-noise control |
+| 14 | `c331_lwe_bkz_ladder.py` | `pqc_lattice` | `4.680 s` | LWE primal uSVP BKZ-20 + dual attack + large-noise control |
 | 15 | `c415_ecdsa_nonce_reuse.py` | `ecc_dlog` | `5.502 s` | `1,000` P-256 + `1,000` P-384 ECDSA nonce-reuse recoveries + controls |
 
 ---

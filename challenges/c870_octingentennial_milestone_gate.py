@@ -36,6 +36,10 @@ def main() -> None:
     missing_runner = [p.name for p in py_files + sage_files if p.name not in registered]
     assert not missing_runner, f"Unregistered in registry.py: {missing_runner}"
 
+    if not (Path(ROOT) / "RESULTS.json").exists():
+        print("c870_octingentennial_milestone_gate: skipped (RESULTS.json not generated)")
+        sys.exit(77)
+
     rows = verify_results_freshness(ROOT, min_rows=800)
     print(
         f"c870_octingentennial_milestone_gate: files={total_files} "

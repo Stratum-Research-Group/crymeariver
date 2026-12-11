@@ -126,13 +126,29 @@ def verify_results_freshness(root: str | os.PathLike[str], min_rows: int = 1060)
     assert res_path.exists(), f"Missing RESULTS.json at {res_path}"
     data = json.loads(res_path.read_text(encoding="utf-8"))
     rows: list[dict] = data.get("results", data) if isinstance(data, dict) else data
-    fails = sum(1 for r in rows if "[FAIL]" in str(r.get("output", "")))
-    assert len(rows) >= min_rows and fails == 0, f"RESULTS.json check failed: rows={len(rows)}, fails={fails}"
+    fail_rows = [r for r in rows if "[FAIL]" in str(r.get("output", ""))]
+    fails = len(fail_rows)
+    fail_scripts = sorted({str(r.get("script", "")) for r in fail_rows})[:5]
+    assert len(rows) >= min_rows and fails == 0, (
+        f"RESULTS.json check failed: rows={len(rows)}, fails={fails}, failing={fail_scripts}"
+    )
     min_scripts = min_rows - 12 if min_rows >= 1060 else min_rows
     distinct_scripts = {str(r.get("script", "")) for r in rows if r.get("script")}
     assert len(distinct_scripts) >= min_scripts, (
         f"RESULTS.json distinct scripts={len(distinct_scripts)} < {min_scripts}"
     )
+    missing_scripts = [
+        s for s in distinct_scripts
+        if not (root_path / s).exists() and not (root_path / "challenges" / Path(s).name).exists()
+    ]
+    assert not missing_scripts, f"RESULTS.json references missing scripts: {missing_scripts[:3]}"
+    bad_elapsed = [
+        str(r.get("script", ""))
+        for r in rows
+        if str(r.get("output", "")).lstrip().startswith(("[OK]", "[PASS]"))
+        and float(r.get("elapsed_s", 0.0)) <= 0.0
+    ]
+    assert not bad_elapsed, f"RESULTS.json has non-positive elapsed_s for OK rows: {bad_elapsed[:3]}"
     bad_outputs = [
         str(r.get("output", ""))[:60]
         for r in rows

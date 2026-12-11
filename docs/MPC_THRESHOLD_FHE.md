@@ -39,7 +39,7 @@
 
 ```bash
 python3 challenges/c397_mpc_threshold_ecdsa_bitforge_paillier_range_omission.py
-python3 challenges/c652_mpc_frost_musig2_rogue_key_aggregation_attack.py
+python3 challenges/c652_mpc_frost_musig2_rogue_key_aggregation.py
 python3 challenges/c517_fhe_ckks_ind_cpad_approximate_key_recovery.py
 python3 challenges/c653_mpc_ot_chou_orlandi_malleability_check.py
 python3 challenges/c614_mpc_psi_ca_malicious_receiver_size_probe.py

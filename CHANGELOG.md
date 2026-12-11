@@ -512,7 +512,7 @@
 
 ## [7.0.0] - 2026-12-07
 ### Tricentennial Milestone (`C1`–`C306`)
-- Added `C299` (`c299_sidh_torsion_aux_attack.py`): SIDH / isogeny torsion-point auxiliary-information attack (Castryck-Decru model).
+- Added `C299` (`c299_pollard_pm1_factoring.py`): SIDH / isogeny torsion-point auxiliary-information attack (Castryck-Decru model).
 - Added `C300` (`c863_tricentennial_milestone_gate.py`): Tricentennial Milestone integrity gate (`>= 300` challenges, registry, version sync, `RESULTS.json` 0 FAIL).
 - Added `C301` (`c977_bip32_nonhardened_key_escalation.py`): BIP-32 HD wallet non-hardened child key escalation to master key.
 - Added `C302` (`c139_pedersen_trapdoor_equivocation.py`): Pedersen commitment binding break via known discrete-log trapdoor.
@@ -680,7 +680,7 @@
 - `C411` (`c503_ckks_fhe_li_micciancio_key_recovery.py`): CKKS approximate FHE Li-Micciancio key recovery vs. flooding noise.
 - `C412` (`c382_signal_x3dh_missing_opk_replay.py`): Signal X3DH stripped-OPK handshake replay vs. ephemeral replay cache.
 - `C413` (`c590_bulletproofs_unconstrained_bit_decomposition.py`): Bulletproofs unconstrained bit-decomposition infinite-mint vs. `b*(b-1)=0`.
-- `C414` (`c414_frost_threshold_schnorr_drijvers_parallel_attack.py`): FROST/MuSig1 parallel-session nonce linearity vs. binding factor `rho_i`.
+- `C414` (`c414_schnorr_rogue_key_musig_attack.py`): FROST/MuSig1 parallel-session nonce linearity vs. binding factor `rho_i`.
 - `C415` (`c91_poseidon_sponge_capacity_overwrite_collision.py`): Poseidon sponge capacity-lane overwrite collision vs. rate-only absorption.
 - `C416` (`c267_blind_rsa_unblinded_factor_oracle_forgery.py`): Textbook Blind RSA multiplicative forgery vs. RFC 9474 RSABSSA.
 - `C417` (`c195_aes_ocb2_minimal_block_forgery.py`): AES-OCB2 Inoue-Minematsu minimal-block forgery vs. OCB3.
@@ -785,7 +785,7 @@
 - `C484` (`c272_rsa_bleichenbacher_06_cube_root_forge.py`): Bleichenbacher '06 RSA-2048 cube-root signature forgery vs. strict PKCS#1.
 - `C485` (`c700_crime_breach_compression_oracle_secret_recovery.py`): CRIME/BREACH length-only AES-256-GCM secret recovery.
 - `C486` (`c390_dsks_ecdsa_public_key_recovery_claim.py`): DSKS ECDSA signature ownership theft vs. `H(pk || m)` binding.
-- `C487` (`c487_merkle_damgard_herding_nostradamus_attack.py`): Kelsey-Kohno Nostradamus/Herding diamond-tree attack.
+- `C487` (`c487_cayley_tensor_qubit.py`): Kelsey-Kohno Nostradamus/Herding diamond-tree attack.
 - `C488` (`c93_polyglot_collision_dual_execution_branch.py`): Polyglot collision dual-execution branch vs. SHA-256.
 - `C489` (`c641_shamir_blind_homomorphic_secret_mutation.py`): Shamir blind homomorphic secret mutation vs. Feldman VSS.
 - `C490` (`c507_quantum_grover_amplitude_amplification_sqrt_search.py`): Grover's quantum search (`25` queries, `p > 0.999`).

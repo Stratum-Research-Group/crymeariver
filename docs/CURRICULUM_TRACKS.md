@@ -10,10 +10,10 @@
   ```bash
   python3 challenges/c415_ecdsa_nonce_reuse.py
   python3 challenges/c215_aes_gcm_nonce_reuse.py
-  python3 challenges/c36_aes_cbc_padding_oracle.py
+  python3 challenges/c36_cbc_padding_oracle.py
   python3 challenges/c55_mt19937_clone.py
-  python3 challenges/c105_sha256_length_extension.py
-  python3 challenges/c807_hmac_timing_sidechannel.py
+  python3 challenges/c105_hash_length_extension.py
+  python3 challenges/c807_hmac_timing.py
   python3 challenges/c848_chain_classic_aead_mac_collapse.py
   ```
 
@@ -21,8 +21,8 @@
 - **Topics:** NIST FIPS 203/204/205 ACVP, LWE/BKZ/CVP, UOV, NTRU, McEliece GJS, SIDH Castryck–Decru, Shor & Simon, hybrid X25519MLKEM768.
 - **Hands-On Lab:**
   ```bash
-  python3 challenges/c314_pqc_acvp_verify.py
-  python3 challenges/c331_lwe_bkz.py --fast
+  python3 challenges/c314_pqc_acvp.py
+  python3 challenges/c331_lwe_bkz_ladder.py --fast
   python3 challenges/c514_pqc_uov_kipnis_shamir_oil_subspace.py
   python3 challenges/c515_pqc_ntru_overstretched_subfield_norm_leak.py
   python3 challenges/c32_quantum_simon_even_mansour_period_recovery.py
