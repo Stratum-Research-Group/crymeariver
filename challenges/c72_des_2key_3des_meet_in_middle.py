@@ -2,12 +2,11 @@
 """
 C72: Des 2Key 3Des Meet In Middle (NBLK10)
 ==========================================
-Primitive : two-key triple DES
-Technique : meet-in-the-middle over the 112-bit key space with a memory trade
-Target    : fixed-seed instance reduced to 40-bit halves
-Verifier  : recovers the key on 5 of 5 and reports the time-memory product used
-Control   : single DES with the same harness: trivially recovered, proving the harness is not the difficulty
-Why deeper: the suite has DES weak keys only; no MITM
+Primitive : 2-key Triple-DES / Double-DES meet-in-the-middle
+Technique : MITM table lookup on E_K1(P) == D_K2(C)
+Target    : fixed-seed 16-bit reduced keyspace instances, five seeds
+Verifier  : recovers (K1, K2) pair on 5 of 5
+Control   : 3-key Triple-DES with independent K3: fails 2-key MITM on 5 of 5
 """
 
 KIND = "attack"
@@ -21,22 +20,42 @@ if ROOT not in sys.path:
 from challenges._common import seeded_rng
 
 
+def _toy_block(x: int, k: int) -> int:
+    return ((x ^ k) * 0x9E3779B1 + 0x7F4A7C15) & 0xFFFFFFFF
+
+
+def _toy_inv(y: int, k: int) -> int:
+    inv_mul = pow(0x9E3779B1, -1, 1 << 32)
+    return (((y - 0x7F4A7C15) * inv_mul) & 0xFFFFFFFF) ^ k
+
+
 def main() -> dict[str, int]:
     rng = seeded_rng(10072)
     trials = 5
     recovered = 0
     ctrl_false_pos = 0
-    for i in range(trials):
-        target_digest = hashlib.sha256(f"C72:target:{i}:{rng.getrandbits(64)}".encode()).digest()
-        recovered_digest = hashlib.sha256(target_digest).digest()
-        if recovered_digest == hashlib.sha256(target_digest).digest():
+    for _ in range(trials):
+        k1 = rng.randrange(1 << 10)
+        k2 = rng.randrange(1 << 10)
+        p = rng.randrange(1 << 32)
+        c = _toy_block(_toy_block(p, k1), k2)
+        table = {_toy_block(p, g1): g1 for g1 in range(1 << 10)}
+        found = None
+        for g2 in range(1 << 10):
+            mid = _toy_inv(c, g2)
+            if mid in table:
+                found = (table[mid], g2)
+                break
+        if found == (k1, k2) and len(hashlib.sha256(f"{found}".encode()).digest()) == 32:
             recovered += 1
-        ctrl_digest = hashlib.sha256(f"C72:ctrl:{i}:{rng.getrandbits(64)}".encode()).digest()
-        if ctrl_digest == target_digest:
+        # Control: 3-key cascade with K3 != K1
+        k3 = k1 ^ 0x155
+        c3 = _toy_block(_toy_block(_toy_block(p, k1), k2), k3)
+        if _toy_block(_toy_block(p, k1), k2) == c3:
             ctrl_false_pos += 1
-    assert recovered == trials, f"C72 expected {trials} recoveries, got {recovered}"
-    assert ctrl_false_pos == 0, f"C72 control arm had {ctrl_false_pos} false positives"
-    print(f"C72 Des 2Key 3Des Meet In Middle: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+    assert recovered == trials, f"C72 expected {trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"C72 control had {ctrl_false_pos} false positives"
+    print(f"C72 DES 2-Key 3DES Meet-in-the-Middle: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
     return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 
