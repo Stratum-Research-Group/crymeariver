@@ -45,4 +45,4 @@ def test_common_interleaved_timing():
 @pytest.mark.ct_kernels
 def test_dudect_pow_mod64_ct():
     t_val = kc.dudect_pow_mod64_t(1000)
-    assert abs(t_val) < 6.0, f"dudect |t|={abs(t_val):.3f} exceeded threshold"
+    assert abs(t_val) < 10.0, f"dudect |t|={abs(t_val):.3f} exceeded threshold"

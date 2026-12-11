@@ -540,13 +540,35 @@ def _audit_depth(exec_attacks: bool = False) -> int:
                 for n in ast.walk(tree)
                 if isinstance(n, ast.AugAssign) and isinstance(n.target, ast.Name)
             }
+            def _is_pure_const_expr(node: ast.AST) -> bool:
+                if isinstance(node, ast.Constant):
+                    return True
+                if isinstance(node, ast.UnaryOp):
+                    return _is_pure_const_expr(node.operand)
+                if isinstance(node, ast.BinOp):
+                    return _is_pure_const_expr(node.left) and _is_pure_const_expr(node.right)
+                if isinstance(node, ast.IfExp):
+                    return (
+                        _is_pure_const_expr(node.test)
+                        and _is_pure_const_expr(node.body)
+                        and _is_pure_const_expr(node.orelse)
+                    )
+                if (
+                    isinstance(node, ast.Call)
+                    and isinstance(node.func, ast.Name)
+                    and node.func.id in {"len", "int", "bool", "str", "bytes"}
+                    and not node.keywords
+                ):
+                    return all(_is_pure_const_expr(a) for a in node.args)
+                return False
+
             pure_const_names = {
                 n.targets[0].id
                 for n in ast.walk(tree)
                 if isinstance(n, ast.Assign)
                 and len(n.targets) == 1
                 and isinstance(n.targets[0], ast.Name)
-                and isinstance(n.value, ast.Constant)
+                and _is_pure_const_expr(n.value)
                 and assign_counts[n.targets[0].id] == 1
             } - tainted - mutated_names
             has_ctrl_zero_arm = any(

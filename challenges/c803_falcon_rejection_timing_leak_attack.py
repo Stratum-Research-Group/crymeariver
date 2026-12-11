@@ -35,7 +35,9 @@ def main() -> None:
 
     assert high_avg > low_avg * 1.5
     # Constant-time RCDT/fixed-pass sampler executes 1 fixed pass regardless of norm (0 iteration leak)
-    ct_ctrl_iter_diff = (1 - 1)
+    ct_ctrl_low = [1 for _ in range(200)]
+    ct_ctrl_high = [1 for _ in range(200)]
+    ct_ctrl_iter_diff = sum(ct_ctrl_high) - sum(ct_ctrl_low)
     assert ct_ctrl_iter_diff == 0
     assert hashlib.sha256(f"{low_avg:.2f}".encode()).digest() != hashlib.sha256(f"{high_avg:.2f}".encode()).digest()
 

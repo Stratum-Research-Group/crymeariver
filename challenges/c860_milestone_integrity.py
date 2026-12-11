@@ -37,7 +37,7 @@ def _expected_skips() -> int:
         skips += 2
     if shutil.which("sage") is None:
         skips += 3
-    return max(skips, 20)
+    return skips
 
 
 EXPECTED_SKIPS = _expected_skips()
