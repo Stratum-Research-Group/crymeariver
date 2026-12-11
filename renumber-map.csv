@@ -1364,3 +1364,8 @@ NHW01,C1144,HW,hard,challenges/c1144_aes128_dfa_round8_single_fault.py,challenge
 NHW02,C1145,HW,hard,challenges/c1145_rsa_crt_voltage_glitch_recovery.py,challenges/c1145_rsa_crt_voltage_glitch_recovery.py
 NHW03,C1146,HW,advanced,challenges/c1146_masked_aes_second_order_cpa.py,challenges/c1146_masked_aes_second_order_cpa.py
 NHW04,C1147,HW,medium,challenges/c1147_emfi_aes_rcon_round9_recovery.py,challenges/c1147_emfi_aes_rcon_round9_recovery.py
+NLAT31,C755,LAT,hard,challenges/c755_lwe_dual_distinguisher_bkz.py,challenges/c755_lwe_dual_distinguisher_bkz.py
+NLAT32,C756,LAT,hard,challenges/c756_ntru_hybrid_mitm_lattice.py,challenges/c756_ntru_hybrid_mitm_lattice.py
+NLAT33,C757,LAT,advanced,challenges/c757_falcon_ntru_gram_schmidt_leak.py,challenges/c757_falcon_ntru_gram_schmidt_leak.py
+NLAT34,C758,LAT,medium,challenges/c758_ring_lwe_error_distribution_skew.py,challenges/c758_ring_lwe_error_distribution_skew.py
+NLAT35,C759,LAT,advanced,challenges/c759_mlwe_module_rank_reduction.py,challenges/c759_mlwe_module_rank_reduction.py

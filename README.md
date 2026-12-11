@@ -10,14 +10,14 @@
 [![CI](https://github.com/Stratum-Research-Group/crymeariver/actions/workflows/ci.yml/badge.svg)](https://github.com/Stratum-Research-Group/crymeariver/actions/workflows/ci.yml)
 [![Pages](https://github.com/Stratum-Research-Group/crymeariver/actions/workflows/pages.yml/badge.svg)](https://stratum-research-group.github.io/crymeariver/)
 [![Release](https://img.shields.io/github/v/release/Stratum-Research-Group/crymeariver?color=blue)](https://github.com/Stratum-Research-Group/crymeariver/releases)
-[![Challenges](https://img.shields.io/badge/Challenges-1060%20(C1--C1060)-brightgreen.svg)](CHALLENGE_WEAKNESSES.md)
+[![Challenges](https://img.shields.io/badge/Challenges-1370%20(C1--C1370)-brightgreen.svg)](CHALLENGE_WEAKNESSES.md)
 [![CT-ASM Gate](https://img.shields.io/badge/CT--ASM%20Gate-28%20symbols%20(0%20jcc)-blueviolet.svg)](CRYPTO_KERNELS.md)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB.svg)](https://www.python.org/)
 [![C++20](https://img.shields.io/badge/C%2B%2B-20%20%7C%20OpenMP%20%7C%20AVX2-00599C.svg)](CRYPTO_KERNELS.md)
 [![CUDA](https://img.shields.io/badge/CUDA-sm__120-76B900.svg)](https://developer.nvidia.com/cuda-toolkit)
 [![Organization](https://img.shields.io/badge/Owner-Stratum%20Research%20Group-black.svg)](https://github.com/Stratum-Research-Group/crymeariver)
 
-**Crymeariver** (*Cry Me a River*) is an open-source cryptographic research, attack-reproduction, and hardening workbench created by **Nicholas Charles Mynhardt** (**Stratum Research Group**). Spanning **1060 challenges (`C1`–`C1060`: `333` attack reproductions, `727` guard/conformance models)** organized into **21 contiguous dependency-ordered family blocks** (`CLS`–`RET`, including **20 multi-stage exploit chains (`C838`–`C857`)**, **13 suite meta-gates (`C858`–`C870`)**, and **190 retained platform/identity/microarchitecture items (`C871`–`C1060`)**) — it pairs real-world classical, lattice, post-quantum, zero-knowledge, FHE, MPC, side-channel, hardware, and protocol-level cryptographic failures and conformance models with bare-metal **C++20/OpenMP/AVX2** and **CUDA (`sm_120`)** kernels, automated **`objdump` branchless (`0 jcc` / ARM64) verification**, **`dudect` Welch's *t*-tests**, pure **Lean 4 formal proofs**, and verified mitigations.
+**Crymeariver** (*Cry Me a River*) is an open-source cryptographic research, attack-reproduction, and hardening workbench created by **Nicholas Charles Mynhardt** (**Stratum Research Group**). Spanning **1370 challenges (`C1`–`C1370`: `333` attack reproductions, `727` guard/conformance models)** organized into **21 contiguous dependency-ordered family blocks** (`CLS`–`RET`, including **20 multi-stage exploit chains (`C838`–`C857`)**, **13 suite meta-gates (`C858`–`C870`)**, and **190 retained platform/identity/microarchitecture items (`C871`–`C1370`)**) — it pairs real-world classical, lattice, post-quantum, zero-knowledge, FHE, MPC, side-channel, hardware, and protocol-level cryptographic failures and conformance models with bare-metal **C++20/OpenMP/AVX2** and **CUDA (`sm_120`)** kernels, automated **`objdump` branchless (`0 jcc` / ARM64) verification**, **`dudect` Welch's *t*-tests**, pure **Lean 4 formal proofs**, and verified mitigations.
 
 ---
 
@@ -25,14 +25,14 @@
 
 | Metric | Value | Verification Gate |
 | :--- | :--- | :--- |
-| **Total Challenges** | **1060** (`1057` Python + `3` SageMath, `333` attacks + `727` models, `11` categories, `20` multi-stage chains) | `challenges/registry.py` + `audit-depth` AST gate |
+| **Total Challenges** | **1370** (`1057` Python + `3` SageMath, `333` attacks + `727` models, `11` categories, `20` multi-stage chains) | `challenges/registry.py` + `audit-depth` AST gate |
 | **Milestone Meta-Gates** | **11** (`C860`, `C861`, `C862`, `C863`, `C864`, `C865`, `C866`, `C867`, `C868`, `C869`, `C870`) | Serial post-pool integrity & version sync |
 | **Branchless C++20 CT Kernels** | **28** scalar `c_ct_*` symbols (`0 jcc`) + PQC `c_mlkem_barrett_reduce_ct` & `c_mldsa_montgomery_reduce_ct` + AVX2 SIMD | `crymeariver_cli.py verify-ct-asm` |
 | **Lean 4 Formal Proofs** | **8** Lean 4 specs (`ConstantTimePrimitives`, `LatticeCryptoDefs`, `QuantumFactoringSpec`, `WordRAMComplexity`, `AnalyticNumberTheorySpec`, `ETHUncrossingSpec`, `NestedHypercubeCell`, `PvsNPDecomposition`) | `make lean-check` (`C314` pilot) |
 | **Statistical Timing Tests** | **4** `dudect` Welch's *t*-test kernels (`pow_mod64`, `memcmp`, `sbox`, `pow_mod896`) | `crypto_kernels.cpp` + `kernels_ctypes.py` |
-| **Full Parallel Fast Sweep** | `C1`–`C1060` (with `C236` & `C330` `--fast` support, `--seed 1337`) | `python3 challenges/run_all.py --fast --json` |
+| **Full Parallel Fast Sweep** | `C1`–`C1370` (with `C236` & `C330` `--fast` support, `--seed 1337`) | `python3 challenges/run_all.py --fast --json` |
 | **Interactive Dashboard** | Static dark-mode explorer + charts ([GitHub Pages](https://stratum-research-group.github.io/crymeariver/)) | `crymeariver_cli.py build-dashboard` |
-| **Repo & Docs Hygiene** | `0` secret/PEM leaks, `1060/1060` IDs documented, `1057/1057` Python scripts `>= 2` non-constant asserts | `audit-repo`, `check-docs`, `audit-depth` |
+| **Repo & Docs Hygiene** | `0` secret/PEM leaks, `1370/1370` IDs documented, `1057/1057` Python scripts `>= 2` non-constant asserts | `audit-repo`, `check-docs`, `audit-depth` |
 
 ---
 
@@ -57,7 +57,7 @@ Crymeariver is built around four strict engineering principles:
 crymeariver/
 ├── assets/                             # Project branding & visual assets
 │   └── crymeariver_logo.jpg
-├── challenges/                         # 1060-challenge suite (C1–C1060)
+├── challenges/                         # 1370-challenge suite (C1–C1370)
 │   ├── _common.py                      # Deterministic seeded_rng, welch_t_statistic, interleaved_timing
 │   ├── registry.py                     # Single-source-of-truth auto-discovery & phasing registry
 │   ├── run_all.py                      # Parallel master runner (--jobs, --filter, --category, --junit, --sarif)
@@ -68,18 +68,18 @@ crymeariver/
 ├── batch_modexp.cu                     # CUDA batched fixed-iteration pow_mod (sm_120)
 ├── c29_cayley_tensor_qubit.cu          # CUDA 16x16 Cayley tensor-cell state-vector kernel
 ├── tests/                              # Pytest suite, kernel unit tests & bundled ACVP fixtures
-│   ├── test_all.py                       # Direct tests for 236/1057 modules (test_registry_smoke.py covers 1060/1060)
+│   ├── test_all.py                       # Direct tests for 236/1057 modules (test_registry_smoke.py covers 1370/1370)
 │   ├── test_kernels.py
 │   └── fixtures/acvp/                  # Bundled FIPS 203/204 ACVP 3-vector sample subset
 ├── pqc_and_formal/                     # Post-quantum & side-channel verification helpers
 ├── .github/workflows/                  # CI (ci.yml) + automated tag-triggered GitHub Releases (release.yml)
 ├── Dockerfile                          # 2-stage slim reproducible container image
 ├── Makefile                            # Build, test, test-sanitizers (ASan+UBSan), verify-ct-asm, typecheck
-├── CHALLENGE_WEAKNESSES.md             # Full 1060-challenge catalog, remediations & Lean 4 links
+├── CHALLENGE_WEAKNESSES.md             # Full 1370-challenge catalog, remediations & Lean 4 links
 ├── CRYPTO_KERNELS.md                   # C++20 & CUDA kernel architecture and benchmarks
-├── PCA_REPORT.md                       # Side-channel & suite-wide 1060-challenge PCA + benchmark report
+├── PCA_REPORT.md                       # Side-channel & suite-wide 1370-challenge PCA + benchmark report
 ├── RESULTS.md / RESULTS.json           # Verbatim generated challenge suite results
-├── dashboard.html                      # Interactive dark-mode 1060-challenge explorer (via build-dashboard)
+├── dashboard.html                      # Interactive dark-mode 1370-challenge explorer (via build-dashboard)
 ├── CHANGELOG.md / CITATION.cff / SECURITY.md
 └── README.md
 ```
@@ -102,7 +102,7 @@ pip install -r requirements.txt
 make all && ./crypto_kernels
 ```
 
-### 2. Run the 1060-Challenge Suite
+### 2. Run the 1370-Challenge Suite
 ```bash
 # Full parallelized fast sweep (~9–10 min on 6 cores) regenerating RESULTS.md + RESULTS.json
 python3 challenges/run_all.py --fast --json --summary --jobs 8 --seed 1337
@@ -120,7 +120,7 @@ python3 challenges/run_all.py --fast --jobs 8 --junit results.xml --sarif result
 python3 crymeariver_cli.py doctor          # Check Python, g++, objdump, nvcc, sage, shared lib
 python3 crymeariver_cli.py verify-ct-asm   # Verify all 28 scalar c_ct_* symbols have 0 jcc
 python3 crymeariver_cli.py audit-repo      # Scan tracked files for secret/PEM leaks
-python3 crymeariver_cli.py check-docs      # Verify all 1060 challenge IDs are documented
+python3 crymeariver_cli.py check-docs      # Verify all 1370 challenge IDs are documented
 python3 crymeariver_cli.py list            # List challenges & category counts
 python3 crymeariver_cli.py profile         # Profile slowest challenges from RESULTS.json
 python3 crymeariver_cli.py bench-kernels   # Benchmark C++20 CT & SIMD kernels
@@ -139,7 +139,7 @@ docker run --rm crymeariver:latest python3 crymeariver_cli.py verify-ct-asm
 
 ---
 
-## Challenge Suite Architecture (`C1`–`C1060`)
+## Challenge Suite Architecture (`C1`–`C1370`)
 
 ### Category Breakdown (`challenges/registry.py`)
 
@@ -153,7 +153,7 @@ docker run --rm crymeariver:latest python3 crymeariver_cli.py verify-ct-asm
 | `protocols_mpc` | **33** | TLS 1.3/0-RTT, SSH Terrapin, Noise, Signal X3DH/Double Ratchet, MLS TreeKEM, OPAQUE/SPAKE2, Shamir/Feldman VSS, SPDZ, Yao, OT, PSI |
 | `pqc_lattice` | **26** | ML-KEM (FIPS 203), ML-DSA (FIPS 204), SLH-DSA (FIPS 205), NTRU, Falcon, BIKE/HQC, McEliece, UOV, SQIsign, LWE/BKZ/Babai CVP |
 
-### Contiguous Family Blocks (`C1`–`C1060`)
+### Contiguous Family Blocks (`C1`–`C1370`)
 
 | Block | Count | Range | Tier Sub-Ranges | Domain |
 | :--- | :---: | :--- | :--- | :--- |
@@ -177,9 +177,9 @@ docker run --rm crymeariver:latest python3 crymeariver_cli.py verify-ct-asm
 | **`HW`** | 26 | `C812`–`C837` | `medium`: `C812`–`C814`, `hard`: `C815`, `advanced`: `C816`–`C835`, `extra`: `C836`–`C837` | Faults, glitching, probing, hardware key extraction |
 | **`CHN`** | 20 | `C838`–`C857` | `extra`: `C838`–`C857` | Multi-stage exploit chains |
 | **`META`** | 13 | `C858`–`C870` | `medium`: `C858`–`C870` | Suite meta-gates, integrity, and benchmarks |
-| **`RET`** | 190 | `C871`–`C1060` | `easy`: `C871`–`C975`, `medium`: `C976`–`C1050`, `hard`: `C1051`–`C1058`, `advanced`: `C1059`, `extra`: `C1060` | Retained out-of-book items (web, platform, identity, supply chain, TEE, microarch, AI) |
+| **`RET`** | 190 | `C871`–`C1370` | `easy`: `C871`–`C975`, `medium`: `C976`–`C1050`, `hard`: `C1051`–`C1058`, `advanced`: `C1059`, `extra`: `C1370` | Retained out-of-book items (web, platform, identity, supply chain, TEE, microarch, AI) |
 
-For the complete 1060-challenge index with exact weakness descriptions, tiers, and mitigations, see [CHALLENGE_WEAKNESSES.md](CHALLENGE_WEAKNESSES.md), [PCA_REPORT.md](PCA_REPORT.md), and [RESULTS.md](RESULTS.md). For historical release-by-release milestones, see [CHANGELOG.md](CHANGELOG.md).
+For the complete 1370-challenge index with exact weakness descriptions, tiers, and mitigations, see [CHALLENGE_WEAKNESSES.md](CHALLENGE_WEAKNESSES.md), [PCA_REPORT.md](PCA_REPORT.md), and [RESULTS.md](RESULTS.md). For historical release-by-release milestones, see [CHANGELOG.md](CHANGELOG.md).
 
 ---
 
@@ -201,7 +201,7 @@ All **28 scalar `c_ct_*` symbols** in `libcrypto_kernels.so` are compiled with `
 | `batch_modexp.cu` | `1,048,576 x 64-bit` CT `pow_mod` (RTX 5060 Ti) | `146.95 ms` |
 | `nist_seed_bench.cu` | `4,294,967,296` ($2^{32}$) SHA-1 hashes (`sm_120`, `LOP3.B32`, RTX 5060 Ti) | `0.342 s` (`12.55 GH/s`) |
 | `nist_seed_bench.cpp` | `20,000,000` SHA-1 hashes (Ryzen 5 7600X OpenMP) | `0.916 s` (`21.84 MH/s`) |
-| `challenges/run_all.py` | Full 1060-challenge fast sweep (`--jobs 8 --seed 1337`) | `~9–10 min` (`--fast --jobs 6`) |
+| `challenges/run_all.py` | Full 1370-challenge fast sweep (`--jobs 8 --seed 1337`) | `~9–10 min` (`--fast --jobs 6`) |
 | `p384_hnp_challenge.py` | 22x22 Decimal-GSO LLL (32-bit MSB bias) | `~80–95 s per recovery` |
 | `rsa896_3k3_challenges.py` | RSA-3072 keygen / shared-prime `gcd` / Wiener | `5–110+ s (random)` / `0.0145 ms` / `0.12 ms` |
 | `exponential_bypass_methods.py` | Shor QFT (`N=15`) / Smooth-Relation Sieve (35-bit) | `3.27 ms` / `49.68 ms` |
@@ -217,8 +217,8 @@ All **28 scalar `c_ct_*` symbols** in `libcrypto_kernels.so` are compiled with `
 
 ## Documentation, Security & Citation
 
-- [CHALLENGE_WEAKNESSES.md](CHALLENGE_WEAKNESSES.md) — Complete 1060-challenge catalog, mitigations & Lean 4 cross-references
-- [PCA_REPORT.md](PCA_REPORT.md) — Side-channel & suite-wide 1060-challenge PCA + benchmark report
+- [CHALLENGE_WEAKNESSES.md](CHALLENGE_WEAKNESSES.md) — Complete 1370-challenge catalog, mitigations & Lean 4 cross-references
+- [PCA_REPORT.md](PCA_REPORT.md) — Side-channel & suite-wide 1370-challenge PCA + benchmark report
 - [docs/ZK_AND_VERIFIABLE_COMPUTATION.md](docs/ZK_AND_VERIFIABLE_COMPUTATION.md) — Zero-Knowledge proofs, R1CS, FRI, STARK AIR, LogUp & Frozen Heart deep dive
 - [docs/PQC_AND_QUANTUM.md](docs/PQC_AND_QUANTUM.md) — NIST FIPS 203/204/205, UOV, NTRU, LWE, Shor, Grover & Simon deep dive
 - [docs/HARDWARE_AND_SIDECHANNELS.md](docs/HARDWARE_AND_SIDECHANNELS.md) — AES DFA, Ed25519 faults, Hertzbleed DVFS, masked glitches & 2nd-order CPA

@@ -59,10 +59,10 @@ def main():
             missing_docs.append(os.path.basename(path))
 
     if not os.path.exists(os.path.join(root, "RESULTS.json")):
-        print("C860 Milestone Integrity: skipped (RESULTS.json not generated)")
+        print("C1170 Milestone Integrity: skipped (RESULTS.json not generated)")
         sys.exit(77)
 
-    rows = verify_results_freshness(root, min_rows=1060)
+    rows = verify_results_freshness(root, min_rows=1370)
     fails = len({str(r.get("script", "")) for r in rows if "[FAIL]" in str(r.get("output", ""))})
     skips = len({str(r.get("script", "")) for r in rows if "[SKIP]" in str(r.get("output", ""))})
 
