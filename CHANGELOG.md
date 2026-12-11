@@ -829,6 +829,9 @@
 - **Pure Lean 4 Core Proofs:** Added `pqc_and_formal/ConstantTimePrimitives.lean` (`0 sorry`/`admit`/`axiom`).
 - **CI & QA Fixes:** Resolved all 30 ruff errors, expanded `tests/test_kernels.py` + `tests/test_cli.py`, fixed `C217` ChaCha20 negative-control bound, and added `binutils` (`objdump`) to `Dockerfile` runtime stage.
 
+## [13.0.0] - 2026-12-11
+- Expanded suite from 1,060 to 1,370 challenges (`C1`–`C1370`), adding 310 items across 18 domain blocks.
+
 ## [12.0.0] - 2026-12-08
 
 ### Added (Septingentennial 700-Challenge Milestone — C651–C700)

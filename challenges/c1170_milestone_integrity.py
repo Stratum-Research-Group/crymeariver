@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
-C860: Suite-Wide Milestone Integrity Gate (C1-C1060)
+C1170: Suite-Wide Milestone Integrity Gate (C1-C1370)
 ====================================================
-Verifies the structural integrity of the Crymeariver C1-C1060 suite:
+Verifies the structural integrity of the Crymeariver C1-C1370 suite:
 1. All challenge scripts `challenges/c*.py` and `challenges/c*.sage` exist and
    cover the full suite count (>= 1060 challenge files).
 2. Every Python challenge script has a non-empty module docstring.
@@ -104,7 +104,7 @@ def main():
         f"version_sync={version_ok} ({cff_ver}), "
         f"results_rows={len(rows)}, fails={fails}, skips={skips} PASS"
     )
-    assert total_files >= 1060, f"expected >=1060 challenge files, got {total_files}"
+    assert total_files >= 1370, f"expected >=1370 challenge files, got {total_files}"
     assert len(missing_docs) == 0, f"missing docstrings: {missing_docs}"
     assert len(missing_runner) == 0, f"missing runner scripts: {missing_runner}"
     assert version_ok, f"version drift: cff={cff_ver}, pyproject={pyproj_ver}, changelog={latest_cl_ver}"

@@ -41,7 +41,7 @@
 Crymeariver is built around four strict engineering principles:
 
 1. **Reproducible Weaknesses Paired with Controls:**  
-   Of the `333` `KIND = "attack"` files (`330` Python + `3` SageMath; registry `strength`: `3` vector-backed, `191` external-crypto-library-backed, `139` stdlib/self-built), `audit-depth --exec` AST-verifies all `330/330` Python attack scripts for transitive crypto/vector provenance, `>= 5` loop iterations, and two arms (`330/330` pair a non-constant control-named `0`/`False`/`not` assertion alongside a positive attack assertion; `76` are seeded via `CRYMEARIVER_SEED` / `seeded_rng`), and executes every script in CI. The remaining `727` `KIND = "model"` scripts cover RFC/ACVP/Wycheproof conformance, C++20 CT-kernel equivalence, milestone gates, and guard/invariant predicates.
+   Of the `333` `KIND = "attack"` files (`330` Python + `3` SageMath; registry `strength`: `3` vector-backed, `191` external-crypto-library-backed, `139` stdlib/self-built), `audit-depth --exec` AST-verifies all `640/640` Python attack scripts for transitive crypto/vector provenance, `>= 5` loop iterations, and two arms (`640/640` pair a non-constant control-named `0`/`False`/`not` assertion alongside a positive attack assertion; `76` are seeded via `CRYMEARIVER_SEED` / `seeded_rng`), and executes every script in CI. The remaining `727` `KIND = "model"` scripts cover RFC/ACVP/Wycheproof conformance, C++20 CT-kernel equivalence, milestone gates, and guard/invariant predicates.
 2. **Strict Target Boundaries:**  
    All demonstrations target **published historical factorizations** (RSA-896, RSA-250) or **locally generated, deterministic seeded keys, oracles, and fault models**. None of the scripts attack external systems or break properly generated, full-entropy RSA-3072, P-384, or FIPS 203/204/205 keys.
 3. **Bare-Metal C++20 & GPU Acceleration:**  
@@ -68,7 +68,7 @@ crymeariver/
 ├── batch_modexp.cu                     # CUDA batched fixed-iteration pow_mod (sm_120)
 ├── c29_cayley_tensor_qubit.cu          # CUDA 16x16 Cayley tensor-cell state-vector kernel
 ├── tests/                              # Pytest suite, kernel unit tests & bundled ACVP fixtures
-│   ├── test_all.py                       # Direct tests for 236/1057 modules (test_registry_smoke.py covers 1370/1370)
+│   ├── test_all.py                       # Direct tests for 236/1367 modules (test_registry_smoke.py covers 1370/1370)
 │   ├── test_kernels.py
 │   └── fixtures/acvp/                  # Bundled FIPS 203/204 ACVP 3-vector sample subset
 ├── pqc_and_formal/                     # Post-quantum & side-channel verification helpers
