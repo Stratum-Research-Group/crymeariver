@@ -68,7 +68,7 @@ crymeariver/
 ├── batch_modexp.cu                     # CUDA batched fixed-iteration pow_mod (sm_120)
 ├── c29_cayley_tensor_qubit.cu          # CUDA 16x16 Cayley tensor-cell state-vector kernel
 ├── tests/                              # Pytest suite, kernel unit tests & bundled ACVP fixtures
-│   ├── test_all.py
+│   ├── test_all.py                       # Direct tests for 236/1057 modules (test_registry_smoke.py covers 1060/1060)
 │   ├── test_kernels.py
 │   └── fixtures/acvp/                  # Bundled FIPS 203/204 ACVP 3-vector sample subset
 ├── pqc_and_formal/                     # Post-quantum & side-channel verification helpers

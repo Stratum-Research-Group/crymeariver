@@ -61,8 +61,8 @@ def main():
         sys.exit(77)
 
     rows = verify_results_freshness(root, min_rows=1060)
-    fails = sum(1 for r in rows if "[FAIL]" in str(r.get("output", "")))
-    skips = sum(1 for r in rows if "[SKIP]" in str(r.get("output", "")))
+    fails = len({str(r.get("script", "")) for r in rows if "[FAIL]" in str(r.get("output", ""))})
+    skips = len({str(r.get("script", "")) for r in rows if "[SKIP]" in str(r.get("output", ""))})
 
     # Also verify every script listed in challenges/run_all.py exists on disk
     run_all_path = os.path.join(root, "challenges", "run_all.py")

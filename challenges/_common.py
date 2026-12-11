@@ -127,10 +127,10 @@ def verify_results_freshness(root: str | os.PathLike[str], min_rows: int = 1060)
     data = json.loads(res_path.read_text(encoding="utf-8"))
     rows: list[dict] = data.get("results", data) if isinstance(data, dict) else data
     fail_rows = [r for r in rows if "[FAIL]" in str(r.get("output", ""))]
-    fails = len(fail_rows)
-    fail_scripts = sorted({str(r.get("script", "")) for r in fail_rows})[:5]
+    fail_scripts = sorted({str(r.get("script", "")) for r in fail_rows if r.get("script")})
+    fails = len(fail_scripts) or len(fail_rows)
     assert len(rows) >= min_rows and fails == 0, (
-        f"RESULTS.json check failed: rows={len(rows)}, fails={fails}, failing={fail_scripts}"
+        f"RESULTS.json check failed: rows={len(rows)}, fails={fails}, failing={fail_scripts[:5]}"
     )
     min_scripts = min_rows - 12 if min_rows >= 1060 else min_rows
     distinct_scripts = {str(r.get("script", "")) for r in rows if r.get("script")}
