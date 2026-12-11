@@ -48,7 +48,7 @@ def main() -> dict[str, int | bool]:
 
     assert valid_ok == 5
     assert forged_norm_ctrl == 0
-    print(f"C993 ML-DSA-44 z-Norm Check: valid={valid_ok}/5, forged_norm_ctrl={forged_norm_ctrl}/5")
+    print(f"C523 ML-DSA-44 z-Norm Check: valid={valid_ok}/5, forged_norm_ctrl={forged_norm_ctrl}/5")
     return {"valid_ok": valid_ok, "forged_norm_ctrl": forged_norm_ctrl}
 
 

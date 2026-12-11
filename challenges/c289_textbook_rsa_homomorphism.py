@@ -53,7 +53,7 @@ def main():
     assert ok_forged == trials
     assert pss_ctrl == 0
     ms = (time.perf_counter() - t0) * 1000
-    print(f"C55 Textbook RSA Homomorphism: {ok_forged}/{trials} forged, rsa_pss_ctrl={pss_ctrl}/1 PASS ({ms:.1f} ms)")
+    print(f"C289 Textbook RSA Homomorphism: {ok_forged}/{trials} forged, rsa_pss_ctrl={pss_ctrl}/1 PASS ({ms:.1f} ms)")
 
 
 if __name__ == "__main__":

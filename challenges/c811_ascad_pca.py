@@ -95,7 +95,7 @@ def main(path: Path | None = None):
         p_tr[:, 10] += np.unpackbits(y_prof[:, None], axis=1).sum(axis=1)
 
     rk1 = cpa_key_rank(a_tr[:2000], a_pts[:2000], true_key)
-    print(f"C11 ASCAD 1st-Order CPA (2000 traces, byte=2): key_rank={rk1}/256")
+    print(f"C811 ASCAD 1st-Order CPA (2000 traces, byte=2): key_rank={rk1}/256")
 
     # Fit mean and SVD on the same 10,000 Profiling_traces
     mean_p = p_tr.mean(axis=0, keepdims=True)
@@ -110,7 +110,7 @@ def main(path: Path | None = None):
 
     y_shuf = rng.permutation(y_prof)
     med_ctrl = eval_template_subsets(Za, a_pts, true_key, Zp, y_shuf, subsets)
-    print(f"C11 ASCAD PCA-Template (50x2000 subsets): median_rank={med_real:.1f}/256, shuffled_ctrl={med_ctrl:.1f}/256")
+    print(f"C811 ASCAD PCA-Template (50x2000 subsets): median_rank={med_real:.1f}/256, shuffled_ctrl={med_ctrl:.1f}/256")
     assert 0 <= rk1 < 256
     assert 0 <= med_real < 256
     shuffled_ctrl_false_recovery = int(med_ctrl <= 32.0)

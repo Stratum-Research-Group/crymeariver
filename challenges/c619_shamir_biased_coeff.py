@@ -40,7 +40,7 @@ def main():
     assert ok_leak == trials
     assert csprng_ctrl == 0
     ms = (time.perf_counter() - t0) * 1000
-    print(f"C56 Shamir Biased-Coeff Leak (t-1=1): {ok_leak}/{trials} narrowed, full_field_ctrl={csprng_ctrl}/{trials} PASS ({ms:.1f} ms)")
+    print(f"C619 Shamir Biased-Coeff Leak (t-1=1): {ok_leak}/{trials} narrowed, full_field_ctrl={csprng_ctrl}/{trials} PASS ({ms:.1f} ms)")
 
 
 if __name__ == "__main__":

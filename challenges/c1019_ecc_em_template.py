@@ -118,7 +118,7 @@ def main() -> None:
     assert mean_u > 0.70
     assert 0.02 <= mean_b <= 0.12
     print(
-        f"C741 ECC EM Template (16-class ML, 5 seeds x {TRIALS_PER_SEED}): "
+        f"C1019 ECC EM Template (16-class ML, 5 seeds x {TRIALS_PER_SEED}): "
         f"unblinded={mean_u:.1%}, blinded_chance={mean_b:.1%} (expected ~6.2%) PASS"
     )
 

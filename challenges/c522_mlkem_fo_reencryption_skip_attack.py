@@ -47,7 +47,7 @@ def main() -> dict[str, int | bool]:
 
     assert valid_ok == 5
     assert tampered_fo_ctrl == 0
-    print(f"C992 ML-KEM-512 FO Implicit Rejection: valid={valid_ok}/5, tampered_fo_ctrl={tampered_fo_ctrl}/5")
+    print(f"C522 ML-KEM-512 FO Implicit Rejection: valid={valid_ok}/5, tampered_fo_ctrl={tampered_fo_ctrl}/5")
     return {"valid_ok": valid_ok, "tampered_fo_ctrl": tampered_fo_ctrl}
 
 

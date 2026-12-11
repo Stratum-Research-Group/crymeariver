@@ -53,7 +53,7 @@ def main():
     assert ok_mall == trials
     assert auth_ctrl == 0
     ms = (time.perf_counter() - t0) * 1000
-    print(f"C85 Paillier Additive Malleability: {ok_mall}/{trials} forged E(m1+m2), hmac_ctrl={auth_ctrl}/{trials} PASS ({ms:.1f} ms)")
+    print(f"C621 Paillier Additive Malleability: {ok_mall}/{trials} forged E(m1+m2), hmac_ctrl={auth_ctrl}/{trials} PASS ({ms:.1f} ms)")
 
 
 if __name__ == "__main__":

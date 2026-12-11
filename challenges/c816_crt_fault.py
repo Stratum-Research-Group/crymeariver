@@ -44,7 +44,7 @@ def main():
     ms = (time.perf_counter() - t0) * 1000
     assert recovered == trials
     assert guarded_recovered == 0
-    print(f"C9 Bellcore CRT Fault (2048-bit): recovered={recovered}/{trials}, guarded_ctrl={guarded_recovered}/{trials} ({ms:.1f} ms)")
+    print(f"C816 Bellcore CRT Fault (2048-bit): recovered={recovered}/{trials}, guarded_ctrl={guarded_recovered}/{trials} ({ms:.1f} ms)")
 
 
 if __name__ == "__main__":

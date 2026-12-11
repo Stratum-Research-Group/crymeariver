@@ -58,7 +58,7 @@ def main():
     assert ok == trials
     assert random_ctrl == 0
     ms = (time.perf_counter() - t0) * 1000
-    print(f"C73 Pollard p-1 Smooth-Prime (512-bit): {ok}/{trials} factored, random_prime_ctrl={random_ctrl}/{trials} ({ms:.1f} ms)")
+    print(f"C292 Pollard p-1 Smooth-Prime (512-bit): {ok}/{trials} factored, random_prime_ctrl={random_ctrl}/{trials} ({ms:.1f} ms)")
 
 
 if __name__ == "__main__":

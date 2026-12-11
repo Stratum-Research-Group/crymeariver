@@ -60,7 +60,7 @@ def main():
     assert leaky_t > 4.5, f"Leaky early-exit Welch t-stat not detected: |t|={leaky_t:.2f}"
     ms = (time.perf_counter() - t0) * 1000
     print(
-        f"C61 Constant-Time C++20 memcmp (seed=deterministic): exact=PASS, "
+        f"C808 Constant-Time C++20 memcmp (seed=deterministic): exact=PASS, "
         f"ct_|t|={ct_ctrl_t:.2f} (ratio={ratio:.2f}x), leaky_ctrl_|t|={leaky_t:.2f} (ratio={leaky_ratio:.2f}x) PASS ({ms:.1f} ms)"
     )
     return {"ct_ratio": ratio, "leaky_ctrl_ratio": leaky_ratio, "ct_t": ct_ctrl_t, "leaky_t": leaky_t}

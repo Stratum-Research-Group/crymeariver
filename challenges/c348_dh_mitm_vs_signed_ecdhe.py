@@ -47,7 +47,7 @@ def main():
     assert mitm_ctrl == 0
 
     ms = (time.perf_counter() - t0) * 1000
-    print(f"C51 DH MitM vs Signed ECDHE: unauth_mitm=1/1 PASS, signed_ecdhe_ctrl={mitm_ctrl}/1 ({ms:.1f} ms)")
+    print(f"C348 DH MitM vs Signed ECDHE: unauth_mitm=1/1 PASS, signed_ecdhe_ctrl={mitm_ctrl}/1 ({ms:.1f} ms)")
 
 
 if __name__ == "__main__":

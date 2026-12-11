@@ -90,7 +90,7 @@ def main():
         if rec_m == padded_m[:16]:
             mac_ctrl += 1
     assert mac_ctrl == 0
-    print(f"C18 AES-CBC Padding Oracle: {ok}/{trials} recovered, etm_ctrl={mac_ctrl}/{trials} ({ms:.1f} ms)")
+    print(f"C36 AES-CBC Padding Oracle: {ok}/{trials} recovered, etm_ctrl={mac_ctrl}/{trials} ({ms:.1f} ms)")
 
 
 if __name__ == "__main__":

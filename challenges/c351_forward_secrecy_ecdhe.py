@@ -35,7 +35,7 @@ def main():
     assert static_exposed == trials
     assert ecdhe_exposed == 0
     ms = (time.perf_counter() - t0) * 1000
-    print(f"C91 Static DH vs Ephemeral ECDHE Forward Secrecy: static_exposed={static_exposed}/{trials}, ecdhe_ctrl={ecdhe_exposed}/{trials} PASS ({ms:.1f} ms)")
+    print(f"C351 Static DH vs Ephemeral ECDHE Forward Secrecy: static_exposed={static_exposed}/{trials}, ecdhe_ctrl={ecdhe_exposed}/{trials} PASS ({ms:.1f} ms)")
 
 
 if __name__ == "__main__":

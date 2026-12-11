@@ -93,7 +93,7 @@ def main():
         except ValueError:
             pass
     assert ctrl_ok == 0
-    print(f"C15 Pohlig-Hellman ({p.bit_length()}-bit smooth p): {ok}/{trials} recovered, safeprime_ctrl={ctrl_ok}/{trials} ({ms:.1f} ms)")
+    print(f"C416 Pohlig-Hellman ({p.bit_length()}-bit smooth p): {ok}/{trials} recovered, safeprime_ctrl={ctrl_ok}/{trials} ({ms:.1f} ms)")
 
 
 if __name__ == "__main__":

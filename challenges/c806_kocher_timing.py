@@ -89,7 +89,7 @@ def main():
     ct_msg = f"ct_kernel_|t|={ct_ctrl_t:.2f}"
 
     print(
-        f"C27 Kocher Timing (521-bit modexp): hw=1={ns_low:.0f} ns vs hw=16={ns_high:.0f} ns "
+        f"C806 Kocher Timing (521-bit modexp): hw=1={ns_low:.0f} ns vs hw=16={ns_high:.0f} ns "
         f"(|t_vuln|={abs(vuln_t):.2f}, ratio={ratio:.2f}x), {bits_matched}/16 bits recovered, {ct_msg}"
     )
 

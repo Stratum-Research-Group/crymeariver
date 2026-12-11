@@ -92,7 +92,7 @@ def main() -> None:
 
     assert two_share_hits == len(SEEDS), f"Expected 5/5 2O-CPA key recoveries on 2-share mask, got {two_share_hits}"
     assert three_share_ctrl_hits == 0, f"Expected 0/5 2O-CPA recoveries on 3-share mask, got {three_share_ctrl_hits}"
-    print(f"C744 2nd-Order Centered-Product CPA: 2share_recovered={two_share_hits}/5, 3share_ctrl={three_share_ctrl_hits}/5 PASS")
+    print(f"C829 2nd-Order Centered-Product CPA: 2share_recovered={two_share_hits}/5, 3share_ctrl={three_share_ctrl_hits}/5 PASS")
 
 
 if __name__ == "__main__":

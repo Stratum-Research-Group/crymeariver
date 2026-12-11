@@ -46,7 +46,7 @@ def main():
     assert strict_accepted == 0
 
     ms = (time.perf_counter() - t0) * 1000
-    print(f"C54 AES-GCM Non-96-bit IV GHASH: j0_derived=PASS, strict_96bit_ctrl={strict_accepted}/3 ({ms:.1f} ms)")
+    print(f"C165 AES-GCM Non-96-bit IV GHASH: j0_derived=PASS, strict_96bit_ctrl={strict_accepted}/3 ({ms:.1f} ms)")
 
 
 if __name__ == "__main__":

@@ -103,7 +103,7 @@ def main():
             pass
     assert ctrl_ok == 0
     ms = (time.perf_counter() - t0) * 1000
-    print(f"C17 AES-GCM Nonce-Reuse: recovered GHASH H & forged valid tag, unique_nonce_ctrl={ctrl_ok}/10 ({ms:.1f} ms)")
+    print(f"C215 AES-GCM Nonce-Reuse: recovered GHASH H & forged valid tag, unique_nonce_ctrl={ctrl_ok}/10 ({ms:.1f} ms)")
 
 
 if __name__ == "__main__":

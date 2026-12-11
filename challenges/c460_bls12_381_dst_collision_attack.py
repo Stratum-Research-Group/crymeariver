@@ -65,7 +65,7 @@ def main() -> dict[str, int | bool]:
     assert shared_dst_replayed == trials
     assert distinct_dst_ctrl == 0
     print(
-        f"C893 BLS12-381 DST Collision: shared_dst_replayed={shared_dst_replayed}/5, "
+        f"C460 BLS12-381 DST Collision: shared_dst_replayed={shared_dst_replayed}/5, "
         f"distinct_dst_ctrl={distinct_dst_ctrl}/5"
     )
     return {"shared_dst_replayed": shared_dst_replayed, "distinct_dst_ctrl": distinct_dst_ctrl}

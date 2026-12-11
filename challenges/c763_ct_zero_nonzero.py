@@ -36,7 +36,7 @@ def main():
         assert ct_nonzero_u64(x) == int(x != 0)
 
     ms = (time.perf_counter() - t0) * 1000
-    print(f"C89 Constant-Time C++20 zero/nonzero: {trials}/{trials} + 6 edges exact PASS ({ms:.1f} ms)")
+    print(f"C763 Constant-Time C++20 zero/nonzero: {trials}/{trials} + 6 edges exact PASS ({ms:.1f} ms)")
     return {"trials": trials}
 
 

@@ -121,7 +121,7 @@ def main() -> None:
 
     assert forged_count == len(SEEDS), f"Expected 5/5 WOTS+ fault-grafting forgeries, got {forged_count}"
     assert guarded_forged_count == 0, f"WOTS+ checksum must block single-signature grafting, got {guarded_forged_count}"
-    print(f"C717 SLH-DSA WOTS+ Fault Grafting: forged={forged_count}/5, guarded_single_sig_ctrl={guarded_forged_count}/5 PASS")
+    print(f"C828 SLH-DSA WOTS+ Fault Grafting: forged={forged_count}/5, guarded_single_sig_ctrl={guarded_forged_count}/5 PASS")
 
 
 if __name__ == "__main__":

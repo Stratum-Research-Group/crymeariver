@@ -69,7 +69,7 @@ def main():
     )
     ms = (time.perf_counter() - t0) * 1000
     print(
-        f"C77 Suite-Wide PCA ({len(rows)} rows): PC1={evr[0]:.3f}, PC1+PC2={evr[0]+evr[1]:.3f}, "
+        f"C858 Suite-Wide PCA ({len(rows)} rows): PC1={evr[0]:.3f}, PC1+PC2={evr[0]+evr[1]:.3f}, "
         f"shuf_ctrl_PC1={ctrl_mean:.3f}+/-{ctrl_std:.3f} PASS ({ms:.1f} ms)"
     )
 

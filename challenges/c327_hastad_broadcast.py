@@ -69,7 +69,7 @@ def main():
     ms = (time.perf_counter() - t0) * 1000
     assert recovered == trials
     assert oaep_recovered == 0
-    print(f"C8 Hastad (e=3, 2048-bit): unpadded={recovered}/{trials}, oaep_ctrl={oaep_recovered}/{trials} ({ms:.1f} ms)")
+    print(f"C327 Hastad (e=3, 2048-bit): unpadded={recovered}/{trials}, oaep_ctrl={oaep_recovered}/{trials} ({ms:.1f} ms)")
 
 
 if __name__ == "__main__":

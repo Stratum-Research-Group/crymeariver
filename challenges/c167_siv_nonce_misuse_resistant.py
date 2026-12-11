@@ -46,7 +46,7 @@ def main():
     assert ctr_leaks == trials
     assert siv_ctrl == 0
     ms = (time.perf_counter() - t0) * 1000
-    print(f"C66 Nonce-Misuse-Resistant SIV vs CTR: ctr_leaks={ctr_leaks}/{trials}, siv_ctrl={siv_ctrl}/{trials} PASS ({ms:.1f} ms)")
+    print(f"C167 Nonce-Misuse-Resistant SIV vs CTR: ctr_leaks={ctr_leaks}/{trials}, siv_ctrl={siv_ctrl}/{trials} PASS ({ms:.1f} ms)")
 
 
 if __name__ == "__main__":

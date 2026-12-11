@@ -29,7 +29,7 @@ def main():
     assert len(scrypt_hashes) == 5
 
     ms = (time.perf_counter() - t0) * 1000
-    print(f"C87 Scrypt Memory-Hard vs SHA-256: unsalted_unique=1/{trials}, scrypt_unique=5/5 (avg={scrypt_avg_ms:.1f} ms) PASS ({ms:.1f} ms)")
+    print(f"C112 Scrypt Memory-Hard vs SHA-256: unsalted_unique=1/{trials}, scrypt_unique=5/5 (avg={scrypt_avg_ms:.1f} ms) PASS ({ms:.1f} ms)")
 
 
 if __name__ == "__main__":

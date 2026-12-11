@@ -34,7 +34,7 @@ def main():
     assert ctx_ctrl == 0
 
     ms = (time.perf_counter() - t0) * 1000
-    print(f"C60 Ed25519 Deterministic + Context-Sep: det_match=1/1 PASS, cross_ctx_ctrl={ctx_ctrl}/1 ({ms:.1f} ms)")
+    print(f"C349 Ed25519 Deterministic + Context-Sep: det_match=1/1 PASS, cross_ctx_ctrl={ctx_ctrl}/1 ({ms:.1f} ms)")
 
 
 if __name__ == "__main__":

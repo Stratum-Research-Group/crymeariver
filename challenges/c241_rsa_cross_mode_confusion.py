@@ -33,7 +33,7 @@ def main():
     assert sep_ctrl == 0
 
     ms = (time.perf_counter() - t0) * 1000
-    print(f"C82 RSA Cross-Mode Padding Confusion: shared_key_forged=1/1 PASS, key_sep_ctrl={sep_ctrl}/1 ({ms:.1f} ms)")
+    print(f"C241 RSA Cross-Mode Padding Confusion: shared_key_forged=1/1 PASS, key_sep_ctrl={sep_ctrl}/1 ({ms:.1f} ms)")
 
 
 if __name__ == "__main__":

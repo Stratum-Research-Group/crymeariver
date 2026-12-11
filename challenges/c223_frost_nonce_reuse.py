@@ -255,7 +255,7 @@ def main() -> None:
     assert recovered_ok == len(SEEDS)
     assert control_ok == 0
     print(
-        f"C702 FROST (RFC 9591 KAT + Schnorr verify): {recovered_ok}/{len(SEEDS)} shares recovered, "
+        f"C223 FROST (RFC 9591 KAT + Schnorr verify): {recovered_ok}/{len(SEEDS)} shares recovered, "
         f"fresh-nonce control={control_ok}/{len(SEEDS)} PASS"
     )
 

@@ -67,7 +67,7 @@ def main():
     assert ok_reuse >= 18
     assert unique_ctrl == 0
     ms = (time.perf_counter() - t0) * 1000
-    print(f"C83 ElGamal Malleability & Nonce-Reuse: mall={ok_mall}/{trials}, reuse={ok_reuse}/{trials}, unique_ctrl={unique_ctrl}/{trials} PASS ({ms:.1f} ms)")
+    print(f"C620 ElGamal Malleability & Nonce-Reuse: mall={ok_mall}/{trials}, reuse={ok_reuse}/{trials}, unique_ctrl={unique_ctrl}/{trials} PASS ({ms:.1f} ms)")
 
 
 if __name__ == "__main__":

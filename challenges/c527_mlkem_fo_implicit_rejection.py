@@ -146,7 +146,7 @@ def main():
         ct_t_stats.append(t_ct)
 
     print(
-        f"C701 ML-KEM-768 FO Timing (5/5 seeds, N={n_pairs}): "
+        f"C527 ML-KEM-768 FO Timing (5/5 seeds, N={n_pairs}): "
         f"min|t_vuln|={min(vuln_t_stats):.2f} (>{DUDECT_THRESHOLD}), "
         f"max|t_ct|={max(ct_t_stats):.2f} (<{DUDECT_THRESHOLD}) PASS"
     )

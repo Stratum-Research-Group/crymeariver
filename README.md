@@ -61,7 +61,7 @@ crymeariver/
 │   ├── _common.py                      # Deterministic seeded_rng, welch_t_statistic, interleaved_timing
 │   ├── registry.py                     # Single-source-of-truth auto-discovery & phasing registry
 │   ├── run_all.py                      # Parallel master runner (--jobs, --filter, --category, --junit, --sarif)
-│   └── c1_c2a_verify.py ... c650_chain_ai_dp_mpc_beacon_manipulation.py
+│   └── c234_c2a_verify.py ... c857_chain_ai_dp_mpc_beacon_manipulation.py
 ├── crymeariver_cli.py                  # Unified CLI (run, list, profile, verify-ct-asm, audit-repo, check-docs, ...)
 ├── crypto_kernels.cpp                  # C++20/OpenMP/AVX2 CT kernels, dudect t-tests & Montgomery CIOS
 ├── kernels_ctypes.py                   # Python ctypes bindings for libcrypto_kernels.so

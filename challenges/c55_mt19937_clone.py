@@ -44,7 +44,7 @@ def main():
     ms = (time.perf_counter() - t0) * 1000
     assert ok == trials
     assert ctrl_ok == 0
-    print(f"C21 MT19937 State Clone: {ok}/{trials} future 32-bit outputs predicted, csprng_ctrl={ctrl_ok}/{trials} ({ms:.2f} ms)")
+    print(f"C55 MT19937 State Clone: {ok}/{trials} future 32-bit outputs predicted, csprng_ctrl={ctrl_ok}/{trials} ({ms:.2f} ms)")
 
 
 if __name__ == "__main__":

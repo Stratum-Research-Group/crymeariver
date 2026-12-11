@@ -82,7 +82,7 @@ def main() -> dict[str, int | bool]:
 
     assert unguarded_forged == trials
     assert guarded_ctrl == 0
-    print(f"C883 KZG Degree-Bound Forge (BLS12-381): unguarded={unguarded_forged}/5, guarded_ctrl={guarded_ctrl}/5")
+    print(f"C459 KZG Degree-Bound Forge (BLS12-381): unguarded={unguarded_forged}/5, guarded_ctrl={guarded_ctrl}/5")
     return {"unguarded_forged": unguarded_forged, "guarded_ctrl": guarded_ctrl}
 
 

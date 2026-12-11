@@ -52,7 +52,7 @@ def check_ml_kem():
             count += 1
     ms = (time.perf_counter() - t0) * 1000
     src = A_DIR.relative_to(_ROOT)
-    print(f"C13 ML-KEM (FIPS 203 keyGen ACVP, src={src}): {count}/{count} computed-and-matched ({ms:.1f} ms)")
+    print(f"C314 ML-KEM (FIPS 203 keyGen ACVP, src={src}): {count}/{count} computed-and-matched ({ms:.1f} ms)")
 
 
 def check_ml_dsa():
@@ -70,7 +70,7 @@ def check_ml_dsa():
             count += 1
     ms = (time.perf_counter() - t0) * 1000
     src = A_DIR.relative_to(_ROOT)
-    print(f"C13 ML-DSA (FIPS 204 keyGen ACVP, src={src}): {count}/{count} computed-and-matched ({ms:.1f} ms)")
+    print(f"C314 ML-DSA (FIPS 204 keyGen ACVP, src={src}): {count}/{count} computed-and-matched ({ms:.1f} ms)")
 
 
 def check_slh_dsa():
@@ -85,7 +85,7 @@ def check_slh_dsa():
     assert slh.verify_internal(b"crymeariver-fips205", sig, pk)
     assert not slh.verify_internal(b"tampered", sig, pk)
     ms = (time.perf_counter() - t0) * 1000
-    print(f"C13 SLH-DSA (FIPS 205 SHA2-128f): keyGen+sign+verify PASS, tampered_ctrl=rejected ({ms:.1f} ms)")
+    print(f"C314 SLH-DSA (FIPS 205 SHA2-128f): keyGen+sign+verify PASS, tampered_ctrl=rejected ({ms:.1f} ms)")
 
 
 def check_lean_lattice_defs():
@@ -97,7 +97,7 @@ def check_lean_lattice_defs():
     res = subprocess.run([lean_bin, str(lean_file)], capture_output=True, text=True, timeout=60)
     assert res.returncode == 0, f"Lean check failed:\n{res.stdout}\n{res.stderr}"
     ms = (time.perf_counter() - t0) * 1000
-    print(f"C13 Lean 4 (LatticeCryptoDefs.lean): verified ({ms:.1f} ms)")
+    print(f"C314 Lean 4 (LatticeCryptoDefs.lean): verified ({ms:.1f} ms)")
 
 
 def main():

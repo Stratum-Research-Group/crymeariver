@@ -47,7 +47,7 @@ def main():
     assert aad_bypass == 0
     assert tag_bypass == 0
     ms = (time.perf_counter() - t0) * 1000
-    print(f"C92 ChaCha20-Poly1305 AAD/Tag Integrity: valid={ok_valid}/{trials}, aad_bypass={aad_bypass}/{trials}, tag_bypass={tag_bypass}/{trials} PASS ({ms:.1f} ms)")
+    print(f"C168 ChaCha20-Poly1305 AAD/Tag Integrity: valid={ok_valid}/{trials}, aad_bypass={aad_bypass}/{trials}, tag_bypass={tag_bypass}/{trials} PASS ({ms:.1f} ms)")
 
 
 if __name__ == "__main__":

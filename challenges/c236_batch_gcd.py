@@ -54,7 +54,7 @@ def run_corpus(N_keys: int = 1000, K_planted: int = 20, bits: int = 512, seed: i
     gcd_ms = (time.perf_counter() - t_gcd) * 1000
     found = {i for i, g in enumerate(gcds) if g > 1}
     assert planted_idx.issubset(found), f"Missed planted keys: {planted_idx - found}"
-    print(f"C3 Batch GCD (N={N_keys}, K={K_planted}, {bits}-bit): found={len(planted_idx)}/{K_planted} planted (gcd={gcd_ms:.1f} ms, gen={gen_ms:.1f} ms)")
+    print(f"C236 Batch GCD (N={N_keys}, K={K_planted}, {bits}-bit): found={len(planted_idx)}/{K_planted} planted (gcd={gcd_ms:.1f} ms, gen={gen_ms:.1f} ms)")
 
 
 def run_unplanted_control(N_keys: int = 100, bits: int = 128, seed: int = 99):
@@ -68,7 +68,7 @@ def run_unplanted_control(N_keys: int = 100, bits: int = 128, seed: int = 99):
     gcds = batch_gcd(moduli)
     found = [i for i, g in enumerate(gcds) if g > 1]
     assert len(found) == 0, f"False positives on unplanted corpus: {len(found)}"
-    print(f"C3 Batch GCD unplanted control (N={N_keys}, K=0, {bits}-bit): false_positives={len(found)}/{N_keys} PASS")
+    print(f"C236 Batch GCD unplanted control (N={N_keys}, K=0, {bits}-bit): false_positives={len(found)}/{N_keys} PASS")
 
 
 def main():

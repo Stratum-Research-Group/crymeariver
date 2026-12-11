@@ -58,7 +58,7 @@ def run_curve(name: str, curve, n: int, pairs: int = 1000, seed: int = 42) -> di
 def main():
     for name, (curve, n) in CURVES.items():
         res = run_curve(name, curve, n, pairs=1000, seed=42)
-        print(f"C6 {res['curve']}: recovered={res['recovered']}, neg_ctrl={res['neg_ctrl']} ({res['time_ms']} ms)")
+        print(f"C415 {res['curve']}: recovered={res['recovered']}, neg_ctrl={res['neg_ctrl']} ({res['time_ms']} ms)")
 
 
 if __name__ == "__main__":

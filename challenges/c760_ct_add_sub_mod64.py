@@ -34,7 +34,7 @@ def main():
         assert sub_mod64_ct(a, b, mod) == (a - b) % mod
 
     ms = (time.perf_counter() - t0) * 1000
-    print(f"C80 Constant-Time C++20 add/sub_mod64: {trials}/{trials} exact PASS ({ms:.1f} ms)")
+    print(f"C760 Constant-Time C++20 add/sub_mod64: {trials}/{trials} exact PASS ({ms:.1f} ms)")
     return {"trials": trials}
 
 

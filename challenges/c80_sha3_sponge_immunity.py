@@ -32,7 +32,7 @@ def main():
     assert sha3_forged == 0
     assert trials >= 5
     ms = (time.perf_counter() - t0) * 1000
-    print(f"C84 SHA3-256 Sponge Length-Extension Immunity: forged={sha3_forged}/{trials} PASS ({ms:.1f} ms)")
+    print(f"C80 SHA3-256 Sponge Length-Extension Immunity: forged={sha3_forged}/{trials} PASS ({ms:.1f} ms)")
 
 
 if __name__ == "__main__":

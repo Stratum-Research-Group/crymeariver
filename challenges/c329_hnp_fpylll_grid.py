@@ -66,7 +66,7 @@ def run_cell(name: str, curve, bits: int, n: int, b: int, m: int, trials: int = 
         if d_rec is not None and ec.derive_private_key(d_rec, curve).public_key().public_numbers() == pub:
             ok += 1
     ms = (time.perf_counter() - t0) * 1000
-    print(f"C5 {name} (b={b:2d}, m={m:3d}): {ok}/{trials} recovered ({ms:.1f} ms)")
+    print(f"C329 {name} (b={b:2d}, m={m:3d}): {ok}/{trials} recovered ({ms:.1f} ms)")
     if b >= 32:
         assert ok == trials, f"Expected full HNP recovery at b={b}, got {ok}/{trials}"
     elif b == 0:

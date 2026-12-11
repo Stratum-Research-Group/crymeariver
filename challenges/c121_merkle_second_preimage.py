@@ -49,7 +49,7 @@ def main():
     assert forged_root_sec != root_sec
 
     ms = (time.perf_counter() - t0) * 1000
-    print(f"C49 Merkle Second-Preimage: naive_forged=1/1 PASS, rfc6962_ctrl=0/1 ({ms:.1f} ms)")
+    print(f"C121 Merkle Second-Preimage: naive_forged=1/1 PASS, rfc6962_ctrl=0/1 ({ms:.1f} ms)")
 
 
 if __name__ == "__main__":

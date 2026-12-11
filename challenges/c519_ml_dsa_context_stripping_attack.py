@@ -49,7 +49,7 @@ def main() -> dict[str, int | bool]:
 
     assert unscoped_replay == 5
     assert ctx_pinned_ctrl == 0
-    print(f"C907 ML-DSA-44 Context Stripping: unscoped={unscoped_replay}/5, ctx_pinned_ctrl={ctx_pinned_ctrl}/5")
+    print(f"C519 ML-DSA-44 Context Stripping: unscoped={unscoped_replay}/5, ctx_pinned_ctrl={ctx_pinned_ctrl}/5")
     return {"unscoped_replay": unscoped_replay, "ctx_pinned_ctrl": ctx_pinned_ctrl}
 
 

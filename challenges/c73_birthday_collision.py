@@ -37,7 +37,7 @@ def main():
 
     assert coll_32 and not coll_256
     ms = (time.perf_counter() - t0) * 1000
-    print(f"C70 Birthday Collision (32-bit SHA-256): collision found in {iters} hashes PASS, full_256_ctrl=0 ({ms:.1f} ms)")
+    print(f"C73 Birthday Collision (32-bit SHA-256): collision found in {iters} hashes PASS, full_256_ctrl=0 ({ms:.1f} ms)")
 
 
 if __name__ == "__main__":

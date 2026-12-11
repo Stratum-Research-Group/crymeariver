@@ -68,7 +68,7 @@ def main():
     assert ok == trials
     assert oaep_ctrl == 0
     ms = (time.perf_counter() - t0) * 1000
-    print(f"C37 Hastad Broadcast (e=5, 1024-bit): {ok}/{trials} recovered, oaep_ctrl={oaep_ctrl}/{trials} ({ms:.1f} ms)")
+    print(f"C322 Hastad Broadcast (e=5, 1024-bit): {ok}/{trials} recovered, oaep_ctrl={oaep_ctrl}/{trials} ({ms:.1f} ms)")
 
 
 if __name__ == "__main__":

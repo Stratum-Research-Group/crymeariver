@@ -142,7 +142,7 @@ def main() -> None:
 
     assert factored == len(SEEDS), f"Expected {len(SEEDS)} RSA-2048 keys factored, got {factored}"
     assert guarded_leaks == 0, f"Expected 0 guarded leaks, got {guarded_leaks}"
-    print(f"C742 RSA-2048 CRT Bellcore Fault (RFC 7517 KAT + 5/5 2048-bit seeds): factored={factored}/5, guarded={guarded_leaks}/5 PASS")
+    print(f"C837 RSA-2048 CRT Bellcore Fault (RFC 7517 KAT + 5/5 2048-bit seeds): factored={factored}/5, guarded={guarded_leaks}/5 PASS")
 
 
 if __name__ == "__main__":

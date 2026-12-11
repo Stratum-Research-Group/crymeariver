@@ -40,7 +40,7 @@ def main():
     assert ok_clamped == trials
     assert unclamped_leaks > 150
     ms = (time.perf_counter() - t0) * 1000
-    print(f"C63 X25519 RFC 7748 Clamping: {ok_clamped}/{trials} cofactor-8 & 255-bit PASS, unclamped_violations={unclamped_leaks}/{trials} ({ms:.1f} ms)")
+    print(f"C350 X25519 RFC 7748 Clamping: {ok_clamped}/{trials} cofactor-8 & 255-bit PASS, unclamped_violations={unclamped_leaks}/{trials} ({ms:.1f} ms)")
 
 
 if __name__ == "__main__":

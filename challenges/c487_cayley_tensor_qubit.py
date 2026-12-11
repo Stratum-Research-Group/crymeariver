@@ -208,7 +208,7 @@ def main():
     assert int(X_tab[0].sum()) == n_stab  # X_0 X_1 ... X_63 stabilizer of 64-qubit GHZ
 
     ms = (time.perf_counter() - t0) * 1000
-    print(f"C29 Cayley Tensor-Cell Qubit ({n_qubits}q, {backend}): unitary_err={unitary_err:.1e}, grover_p={p_target:.4f}, quant_err={quant_norm_err:.1e}, symp_err={symp_err:.1e}, e8=240, leech=196560, q8_drift={drift_lsb:.2f}/{max_steps}, clifford_ghz={n_stab}q ({ms:.1f} ms)")
+    print(f"C487 Cayley Tensor-Cell Qubit ({n_qubits}q, {backend}): unitary_err={unitary_err:.1e}, grover_p={p_target:.4f}, quant_err={quant_norm_err:.1e}, symp_err={symp_err:.1e}, e8=240, leech=196560, q8_drift={drift_lsb:.2f}/{max_steps}, clifford_ghz={n_stab}q ({ms:.1f} ms)")
 
 
 if __name__ == "__main__":

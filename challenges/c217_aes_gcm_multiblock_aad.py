@@ -58,7 +58,7 @@ def main():
             pass
     assert unique_ctrl == 0
     ms = (time.perf_counter() - t0) * 1000
-    print(f"C79 AES-GCM Multi-Block + AAD Forgery: forged_48B_aad=PASS, unique_nonce_ctrl={unique_ctrl}/10 ({ms:.1f} ms)")
+    print(f"C217 AES-GCM Multi-Block + AAD Forgery: forged_48B_aad=PASS, unique_nonce_ctrl={unique_ctrl}/10 ({ms:.1f} ms)")
 
 
 if __name__ == "__main__":

@@ -45,7 +45,7 @@ def main():
     assert abs(ct_t) < 6.0, f"CT cswap Welch |t| out of bounds: {abs(ct_t):.2f}"
     ms = (time.perf_counter() - t0) * 1000
     print(
-        f"C76 Constant-Time C++20 cswap: {trials}/{trials} exact, "
+        f"C759 Constant-Time C++20 cswap: {trials}/{trials} exact, "
         f"welch_|t|={abs(ct_t):.2f} (ratio={ratio:.2f}x) PASS ({ms:.1f} ms)"
     )
 

@@ -56,7 +56,7 @@ def main():
         if any(math.isqrt((a_r + s) ** 2 - n_rand) ** 2 == (a_r + s) ** 2 - n_rand for s in range(1000)):
             ctrl_ok += 1
     assert ctrl_ok == 0
-    print(f"C19 Fermat Close-Prime (2048-bit): {ok}/{trials} factored, random_ctrl={ctrl_ok}/{trials} ({ms:.1f} ms)")
+    print(f"C286 Fermat Close-Prime (2048-bit): {ok}/{trials} factored, random_ctrl={ctrl_ok}/{trials} ({ms:.1f} ms)")
 
 
 if __name__ == "__main__":

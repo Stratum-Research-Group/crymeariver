@@ -54,7 +54,7 @@ def main():
         if (p1 * p2) % n == m:
             ctrl_ok += 1
     assert ctrl_ok == 0
-    print(f"C14 RSA Common Modulus (2048-bit, e1={e1}, e2={e2}): {ok}/{trials} recovered, diffmod_ctrl={ctrl_ok}/{trials} ({ms:.1f} ms)")
+    print(f"C285 RSA Common Modulus (2048-bit, e1={e1}, e2={e2}): {ok}/{trials} recovered, diffmod_ctrl={ctrl_ok}/{trials} ({ms:.1f} ms)")
 
 
 if __name__ == "__main__":

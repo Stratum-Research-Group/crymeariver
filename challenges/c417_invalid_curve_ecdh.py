@@ -96,7 +96,7 @@ def main():
     ms = (time.perf_counter() - t0) * 1000
     assert ok == trials
     assert ctrl_ok == 0
-    print(f"C16 Invalid-Curve ECDH ({len(probes)} primes, {M.bit_length()}-bit): {ok}/{trials} recovered, valid_ctrl={ctrl_ok}/{trials} ({ms:.1f} ms)")
+    print(f"C417 Invalid-Curve ECDH ({len(probes)} primes, {M.bit_length()}-bit): {ok}/{trials} recovered, valid_ctrl={ctrl_ok}/{trials} ({ms:.1f} ms)")
 
 
 if __name__ == "__main__":

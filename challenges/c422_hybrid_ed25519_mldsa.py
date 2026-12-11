@@ -53,7 +53,7 @@ def main():
     assert ok == trials
     assert tamper_ctrl == 0
     ms = (time.perf_counter() - t0) * 1000
-    print(f"C67 Hybrid Ed25519+ML-DSA-65 Sig: {ok}/{trials} verified PASS, tamper_bypass={tamper_ctrl}/{trials} ({ms:.1f} ms)")
+    print(f"C422 Hybrid Ed25519+ML-DSA-65 Sig: {ok}/{trials} verified PASS, tamper_bypass={tamper_ctrl}/{trials} ({ms:.1f} ms)")
 
 
 if __name__ == "__main__":

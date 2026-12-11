@@ -19,7 +19,7 @@ def main() -> None:
     insecure_bits = fri_soundness_bits(3, 10, 0)
     assert secure_bits >= 100, f"Expected >= 100 soundness bits, got {secure_bits}"
     assert insecure_bits < 80, f"Expected < 80 soundness bits for under-queried FRI, got {insecure_bits}"
-    print(f"C727 PASS: FRI soundness secure={secure_bits}b (>=100), under-queried={insecure_bits}b (<80)")
+    print(f"C552 PASS: FRI soundness secure={secure_bits}b (>=100), under-queried={insecure_bits}b (<80)")
 
 
 if __name__ == "__main__":

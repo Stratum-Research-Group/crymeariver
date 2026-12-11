@@ -66,7 +66,7 @@ def main():
     assert ok == trials
     assert single_comp_ctrl == 0
     ms = (time.perf_counter() - t0) * 1000
-    print(f"C64 Hybrid X25519+ML-KEM-768 KEM: {ok}/{trials} agreed PASS, single_comp_leak={single_comp_ctrl}/{trials} ({ms:.1f} ms)")
+    print(f"C421 Hybrid X25519+ML-KEM-768 KEM: {ok}/{trials} agreed PASS, single_comp_leak={single_comp_ctrl}/{trials} ({ms:.1f} ms)")
 
 
 if __name__ == "__main__":

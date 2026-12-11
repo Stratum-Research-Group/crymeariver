@@ -80,7 +80,7 @@ def main() -> None:
 
     assert reused_recovered == len(SEEDS), f"Expected 5/5 private inputs recovered on triple reuse, got {reused_recovered}"
     assert fresh_ctrl_recovered == 0, f"Expected 0/5 leaks with single-use Beaver pool, got {fresh_ctrl_recovered}"
-    print(f"C737 MPC Beaver Triple Reuse: recovered={reused_recovered}/5, single_use_ctrl={fresh_ctrl_recovered}/5 PASS")
+    print(f"C661 MPC Beaver Triple Reuse: recovered={reused_recovered}/5, single_use_ctrl={fresh_ctrl_recovered}/5 PASS")
 
 
 if __name__ == "__main__":

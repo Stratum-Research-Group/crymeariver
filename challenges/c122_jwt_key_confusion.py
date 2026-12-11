@@ -48,7 +48,7 @@ def main():
     assert strict_ctrl == 0
 
     ms = (time.perf_counter() - t0) * 1000
-    print(f"C50 JWT Key-Confusion: alg_none=forged, rs256_to_hs256=forged PASS, allowlist_ctrl={strict_ctrl}/2 ({ms:.1f} ms)")
+    print(f"C122 JWT Key-Confusion: alg_none=forged, rs256_to_hs256=forged PASS, allowlist_ctrl={strict_ctrl}/2 ({ms:.1f} ms)")
 
 
 if __name__ == "__main__":

@@ -37,7 +37,7 @@ def main():
     assert len(shared) == 32 and shared != bytes(32)
     assert rejected == len(LOW_ORDER_U)
     ms = (time.perf_counter() - t0) * 1000
-    print(f"C48 X25519 Small-Order Torsion: {rejected}/{len(LOW_ORDER_U)} low-order points rejected (RFC 7748), valid_dh=PASS ({ms:.1f} ms)")
+    print(f"C347 X25519 Small-Order Torsion: {rejected}/{len(LOW_ORDER_U)} low-order points rejected (RFC 7748), valid_dh=PASS ({ms:.1f} ms)")
 
 
 if __name__ == "__main__":

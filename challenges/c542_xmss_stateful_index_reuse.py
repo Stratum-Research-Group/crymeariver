@@ -145,7 +145,7 @@ def main() -> None:
 
     assert reused_forged == len(SEEDS), f"Expected 5/5 XMSS index-0 reuse forgeries, got {reused_forged}"
     assert monotonic_ctrl_forged == 0, f"Monotonic leaf advance must prevent grafting, got {monotonic_ctrl_forged}"
-    print(f"C722 XMSS Index-Reuse Forgery: reused_forged={reused_forged}/5, monotonic_ctrl={monotonic_ctrl_forged}/5 PASS")
+    print(f"C542 XMSS Index-Reuse Forgery: reused_forged={reused_forged}/5, monotonic_ctrl={monotonic_ctrl_forged}/5 PASS")
 
 
 if __name__ == "__main__":

@@ -42,7 +42,7 @@ def main():
 
     assert len(sigs_pss) == trials
     ms = (time.perf_counter() - t0) * 1000
-    print(f"C57 RSA-PSS vs PKCS#1 v1.5: pkcs1v15_unique=1/{trials}, rsa_pss_unique={len(sigs_pss)}/{trials} PASS ({ms:.1f} ms)")
+    print(f"C238 RSA-PSS vs PKCS#1 v1.5: pkcs1v15_unique=1/{trials}, rsa_pss_unique={len(sigs_pss)}/{trials} PASS ({ms:.1f} ms)")
 
 
 if __name__ == "__main__":

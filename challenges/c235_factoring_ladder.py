@@ -62,7 +62,7 @@ def main():
         f = pollard_rho_brent(N, seed=42)
         ms = (time.perf_counter() - t0) * 1000
         assert f is not None and N % f == 0 and 1 < f < N
-        print(f"C2B {label} ({len(str(N))} digits): {N} -> {f} x {N // f} ({ms:.2f} ms)")
+        print(f"C235 {label} ({len(str(N))} digits): {N} -> {f} x {N // f} ({ms:.2f} ms)")
 
     # Negative control: 128-bit RSA semiprime resists bounded Pollard-rho budget
     p_ctrl = 18446744073709551557

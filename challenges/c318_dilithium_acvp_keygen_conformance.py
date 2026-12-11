@@ -48,7 +48,7 @@ def main():
         assert ML_DSA_44.verify(pk, msg, sig)
         assert not ML_DSA_44.verify(pk, msg + b"-tampered", sig)
 
-    print(f"C710 ML-DSA ACVP+Sign/Verify: {checked}/{checked} ACVP vectors + 5/5 sign/verify PASS")
+    print(f"C318 ML-DSA ACVP+Sign/Verify: {checked}/{checked} ACVP vectors + 5/5 sign/verify PASS")
 
 
 if __name__ == "__main__":

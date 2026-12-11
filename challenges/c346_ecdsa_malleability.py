@@ -42,7 +42,7 @@ def main():
 
     assert malleated_valid == trials and low_s_ctrl == 0
     ms = (time.perf_counter() - t0) * 1000
-    print(f"C36 ECDSA Malleability (P-256): {malleated_valid}/{trials} malleated-valid, low_s_ctrl={low_s_ctrl}/{trials} ({ms:.1f} ms)")
+    print(f"C346 ECDSA Malleability (P-256): {malleated_valid}/{trials} malleated-valid, low_s_ctrl={low_s_ctrl}/{trials} ({ms:.1f} ms)")
 
 
 if __name__ == "__main__":

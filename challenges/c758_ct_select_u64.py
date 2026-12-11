@@ -33,7 +33,7 @@ def main():
         assert select_u64_ct(a, b, 1) == b
 
     ms = (time.perf_counter() - t0) * 1000
-    print(f"C65 Constant-Time C++20 select_u64: {trials}/{trials} exact PASS ({ms:.1f} ms)")
+    print(f"C758 Constant-Time C++20 select_u64: {trials}/{trials} exact PASS ({ms:.1f} ms)")
     return {"trials": trials}
 
 

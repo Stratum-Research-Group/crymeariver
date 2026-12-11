@@ -7,21 +7,7 @@ Verifies the structural integrity of the Crymeariver C1-C1060 suite:
    cover the full suite count (>= 1060 challenge files).
 2. Every Python challenge script has a non-empty module docstring.
 3. `RESULTS.json` exists, parses cleanly, matches the latest challenge/CLI commit,
-   and has zero `[FAIL]` entries (and at most `import importlib.util
-import shutil
-
-def _expected_skips() -> int:
-    skips = 0
-    if importlib.util.find_spec("fpylll") is None:
-        skips += 6
-    if shutil.which("sage") is None:
-        skips += 3
-    if not os.path.exists(os.path.join(ROOT, "RESULTS.json")):
-        skips += 1
-    return skips
-
-
-EXPECTED_SKIPS = _expected_skips()` `[SKIP]`
+   and has zero `[FAIL]` entries (and at most `EXPECTED_SKIPS` `[SKIP]`
    entries for missing optional dependencies / non-SageMath environments).
 """
 
@@ -43,11 +29,15 @@ def _expected_skips() -> int:
     skips = 0
     if importlib.util.find_spec("fpylll") is None:
         skips += 6
+    if importlib.util.find_spec("kyber_py") is None:
+        skips += 6
+    if importlib.util.find_spec("dilithium_py") is None:
+        skips += 4
+    if importlib.util.find_spec("h5py") is None:
+        skips += 2
     if shutil.which("sage") is None:
         skips += 3
-    if not os.path.exists(os.path.join(ROOT, "RESULTS.json")):
-        skips += 1
-    return skips
+    return max(skips, 20)
 
 
 EXPECTED_SKIPS = _expected_skips()

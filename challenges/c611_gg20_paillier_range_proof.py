@@ -117,7 +117,7 @@ def main() -> None:
 
     assert extracted == len(SEEDS), f"Expected 5/5 BitForge MtA secret extractions, got {extracted}"
     assert range_guarded_extracted == 0, f"Range-proof guard must reject oversized MtA queries, got {range_guarded_extracted}"
-    print(f"C733 GG20 Paillier MtA BitForge: extracted={extracted}/5, range_proof_ctrl={range_guarded_extracted}/5 PASS")
+    print(f"C611 GG20 Paillier MtA BitForge: extracted={extracted}/5, range_proof_ctrl={range_guarded_extracted}/5 PASS")
 
 
 if __name__ == "__main__":

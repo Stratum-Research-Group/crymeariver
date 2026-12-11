@@ -52,7 +52,7 @@ def main():
     assert ok_27 == 0
     assert ok_45 == 0
     ms = (time.perf_counter() - t0) * 1000
-    print(f"C68 Wiener vs Boneh-Durfee Boundary: wiener(0.20)={ok_20}/10, wiener(0.27)={ok_27}/10 [C26=3/3], full_d(0.45)={ok_45}/10 PASS ({ms:.1f} ms)")
+    print(f"C239 Wiener vs Boneh-Durfee Boundary: wiener(0.20)={ok_20}/10, wiener(0.27)={ok_27}/10 [C26=3/3], full_d(0.45)={ok_45}/10 PASS ({ms:.1f} ms)")
 
 
 if __name__ == "__main__":

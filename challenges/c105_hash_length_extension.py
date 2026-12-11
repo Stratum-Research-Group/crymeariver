@@ -85,7 +85,7 @@ def main():
     ms = (time.perf_counter() - t0) * 1000
     assert ok == trials
     assert hmac_ok == 0
-    print(f"C22 SHA-256 Length-Extension: {ok}/{trials} forged, hmac_ctrl={hmac_ok}/{trials} ({ms:.2f} ms)")
+    print(f"C105 SHA-256 Length-Extension: {ok}/{trials} forged, hmac_ctrl={hmac_ok}/{trials} ({ms:.2f} ms)")
 
 
 if __name__ == "__main__":

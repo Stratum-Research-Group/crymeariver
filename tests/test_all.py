@@ -73,9 +73,11 @@ def test_proper_challenges_smoke():
 
 
 def test_pqc_acvp():
+    import pytest
     import challenges.c314_pqc_acvp as c13
-    c13.check_ml_kem()
-    c13.check_ml_dsa()
+    res = c13.main()
+    if isinstance(res, dict) and res.get("skipped"):
+        pytest.skip("kyber-py / dilithium-py not installed")
 
 
 def test_c11_ascad_smoke():

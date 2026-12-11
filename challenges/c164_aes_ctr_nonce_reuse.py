@@ -42,7 +42,7 @@ def main():
     assert ok == trials
     assert unique_ctrl == 0
     ms = (time.perf_counter() - t0) * 1000
-    print(f"C39 AES-CTR Nonce-Reuse: {ok}/{trials} recovered, unique_nonce_ctrl={unique_ctrl}/{trials} ({ms:.1f} ms)")
+    print(f"C164 AES-CTR Nonce-Reuse: {ok}/{trials} recovered, unique_nonce_ctrl={unique_ctrl}/{trials} ({ms:.1f} ms)")
 
 
 if __name__ == "__main__":

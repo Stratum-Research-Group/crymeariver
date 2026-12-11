@@ -38,7 +38,7 @@ def main():
     assert ok == trials
     assert len(blinded_inputs) == trials
     ms = (time.perf_counter() - t0) * 1000
-    print(f"C46 RSA Blinding Mitigation (1024-bit): {ok}/{trials} exact unblind, unique_internal_inputs={len(blinded_inputs)}/{trials} PASS ({ms:.1f} ms)")
+    print(f"C756 RSA Blinding Mitigation (1024-bit): {ok}/{trials} exact unblind, unique_internal_inputs={len(blinded_inputs)}/{trials} PASS ({ms:.1f} ms)")
 
 
 if __name__ == "__main__":

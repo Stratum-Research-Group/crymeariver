@@ -35,7 +35,7 @@ def main():
         assert mul_mod64_ct(a, inv_a, p) == 1
 
     ms = (time.perf_counter() - t0) * 1000
-    print(f"C81 Constant-Time C++20 mul/inv_mod64: {trials}/{trials} exact PASS ({ms:.1f} ms)")
+    print(f"C761 Constant-Time C++20 mul/inv_mod64: {trials}/{trials} exact PASS ({ms:.1f} ms)")
     return {"trials": trials}
 
 

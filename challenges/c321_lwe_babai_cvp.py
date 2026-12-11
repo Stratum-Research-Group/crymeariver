@@ -66,10 +66,10 @@ def main():
     trials = 10
     ok = sum(1 for t in range(trials) if solve_lwe_babai(n, m, q, sigma=1, seed=5000 + t))
     ctrl_ok = sum(1 for t in range(trials) if solve_lwe_babai(n, m, q, sigma=200, seed=6000 + t))
-    assert ok >= 8, f"C31 failed: ok={ok}/{trials}, ctrl={ctrl_ok}/{trials}"
-    assert ctrl_ok == 0, f"C31 failed: ok={ok}/{trials}, ctrl={ctrl_ok}/{trials}"
+    assert ok >= 8, f"C321 failed: ok={ok}/{trials}, ctrl={ctrl_ok}/{trials}"
+    assert ctrl_ok == 0, f"C321 failed: ok={ok}/{trials}, ctrl={ctrl_ok}/{trials}"
     ms = (time.perf_counter() - t0) * 1000
-    print(f"C31 LWE-to-CVP Babai (n={n}, m={m}, q={q}): {ok}/{trials} recovered, large_noise_ctrl={ctrl_ok}/{trials} ({ms:.1f} ms)")
+    print(f"C321 LWE-to-CVP Babai (n={n}, m={m}, q={q}): {ok}/{trials} recovered, large_noise_ctrl={ctrl_ok}/{trials} ({ms:.1f} ms)")
 
 
 if __name__ == "__main__":

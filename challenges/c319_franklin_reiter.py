@@ -60,7 +60,7 @@ def main():
         if len(poly_gcd(f1, f2, n)) == 2:
             ctrl_ok += 1
     assert ctrl_ok == 0
-    print(f"C20 Franklin-Reiter (2048-bit, e=3): {ok}/{trials} recovered, unrelated_ctrl={ctrl_ok}/{trials} ({ms:.1f} ms)")
+    print(f"C319 Franklin-Reiter (2048-bit, e=3): {ok}/{trials} recovered, unrelated_ctrl={ctrl_ok}/{trials} ({ms:.1f} ms)")
 
 
 if __name__ == "__main__":

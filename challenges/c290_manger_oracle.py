@@ -81,7 +81,7 @@ def main():
     assert ok == trials
     assert uniform_ctrl == 0
     ms = (time.perf_counter() - t0) * 1000
-    print(f"C62 RSA-OAEP Manger >=B Oracle (512-bit): {ok}/{trials} recovered, uniform_err_ctrl={uniform_ctrl}/{trials} ({ms:.1f} ms)")
+    print(f"C290 RSA-OAEP Manger >=B Oracle (512-bit): {ok}/{trials} recovered, uniform_err_ctrl={uniform_ctrl}/{trials} ({ms:.1f} ms)")
 
 
 if __name__ == "__main__":

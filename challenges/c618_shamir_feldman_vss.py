@@ -76,7 +76,7 @@ def main():
 
     assert ok_rec == trials and ok_vss_reject == trials
     ms = (time.perf_counter() - t0) * 1000
-    print(f"C44 Shamir Secret Sharing + Feldman VSS (3-of-5): {ok_rec}/{trials} recovered, forged_vss_rejected={ok_vss_reject}/{trials} ({ms:.1f} ms)")
+    print(f"C618 Shamir Secret Sharing + Feldman VSS (3-of-5): {ok_rec}/{trials} recovered, forged_vss_rejected={ok_vss_reject}/{trials} ({ms:.1f} ms)")
 
 
 if __name__ == "__main__":

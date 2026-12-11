@@ -42,7 +42,7 @@ def main():
 
     assert caught == n
     ms = (time.perf_counter() - t0) * 1000
-    print(f"C93 Ed25519 Batch Verification: valid_batch=PASS, single_corrupt_caught={caught}/{n} ({ms:.1f} ms)")
+    print(f"C352 Ed25519 Batch Verification: valid_batch=PASS, single_corrupt_caught={caught}/{n} ({ms:.1f} ms)")
 
 
 if __name__ == "__main__":

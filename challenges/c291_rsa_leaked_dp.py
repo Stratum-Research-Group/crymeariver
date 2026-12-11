@@ -40,7 +40,7 @@ def main():
     assert ok == trials
     assert random_ctrl == 0
     ms = (time.perf_counter() - t0) * 1000
-    print(f"C72 RSA-CRT Leaked d_p Factoring (1024-bit): {ok}/{trials} factored, random_dp_ctrl={random_ctrl}/{trials} ({ms:.1f} ms)")
+    print(f"C291 RSA-CRT Leaked d_p Factoring (1024-bit): {ok}/{trials} factored, random_dp_ctrl={random_ctrl}/{trials} ({ms:.1f} ms)")
 
 
 if __name__ == "__main__":

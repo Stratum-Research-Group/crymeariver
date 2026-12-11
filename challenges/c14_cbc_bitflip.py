@@ -46,7 +46,7 @@ def main():
     assert ok == trials
     assert gcm_ctrl == 0
     ms = (time.perf_counter() - t0) * 1000
-    print(f"C35 AES-CBC Bit-Flipping: {ok}/{trials} forged, aesgcm_ctrl={gcm_ctrl}/{trials} ({ms:.1f} ms)")
+    print(f"C14 AES-CBC Bit-Flipping: {ok}/{trials} forged, aesgcm_ctrl={gcm_ctrl}/{trials} ({ms:.1f} ms)")
 
 
 if __name__ == "__main__":

@@ -30,7 +30,7 @@ def main():
     assert len(prks) == n
     assert 115.0 < mean_byte < 140.0
     ms = (time.perf_counter() - t0) * 1000
-    print(f"C94 HKDF Entropy Extraction: {len(prks)}/{n} unique PRKs, mean_byte={mean_byte:.1f}/255 PASS ({ms:.1f} ms)")
+    print(f"C125 HKDF Entropy Extraction: {len(prks)}/{n} unique PRKs, mean_byte={mean_byte:.1f}/255 PASS ({ms:.1f} ms)")
 
 
 if __name__ == "__main__":

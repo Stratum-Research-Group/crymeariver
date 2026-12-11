@@ -100,7 +100,7 @@ def main() -> None:
 
     assert vuln_recovered == len(SEEDS), f"Expected 5/5 secret vectors recovered, got {vuln_recovered}"
     assert fo_ctrl_recovered == 0, f"Expected 0/5 under FO implicit rejection, got {fo_ctrl_recovered}"
-    print(f"C719 FrodoKEM Failure-Oracle Reaction: recovered={vuln_recovered}/5, fo_implicit_ctrl={fo_ctrl_recovered}/5 PASS")
+    print(f"C528 FrodoKEM Failure-Oracle Reaction: recovered={vuln_recovered}/5, fo_implicit_ctrl={fo_ctrl_recovered}/5 PASS")
 
 
 if __name__ == "__main__":

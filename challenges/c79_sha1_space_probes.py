@@ -102,7 +102,7 @@ def main():
     assert best == 0b1010110011 and prob > 0.99 and abs(prob_ctrl - 1.0 / 1024) < 1e-9
     assert deg1 < deg4 == 8
     ms = (time.perf_counter() - t0) * 1000
-    print(f"C25 Space Probes: diff(1r={hw1:.1f}/32, 80r={hw80:.1f}/160) | ANF deg(1r={deg1}, 4r={deg4}/8) | Grover(N=1024)={iters} iters, p={prob:.3f}, ctrl_p={prob_ctrl:.4f} ({ms:.1f} ms)")
+    print(f"C79 Space Probes: diff(1r={hw1:.1f}/32, 80r={hw80:.1f}/160) | ANF deg(1r={deg1}, 4r={deg4}/8) | Grover(N=1024)={iters} iters, p={prob:.3f}, ctrl_p={prob_ctrl:.4f} ({ms:.1f} ms)")
     return hw1, hw80, deg1, deg4, iters, prob, prob_ctrl
 
 

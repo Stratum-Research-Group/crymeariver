@@ -51,7 +51,7 @@ def main():
     assert unguarded_factored == trials
     assert guarded_leaks == 0
     ms = (time.perf_counter() - t0) * 1000
-    print(f"C86 RSA-CRT Fault vs Native Guard: unguarded={unguarded_factored}/{trials} factored, guarded_leaks={guarded_leaks}/{trials} PASS ({ms:.1f} ms)")
+    print(f"C818 RSA-CRT Fault vs Native Guard: unguarded={unguarded_factored}/{trials} factored, guarded_leaks={guarded_leaks}/{trials} PASS ({ms:.1f} ms)")
     return {"unguarded_factored": unguarded_factored, "guarded_leaks": guarded_leaks}
 
 

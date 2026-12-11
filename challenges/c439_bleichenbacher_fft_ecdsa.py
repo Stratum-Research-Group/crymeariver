@@ -70,7 +70,7 @@ def main():
     assert not csprng_ctrl_leaked, f"CSPRNG control should have noise-level bias, got {bias_csprng:.4f}"
 
     ms = (time.perf_counter() - t0) * 1000
-    print(f"C32 Bleichenbacher Fourier ECDSA (P-256, 2-bit bias, m={m}): 8-bit key suffix recovered (peak={best_bias:.4f}), csprng_ctrl={bias_csprng:.4f} PASS ({ms:.1f} ms)")
+    print(f"C439 Bleichenbacher Fourier ECDSA (P-256, 2-bit bias, m={m}): 8-bit key suffix recovered (peak={best_bias:.4f}), csprng_ctrl={bias_csprng:.4f} PASS ({ms:.1f} ms)")
 
 
 if __name__ == "__main__":

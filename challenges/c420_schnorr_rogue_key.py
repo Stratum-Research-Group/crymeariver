@@ -63,7 +63,7 @@ def main():
 
     assert ok_reuse == trials and ok_rogue == trials and pop_ctrl == 0
     ms = (time.perf_counter() - t0) * 1000
-    print(f"C47 Schnorr Nonce-Reuse & Rogue-Key: reuse={ok_reuse}/{trials} recovered, rogue_forged={ok_rogue}/{trials}, pop_ctrl={pop_ctrl}/{trials} ({ms:.1f} ms)")
+    print(f"C420 Schnorr Nonce-Reuse & Rogue-Key: reuse={ok_reuse}/{trials} recovered, rogue_forged={ok_rogue}/{trials}, pop_ctrl={pop_ctrl}/{trials} ({ms:.1f} ms)")
 
 
 if __name__ == "__main__":

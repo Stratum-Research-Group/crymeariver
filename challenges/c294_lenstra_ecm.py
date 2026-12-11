@@ -91,10 +91,10 @@ def main():
         if ecm_factor(p_only, B=100, curves=5, rng=rng) is not None:
             prime_ctrl += 1
 
-    assert ok >= 4, f"C75 failed: ok={ok}/{trials}, ctrl={prime_ctrl}/{trials}"
-    assert prime_ctrl == 0, f"C75 failed: ok={ok}/{trials}, ctrl={prime_ctrl}/{trials}"
+    assert ok >= 4, f"C294 failed: ok={ok}/{trials}, ctrl={prime_ctrl}/{trials}"
+    assert prime_ctrl == 0, f"C294 failed: ok={ok}/{trials}, ctrl={prime_ctrl}/{trials}"
     ms = (time.perf_counter() - t0) * 1000
-    print(f"C75 Lenstra ECM (20-bit factor in 120-bit N): {ok}/{trials} factored, prime_ctrl={prime_ctrl}/{trials} ({ms:.1f} ms)")
+    print(f"C294 Lenstra ECM (20-bit factor in 120-bit N): {ok}/{trials} factored, prime_ctrl={prime_ctrl}/{trials} ({ms:.1f} ms)")
 
 
 if __name__ == "__main__":

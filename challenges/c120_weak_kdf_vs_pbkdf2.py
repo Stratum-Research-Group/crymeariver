@@ -39,7 +39,7 @@ def main():
     assert pbkdf_ms > crack_ms / 100.0  # >100x slower per single guess than 10k SHA-256 guesses
 
     ms = (time.perf_counter() - t0) * 1000
-    print(f"C40 Weak KDF vs PBKDF2: SHA-256 10k crack={crack_ms:.1f} ms, PBKDF2(100k) 1-guess={pbkdf_ms:.1f} ms (est 10k={est_10k_s:.0f}s) PASS ({ms:.1f} ms)")
+    print(f"C120 Weak KDF vs PBKDF2: SHA-256 10k crack={crack_ms:.1f} ms, PBKDF2(100k) 1-guess={pbkdf_ms:.1f} ms (est 10k={est_10k_s:.0f}s) PASS ({ms:.1f} ms)")
 
 
 if __name__ == "__main__":

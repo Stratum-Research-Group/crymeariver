@@ -62,12 +62,12 @@ def main():
                 ok += 1
         ms = (time.perf_counter() - t0) * 1000
         assert ok > 0, f"Expected Shor sim to factor N={N}"
-        print(f"C12 Shor Sim (N={N}, a={a}): {ok}/20 runs factored ({ms:.1f} ms)")
+        print(f"C486 Shor Sim (N={N}, a={a}): {ok}/20 runs factored ({ms:.1f} ms)")
 
     # Negative control: prime modulus N=17 yields 0 non-trivial factors
     ctrl_ok = sum(1 for _ in range(20) if shor_sim(17, 3, rng) is not None)
     assert ctrl_ok == 0, f"Unexpected factor on prime control N=17: {ctrl_ok}"
-    print(f"C12 Shor Sim prime control (N=17, a=3): {ctrl_ok}/20 factored PASS")
+    print(f"C486 Shor Sim prime control (N=17, a=3): {ctrl_ok}/20 factored PASS")
     # State-vector QFT (FFT) period-finding for N=143 (11 x 13), a=2 (order r=60)
     from fractions import Fraction
     import numpy as np
@@ -89,7 +89,7 @@ def main():
                 break
     assert f1 * f2 == N_qft and f1 > 1 and f2 > 1
     ms = (time.perf_counter() - t0) * 1000
-    print(f"C12 Shor State-Vector QFT (N={N_qft}, Q={Q}): factored {f1} x {f2} ({ms:.1f} ms)")
+    print(f"C486 Shor State-Vector QFT (N={N_qft}, Q={Q}): factored {f1} x {f2} ({ms:.1f} ms)")
     print("RSA-2048 Resource Estimate (Gidney & Ekerå, Quantum 5, 433, 2021): ~20M noisy qubits, ~8 hours.")
 
 

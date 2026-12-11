@@ -71,7 +71,7 @@ def main():
     assert ok == trials
     assert oaep_ctrl == 0
     ms = (time.perf_counter() - t0) * 1000
-    print(f"C34 RSA LSB Parity Oracle (1024-bit): {ok}/{trials} recovered, oaep_ctrl={oaep_ctrl}/{trials} ({ms:.1f} ms)")
+    print(f"C311 RSA LSB Parity Oracle (1024-bit): {ok}/{trials} recovered, oaep_ctrl={oaep_ctrl}/{trials} ({ms:.1f} ms)")
 
 
 if __name__ == "__main__":

@@ -86,7 +86,7 @@ def main():
             pass
     assert unique_ctrl == 0
     ms = (time.perf_counter() - t0) * 1000
-    print(f"C45 ChaCha20-Poly1305 Nonce-Reuse: recovered (r, s) & forged valid tag PASS, unique_nonce_ctrl={unique_ctrl}/10 ({ms:.1f} ms)")
+    print(f"C216 ChaCha20-Poly1305 Nonce-Reuse: recovered (r, s) & forged valid tag PASS, unique_nonce_ctrl={unique_ctrl}/10 ({ms:.1f} ms)")
 
 
 if __name__ == "__main__":

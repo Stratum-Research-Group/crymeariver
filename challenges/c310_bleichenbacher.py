@@ -118,7 +118,7 @@ def main():
     ms = (time.perf_counter() - t0) * 1000
     q_counts.sort()
     print(
-        f"C10 Bleichenbacher ({key_bits}-bit): {trials}/{trials} recovered, "
+        f"C310 Bleichenbacher ({key_bits}-bit): {trials}/{trials} recovered, "
         f"implicit_reject_ctrl={ctrl_recovered}/{trials} | queries median={q_counts[len(q_counts)//2]}, max={max(q_counts)} ({ms:.1f} ms)"
     )
 

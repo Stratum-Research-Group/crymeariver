@@ -140,7 +140,7 @@ def main() -> dict[str, int]:
     assert pinned_ctrl == 0
     assert honest_table_forged_ctrl == 0
     print(
-        f"C570 Plookup Missing Table Commitment: unpinned_forged={unpinned_forged}/5, "
+        f"C609 Plookup Missing Table Commitment: unpinned_forged={unpinned_forged}/5, "
         f"pinned_ctrl={pinned_ctrl}/5, recurrence_ctrl={honest_table_forged_ctrl}/5"
     )
     return {"unpinned_forged": unpinned_forged, "pinned_ctrl": pinned_ctrl}

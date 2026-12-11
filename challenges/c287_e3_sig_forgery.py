@@ -64,7 +64,7 @@ def main():
     ms = (time.perf_counter() - t0) * 1000
     assert lax_ok == trials
     assert strict_ok == 0
-    print(f"C23 e=3 Sig Forgery (2048-bit): lax={lax_ok}/{trials}, strict_ctrl={strict_ok}/{trials} ({ms:.1f} ms)")
+    print(f"C287 e=3 Sig Forgery (2048-bit): lax={lax_ok}/{trials}, strict_ctrl={strict_ok}/{trials} ({ms:.1f} ms)")
 
 
 if __name__ == "__main__":

@@ -107,7 +107,7 @@ def main() -> None:
 
     assert glitched_recovered == len(SEEDS), f"Expected 5/5 CPA recoveries on glitched mask, got {glitched_recovered}"
     assert guarded_recovered == 0, f"Expected 0/5 CPA recoveries on dual-rail guarded mask, got {guarded_recovered}"
-    print(f"C713 Masked AES Glitch+CPA: glitched_recovered={glitched_recovered}/5, dual_rail_guarded={guarded_recovered}/5 PASS")
+    print(f"C827 Masked AES Glitch+CPA: glitched_recovered={glitched_recovered}/5, dual_rail_guarded={guarded_recovered}/5 PASS")
 
 
 if __name__ == "__main__":

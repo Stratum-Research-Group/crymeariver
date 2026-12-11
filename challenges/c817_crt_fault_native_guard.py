@@ -49,7 +49,7 @@ def main():
 
     assert valid_ok == trials and fault_leaks == 0
     ms = (time.perf_counter() - t0) * 1000
-    print(f"C53 Native C++20 CRT Fault Guard + OMP Batch: valid={valid_ok}/{trials}, fault_leaks={fault_leaks}/{trials}, omp_1k=PASS ({ms:.1f} ms)")
+    print(f"C817 Native C++20 CRT Fault Guard + OMP Batch: valid={valid_ok}/{trials}, fault_leaks={fault_leaks}/{trials}, omp_1k=PASS ({ms:.1f} ms)")
     return {"valid": valid_ok, "fault_leaks": fault_leaks}
 
 

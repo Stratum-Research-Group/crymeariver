@@ -34,7 +34,7 @@ def main():
     assert k_enc_safe != k_mac_safe
 
     ms = (time.perf_counter() - t0) * 1000
-    print(f"C52 HKDF Domain Separation: omitted_info_collision=1/1 PASS, domain_sep_ctrl=0/1 ({ms:.1f} ms)")
+    print(f"C123 HKDF Domain Separation: omitted_info_collision=1/1 PASS, domain_sep_ctrl=0/1 ({ms:.1f} ms)")
 
 
 if __name__ == "__main__":

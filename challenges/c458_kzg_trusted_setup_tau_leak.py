@@ -86,7 +86,7 @@ def main() -> None:
 
     assert leaked_forgeries == len(SEEDS), f"Expected 5/5 KZG openings forged with leaked tau, got {leaked_forgeries}"
     assert mpc_ceremony_ctrl == 0, f"Expected 0/5 forgeries under 2-party MPC ceremony, got {mpc_ceremony_ctrl}"
-    print(f"C714 KZG Toxic-Waste Forgery: leaked_tau_forged={leaked_forgeries}/5, mpc_ceremony_ctrl={mpc_ceremony_ctrl}/5 PASS")
+    print(f"C458 KZG Toxic-Waste Forgery: leaked_tau_forged={leaked_forgeries}/5, mpc_ceremony_ctrl={mpc_ceremony_ctrl}/5 PASS")
 
 
 if __name__ == "__main__":

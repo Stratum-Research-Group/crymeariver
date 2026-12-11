@@ -52,7 +52,7 @@ def main():
     assert ok == trials
     assert oaep_ctrl == 0
     ms = (time.perf_counter() - t0) * 1000
-    print(f"C90 RSA e=3 Low-Message Cube-Root: {ok}/{trials} recovered, oaep_ctrl={oaep_ctrl}/{trials} ({ms:.1f} ms)")
+    print(f"C242 RSA e=3 Low-Message Cube-Root: {ok}/{trials} recovered, oaep_ctrl={oaep_ctrl}/{trials} ({ms:.1f} ms)")
 
 
 if __name__ == "__main__":
