@@ -43,10 +43,10 @@
 ## 4. Reproducible Commands
 
 ```bash
-python3 challenges/c596_zk_r1cs_underconstrained_num2bits_alias.py
-python3 challenges/c610_zk_fri_low_degree_proximity_gap_forgery.py
-python3 challenges/c597_zk_stark_air_missing_boundary_constraint.py
-python3 challenges/c598_zk_logup_multiplicity_overflow_soundness.py
-python3 challenges/c202_zk_recursive_snark_frozen_heart_fiat_shamir.py
-python3 challenges/c841_chain_zk_rollup_l2_bridge_drain.py
+python3 challenges/c841_zk_r1cs_underconstrained_num2bits_alias.py
+python3 challenges/c855_zk_fri_low_degree_proximity_gap_forgery.py
+python3 challenges/c842_zk_stark_air_missing_boundary_constraint.py
+python3 challenges/c843_zk_logup_multiplicity_overflow_soundness.py
+python3 challenges/c287_zk_recursive_snark_frozen_heart_fiat_shamir.py
+python3 challenges/c1151_chain_zk_rollup_l2_bridge_drain.py
 ```

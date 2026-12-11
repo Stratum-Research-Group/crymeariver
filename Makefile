@@ -30,12 +30,12 @@ full: test
 bench-gpu: cuda
 	./batch_modexp
 	./c29_cayley_tensor_qubit
-	python3 challenges/c487_cayley_tensor_qubit.py
+	python3 challenges/c683_cayley_tensor_qubit.py
 
 test-cuda: cuda all
 	./batch_modexp
 	./c29_cayley_tensor_qubit
-	python3 challenges/c487_cayley_tensor_qubit.py
+	python3 challenges/c683_cayley_tensor_qubit.py
 	@echo "CUDA PARITY & THROUGHPUT GATE PASS"
 
 lint:

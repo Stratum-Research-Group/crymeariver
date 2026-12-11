@@ -66,22 +66,22 @@ def test_p384_hnp_24bit():
 
 
 def test_proper_challenges_smoke():
-    import challenges.c234_c2a_verify as c1
-    import challenges.c235_factoring_ladder as c2b
+    import challenges.c336_c2a_verify as c1
+    import challenges.c337_factoring_ladder as c2b
     assert c1.verify_rsa("C234", c1.RSA_896_N, c1.RSA_896_P, c1.RSA_896_Q, 896)["status"] == "PASS"
     assert c2b.pollard_rho_brent(131071 * 131101, seed=42) in (131071, 131101)
 
 
 def test_pqc_acvp():
     import pytest
-    import challenges.c314_pqc_acvp as c13
+    import challenges.c444_pqc_acvp as c13
     res = c13.main()
     if isinstance(res, dict) and res.get("skipped"):
         pytest.skip("kyber-py / dilithium-py not installed")
 
 
 def test_c11_ascad_smoke():
-    import challenges.c811_ascad_pca as c11
+    import challenges.c1114_ascad_pca as c11
     res = c11.main()
     assert res is not None, "data/ASCAD.h5 missing"
     med_real, med_ctrl = res
@@ -89,17 +89,17 @@ def test_c11_ascad_smoke():
 
 
 def test_c14_to_c23_smoke():
-    import challenges.c285_common_modulus as c14
-    import challenges.c416_pohlig_hellman as c15
-    import challenges.c417_invalid_curve_ecdh as c16
-    import challenges.c215_aes_gcm_nonce_reuse as c17
-    import challenges.c36_cbc_padding_oracle as c18
-    import challenges.c286_fermat_close_primes as c19
-    import challenges.c319_franklin_reiter as c20
-    import challenges.c55_mt19937_clone as c21
-    import challenges.c105_hash_length_extension as c22
-    import challenges.c287_e3_sig_forgery as c23
-    import challenges.c79_sha1_space_probes as c25
+    import challenges.c387_common_modulus as c14
+    import challenges.c566_pohlig_hellman as c15
+    import challenges.c567_invalid_curve_ecdh as c16
+    import challenges.c300_aes_gcm_nonce_reuse as c17
+    import challenges.c46_cbc_padding_oracle as c18
+    import challenges.c388_fermat_close_primes as c19
+    import challenges.c449_franklin_reiter as c20
+    import challenges.c91_mt19937_clone as c21
+    import challenges.c157_hash_length_extension as c22
+    import challenges.c389_e3_sig_forgery as c23
+    import challenges.c131_sha1_space_probes as c25
     c14.main()
     c15.main()
     c16.main()
@@ -114,53 +114,53 @@ def test_c14_to_c23_smoke():
 
 
 def test_c24_to_c28_smoke():
-    import challenges.c331_lwe_bkz_ladder as c24
-    import challenges.c806_kocher_timing as c27
-    import challenges.c418_ecdsa_lcg_nonces as c28
+    import challenges.c461_lwe_bkz_ladder as c24
+    import challenges.c1109_kocher_timing as c27
+    import challenges.c568_ecdsa_lcg_nonces as c28
     c24.main()
     c27.main()
     c28.main()
 
 
 def test_c25_space_probes():
-    import challenges.c79_sha1_space_probes as c25
+    import challenges.c131_sha1_space_probes as c25
     c25.main()
 
 
 def test_c29_cayley_tensor_qubit():
-    import challenges.c487_cayley_tensor_qubit as c29
+    import challenges.c683_cayley_tensor_qubit as c29
     c29.main()
 
 
 def test_c30_babai_cvp():
-    import challenges.c320_babai_cvp as c30
+    import challenges.c450_babai_cvp as c30
     c30.main()
 
 
 def test_c31_lwe_babai_cvp():
-    import challenges.c321_lwe_babai_cvp as c31
+    import challenges.c451_lwe_babai_cvp as c31
     c31.main()
 
 
 def test_c32_bleichenbacher_fft_ecdsa():
-    import challenges.c439_bleichenbacher_fft_ecdsa as c32
+    import challenges.c589_bleichenbacher_fft_ecdsa as c32
     c32.main()
 
 
 def test_c34_to_c36_smoke():
-    import challenges.c311_rsa_lsb_oracle as c34
-    import challenges.c14_cbc_bitflip as c35
-    import challenges.c346_ecdsa_malleability as c36
+    import challenges.c413_rsa_lsb_oracle as c34
+    import challenges.c24_cbc_bitflip as c35
+    import challenges.c496_ecdsa_malleability as c36
     c34.main()
     c35.main()
     c36.main()
 
 
 def test_c37_to_c40_smoke():
-    import challenges.c322_hastad_e5 as c37
-    import challenges.c419_dh_small_subgroup as c38
-    import challenges.c164_aes_ctr_nonce_reuse as c39
-    import challenges.c120_weak_kdf_vs_pbkdf2 as c40
+    import challenges.c452_hastad_e5 as c37
+    import challenges.c569_dh_small_subgroup as c38
+    import challenges.c249_aes_ctr_nonce_reuse as c39
+    import challenges.c189_weak_kdf_vs_pbkdf2 as c40
     c37.main()
     c38.main()
     c39.main()
@@ -168,10 +168,10 @@ def test_c37_to_c40_smoke():
 
 
 def test_c41_to_c44_smoke():
-    import challenges.c288_weak_prng_rsa as c41
-    import challenges.c15_aes_ecb_distinguisher as c42
-    import challenges.c807_hmac_timing as c43
-    import challenges.c618_shamir_feldman_vss as c44
+    import challenges.c390_weak_prng_rsa as c41
+    import challenges.c25_aes_ecb_distinguisher as c42
+    import challenges.c1110_hmac_timing as c43
+    import challenges.c886_shamir_feldman_vss as c44
     c41.main()
     c42.main()
     c43.main()
@@ -179,10 +179,10 @@ def test_c41_to_c44_smoke():
 
 
 def test_c45_to_c48_smoke():
-    import challenges.c216_chacha20_poly1305_nonce_reuse as c45
-    import challenges.c756_rsa_blinding as c46
-    import challenges.c420_schnorr_rogue_key as c47
-    import challenges.c347_x25519_small_order as c48
+    import challenges.c301_chacha20_poly1305_nonce_reuse as c45
+    import challenges.c1059_rsa_blinding as c46
+    import challenges.c570_schnorr_rogue_key as c47
+    import challenges.c497_x25519_small_order as c48
     c45.main()
     c46.main()
     c47.main()
@@ -190,10 +190,10 @@ def test_c45_to_c48_smoke():
 
 
 def test_c49_to_c52_smoke():
-    import challenges.c121_merkle_second_preimage as c49
-    import challenges.c122_jwt_key_confusion as c50
-    import challenges.c348_dh_mitm_vs_signed_ecdhe as c51
-    import challenges.c123_hkdf_domain_separation as c52
+    import challenges.c190_merkle_second_preimage as c49
+    import challenges.c191_jwt_key_confusion as c50
+    import challenges.c498_dh_mitm_vs_signed_ecdhe as c51
+    import challenges.c192_hkdf_domain_separation as c52
     c49.main()
     c50.main()
     c51.main()
@@ -201,10 +201,10 @@ def test_c49_to_c52_smoke():
 
 
 def test_c53_to_c56_smoke():
-    import challenges.c817_crt_fault_native_guard as c53
-    import challenges.c165_aes_gcm_non96_iv as c54
-    import challenges.c289_textbook_rsa_homomorphism as c55
-    import challenges.c619_shamir_biased_coeff as c56
+    import challenges.c1123_crt_fault_native_guard as c53
+    import challenges.c250_aes_gcm_non96_iv as c54
+    import challenges.c391_textbook_rsa_homomorphism as c55
+    import challenges.c887_shamir_biased_coeff as c56
     c53.main()
     c54.main()
     c55.main()
@@ -212,10 +212,10 @@ def test_c53_to_c56_smoke():
 
 
 def test_c57_to_c60_smoke():
-    import challenges.c238_rsa_pss_vs_pkcs1v15 as c57
-    import challenges.c166_chacha20_nonce_reuse as c58
-    import challenges.c757_ct_sbox_lookup as c59
-    import challenges.c349_ed25519_context_sep as c60
+    import challenges.c340_rsa_pss_vs_pkcs1v15 as c57
+    import challenges.c251_chacha20_nonce_reuse as c58
+    import challenges.c1060_ct_sbox_lookup as c59
+    import challenges.c499_ed25519_context_sep as c60
     c57.main()
     c58.main()
     c59.main()
@@ -223,10 +223,10 @@ def test_c57_to_c60_smoke():
 
 
 def test_c61_to_c64_smoke():
-    import challenges.c808_ct_memcmp as c61
-    import challenges.c290_manger_oracle as c62
-    import challenges.c350_x25519_clamping as c63
-    import challenges.c421_hybrid_x25519_mlkem as c64
+    import challenges.c1111_ct_memcmp as c61
+    import challenges.c392_manger_oracle as c62
+    import challenges.c500_x25519_clamping as c63
+    import challenges.c571_hybrid_x25519_mlkem as c64
     c61.main()
     c62.main()
     c63.main()
@@ -234,10 +234,10 @@ def test_c61_to_c64_smoke():
 
 
 def test_c65_to_c68_smoke():
-    import challenges.c758_ct_select_u64 as c65
-    import challenges.c167_siv_nonce_misuse_resistant as c66
-    import challenges.c422_hybrid_ed25519_mldsa as c67
-    import challenges.c239_wiener_vs_bd_boundary as c68
+    import challenges.c1061_ct_select_u64 as c65
+    import challenges.c252_siv_nonce_misuse_resistant as c66
+    import challenges.c572_hybrid_ed25519_mldsa as c67
+    import challenges.c341_wiener_vs_bd_boundary as c68
     c65.main()
     c66.main()
     c67.main()
@@ -245,10 +245,10 @@ def test_c65_to_c68_smoke():
 
 
 def test_c69_to_c72_smoke():
-    import challenges.c240_pollard_rho_dlog as c69
-    import challenges.c73_birthday_collision as c70
-    import challenges.c124_cbcmac_forgery as c71
-    import challenges.c291_rsa_leaked_dp as c72
+    import challenges.c342_pollard_rho_dlog as c69
+    import challenges.c125_birthday_collision as c70
+    import challenges.c193_cbcmac_forgery as c71
+    import challenges.c393_rsa_leaked_dp as c72
     c69.main()
     c70.main()
     c71.main()
@@ -256,10 +256,10 @@ def test_c69_to_c72_smoke():
 
 
 def test_c73_to_c76_smoke():
-    import challenges.c292_pollard_p_minus_1 as c73
-    import challenges.c293_williams_p_plus_1 as c74
-    import challenges.c294_lenstra_ecm as c75
-    import challenges.c759_ct_cswap_u64 as c76
+    import challenges.c394_pollard_p_minus_1 as c73
+    import challenges.c395_williams_p_plus_1 as c74
+    import challenges.c396_lenstra_ecm as c75
+    import challenges.c1062_ct_cswap_u64 as c76
     c73.main()
     c74.main()
     c75.main()
@@ -267,10 +267,10 @@ def test_c73_to_c76_smoke():
 
 
 def test_c77_to_c80_smoke():
-    import challenges.c858_suite_pca_telemetry as c77
-    import challenges.c323_hastad_linear_scale as c78
-    import challenges.c217_aes_gcm_multiblock_aad as c79
-    import challenges.c760_ct_add_sub_mod64 as c80
+    import challenges.c1168_suite_pca_telemetry as c77
+    import challenges.c453_hastad_linear_scale as c78
+    import challenges.c302_aes_gcm_multiblock_aad as c79
+    import challenges.c1063_ct_add_sub_mod64 as c80
     c77.main()
     c78.main()
     c79.main()
@@ -278,10 +278,10 @@ def test_c77_to_c80_smoke():
 
 
 def test_c81_to_c84_smoke():
-    import challenges.c761_ct_mul_inv_mod64 as c81
-    import challenges.c241_rsa_cross_mode_confusion as c82
-    import challenges.c620_elgamal_malleability_reuse as c83
-    import challenges.c80_sha3_sponge_immunity as c84
+    import challenges.c1064_ct_mul_inv_mod64 as c81
+    import challenges.c343_rsa_cross_mode_confusion as c82
+    import challenges.c888_elgamal_malleability_reuse as c83
+    import challenges.c132_sha3_sponge_immunity as c84
     c81.main()
     c82.main()
     c83.main()
@@ -289,10 +289,10 @@ def test_c81_to_c84_smoke():
 
 
 def test_c85_to_c88_smoke():
-    import challenges.c621_paillier_malleability as c85
-    import challenges.c818_crt_fault_vs_native as c86
-    import challenges.c112_scrypt_vs_sha256 as c87
-    import challenges.c762_ct_eq_lt_u64 as c88
+    import challenges.c889_paillier_malleability as c85
+    import challenges.c1124_crt_fault_vs_native as c86
+    import challenges.c181_scrypt_vs_sha256 as c87
+    import challenges.c1065_ct_eq_lt_u64 as c88
     c85.main()
     c86.main()
     c87.main()
@@ -300,12 +300,12 @@ def test_c85_to_c88_smoke():
 
 
 def test_c89_to_c94_smoke():
-    import challenges.c763_ct_zero_nonzero as c89
-    import challenges.c242_rsa_e3_low_msg as c90
-    import challenges.c351_forward_secrecy_ecdhe as c91
-    import challenges.c168_chacha20_aad_tag_integrity as c92
-    import challenges.c352_ed25519_batch_verify as c93
-    import challenges.c125_hkdf_entropy_extract as c94
+    import challenges.c1066_ct_zero_nonzero as c89
+    import challenges.c344_rsa_e3_low_msg as c90
+    import challenges.c501_forward_secrecy_ecdhe as c91
+    import challenges.c253_chacha20_aad_tag_integrity as c92
+    import challenges.c502_ed25519_batch_verify as c93
+    import challenges.c194_hkdf_entropy_extract as c94
     c89.main()
     c90.main()
     c91.main()
@@ -315,12 +315,12 @@ def test_c89_to_c94_smoke():
 
 
 def test_c95_to_c100_smoke():
-    import challenges.c764_ct_memzero as c95
-    import challenges.c169_aes_gcm_tag_truncation as c96
-    import challenges.c859_sig_size_speed_bench as c97
-    import challenges.c353_dh_generator_validation as c98
-    import challenges.c535_lamport_ots_reuse as c99
-    import challenges.c860_milestone_integrity as c100
+    import challenges.c1067_ct_memzero as c95
+    import challenges.c254_aes_gcm_tag_truncation as c96
+    import challenges.c1169_sig_size_speed_bench as c97
+    import challenges.c503_dh_generator_validation as c98
+    import challenges.c774_lamport_ots_reuse as c99
+    import challenges.c1170_milestone_integrity as c100
     c95.main()
     c96.main()
     c97.main()
@@ -333,12 +333,12 @@ def test_c95_to_c100_smoke():
 
 
 def test_c101_to_c106_smoke():
-    import challenges.c536_wots_checksum_forgery as c101
-    import challenges.c725_hpke_context_binding as c102
-    import challenges.c765_ct_memcpy_if as c103
-    import challenges.c126_hmac_short_key_bruteforce as c104
-    import challenges.c127_pbkdf2_salt_reuse as c105
-    import challenges.c81_merkle_inclusion_proof as c106
+    import challenges.c775_wots_checksum_forgery as c101
+    import challenges.c1010_hpke_context_binding as c102
+    import challenges.c1068_ct_memcpy_if as c103
+    import challenges.c195_hmac_short_key_bruteforce as c104
+    import challenges.c196_pbkdf2_salt_reuse as c105
+    import challenges.c133_merkle_inclusion_proof as c106
     r101 = c101.main()
     assert r101["forged_no_csum"] == r101["trials"] and r101["forged_with_csum"] == 0
     r102 = c102.main()
@@ -353,12 +353,12 @@ def test_c101_to_c106_smoke():
 
 
 def test_c107_to_c112_smoke():
-    import challenges.c170_aead_key_commitment as c107
-    import challenges.c766_ct_cswap_bytes as c108
-    import challenges.c354_ecdsa_rfc6979_determinism as c109
-    import challenges.c622_shamir_share_refresh as c110
-    import challenges.c243_rsa_pss_salt_length as c111
-    import challenges.c128_hkdf_expand_limit as c112
+    import challenges.c255_aead_key_commitment as c107
+    import challenges.c1069_ct_cswap_bytes as c108
+    import challenges.c504_ecdsa_rfc6979_determinism as c109
+    import challenges.c890_shamir_share_refresh as c110
+    import challenges.c345_rsa_pss_salt_length as c111
+    import challenges.c197_hkdf_expand_limit as c112
     c107.main()
     c108.main()
     c109.main()
@@ -368,12 +368,12 @@ def test_c107_to_c112_smoke():
 
 
 def test_c113_to_c118_smoke():
-    import challenges.c171_aes_gcm_zero_iv_leak as c113
-    import challenges.c767_ct_minmax_u64 as c114
-    import challenges.c355_ed25519_canonical_s_check as c115
-    import challenges.c244_rsa_oaep_label_binding as c116
-    import challenges.c129_hmac_truncation_forgery as c117
-    import challenges.c356_p256_offcurve_point_rejection as c118
+    import challenges.c256_aes_gcm_zero_iv_leak as c113
+    import challenges.c1070_ct_minmax_u64 as c114
+    import challenges.c505_ed25519_canonical_s_check as c115
+    import challenges.c346_rsa_oaep_label_binding as c116
+    import challenges.c198_hmac_truncation_forgery as c117
+    import challenges.c506_p256_offcurve_point_rejection as c118
     c113.main()
     c114.main()
     c115.main()
@@ -383,12 +383,12 @@ def test_c113_to_c118_smoke():
 
 
 def test_c119_to_c124_smoke():
-    import challenges.c172_aes_gmac_aad_only as c119
-    import challenges.c768_ct_rotate_u64 as c120
-    import challenges.c357_x448_key_agreement as c121
-    import challenges.c358_ed448_sign_verify as c122
-    import challenges.c173_aes_key_wrap_rfc3394 as c123
-    import challenges.c174_poly1305_mac_standalone as c124
+    import challenges.c257_aes_gmac_aad_only as c119
+    import challenges.c1071_ct_rotate_u64 as c120
+    import challenges.c507_x448_key_agreement as c121
+    import challenges.c508_ed448_sign_verify as c122
+    import challenges.c258_aes_key_wrap_rfc3394 as c123
+    import challenges.c259_poly1305_mac_standalone as c124
     c119.main()
     c120.main()
     c121.main()
@@ -398,12 +398,12 @@ def test_c119_to_c124_smoke():
 
 
 def test_c125_to_c130_smoke():
-    import challenges.c175_aes_key_wrap_with_padding as c125
-    import challenges.c769_ct_bswap_popcount64 as c126
-    import challenges.c82_blake2b_keyed_mac as c127
-    import challenges.c74_shake256_xof_domain_sep as c128
-    import challenges.c176_aes_ccm_aead as c129
-    import challenges.c130_hkdf_expand_equivalence as c130
+    import challenges.c260_aes_key_wrap_with_padding as c125
+    import challenges.c1072_ct_bswap_popcount64 as c126
+    import challenges.c134_blake2b_keyed_mac as c127
+    import challenges.c126_shake256_xof_domain_sep as c128
+    import challenges.c261_aes_ccm_aead as c129
+    import challenges.c199_hkdf_expand_equivalence as c130
     c125.main()
     c126.main()
     c127.main()
@@ -413,12 +413,12 @@ def test_c125_to_c130_smoke():
 
 
 def test_c131_to_c136_smoke():
-    import challenges.c177_aes_gcmsiv_nonce_misuse as c131
-    import challenges.c131_scrypt_cost_scaling as c132
-    import challenges.c770_ct_clz_ctz64 as c133
-    import challenges.c359_ecdsa_secp256k1_low_s as c134
-    import challenges.c75_sha512_256_distinct_iv as c135
-    import challenges.c360_x509_ed25519_cert_verify as c136
+    import challenges.c262_aes_gcmsiv_nonce_misuse as c131
+    import challenges.c200_scrypt_cost_scaling as c132
+    import challenges.c1073_ct_clz_ctz64 as c133
+    import challenges.c509_ecdsa_secp256k1_low_s as c134
+    import challenges.c127_sha512_256_distinct_iv as c135
+    import challenges.c510_x509_ed25519_cert_verify as c136
     r131 = c131.main()
     assert r131["distinct_cts"] == 20 and r131["tamper_bypass"] == 0
     r132 = c132.main()
@@ -434,12 +434,12 @@ def test_c131_to_c136_smoke():
 
 
 def test_c137_to_c142_smoke():
-    import challenges.c178_aes_ocb3_aead as c137
-    import challenges.c976_x509_ca_chain_verify as c138
-    import challenges.c771_ct_absdiff_satsub_u64 as c139
-    import challenges.c132_hkdf_sha512_ceiling as c140
-    import challenges.c245_rsa_oaep_ind_cpa as c141
-    import challenges.c83_hmac_sha3_256_integrity as c142
+    import challenges.c263_aes_ocb3_aead as c137
+    import challenges.c1286_x509_ca_chain_verify as c138
+    import challenges.c1074_ct_absdiff_satsub_u64 as c139
+    import challenges.c201_hkdf_sha512_ceiling as c140
+    import challenges.c347_rsa_oaep_ind_cpa as c141
+    import challenges.c135_hmac_sha3_256_integrity as c142
     r137 = c137.main()
     assert r137["valid_ok"] == 20 and r137["aad_bypass"] == 0 and r137["ct_bypass"] == 0
     r138 = c138.main()
@@ -455,12 +455,12 @@ def test_c137_to_c142_smoke():
 
 
 def test_c143_to_c148_smoke():
-    import challenges.c37_aes_ecb_byte_at_a_time as c143
-    import challenges.c38_aes_cbc_iv_equals_key as c144
-    import challenges.c423_ecdsa_related_nonce_offset as c145
-    import challenges.c295_rsa_blind_sig_forgery as c146
-    import challenges.c56_rc4_second_byte_bias as c147
-    import challenges.c67_truncated_lcg_crack as c148
+    import challenges.c47_aes_ecb_byte_at_a_time as c143
+    import challenges.c48_aes_cbc_iv_equals_key as c144
+    import challenges.c573_ecdsa_related_nonce_offset as c145
+    import challenges.c397_rsa_blind_sig_forgery as c146
+    import challenges.c92_rc4_second_byte_bias as c147
+    import challenges.c103_truncated_lcg_crack as c148
     r143 = c143.main()
     assert r143["ecb_recovered"] == 10 and r143["cbc_ctrl_recovered"] == 0
     r144 = c144.main()
@@ -476,13 +476,13 @@ def test_c143_to_c148_smoke():
 
 
 def test_c149_to_c155_smoke():
-    import challenges.c39_aes_ecb_cut_and_paste as c149
-    import challenges.c16_aes_ctr_bitflip_privilege as c150
-    import challenges.c68_repeating_key_xor_crack as c151
-    import challenges.c296_rsa_leaked_d_factoring as c152
-    import challenges.c69_xorshift32_state_inversion as c153
-    import challenges.c297_rabin_cca_factoring as c154
-    import challenges.c40_aes_ecb_random_prefix_oracle as c155
+    import challenges.c49_aes_ecb_cut_and_paste as c149
+    import challenges.c26_aes_ctr_bitflip_privilege as c150
+    import challenges.c104_repeating_key_xor_crack as c151
+    import challenges.c398_rsa_leaked_d_factoring as c152
+    import challenges.c105_xorshift32_state_inversion as c153
+    import challenges.c399_rabin_cca_factoring as c154
+    import challenges.c50_aes_ecb_random_prefix_oracle as c155
     r149 = c149.main()
     assert r149["forged"] == 20 and r149["gcm_ctrl"] == 0
     r150 = c150.main()
@@ -500,13 +500,13 @@ def test_c149_to_c155_smoke():
 
 
 def test_c156_to_c162_smoke():
-    import challenges.c41_ctr_many_time_pad_crack as c156
-    import challenges.c726_srp_zero_key_bypass as c157
-    import challenges.c424_ecdsa_small_k_bruteforce as c158
-    import challenges.c159_cbc_mac_iv_forgery as c159
-    import challenges.c106_joux_multicollision as c160
-    import challenges.c324_knapsack_lll_break as c161
-    import challenges.c298_rsa_leaked_phi_factoring as c162
+    import challenges.c51_ctr_many_time_pad_crack as c156
+    import challenges.c1011_srp_zero_key_bypass as c157
+    import challenges.c574_ecdsa_small_k_bruteforce as c158
+    import challenges.c228_cbc_mac_iv_forgery as c159
+    import challenges.c158_joux_multicollision as c160
+    import challenges.c454_knapsack_lll_break as c161
+    import challenges.c400_rsa_leaked_phi_factoring as c162
     r156 = c156.main()
     assert r156["reused_recovered"] == 10 and r156["unique_ctrl"] == 0
     r157 = c157.main()
@@ -529,11 +529,11 @@ def test_c156_to_c162_smoke():
 
 def test_c163_to_c168_smoke():
     import challenges.c5_hill_cipher_kpa_break as c163
-    import challenges.c42_mitm_double_aes as c164
-    import challenges.c70_lfsr_berlekamp_massey as c165
-    import challenges.c425_bsgs_dlog_32bit as c166
-    import challenges.c107_crc32_linearity_forgery as c167
-    import challenges.c426_ecdsa_cross_user_nonce_reuse as c168
+    import challenges.c52_mitm_double_aes as c164
+    import challenges.c106_lfsr_berlekamp_massey as c165
+    import challenges.c575_bsgs_dlog_32bit as c166
+    import challenges.c159_crc32_linearity_forgery as c167
+    import challenges.c576_ecdsa_cross_user_nonce_reuse as c168
     r163 = c163.main()
     assert r163["hill_recovered"] == 20 and r163["aes_ctrl"] == 0
     r164 = c164.main()
@@ -550,12 +550,12 @@ def test_c163_to_c168_smoke():
 
 def test_c169_to_c175_smoke():
     import challenges.c6_affine_cipher_kpa_break as c169
-    import challenges.c43_aes_cfb_bitflip_forgery as c170
-    import challenges.c44_aes_ofb_iv_reuse as c171
-    import challenges.c246_dixon_random_squares as c172
-    import challenges.c657_shamir_additive_malleability as c173
-    import challenges.c427_elgamal_small_order_gen as c174
-    import challenges.c45_feistel_2round_kpa_break as c175
+    import challenges.c53_aes_cfb_bitflip_forgery as c170
+    import challenges.c54_aes_ofb_iv_reuse as c171
+    import challenges.c348_dixon_random_squares as c172
+    import challenges.c925_shamir_additive_malleability as c173
+    import challenges.c577_elgamal_small_order_gen as c174
+    import challenges.c55_feistel_2round_kpa_break as c175
     r169 = c169.main()
     assert r169["affine_recovered"] == 20 and r169["aes_ctrl"] == 0
     r170 = c170.main()
@@ -573,12 +573,12 @@ def test_c169_to_c175_smoke():
 
 
 def test_c176_to_c181_smoke():
-    import challenges.c247_rsa_common_prime_multi_target as c176
-    import challenges.c46_aes_cbc_chosen_iv_distinguisher as c177
+    import challenges.c349_rsa_common_prime_multi_target as c176
+    import challenges.c56_aes_cbc_chosen_iv_distinguisher as c177
     import challenges.c1_caesar_chi_squared_break as c178
-    import challenges.c361_ecdsa_zero_sig_bypass as c179
-    import challenges.c248_rsa_degenerate_e1 as c180
-    import challenges.c57_otp_crib_drag_recovery as c181
+    import challenges.c511_ecdsa_zero_sig_bypass as c179
+    import challenges.c350_rsa_degenerate_e1 as c180
+    import challenges.c93_otp_crib_drag_recovery as c181
     r176 = c176.main()
     assert r176["vuln_factored"] == 10 and r176["ctrl_factored"] == 0
     r177 = c177.main()
@@ -594,11 +594,11 @@ def test_c176_to_c181_smoke():
 
 
 def test_c182_to_c187_smoke():
-    import challenges.c299_pollard_pm1_factoring as c182
-    import challenges.c300_pollard_rho_dlog as c183
-    import challenges.c301_rsa_small_m_cuberoot as c184
-    import challenges.c727_dh_unauthenticated_mitm as c185
-    import challenges.c84_cbcmac_length_extension as c186
+    import challenges.c401_pollard_pm1_factoring as c182
+    import challenges.c402_pollard_rho_dlog as c183
+    import challenges.c403_rsa_small_m_cuberoot as c184
+    import challenges.c1012_dh_unauthenticated_mitm as c185
+    import challenges.c136_cbcmac_length_extension as c186
     import challenges.c7_vigenere_ic_break as c187
     r182 = c182.main()
     assert r182["factored"] == 10 and r182["safe_ctrl"] == 0
@@ -615,10 +615,10 @@ def test_c182_to_c187_smoke():
 
 
 def test_c188_to_c192_smoke():
-    import challenges.c302_rsa_crt_dp_dq_mismatch as c188
-    import challenges.c17_ecb_block_reordering as c189
-    import challenges.c428_dsa_nonce_reuse_recovery as c190
-    import challenges.c133_hmac_equivalent_keys as c191
+    import challenges.c404_rsa_crt_dp_dq_mismatch as c188
+    import challenges.c27_ecb_block_reordering as c189
+    import challenges.c578_dsa_nonce_reuse_recovery as c190
+    import challenges.c202_hmac_equivalent_keys as c191
     import challenges.c8_columnar_transposition_break as c192
     r188 = c188.main()
     assert r188["factored"] == 20 and r188["guarded_ctrl"] == 0
@@ -633,12 +633,12 @@ def test_c188_to_c192_smoke():
 
 
 def test_c193_to_c198_smoke():
-    import challenges.c303_rsa_small_crt_dp as c193
-    import challenges.c18_cbc_tail_truncation_forgery as c194
-    import challenges.c429_ecdsa_partial_nonce_search as c195
-    import challenges.c658_paillier_reused_r_leak as c196
+    import challenges.c405_rsa_small_crt_dp as c193
+    import challenges.c28_cbc_tail_truncation_forgery as c194
+    import challenges.c579_ecdsa_partial_nonce_search as c195
+    import challenges.c926_paillier_reused_r_leak as c196
     import challenges.c9_rail_fence_cipher_break as c197
-    import challenges.c19_xtea_reduced_round_diff as c198
+    import challenges.c29_xtea_reduced_round_diff as c198
     r193 = c193.main()
     assert r193["factored"] == 10 and r193["full_dp_ctrl"] == 0
     r194 = c194.main()
@@ -654,8 +654,8 @@ def test_c193_to_c198_smoke():
 
 
 def test_c199_to_c200_smoke():
-    import challenges.c430_schnorr_nonce_reuse_recovery as c199
-    import challenges.c861_bicentennial_milestone_gate as c200
+    import challenges.c580_schnorr_nonce_reuse_recovery as c199
+    import challenges.c1171_bicentennial_milestone_gate as c200
     r199 = c199.main()
     assert r199["recovered"] == 20 and r199["distinct_ctrl"] == 0
     if not (Path(__file__).resolve().parent.parent / "RESULTS.json").exists():
@@ -666,10 +666,10 @@ def test_c199_to_c200_smoke():
 
 
 def test_c201_to_c205_smoke():
-    import challenges.c179_aes_gcm_siv_vs_gcm_nonce_reuse as c201
-    import challenges.c304_rsa_pkcs1v15_bleichenbacher_06_cube as c202
-    import challenges.c431_ecdsa_sighash_single_bug as c203
-    import challenges.c85_md_chosen_prefix_collision as c204
+    import challenges.c264_aes_gcm_siv_vs_gcm_nonce_reuse as c201
+    import challenges.c406_rsa_pkcs1v15_bleichenbacher_06_cube as c202
+    import challenges.c581_ecdsa_sighash_single_bug as c203
+    import challenges.c137_md_chosen_prefix_collision as c204
     import challenges.c10_substitution_cipher_bigram_break as c205
     r201 = c201.main()
     assert r201["gcm_recovered"] == 20 and r201["gcmsiv_ctrl"] == 0
@@ -684,12 +684,12 @@ def test_c201_to_c205_smoke():
 
 
 def test_c206_to_c211_smoke():
-    import challenges.c325_rsa_small_e_coppersmith_pad as c206
-    import challenges.c180_chacha20_poly1305_poly_key_reuse as c207
-    import challenges.c160_jwt_alg_none_bypass as c208
-    import challenges.c362_ecdh_twist_security_leak as c209
-    import challenges.c47_des_weak_key_involution as c210
-    import challenges.c134_pbkdf2_hmac_key_wrap_equiv as c211
+    import challenges.c455_rsa_small_e_coppersmith_pad as c206
+    import challenges.c265_chacha20_poly1305_poly_key_reuse as c207
+    import challenges.c229_jwt_alg_none_bypass as c208
+    import challenges.c512_ecdh_twist_security_leak as c209
+    import challenges.c57_des_weak_key_involution as c210
+    import challenges.c203_pbkdf2_hmac_key_wrap_equiv as c211
     r206 = c206.main()
     assert r206["recovered"] == 20 and r206["oaep_ctrl"] == 0
     r207 = c207.main()
@@ -705,12 +705,12 @@ def test_c206_to_c211_smoke():
 
 
 def test_c212_to_c218_smoke():
-    import challenges.c305_rsa_malleable_unpadded_multiply as c212
-    import challenges.c218_aes_gcm_short_nonce_collision as c213
-    import challenges.c432_ecdsa_pubkey_recovery_ambiguity as c214
-    import challenges.c659_elgamal_ciphertext_malleability as c215
-    import challenges.c86_sha256_xor_mac_forgery as c216
-    import challenges.c71_rc4_weak_iv_fms_bias as c217
+    import challenges.c407_rsa_malleable_unpadded_multiply as c212
+    import challenges.c303_aes_gcm_short_nonce_collision as c213
+    import challenges.c582_ecdsa_pubkey_recovery_ambiguity as c214
+    import challenges.c927_elgamal_ciphertext_malleability as c215
+    import challenges.c138_sha256_xor_mac_forgery as c216
+    import challenges.c107_rc4_weak_iv_fms_bias as c217
     import challenges.c11_playfair_digraph_symmetry_break as c218
     r212 = c212.main()
     assert r212["recovered"] == 20 and r212["oaep_ctrl"] == 0
@@ -729,13 +729,13 @@ def test_c212_to_c218_smoke():
 
 
 def test_c219_to_c225_smoke():
-    import challenges.c249_rsa_multi_prime_shared_factor as c219
-    import challenges.c48_aes_cbc_iv_first_block_forge as c220
-    import challenges.c363_ed25519_small_order_pubkey_bypass as c221
-    import challenges.c433_dh_composite_modulus_crt as c222
-    import challenges.c135_hmac_prefix_oracle_forgery as c223
-    import challenges.c20_feistel_slide_attack_distinguisher as c224
-    import challenges.c181_aes_ctr_counter_wrap_reuse as c225
+    import challenges.c351_rsa_multi_prime_shared_factor as c219
+    import challenges.c58_aes_cbc_iv_first_block_forge as c220
+    import challenges.c513_ed25519_small_order_pubkey_bypass as c221
+    import challenges.c583_dh_composite_modulus_crt as c222
+    import challenges.c204_hmac_prefix_oracle_forgery as c223
+    import challenges.c30_feistel_slide_attack_distinguisher as c224
+    import challenges.c266_aes_ctr_counter_wrap_reuse as c225
     r219 = c219.main()
     assert r219["shared_factored"] == 10 and r219["indep_ctrl"] == 0
     r220 = c220.main()
@@ -753,12 +753,12 @@ def test_c219_to_c225_smoke():
 
 
 def test_c226_to_c232_smoke():
-    import challenges.c306_rsa_fermat_imbalanced_shift as c226
-    import challenges.c182_aes_gcm_zero_ghash_key_forgery as c227
-    import challenges.c364_ecdsa_hash_truncation_confusion as c228
-    import challenges.c623_shamir_threshold_boundary as c229
-    import challenges.c21_speck_reduced_round_diff as c230
-    import challenges.c108_crc16_linearity_patch as c231
+    import challenges.c408_rsa_fermat_imbalanced_shift as c226
+    import challenges.c267_aes_gcm_zero_ghash_key_forgery as c227
+    import challenges.c514_ecdsa_hash_truncation_confusion as c228
+    import challenges.c891_shamir_threshold_boundary as c229
+    import challenges.c31_speck_reduced_round_diff as c230
+    import challenges.c160_crc16_linearity_patch as c231
     import challenges.c2_atbash_involution_break as c232
     r226 = c226.main()
     assert r226["factored"] == 10 and r226["random_ctrl"] == 0
@@ -777,13 +777,13 @@ def test_c226_to_c232_smoke():
 
 
 def test_c233_to_c239_smoke():
-    import challenges.c250_rsa_reused_prime_different_e as c233
-    import challenges.c22_aes_cbc_iv_reuse_prefix_leak as c234
-    import challenges.c434_ecdsa_cross_domain_k_reuse as c235
-    import challenges.c136_hkdf_salt_zero_vs_empty as c236
-    import challenges.c49_tea_equivalent_keys_property as c237
+    import challenges.c352_rsa_reused_prime_different_e as c233
+    import challenges.c32_aes_cbc_iv_reuse_prefix_leak as c234
+    import challenges.c584_ecdsa_cross_domain_k_reuse as c235
+    import challenges.c205_hkdf_salt_zero_vs_empty as c236
+    import challenges.c59_tea_equivalent_keys_property as c237
     import challenges.c3_rot13_self_inverse_break as c238
-    import challenges.c109_merkle_tree_odd_leaf_duplication as c239
+    import challenges.c161_merkle_tree_odd_leaf_duplication as c239
     r233 = c233.main()
     assert r233["recovered"] == 20 and r233["indep_ctrl"] == 0
     r234 = c234.main()
@@ -801,13 +801,13 @@ def test_c233_to_c239_smoke():
 
 
 def test_c240_to_c246_smoke():
-    import challenges.c307_rsa_wiener_small_d_512 as c240
-    import challenges.c23_aes_ecb_known_block_dictionary as c241
-    import challenges.c365_ecdsa_low_r_grinding_distinguisher as c242
-    import challenges.c58_chacha20_counter_overlap_reuse as c243
-    import challenges.c137_pbkdf2_iter1_pin_crack as c244
+    import challenges.c409_rsa_wiener_small_d_512 as c240
+    import challenges.c33_aes_ecb_known_block_dictionary as c241
+    import challenges.c515_ecdsa_low_r_grinding_distinguisher as c242
+    import challenges.c94_chacha20_counter_overlap_reuse as c243
+    import challenges.c206_pbkdf2_iter1_pin_crack as c244
     import challenges.c4_polybius_square_break as c245
-    import challenges.c87_sha256_concat_field_confusion as c246
+    import challenges.c139_sha256_concat_field_confusion as c246
     r240 = c240.main()
     assert r240["recovered"] == 20 and r240["std_ctrl"] == 0
     r241 = c241.main()

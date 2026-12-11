@@ -28,10 +28,10 @@
 ## 4. Reproducible Commands
 
 ```bash
-python3 challenges/c682_ssh_terrapin_cve_2023_48795.py
-python3 challenges/c702_tls13_0rtt_replay_anti_replay_cache.py
-python3 challenges/c703_quic_initial_packet_amplification_3x_cap.py
-python3 challenges/c1006_wpa2_krack_ptk_nonce_reinstall_zero.py
-python3 challenges/c853_chain_aead_stream_compression_oracle.py
-python3 challenges/c855_chain_wireless_ble_wpa_emv_downgrade.py
+python3 challenges/c967_ssh_terrapin_cve_2023_48795.py
+python3 challenges/c987_tls13_0rtt_replay_anti_replay_cache.py
+python3 challenges/c988_quic_initial_packet_amplification_3x_cap.py
+python3 challenges/c1316_wpa2_krack_ptk_nonce_reinstall_zero.py
+python3 challenges/c1163_chain_aead_stream_compression_oracle.py
+python3 challenges/c1165_chain_wireless_ble_wpa_emv_downgrade.py
 ```

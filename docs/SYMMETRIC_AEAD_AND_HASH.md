@@ -30,10 +30,10 @@
 ## 4. Reproducible Commands
 
 ```bash
-python3 challenges/c215_aes_gcm_nonce_reuse.py
-python3 challenges/c36_cbc_padding_oracle.py
-python3 challenges/c105_hash_length_extension.py
-python3 challenges/c71_rc4_weak_iv_fms_bias.py
-python3 challenges/c61_berlekamp_massey_lfsr_keystream_recovery.py
-python3 challenges/c848_chain_classic_aead_mac_collapse.py
+python3 challenges/c300_aes_gcm_nonce_reuse.py
+python3 challenges/c46_cbc_padding_oracle.py
+python3 challenges/c157_hash_length_extension.py
+python3 challenges/c107_rc4_weak_iv_fms_bias.py
+python3 challenges/c97_berlekamp_massey_lfsr_keystream_recovery.py
+python3 challenges/c1158_chain_classic_aead_mac_collapse.py
 ```

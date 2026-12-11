@@ -40,9 +40,9 @@
 ```bash
 python3 crymeariver_cli.py verify-ct-asm
 make test-sanitizers
-python3 challenges/c823_hw_aes_dfa_piret_quisquater_last_round_fault.py
-python3 challenges/c824_hw_ed25519_deterministic_nonce_fault_recovery.py
-python3 challenges/c799_hw_hertzbleed_dvfs_frequency_throttling_leak.py
-python3 challenges/c825_hw_masked_b2a_glitch_probing_leak.py
-python3 challenges/c826_hw_second_order_cpa_masked_aes_sbox.py
+python3 challenges/c1129_hw_aes_dfa_piret_quisquater_last_round_fault.py
+python3 challenges/c1130_hw_ed25519_deterministic_nonce_fault_recovery.py
+python3 challenges/c1102_hw_hertzbleed_dvfs_frequency_throttling_leak.py
+python3 challenges/c1131_hw_masked_b2a_glitch_probing_leak.py
+python3 challenges/c1132_hw_second_order_cpa_masked_aes_sbox.py
 ```

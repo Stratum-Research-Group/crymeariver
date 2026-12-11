@@ -31,10 +31,10 @@
 ## 4. Reproducible Commands
 
 ```bash
-python3 challenges/c237_wiener_sweep.py
-python3 challenges/c327_hastad_broadcast.py
-python3 challenges/c285_common_modulus.py
-python3 challenges/c319_franklin_reiter.py
-python3 challenges/c270_williams_p_plus_1_lucas_factoring.py
-python3 challenges/c846_chain_classic_rsa_key_recovery_forgery.py
+python3 challenges/c339_wiener_sweep.py
+python3 challenges/c457_hastad_broadcast.py
+python3 challenges/c387_common_modulus.py
+python3 challenges/c449_franklin_reiter.py
+python3 challenges/c372_williams_p_plus_1_lucas_factoring.py
+python3 challenges/c1156_chain_classic_rsa_key_recovery_forgery.py
 ```

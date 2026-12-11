@@ -17,13 +17,13 @@ def _run(*args: str) -> subprocess.CompletedProcess:
 def test_cli_list():
     r = _run("list")
     assert r.returncode == 0, r.stderr
-    assert "Total: 1060 challenges" in r.stdout
+    assert "Total: 1365 challenges" in r.stdout
 
 
 def test_cli_list_kind():
     r_atk = _run("list", "--kind", "attack")
     assert r_atk.returncode == 0, r_atk.stderr
-    assert "Total: 333 challenges" in r_atk.stdout
+    assert "Total: 638 challenges" in r_atk.stdout
     r_mdl = _run("list", "--kind", "model")
     assert r_mdl.returncode == 0, r_mdl.stderr
     assert "Total: 727 challenges" in r_mdl.stdout
@@ -77,7 +77,7 @@ def test_cli_audit_depth():
 def test_cli_export_inventory():
     r = _run("export-inventory")
     assert r.returncode == 0, r.stderr
-    assert '"total_challenges": 1060' in r.stdout
+    assert '"total_challenges": 1365' in r.stdout
 
 
 def test_registry_requires_kind():
@@ -101,7 +101,7 @@ def test_registry_requires_kind():
 def test_c718_falcon_rcdt_reference_table():
     if str(ROOT) not in sys.path:
         sys.path.insert(0, str(ROOT))
-    from challenges.c801_falcon_gaussian_sampler_timing import FALCON_RCDT_LIMBS
+    from challenges.c1104_falcon_gaussian_sampler_timing import FALCON_RCDT_LIMBS
 
     # Exact 54 uint32_t limbs from Falcon reference sign.c gaussian0_sampler
     expected_flat = (

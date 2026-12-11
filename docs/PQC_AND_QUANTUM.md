@@ -38,10 +38,10 @@
 ## 4. Reproducible Commands
 
 ```bash
-python3 challenges/c314_pqc_acvp.py
-python3 challenges/c514_pqc_uov_kipnis_shamir_oil_subspace.py
-python3 challenges/c515_pqc_ntru_overstretched_subfield_norm_leak.py
-python3 challenges/c516_pqc_rlwe_non_spherical_error_bias_distinguisher.py
-python3 challenges/c32_quantum_simon_even_mansour_period_recovery.py
-python3 challenges/c463_pqc_qrom_fiat_shamir_rewinding_trapdoor.py
+python3 challenges/c444_pqc_acvp.py
+python3 challenges/c710_pqc_uov_kipnis_shamir_oil_subspace.py
+python3 challenges/c711_pqc_ntru_overstretched_subfield_norm_leak.py
+python3 challenges/c712_pqc_rlwe_non_spherical_error_bias_distinguisher.py
+python3 challenges/c42_quantum_simon_even_mansour_period_recovery.py
+python3 challenges/c659_pqc_qrom_fiat_shamir_rewinding_trapdoor.py
 ```

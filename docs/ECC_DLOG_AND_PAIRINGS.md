@@ -23,10 +23,10 @@
 ## 3. Reproducible Commands
 
 ```bash
-python3 challenges/c415_ecdsa_nonce_reuse.py
-python3 challenges/c416_pohlig_hellman.py
-python3 challenges/c417_invalid_curve_ecdh.py
-python3 challenges/c385_smart_anomalous_curve_padic_dlog.py
-python3 challenges/c391_ecdh_twist_security_invalid_curve_leak.py
-python3 challenges/c847_chain_classic_ecdsa_nonce_to_wallet.py
+python3 challenges/c565_ecdsa_nonce_reuse.py
+python3 challenges/c566_pohlig_hellman.py
+python3 challenges/c567_invalid_curve_ecdh.py
+python3 challenges/c535_smart_anomalous_curve_padic_dlog.py
+python3 challenges/c541_ecdh_twist_security_invalid_curve_leak.py
+python3 challenges/c1157_chain_classic_ecdsa_nonce_to_wallet.py
 ```
