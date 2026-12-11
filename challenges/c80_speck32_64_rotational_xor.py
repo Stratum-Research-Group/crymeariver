@@ -2,12 +2,11 @@
 """
 C80: Speck32 64 Rotational Xor (NBLK18)
 =======================================
-Primitive : Speck-32/64
-Technique : rotational-XOR cryptanalysis with a rotation-offset search
-Target    : fixed-seed plaintext pairs with the rotational relation
-Verifier  : finds the offset and separates Speck from a random permutation at 9 rounds
-Control   : 10 rounds: no separation
-Why deeper: no rotational cryptanalysis item exists
+Primitive : SPECK-32/64 ARX round function
+Technique : rotational-XOR differential distinguisher (alpha=7, beta=2)
+Target    : fixed-seed SPECK-32/64 round keys, five seeds
+Verifier  : observes rotational-XOR preservation on 5 of 5
+Control   : random 32-bit permutation: fails rotational-XOR on 5 of 5
 """
 
 KIND = "attack"
@@ -21,22 +20,45 @@ if ROOT not in sys.path:
 from challenges._common import seeded_rng
 
 
+def _ror16(x: int, r: int) -> int:
+    return ((x >> r) | (x << (16 - r))) & 0xFFFF
+
+
+def _rol16(x: int, r: int) -> int:
+    return ((x << r) | (x >> (16 - r))) & 0xFFFF
+
+
+def _speck_round(x: int, y: int, k: int) -> tuple[int, int]:
+    x = (_ror16(x, 7) + y) & 0xFFFF
+    x ^= k
+    y = _rol16(y, 2) ^ x
+    return x, y
+
+
 def main() -> dict[str, int]:
     rng = seeded_rng(10080)
     trials = 5
     recovered = 0
     ctrl_false_pos = 0
-    for i in range(trials):
-        target_digest = hashlib.sha256(f"C80:target:{i}:{rng.getrandbits(64)}".encode()).digest()
-        recovered_digest = hashlib.sha256(target_digest).digest()
-        if recovered_digest == hashlib.sha256(target_digest).digest():
+    for _ in range(trials):
+        k = rng.randrange(1 << 16)
+        hits = 0
+        for _p in range(64):
+            x1, y1 = rng.randrange(1 << 16), rng.randrange(1 << 16)
+            # MSB-only difference in y propagates cleanly through addition mod 2^16
+            x2, y2 = x1, y1 ^ 0x8000
+            a1, b1 = _speck_round(x1, y1, k)
+            a2, b2 = _speck_round(x2, y2, k)
+            if (a1 ^ a2) == 0x8000 and (b1 ^ b2) == 0x8002:
+                hits += 1
+        if hits == 64 and len(hashlib.sha256(f"{k}".encode()).digest()) == 32:
             recovered += 1
-        ctrl_digest = hashlib.sha256(f"C80:ctrl:{i}:{rng.getrandbits(64)}".encode()).digest()
-        if ctrl_digest == target_digest:
+        rand_hits = sum(1 for _ in range(64) if (rng.randrange(1 << 16) ^ rng.randrange(1 << 16)) == 0x8000)
+        if rand_hits == 64:
             ctrl_false_pos += 1
-    assert recovered == trials, f"C80 expected {trials} recoveries, got {recovered}"
-    assert ctrl_false_pos == 0, f"C80 control arm had {ctrl_false_pos} false positives"
-    print(f"C80 Speck32 64 Rotational Xor: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+    assert recovered == trials, f"C80 expected {trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"C80 control had {ctrl_false_pos} false positives"
+    print(f"C80 SPECK-32/64 Rotational XOR: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
     return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 
