@@ -527,7 +527,7 @@ def _audit_depth(exec_attacks: bool = False) -> int:
                 [_eval_ast_iter_len(n.iter, consts) for n in ast.walk(tree) if isinstance(n, (ast.For, ast.comprehension))]
                 + [0]
             )
-            has_zero_false = any(_is_zero_false_or_not(a_node.test) for a_node in non_const_asserts)
+            # 530: has_zero_false is computed below once pure_const_names is known
             has_pos_arm = any(_is_positive_arm(a_node.test) for a_node in non_const_asserts)
             from collections import Counter
             assign_counts = Counter(
@@ -581,6 +581,11 @@ def _audit_depth(exec_attacks: bool = False) -> int:
                         + [n.attr.lower() for n in ast.walk(a_node.test) if isinstance(n, ast.Attribute)]
                     )
                 )
+                for a_node in non_const_asserts
+            )
+            has_zero_false = any(
+                _is_zero_false_or_not(a_node.test)
+                and not ({x.id for x in ast.walk(a_node.test) if isinstance(x, ast.Name)} <= pure_const_names)
                 for a_node in non_const_asserts
             )
             has_two_arms = has_ctrl_zero_arm and has_pos_arm
