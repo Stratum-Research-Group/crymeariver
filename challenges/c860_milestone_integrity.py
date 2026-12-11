@@ -35,6 +35,8 @@ def _expected_skips() -> int:
         skips += 4
     if importlib.util.find_spec("h5py") is None:
         skips += 2
+    if importlib.util.find_spec("py_ecc") is None:
+        skips += 2
     if shutil.which("sage") is None:
         skips += 3
     return skips

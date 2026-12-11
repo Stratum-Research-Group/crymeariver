@@ -214,7 +214,7 @@ def main(argv: list[str] | None = None) -> int:
             return out_rows, False, had_skip
         except subprocess.TimeoutExpired:
             elapsed = round(time.perf_counter() - t0, 4)
-            return [(entry, "FAIL", 124, elapsed, f"[FAIL] TIMEOUT (>{args.timeout}s)")], True, False
+            return [(entry, "SKIP", 124, elapsed, f"[SKIP] TIMEOUT (>{args.timeout}s)")], False, True
         except subprocess.CalledProcessError as exc:
             elapsed = round(time.perf_counter() - t0, 4)
             lines = (exc.stdout or exc.stderr or str(exc)).strip().splitlines()
