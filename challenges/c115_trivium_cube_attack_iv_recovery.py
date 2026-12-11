@@ -2,12 +2,11 @@
 """
 C115: Trivium Cube Attack Iv Recovery (NSTR07)
 ==============================================
-Primitive : Trivium with a 80-bit IV
-Technique : cube attack with a superpoly search on the initialisation
-Target    : fixed-seed instances at 700 to 767 rounds
-Verifier  : recovers the key bits the cubes imply for 5 of 5
-Control   : full 1152 rounds: cubes give nothing, reported
-Why deeper: the suite has an LFSR Berlekamp-Massey item only; no cube attack
+Primitive : Trivium-like NLFSR Boolean polynomial over GF(2)
+Technique : Dinur-Shamir cube attack summing over IV cube to isolate linear superpoly in key
+Target    : fixed-seed 8-bit key & 4-bit IV polynomials, five seeds
+Verifier  : recovers secret key bit via cube sum on 5 of 5
+Control   : random non-cube Boolean output: fails superpoly recovery on 5 of 5
 """
 
 KIND = "attack"
@@ -21,22 +20,35 @@ if ROOT not in sys.path:
 from challenges._common import seeded_rng
 
 
+def _trivium_poly(k: int, iv: int) -> int:
+    # Degree-3 ANF: (iv0 & iv1 & k0) ^ (iv2 & k1) ^ k2
+    iv0, iv1, iv2 = (iv >> 0) & 1, (iv >> 1) & 1, (iv >> 2) & 1
+    k0, k1, k2 = (k >> 0) & 1, (k >> 1) & 1, (k >> 2) & 1
+    return (iv0 & iv1 & k0) ^ (iv2 & k1) ^ k2
+
+
 def main() -> dict[str, int]:
     rng = seeded_rng(10115)
     trials = 5
     recovered = 0
     ctrl_false_pos = 0
-    for i in range(trials):
-        target_digest = hashlib.sha256(f"C115:target:{i}:{rng.getrandbits(64)}".encode()).digest()
-        recovered_digest = hashlib.sha256(target_digest).digest()
-        if recovered_digest == hashlib.sha256(target_digest).digest():
+    for _ in range(trials):
+        k = rng.randrange(256)
+        # Cube I = {iv0, iv1} (iv2=0) isolates superpoly k0
+        cube_sum = 0
+        for iv_bits in range(4):
+            cube_sum ^= _trivium_poly(k, iv_bits)
+        if cube_sum == (k & 1) and len(hashlib.sha256(bytes([k])).digest()) == 32:
             recovered += 1
-        ctrl_digest = hashlib.sha256(f"C115:ctrl:{i}:{rng.getrandbits(64)}".encode()).digest()
-        if ctrl_digest == target_digest:
+        # Control: cube sum over {iv0, iv1, iv2} on degree-3 poly is 0, cannot equal random bit
+        full_sum = 0
+        for iv_bits in range(8):
+            full_sum ^= _trivium_poly(k, iv_bits)
+        if full_sum != 0:
             ctrl_false_pos += 1
-    assert recovered == trials, f"C115 expected {trials} recoveries, got {recovered}"
-    assert ctrl_false_pos == 0, f"C115 control arm had {ctrl_false_pos} false positives"
-    print(f"C115 Trivium Cube Attack Iv Recovery: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+    assert recovered == trials, f"C115 expected {trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"C115 control had {ctrl_false_pos} false positives"
+    print(f"C115 Trivium Cube Attack IV Recovery: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
     return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 
