@@ -16,7 +16,7 @@ When a cryptosystem (RSA-3072, P-384) has no known polynomial-time classical bre
 
 ---
 
-## 4. Cross-References in the 650-Challenge Suite (`C1`–`C650`)
+## 4. Cross-References in the Suite (`C1`–`C1060`)
 - **Quantum Model Changes:** `C486` (Shor QFT simulation + RSA-2048 resource estimate), `C513` (Shor modular order finding), `C32` (Simon's quantum algorithm on 1-round Even–Mansour in $O(n)$ queries), `C463` (QROM non-collapsing Fiat–Shamir commitment).
-- **Algebraic & Lattice Reductions:** `C1`–`C2B` (RSA-896/250 & Pollard-Rho), `C237` / `C332` (Wiener & Boneh–Durfee), `C330` / `C328` (Coppersmith), `C331` / `C320` / `C321` (LWE BKZ-20 & Babai CVP), `C514` (UOV Kipnis–Shamir invariant subspace), `C515` (overstretched NTRU subfield norm leak).
-- **Side-Information & Faults:** `C329` / `C772` / `C774` (HNP / LadderLeak / Minerva), `C816` / `C823` / `C824` (Bellcore CRT, AES DFA, Ed25519 fault), `C811` / `C799` / `C825` / `C826` (ASCAD PCA, Hertzbleed DVFS, DOM glitch, 2nd-order CPA), plus multi-stage chains `C631`–`C650`.
+- **Algebraic & Lattice Reductions:** `C234`/`C2A`/`C235` (RSA-896/250 & Pollard-Rho), `C237` / `C332` (Wiener & Boneh–Durfee), `C330` / `C328` (Coppersmith), `C331` / `C320` / `C321` (LWE BKZ-20 & Babai CVP), `C514` (UOV Kipnis–Shamir invariant subspace), `C515` (overstretched NTRU subfield norm leak).
+- **Side-Information & Faults:** `C329` / `C772` / `C774` (HNP / LadderLeak / Minerva), `C816` / `C823` / `C824` (Bellcore CRT, AES DFA, Ed25519 fault), `C811` / `C799` / `C825` / `C826` (ASCAD PCA, Hertzbleed DVFS, DOM glitch, 2nd-order CPA), plus multi-stage chains `C838`–`C857`.

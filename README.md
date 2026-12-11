@@ -17,7 +17,7 @@
 [![CUDA](https://img.shields.io/badge/CUDA-sm__120-76B900.svg)](https://developer.nvidia.com/cuda-toolkit)
 [![Organization](https://img.shields.io/badge/Owner-Stratum%20Research%20Group-black.svg)](https://github.com/Stratum-Research-Group/crymeariver)
 
-**Crymeariver** (*Cry Me a River*) is an open-source cryptographic research, attack-reproduction, and hardening workbench created by **Nicholas Charles Mynhardt** (**Stratum Research Group**). Spanning **1060 challenges (`C1`–`C1060`: `333` attack reproductions, `727` guard/conformance models)** across **11 categories** — including **30 frontier challenges (`C601`–`C630`)**, **20 multi-stage exploit chains (`C631`–`C650`)**, **50 Wycheproof/RFC/TEE/ZK conformance challenges (`C651`–`C700`)**, and **160 next-generation PQC/ZK/MPC/Hardware/Web3/AI items (`C701`–`C860`)** — it pairs real-world classical, lattice, post-quantum, zero-knowledge, FHE, MPC, side-channel, hardware, and protocol-level cryptographic failures and conformance models with bare-metal **C++20/OpenMP/AVX2** and **CUDA (`sm_120`)** kernels, automated **`objdump` branchless (`0 jcc` / ARM64) verification**, **`dudect` Welch's *t*-tests**, pure **Lean 4 formal proofs**, and verified mitigations.
+**Crymeariver** (*Cry Me a River*) is an open-source cryptographic research, attack-reproduction, and hardening workbench created by **Nicholas Charles Mynhardt** (**Stratum Research Group**). Spanning **1060 challenges (`C1`–`C1060`: `333` attack reproductions, `727` guard/conformance models)** organized into **21 contiguous dependency-ordered family blocks** (`CLS`–`RET`, including **20 multi-stage exploit chains (`C838`–`C857`)**, **13 suite meta-gates (`C858`–`C870`)**, and **190 retained platform/identity/microarchitecture items (`C871`–`C1060`)**) — it pairs real-world classical, lattice, post-quantum, zero-knowledge, FHE, MPC, side-channel, hardware, and protocol-level cryptographic failures and conformance models with bare-metal **C++20/OpenMP/AVX2** and **CUDA (`sm_120`)** kernels, automated **`objdump` branchless (`0 jcc` / ARM64) verification**, **`dudect` Welch's *t*-tests**, pure **Lean 4 formal proofs**, and verified mitigations.
 
 ---
 
@@ -153,34 +153,33 @@ docker run --rm crymeariver:latest python3 crymeariver_cli.py verify-ct-asm
 | `protocols_mpc` | **33** | TLS 1.3/0-RTT, SSH Terrapin, Noise, Signal X3DH/Double Ratchet, MLS TreeKEM, OPAQUE/SPAKE2, Shamir/Feldman VSS, SPDZ, Yao, OT, PSI |
 | `pqc_lattice` | **26** | ML-KEM (FIPS 203), ML-DSA (FIPS 204), SLH-DSA (FIPS 205), NTRU, Falcon, BIKE/HQC, McEliece, UOV, SQIsign, LWE/BKZ/Babai CVP |
 
-### Milestone & Era Roadmap
+### Contiguous Family Blocks (`C1`–`C1060`)
 
-| Range | Milestone / Theme | Representative Highlights |
-| :--- | :--- | :--- |
-| **`C1`–`C100`** | Foundations, Lattice, Side-Channel & `C860` Gate | `C234`/`C2A`/`C235` RSA-896/250/QS, `C236` Batch GCD, `C237` Wiener, `C329` P-256 HNP, `C415` Nonce Reuse, `C330` Coppersmith, `C327` Hastad, `C816` Bellcore, `C310` Bleichenbacher, `C811` ASCAD CPA/PCA, `C486` Shor QFT, `C314` FIPS 203/204/205 ACVP, `C331`/`C79`/`C332` LWE/Space/Boneh–Durfee, `C806` Kocher, `C320`/`C321`/`C439`/`C328`/`C311`/`C14` Babai/Fourier/LSB/CBC, `C346`/`C322`/`C419`/`C164`/`C120` Malleability/Broadcast/DH/CTR/OFB, C++20 CT S-box/memcmp/cswap |
-| **`C101`–`C200`** | Classical, Symmetric, Protocol & `C861` Gate | Hybrid KEMs, AES-GCM/CBC/CTR/OFB/CFB/XTS, JWT, RFC 3394 Key Wrap, HKDF, Shamir/Feldman VSS, Ed25519, Schnorr, Dixon/Fermat/Pollard factoring |
-| **`C201`–`C300`** | Deep Protocol, Parsing & `C862`/`C863` Gates | Multi-prime RSA, RC4 FMS, Merkle odd-leaf (CVE-2012-2459), X.509/ASN.1, TLS/SSH/PKI edge cases, hash-concatenation ambiguity |
-| **`C301`–`C400`** | Modern Attacks & `C864`/`C865` Quadricentennial Gate | WOTS+, NTRU NTT invertibility, CT SCT forgery, ZK nullifiers, ElGamal small-subgroup, POLYVAL key reuse, BLS rogue-key, Tompa–Woll, Kyber FO oracle, PLONK Frozen Heart |
-| **`C401`–`C466`** | Fringe Protocols & 28-Symbol CT-ASM Kernels | SipHash, FPE, OPAQUE, ECVRF, Noise, MLS TreeKEM, GG18 MtA, CKKS Li–Micciancio, X3DH, Bulletproofs, FROST, Poseidon, OCB2, Invisible Salamanders, KZG, TPM 2.0, UOV, SSH Terrapin, **28 branchless C++20 CT kernels** |
-| **`C467`–`C500`** | Hard Cryptanalysis, "Impossible Yet Real" & `C866` Gate | Smart's $p$-adic anomalous curve, Merkle–Hellman, BDF partial key exposure, Pollard Kangaroo, BSGS, Williams $p+1$, Berlekamp–Massey, Psychic Signatures (CVE-2022-21449), Cube-root RSA forge, CRIME/BREACH, DSKS, Nostradamus/Herding, Joux multicollision, Grover, ECB Penguin, PKZIP inversion |
-| **`C501`–`C600`** | Extreme Real-World, Web3, Hardware & `C868` Sexcentennial Gate | BGV/TFHE, Circom/Halo2/Nova/Groth16/PLONK/Plookup, ROCA/Lucky13/DROWN/Logjam/FREAK/EFAIL/Minerva/KyberSlash/Marvin, TLS 1.3 0-RTT/QUIC/Sigstore/TUF/SLSA, PKCS#11/SGX/SEV-SNP/EMV/KNOB/Dragonblood/KRACK, Ethereum `ecrecover(0x0)`/EIP-712, SPDZ/Yao/ORAM/Mironov DP/DLG, Shor order finding |
-| **`C601`–`C630`** | Frontier Waves (ZK, PQC/Quantum, Crypto Eng, Hardware, MPC/FHE, E2EE/Identity) | `Num2Bits` alias, FRI, STARK AIR, LogUp, Frozen Heart, UOV Kipnis–Shamir, NTRU subfield, RLWE bias, Simon Even–Mansour, QROM, BER/DER, X.509 SAN/CN, EFAIL, Dual_EC_DRBG, PKCS#11 HSM, AES DFA, Ed25519 fault, Hertzbleed DVFS, masked glitch, 2nd-order CPA, BitForge, MuSig2, CKKS IND-CPA$^D$, Chou–Orlandi OT, PSI-CA, MLS TreeKEM, PQXDH X-Wing, WebAuthn, OAuth2 PKCE, OPAQUE |
-| **`C631`–`C650`** | Multi-Stage Exploit-Chain Suite (20 Chains Across `C1`–`C630`) | End-to-end 3- and 4-stage chains (SSO takeover, PKI/TLS replay, Silicon→HSM, ZK-bridge drain, Threshold custody, MLS wiretap, RNG→PQC, Mail/Storage, Classic RSA/ECDSA/AEAD/DH/Lattice/Side-channel, Enterprise Auth, Transport/QPACK, Sigstore/TUF, Wireless/EMV, Web3/Groth16, AI/DP/MPC/Beacon) with defense-in-depth stage-patching proofs |
+| Block | Count | Range | Tier Sub-Ranges | Domain |
+| :--- | :---: | :--- | :--- | :--- |
+| **`CLS`** | 11 | `C1`–`C11` | `medium`: `C1`–`C4`, `hard`: `C5`–`C11` | Classic ciphers (hand and mechanical systems) |
+| **`BLK`** | 41 | `C12`–`C52` | `easy`: `C12`–`C13`, `medium`: `C14`–`C35`, `hard`: `C36`–`C52` | Block ciphers, modes, tweakable, and FPE |
+| **`STR`** | 20 | `C53`–`C72` | `easy`: `C53`–`C54`, `medium`: `C55`–`C66`, `hard`: `C67`–`C71`, `extra`: `C72` | Stream ciphers, ARX, and PRNG state recovery |
+| **`HSH`** | 39 | `C73`–`C111` | `easy`: `C73`–`C78`, `medium`: `C79`–`C104`, `hard`: `C105`–`C110`, `extra`: `C111` | Hash functions |
+| **`MAC`** | 51 | `C112`–`C162` | `easy`: `C112`–`C119`, `medium`: `C120`–`C158`, `hard`: `C159`–`C162` | MACs, KDFs, PRFs, commitments, token signature confusion |
+| **`AEAD`** | 61 | `C163`–`C223` | `easy`: `C163`, `medium`: `C164`–`C214`, `hard`: `C215`–`C223` | Authenticated encryption, sponge, and nonce misuse |
+| **`RSA`** | 88 | `C224`–`C311` | `easy`: `C224`–`C233`, `medium`: `C234`–`C284`, `hard`: `C285`–`C309`, `advanced`: `C310`–`C311` | RSA and integer factorisation |
+| **`COP`** | 21 | `C312`–`C332` | `easy`: `C312`–`C313`, `medium`: `C314`–`C318`, `hard`: `C319`–`C326`, `advanced`: `C327`–`C328`, `extra`: `C329`–`C332` | Coppersmith, lattices on RSA, knapsacks, and HNP |
+| **`ECC`** | 109 | `C333`–`C441` | `easy`: `C333`–`C345`, `medium`: `C346`–`C414`, `hard`: `C415`–`C438`, `advanced`: `C439`–`C440`, `extra`: `C441` | Elliptic curves, ECDLP, ECDSA, EdDSA, and DH |
+| **`PAIR`** | 19 | `C442`–`C460` | `easy`: `C442`–`C447`, `medium`: `C448`–`C456`, `hard`: `C457`–`C460` | Pairings, isogenies, finite-field DLP, other groups |
+| **`LAT`** | 68 | `C461`–`C528` | `easy`: `C461`–`C485`, `medium`: `C486`–`C526`, `hard`: `C527`–`C528` | Lattices, LWE, RLWE, NTRU, KEMs, PQC signatures, FHE |
+| **`CODE`** | 4 | `C529`–`C532` | `easy`: `C529`–`C530`, `medium`: `C531`, `extra`: `C532` | Code-based and multivariate primitives |
+| **`HBS`** | 10 | `C533`–`C542` | `easy`: `C533`–`C534`, `medium`: `C535`–`C539`, `hard`: `C540`–`C542` | Hash-based and stateful signatures |
+| **`ZK`** | 69 | `C543`–`C611` | `easy`: `C543`–`C579`, `medium`: `C580`–`C606`, `hard`: `C607`–`C611` | Zero-knowledge proofs and verifiable computation |
+| **`MPC`** | 50 | `C612`–`C661` | `easy`: `C612`–`C617`, `medium`: `C618`–`C656`, `hard`: `C657`–`C661` | MPC, threshold signing, secret sharing, VDF, accumulators |
+| **`PROT`** | 70 | `C662`–`C731` | `easy`: `C662`–`C681`, `medium`: `C682`–`C724`, `hard`: `C725`–`C731` | Protocol cryptanalysis (TLS, SSH, QUIC, Noise, HPKE, E2EE, PAKE) |
+| **`SC`** | 80 | `C732`–`C811` | `easy`: `C732`–`C755`, `medium`: `C756`–`C805`, `hard`: `C806`–`C810`, `extra`: `C811` | Side-channel and constant-time failures |
+| **`HW`** | 26 | `C812`–`C837` | `medium`: `C812`–`C814`, `hard`: `C815`, `advanced`: `C816`–`C835`, `extra`: `C836`–`C837` | Faults, glitching, probing, hardware key extraction |
+| **`CHN`** | 20 | `C838`–`C857` | `extra`: `C838`–`C857` | Multi-stage exploit chains |
+| **`META`** | 13 | `C858`–`C870` | `medium`: `C858`–`C870` | Suite meta-gates, integrity, and benchmarks |
+| **`RET`** | 190 | `C871`–`C1060` | `easy`: `C871`–`C975`, `medium`: `C976`–`C1050`, `hard`: `C1051`–`C1058`, `advanced`: `C1059`, `extra`: `C1060` | Retained out-of-book items (web, platform, identity, supply chain, TEE, microarch, AI) |
 
-For the complete 1060-challenge index with exact weakness descriptions and mitigations, see [CHALLENGE_WEAKNESSES.md](CHALLENGE_WEAKNESSES.md), [PCA_REPORT.md](PCA_REPORT.md), and [RESULTS.md](RESULTS.md).
-
----
-
-## Milestone & Era Roadmap
-
-| Era / Release | Challenge Band | Representative Highlights | Status |
-| :--- | :--- | :--- | :---: |
-| **Foundations (`v1.0`–`v3.0`)** | `C1`–`C100` | RSA-896/250, Pollard-Rho, Batch GCD, Wiener, HNP (`fpylll`), ECDSA nonce reuse, Coppersmith, Hastad, Bellcore CRT, Bleichenbacher, ASCAD PCA, Shor, FIPS 203/204/205 ACVP, C++20 CT kernels, Suite PCA (`C858`), `C860` gate | Completed |
-| **Protocol & Side-Channel Depth (`v4.0`–`v7.0`)** | `C101`–`C400` | RC4 FMS/bias, CBC-R, SSH Terrapin, Minerva, LadderLeak, AEAD streams, AES-XTS, ECB splicing, GCM-SIV POLYVAL, pairing/BLS/VRF/threshold conformance, `C861`/`C862`/`C863`/`C864`/`C865` gates | Completed |
-| **Extreme Real-World & Sexcentennial (`v8.0`–`v10.0`)** | `C401`–`C600` | COSE/Kerberos, Double Ratchet, Smart anomalous curve, Williams $p+1$, Berlekamp–Massey, Herding, DROWN, JWT `kid`, TLS 0-RTT, QUIC/DTLS/QPACK, Sigstore/TUF, EMV/BLE KNOB/WPA3/KRACK, Web3/Groth16/Plookup, SPDZ/Yao/ORAM/Mironov DP/DLG, 28 CT-ASM `0 jcc` kernels, `C866`/`C867`/`C868` gates | Completed |
-| **Frontier Waves & Exploit Chains (`v11.0.0`)** | `C601`–`C650` | 30 frontier challenges (Advanced ZK, UOV/NTRU/RLWE/Simon/QROM, BER/DER/X.509/EFAIL/Dual_EC/HSM, AES DFA/Ed25519 fault/Hertzbleed/DOM/2nd-order CPA, BitForge/MuSig2/CKKS/OT/PSI-CA, MLS/PQXDH/WebAuthn/PKCE/OPAQUE), **20 multi-stage exploit chains (`C631`–`C650`)**, pure Lean 4 proofs, interactive GitHub Pages dashboard, 13 `docs/` deep-dive guides | Completed |
-| **Septingentennial & PQC/TEE/ZK (`v12.0.0`)** | `C651`–`C700` | 50 challenges (TEEs, McEliece/SIDH, KZG/HyperNova, Cloud KMS, SAML XSW, C2PA, Wycheproof/RFC OpenSSL conformance, `C869` gate), `C236`/`C330` `--fast` support, C++20 PQC Barrett/Montgomery CT kernels, and 5 standalone Lean 4 specs (`make lean-check`, `C314` pilot) | **Current** |
-| **Next Horizon (`v12.0.0+`)** | `C701`–`C860` | 160 next-gen items (`C527` ML-KEM-768 FO timing, `C223` FROST with RFC 9591 signing vector + 5-seed share recovery, `C837` RSA-2048 RFC 7517 KAT + Bellcore fault, plus promoted `C827`/`C458`/`C828`/`C528`/`C542`/`C611`/`C661`/`C829` attacks and `C751`–`C860` guard/conformance models) | Completed |
+For the complete 1060-challenge index with exact weakness descriptions, tiers, and mitigations, see [CHALLENGE_WEAKNESSES.md](CHALLENGE_WEAKNESSES.md), [PCA_REPORT.md](PCA_REPORT.md), and [RESULTS.md](RESULTS.md). For historical release-by-release milestones, see [CHANGELOG.md](CHANGELOG.md).
 
 ---
 
