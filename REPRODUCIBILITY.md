@@ -34,7 +34,7 @@ docker run --rm crymeariver:ae python3 challenges/run_all.py --fast --json --sum
 | **Memory Safety (ASan + UBSan)** | `make test-sanitizers` | Exit `0`, 0 sanitizer findings |
 | **Pure Lean 4 Formal Proofs** | `lean pqc_and_formal/ConstantTimePrimitives.lean` | Exit `0`, `0 sorry`, `0 admit`, `0 axiom` |
 | **Differential & TVLA (`|t| < 4.5`)** | `python3 tests/test_differential.py` | `test_differential: ALL PASS` |
-| **Suite-Wide PCA (`> 40σ` vs. null)** | `python3 challenges/c77_suite_pca_telemetry.py` | `PC1 > 0.35`, strictly above shuffled control |
+| **Suite-Wide PCA (`> 40σ` vs. null)** | `python3 challenges/c858_suite_pca_telemetry.py` | `PC1 > 0.35`, strictly above shuffled control |
 | **Repo Hygiene, Docs & Depth** | `python3 crymeariver_cli.py verify-all && python3 crymeariver_cli.py audit-depth` | `VERIFY-ALL PASS` & `AUDIT-DEPTH PASS` |
 
 ---

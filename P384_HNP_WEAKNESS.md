@@ -52,7 +52,7 @@ By constructing **Kannan's embedding lattice** of dimension $m + 2$ (for $m$ sig
 ---
 
 ## 5. Related Challenges in the 650-Challenge Suite
-- **`C5`** (`c5_hnp_fpylll_grid.py`): `fpylll` LLL / BKZ-20 HNP sweep across P-256 and P-384 (`b=32..8` vs. `b=0` control).
-- **`C6`** (`c6_ecdsa_nonce_reuse.py`): Exact P-256 & P-384 nonce-reuse recovery (`1,000/1,000` vs. unique-$k$ control).
-- **`C28` / `C32` / `C253` / `C284`**: LCG nonces, Bleichenbacher Fourier ECDSA, LadderLeak sub-bit HNP, and Minerva CVE-2019-1547.
-- **`C640` & `C644`**: Multi-stage exploit chains combining PRNG/side-channel leakage with HNP/nonce-reuse key recovery.
+- **`C329`** (`c329_hnp_fpylll_grid.py`): `fpylll` LLL / BKZ-20 HNP sweep across P-256 and P-384 (`b=32..8` vs. `b=0` control).
+- **`C415`** (`c415_ecdsa_nonce_reuse.py`): Exact P-256 & P-384 nonce-reuse recovery (`1,000/1,000` vs. unique-$k$ control).
+- **`C418` / `C439` / `C772` / `C774`**: LCG nonces, Bleichenbacher Fourier ECDSA, LadderLeak sub-bit HNP, and Minerva CVE-2019-1547.
+- **`C847` & `C851`**: Multi-stage exploit chains combining PRNG/side-channel leakage with HNP/nonce-reuse key recovery.

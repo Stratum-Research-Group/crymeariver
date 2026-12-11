@@ -7,7 +7,7 @@
 ## 1. Three-Phase Master Runner (`challenges/run_all.py`)
 To prevent CPU contention from corrupting timing-sensitive side-channel tests or milestone gates, `run_all.py` executes all 650 auto-discovered challenges (`challenges/registry.py`) in three deterministic phases:
 1. **Parallel Worker Pool (`--jobs N`):** Runs all compute, lattice, PQC, ZK, protocol, and exploit-chain challenges concurrently with deterministic `--seed`.
-2. **Serial Timing Phase:** Runs microsecond-sensitive timing challenges (`C27`, `C43`, `C59`, `C61`, `C76`) serially on an idle CPU so timing ratios stay stable (`~1.01x–1.13x` for CT controls vs. `3.5x–32x` for leaky code).
+2. **Serial Timing Phase:** Runs microsecond-sensitive timing challenges (`C806`, `C807`, `C757`, `C808`, `C759`) serially on an idle CPU so timing ratios stay stable (`~1.01x–1.13x` for CT controls vs. `3.5x–32x` for leaky code).
 3. **Serial Milestone Meta-Gates:** Runs `C100`–`C600` after `RESULTS.json` is populated, verifying file counts, docstrings, registry coverage, version sync (`CITATION.cff` / `pyproject.toml` / `CHANGELOG.md`), and `0 FAIL`.
 
 ---

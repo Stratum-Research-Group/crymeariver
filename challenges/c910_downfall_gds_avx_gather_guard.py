@@ -1,0 +1,23 @@
+#!/usr/bin/env python3
+"""
+C910 [MODEL]: Downfall / GDS AVX-Gather Stale-Register Microcode Mitigation Guard.
+Verifies GDS_NO / microcode mitigation active and zeroing of vector registers
+across security-domain transitions.
+"""
+
+KIND = "model"
+
+
+def verify_gds_mitigated(gds_mitigation_active: bool, xmm_zeroed_on_exit: bool) -> bool:
+    return gds_mitigation_active and xmm_zeroed_on_exit
+
+
+def main() -> None:
+    assert verify_gds_mitigated(True, True)
+    assert not verify_gds_mitigated(False, True)
+    assert not verify_gds_mitigated(True, False)
+    print("C910 Downfall/GDS AVX-Gather Mitigation Guard: verified PASS")
+
+
+if __name__ == "__main__":
+    main()

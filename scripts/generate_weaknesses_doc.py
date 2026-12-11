@@ -78,8 +78,8 @@ def update_weaknesses_doc(check_only: bool = False) -> int:
         after = content.split(END_MARKER, 1)[1].lstrip("\n")
         new_content = before + generated + (("\n" + after) if after else "")
     else:
-        # Strip the old hand-maintained C861..C1060 table tail if present
-        anchor = "\n| `C861` |"
+        # Strip the old hand-maintained C600..C755 table tail if present
+        anchor = "\n| `C600` |"
         base = content.split(anchor, 1)[0].rstrip() if anchor in content else content.rstrip()
         new_content = base + "\n\n" + generated
 

@@ -101,7 +101,7 @@ def test_registry_requires_kind():
 def test_c718_falcon_rcdt_reference_table():
     if str(ROOT) not in sys.path:
         sys.path.insert(0, str(ROOT))
-    from challenges.c718_falcon_gaussian_sampler_timing import FALCON_RCDT_LIMBS
+    from challenges.c801_falcon_gaussian_sampler_timing import FALCON_RCDT_LIMBS
 
     # Exact 54 uint32_t limbs from Falcon reference sign.c gaussian0_sampler
     expected_flat = (
@@ -116,7 +116,7 @@ def test_c718_falcon_rcdt_reference_table():
         0, 0, 198, 0, 0, 1,
     )
     flat = tuple(x for row in FALCON_RCDT_LIMBS for x in row)
-    assert flat == expected_flat, "C718 FALCON_RCDT_LIMBS diverged from Falcon sign.c"
+    assert flat == expected_flat, "C801 FALCON_RCDT_LIMBS diverged from Falcon sign.c"
 
 
 def test_results_json_covers_registry():

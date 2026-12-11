@@ -1,0 +1,24 @@
+#!/usr/bin/env python3
+"""
+C78 [MODEL]: SLH-DSA (FIPS 205) FORS Tree-Index Domain-Separation Guard.
+Verifies distinct tree-index and layer-address encoding across FORS trees.
+"""
+
+import hashlib
+
+KIND = "model"
+
+
+def fors_leaf_digest(sk_seed: bytes, tree_idx: int, leaf_idx: int) -> bytes:
+    return hashlib.sha256(b"FORS|" + tree_idx.to_bytes(2, "big") + leaf_idx.to_bytes(4, "big") + sk_seed).digest()
+
+
+def main() -> None:
+    s = b"\xaa" * 16
+    assert fors_leaf_digest(s, 0, 5) != fors_leaf_digest(s, 1, 5)
+    assert fors_leaf_digest(s, 0, 5) != fors_leaf_digest(s, 0, 6)
+    print("C78 SLH-DSA FORS Tree-Index Domain Guard: verified PASS")
+
+
+if __name__ == "__main__":
+    main()

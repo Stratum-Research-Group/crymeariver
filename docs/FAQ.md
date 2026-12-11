@@ -4,7 +4,7 @@
 All randomized challenges use deterministic seeded PRNGs (`seeded_rng(N)` in `challenges/_common.py`) so every run, CI build, and artifact evaluation reproduces identical results byte-for-byte.
 
 ### 2. Why are 2 challenges skipped in `--fast` mode (`SKIP=2`)?
-`c3_batch_gcd.py` (10,000-modulus Batch GCD tree) and `c7_coppersmith.sage` (full SageMath Coppersmith sweep) are intentionally skipped in `--fast` mode to keep the 1060-challenge sweep under ~30–55 seconds. Both run and pass in full mode (`python3 challenges/run_all.py` without `--fast`).
+`c236_batch_gcd.py` (10,000-modulus Batch GCD tree) and `c330_coppersmith.sage` (full SageMath Coppersmith sweep) are intentionally skipped in `--fast` mode to keep the 1060-challenge sweep under ~30–55 seconds. Both run and pass in full mode (`python3 challenges/run_all.py` without `--fast`).
 
 ### 3. How does `verify-ct-asm` guarantee branchless constant-time C++20 code?
 `python3 crymeariver_cli.py verify-ct-asm` disassembles all 28 `extern "C" __attribute__((noinline))` scalar `c_ct_*` symbols in `libcrypto_kernels.so` with `objdump -d` and asserts **0 conditional jumps (`0 jcc` on x86-64; `0 b.cond/cbz/cbnz/tbz/tbnz` on ARM64)**.
@@ -14,4 +14,4 @@ All randomized challenges use deterministic seeded PRNGs (`seeded_rng(N)` in `ch
 
 ### 5. Do I need SageMath, CUDA, or Lean 4 installed?
 - **Required:** Python 3.10+, `g++` (C++20 + OpenMP), and `binutils` (`objdump`).
-- **Optional:** `sagemath` (for `C7`, `C26`, `C33`), `nvcc` (for `batch_modexp.cu` / `c29_cayley_tensor_qubit.cu`), and `lean` (for `pqc_and_formal/ConstantTimePrimitives.lean`). Or run everything zero-setup via `docker build -t crymeariver .`.
+- **Optional:** `sagemath` (for `C330`, `C332`, `C328`), `nvcc` (for `batch_modexp.cu` / `c487_cayley_tensor_qubit.cu`), and `lean` (for `pqc_and_formal/ConstantTimePrimitives.lean`). Or run everything zero-setup via `docker build -t crymeariver .`.

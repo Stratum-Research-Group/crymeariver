@@ -10,9 +10,9 @@ from pathlib import Path
 CHALLENGE_RE = re.compile(r"^c(\d+)([a-z]?)_(.+)\.(py|sage)$")
 
 FAST_SKIP_PREFIXES = ()
-FAST_FLAG_PREFIXES = ("c3_", "c5_", "c10_", "c19_", "c24_", "c34_", "c253_", "c284_", "c701_")
-TIMING_SENSITIVE_PREFIXES = ("c27_", "c43_", "c59_", "c61_", "c76_", "c132_", "c701_")
-META_GATE_PREFIXES = ("c77_", "c100_", "c200_", "c250_", "c300_", "c350_", "c400_", "c500_", "c550_", "c600_", "c700_", "c800_")
+FAST_FLAG_PREFIXES = ("c236_", "c329_", "c310_", "c286_", "c331_", "c311_", "c772_", "c774_", "c527_")
+TIMING_SENSITIVE_PREFIXES = ("c806_", "c807_", "c757_", "c808_", "c759_", "c131_", "c527_")
+META_GATE_PREFIXES = ("c858_", "c860_", "c861_", "c862_", "c863_", "c864_", "c865_", "c866_", "c867_", "c868_", "c869_", "c870_")
 KIND_RE = re.compile(r'^KIND\s*=\s*["\'](attack|model)["\']\s*$', re.MULTILINE)
 
 
@@ -54,7 +54,7 @@ def infer_strength(src_text: str, ext: str) -> str:
 def infer_category(name: str) -> str:
     """Infer cryptographic category from challenge filename."""
     n = name.lower()
-    if re.match(r"c6[3-5]\d_chain_", n):
+    if re.match(r"c\d+_chain_", n) and 838 <= int(re.match(r"c(\d+)_chain_", n).group(1)) <= 857:
         return "exploit_chains"
     if any(k in n for k in ("_zk_", "zk_", "groth16", "plonk", "plookup", "halo2", "nova_", "stark", "fri_", "logup", "r1cs", "circom", "bulletproof")):
         return "zk_verifiable"

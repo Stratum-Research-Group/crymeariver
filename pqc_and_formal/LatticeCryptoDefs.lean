@@ -1,8 +1,8 @@
 /-
   LatticeCryptoDefs.lean — Pure Lean 4 formalization of lattice cryptography
   definitions (LWE, SIS, SVP, GapSVP, Module-LWE) and challenge theorems
-  for C13 (ML-KEM/ML-DSA pilot), C156-C162 (LLL knapsack), ECDSA HNP, and
-  C26 (Boneh-Durfee), aligned with formal-math/lattices CryptoDefs.
+  for C314 (ML-KEM/ML-DSA pilot), C156-C162 (LLL knapsack), ECDSA HNP, and
+  C332 (Boneh-Durfee), aligned with formal-math/lattices CryptoDefs.
   Zero external dependencies, fully machine-checked.
 -/
 
@@ -39,7 +39,7 @@ structure ModuleLWEParams where
   eta : Nat
   hq : 0 < q
 
-/-- Pilot C13: ML-KEM-768 concrete parameter invariants (`n = 256, k = 3, q = 3329, eta = 2`). -/
+/-- Pilot C314: ML-KEM-768 concrete parameter invariants (`n = 256, k = 3, q = 3329, eta = 2`). -/
 def mlkem768 : ModuleLWEParams :=
   { k := 3, n := 256, q := 3329, eta := 2, hq := by decide }
 
@@ -60,7 +60,7 @@ theorem ecdsa_hnp_nonce_bound (nonce bound : Nat) (h : nonce < bound) :
     nonce ≤ bound :=
   Nat.le_of_lt h
 
-/-- C26 Boneh-Durfee: small-root bound `d < N^delta` implies `d * d < N^(2*delta)` in `Nat`. -/
+/-- C332 Boneh-Durfee: small-root bound `d < N^delta` implies `d * d < N^(2*delta)` in `Nat`. -/
 theorem c26_boneh_durfee_square_bound (d B : Nat) (h : d < B) :
     d * d < B * B :=
   Nat.mul_lt_mul_of_lt_of_lt h h

@@ -322,7 +322,7 @@ def main(argv: list[str] | None = None) -> int:
         ]
         (ROOT / "RESULTS.json").write_text(json.dumps(json_rows, indent=2) + "\n")
 
-    # Write interim RESULTS.json before running meta-gates (C100/C200/C250) so they
+    # Write interim RESULTS.json before running meta-gates (C100/C861/C250) so they
     # validate the current run instead of stale disk state.
     if meta_entries and should_write and args.json and not (args.fail_fast and failed):
         _write_json(_collect_rows())

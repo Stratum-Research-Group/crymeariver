@@ -36,7 +36,7 @@ In [rsa896_3k3_challenges.py](rsa896_3k3_challenges.py), we verified and demonst
 ---
 
 ## 4. Related RSA Challenges in the 650-Challenge Suite
-- **`C1` / `C2A` / `C2B`**: RSA-896 & RSA-250 published factorizations + Pollard-Rho ladder.
-- **`C3` / `C4` / `C7` / `C26` / `C33`**: Batch GCD, Wiener small-$d$, Coppersmith partial-$p$ & stereotyped messages, Boneh–Durfee.
-- **`C8` / `C9` / `C10` / `C14` / `C19` / `C20` / `C23` / `C34` / `C526`**: Hastad broadcast, Bellcore CRT fault, Bleichenbacher PKCS#1 v1.5, common modulus, Fermat close-prime, Franklin–Reiter, `e=3` sig forgery, LSB parity oracle.
-- **`C632` & `C639`**: Multi-stage exploit chains combining RSA weaknesses with TLS/PKI and CBC padding oracles.
+- **`C234` / `C2A` / `C235`**: RSA-896 & RSA-250 published factorizations + Pollard-Rho ladder.
+- **`C236` / `C237` / `C330` / `C332` / `C328`**: Batch GCD, Wiener small-$d$, Coppersmith partial-$p$ & stereotyped messages, Boneh–Durfee.
+- **`C327` / `C816` / `C310` / `C285` / `C286` / `C319` / `C287` / `C311` / `C224`**: Hastad broadcast, Bellcore CRT fault, Bleichenbacher PKCS#1 v1.5, common modulus, Fermat close-prime, Franklin–Reiter, `e=3` sig forgery, LSB parity oracle.
+- **`C839` & `C846`**: Multi-stage exploit chains combining RSA weaknesses with TLS/PKI and CBC padding oracles.

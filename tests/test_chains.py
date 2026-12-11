@@ -11,7 +11,9 @@ ROOT = Path(__file__).resolve().parent.parent
 
 
 def test_all_20_exploit_chains():
-    chains = sorted((ROOT / "challenges").glob("c6[3-5][0-9]_chain_*.py"))
+    from challenges.registry import discover_challenges
+
+    chains = [ROOT / e.script for e in discover_challenges(ROOT / "challenges") if e.category == "exploit_chains"]
     assert len(chains) == 20, f"Expected 20 chain scripts, found {len(chains)}"
     for p in chains:
         r = subprocess.run([sys.executable, str(p)], cwd=ROOT, capture_output=True, text=True, check=False)

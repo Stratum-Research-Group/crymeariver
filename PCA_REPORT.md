@@ -14,7 +14,7 @@
   - `PC2` explained variance ratio: **`0.0868`** (isotropic noise floor).
   - `PC1 / PC2` signal-to-noise ratio: **`7.06x`**.
 
-### 1.2 Real `ASCAD.h5` Masked AES Hardware Traces (`challenges/c11_ascad_pca.py`)
+### 1.2 Real `ASCAD.h5` Masked AES Hardware Traces (`challenges/c811_ascad_pca.py`)
 - **Dataset:** `10,000` `Profiling_traces` + `10,000` `Attack_traces` (`700` time samples/trace, ATMega8515 masked AES-128, target S-box byte `2`).
 - **1st-Order CPA (`2,000` attack traces):** `key_rank = 97/256` (1st-order Boolean masking cancels single-sample Hamming-weight correlation).
 - **10-Component PCA Class-Mean Template (`50 x 2,000` random subsets):**
@@ -22,25 +22,25 @@
   - **Shuffled-label negative control:** `shuffled_ctrl = 144.5/256`
   - **Interpretation:** Both unshuffled and shuffled ranks remain indistinguishable from uniform random (`~128/256`), confirming zero 1st-order class-mean leakage on the masked traces.
 
-### 1.3 Breaking 1st-Order Masking & Microarchitectural Side Channels (`C27`, `C43`, `C59`, `C61`, `C76`, `C618`–`C620`)
+### 1.3 Breaking 1st-Order Masking & Microarchitectural Side Channels (`C806`, `C807`, `C757`, `C808`, `C759`, `C618`–`C620`)
 | Challenge | Mechanism | Vulnerable Signal | Mitigated Control |
 | :--- | :--- | :--- | :--- |
-| **`C27`** | Kocher 521-bit ModExp Timing | `hw=1` (`787 ns`) vs `hw=16` (`26,847 ns`), ratio **`32.19x`**, `10/16` bits recovered | CT C++20 kernel ratio **`1.04x`** |
-| **`C43`** | HMAC Byte-by-Byte Timing | Naive `==` timing ratio **`3.53x`** | `hmac.compare_digest` ratio **`1.01x`** |
-| **`C59`** | AES S-Box Cache-Timing | Table-indexed cache-line leak | C++20 CT S-box `256/256` exact, ratio **`1.02x`** |
-| **`C61`** | Constant-Time `memcmp` | Early-exit `memcmp` ratio **`7.50x`** | C++20 `c_ct_memcmp` ratio **`1.13x`** |
-| **`C76`** | Constant-Time `cswap` | Branching swap | C++20 `c_ct_cswap_u64` `10,000/10,000` exact, ratio **`1.03x`** |
-| **`C618`** | Hertzbleed DVFS Throttling | `t_low=2509.4 ns` vs `t_high=2841.0 ns` (`+331.6 ns` HW leak) | Dual-rail constant `HW=32` (`delta=0`) |
-| **`C619`** | Masked B2A Glitch Probing | Combinational glitch leaks secret **`100/100`** | Registered DOM barrier leaks **`0/100`** |
-| **`C620`** | 2nd-Order Centered-Product CPA | 1st-order CPA fails (`r = 0.023`); 2nd-order CPA recovers `k = 0x5a` (**`r = 0.368`**) | 2nd-order (3-share) masking |
+| **`C806`** | Kocher 521-bit ModExp Timing | `hw=1` (`787 ns`) vs `hw=16` (`26,847 ns`), ratio **`32.19x`**, `10/16` bits recovered | CT C++20 kernel ratio **`1.04x`** |
+| **`C807`** | HMAC Byte-by-Byte Timing | Naive `==` timing ratio **`3.53x`** | `hmac.compare_digest` ratio **`1.01x`** |
+| **`C757`** | AES S-Box Cache-Timing | Table-indexed cache-line leak | C++20 CT S-box `256/256` exact, ratio **`1.02x`** |
+| **`C808`** | Constant-Time `memcmp` | Early-exit `memcmp` ratio **`7.50x`** | C++20 `c_ct_memcmp` ratio **`1.13x`** |
+| **`C759`** | Constant-Time `cswap` | Branching swap | C++20 `c_ct_cswap_u64` `10,000/10,000` exact, ratio **`1.03x`** |
+| **`C799`** | Hertzbleed DVFS Throttling | `t_low=2509.4 ns` vs `t_high=2841.0 ns` (`+331.6 ns` HW leak) | Dual-rail constant `HW=32` (`delta=0`) |
+| **`C825`** | Masked B2A Glitch Probing | Combinational glitch leaks secret **`100/100`** | Registered DOM barrier leaks **`0/100`** |
+| **`C826`** | 2nd-Order Centered-Product CPA | 1st-order CPA fails (`r = 0.023`); 2nd-order CPA recovers `k = 0x5a` (**`r = 0.368`**) | 2nd-order (3-share) masking |
 
 ---
 
-## 2. Suite-Wide PCA Telemetry Across All 650 Challenges (`C77` & `RESULTS.json`, 671 Rows)
+## 2. Suite-Wide PCA Telemetry Across All 650 Challenges (`C858` & `RESULTS.json`, 671 Rows)
 
-### 2.1 Live `C77` Gate Result (`python3 challenges/c77_suite_pca_telemetry.py`)
+### 2.1 Live `C858` Gate Result (`python3 challenges/c858_suite_pca_telemetry.py`)
 - **Rows analyzed:** `671` (all `C1`–`C650` challenge outputs + multi-subtest rows in `RESULTS.json`).
-- **Observed Explained Variance (`C77`):**
+- **Observed Explained Variance (`C858`):**
   - **`PC1`:** **`0.404`**
   - **`PC1 + PC2`:** **`0.590`**
   - **Column-Shuffled Negative Control (`shuf_ctrl_PC1`):** **`0.187 ± 0.005`**
@@ -85,8 +85,8 @@ Features: `log10_ms = log10(max(ms, 0.01))`, `is_pass`, `has_ctrl`, `rec_ratio` 
 | **`zk_verifiable`** | 28 | 28 | 0 | `1.40 s` | `51.9 ms` | `82.6 ms` | `0.09 s` |
 | **Total (`C1`–`C700`)** | **700** | **698** | **2** | **`274.53 s`** | **`75.6 ms`** | **`819.4 ms`** | **`39.12 s`** |
 
-- The **2 `[SKIP]`** entries in `--fast` mode are intentionally skipped heavy benchmarks (`c3_batch_gcd.py` and `c7_coppersmith.sage`), both of which pass in full mode.
-- **Parallel Speedup:** `274.53 s` total CPU time completes in **`53.51 s`** wall-clock on 8 cores (`5.13x` effective speedup, bounded by the single-script `c26_boneh_durfee.sage` tail).
+- The **2 `[SKIP]`** entries in `--fast` mode are intentionally skipped heavy benchmarks (`c236_batch_gcd.py` and `c330_coppersmith.sage`), both of which pass in full mode.
+- **Parallel Speedup:** `274.53 s` total CPU time completes in **`53.51 s`** wall-clock on 8 cores (`5.13x` effective speedup, bounded by the single-script `c332_boneh_durfee.sage` tail).
 
 ---
 
@@ -96,21 +96,21 @@ Just **10 scripts** account for **>60%** of total suite CPU time (`rsa_factoring
 
 | Rank | Script | Category | Elapsed | Bottleneck Mechanism |
 | :---: | :--- | :--- | :---: | :--- |
-| 1 | `c26_boneh_durfee.sage` | `rsa_factoring` | `53.687 s` | SageMath LLL on Boneh–Durfee small-$d$ polynomial lattice (`512-bit`, `delta=0.26`) |
-| 2 | `c253_ecdsa_ladderleak_hnp_lll.py` | `ecc_dlog` | `41.415 s` | Sub-bit LadderLeak Fourier/HNP lattice reduction |
-| 3 | `c284_minerva_cve_2019_1547.py` | `general` | `37.387 s` | Minerva CVE-2019-1547 HNP LLL key recovery |
-| 4 | `c34_rsa_lsb_oracle.py` | `rsa_factoring` | `32.052 s` | 1024-bit RSA LSB parity oracle (`5` full binary-search trials) |
-| 5 | `c11_ascad_pca.py` | `ct_sidechannel` | `28.743 s` | Real `ASCAD.h5` 10-component PCA-template (`50 x 2,000` subsets) |
-| 6 | `c19_fermat_close_primes.py` | `rsa_factoring` | `26.186 s` | 2048-bit Fermat close-prime factorization (`10` trials + random control) |
-| 7 | `c10_bleichenbacher.py` | `rsa_factoring` | `21.864 s` | PKCS#1 v1.5 Bleichenbacher oracle (`81,199` adaptive queries) |
-| 8 | `c33_coppersmith_stereotyped.sage` | `rsa_factoring` | `13.794 s` | SageMath Coppersmith `small_roots()` (`1024-bit`, `e=3`) |
-| 9 | `c9_crt_fault.py` | `rsa_factoring` | `13.530 s` | 2048-bit Bellcore CRT fault (`1,000` trials + verify-before-release control) |
-| 10 | `c8_hastad_broadcast.py` | `rsa_factoring` | `11.164 s` | 2048-bit Hastad $e=3$ broadcast (`200` trials + OAEP control) |
-| 11 | `c5_hnp_fpylll_grid.py` | `ecc_dlog` | `8.919 s` | `fpylll` LLL/BKZ-20 HNP grid (`P-256` `b=32` + `b=0` control) |
-| 12 | `c27_kocher_timing.py` | `ct_sidechannel` | `6.991 s` | 521-bit ModExp Kocher timing attack + C++20 CT control |
-| 13 | `c147_rc4_second_byte_bias.py` | `symmetric_hash` | `6.277 s` | RC4 second-byte (`0x00`) statistical bias sweep |
-| 14 | `c24_lwe_bkz.py` | `pqc_lattice` | `4.680 s` | LWE primal uSVP BKZ-20 + dual attack + large-noise control |
-| 15 | `c6_ecdsa_nonce_reuse.py` | `ecc_dlog` | `5.502 s` | `1,000` P-256 + `1,000` P-384 ECDSA nonce-reuse recoveries + controls |
+| 1 | `c332_boneh_durfee.sage` | `rsa_factoring` | `53.687 s` | SageMath LLL on Boneh–Durfee small-$d$ polynomial lattice (`512-bit`, `delta=0.26`) |
+| 2 | `c772_ecdsa_ladderleak_hnp_lll.py` | `ecc_dlog` | `41.415 s` | Sub-bit LadderLeak Fourier/HNP lattice reduction |
+| 3 | `c774_minerva_cve_2019_1547.py` | `general` | `37.387 s` | Minerva CVE-2019-1547 HNP LLL key recovery |
+| 4 | `c311_rsa_lsb_oracle.py` | `rsa_factoring` | `32.052 s` | 1024-bit RSA LSB parity oracle (`5` full binary-search trials) |
+| 5 | `c811_ascad_pca.py` | `ct_sidechannel` | `28.743 s` | Real `ASCAD.h5` 10-component PCA-template (`50 x 2,000` subsets) |
+| 6 | `c286_fermat_close_primes.py` | `rsa_factoring` | `26.186 s` | 2048-bit Fermat close-prime factorization (`10` trials + random control) |
+| 7 | `c310_bleichenbacher.py` | `rsa_factoring` | `21.864 s` | PKCS#1 v1.5 Bleichenbacher oracle (`81,199` adaptive queries) |
+| 8 | `c328_coppersmith_stereotyped.sage` | `rsa_factoring` | `13.794 s` | SageMath Coppersmith `small_roots()` (`1024-bit`, `e=3`) |
+| 9 | `c816_crt_fault.py` | `rsa_factoring` | `13.530 s` | 2048-bit Bellcore CRT fault (`1,000` trials + verify-before-release control) |
+| 10 | `c327_hastad_broadcast.py` | `rsa_factoring` | `11.164 s` | 2048-bit Hastad $e=3$ broadcast (`200` trials + OAEP control) |
+| 11 | `c329_hnp_fpylll_grid.py` | `ecc_dlog` | `8.919 s` | `fpylll` LLL/BKZ-20 HNP grid (`P-256` `b=32` + `b=0` control) |
+| 12 | `c806_kocher_timing.py` | `ct_sidechannel` | `6.991 s` | 521-bit ModExp Kocher timing attack + C++20 CT control |
+| 13 | `c56_rc4_second_byte_bias.py` | `symmetric_hash` | `6.277 s` | RC4 second-byte (`0x00`) statistical bias sweep |
+| 14 | `c331_lwe_bkz.py` | `pqc_lattice` | `4.680 s` | LWE primal uSVP BKZ-20 + dual attack + large-noise control |
+| 15 | `c415_ecdsa_nonce_reuse.py` | `ecc_dlog` | `5.502 s` | `1,000` P-256 + `1,000` P-384 ECDSA nonce-reuse recoveries + controls |
 
 ---
 
@@ -132,9 +132,9 @@ Just **10 scripts** account for **>60%** of total suite CPU time (`rsa_factoring
 python3 challenges/run_all.py --fast --json --summary --jobs 8 --seed 1337
 
 # 2. Run live suite-wide PCA telemetry (C77) and hardware side-channel PCA/CPA (C11, C620)
-python3 challenges/c77_suite_pca_telemetry.py
-python3 challenges/c11_ascad_pca.py
-python3 challenges/c620_hw_second_order_cpa_masked_aes_sbox.py
+python3 challenges/c858_suite_pca_telemetry.py
+python3 challenges/c811_ascad_pca.py
+python3 challenges/c826_hw_second_order_cpa_masked_aes_sbox.py
 
 # 3. Profile slowest bottlenecks & verify branchless CT-ASM + Lean 4 proofs
 python3 crymeariver_cli.py profile --top 15
