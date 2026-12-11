@@ -543,6 +543,12 @@ def _audit_depth(exec_attacks: bool = False) -> int:
             def _is_pure_const_expr(node: ast.AST) -> bool:
                 if isinstance(node, ast.Constant):
                     return True
+                if isinstance(node, (ast.List, ast.Tuple, ast.Set)):
+                    return all(_is_pure_const_expr(e) for e in node.elts)
+                if isinstance(node, ast.Dict):
+                    return all(_is_pure_const_expr(k) for k in node.keys if k is not None) and all(
+                        _is_pure_const_expr(v) for v in node.values
+                    )
                 if isinstance(node, ast.UnaryOp):
                     return _is_pure_const_expr(node.operand)
                 if isinstance(node, ast.BinOp):
@@ -555,11 +561,26 @@ def _audit_depth(exec_attacks: bool = False) -> int:
                     )
                 if (
                     isinstance(node, ast.Call)
-                    and isinstance(node.func, ast.Name)
-                    and node.func.id in {"len", "int", "bool", "str", "bytes"}
+                    and (
+                        (
+                            isinstance(node.func, ast.Name)
+                            and node.func.id in {"len", "int", "bool", "str", "bytes", "sum", "min", "max", "abs", "round", "sorted", "list", "tuple", "dict", "set"}
+                        )
+                        or (
+                            isinstance(node.func, ast.Attribute)
+                            and node.func.attr in {"fromhex", "get", "count"}
+                        )
+                    )
                     and not node.keywords
                 ):
                     return all(_is_pure_const_expr(a) for a in node.args)
+                return False
+
+            def _assert_uses_only_const(test_node: ast.AST) -> bool:
+                if isinstance(test_node, ast.Compare):
+                    return _is_pure_const_expr(test_node.left) and all(
+                        _is_pure_const_expr(c) for c in test_node.comparators
+                    )
                 return False
 
             pure_const_names = {
@@ -573,6 +594,7 @@ def _audit_depth(exec_attacks: bool = False) -> int:
             } - tainted - mutated_names
             has_ctrl_zero_arm = any(
                 _is_zero_false_or_not(a_node.test)
+                and not _assert_uses_only_const(a_node.test)
                 and not ({x.id for x in ast.walk(a_node.test) if isinstance(x, ast.Name)} <= pure_const_names)
                 and any(
                     any(tok in ident for tok in _AUDIT_CTRL_TOKENS)
@@ -585,6 +607,7 @@ def _audit_depth(exec_attacks: bool = False) -> int:
             )
             has_zero_false = any(
                 _is_zero_false_or_not(a_node.test)
+                and not _assert_uses_only_const(a_node.test)
                 and not ({x.id for x in ast.walk(a_node.test) if isinstance(x, ast.Name)} <= pure_const_names)
                 for a_node in non_const_asserts
             )
