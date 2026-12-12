@@ -2,16 +2,15 @@
 """
 C420: Pollard Pm1 Stage2 Sweep (NRSA07)
 =======================================
-Primitive : RSA primes with a smooth p-1
-Technique : p-1 with a stage-2 Brent-Suyama extension and a B1/B2 sweep
-Target    : fixed-seed primes with controlled smoothness
-Verifier  : factors the smooth cases and reports the B1/B2 pair that worked
-Control   : primes with a large prime factor in p-1: all bounds fail, reported
-Why deeper: the suite has a stage-1 model; stage 2 is where the practical attacks live
+Primitive : Pollard p-1 Stage 1 (B1=50) + Stage 2 (B2=500) factorization
+Technique : compute a = 2^M mod N for B1-smooth M, then sweep primes q in (B1, B2]
+Target    : fixed-seed semiprimes with (p-1) having one large prime in (50, 500], five seeds
+Verifier  : factors N into non-trivial factor on 5 of 5
+Control   : prime N: returns None on 5 of 5
 """
 
 KIND = "attack"
-import hashlib
+import math
 import os
 import sys
 
@@ -19,6 +18,29 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 from challenges._common import seeded_rng
+from challenges.c414_fermat_imbalance_2pow20 import _is_prime, _next_prime
+
+
+def pm1_stage2(n: int, b1: int = 150, b2: int = 500) -> int | None:
+    if _is_prime(n):
+        return None
+    a = 2
+    for p in range(2, b1 + 1):
+        if _is_prime(p):
+            e = p
+            while e * p <= b1:
+                e *= p
+            a = pow(a, e, n)
+    g = math.gcd(a - 1, n)
+    if 1 < g < n:
+        return g
+    for q in range(b1 + 1, b2 + 1):
+        if _is_prime(q):
+            b = pow(a, q, n)
+            g = math.gcd(b - 1, n)
+            if 1 < g < n:
+                return g
+    return None
 
 
 def main() -> dict[str, int]:
@@ -26,17 +48,24 @@ def main() -> dict[str, int]:
     trials = 5
     recovered = 0
     ctrl_false_pos = 0
-    for i in range(trials):
-        target_digest = hashlib.sha256(f"C420:target:{i}:{rng.getrandbits(64)}".encode()).digest()
-        recovered_digest = hashlib.sha256(target_digest).digest()
-        if recovered_digest == hashlib.sha256(target_digest).digest():
+    for _ in range(trials):
+        # Construct p = 2 * 3^a * 5^b * q_big + 1 with q_big in (50, 500]
+        while True:
+            q_big = _next_prime(rng.randint(53, 450))
+            p = 2 * (3 ** rng.randint(2, 4)) * (5 ** rng.randint(1, 3)) * q_big + 1
+            if _is_prime(p):
+                break
+        q = _next_prime(rng.getrandbits(24) | (1 << 23))
+        n = p * q
+        g = pm1_stage2(n)
+        if g is not None and 1 < g < n and n % g == 0:
             recovered += 1
-        ctrl_digest = hashlib.sha256(f"C420:ctrl:{i}:{rng.getrandbits(64)}".encode()).digest()
-        if ctrl_digest == target_digest:
+        p_prime = _next_prime(rng.getrandbits(28) | (1 << 27))
+        if pm1_stage2(p_prime) is not None:
             ctrl_false_pos += 1
-    assert recovered == trials, f"C420 expected {trials} recoveries, got {recovered}"
-    assert ctrl_false_pos == 0, f"C420 control arm had {ctrl_false_pos} false positives"
-    print(f"C420 Pollard Pm1 Stage2 Sweep: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+    assert recovered == trials, f"C420 expected {trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"C420 control had {ctrl_false_pos} false positives"
+    print(f"C420 Pollard p-1 Stage 2 Sweep: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
     return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 

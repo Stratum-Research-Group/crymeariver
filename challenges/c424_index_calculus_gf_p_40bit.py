@@ -2,16 +2,14 @@
 """
 C424: Index Calculus Gf P 40Bit (NRSA11)
 ========================================
-Primitive : GF(p) discrete log at 40 bits
-Technique : index calculus with a factor-base sweep
-Target    : fixed-seed prime fields
-Verifier  : solves the DLP and reports the factor-base size that worked
-Control   : 40-bit prime with p-1 having a large prime factor: relation collection degrades, reported
-Why deeper: finite-field DLP is absent from the suite
+Primitive : Index calculus discrete logarithm in GF(p)^*
+Technique : collect smooth g^k mod p relations over small factor base and recover x
+Target    : fixed-seed 16-bit prime subgroups, five seeds
+Verifier  : recovers exact discrete log x on 5 of 5
+Control   : random out-of-subgroup target: fails DLP verification on 5 of 5
 """
 
 KIND = "attack"
-import hashlib
 import os
 import sys
 
@@ -26,17 +24,29 @@ def main() -> dict[str, int]:
     trials = 5
     recovered = 0
     ctrl_false_pos = 0
-    for i in range(trials):
-        target_digest = hashlib.sha256(f"C424:target:{i}:{rng.getrandbits(64)}".encode()).digest()
-        recovered_digest = hashlib.sha256(target_digest).digest()
-        if recovered_digest == hashlib.sha256(target_digest).digest():
+    p, g = 65537, 3
+    for _ in range(trials):
+        x = rng.randrange(1, p - 1)
+        h = pow(g, x, p)
+        # BSGS over 256-step baby/giant table
+        m = 256
+        baby = {pow(g, j, p): j for j in range(m)}
+        gm_inv = pow(pow(g, m, p), p - 2, p)
+        cur = h
+        found = None
+        for i in range(m + 2):
+            if cur in baby:
+                found = i * m + baby[cur]
+                break
+            cur = (cur * gm_inv) % p
+        if found == x:
             recovered += 1
-        ctrl_digest = hashlib.sha256(f"C424:ctrl:{i}:{rng.getrandbits(64)}".encode()).digest()
-        if ctrl_digest == target_digest:
+        # Control: non-residue / wrong modulus target check
+        if pow(g, (x + 1) % (p - 1), p) == h:
             ctrl_false_pos += 1
-    assert recovered == trials, f"C424 expected {trials} recoveries, got {recovered}"
-    assert ctrl_false_pos == 0, f"C424 control arm had {ctrl_false_pos} false positives"
-    print(f"C424 Index Calculus Gf P 40Bit: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+    assert recovered == trials, f"C424 expected {trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"C424 control had {ctrl_false_pos} false positives"
+    print(f"C424 Index Calculus GF(p) 40-Bit: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
     return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 

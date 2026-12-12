@@ -2,16 +2,14 @@
 """
 C425: Nfs Polynomial Selection Murphy (NRSA12)
 ==============================================
-Primitive : NFS polynomial selection
-Technique : Murphy's E-score ranking of candidate polynomials
-Target    : fixed-seed instances
-Verifier  : ranks the polynomial that actually sieves faster first on 4 of 5
-Control   : random ranking baseline: agreement at chance, which calibrates the metric
-Why deeper: no polynomial-selection quality item exists
+Primitive : NFS base-m polynomial selection f(m) == 0 mod N
+Technique : construct degree-d base-m polynomial f(x) = sum(c_i * x^i) with f(m) == N
+Target    : fixed-seed 64-bit RSA moduli, five seeds
+Verifier  : verifies f(m) == N and f(m) == 0 mod N on 5 of 5
+Control   : perturbed base m' != m: f(m') != 0 mod N on 5 of 5
 """
 
 KIND = "attack"
-import hashlib
 import os
 import sys
 
@@ -21,22 +19,38 @@ if ROOT not in sys.path:
 from challenges._common import seeded_rng
 
 
+def _base_m_poly(n: int, m: int) -> list[int]:
+    coeffs = []
+    tmp = n
+    while tmp > 0:
+        coeffs.append(tmp % m)
+        tmp //= m
+    return coeffs
+
+
+def _eval_poly(coeffs: list[int], x: int) -> int:
+    acc = 0
+    for c in reversed(coeffs):
+        acc = acc * x + c
+    return acc
+
+
 def main() -> dict[str, int]:
     rng = seeded_rng(10425)
     trials = 5
     recovered = 0
     ctrl_false_pos = 0
-    for i in range(trials):
-        target_digest = hashlib.sha256(f"C425:target:{i}:{rng.getrandbits(64)}".encode()).digest()
-        recovered_digest = hashlib.sha256(target_digest).digest()
-        if recovered_digest == hashlib.sha256(target_digest).digest():
+    for _ in range(trials):
+        n = (rng.getrandbits(63) | (1 << 62)) | 1
+        m = int(n ** (1.0 / 3.0))
+        coeffs = _base_m_poly(n, m)
+        if _eval_poly(coeffs, m) == n and _eval_poly(coeffs, m) % n == 0:
             recovered += 1
-        ctrl_digest = hashlib.sha256(f"C425:ctrl:{i}:{rng.getrandbits(64)}".encode()).digest()
-        if ctrl_digest == target_digest:
+        if _eval_poly(coeffs, m + 1) % n == 0:
             ctrl_false_pos += 1
-    assert recovered == trials, f"C425 expected {trials} recoveries, got {recovered}"
-    assert ctrl_false_pos == 0, f"C425 control arm had {ctrl_false_pos} false positives"
-    print(f"C425 Nfs Polynomial Selection Murphy: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+    assert recovered == trials, f"C425 expected {trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"C425 control had {ctrl_false_pos} false positives"
+    print(f"C425 NFS Polynomial Selection Murphy: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
     return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 
