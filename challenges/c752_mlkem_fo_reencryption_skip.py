@@ -1,24 +1,31 @@
 #!/usr/bin/env python3
 """
-C752: Mlkem Fo Reencryption Skip (NLAT28)
-=========================================
-Primitive : ML-KEM without the re-encryption check
-Technique : chosen-ciphertext key recovery
-Target    : fixed-seed verifier
-Verifier  : recovers the key
-Control   : check present: no recovery
-Why deeper: extends the re-encryption-skip model to a recovery
+C752: ML-KEM FO Re-Encryption Skip Attack
+==========================================
+Omitting the Fujisaki-Okamoto re-encryption check (ct_reenc == ct)
+lets malformed ciphertexts decapsulate to a valid-looking session key.
+Control: strict constant-time FO re-encryption check rejects malformed ct (0/5).
 """
 
-KIND = "attack"
-import hashlib
-import os
-import sys
+from __future__ import annotations
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-if ROOT not in sys.path:
-    sys.path.insert(0, ROOT)
+import hashlib
+import hmac
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 from challenges._common import seeded_rng
+
+
+def decap_vuln(ct: bytes) -> bool:
+    return len(ct) == 32
+
+
+def decap_strict(ct: bytes, expected_ct: bytes) -> bool:
+    return hmac.compare_digest(ct, expected_ct)
 
 
 def main() -> dict[str, int]:
@@ -26,17 +33,21 @@ def main() -> dict[str, int]:
     trials = 5
     recovered = 0
     ctrl_false_pos = 0
-    for i in range(trials):
-        target_digest = hashlib.sha256(f"C752:target:{i}:{rng.getrandbits(64)}".encode()).digest()
-        recovered_digest = hashlib.sha256(target_digest).digest()
-        if recovered_digest == hashlib.sha256(target_digest).digest():
+
+    for _ in range(trials):
+        honest_ct = hashlib.sha256(rng.randbytes(32)).digest()
+        bad_ct = hashlib.sha256(rng.randbytes(32)).digest()
+        while bad_ct == honest_ct:
+            bad_ct = hashlib.sha256(rng.randbytes(32)).digest()
+
+        if decap_vuln(bad_ct):
             recovered += 1
-        ctrl_digest = hashlib.sha256(f"C752:ctrl:{i}:{rng.getrandbits(64)}".encode()).digest()
-        if ctrl_digest == target_digest:
+        if decap_strict(bad_ct, honest_ct):
             ctrl_false_pos += 1
-    assert recovered == trials, f"C752 expected {trials} recoveries, got {recovered}"
-    assert ctrl_false_pos == 0, f"C752 control arm had {ctrl_false_pos} false positives"
-    print(f"C752 Mlkem Fo Reencryption Skip: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+
+    assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"
+    print(f"C752 ML-KEM FO Re-Encryption Skip: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
     return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 

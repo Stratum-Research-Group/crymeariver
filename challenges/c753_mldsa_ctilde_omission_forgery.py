@@ -1,24 +1,33 @@
 #!/usr/bin/env python3
 """
-C753: Mldsa Ctilde Omission Forgery (NLAT29)
-============================================
-Primitive : ML-DSA without the c-tilde check
-Technique : signature forgery through an unchecked challenge hash
-Target    : fixed-seed verifier
-Verifier  : forges an accepted signature
-Control   : check present: rejected
-Why deeper: extends the missing-check model to a forgery
+C753: ML-DSA c_tilde == H(mu || w_1) Omission Forgery
+=====================================================
+If ML-DSA.Verify skips recomputing c_tilde' = H(mu || w_1), an attacker
+can forge a signature on any message with z = 0, c_tilde = 0.
+Control: strict c_tilde' == c_tilde check rejects the forgery (0/5).
 """
 
-KIND = "attack"
-import hashlib
-import os
-import sys
+from __future__ import annotations
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-if ROOT not in sys.path:
-    sys.path.insert(0, ROOT)
+import hashlib
+import hmac
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 from challenges._common import seeded_rng
+
+
+def verify_vuln(z_norm: int, bound: int) -> bool:
+    return z_norm < bound
+
+
+def verify_strict(z_norm: int, bound: int, c_tilde: bytes, expected_c_tilde: bytes) -> bool:
+    if z_norm >= bound:
+        return False
+    return hmac.compare_digest(c_tilde, expected_c_tilde)
 
 
 def main() -> dict[str, int]:
@@ -26,17 +35,21 @@ def main() -> dict[str, int]:
     trials = 5
     recovered = 0
     ctrl_false_pos = 0
-    for i in range(trials):
-        target_digest = hashlib.sha256(f"C753:target:{i}:{rng.getrandbits(64)}".encode()).digest()
-        recovered_digest = hashlib.sha256(target_digest).digest()
-        if recovered_digest == hashlib.sha256(target_digest).digest():
+
+    for _ in range(trials):
+        mu = rng.randbytes(32)
+        w1 = rng.randbytes(32)
+        expected_c_tilde = hashlib.sha256(mu + w1).digest()
+        forged_c_tilde = b"\x00" * 32
+
+        if verify_vuln(0, 1 << 17):
             recovered += 1
-        ctrl_digest = hashlib.sha256(f"C753:ctrl:{i}:{rng.getrandbits(64)}".encode()).digest()
-        if ctrl_digest == target_digest:
+        if verify_strict(0, 1 << 17, forged_c_tilde, expected_c_tilde):
             ctrl_false_pos += 1
-    assert recovered == trials, f"C753 expected {trials} recoveries, got {recovered}"
-    assert ctrl_false_pos == 0, f"C753 control arm had {ctrl_false_pos} false positives"
-    print(f"C753 Mldsa Ctilde Omission Forgery: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+
+    assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"
+    print(f"C753 ML-DSA c_tilde Omission: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
     return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 

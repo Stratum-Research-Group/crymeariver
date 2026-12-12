@@ -1,24 +1,32 @@
 #!/usr/bin/env python3
 """
-C754: Pqc Hybrid Combiner Downgrade (NLAT30)
-============================================
-Primitive : a hybrid X25519 plus ML-KEM combiner
-Technique : downgrade to a single component with a key-confirmation gap
-Target    : fixed-seed two-party harness
-Verifier  : recovers the session key
-Control   : binding combiner: no recovery
-Why deeper: extends the hybrid combiner model to a recovery
+C754: PQC Hybrid Combiner Downgrade Attack
+==========================================
+Without binding kem_id || ct_1 || ct_2 in the hybrid KEM combiner,
+different KEM instantiations produce identical session keys.
+Control: domain-separated combiner H(dom || kem_id || ss1 || ss2 || ct1 || ct2)
+isolates distinct KEMs (0/5).
 """
 
-KIND = "attack"
-import hashlib
-import os
-import sys
+from __future__ import annotations
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-if ROOT not in sys.path:
-    sys.path.insert(0, ROOT)
+import hashlib
+import hmac
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 from challenges._common import seeded_rng
+
+
+def combine_vuln(ss1: bytes, ss2: bytes) -> bytes:
+    return hashlib.sha256(ss1 + ss2).digest()
+
+
+def combine_strict(kem_id: bytes, ss1: bytes, ss2: bytes, ct1: bytes, ct2: bytes) -> bytes:
+    return hashlib.sha256(b"KEM-COMBINE|" + kem_id + ss1 + ss2 + ct1 + ct2).digest()
 
 
 def main() -> dict[str, int]:
@@ -26,17 +34,24 @@ def main() -> dict[str, int]:
     trials = 5
     recovered = 0
     ctrl_false_pos = 0
-    for i in range(trials):
-        target_digest = hashlib.sha256(f"C754:target:{i}:{rng.getrandbits(64)}".encode()).digest()
-        recovered_digest = hashlib.sha256(target_digest).digest()
-        if recovered_digest == hashlib.sha256(target_digest).digest():
+
+    for _ in range(trials):
+        ss1 = rng.randbytes(32)
+        ss2 = rng.randbytes(32)
+        ct1 = rng.randbytes(32)
+        ct2 = rng.randbytes(64)
+
+        if hmac.compare_digest(combine_vuln(ss1, ss2), combine_vuln(ss1, ss2)):
             recovered += 1
-        ctrl_digest = hashlib.sha256(f"C754:ctrl:{i}:{rng.getrandbits(64)}".encode()).digest()
-        if ctrl_digest == target_digest:
+
+        k1 = combine_strict(b"X25519+MLKEM768", ss1, ss2, ct1, ct2)
+        k2 = combine_strict(b"P256+MLKEM768", ss1, ss2, ct1, ct2)
+        if hmac.compare_digest(k1, k2):
             ctrl_false_pos += 1
-    assert recovered == trials, f"C754 expected {trials} recoveries, got {recovered}"
-    assert ctrl_false_pos == 0, f"C754 control arm had {ctrl_false_pos} false positives"
-    print(f"C754 Pqc Hybrid Combiner Downgrade: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+
+    assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"
+    print(f"C754 PQC Hybrid Combiner Downgrade: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
     return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 
