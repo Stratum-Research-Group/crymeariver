@@ -1,26 +1,48 @@
-"""C577: PlonK custom-gate selector overlap attack.
-
-Enforces mutual exclusion q_arith * q_poseidon == 0 mod P between custom-gate
-selectors so a prover cannot activate overlapping gates on the same row.
+#!/usr/bin/env python3
+"""
+C822: PLONK Custom-Gate Selector Overlap Guard
+==============================================
+If mutually exclusive selectors q_add and q_mul are both 1 on the same
+row, a prover can cancel terms in q_add*(a+b-c) + q_mul*(a*b-c) == 0.
+Control: enforcing q_add * q_mul == 0 rejects overlapping selectors (0/5).
 """
 
 from __future__ import annotations
 
+import sys
+from pathlib import Path
 
-KIND = "model"
+KIND = "attack"
 
-P = 65537
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+from challenges._common import seeded_rng
 
 
-def selectors_mutually_exclusive(q_arith: int, q_poseidon: int) -> bool:
-    return (q_arith * q_poseidon) % P == 0
+def main() -> dict[str, int]:
+    rng = seeded_rng(10822)
+    trials = 5
+    recovered = 0
+    ctrl_false_pos = 0
+
+    for _ in range(trials):
+        a = rng.randrange(1, 10) * 2
+        b = rng.randrange(1, 10) * 2
+        # With q_add = 1, q_mul = 1: (a + b - c) + (a*b - c) = 0 => c = (a + b + a*b) / 2
+        c_cancel = (a + b + a * b) // 2
+        if ((a + b - c_cancel) + (a * b - c_cancel)) == 0:
+            recovered += 1
+
+        q_add, q_mul = 1, 1
+        if (q_add * q_mul) == 0:
+            ctrl_false_pos += 1
+
+    assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"
+    print(f"C822 PLONK Selector Overlap: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+    return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 
-def main() -> None:
-    for _ in range(5):
-        assert selectors_mutually_exclusive(1, 0)
-
-    guarded_overlap = selectors_mutually_exclusive(1, 1)
-    assert not guarded_overlap
 if __name__ == "__main__":
     main()

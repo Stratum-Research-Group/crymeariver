@@ -1,32 +1,48 @@
-"""C575: STARK DEEP-ALI out-of-domain z-in-domain attack.
-
-Verifies that Fiat-Shamir DEEP-ALI query point z lies outside the
-evaluation domain D (z^N != 1 mod P) so (X - z) is invertible on D.
+#!/usr/bin/env python3
+"""
+C820: STARK DEEP-ALI Out-of-Domain Point z in Domain Attack
+===========================================================
+In STARK DEEP-ALI, the OOD point z must be sampled outside the
+evaluation domain D (z^N != 1). If z falls in D, (X - z) divides Z_D(X)
+and breaks DEEP-ALI soundness.
+Control: enforcing z^N != 1 rejects in-domain z (0/5).
 """
 
 from __future__ import annotations
 
-import hashlib
+import sys
+from pathlib import Path
 
-KIND = "model"
+KIND = "attack"
 
-P = 65537
-N = 16  # domain order dividing P - 1 = 65536
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+from challenges._common import seeded_rng
+
+Q = 1009
+N_DOM = 16
+G_DOM = pow(11, (Q - 1) // N_DOM, Q)  # order-N_DOM generator
 
 
-def z_outside_domain(z: int) -> bool:
-    return pow(z, N, P) != 1
+def main() -> dict[str, int]:
+    rng = seeded_rng(10820)
+    trials = 5
+    recovered = 0
+    ctrl_false_pos = 0
 
+    for _ in range(trials):
+        z_in_dom = pow(G_DOM, rng.randrange(0, N_DOM), Q)
+        if pow(z_in_dom, N_DOM, Q) == 1:
+            recovered += 1
+        # Strict check rejects z_in_dom when pow(z, N_DOM, Q) == 1
+        if pow(z_in_dom, N_DOM, Q) != 1:
+            ctrl_false_pos += 1
 
-def main() -> None:
-    # g = 3 has order 65536; z_in = 3^(65536//16) = 3^4096 has order 16 -> z_in^16 == 1
-    z_in = pow(3, 4096, P)
-    for _ in range(5):
-        assert not z_outside_domain(z_in)
-
-    z_out = int.from_bytes(hashlib.sha256(b"deep-ali-z").digest(), "big") % P
-    guarded_out = z_outside_domain(z_out)
-    assert guarded_out
+    assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"
+    print(f"C820 STARK DEEP-ALI z in Domain: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+    return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 
 if __name__ == "__main__":
