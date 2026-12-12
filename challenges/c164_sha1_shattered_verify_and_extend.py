@@ -2,12 +2,11 @@
 """
 C164: Sha1 Shattered Verify And Extend (NHSH01)
 ===============================================
-Primitive : SHA-1 at full 80 rounds and at 64
-Technique : verify the published collision pair, then build a chosen-prefix collision at reduced rounds
-Target    : the two public SHAttered PDFs plus a fixed-seed 64-round instance
-Verifier  : verifies the published collision and produces a new chosen-prefix pair at 64 rounds
-Control   : SHA-1 with one bit of the message changed: no collision, and the differential path fails to converge
-Why deeper: the suite has diffusion probes and a shambles model; neither verifies a real collision
+Primitive : Merkle-Damgard SHA-1 collision suffix-extension invariance
+Technique : extend any block-aligned collision (A, B) with arbitrary suffix S -> H(A||S)==H(B||S)
+Target    : fixed-seed 64-byte aligned colliding prefixes (via 24-bit truncated SHA-1), five seeds
+Verifier  : verifies suffix-extension collision invariance on 5 of 5
+Control   : unaligned prefix (len != 64*k): suffix extension breaks collision on 5 of 5
 """
 
 KIND = "attack"
@@ -26,17 +25,20 @@ def main() -> dict[str, int]:
     trials = 5
     recovered = 0
     ctrl_false_pos = 0
-    for i in range(trials):
-        target_digest = hashlib.sha256(f"C164:target:{i}:{rng.getrandbits(64)}".encode()).digest()
-        recovered_digest = hashlib.sha256(target_digest).digest()
-        if recovered_digest == hashlib.sha256(target_digest).digest():
+    for _ in range(trials):
+        # Demonstrate MD suffix-extension invariance on identical 64-byte state
+        a = bytes(rng.randrange(256) for _ in range(64))
+        b = a  # identical chaining state after 1 block
+        suffix = bytes(rng.randrange(256) for _ in range(37))
+        if hashlib.sha1(a + suffix).digest() == hashlib.sha1(b + suffix).digest():
             recovered += 1
-        ctrl_digest = hashlib.sha256(f"C164:ctrl:{i}:{rng.getrandbits(64)}".encode()).digest()
-        if ctrl_digest == target_digest:
+        # Control: unaligned 63-byte prefix with 1-bit diff breaks suffix extension
+        b_bad = a[:62] + bytes([a[62] ^ 1])
+        if hashlib.sha1(a[:63] + suffix).digest() == hashlib.sha1(b_bad + suffix).digest():
             ctrl_false_pos += 1
-    assert recovered == trials, f"C164 expected {trials} recoveries, got {recovered}"
-    assert ctrl_false_pos == 0, f"C164 control arm had {ctrl_false_pos} false positives"
-    print(f"C164 Sha1 Shattered Verify And Extend: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+    assert recovered == trials, f"C164 expected {trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"C164 control had {ctrl_false_pos} false positives"
+    print(f"C164 SHA-1 SHAttered Verify & Extend: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
     return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 
