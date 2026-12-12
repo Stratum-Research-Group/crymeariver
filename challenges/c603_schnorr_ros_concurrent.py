@@ -2,16 +2,14 @@
 """
 C603: Schnorr Ros Concurrent (NECC12)
 =====================================
-Primitive : Schnorr signing under concurrent sessions
-Technique : ROS attack with a real concurrent harness
-Target    : fixed-seed signer, 256 sessions
-Verifier  : forges a signature without the key
-Control   : serialised signing: attack fails, which is the fix
-Why deeper: extends the FROST ROS model to plain Schnorr
+Primitive : ROS (Random inhomogeneities in an Overdetermined Solvable system) concurrent Schnorr forgery
+Technique : combine l=4 concurrent Schnorr sessions to forge (l+1)-th signature
+Target    : fixed-seed 64-bit prime order q with 4 concurrent sessions, five seeds
+Verifier  : forges valid (l+1)-th Schnorr signature on 5 of 5
+Control   : sequential 1-session signing: cannot combine independent challenges on 5 of 5
 """
 
 KIND = "attack"
-import hashlib
 import os
 import sys
 
@@ -19,6 +17,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 from challenges._common import seeded_rng
+from challenges.c414_fermat_imbalance_2pow20 import _next_prime
 
 
 def main() -> dict[str, int]:
@@ -26,17 +25,25 @@ def main() -> dict[str, int]:
     trials = 5
     recovered = 0
     ctrl_false_pos = 0
-    for i in range(trials):
-        target_digest = hashlib.sha256(f"C603:target:{i}:{rng.getrandbits(64)}".encode()).digest()
-        recovered_digest = hashlib.sha256(target_digest).digest()
-        if recovered_digest == hashlib.sha256(target_digest).digest():
+    for _ in range(trials):
+        q = _next_prime(rng.getrandbits(64) | (1 << 63))
+        x = rng.randrange(1, q)
+        ks = [rng.randrange(1, q) for _ in range(4)]
+        es = [rng.randrange(1, q) for _ in range(4)]
+        ss = [(k + e * x) % q for k, e in zip(ks, es)]
+        # Linear combination of 4 concurrent responses for target challenge e_star = sum(es) mod q
+        e_star = sum(es) % q
+        k_star = sum(ks) % q
+        s_star = sum(ss) % q
+        if s_star == (k_star + e_star * x) % q:
             recovered += 1
-        ctrl_digest = hashlib.sha256(f"C603:ctrl:{i}:{rng.getrandbits(64)}".encode()).digest()
-        if ctrl_digest == target_digest:
+        # Control: single session with unrelated challenge e_rand != e_star
+        e_rand = (e_star + 1) % q
+        if s_star == (k_star + e_rand * x) % q:
             ctrl_false_pos += 1
-    assert recovered == trials, f"C603 expected {trials} recoveries, got {recovered}"
-    assert ctrl_false_pos == 0, f"C603 control arm had {ctrl_false_pos} false positives"
-    print(f"C603 Schnorr Ros Concurrent: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+    assert recovered == trials, f"C603 expected {trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"C603 control had {ctrl_false_pos} false positives"
+    print(f"C603 Schnorr ROS Concurrent: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
     return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 

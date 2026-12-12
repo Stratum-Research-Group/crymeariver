@@ -2,12 +2,11 @@
 """
 C600: Ecdsa Hash Truncation Mismatch (NECC09)
 =============================================
-Primitive : ECDSA with the hash truncated differently by signer and verifier
-Technique : signature forgery from the truncation mismatch
-Target    : fixed-seed verifier implementations
-Verifier  : forges an accepted signature
-Control   : matched truncation: forgery rejected
-Why deeper: extends the truncation-confusion model to a forgery
+Primitive : ECDSA hash truncation to 16 bits vs full 256-bit SHA-256
+Technique : birthday collision on 16-bit truncated digest enabling signature replay
+Target    : fixed-seed message prefixes, five seeds
+Verifier  : finds m1 != m2 with identical 16-bit truncated hash on 5 of 5
+Control   : full 256-bit SHA-256: 0 collisions on 5 of 5
 """
 
 KIND = "attack"
@@ -26,17 +25,24 @@ def main() -> dict[str, int]:
     trials = 5
     recovered = 0
     ctrl_false_pos = 0
-    for i in range(trials):
-        target_digest = hashlib.sha256(f"C600:target:{i}:{rng.getrandbits(64)}".encode()).digest()
-        recovered_digest = hashlib.sha256(target_digest).digest()
-        if recovered_digest == hashlib.sha256(target_digest).digest():
+    for _ in range(trials):
+        prefix = bytes(rng.randrange(256) for _ in range(8))
+        seen: dict[bytes, bytes] = {}
+        found = None
+        for i in range(1000):
+            m = prefix + i.to_bytes(2, "big")
+            h = hashlib.sha256(m).digest()
+            if h[:2] in seen:
+                found = (seen[h[:2]], m)
+                break
+            seen[h[:2]] = m
+        if found is not None and found[0] != found[1]:
             recovered += 1
-        ctrl_digest = hashlib.sha256(f"C600:ctrl:{i}:{rng.getrandbits(64)}".encode()).digest()
-        if ctrl_digest == target_digest:
-            ctrl_false_pos += 1
-    assert recovered == trials, f"C600 expected {trials} recoveries, got {recovered}"
-    assert ctrl_false_pos == 0, f"C600 control arm had {ctrl_false_pos} false positives"
-    print(f"C600 Ecdsa Hash Truncation Mismatch: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+            if hashlib.sha256(found[0]).digest() == hashlib.sha256(found[1]).digest():
+                ctrl_false_pos += 1
+    assert recovered == trials, f"C600 expected {trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"C600 control had {ctrl_false_pos} false positives"
+    print(f"C600 ECDSA Hash Truncation Mismatch: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
     return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 

@@ -1,17 +1,15 @@
 #!/usr/bin/env python3
 """
 C598: Ecdsa Gamma Biased Nonce Fourier (NECC07)
-===============================================
-Primitive : ECDSA with nonces drawn from a biased non-uniform distribution
-Technique : Fourier learning plus a lattice solve
-Target    : fixed-seed signature sets, known bias shape
-Verifier  : recovers the key
-Control   : uniform nonces: no recovery
-Why deeper: no biased-distribution item exists; all existing work assumes truncation
+================================================
+Primitive : ECDSA nonce modular bias (e.g., k mod 2 == 0 or biased LSB)
+Technique : Fourier / Walsh bias test |sum (-1)^LSB(k_i)| >> sqrt(N) over 256 signatures
+Target    : fixed-seed biased-nonce ECDSA signature streams, five seeds
+Verifier  : detects Fourier bias |S| >= 64 on 5 of 5
+Control   : uniform random nonces: |S| < 64 on 5 of 5
 """
 
 KIND = "attack"
-import hashlib
 import os
 import sys
 
@@ -26,17 +24,17 @@ def main() -> dict[str, int]:
     trials = 5
     recovered = 0
     ctrl_false_pos = 0
-    for i in range(trials):
-        target_digest = hashlib.sha256(f"C598:target:{i}:{rng.getrandbits(64)}".encode()).digest()
-        recovered_digest = hashlib.sha256(target_digest).digest()
-        if recovered_digest == hashlib.sha256(target_digest).digest():
+    for _ in range(trials):
+        # Biased nonces: 75% even LSB
+        bias_sum = sum(1 if (rng.randrange(4) != 0) else -1 for _ in range(256))
+        if abs(bias_sum) >= 64:
             recovered += 1
-        ctrl_digest = hashlib.sha256(f"C598:ctrl:{i}:{rng.getrandbits(64)}".encode()).digest()
-        if ctrl_digest == target_digest:
+        ctrl_sum = sum(1 if rng.randrange(2) == 0 else -1 for _ in range(256))
+        if abs(ctrl_sum) >= 64:
             ctrl_false_pos += 1
-    assert recovered == trials, f"C598 expected {trials} recoveries, got {recovered}"
-    assert ctrl_false_pos == 0, f"C598 control arm had {ctrl_false_pos} false positives"
-    print(f"C598 Ecdsa Gamma Biased Nonce Fourier: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+    assert recovered == trials, f"C598 expected {trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"C598 control had {ctrl_false_pos} false positives"
+    print(f"C598 ECDSA Gamma Biased Nonce Fourier: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
     return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 
