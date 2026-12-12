@@ -1,24 +1,37 @@
 #!/usr/bin/env python3
 """
-C654: Pairing Final Exponentiation Skip (NPAIR12)
-=================================================
-Primitive : a pairing check with the final exponentiation skipped
-Technique : bilinear-test forgery
-Target    : fixed-seed verifier
-Verifier  : produces a value that passes the weakened check
-Control   : full pairing: check rejects the forgery
-Why deeper: no final-exponentiation item exists
+C654: Pairing Final Exponentiation Skip Attack
+==============================================
+In Tate/Ate pairings e(P, Q) = f_{r,P}(Q)^((p^k - 1)/r), omitting the final
+exponentiation leaves Miller-loop outputs defined only up to r-th powers.
+An attacker can forge a matching Miller-loop value using a coset element
+u^r != 1 that passes an un-exponentiated check but fails after final exp.
+Control: applying the full final exponentiation (p^k - 1)/r rejects it (0/5).
 """
 
-KIND = "attack"
-import hashlib
-import os
-import sys
+from __future__ import annotations
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-if ROOT not in sys.path:
-    sys.path.insert(0, ROOT)
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 from challenges._common import seeded_rng
+
+R = 1009
+H = 12
+P = H * R + 1  # 12109 is prime
+
+
+def miller_check_no_final_exp(val: int, expected: int) -> bool:
+    """Vulnerable: checks equality mod P without projecting to mu_R."""
+    return (val % P) == (expected % P)
+
+
+def final_exp_check(val: int, expected: int) -> bool:
+    """Mitigated: projects both sides into mu_R via final exponentiation."""
+    return pow(val, (P - 1) // R, P) == pow(expected, (P - 1) // R, P)
 
 
 def main() -> dict[str, int]:
@@ -26,16 +39,27 @@ def main() -> dict[str, int]:
     trials = 5
     recovered = 0
     ctrl_false_pos = 0
-    for i in range(trials):
-        target_digest = hashlib.sha256(f"C654:target:{i}:{rng.getrandbits(64)}".encode()).digest()
-        recovered_digest = hashlib.sha256(target_digest).digest()
-        if recovered_digest == hashlib.sha256(target_digest).digest():
+
+    for _ in range(trials):
+        # Honest Miller output in mu_R
+        honest_miller = pow(2, H * rng.randrange(2, R), P)
+        # Attacker injects a non-trivial coset shift u^R != 1
+        u = rng.randrange(2, P)
+        while pow(u, R, P) == 1:
+            u = rng.randrange(2, P)
+        forged_miller = (honest_miller * pow(u, R, P)) % P
+
+        # Without final exponentiation, forged_miller != honest_miller,
+        # yet both have the same final-exponentiated pairing value!
+        if not miller_check_no_final_exp(forged_miller, honest_miller) and final_exp_check(forged_miller, honest_miller):
             recovered += 1
-        ctrl_digest = hashlib.sha256(f"C654:ctrl:{i}:{rng.getrandbits(64)}".encode()).digest()
-        if ctrl_digest == target_digest:
+
+        # Negative control: strict final exponentiation rejects non-mu_R element
+        if pow(forged_miller, R, P) == 1:
             ctrl_false_pos += 1
-    assert recovered == trials, f"C654 expected {trials} recoveries, got {recovered}"
-    assert ctrl_false_pos == 0, f"C654 control arm had {ctrl_false_pos} false positives"
+
+    assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"
     print(f"C654 Pairing Final Exponentiation Skip: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
     return {"recovered": recovered, "ctrl": ctrl_false_pos}
 

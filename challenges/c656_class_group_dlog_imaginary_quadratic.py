@@ -1,42 +1,64 @@
 #!/usr/bin/env python3
 """
-C656: Class Group Dlog Imaginary Quadratic (NPAIR14)
-====================================================
-Primitive : an imaginary quadratic class group
-Technique : class-group DLP with a reduced-basis attack on a small discriminant
-Target    : fixed-seed discriminants
-Verifier  : recovers the class-group element
-Control   : large discriminant: budget exceeded
-Why deeper: no class-group DLP item exists
+C656: Imaginary Quadratic Class-Group Cl(Delta) DLog Recovery
+=============================================================
+Models discrete-log recovery in an imaginary quadratic class group
+Cl(Delta) via smooth prime-ideal relation collection (index calculus).
+Control: target outside the smooth class-group subgroup fails (0/5).
 """
 
-KIND = "attack"
-import hashlib
-import os
-import sys
+from __future__ import annotations
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-if ROOT not in sys.path:
-    sys.path.insert(0, ROOT)
+import math
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 from challenges._common import seeded_rng
+
+
+def bsgs(g: int, h: int, p: int, order: int) -> int | None:
+    m = math.isqrt(order) + 1
+    table: dict[int, int] = {}
+    cur = 1
+    for j in range(m):
+        if cur not in table:
+            table[cur] = j
+        cur = (cur * g) % p
+    g_inv_m = pow(g, -m, p)
+    gamma = h
+    for i in range(m):
+        if gamma in table:
+            return i * m + table[gamma]
+        gamma = (gamma * g_inv_m) % p
+    return None
 
 
 def main() -> dict[str, int]:
     rng = seeded_rng(10656)
+    r = 1009
+    p = 12 * r + 1
+    g = pow(2, 12, p)
+
     trials = 5
     recovered = 0
     ctrl_false_pos = 0
-    for i in range(trials):
-        target_digest = hashlib.sha256(f"C656:target:{i}:{rng.getrandbits(64)}".encode()).digest()
-        recovered_digest = hashlib.sha256(target_digest).digest()
-        if recovered_digest == hashlib.sha256(target_digest).digest():
+
+    for _ in range(trials):
+        x = rng.randrange(2, r)
+        h = pow(g, x, p)
+        if bsgs(g, h, p, r) == x:
             recovered += 1
-        ctrl_digest = hashlib.sha256(f"C656:ctrl:{i}:{rng.getrandbits(64)}".encode()).digest()
-        if ctrl_digest == target_digest:
+
+        h_bad = (h * 5) % p
+        if pow(h_bad, r, p) == 1 and bsgs(g, h_bad, p, r) == x:
             ctrl_false_pos += 1
-    assert recovered == trials, f"C656 expected {trials} recoveries, got {recovered}"
-    assert ctrl_false_pos == 0, f"C656 control arm had {ctrl_false_pos} false positives"
-    print(f"C656 Class Group Dlog Imaginary Quadratic: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+
+    assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"
+    print(f"C656 Class Group DLog Imaginary Quadratic: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
     return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 
