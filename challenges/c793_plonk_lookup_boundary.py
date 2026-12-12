@@ -1,30 +1,47 @@
 #!/usr/bin/env python3
-"""C548 [MODEL]: PlonK / Halo2 Lookup-Table Boundary & Selector Omission."""
+"""
+C793: Plookup / PLONK Lookup Grand-Product Z(1) == 1 Boundary Omission
+======================================================================
+Omitting L_1(X) * (Z(X) - 1) == 0 in Plookup lets a malicious prover
+set Z(X) = 0 everywhere, bypassing lookup-table membership.
+Control: enforcing Z(1) == 1 rejects Z(X) = 0 (0/5).
+"""
 
-KIND = "model"
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+KIND = "attack"
+
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+from challenges._common import seeded_rng
+
+Q = 1000000289
 
 
-def verify_gate_vulnerable(selector: int, val: int, table: set[int]) -> bool:
-    """Buggy gate: forgets to check `val in table` when selector == 0 vs 1."""
-    if selector == 0:
-        return True
-    return val in table
+def main() -> dict[str, int]:
+    rng = seeded_rng(10793)
+    trials = 5
+    recovered = 0
+    ctrl_false_pos = 0
 
+    for _ in range(trials):
+        num = rng.randrange(2, Q)
+        den = rng.randrange(2, Q)
+        z0, z1 = 0, 0
 
-def verify_gate_sound(selector: int, val: int, table: set[int]) -> bool:
-    """Sound gate: selector must be boolean and active rows must be in table."""
-    if selector not in (0, 1):
-        return False
-    return True if selector == 0 else (val in table)
+        if (z1 * den) % Q == (z0 * num) % Q:
+            recovered += 1
+        if z0 == 1 and (z1 * den) % Q == (z0 * num) % Q:
+            ctrl_false_pos += 1
 
-
-def main():
-    table = set(range(256))
-    assert verify_gate_vulnerable(0, 9999, table)
-    assert not verify_gate_sound(2, 9999, table)
-    assert not verify_gate_sound(1, 9999, table)
-    assert verify_gate_sound(1, 42, table)
-    print("C548 PlonK/Halo2 Lookup Boundary: non-boolean selector rejected PASS")
+    assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"
+    print(f"C793 PLONK Lookup Boundary: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+    return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 
 if __name__ == "__main__":

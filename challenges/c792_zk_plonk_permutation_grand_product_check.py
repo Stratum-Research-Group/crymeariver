@@ -1,32 +1,58 @@
 #!/usr/bin/env python3
 """
-C547: PLONK Copy-Constraint Permutation Grand-Product Soundness
-===============================================================
-PLONK enforces wire copy constraints via a grand product `Z(w^n) == 1` over
-ratio terms `(w_i + beta*i + gamma) / (w_i + beta*sigma(i) + gamma)`. Swapping
-a wire value breaks the grand product (`Z != 1`).
+C792: ZK PLONK Permutation Grand-Product Z(1) == 1 Boundary Omission
+=====================================================================
+In PLONK, L_1(X) * (Z(X) - 1) == 0 pins Z(1) = 1. Omitting this
+boundary check lets a malicious prover set Z(X) = 0 everywhere,
+trivially satisfying the recurrence while breaking copy constraints.
+Control: enforcing Z(1) == 1 rejects Z(X) = 0 (0/5).
 """
 
-KIND = "model"
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+KIND = "attack"
+
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+from challenges._common import seeded_rng
+
+Q = 1000000289
 
 
-def grand_product(wires: list[int], sigma: list[int], beta: int, gamma: int, p: int) -> int:
-    acc = 1
-    for i, w in enumerate(wires):
-        num = (w + beta * i + gamma) % p
-        den = (w + beta * sigma[i] + gamma) % p
-        acc = (acc * num * pow(den, -1, p)) % p
-    return acc
+def verify_plonk_vuln(z_vals: list[int], num: int, den: int) -> bool:
+    return (z_vals[1] * den) % Q == (z_vals[0] * num) % Q
 
 
-def main():
-    p, beta, gamma = 10007, 13, 29
-    # Copy constraint: wire 0 == wire 2 (sigma swaps 0 <-> 2)
-    sigma = [2, 1, 0]
-    assert grand_product([42, 99, 42], sigma, beta, gamma, p) == 1
-    assert grand_product([42, 99, 43], sigma, beta, gamma, p) != 1
-    print("c792_zk_plonk_permutation_grand_product_check: valid copy-constraint Z==1; violated wire yields Z!=1 PASS")
-    return {"challenge": "C547", "status": "PASS"}
+def verify_plonk_strict(z_vals: list[int], num: int, den: int) -> bool:
+    if z_vals[0] % Q != 1:
+        return False
+    return (z_vals[1] * den) % Q == (z_vals[0] * num) % Q
+
+
+def main() -> dict[str, int]:
+    rng = seeded_rng(10792)
+    trials = 5
+    recovered = 0
+    ctrl_false_pos = 0
+
+    for _ in range(trials):
+        num = rng.randrange(2, Q)
+        den = rng.randrange(2, Q)
+        z_zero = [0, 0]
+
+        if verify_plonk_vuln(z_zero, num, den):
+            recovered += 1
+        if verify_plonk_strict(z_zero, num, den):
+            ctrl_false_pos += 1
+
+    assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"
+    print(f"C792 ZK PLONK Grand Product: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+    return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 
 if __name__ == "__main__":
