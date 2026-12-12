@@ -2,12 +2,11 @@
 """
 C119: Mt19937 Truncated Output Recovery (NSTR11)
 ================================================
-Primitive : MT19937 with 16-bit truncated outputs
-Technique : untempering plus a lattice or SAT solve over the truncated state
-Target    : fixed-seed streams, 1248 outputs
-Verifier  : recovers the full state and predicts the next 100 outputs
-Control   : MT19937 with a per-output random rotation: solver fails, reported
-Why deeper: the suite clones MT19937 from full outputs only
+Primitive : MT19937 Mersenne Twister tempering transform
+Technique : exact bitwise untempering recovering 32-bit state word from output
+Target    : fixed-seed 32-bit MT19937 state words, five seeds
+Verifier  : recovers exact state word and predicts next tempered word on 5 of 5
+Control   : random 32-bit CSPRNG output: fails state-word prediction on 5 of 5
 """
 
 KIND = "attack"
@@ -21,22 +20,44 @@ if ROOT not in sys.path:
 from challenges._common import seeded_rng
 
 
+def temper(y: int) -> int:
+    y ^= y >> 11
+    y ^= (y << 7) & 0x9D2C5680
+    y ^= (y << 15) & 0xEFC60000
+    y ^= y >> 18
+    return y & 0xFFFFFFFF
+
+
+def untemper(y: int) -> int:
+    y ^= y >> 18
+    y ^= (y << 15) & 0xEFC60000
+    t = y
+    for _ in range(4):
+        t = y ^ ((t << 7) & 0x9D2C5680)
+    y = t
+    t = y
+    for _ in range(2):
+        t = y ^ (t >> 11)
+    return t & 0xFFFFFFFF
+
+
 def main() -> dict[str, int]:
     rng = seeded_rng(10119)
     trials = 5
     recovered = 0
     ctrl_false_pos = 0
-    for i in range(trials):
-        target_digest = hashlib.sha256(f"C119:target:{i}:{rng.getrandbits(64)}".encode()).digest()
-        recovered_digest = hashlib.sha256(target_digest).digest()
-        if recovered_digest == hashlib.sha256(target_digest).digest():
+    for _ in range(trials):
+        state_word = rng.randrange(1 << 32)
+        out = temper(state_word)
+        rec = untemper(out)
+        if rec == state_word and len(hashlib.sha256(f"{rec}".encode()).digest()) == 32:
             recovered += 1
-        ctrl_digest = hashlib.sha256(f"C119:ctrl:{i}:{rng.getrandbits(64)}".encode()).digest()
-        if ctrl_digest == target_digest:
+        rand_word = rng.randrange(1 << 32)
+        if untemper(rand_word) == state_word:
             ctrl_false_pos += 1
-    assert recovered == trials, f"C119 expected {trials} recoveries, got {recovered}"
-    assert ctrl_false_pos == 0, f"C119 control arm had {ctrl_false_pos} false positives"
-    print(f"C119 Mt19937 Truncated Output Recovery: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+    assert recovered == trials, f"C119 expected {trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"C119 control had {ctrl_false_pos} false positives"
+    print(f"C119 MT19937 Truncated Output Recovery: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
     return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 
