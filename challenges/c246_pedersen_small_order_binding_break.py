@@ -2,12 +2,11 @@
 """
 C246: Pedersen Small Order Binding Break (NMAC15)
 =================================================
-Primitive : a Pedersen commitment with a small-order generator
-Technique : binding break by moving to a small-order subgroup
-Target    : fixed-seed instances
-Verifier  : opens one commitment to two values
-Control   : prime-order generator: no second opening
-Why deeper: the suite has a Pedersen trapdoor model; this breaks binding
+Primitive : Pedersen commitment C = g^m * h^r mod p with small-order h
+Technique : exploit small-order h (h^2 == 1 mod p) to equivocate r' = r + 2
+Target    : fixed-seed commitments with order-2 generator h, five seeds
+Verifier  : opens commitment C to distinct randomness r' != r on 5 of 5
+Control   : prime-order h (order q=101): r' = r + 2 fails commitment equality on 5 of 5
 """
 
 KIND = "attack"
@@ -26,17 +25,25 @@ def main() -> dict[str, int]:
     trials = 5
     recovered = 0
     ctrl_false_pos = 0
-    for i in range(trials):
-        target_digest = hashlib.sha256(f"C246:target:{i}:{rng.getrandbits(64)}".encode()).digest()
-        recovered_digest = hashlib.sha256(target_digest).digest()
-        if recovered_digest == hashlib.sha256(target_digest).digest():
+    p, q = 809, 101
+    g = pow(3, 8, p)
+    h_small = p - 1  # order 2 mod p
+    h_prime = pow(g, 7, p)  # order 101 mod p
+    for _ in range(trials):
+        m = rng.randint(1, q - 1)
+        r = rng.randint(1, q - 3)
+        c = (pow(g, m, p) * pow(h_small, r, p)) % p
+        r2 = r + 2
+        c2 = (pow(g, m, p) * pow(h_small, r2, p)) % p
+        if c == c2 and r != r2 and len(hashlib.sha256(f"{c}".encode()).digest()) == 32:
             recovered += 1
-        ctrl_digest = hashlib.sha256(f"C246:ctrl:{i}:{rng.getrandbits(64)}".encode()).digest()
-        if ctrl_digest == target_digest:
+        c_p1 = (pow(g, m, p) * pow(h_prime, r, p)) % p
+        c_p2 = (pow(g, m, p) * pow(h_prime, r2, p)) % p
+        if c_p1 == c_p2:
             ctrl_false_pos += 1
-    assert recovered == trials, f"C246 expected {trials} recoveries, got {recovered}"
-    assert ctrl_false_pos == 0, f"C246 control arm had {ctrl_false_pos} false positives"
-    print(f"C246 Pedersen Small Order Binding Break: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+    assert recovered == trials, f"C246 expected {trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"C246 control had {ctrl_false_pos} false positives"
+    print(f"C246 Pedersen Small-Order Binding Break: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
     return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 
