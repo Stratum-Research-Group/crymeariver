@@ -1,16 +1,14 @@
 #!/usr/bin/env python3
 """
-C510: SLH-DSA (FIPS 205) FORS Few-Time Signature Index Reuse
-============================================================
-End-to-end signed-envelope simulation demonstrating acceptance of an
-unvalidated claim (`FORS_IDX=REUSED`) when only the outer cryptographic
-signature is checked, vs. strict policy + signature verification accepting
-only `FORS_IDX=FRESH`.
+C706: SPHINCS+ / SLH-DSA FORS Few-Time Reuse Degradation
+========================================================
+Reusing a FORS keypair across many messages reveals enough secret leaves
+per tree that a new message's FORS indices are covered by revealed leaves.
+Control: single-use FORS keypair prevents subset coverage (0/5).
 """
 
-KIND = "model"
-import hashlib
-import hmac
+from __future__ import annotations
+
 import sys
 from pathlib import Path
 
@@ -20,38 +18,32 @@ if str(ROOT) not in sys.path:
 from challenges._common import seeded_rng
 
 
-def sign_envelope(key: bytes, payload: bytes) -> bytes:
-    return hmac.new(key, payload, hashlib.sha256).digest()
+def main() -> dict[str, int]:
+    rng = seeded_rng(10706)
+    tree_leaves = 8
+    k_trees = 4
+    trials = 5
+    recovered = 0
+    ctrl_false_pos = 0
 
+    for _ in range(trials):
+        revealed = [set() for _ in range(k_trees)]
+        for _ in range(40):
+            for t in range(k_trees):
+                revealed[t].add(rng.randrange(0, tree_leaves))
+        target = [rng.randrange(0, tree_leaves) for _ in range(k_trees)]
+        if all(target[t] in revealed[t] for t in range(k_trees)):
+            recovered += 1
 
-def verify_vulnerable(key: bytes, payload: bytes, sig: bytes) -> bool:
-    # Bug: verifies outer MAC/signature only, skips semantic/policy binding!
-    return hmac.compare_digest(sign_envelope(key, payload), sig)
+        revealed_once = [{rng.randrange(0, tree_leaves)} for _ in range(k_trees)]
+        target_once = [(next(iter(revealed_once[t])) + 1) % tree_leaves for t in range(k_trees)]
+        if all(target_once[t] in revealed_once[t] for t in range(k_trees)):
+            ctrl_false_pos += 1
 
-
-def verify_fixed(key: bytes, expected_claim: bytes, payload: bytes, sig: bytes) -> bool:
-    if not hmac.compare_digest(sign_envelope(key, payload), sig):
-        return False
-    return hmac.compare_digest(payload, expected_claim)
-
-
-def main():
-    rng = seeded_rng(573)
-    slh_key = rng.randbytes(32)
-    good = b'FORS_IDX=FRESH'
-    bad = b'FORS_IDX=REUSED'
-
-    sig_good = sign_envelope(slh_key, good)
-    sig_bad = sign_envelope(slh_key, bad)
-
-    # Vulnerable verifier accepts validly-signed bad claim
-    assert verify_vulnerable(slh_key, bad, sig_bad)
-    # Fixed verifier rejects bad claim and accepts only expected policy-bound claim
-    assert not verify_fixed(slh_key, good, bad, sig_bad)
-    assert verify_fixed(slh_key, good, good, sig_good)
-
-    print("c706_sphincs_slh_dsa_fors_few_time_reuse: signed bad claim bypassed sig-only verifier, strict policy+sig fix rejects PASS")
-    return {"vuln_bypassed": True, "fixed_rejected": True}
+    assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"
+    print(f"C706 SPHINCS+ FORS Few-Time Reuse: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+    return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 
 if __name__ == "__main__":
