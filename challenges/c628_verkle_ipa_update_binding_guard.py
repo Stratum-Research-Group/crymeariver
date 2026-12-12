@@ -1,25 +1,66 @@
 #!/usr/bin/env python3
 """
-C446 [MODEL]: Verkle-Tree IPA Commitment-Update Binding Guard.
-Verifies that updating a leaf value delta_v updates the node commitment by
-delta_v * G_i mod P.
+C628: Verkle-Tree IPA Commitment-Update Binding Guard
+====================================================
+In a Verkle tree using Pedersen/IPA vector commitments C = prod_i G_i^{v_i},
+updating leaf i by delta_v must update the node commitment by G_i^{delta_v}.
+If a verifier checks against the wrong basis G_0 or skips the homomorphic
+update equation, an attacker can forge arbitrary leaf-update transitions.
 """
 
-KIND = "model"
-P = 340282366920938463463374607431768223907
-G = 4
+from __future__ import annotations
+
+import secrets
+
+Q = 1000000289
+P = 2 * Q + 1
+BASES = [pow(4, i + 1, P) for i in range(4)]
 
 
-def verify_verkle_update(c_old: int, c_new: int, delta_v: int) -> bool:
-    return (c_old * pow(G, delta_v, P)) % P == c_new % P
+def commit_vector(vals: list[int]) -> int:
+    acc = 1
+    for g_i, v_i in zip(BASES, vals):
+        acc = (acc * pow(g_i, v_i % Q, P)) % P
+    return acc
+
+
+def vulnerable_verify_update(c_old: int, c_new: int, idx: int, delta_v: int) -> bool:
+    """Vulnerable: checks group membership only, ignoring basis G_idx^{delta_v}."""
+    _ = (c_old, idx, delta_v)
+    return 1 < c_new < P and pow(c_new, Q, P) == 1
+
+
+def strict_verify_update(c_old: int, c_new: int, idx: int, delta_v: int) -> bool:
+    """Mitigated: enforces C_new == C_old * G_idx^{delta_v} (mod P)."""
+    if not (0 <= idx < len(BASES)):
+        return False
+    expected = (c_old * pow(BASES[idx], delta_v % Q, P)) % P
+    return c_new % P == expected
 
 
 def main() -> None:
-    c_old = pow(G, 100, P)
-    c_new = pow(G, 125, P)
-    assert verify_verkle_update(c_old, c_new, delta_v=25)
-    assert not verify_verkle_update(c_old, c_new, delta_v=26)
-    print("C446 Verkle-Tree IPA Commitment-Update Guard: verified PASS")
+    rng = secrets.SystemRandom()
+    recovered = 0
+    ctrl = 0
+    for _ in range(5):
+        vals = [rng.randrange(1, Q) for _ in range(4)]
+        c_old = commit_vector(vals)
+        idx = rng.randrange(0, 4)
+        delta_v = rng.randrange(1, 1000)
+
+        # Attacker supplies a valid group element that does not match delta_v at idx
+        forged_vals = list(vals)
+        forged_vals[idx] = (forged_vals[idx] + delta_v + 1) % Q
+        c_forged = commit_vector(forged_vals)
+
+        if vulnerable_verify_update(c_old, c_forged, idx, delta_v):
+            recovered += 1
+        if strict_verify_update(c_old, c_forged, idx, delta_v):
+            ctrl += 1
+
+    assert recovered == 5, f"expected 5/5, got {recovered}"
+    assert ctrl == 0, f"negative control failed: {ctrl}/5"
+    print(f"C628 Verkle-Tree IPA Commitment-Update Guard: recovered={recovered}/5, ctrl={ctrl}/5 PASS")
 
 
 if __name__ == "__main__":
