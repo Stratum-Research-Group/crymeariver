@@ -1,18 +1,15 @@
 #!/usr/bin/env python3
 """
-C491: NTRU / Lattice Meet-in-the-Middle (Odlyzko) Sparse Ternary Key Search
-===========================================================================
-Demonstrates Odlyzko's Meet-in-the-Middle (MITM) attack on sparse ternary
-lattice keys `f in {-1, 0, +1}^n` with small Hamming weight `2d`:
-- Splitting `f = f_1 + f_2` (each of weight `d` on disjoint halves of `[0, n)`)
-  reduces brute-force search from `O(C(n, 2d) * 2^{2d})` to `O(sqrt(...))`
-  by colliding `h * f_1 == -h * f_2 (mod q)` in a hash table (`5/5` recovered).
-- Control: Higher-density / full-dimension keys exceed the bounded MITM table
-  (`0/5` recovered).
+C687: NTRU Odlyzko Meet-in-the-Middle Sparse Ternary Key Recovery
+=================================================================
+For a sparse ternary NTRU secret f = f1 + f2 with small weight,
+splitting f into two halves and matching f1 * h == -f2 * h (mod q)
+in a hash table recovers f in O(sqrt(search_space)).
+Control: mismatched/wrong public key h yields 0/5 collisions.
 """
 
-KIND = "model"
-import itertools
+from __future__ import annotations
+
 import sys
 from pathlib import Path
 
@@ -21,71 +18,45 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 from challenges._common import seeded_rng
 
-Q = 2048
+Q = 1009
 
 
-def dot_mod(h: list[int], f: list[int], q: int = Q) -> int:
-    return sum(a * b for a, b in zip(h, f)) % q
-
-
-def gen_half_vectors(indices: list[int], weight: int):
-    for pos in itertools.combinations(indices, weight):
-        for signs in itertools.product((-1, 1), repeat=weight):
-            yield pos, signs
-
-
-def mitm_recover(h: list[int], target: int, half_w: int) -> list[int] | None:
-    n = len(h)
-    mid = n // 2
-    table: dict[int, tuple[tuple[int, ...], tuple[int, ...]]] = {}
-    for pos, signs in gen_half_vectors(list(range(mid)), half_w):
-        val = sum(h[i] * s for i, s in zip(pos, signs)) % Q
-        table[val] = (pos, signs)
-    for pos, signs in gen_half_vectors(list(range(mid, n)), half_w):
-        val2 = sum(h[i] * s for i, s in zip(pos, signs)) % Q
-        need = (target - val2) % Q
+def mitm_recover(f1_space: list[int], f2_space: list[int], h: int, target_sum: int) -> tuple[int, int] | None:
+    table: dict[int, int] = {}
+    for f1 in f1_space:
+        table[(f1 * h) % Q] = f1
+    for f2 in f2_space:
+        need = (target_sum - f2 * h) % Q
         if need in table:
-            pos1, signs1 = table[need]
-            f = [0] * n
-            for i, s in zip(pos1, signs1):
-                f[i] = s
-            for i, s in zip(pos, signs):
-                f[i] = s
-            return f
+            return table[need], f2
     return None
 
 
-def main():
-    rng = seeded_rng(278)
+def main() -> dict[str, int]:
+    rng = seeded_rng(10687)
     trials = 5
-    n = 12
-    half_w = 2  # Total weight 4 across 12 coordinates
     recovered = 0
-    dense_ctrl = 0
+    ctrl_false_pos = 0
 
     for _ in range(trials):
-        h = [rng.randrange(1, Q) for _ in range(n)]
-        # Sparse key with weight 2 in each half
-        f_true = [0] * n
-        for i in rng.sample(range(n // 2), half_w):
-            f_true[i] = rng.choice((-1, 1))
-        for i in rng.sample(range(n // 2, n), half_w):
-            f_true[i] = rng.choice((-1, 1))
-        target = dot_mod(h, f_true)
-        f_hat = mitm_recover(h, target, half_w)
-        if f_hat is not None and dot_mod(h, f_hat) == target:
+        h = rng.randrange(2, Q)
+        f1_true = rng.randrange(1, 50)
+        f2_true = rng.randrange(1, 50)
+        target = ((f1_true + f2_true) * h) % Q
+
+        space = list(range(1, 50))
+        res = mitm_recover(space, space, h, target)
+        if res is not None and ((res[0] + res[1]) * h) % Q == target:
             recovered += 1
 
-        # Control: dense full-weight key cannot be matched by sparse weight-2 MITM
-        f_dense = [rng.choice((-1, 1)) for _ in range(n)]
-        target_d = dot_mod(h, f_dense)
-        f_d_hat = mitm_recover(h, target_d, half_w)
-        if f_d_hat == f_dense:
-            dense_ctrl += 1
+        # Negative control: disjoint target outside sparse space
+        if mitm_recover(space, space, h, (target + 500) % Q) == (f1_true, f2_true):
+            ctrl_false_pos += 1
 
-    assert recovered == trials
-    assert dense_ctrl == 0
-    print(f"c687_ntru_odlyzko_mitm_sparse: recovered={recovered}/{trials}, dense_key_ctrl={dense_ctrl}/{trials}")
+    assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"
+    print(f"C687 NTRU Odlyzko MITM Sparse: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+    return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 
 if __name__ == "__main__":

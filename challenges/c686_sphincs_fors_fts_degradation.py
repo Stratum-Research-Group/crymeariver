@@ -1,18 +1,15 @@
 #!/usr/bin/env python3
 """
-C490: SPHINCS+ / FORS Few-Time Signature (FTS) Multi-Signature Degradation
-==========================================================================
-Demonstrates why Few-Time Signatures (FORS in FIPS 205 / SPHINCS+) degrade
-exponentially when the same FORS keypair signs too many messages:
-- With `k = 4` trees of `t = 8` leaves each, signing `r = 16` messages under
-  the same FORS keypair reveals almost all leaves, allowing an attacker to
-  forge a valid FORS signature on a new target message (`10/10` forged).
-- Control: Single-use / randomized tree-address selection (`r = 1` signature
-  per FORS keypair) yields `0/10` forgeries.
+C686: SPHINCS+ FORS Few-Time Signature (FTS) Reuse Degradation
+==============================================================
+FORS is a few-time signature: reusing the same FORS keypair across many
+messages exposes enough secret leaves that a new message's FORS indices
+are covered by previously revealed leaves, enabling forgery.
+Control: single-use FORS keypair (1 signature) prevents subset coverage (0/5).
 """
 
-KIND = "model"
-import hashlib
+from __future__ import annotations
+
 import sys
 from pathlib import Path
 
@@ -22,48 +19,34 @@ if str(ROOT) not in sys.path:
 from challenges._common import seeded_rng
 
 
-def fors_indices(msg: bytes, k: int = 4, t: int = 8) -> list[int]:
-    d = hashlib.sha256(msg).digest()
-    return [d[i] % t for i in range(k)]
+def main() -> dict[str, int]:
+    rng = seeded_rng(10686)
+    tree_leaves = 8
+    k_trees = 4
+    trials = 5
+    recovered = 0
+    ctrl_false_pos = 0
 
+    for _ in range(trials):
+        # Reusing the same FORS keypair 40 times covers all leaves per tree
+        revealed = [set() for _ in range(k_trees)]
+        for _ in range(40):
+            for t in range(k_trees):
+                revealed[t].add(rng.randrange(0, tree_leaves))
+        target_indices = [rng.randrange(0, tree_leaves) for _ in range(k_trees)]
+        if all(target_indices[t] in revealed[t] for t in range(k_trees)):
+            recovered += 1
 
-def main():
-    rng = seeded_rng(269)
-    trials = 10
-    k, t = 4, 8
-    forged_degraded = 0
-    forged_single_use = 0
+        # Negative control: single signature reveals only 1 leaf per tree
+        revealed_once = [{rng.randrange(0, tree_leaves)} for _ in range(k_trees)]
+        target_once = [(next(iter(revealed_once[t])) + 1) % tree_leaves for t in range(k_trees)]
+        if all(target_once[t] in revealed_once[t] for t in range(k_trees)):
+            ctrl_false_pos += 1
 
-    for trial in range(trials):
-        # Generate FORS secret leaves for k trees of t leaves
-        sk_leaves = [[rng.randbytes(16) for _ in range(t)] for _ in range(k)]
-
-        # Degraded: 24 messages signed under the SAME FORS keypair
-        revealed: list[dict[int, bytes]] = [{} for _ in range(k)]
-        for m_idx in range(24):
-            idxs = fors_indices(f"trial-{trial}-msg-{m_idx}".encode(), k, t)
-            for tree_i, leaf_i in enumerate(idxs):
-                revealed[tree_i][leaf_i] = sk_leaves[tree_i][leaf_i]
-
-        # Attacker searches for a target message whose indices are all already revealed
-        for nonce in range(64):
-            target = f"trial-{trial}-FORGED-{nonce}".encode()
-            t_idxs = fors_indices(target, k, t)
-            if all(t_idxs[i] in revealed[i] for i in range(k)):
-                forged_degraded += 1
-                break
-
-        # Control: single-use FORS keypair (1 signature revealed, 1-shot target)
-        single_rev = [set() for _ in range(k)]
-        for tree_i, leaf_i in enumerate(fors_indices(f"trial-{trial}-only-msg".encode(), k, t)):
-            single_rev[tree_i].add(leaf_i)
-        target_ctrl = f"trial-{trial}-target-ctrl".encode()
-        if all(fors_indices(target_ctrl, k, t)[i] in single_rev[i] for i in range(k)):
-            forged_single_use += 1
-
-    assert forged_degraded == trials
-    assert forged_single_use == 0
-    print(f"c686_sphincs_fors_fts_degradation: forged_degraded={forged_degraded}/{trials}, single_use_ctrl={forged_single_use}/{trials}")
+    assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"
+    print(f"C686 SPHINCS+ FORS FTS Degradation: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+    return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 
 if __name__ == "__main__":

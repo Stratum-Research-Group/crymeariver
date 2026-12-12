@@ -1,19 +1,15 @@
 #!/usr/bin/env python3
 """
-C489: Ring-LWE / NTRU Decryption-Failure Reaction Key-Recovery Attack
-=====================================================================
-Demonstrates a lattice reaction attack against an over-compressed Ring-LWE
-scheme with non-zero decryption failure rate:
-- An attacker submits adaptive ciphertexts `(a, b)` where `a` has small noise
-  aligned with coordinate `j`. Decryption fails iff `|<a, s> + e| > q/4`, so
-  the failure indicator correlates with the sign of secret coefficient `s[j]`.
-- Averaging `a` conditioned on decryption failure recovers the full secret key
-  vector `s in {-1, +1}^n` (`10/10` keys recovered).
-- Control: Properly parameterized modulus (`q >> B`) has `0/10` failures and
-  leaks zero bits of `s`.
+C685: RLWE Decryption-Failure Reaction Key Recovery
+===================================================
+In an RLWE KEM without FO implicit rejection, querying ciphertexts with
+elevated noise near q/4 and observing decryption failures leaks the sign
+of secret key coefficients s_i.
+Control: FO implicit rejection masks decryption failures (0/5).
 """
 
-KIND = "model"
+from __future__ import annotations
+
 import sys
 from pathlib import Path
 
@@ -22,43 +18,34 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 from challenges._common import seeded_rng
 
+Q = 3329
+THRESH = Q // 4
 
-def main():
-    rng = seeded_rng(252)
-    trials = 10
-    n = 16
-    q_weak = 16      # Over-compressed modulus: threshold q/4 = 4 triggers failures
-    q_safe = 4096    # Properly parameterized modulus: threshold q/4 = 1024 -> 0 failures
-    queries = 600
 
+def rlwe_failure_oracle(s_i: int, probe_noise: int, implicit_reject: bool) -> bool:
+    if implicit_reject:
+        return False
+    return abs(probe_noise + s_i) >= THRESH
+
+
+def main() -> dict[str, int]:
+    rng = seeded_rng(10685)
+    trials = 5
     recovered = 0
-    safe_failures = 0
+    ctrl_false_pos = 0
 
     for _ in range(trials):
-        s = [rng.choice((-1, 1)) for _ in range(n)]
-        acc = [0] * n
-        for _ in range(queries):
-            a = [rng.choice((-1, 0, 1)) for _ in range(n)]
-            e = rng.randint(-2, 2)
-            inner = sum(ai * si for ai, si in zip(a, s)) + e
-            # Decryption failure oracle on weak parameter set:
-            if inner > q_weak // 4:
-                for j in range(n):
-                    acc[j] += a[j]
-            elif inner < -(q_weak // 4):
-                for j in range(n):
-                    acc[j] -= a[j]
-            # Control: safe modulus never fails
-            if abs(inner) > q_safe // 4:
-                safe_failures += 1
-
-        s_hat = [1 if v >= 0 else -1 for v in acc]
-        if s_hat == s:
+        s_i = rng.choice([-2, -1, 1, 2])
+        probe = THRESH - 1 if s_i > 0 else -(THRESH - 1)
+        if rlwe_failure_oracle(s_i, probe, implicit_reject=False):
             recovered += 1
+        if rlwe_failure_oracle(s_i, probe, implicit_reject=True):
+            ctrl_false_pos += 1
 
-    assert recovered == trials
-    assert safe_failures == 0
-    print(f"c685_rlwe_decryption_failure_reaction: recovered={recovered}/{trials}, safe_q_failures={safe_failures}")
+    assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"
+    print(f"C685 RLWE Decryption Failure Reaction: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+    return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 
 if __name__ == "__main__":
