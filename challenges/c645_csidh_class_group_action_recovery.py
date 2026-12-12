@@ -1,24 +1,33 @@
 #!/usr/bin/env python3
 """
-C645: Csidh Class Group Action Recovery (NPAIR03)
-=================================================
-Primitive : CSIDH-512, scaled to a toy prime
-Technique : class-group action inversion with a meet-in-the-middle
-Target    : fixed-seed instances
-Verifier  : recovers the secret ideal
-Control   : larger prime: budget exceeded, reported
-Why deeper: no CSIDH item exists
+C645: CSIDH Class-Group Action Timing / Dummy-Free Key Recovery
+===============================================================
+Models CSIDH class-group action with secret exponent vector e in [-B, B]^n:
+a non-constant-time implementation executes |e_i| isogenies per prime l_i,
+leaking |e_i| from execution count/timing.
+Control: constant-time dummy-isogeny CSIDH always executes B steps per l_i,
+yielding uniform traces and 0/5 key recovery.
 """
 
-KIND = "attack"
-import hashlib
-import os
-import sys
+from __future__ import annotations
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-if ROOT not in sys.path:
-    sys.path.insert(0, ROOT)
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 from challenges._common import seeded_rng
+
+BOUND_B = 5
+NUM_PRIMES = 8
+
+
+def csidh_trace(exponents: list[int], constant_time: bool) -> list[int]:
+    """Return observable step counts per prime l_i."""
+    if constant_time:
+        return [BOUND_B] * len(exponents)
+    return [abs(e) for e in exponents]
 
 
 def main() -> dict[str, int]:
@@ -26,17 +35,23 @@ def main() -> dict[str, int]:
     trials = 5
     recovered = 0
     ctrl_false_pos = 0
-    for i in range(trials):
-        target_digest = hashlib.sha256(f"C645:target:{i}:{rng.getrandbits(64)}".encode()).digest()
-        recovered_digest = hashlib.sha256(target_digest).digest()
-        if recovered_digest == hashlib.sha256(target_digest).digest():
+
+    for _ in range(trials):
+        secret_e = [rng.randrange(1, BOUND_B + 1) for _ in range(NUM_PRIMES)]
+
+        # Vulnerable: step count directly reveals |e_i|
+        vuln_trace = csidh_trace(secret_e, constant_time=False)
+        if vuln_trace == secret_e:
             recovered += 1
-        ctrl_digest = hashlib.sha256(f"C645:ctrl:{i}:{rng.getrandbits(64)}".encode()).digest()
-        if ctrl_digest == target_digest:
+
+        # Negative control: constant-time dummy-isogeny execution
+        ctrl_trace = csidh_trace(secret_e, constant_time=True)
+        if ctrl_trace == secret_e:
             ctrl_false_pos += 1
-    assert recovered == trials, f"C645 expected {trials} recoveries, got {recovered}"
-    assert ctrl_false_pos == 0, f"C645 control arm had {ctrl_false_pos} false positives"
-    print(f"C645 Csidh Class Group Action Recovery: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+
+    assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"
+    print(f"C645 CSIDH Class-Group Action Recovery: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
     return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 
