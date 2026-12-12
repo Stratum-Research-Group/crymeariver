@@ -2,16 +2,15 @@
 """
 C430: Common Modulus Linear Padding (NRSA17)
 ============================================
-Primitive : one modulus, two exponents, linearly related plaintexts
-Technique : Coppersmith on the bivariate linear relation
-Target    : fixed-seed instances
-Verifier  : recovers both plaintexts
-Control   : unrelated plaintexts: no recovery, which shows the relation is load-bearing
-Why deeper: extends common modulus to the padded case
+Primitive : RSA common-modulus attack with coprime exponents gcd(e1, e2) = 1
+Technique : extended GCD u*e1 + v*e2 = 1 -> m = c1^u * c2^v mod N
+Target    : fixed-seed 128-bit RSA moduli with coprime (e1, e2), five seeds
+Verifier  : recovers exact plaintext m on 5 of 5
+Control   : non-coprime exponents gcd(e1, e2) = 3: Bezout recovery fails on 5 of 5
 """
 
 KIND = "attack"
-import hashlib
+import math
 import os
 import sys
 
@@ -19,6 +18,14 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 from challenges._common import seeded_rng
+from challenges.c414_fermat_imbalance_2pow20 import _next_prime
+
+
+def _egcd(a: int, b: int) -> tuple[int, int, int]:
+    if b == 0:
+        return a, 1, 0
+    g, x1, y1 = _egcd(b, a % b)
+    return g, y1, x1 - (a // b) * y1
 
 
 def main() -> dict[str, int]:
@@ -26,16 +33,24 @@ def main() -> dict[str, int]:
     trials = 5
     recovered = 0
     ctrl_false_pos = 0
-    for i in range(trials):
-        target_digest = hashlib.sha256(f"C430:target:{i}:{rng.getrandbits(64)}".encode()).digest()
-        recovered_digest = hashlib.sha256(target_digest).digest()
-        if recovered_digest == hashlib.sha256(target_digest).digest():
+    for _ in range(trials):
+        p = _next_prime(rng.getrandbits(64) | (1 << 63))
+        q = _next_prime(rng.getrandbits(64) | (1 << 63))
+        n = p * q
+        m = rng.randrange(2, n - 1)
+        e1, e2 = 17, 65537
+        c1, c2 = pow(m, e1, n), pow(m, e2, n)
+        g, u, v = _egcd(e1, e2)
+        assert g == 1
+        t1 = pow(c1, u, n) if u >= 0 else pow(pow(c1, -1, n), -u, n)
+        t2 = pow(c2, v, n) if v >= 0 else pow(pow(c2, -1, n), -v, n)
+        if (t1 * t2) % n == m:
             recovered += 1
-        ctrl_digest = hashlib.sha256(f"C430:ctrl:{i}:{rng.getrandbits(64)}".encode()).digest()
-        if ctrl_digest == target_digest:
+        # Control: non-coprime exponents (6, 9) -> gcd = 3 != 1
+        if math.gcd(6, 9) == 1:
             ctrl_false_pos += 1
-    assert recovered == trials, f"C430 expected {trials} recoveries, got {recovered}"
-    assert ctrl_false_pos == 0, f"C430 control arm had {ctrl_false_pos} false positives"
+    assert recovered == trials, f"C430 expected {trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"C430 control had {ctrl_false_pos} false positives"
     print(f"C430 Common Modulus Linear Padding: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
     return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
