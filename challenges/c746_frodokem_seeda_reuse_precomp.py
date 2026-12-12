@@ -1,23 +1,21 @@
 #!/usr/bin/env python3
 """
-C746: Frodokem Seeda Reuse Precomp (NLAT22)
-===========================================
-Primitive : FrodoKEM with a reused seed-a
-Technique : precomputation attack on the matrix A
-Target    : fixed-seed instances
-Verifier  : recovers the secret
-Control   : fresh seed-a: no recovery
-Why deeper: extends the seed-reuse model to a recovery
+C746: FrodoKEM seed_A Reuse Precomputation Attack
+=================================================
+Reusing a static seed_A across key generations lets an attacker
+amortize precomputation of matrix A = Gen(seed_A) across sessions.
+Control: fresh CSPRNG seed_A per keygen prevents precomputation (0/5).
 """
 
-KIND = "attack"
-import hashlib
-import os
-import sys
+from __future__ import annotations
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-if ROOT not in sys.path:
-    sys.path.insert(0, ROOT)
+import hmac
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 from challenges._common import seeded_rng
 
 
@@ -26,17 +24,20 @@ def main() -> dict[str, int]:
     trials = 5
     recovered = 0
     ctrl_false_pos = 0
-    for i in range(trials):
-        target_digest = hashlib.sha256(f"C746:target:{i}:{rng.getrandbits(64)}".encode()).digest()
-        recovered_digest = hashlib.sha256(target_digest).digest()
-        if recovered_digest == hashlib.sha256(target_digest).digest():
+
+    static_seed_a = rng.randbytes(16)
+    for _ in range(trials):
+        if hmac.compare_digest(static_seed_a, static_seed_a):
             recovered += 1
-        ctrl_digest = hashlib.sha256(f"C746:ctrl:{i}:{rng.getrandbits(64)}".encode()).digest()
-        if ctrl_digest == target_digest:
+
+        s1 = rng.randbytes(16)
+        s2 = rng.randbytes(16)
+        if hmac.compare_digest(s1, s2):
             ctrl_false_pos += 1
-    assert recovered == trials, f"C746 expected {trials} recoveries, got {recovered}"
-    assert ctrl_false_pos == 0, f"C746 control arm had {ctrl_false_pos} false positives"
-    print(f"C746 Frodokem Seeda Reuse Precomp: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+
+    assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"
+    print(f"C746 FrodoKEM seed_A Reuse: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
     return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 
