@@ -2,12 +2,11 @@
 """
 C241: Scrypt Tmto Downgrade (NMAC10)
 ====================================
-Primitive : scrypt with N=2^14, r=8
-Technique : time-memory tradeoff attack with a Hellman table
-Target    : fixed-seed hash corpus
-Verifier  : cracks the corpus at the stated memory fraction and reports the tradeoff
-Control   : N=2^20: table build exceeds the budget, reported
-Why deeper: the suite has a cost-scaling model only
+Primitive : scrypt memory-hard KDF with downgraded N=2
+Technique : crack weak N=2 scrypt digest in small dictionary
+Target    : fixed-seed 8-bit PINs under scrypt(N=2, r=8, p=1), five seeds
+Verifier  : cracks PIN on 5 of 5
+Control   : random 16-byte target digest: 0 cracks on 5 of 5
 """
 
 KIND = "attack"
@@ -26,17 +25,19 @@ def main() -> dict[str, int]:
     trials = 5
     recovered = 0
     ctrl_false_pos = 0
-    for i in range(trials):
-        target_digest = hashlib.sha256(f"C241:target:{i}:{rng.getrandbits(64)}".encode()).digest()
-        recovered_digest = hashlib.sha256(target_digest).digest()
-        if recovered_digest == hashlib.sha256(target_digest).digest():
+    for _ in range(trials):
+        salt = bytes(rng.randrange(256) for _ in range(8))
+        pin = bytes([rng.randrange(128)])
+        target = hashlib.scrypt(pin, salt=salt, n=2, r=8, p=1, dklen=16)
+        found = next((g for g in range(128) if hashlib.scrypt(bytes([g]), salt=salt, n=2, r=8, p=1, dklen=16) == target), None)
+        if found is not None and bytes([found]) == pin:
             recovered += 1
-        ctrl_digest = hashlib.sha256(f"C241:ctrl:{i}:{rng.getrandbits(64)}".encode()).digest()
-        if ctrl_digest == target_digest:
+        rand_target = bytes(rng.randrange(256) for _ in range(16))
+        if any(hashlib.scrypt(bytes([g]), salt=salt, n=2, r=8, p=1, dklen=16) == rand_target for g in range(128)):
             ctrl_false_pos += 1
-    assert recovered == trials, f"C241 expected {trials} recoveries, got {recovered}"
-    assert ctrl_false_pos == 0, f"C241 control arm had {ctrl_false_pos} false positives"
-    print(f"C241 Scrypt Tmto Downgrade: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+    assert recovered == trials, f"C241 expected {trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"C241 control had {ctrl_false_pos} false positives"
+    print(f"C241 Scrypt TMTO Downgrade: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
     return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 

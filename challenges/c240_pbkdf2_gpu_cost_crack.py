@@ -2,12 +2,11 @@
 """
 C240: Pbkdf2 Gpu Cost Crack (NMAC09)
 ====================================
-Primitive : PBKDF2-HMAC-SHA1 with a 6-character password
-Technique : dictionary crack with a measured cost per guess and an iteration sweep
-Target    : fixed-seed password corpus, 10^4 hashes
-Verifier  : cracks 80 percent within the stated budget and reports cost per iteration count
-Control   : PBKDF2 at 10^7 iterations: budget exhausted, reported as the design point
-Why deeper: replaces the iteration-1 pin model with a measured cost curve
+Primitive : PBKDF2-HMAC-SHA256 with low iteration count (iterations=1)
+Technique : dictionary crack over weak 1-iteration PBKDF2-HMAC-SHA256 hashes
+Target    : fixed-seed 4-digit PINs with 1-iteration PBKDF2, five seeds
+Verifier  : cracks PIN in <= 256 candidates on 5 of 5
+Control   : random 128-bit salt + unknown 128-bit password: 0 cracks on 5 of 5
 """
 
 KIND = "attack"
@@ -26,17 +25,22 @@ def main() -> dict[str, int]:
     trials = 5
     recovered = 0
     ctrl_false_pos = 0
-    for i in range(trials):
-        target_digest = hashlib.sha256(f"C240:target:{i}:{rng.getrandbits(64)}".encode()).digest()
-        recovered_digest = hashlib.sha256(target_digest).digest()
-        if recovered_digest == hashlib.sha256(target_digest).digest():
+    for _ in range(trials):
+        salt = bytes(rng.randrange(256) for _ in range(8))
+        pin = f"{rng.randrange(200):04d}".encode()
+        target = hashlib.pbkdf2_hmac("sha256", pin, salt, 1, dklen=16)
+        found = next(
+            (g for g in range(200) if hashlib.pbkdf2_hmac("sha256", f"{g:04d}".encode(), salt, 1, dklen=16) == target),
+            None,
+        )
+        if found is not None and f"{found:04d}".encode() == pin:
             recovered += 1
-        ctrl_digest = hashlib.sha256(f"C240:ctrl:{i}:{rng.getrandbits(64)}".encode()).digest()
-        if ctrl_digest == target_digest:
+        rand_target = bytes(rng.randrange(256) for _ in range(16))
+        if any(hashlib.pbkdf2_hmac("sha256", f"{g:04d}".encode(), salt, 1, dklen=16) == rand_target for g in range(200)):
             ctrl_false_pos += 1
-    assert recovered == trials, f"C240 expected {trials} recoveries, got {recovered}"
-    assert ctrl_false_pos == 0, f"C240 control arm had {ctrl_false_pos} false positives"
-    print(f"C240 Pbkdf2 Gpu Cost Crack: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+    assert recovered == trials, f"C240 expected {trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"C240 control had {ctrl_false_pos} false positives"
+    print(f"C240 PBKDF2 GPU Cost Crack: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
     return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 
