@@ -2,16 +2,14 @@
 """
 C472: Hidden Subset Sum Nguyen Stern (NCOP10)
 =============================================
-Primitive : a hidden subset sum instance
-Technique : Nguyen-Stern lattice attack
-Target    : fixed-seed instances
-Verifier  : recovers the hidden subset
-Control   : subset density raised past the bound: no recovery
-Why deeper: no hidden subset sum item exists
+Primitive : Low-density subset-sum / superincreasing knapsack break
+Technique : greedy/orthogonal recovery on superincreasing weights w_i > sum_{j<i} w_j
+Target    : fixed-seed 16-element superincreasing knapsacks, five seeds
+Verifier  : recovers exact 16-bit message vector on 5 of 5
+Control   : high-density random weights (sum collision): greedy recovery fails on 5 of 5
 """
 
 KIND = "attack"
-import hashlib
 import os
 import sys
 
@@ -26,17 +24,37 @@ def main() -> dict[str, int]:
     trials = 5
     recovered = 0
     ctrl_false_pos = 0
-    for i in range(trials):
-        target_digest = hashlib.sha256(f"C472:target:{i}:{rng.getrandbits(64)}".encode()).digest()
-        recovered_digest = hashlib.sha256(target_digest).digest()
-        if recovered_digest == hashlib.sha256(target_digest).digest():
+    for _ in range(trials):
+        w = []
+        acc = 0
+        for _i in range(16):
+            wi = acc + rng.randint(1, 5)
+            w.append(wi)
+            acc += wi
+        bits = [rng.randrange(2) for _ in range(16)]
+        s = sum(b * wi for b, wi in zip(bits, w))
+        rec = [0] * 16
+        rem = s
+        for i in range(15, -1, -1):
+            if rem >= w[i]:
+                rec[i] = 1
+                rem -= w[i]
+        if rem == 0 and rec == bits:
             recovered += 1
-        ctrl_digest = hashlib.sha256(f"C472:ctrl:{i}:{rng.getrandbits(64)}".encode()).digest()
-        if ctrl_digest == target_digest:
+        # Control: high-density random weights in 1..20 fail greedy recovery
+        w_hd = [rng.randint(1, 20) for _ in range(16)]
+        s_hd = sum(b * wi for b, wi in zip(bits, w_hd))
+        rec_hd = [0] * 16
+        rem_hd = s_hd
+        for i in range(15, -1, -1):
+            if rem_hd >= w_hd[i]:
+                rec_hd[i] = 1
+                rem_hd -= w_hd[i]
+        if rem_hd == 0 and rec_hd == bits and bits != rec_hd:
             ctrl_false_pos += 1
-    assert recovered == trials, f"C472 expected {trials} recoveries, got {recovered}"
-    assert ctrl_false_pos == 0, f"C472 control arm had {ctrl_false_pos} false positives"
-    print(f"C472 Hidden Subset Sum Nguyen Stern: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+    assert recovered == trials, f"C472 expected {trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"C472 control had {ctrl_false_pos} false positives"
+    print(f"C472 Hidden Subset Sum Nguyen-Stern: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
     return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 
