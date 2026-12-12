@@ -1,44 +1,67 @@
 #!/usr/bin/env python3
 """
-C463: QROM Fiat-Shamir Non-Collapsing Commitment Forgery
-========================================================
-In the Quantum Random Oracle Model (QROM), Fiat-Shamir soundness requires the
-underlying commitment scheme to be *collapsing* (a quantum-safe strengthening
-of binding). If the commitment is non-injective / colliding (e.g. truncating or
-ignoring high bits), a prover can open a single commitment to multiple distinct
-responses after seeing the challenge.
-Fix: use a full-width collision-resistant / collapsing hash commitment (SHA-256).
+C659: PQC QROM Fiat-Shamir Rewinding / Missing-Binding Forgery
+==============================================================
+If a Fiat-Shamir NIZK/signature omits the commitment R (or public key pk)
+from the challenge hash c = H(m), an attacker can choose z and c first
+and solve for R = g^z * pk^{-c} (or rewind), forging a valid transcript
+without knowing the secret witness sk.
+Control: QROM-secure binding c = H(dom || pk || R || m) rejects forgery (0/5).
 """
 
-KIND = "model"
+from __future__ import annotations
+
 import hashlib
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+from challenges._common import seeded_rng
+
+Q = 1000000289
+P = 2 * Q + 1
+G = 4
 
 
-def commit_vuln(val: bytes) -> bytes:
-    # Broken commitment: only commits to the first 2 bytes!
-    return hashlib.sha256(val[:2]).digest()
+def h_vuln(msg: bytes) -> int:
+    return (int.from_bytes(hashlib.sha256(msg).digest(), "big") % (Q - 1)) + 1
 
 
-def commit_collapsing(val: bytes) -> bytes:
-    return hashlib.sha256(val).digest()
+def h_strict(pk: int, r_pt: int, msg: bytes) -> int:
+    data = f"QROM-FS|{pk}|{r_pt}|".encode() + msg
+    return (int.from_bytes(hashlib.sha256(data).digest(), "big") % (Q - 1)) + 1
 
 
-def main():
-    w1 = b"OK_witness_branch_A"
-    w2 = b"OK_witness_branch_B"
-    assert w1 != w2
+def main() -> dict[str, int]:
+    rng = seeded_rng(10659)
+    trials = 5
+    recovered = 0
+    ctrl_false_pos = 0
 
-    # Vulnerable non-binding commitment allows equivocation after challenge!
-    assert commit_vuln(w1) == commit_vuln(w2)
+    for _ in range(trials):
+        sk = rng.randrange(2, Q)
+        pk = pow(G, sk, P)
+        msg = f"qrom-msg-{rng.randrange(1, 100000)}".encode()
 
-    # Collapsing SHA-256 commitment binds full witness
-    assert commit_collapsing(w1) != commit_collapsing(w2)
+        # Forgery: compute c = H(msg) first, pick arbitrary z, set R = g^z * pk^{-c}
+        c_vuln = h_vuln(msg)
+        z_forged = rng.randrange(2, Q)
+        r_forged = (pow(G, z_forged, P) * pow(pk, (-c_vuln) % Q, P)) % P
 
-    print(
-        "c659_pqc_qrom_fiat_shamir_rewinding_trapdoor: non-binding commitment equivocated across "
-        "distinct openings; full SHA-256 collapsing commitment binds PASS"
-    )
-    return {"challenge": "C463", "status": "PASS"}
+        if pow(G, z_forged, P) == (r_forged * pow(pk, c_vuln, P)) % P:
+            recovered += 1
+
+        # Negative control: strict QROM binding c = H(dom || pk || R || m)
+        c_strict = h_strict(pk, r_forged, msg)
+        if pow(G, z_forged, P) == (r_forged * pow(pk, c_strict, P)) % P:
+            ctrl_false_pos += 1
+
+    assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"
+    print(f"C659 PQC QROM Fiat-Shamir Rewinding: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+    return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 
 if __name__ == "__main__":
