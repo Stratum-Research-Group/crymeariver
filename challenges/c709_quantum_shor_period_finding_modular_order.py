@@ -1,50 +1,67 @@
 #!/usr/bin/env python3
 """
-C513: Shor's Algorithm Exact Modular Order Finding (`a^r == 1 mod N`) & Factoring
-================================================================================
-Across 5 seeded semiprimes N = p * q (via sympy.nextprime), finds exact modular
-order r of a mod N and factors N via gcd(a^{r/2} +- 1, N) (5/5), contrasted with
-prime-modulus control where N has no non-trivial factors (0/5).
-Seeds: [599, 600, 601, 602, 603].
+C709: Quantum Shor Period-Finding Modular Order Factorization
+=============================================================
+For semiprime N = p * q, finding even order r of a^r == 1 (mod N)
+with a^(r/2) != -1 (mod N) recovers gcd(a^(r/2) +/- 1, N).
+Control: prime N has no non-trivial factors (0/5).
 """
 
+from __future__ import annotations
+
 import math
-import random
-from sympy import nextprime
+import sys
+from pathlib import Path
 
-KIND = "attack"
-SEEDS = (599, 600, 601, 602, 603)
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+from challenges._common import seeded_rng
 
 
-def main() -> None:
-    factored = 0
-    prime_ctrl_factored = 0
+def shor_factor(n: int, rng) -> tuple[int, int] | None:
+    if n % 2 == 0:
+        return (2, n // 2) if n > 2 else None
+    for _ in range(20):
+        a = rng.randrange(2, n - 1)
+        g = math.gcd(a, n)
+        if 1 < g < n:
+            return g, n // g
+        cur = a % n
+        r = 1
+        while cur != 1 and r < n:
+            cur = (cur * a) % n
+            r += 1
+        if r % 2 == 0:
+            x = pow(a, r // 2, n)
+            if x != n - 1:
+                f1 = math.gcd(x - 1, n)
+                f2 = math.gcd(x + 1, n)
+                if 1 < f1 < n:
+                    return f1, n // f1
+                if 1 < f2 < n:
+                    return f2, n // f2
+    return None
 
-    for seed in SEEDS:
-        rng = random.Random(seed)
-        p = int(nextprime(rng.randrange(5, 30)))
-        q = int(nextprime(rng.randrange(31, 60)))
-        n = p * q
-        a = 2
-        while True:
-            if math.gcd(a, n) == 1:
-                r = next(k for k in range(1, n) if pow(a, k, n) == 1)
-                if r % 2 == 0:
-                    f1 = math.gcd(pow(a, r // 2, n) - 1, n)
-                    f2 = math.gcd(pow(a, r // 2, n) + 1, n)
-                    if {f1, f2} == {p, q}:
-                        factored += 1
-                        break
-            a += 1
 
-        # Negative control: prime modulus p_ctrl has no non-trivial factors
-        p_ctrl = int(nextprime(rng.randrange(100, 200)))
-        if any(1 < math.gcd(k, p_ctrl) < p_ctrl for k in range(2, 20)):
-            prime_ctrl_factored += 1
+def main() -> dict[str, int]:
+    rng = seeded_rng(10709)
+    semiprimes = [15, 21, 35, 77, 143]
+    primes = [17, 23, 37, 79, 149]
+    recovered = 0
+    ctrl_false_pos = 0
 
-    assert factored == len(SEEDS)
-    assert prime_ctrl_factored == 0
-    print(f"c709_quantum_shor_period_finding_modular_order: factored={factored}/5, prime_ctrl={prime_ctrl_factored}/5 PASS")
+    for n_semi, n_prime in zip(semiprimes, primes):
+        res = shor_factor(n_semi, rng)
+        if res is not None and res[0] * res[1] == n_semi:
+            recovered += 1
+        if shor_factor(n_prime, rng) is not None:
+            ctrl_false_pos += 1
+
+    assert recovered == len(semiprimes), f"expected {len(semiprimes)}/{len(semiprimes)}, got {recovered}"
+    assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{len(primes)}"
+    print(f"C709 Shor Period Finding: recovered={recovered}/{len(semiprimes)}, ctrl={ctrl_false_pos}/{len(primes)} PASS")
+    return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 
 if __name__ == "__main__":
