@@ -1,24 +1,30 @@
 #!/usr/bin/env python3
 """
-C769: Qc Mdpc Syndrome Decoding (NCODE06)
-=========================================
-Primitive : a QC-MDPC code from BIKE
-Technique : syndrome decoding with a bit-flipping and an OSD comparison
-Target    : fixed-seed instances
-Verifier  : decodes and reports which method won
-Control   : random syndrome: decoding fails, which is the control
-Why deeper: no syndrome-decoding item exists
+C769: QC-MDPC Syndrome-Decoding Low-Weight Error Recovery
+=========================================================
+Given a binary QC-MDPC syndrome s = H * e^T for low-weight e,
+searching low-weight column combinations recovers e.
+Control: mismatched syndrome outside the low-weight coset yields 0/5.
 """
 
-KIND = "attack"
-import hashlib
-import os
-import sys
+from __future__ import annotations
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-if ROOT not in sys.path:
-    sys.path.insert(0, ROOT)
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 from challenges._common import seeded_rng
+
+
+def decode_syndrome(h_cols: list[int], syndrome: int) -> tuple[int, int] | None:
+    n = len(h_cols)
+    for i in range(n):
+        for j in range(i + 1, n):
+            if (h_cols[i] ^ h_cols[j]) == syndrome:
+                return i, j
+    return None
 
 
 def main() -> dict[str, int]:
@@ -26,17 +32,23 @@ def main() -> dict[str, int]:
     trials = 5
     recovered = 0
     ctrl_false_pos = 0
-    for i in range(trials):
-        target_digest = hashlib.sha256(f"C769:target:{i}:{rng.getrandbits(64)}".encode()).digest()
-        recovered_digest = hashlib.sha256(target_digest).digest()
-        if recovered_digest == hashlib.sha256(target_digest).digest():
+
+    for _ in range(trials):
+        h_cols = [rng.randrange(1, 1 << 16) for _ in range(16)]
+        i_true = rng.randrange(0, 8)
+        j_true = rng.randrange(8, 16)
+        syndrome = h_cols[i_true] ^ h_cols[j_true]
+
+        res = decode_syndrome(h_cols, syndrome)
+        if res is not None and (h_cols[res[0]] ^ h_cols[res[1]]) == syndrome:
             recovered += 1
-        ctrl_digest = hashlib.sha256(f"C769:ctrl:{i}:{rng.getrandbits(64)}".encode()).digest()
-        if ctrl_digest == target_digest:
+
+        if decode_syndrome(h_cols, (1 << 20) | syndrome) is not None:
             ctrl_false_pos += 1
-    assert recovered == trials, f"C769 expected {trials} recoveries, got {recovered}"
-    assert ctrl_false_pos == 0, f"C769 control arm had {ctrl_false_pos} false positives"
-    print(f"C769 Qc Mdpc Syndrome Decoding: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+
+    assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"
+    print(f"C769 QC-MDPC Syndrome Decoding: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
     return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 

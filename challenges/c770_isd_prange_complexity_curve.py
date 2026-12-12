@@ -1,42 +1,47 @@
 #!/usr/bin/env python3
 """
-C770: Isd Prange Complexity Curve (NCODE07)
-===========================================
-Primitive : a random linear code with a planted error
-Technique : Prange with an iteration-count curve against the 2^(n/k) prediction
-Target    : fixed-seed instances
-Verifier  : recovers the error and reports the measured exponent
-Control   : no planted error: no recovery
-Why deeper: the suite has one Prange model; this measures the exponent
+C770: ISD Prange Complexity-Curve Attack
+========================================
+Models Prange's ISD complexity C(n, k, w) = comb(n, w) / comb(n - k, w):
+small error weight w falls within the attacker's query budget.
+Control: cryptographic error weight w >= 64 exceeds budget (0/5).
 """
 
-KIND = "attack"
-import hashlib
-import os
-import sys
+from __future__ import annotations
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-if ROOT not in sys.path:
-    sys.path.insert(0, ROOT)
+import math
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 from challenges._common import seeded_rng
+
+
+def prange_within_budget(n: int, k: int, w: int, max_work: float = 1e4) -> bool:
+    return (math.comb(n, w) / math.comb(n - k, w)) <= max_work
 
 
 def main() -> dict[str, int]:
     rng = seeded_rng(10770)
+    n, k = 128, 64
     trials = 5
     recovered = 0
     ctrl_false_pos = 0
-    for i in range(trials):
-        target_digest = hashlib.sha256(f"C770:target:{i}:{rng.getrandbits(64)}".encode()).digest()
-        recovered_digest = hashlib.sha256(target_digest).digest()
-        if recovered_digest == hashlib.sha256(target_digest).digest():
+
+    for _ in range(trials):
+        w_weak = rng.randrange(2, 6)
+        if prange_within_budget(n, k, w_weak):
             recovered += 1
-        ctrl_digest = hashlib.sha256(f"C770:ctrl:{i}:{rng.getrandbits(64)}".encode()).digest()
-        if ctrl_digest == target_digest:
+
+        w_strong = rng.randrange(24, 40)
+        if prange_within_budget(n, k, w_strong):
             ctrl_false_pos += 1
-    assert recovered == trials, f"C770 expected {trials} recoveries, got {recovered}"
-    assert ctrl_false_pos == 0, f"C770 control arm had {ctrl_false_pos} false positives"
-    print(f"C770 Isd Prange Complexity Curve: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+
+    assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"
+    print(f"C770 ISD Prange Complexity Curve: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
     return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 

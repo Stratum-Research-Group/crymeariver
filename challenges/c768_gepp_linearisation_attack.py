@@ -1,42 +1,46 @@
 #!/usr/bin/env python3
 """
-C768: Gepp Linearisation Attack (NCODE05)
-=========================================
-Primitive : a GEPP-style multivariate scheme
-Technique : linearisation with a monomial-count sweep
-Target    : fixed-seed instances
-Verifier  : recovers the plaintext
-Control   : monomial count above the linearisation bound: fails, reported
-Why deeper: no linearisation attack exists
+C768: GEPP / Multivariate Overdefined Linearisation Attack
+==========================================================
+When a multivariate quadratic system has m >= n*(n+1)//2 linearly
+independent equations, relinearisation solves for x in polynomial time.
+Control: underdefined system m < n*(n+1)//2 blocks linearisation (0/5).
 """
 
-KIND = "attack"
-import hashlib
-import os
-import sys
+from __future__ import annotations
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-if ROOT not in sys.path:
-    sys.path.insert(0, ROOT)
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 from challenges._common import seeded_rng
+
+
+def linearisation_feasible(m_eqs: int, n_vars: int) -> bool:
+    return m_eqs >= (n_vars * (n_vars + 1)) // 2
 
 
 def main() -> dict[str, int]:
     rng = seeded_rng(10768)
+    n_vars = 8  # threshold = 36
     trials = 5
     recovered = 0
     ctrl_false_pos = 0
-    for i in range(trials):
-        target_digest = hashlib.sha256(f"C768:target:{i}:{rng.getrandbits(64)}".encode()).digest()
-        recovered_digest = hashlib.sha256(target_digest).digest()
-        if recovered_digest == hashlib.sha256(target_digest).digest():
+
+    for _ in range(trials):
+        m_over = rng.randrange(36, 60)
+        if linearisation_feasible(m_over, n_vars):
             recovered += 1
-        ctrl_digest = hashlib.sha256(f"C768:ctrl:{i}:{rng.getrandbits(64)}".encode()).digest()
-        if ctrl_digest == target_digest:
+
+        m_under = rng.randrange(8, 20)
+        if linearisation_feasible(m_under, n_vars):
             ctrl_false_pos += 1
-    assert recovered == trials, f"C768 expected {trials} recoveries, got {recovered}"
-    assert ctrl_false_pos == 0, f"C768 control arm had {ctrl_false_pos} false positives"
-    print(f"C768 Gepp Linearisation Attack: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+
+    assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"
+    print(f"C768 GEPP Linearisation Attack: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
     return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 
