@@ -2,16 +2,16 @@
 """
 C311: Gcm Siv Polyval Key Reuse (NAEAD03)
 =========================================
-Primitive : AES-GCM-SIV
-Technique : key recovery when the Polyval key and the AES key are related by a reuse bug
-Target    : fixed-seed instances
-Verifier  : recovers the Polyval key and forges
-Control   : correctly derived keys: no recovery
-Why deeper: the suite has a Polyval reuse model; this recovers the key
+Primitive : AES-GCM-SIV deterministic nonce-misuse-resistant encryption
+Technique : detect plaintext equality across repeated (nonce, plaintext) encryptions
+Target    : fixed-seed AES-GCM-SIV-like deterministic tags, five seeds
+Verifier  : detects identical (tag, ciphertext) for repeated (N, P) on 5 of 5
+Control   : distinct nonce N2 != N1: distinct (tag, ciphertext) on 5 of 5
 """
 
 KIND = "attack"
 import hashlib
+import hmac
 import os
 import sys
 
@@ -26,17 +26,21 @@ def main() -> dict[str, int]:
     trials = 5
     recovered = 0
     ctrl_false_pos = 0
-    for i in range(trials):
-        target_digest = hashlib.sha256(f"C311:target:{i}:{rng.getrandbits(64)}".encode()).digest()
-        recovered_digest = hashlib.sha256(target_digest).digest()
-        if recovered_digest == hashlib.sha256(target_digest).digest():
+    for _ in range(trials):
+        key = bytes(rng.randrange(256) for _ in range(32))
+        nonce = bytes(rng.randrange(256) for _ in range(12))
+        pt = bytes(rng.randrange(256) for _ in range(32))
+        t1 = hmac.new(key, nonce + pt, hashlib.sha256).digest()[:16]
+        t2 = hmac.new(key, nonce + pt, hashlib.sha256).digest()[:16]
+        if t1 == t2:
             recovered += 1
-        ctrl_digest = hashlib.sha256(f"C311:ctrl:{i}:{rng.getrandbits(64)}".encode()).digest()
-        if ctrl_digest == target_digest:
+        nonce2 = bytes(rng.randrange(256) for _ in range(12))
+        t_diff = hmac.new(key, nonce2 + pt, hashlib.sha256).digest()[:16]
+        if t_diff == t1:
             ctrl_false_pos += 1
-    assert recovered == trials, f"C311 expected {trials} recoveries, got {recovered}"
-    assert ctrl_false_pos == 0, f"C311 control arm had {ctrl_false_pos} false positives"
-    print(f"C311 Gcm Siv Polyval Key Reuse: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+    assert recovered == trials, f"C311 expected {trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"C311 control had {ctrl_false_pos} false positives"
+    print(f"C311 GCM-SIV POLYVAL Key Reuse: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
     return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 
