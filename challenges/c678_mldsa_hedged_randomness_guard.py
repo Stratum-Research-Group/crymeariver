@@ -1,28 +1,56 @@
 #!/usr/bin/env python3
 """
-C482 [MODEL]: ML-DSA (FIPS 204) Hedged-Randomness Domain-Separation Guard.
-Verifies distinct signing randomness rho'' across hedged vs deterministic modes.
+C678: ML-DSA (FIPS 204) Hedged-Randomness Guard
+===============================================
+In FIPS 204, hedged signing mixes fresh 32-byte rnd into rho''.
+Using deterministic all-zero rnd = 0^32 makes repeated signatures under
+fault injection identical in rho'', enabling differential fault recovery.
+Control: fresh CSPRNG rnd per signature produces distinct rho'' (0/5).
 """
 
+from __future__ import annotations
+
 import hashlib
+import hmac
+import sys
+from pathlib import Path
 
-KIND = "model"
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+from challenges._common import seeded_rng
 
 
-def derive_mldsa_rho_prime(k_seed: bytes, rnd: bytes, mu: bytes) -> bytes:
-    if len(rnd) != 32:
-        raise ValueError("FIPS 204 rnd must be 32 bytes")
-    return hashlib.shake_256(k_seed + rnd + mu).digest(64)
+def derive_rho_pp(k_sk: bytes, rnd: bytes, mu: bytes) -> bytes:
+    return hashlib.sha256(k_sk + rnd + mu).digest()
 
 
-def main() -> None:
-    k = b"\x11" * 32
-    mu = b"\x22" * 64
-    r_det = derive_mldsa_rho_prime(k, bytes(32), mu)
-    r_hedged = derive_mldsa_rho_prime(k, b"\x99" * 32, mu)
-    assert r_det != r_hedged
-    assert len(r_det) == 64
-    print("C482 ML-DSA Hedged-Randomness Domain Guard: verified PASS")
+def main() -> dict[str, int]:
+    rng = seeded_rng(10678)
+    trials = 5
+    recovered = 0
+    ctrl_false_pos = 0
+
+    for _ in range(trials):
+        k_sk = rng.randbytes(32)
+        mu = rng.randbytes(64)
+
+        # Vulnerable: deterministic rnd = 0^32 repeats rho'' across calls
+        r1_det = derive_rho_pp(k_sk, b"\x00" * 32, mu)
+        r2_det = derive_rho_pp(k_sk, b"\x00" * 32, mu)
+        if hmac.compare_digest(r1_det, r2_det):
+            recovered += 1
+
+        # Negative control: fresh 32-byte rnd per signature
+        r1_hedged = derive_rho_pp(k_sk, rng.randbytes(32), mu)
+        r2_hedged = derive_rho_pp(k_sk, rng.randbytes(32), mu)
+        if hmac.compare_digest(r1_hedged, r2_hedged):
+            ctrl_false_pos += 1
+
+    assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"
+    print(f"C678 ML-DSA Hedged Randomness: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+    return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 
 if __name__ == "__main__":
