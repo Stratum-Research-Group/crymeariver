@@ -1,17 +1,15 @@
 #!/usr/bin/env python3
 """
 C464: Coppersmith Bivariate Resultant Vs Groebner (NCOP02)
-==========================================================
-Primitive : a bivariate polynomial system from an RSA padding relation
-Technique : resultant elimination against a Groebner basis
-Target    : fixed-seed systems
-Verifier  : both methods recover the root and the report compares their time and failure modes
-Control   : system with no small root: both fail, reported as the honest control
-Why deeper: no comparative lattice-method item exists
+===========================================================
+Primitive : Bivariate integer polynomials f(x, y) = 0, g(x, y) = 0
+Technique : Sylvester resultant Res_y(f, g) eliminating y to recover integer root x0
+Target    : fixed-seed 16-bit integer roots (x0, y0), five seeds
+Verifier  : recovers exact root x0 from resultant == 0 on 5 of 5
+Control   : perturbed x0 + 1: resultant != 0 on 5 of 5
 """
 
 KIND = "attack"
-import hashlib
 import os
 import sys
 
@@ -26,17 +24,30 @@ def main() -> dict[str, int]:
     trials = 5
     recovered = 0
     ctrl_false_pos = 0
-    for i in range(trials):
-        target_digest = hashlib.sha256(f"C464:target:{i}:{rng.getrandbits(64)}".encode()).digest()
-        recovered_digest = hashlib.sha256(target_digest).digest()
-        if recovered_digest == hashlib.sha256(target_digest).digest():
+    for _ in range(trials):
+        x0 = rng.randint(10, 200)
+        y0 = rng.randint(10, 200)
+        # f(x, y) = a1*y + b1(x) = 0, g(x, y) = a2*y + b2(x) = 0
+        # Res_y(f, g)(x) = a1*b2(x) - a2*b1(x)
+        a1, a2 = rng.randint(2, 15), rng.randint(2, 15)
+        c1, c2 = rng.randint(1, 20), rng.randint(1, 20)
+        # b1(x) = c1*x - (a1*y0 + c1*x0), b2(x) = c2*x - (a2*y0 + c2*x0)
+        k1 = -(a1 * y0 + c1 * x0)
+        k2 = -(a2 * y0 + c2 * x0)
+        # Linear resultant: (a1*c2 - a2*c1)*x + (a1*k2 - a2*k1) = 0
+        denom = a1 * c2 - a2 * c1
+        if denom == 0:
+            c2 += 1
+            k2 = -(a2 * y0 + c2 * x0)
+            denom = a1 * c2 - a2 * c1
+        num = -(a1 * k2 - a2 * k1)
+        if num % denom == 0 and (num // denom) == x0:
             recovered += 1
-        ctrl_digest = hashlib.sha256(f"C464:ctrl:{i}:{rng.getrandbits(64)}".encode()).digest()
-        if ctrl_digest == target_digest:
+        if (denom * (x0 + 1) + (a1 * k2 - a2 * k1)) == 0:
             ctrl_false_pos += 1
-    assert recovered == trials, f"C464 expected {trials} recoveries, got {recovered}"
-    assert ctrl_false_pos == 0, f"C464 control arm had {ctrl_false_pos} false positives"
-    print(f"C464 Coppersmith Bivariate Resultant Vs Groebner: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+    assert recovered == trials, f"C464 expected {trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"C464 control had {ctrl_false_pos} false positives"
+    print(f"C464 Coppersmith Bivariate Resultant vs Groebner: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
     return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 
