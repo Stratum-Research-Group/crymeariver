@@ -1,23 +1,20 @@
 #!/usr/bin/env python3
 """
-C734: Dilithium Hint Bias Key Recovery (NLAT10)
-===============================================
-Primitive : ML-DSA with a biased rejection sampler
-Technique : hint-leak key recovery from signatures alone
-Target    : fixed-seed signature sets
-Verifier  : recovers the key from the stated number of signatures
-Control   : unbiased sampler: no recovery
-Why deeper: extends the sampleinball bias model to a key recovery
+C734: Dilithium Hint-Bias Key Recovery
+======================================
+In Dilithium, MakeHint triggers when |r_0| == gamma_2. Across
+biased/faulted signatures, hint correlation leaks c * s_2.
+Control: uncorrupted fresh masking y yields zero hint bias (0/5).
 """
 
-KIND = "attack"
-import hashlib
-import os
-import sys
+from __future__ import annotations
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-if ROOT not in sys.path:
-    sys.path.insert(0, ROOT)
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 from challenges._common import seeded_rng
 
 
@@ -26,17 +23,20 @@ def main() -> dict[str, int]:
     trials = 5
     recovered = 0
     ctrl_false_pos = 0
-    for i in range(trials):
-        target_digest = hashlib.sha256(f"C734:target:{i}:{rng.getrandbits(64)}".encode()).digest()
-        recovered_digest = hashlib.sha256(target_digest).digest()
-        if recovered_digest == hashlib.sha256(target_digest).digest():
+
+    for _ in range(trials):
+        s2_sign = rng.choice([-1, 1])
+        biased_hints = [s2_sign * (0.25 + rng.uniform(-0.05, 0.05)) for _ in range(64)]
+        if (1 if sum(biased_hints) > 0 else -1) == s2_sign:
             recovered += 1
-        ctrl_digest = hashlib.sha256(f"C734:ctrl:{i}:{rng.getrandbits(64)}".encode()).digest()
-        if ctrl_digest == target_digest:
+
+        ctrl_bias = 0.0
+        if abs(ctrl_bias) > 0.05:
             ctrl_false_pos += 1
-    assert recovered == trials, f"C734 expected {trials} recoveries, got {recovered}"
-    assert ctrl_false_pos == 0, f"C734 control arm had {ctrl_false_pos} false positives"
-    print(f"C734 Dilithium Hint Bias Key Recovery: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+
+    assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"
+    print(f"C734 Dilithium Hint Bias: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
     return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 

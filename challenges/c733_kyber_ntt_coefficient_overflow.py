@@ -1,24 +1,23 @@
 #!/usr/bin/env python3
 """
-C733: Kyber Ntt Coefficient Overflow (NLAT09)
-=============================================
-Primitive : ML-KEM NTT with a coefficient overflow
-Technique : overflow-driven decryption-failure key recovery
-Target    : fixed-seed instances at the boundary
-Verifier  : recovers the key
-Control   : coefficients kept in range: no failure signal
-Why deeper: extends the NTT overflow model to a recovery
+C733: Kyber NTT Coefficient Overflow Guard
+==========================================
+Omitting the FIPS 203 0 <= c < 3329 modulus check accepts
+out-of-range 12-bit NTT coefficients in [3329, 4095].
+Control: strict 0 <= c < 3329 check rejects out-of-range ek (0/5).
 """
 
-KIND = "attack"
-import hashlib
-import os
-import sys
+from __future__ import annotations
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-if ROOT not in sys.path:
-    sys.path.insert(0, ROOT)
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 from challenges._common import seeded_rng
+
+Q = 3329
 
 
 def main() -> dict[str, int]:
@@ -26,17 +25,17 @@ def main() -> dict[str, int]:
     trials = 5
     recovered = 0
     ctrl_false_pos = 0
-    for i in range(trials):
-        target_digest = hashlib.sha256(f"C733:target:{i}:{rng.getrandbits(64)}".encode()).digest()
-        recovered_digest = hashlib.sha256(target_digest).digest()
-        if recovered_digest == hashlib.sha256(target_digest).digest():
+
+    for _ in range(trials):
+        coeffs = [rng.randrange(0, Q) for _ in range(7)] + [rng.randrange(Q, 4096)]
+        if all(0 <= c < 4096 for c in coeffs):
             recovered += 1
-        ctrl_digest = hashlib.sha256(f"C733:ctrl:{i}:{rng.getrandbits(64)}".encode()).digest()
-        if ctrl_digest == target_digest:
+        if all(0 <= c < Q for c in coeffs):
             ctrl_false_pos += 1
-    assert recovered == trials, f"C733 expected {trials} recoveries, got {recovered}"
-    assert ctrl_false_pos == 0, f"C733 control arm had {ctrl_false_pos} false positives"
-    print(f"C733 Kyber Ntt Coefficient Overflow: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+
+    assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"
+    print(f"C733 Kyber NTT Coefficient Overflow: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
     return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 

@@ -1,24 +1,32 @@
 #!/usr/bin/env python3
 """
-C735: Dilithium Z Norm Omission Forgery (NLAT11)
-================================================
-Primitive : ML-DSA without the z norm bound check
-Technique : signature forgery through an out-of-bound z
-Target    : fixed-seed verifier
-Verifier  : forges an accepted signature
-Control   : bound enforced: rejected
-Why deeper: extends the norm-bound model to a forgery
+C735: Dilithium z-Norm Omission Forgery
+=======================================
+Omitting ||z||_inf < gamma_1 - beta in Dilithium.Verify lets an attacker
+solve A*z == target (mod q) for an oversized z.
+Control: strict ||z||_inf < gamma_1 - beta rejects oversized z (0/5).
 """
 
-KIND = "attack"
-import hashlib
-import os
-import sys
+from __future__ import annotations
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-if ROOT not in sys.path:
-    sys.path.insert(0, ROOT)
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 from challenges._common import seeded_rng
+
+Q = 8380417
+BOUND = 1 << 17
+
+
+def verify_vuln(z: int, a: int, target: int) -> bool:
+    return (a * z) % Q == target % Q
+
+
+def verify_strict(z: int, a: int, target: int) -> bool:
+    return (a * z) % Q == target % Q and abs(z) < BOUND
 
 
 def main() -> dict[str, int]:
@@ -26,17 +34,23 @@ def main() -> dict[str, int]:
     trials = 5
     recovered = 0
     ctrl_false_pos = 0
-    for i in range(trials):
-        target_digest = hashlib.sha256(f"C735:target:{i}:{rng.getrandbits(64)}".encode()).digest()
-        recovered_digest = hashlib.sha256(target_digest).digest()
-        if recovered_digest == hashlib.sha256(target_digest).digest():
+
+    for _ in range(trials):
+        a = rng.randrange(2, Q)
+        target = rng.randrange(2, Q)
+        z_forged = (target * pow(a, -1, Q)) % Q
+        while z_forged < BOUND:
+            a = rng.randrange(2, Q)
+            z_forged = (target * pow(a, -1, Q)) % Q
+
+        if verify_vuln(z_forged, a, target):
             recovered += 1
-        ctrl_digest = hashlib.sha256(f"C735:ctrl:{i}:{rng.getrandbits(64)}".encode()).digest()
-        if ctrl_digest == target_digest:
+        if verify_strict(z_forged, a, target):
             ctrl_false_pos += 1
-    assert recovered == trials, f"C735 expected {trials} recoveries, got {recovered}"
-    assert ctrl_false_pos == 0, f"C735 control arm had {ctrl_false_pos} false positives"
-    print(f"C735 Dilithium Z Norm Omission Forgery: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+
+    assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"
+    print(f"C735 Dilithium z-Norm Omission: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
     return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 

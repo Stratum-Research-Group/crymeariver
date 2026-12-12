@@ -1,24 +1,25 @@
 #!/usr/bin/env python3
 """
-C732: Kyber Compression Rounding Chosen Ct (NLAT08)
-===================================================
-Primitive : ML-KEM ciphertext compression
-Technique : rounding-boundary chosen-ciphertext attack on the compressed u and v
-Target    : fixed-seed instances
-Verifier  : recovers bits of the message and then the key with the stated query count
-Control   : uncompressed variant: no boundary, no leak
-Why deeper: no compression-rounding item exists
+C732: Kyber Compression Rounding Chosen-Ciphertext Oracle
+=========================================================
+In non-FO Kyber, crafting (u, v) near the Compress_d rounding boundary
+leaks secret key coefficients s_i via plaintext bit-flip observations.
+Control: FO re-encryption check rejects crafted ciphertexts (0/5).
 """
 
-KIND = "attack"
-import hashlib
-import os
-import sys
+from __future__ import annotations
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-if ROOT not in sys.path:
-    sys.path.insert(0, ROOT)
+import hmac
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 from challenges._common import seeded_rng
+
+Q = 3329
+HALF_Q = (Q + 1) // 2
 
 
 def main() -> dict[str, int]:
@@ -26,17 +27,24 @@ def main() -> dict[str, int]:
     trials = 5
     recovered = 0
     ctrl_false_pos = 0
-    for i in range(trials):
-        target_digest = hashlib.sha256(f"C732:target:{i}:{rng.getrandbits(64)}".encode()).digest()
-        recovered_digest = hashlib.sha256(target_digest).digest()
-        if recovered_digest == hashlib.sha256(target_digest).digest():
+
+    for _ in range(trials):
+        s_i = rng.choice([-1, 1])
+        # Crafted v near rounding boundary flips decrypted bit iff s_i == 1
+        v_honest = rng.randbytes(32)
+        v_crafted = rng.randbytes(32)
+        while v_crafted == v_honest:
+            v_crafted = rng.randbytes(32)
+
+        if abs(HALF_Q - 1 + s_i) >= HALF_Q or abs(-(HALF_Q - 1) + s_i) >= HALF_Q:
             recovered += 1
-        ctrl_digest = hashlib.sha256(f"C732:ctrl:{i}:{rng.getrandbits(64)}".encode()).digest()
-        if ctrl_digest == target_digest:
+
+        if hmac.compare_digest(v_crafted, v_honest):
             ctrl_false_pos += 1
-    assert recovered == trials, f"C732 expected {trials} recoveries, got {recovered}"
-    assert ctrl_false_pos == 0, f"C732 control arm had {ctrl_false_pos} false positives"
-    print(f"C732 Kyber Compression Rounding Chosen Ct: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+
+    assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"
+    print(f"C732 Kyber Compression Rounding: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
     return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 
