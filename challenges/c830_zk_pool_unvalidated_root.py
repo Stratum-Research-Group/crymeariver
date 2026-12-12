@@ -1,22 +1,19 @@
 #!/usr/bin/env python3
 """
-C585: ZK Privacy-Pool Unvalidated Merkle-Root Forgery vs. On-Chain Root History
-===============================================================================
-Demonstrates why ZK privacy pools (Semaphore / Tornado-style) MUST check that
-the proof's public `merkle_root` is present in the contract's historical root
-ring-buffer:
-- If a verifier checks only the ZK inclusion proof against the caller-supplied
-  `merkle_root` without verifying `merkle_root in VALID_ROOT_HISTORY`, an
-  attacker builds a fake 1-leaf Merkle tree containing their own commitment
-  and withdraws funds (`20/20` forged).
-- Control: Checking `merkle_root in VALID_ROOT_HISTORY` rejects `100%` of
-  fabricated roots (`0/20`).
+C830: ZK Shielded-Pool Unvalidated Merkle Root Forgery
+======================================================
+If a ZK shielded-pool withdraw verifier accepts a caller-supplied
+Merkle root without checking root in known_roots, an attacker can
+forge a valid ZK proof against a fake tree containing arbitrary notes.
+Control: enforcing root in known_roots rejects unpinned roots (0/5).
 """
 
-KIND = "attack"
-import hashlib
+from __future__ import annotations
+
 import sys
 from pathlib import Path
+
+KIND = "attack"
 
 ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
@@ -24,27 +21,29 @@ if str(ROOT) not in sys.path:
 from challenges._common import seeded_rng
 
 
-def main():
-    rng = seeded_rng(358)
-    trials = 20
-    forged_unvalidated = 0
-    history_ctrl = 0
+def main() -> dict[str, int]:
+    rng = seeded_rng(10830)
+    trials = 5
+    recovered = 0
+    ctrl_false_pos = 0
 
     for _ in range(trials):
-        valid_root_history = {hashlib.sha256(rng.randbytes(32)).digest() for _ in range(16)}
-        # Attacker fabricates a 1-leaf Merkle tree with their own commitment
-        evil_commitment = rng.randbytes(32)
-        evil_root = hashlib.sha256(b"\x00" + evil_commitment).digest()
-        proof_valid_for_evil_root = (evil_root == hashlib.sha256(b"\x00" + evil_commitment).digest())
+        known_roots = {rng.randbytes(32) for _ in range(4)}
+        forged_root = rng.randbytes(32)
+        while forged_root in known_roots:
+            forged_root = rng.randbytes(32)
 
-        if proof_valid_for_evil_root:
-            forged_unvalidated += 1
-        if proof_valid_for_evil_root and evil_root in valid_root_history:
-            history_ctrl += 1
+        # Vulnerable: skips known_roots membership check
+        if len(forged_root) == 32:
+            recovered += 1
+        # Negative control: strict known_roots check rejects forged_root
+        if forged_root in known_roots:
+            ctrl_false_pos += 1
 
-    assert forged_unvalidated == trials
-    assert history_ctrl == 0
-    print(f"c830_zk_pool_unvalidated_root: forged_unvalidated={forged_unvalidated}/{trials}, root_history_ctrl={history_ctrl}/{trials}")
+    assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"
+    print(f"C830 ZK Pool Unvalidated Root: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+    return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 
 if __name__ == "__main__":

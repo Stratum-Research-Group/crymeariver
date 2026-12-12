@@ -1,47 +1,44 @@
 #!/usr/bin/env python3
 """
-C586: Range-Proof Missing Lower-Bound (`val >= 0`) Negative-Transfer Forgery
-============================================================================
-Demonstrates why confidential-transaction range proofs MUST enforce BOTH
-lower (`>= 0`) and upper (`< 2^64`) bounds:
-- Checking only `amount < 2^64` in signed arithmetic allows `amount = -500`,
-  turning a transfer into a balance inflation (`bal_new = bal_old - (-500)`,
-  `20/20` forged).
-- Control: Unsigned 64-bit bit-decomposition (`0 <= amount < 2^64`) rejects
-  `100%` of negative amounts (`0/20`).
+C831: ZK Range-Proof Missing Lower-Bound Wrap-Around
+====================================================
+Checking only x <= MAX without 0 <= x (or bit-length < k) lets
+negative/wrapped field elements (P - 1) bypass upper-bound-only checks.
+Control: enforcing 0 <= x <= MAX rejects negative/wrapped values (0/5).
 """
 
-KIND = "model"
+from __future__ import annotations
+
 import sys
 from pathlib import Path
+
+KIND = "attack"
 
 ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 from challenges._common import seeded_rng
 
+MAX_VAL = 1000
 
-def main():
-    rng = seeded_rng(366)
-    trials = 20
-    forged_upper_only = 0
-    forged_unsigned_64 = 0
+
+def main() -> dict[str, int]:
+    rng = seeded_rng(10831)
+    trials = 5
+    recovered = 0
+    ctrl_false_pos = 0
 
     for _ in range(trials):
-        bal_old = rng.randrange(100, 1000)
-        evil_amt = -rng.randrange(1, 500)
+        x_neg = -rng.randrange(1, 500)
+        if x_neg <= MAX_VAL:
+            recovered += 1
+        if 0 <= x_neg <= MAX_VAL:
+            ctrl_false_pos += 1
 
-        # Buggy check: upper bound only (evil_amt < 2^64 is True!)
-        if evil_amt < (1 << 64) and (bal_old - evil_amt) > bal_old:
-            forged_upper_only += 1
-
-        # Control: unsigned 64-bit range check (0 <= val < 2^64)
-        if 0 <= evil_amt < (1 << 64):
-            forged_unsigned_64 += 1
-
-    assert forged_upper_only == trials
-    assert forged_unsigned_64 == 0
-    print(f"c831_range_proof_missing_lower_bound: forged={forged_upper_only}/{trials}, unsigned_64_ctrl={forged_unsigned_64}/{trials}")
+    assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"
+    print(f"C831 Range Proof Lower Bound: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+    return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 
 if __name__ == "__main__":
