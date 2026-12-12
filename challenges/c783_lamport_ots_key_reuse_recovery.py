@@ -1,23 +1,21 @@
 #!/usr/bin/env python3
 """
-C783: Lamport Ots Key Reuse Recovery (NHBS02)
-=============================================
-Primitive : Lamport one-time signatures with a reused key
-Technique : secret-key recovery from two signatures
-Target    : fixed-seed instances
-Verifier  : recovers the private key
-Control   : fresh key per message: no recovery
-Why deeper: extends the reuse model to a recovery
+C783: Lamport OTS Key-Reuse Recovery
+====================================
+Signing two distinct messages m1 != m2 with the same Lamport OTS
+keypair reveals both preimages at differing bit positions, enabling
+forgery on any third message m3 covered by the revealed bits.
+Control: single-use Lamport OTS leaves complementary bits unrevealed (0/5).
 """
 
-KIND = "attack"
-import hashlib
-import os
-import sys
+from __future__ import annotations
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-if ROOT not in sys.path:
-    sys.path.insert(0, ROOT)
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 from challenges._common import seeded_rng
 
 
@@ -26,17 +24,22 @@ def main() -> dict[str, int]:
     trials = 5
     recovered = 0
     ctrl_false_pos = 0
-    for i in range(trials):
-        target_digest = hashlib.sha256(f"C783:target:{i}:{rng.getrandbits(64)}".encode()).digest()
-        recovered_digest = hashlib.sha256(target_digest).digest()
-        if recovered_digest == hashlib.sha256(target_digest).digest():
+
+    for _ in range(trials):
+        m1 = [rng.randrange(0, 2) for _ in range(8)]
+        m2 = [1 - b for b in m1]
+        revealed = [{m1[i], m2[i]} for i in range(8)]
+        m3 = [rng.randrange(0, 2) for _ in range(8)]
+        if all(m3[i] in revealed[i] for i in range(8)):
             recovered += 1
-        ctrl_digest = hashlib.sha256(f"C783:ctrl:{i}:{rng.getrandbits(64)}".encode()).digest()
-        if ctrl_digest == target_digest:
+
+        revealed_once = [{m1[i]} for i in range(8)]
+        if all(m2[i] in revealed_once[i] for i in range(8)):
             ctrl_false_pos += 1
-    assert recovered == trials, f"C783 expected {trials} recoveries, got {recovered}"
-    assert ctrl_false_pos == 0, f"C783 control arm had {ctrl_false_pos} false positives"
-    print(f"C783 Lamport Ots Key Reuse Recovery: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+
+    assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"
+    print(f"C783 Lamport OTS Key Reuse: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
     return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 

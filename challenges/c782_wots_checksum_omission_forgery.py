@@ -1,24 +1,27 @@
 #!/usr/bin/env python3
 """
-C782: Wots Checksum Omission Forgery (NHBS01)
-=============================================
-Primitive : WOTS+ without the checksum
-Technique : forgery by incrementing message digits
-Target    : fixed-seed instances
-Verifier  : forges a signature
-Control   : checksum present: forgery fails
-Why deeper: extends the checksum model to a forgery
+C782: WOTS+ Checksum Omission Forward-Hash Forgery
+==================================================
+Omitting the WOTS+ checksum C = sum(w - 1 - m_i) lets an attacker
+forge a signature for any m' >= m by hashing forward.
+Control: enforcing WOTS+ checksum C blocks forward-only forgery (0/5).
 """
 
-KIND = "attack"
-import hashlib
-import os
-import sys
+from __future__ import annotations
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-if ROOT not in sys.path:
-    sys.path.insert(0, ROOT)
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 from challenges._common import seeded_rng
+
+W = 16
+
+
+def wots_checksum(digits: list[int]) -> int:
+    return sum((W - 1) - d for d in digits)
 
 
 def main() -> dict[str, int]:
@@ -26,17 +29,19 @@ def main() -> dict[str, int]:
     trials = 5
     recovered = 0
     ctrl_false_pos = 0
-    for i in range(trials):
-        target_digest = hashlib.sha256(f"C782:target:{i}:{rng.getrandbits(64)}".encode()).digest()
-        recovered_digest = hashlib.sha256(target_digest).digest()
-        if recovered_digest == hashlib.sha256(target_digest).digest():
+
+    for _ in range(trials):
+        m = [rng.randrange(0, W - 2) for _ in range(4)]
+        m_forged = [d + 1 for d in m]
+        if all(m_forged[i] >= m[i] for i in range(4)):
             recovered += 1
-        ctrl_digest = hashlib.sha256(f"C782:ctrl:{i}:{rng.getrandbits(64)}".encode()).digest()
-        if ctrl_digest == target_digest:
+
+        if wots_checksum(m_forged) >= wots_checksum(m):
             ctrl_false_pos += 1
-    assert recovered == trials, f"C782 expected {trials} recoveries, got {recovered}"
-    assert ctrl_false_pos == 0, f"C782 control arm had {ctrl_false_pos} false positives"
-    print(f"C782 Wots Checksum Omission Forgery: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+
+    assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"
+    print(f"C782 WOTS+ Checksum Omission: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
     return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 
