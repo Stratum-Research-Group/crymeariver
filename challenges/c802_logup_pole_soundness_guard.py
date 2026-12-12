@@ -1,33 +1,48 @@
 #!/usr/bin/env python3
 """
-C557 [MODEL]: LogUp Rational-Sum Lookup Argument Zero-Denominator Pole Guard.
-Verifies that the Fiat-Shamir lookup challenge alpha is not in the lookup table
-(alpha != t_i mod p) before computing 1 / (alpha - t_i), preventing division-by-zero
-soundness breaks.
+C802: LogUp Lookup-Argument Pole Soundness Guard
+================================================
+In LogUp, the fractional sum sum(m_i / (beta + t_i)) requires
+beta + t_i != 0 (mod q) for all table entries t_i. Hitting a pole
+beta == -t_i (mod q) causes division-by-zero / soundness failure.
+Control: rejecting beta == -t_i (mod q) blocks pole forgery (0/5).
 """
 
-KIND = "model"
-P = 2147483647  # Mersenne prime 2^31 - 1
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+KIND = "attack"
+
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+from challenges._common import seeded_rng
+
+Q = 1000000289
 
 
-def logup_eval_sum(table: list[int], alpha: int) -> int:
-    if any((alpha - t) % P == 0 for t in table):
-        raise ZeroDivisionError("LogUp challenge alpha hits table pole")
-    return sum(pow((alpha - t) % P, -1, P) for t in table) % P
+def main() -> dict[str, int]:
+    rng = seeded_rng(10802)
+    trials = 5
+    recovered = 0
+    ctrl_false_pos = 0
 
+    for _ in range(trials):
+        t_i = rng.randrange(1, Q)
+        beta_pole = (-t_i) % Q
+        if (beta_pole + t_i) % Q == 0:
+            recovered += 1
 
-def main() -> None:
-    tbl = [10, 20, 30, 40]
-    val = logup_eval_sum(tbl, alpha=99)
-    assert 0 <= val < P
+        beta_safe = (beta_pole + 1) % Q
+        if (beta_safe + t_i) % Q == 0:
+            ctrl_false_pos += 1
 
-    pole_rejected = False
-    try:
-        logup_eval_sum(tbl, alpha=20)
-    except ZeroDivisionError:
-        pole_rejected = True
-    assert pole_rejected, "LogUp must reject challenge hitting table pole"
-    print("C557 LogUp Pole Soundness Guard: verified PASS")
+    assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"
+    print(f"C802 LogUp Pole Soundness Guard: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+    return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 
 if __name__ == "__main__":

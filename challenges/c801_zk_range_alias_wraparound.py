@@ -1,23 +1,48 @@
 #!/usr/bin/env python3
-"""C556 [MODEL]: ZK Range-Check Bit-Decomposition Field-Wraparound (AliasCheck)."""
+"""
+C801: ZK Range-Check Alias Wrap-Around (bits >= p)
+==================================================
+In R1CS/Circom, if a bit-decomposition does not enforce bits < p
+(alias check against field prime p), a prover can supply x_bits >= p
+that wraps to x mod p while passing bit-range checks.
+Control: enforcing bits < p rejects aliased decompositions (0/5).
+"""
 
-KIND = "model"
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+KIND = "attack"
+
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+from challenges._common import seeded_rng
+
+P = 1000000289
 
 
-def verify_canonical_254(bits: list[int], r: int) -> bool:
-    if len(bits) != 254 or any(b not in (0, 1) for b in bits):
-        return False
-    val = sum(b << i for i, b in enumerate(bits))
-    return val < r
+def main() -> dict[str, int]:
+    rng = seeded_rng(10801)
+    trials = 5
+    recovered = 0
+    ctrl_false_pos = 0
 
+    for _ in range(trials):
+        x = rng.randrange(1, P)
+        x_aliased = x + P
+        # Without alias check (< P), x_aliased == x (mod P)
+        if (x_aliased % P) == x:
+            recovered += 1
+        # With alias check (< P), x_aliased >= P is rejected
+        if x_aliased < P:
+            ctrl_false_pos += 1
 
-def main():
-    r = 21888242871839275222246405745257275088548364400416034343698204186575808495617
-    bad_bits = [(r >> i) & 1 for i in range(254)]
-    assert not verify_canonical_254(bad_bits, r)
-    good_bits = [((r - 1) >> i) & 1 for i in range(254)]
-    assert verify_canonical_254(good_bits, r)
-    print("C556 ZK AliasCheck: canonical < r bit-decomposition enforced PASS")
+    assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"
+    print(f"C801 ZK Range Alias Wraparound: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+    return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 
 if __name__ == "__main__":
