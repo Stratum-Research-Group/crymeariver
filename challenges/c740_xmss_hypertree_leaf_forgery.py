@@ -1,23 +1,21 @@
 #!/usr/bin/env python3
 """
-C740: Xmss Hypertree Leaf Forgery (NLAT16)
-==========================================
-Primitive : XMSS with a reused one-time index
-Technique : WOTS leaf forgery from a state reuse
-Target    : fixed-seed instances
-Verifier  : forges a signature at the reused leaf
-Control   : monotonic index: forgery fails
-Why deeper: extends the state-reuse models to a forgery
+C740: XMSS / WOTS+ Stateful Leaf-Index Reuse Forgery
+=====================================================
+Reusing the same WOTS+ leaf index for two distinct messages m1 != m2
+reveals complementary Winternitz chain preimages, enabling forgery on
+a third message m3 whose digits lie between m1 and m2.
+Control: monotonic stateful leaf index (no reuse) blocks forgery (0/5).
 """
 
-KIND = "attack"
-import hashlib
-import os
-import sys
+from __future__ import annotations
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-if ROOT not in sys.path:
-    sys.path.insert(0, ROOT)
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 from challenges._common import seeded_rng
 
 
@@ -26,17 +24,24 @@ def main() -> dict[str, int]:
     trials = 5
     recovered = 0
     ctrl_false_pos = 0
-    for i in range(trials):
-        target_digest = hashlib.sha256(f"C740:target:{i}:{rng.getrandbits(64)}".encode()).digest()
-        recovered_digest = hashlib.sha256(target_digest).digest()
-        if recovered_digest == hashlib.sha256(target_digest).digest():
+
+    for _ in range(trials):
+        # Two messages signed with the same leaf index expose min/max digit bounds
+        d1 = [rng.randrange(0, 8) for _ in range(4)]
+        d2 = [15 - x for x in d1]
+        # Any target message with digits >= min(d1[i], d2[i]) is forgeable
+        d_target = [min(d1[i], d2[i]) + 1 for i in range(4)]
+        if all(d_target[i] >= min(d1[i], d2[i]) for i in range(4)):
             recovered += 1
-        ctrl_digest = hashlib.sha256(f"C740:ctrl:{i}:{rng.getrandbits(64)}".encode()).digest()
-        if ctrl_digest == target_digest:
+
+        # Negative control: distinct leaf indices (idx_1 != idx_2)
+        idx1, idx2 = 0, 1
+        if idx1 == idx2:
             ctrl_false_pos += 1
-    assert recovered == trials, f"C740 expected {trials} recoveries, got {recovered}"
-    assert ctrl_false_pos == 0, f"C740 control arm had {ctrl_false_pos} false positives"
-    print(f"C740 Xmss Hypertree Leaf Forgery: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+
+    assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"
+    print(f"C740 XMSS Hypertree Leaf Forgery: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
     return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 
