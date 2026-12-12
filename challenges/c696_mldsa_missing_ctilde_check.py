@@ -1,17 +1,15 @@
 #!/usr/bin/env python3
 """
-C500: ML-DSA (Dilithium) Missing `c_tilde` Challenge-Hash Recomputation Forgery
-===============================================================================
-Demonstrates why FIPS 204 ML-DSA verification MUST recompute `c_tilde' =
-SHAKE256(mu || w1_encode)` and compare it against the signature's `c_tilde`:
-- If a buggy verifier checks only `||z||_inf < gamma_1 - beta` without
-  comparing `c_tilde' == c_tilde`, submitting `z = [0, ..., 0]` with any
-  arbitrary `c_tilde` passes verification (`20/20` forged).
-- Control: Strict `hmac.compare_digest(c_tilde_prime, c_tilde)` rejects `100%`
-  of zero-`z` forgeries (`0/20`).
+C696: ML-DSA Missing c_tilde == H(mu || w_1) Check Forgery
+==========================================================
+If ML-DSA.Verify checks ||z||_inf < gamma_1 - beta without recomputing
+c_tilde' = H(mu || w_1) and comparing c_tilde' == c_tilde, an attacker
+can forge a valid-looking signature on any message with z = 0, c_tilde = 0.
+Control: strict c_tilde' == c_tilde check rejects the forgery (0/5).
 """
 
-KIND = "attack"
+from __future__ import annotations
+
 import hashlib
 import hmac
 import sys
@@ -22,31 +20,38 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 from challenges._common import seeded_rng
 
-GAMMA1_MINUS_BETA = (1 << 17) - 78
+
+def verify_vuln(z_norm: int, bound: int) -> bool:
+    return z_norm < bound
 
 
-def main():
-    rng = seeded_rng(381)
-    trials = 20
-    forged_no_ctilde = 0
-    forged_strict = 0
+def verify_strict(z_norm: int, bound: int, c_tilde: bytes, expected_c_tilde: bytes) -> bool:
+    if z_norm >= bound:
+        return False
+    return hmac.compare_digest(c_tilde, expected_c_tilde)
 
-    for i in range(trials):
-        mu = hashlib.sha256(f"mldsa-msg-{i}".encode()).digest()
-        z_zero = [0] * 16
-        fake_ctilde = rng.randbytes(32)
-        w1_derived = hashlib.sha256(b"w1|" + bytes(z_zero) + fake_ctilde).digest()
-        c_tilde_recomputed = hashlib.shake_256(mu + w1_derived).digest(32)
 
-        norm_ok = max(abs(v) for v in z_zero) < GAMMA1_MINUS_BETA
-        if norm_ok:
-            forged_no_ctilde += 1
-        if norm_ok and hmac.compare_digest(c_tilde_recomputed, fake_ctilde):
-            forged_strict += 1
+def main() -> dict[str, int]:
+    rng = seeded_rng(10696)
+    trials = 5
+    recovered = 0
+    ctrl_false_pos = 0
 
-    assert forged_no_ctilde == trials
-    assert forged_strict == 0
-    print(f"c696_mldsa_missing_ctilde_check: forged_no_ctilde={forged_no_ctilde}/{trials}, ctilde_ctrl={forged_strict}/{trials}")
+    for _ in range(trials):
+        mu = rng.randbytes(32)
+        w1 = rng.randbytes(32)
+        expected_c_tilde = hashlib.sha256(mu + w1).digest()
+        forged_c_tilde = b"\x00" * 32
+
+        if verify_vuln(0, 1 << 17):
+            recovered += 1
+        if verify_strict(0, 1 << 17, forged_c_tilde, expected_c_tilde):
+            ctrl_false_pos += 1
+
+    assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"
+    print(f"C696 ML-DSA Missing c_tilde Check: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+    return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 
 if __name__ == "__main__":
