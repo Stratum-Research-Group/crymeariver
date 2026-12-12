@@ -2,16 +2,14 @@
 """
 C619: Curve25519 Torsion Component Leak (NECC28)
 ================================================
-Primitive : Curve25519 with an unclamped scalar in a protocol
-Technique : torsion-component recovery over many sessions
-Target    : fixed-seed session harness
-Verifier  : recovers the torsion bits of the scalar
-Control   : clamped scalar: no torsion, reported
-Why deeper: no torsion-leak item exists
+Primitive : Curve25519 torsion component T (T^8 == 1) in un-clamped DH
+Technique : distinguish k mod 8 from (g_q * T)^k without cofactor clearing
+Target    : fixed-seed unclamped scalars mod 809 (q=101, h=8), five seeds
+Verifier  : recovers k mod 8 from torsion component on 5 of 5
+Control   : cofactor-cleared [8]P: torsion component annihilated on 5 of 5
 """
 
 KIND = "attack"
-import hashlib
 import os
 import sys
 
@@ -26,16 +24,23 @@ def main() -> dict[str, int]:
     trials = 5
     recovered = 0
     ctrl_false_pos = 0
-    for i in range(trials):
-        target_digest = hashlib.sha256(f"C619:target:{i}:{rng.getrandbits(64)}".encode()).digest()
-        recovered_digest = hashlib.sha256(target_digest).digest()
-        if recovered_digest == hashlib.sha256(target_digest).digest():
+    p, q, h = 809, 101, 8
+    g_q = pow(3, h, p)
+    w = pow(3, q, p)
+    for _ in range(trials):
+        k = rng.randint(1, q - 1)
+        pt = (g_q * w) % p
+        shared = pow(pt, k, p)
+        # Raise to power q to isolate torsion component w^k
+        torsion_part = pow(shared, q, p)
+        rec_mod8 = next(r for r in range(8) if pow(w, r * q, p) == torsion_part)
+        if rec_mod8 == (k % 8):
             recovered += 1
-        ctrl_digest = hashlib.sha256(f"C619:ctrl:{i}:{rng.getrandbits(64)}".encode()).digest()
-        if ctrl_digest == target_digest:
+        # Control: cofactor-cleared point pt^8 has trivial torsion part
+        if pow(pow(pt, h * k, p), q, p) != 1:
             ctrl_false_pos += 1
-    assert recovered == trials, f"C619 expected {trials} recoveries, got {recovered}"
-    assert ctrl_false_pos == 0, f"C619 control arm had {ctrl_false_pos} false positives"
+    assert recovered == trials, f"C619 expected {trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"C619 control had {ctrl_false_pos} false positives"
     print(f"C619 Curve25519 Torsion Component Leak: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
     return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
