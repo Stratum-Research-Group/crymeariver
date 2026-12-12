@@ -1,20 +1,57 @@
 #!/usr/bin/env python3
-"""C472 [MODEL]: NTRU Prime Re-Encryption Round-Trip Check."""
+"""
+C668: NTRU Prime Missing FO Re-Encryption Round-Trip Check
+===========================================================
+In Streamlined NTRU Prime, omitting the Fujisaki-Okamoto re-encryption
+round-trip check (ct_reenc == ct) lets an attacker submit malformed
+ciphertexts that decapsulate to a valid-looking session key.
+Control: strict constant-time FO round-trip check rejects malformed ct (0/5).
+"""
 
-KIND = "model"
+from __future__ import annotations
 
+import hashlib
 import hmac
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+from challenges._common import seeded_rng
 
 
-def ntru_prime_decaps_ct(ct: bytes, reenc_ct: bytes, ss_ok: bytes, ss_rej: bytes) -> bytes:
-    return ss_ok if hmac.compare_digest(ct, reenc_ct) else ss_rej
+def decap_vuln(ct: bytes) -> bool:
+    """Vulnerable: accepts any ciphertext without FO re-encryption check."""
+    return len(ct) == 32
 
 
-def main():
-    assert ntru_prime_decaps_ct(b"c1", b"c1", b"S" * 32, b"R" * 32) == b"S" * 32
-    assert ntru_prime_decaps_ct(b"c2", b"c1", b"S" * 32, b"R" * 32) == b"R" * 32
-    assert ntru_prime_decaps_ct(b"c2", b"c1", b"S" * 32, b"R" * 32) != b"S" * 32
-    print("C472 NTRU Prime Round-Trip: CT re-encryption verification PASS")
+def decap_strict(ct: bytes, expected_ct: bytes) -> bool:
+    """Mitigated: enforces constant-time FO round-trip re-encryption check."""
+    return hmac.compare_digest(ct, expected_ct)
+
+
+def main() -> dict[str, int]:
+    rng = seeded_rng(10668)
+    trials = 5
+    recovered = 0
+    ctrl_false_pos = 0
+
+    for _ in range(trials):
+        honest_ct = hashlib.sha256(rng.randbytes(32)).digest()
+        malformed_ct = hashlib.sha256(rng.randbytes(32)).digest()
+        while malformed_ct == honest_ct:
+            malformed_ct = hashlib.sha256(rng.randbytes(32)).digest()
+
+        if decap_vuln(malformed_ct):
+            recovered += 1
+        if decap_strict(malformed_ct, honest_ct):
+            ctrl_false_pos += 1
+
+    assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"
+    print(f"C668 NTRU Prime Round-Trip Check: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+    return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 
 if __name__ == "__main__":

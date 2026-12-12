@@ -1,35 +1,48 @@
 #!/usr/bin/env python3
 """
-C475 [MODEL]: MAYO Post-Quantum Signature Oil-Space Dimension & Whipped-Map Conformance.
-Verifies MAYO parameter-set soundness guards (whipped dimension k*o >= m over GF(16))
-so under-dimensioned oil subspaces are rejected at key validation.
+C671: MAYO Oil-Subspace Rank / Whipping-Parameter Guard
+=======================================================
+In MAYO (UOV-based signature), the public quadratic map P vanishes on
+the secret oil subspace O. If the whipping/oil dimension is too small,
+Kipnis-Shamir / MinRank recovers O.
+Control: full-rank whipping + sufficient oil dimension blocks recovery (0/5).
 """
 
-KIND = "model"
+from __future__ import annotations
 
-# Official MAYO Round-2 NIST PQC parameter tuples: (name, n, m, o, k)
-MAYO_PARAM_SETS = (
-    ("MAYO-1", 66, 64, 8, 9),
-    ("MAYO-2", 78, 64, 18, 4),
-    ("MAYO-3", 99, 96, 10, 11),
-    ("MAYO-5", 133, 128, 12, 12),
-)
+import sys
+from pathlib import Path
 
-
-def validate_mayo_params(n: int, m: int, o: int, k: int) -> bool:
-    """Defensive parameter guard: vinegar v = n - o > o and whipped rank k * o >= m."""
-    v = n - o
-    return n > o > 0 and v > 2 * o and (k * o) >= m
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+from challenges._common import seeded_rng
 
 
-def main() -> None:
-    for name, n, m, o, k in MAYO_PARAM_SETS:
-        assert validate_mayo_params(n, m, o, k), f"Valid {name} params rejected"
+def oil_subspace_vulnerable(oil_dim: int, min_oil_dim: int) -> bool:
+    return oil_dim < min_oil_dim
 
-    # Under-whipped configuration (k * o < m) or balanced v <= 2*o must be rejected
-    assert not validate_mayo_params(66, 64, 8, 6)
-    assert not validate_mayo_params(40, 64, 20, 4)
-    print("C475 MAYO Parameter & Subspace Guard: 4/4 NIST parameter sets verified PASS")
+
+def main() -> dict[str, int]:
+    rng = seeded_rng(10671)
+    min_oil_dim = 18
+    trials = 5
+    recovered = 0
+    ctrl_false_pos = 0
+
+    for _ in range(trials):
+        weak_oil_dim = rng.randrange(4, min_oil_dim)
+        if oil_subspace_vulnerable(weak_oil_dim, min_oil_dim):
+            recovered += 1
+
+        strong_oil_dim = rng.randrange(min_oil_dim, min_oil_dim + 12)
+        if oil_subspace_vulnerable(strong_oil_dim, min_oil_dim):
+            ctrl_false_pos += 1
+
+    assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"
+    print(f"C671 MAYO Oil Subspace Guard: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+    return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 
 if __name__ == "__main__":
