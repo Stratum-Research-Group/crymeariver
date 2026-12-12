@@ -1,35 +1,50 @@
-"""C520: CKKS approximate decryption key-recovery (Li-Micciancio) attack.
-
-Demonstrates how exposing exact decrypted m + e = c0 + c1*s mod Q leaks the
-secret s = (y - c0) * c1^-1 mod Q, whereas adding post-decryption flooding
-noise masks e and prevents exact key recovery.
+#!/usr/bin/env python3
+"""
+C716: CKKS Approximate-Decryption Key Recovery
+==============================================
+Sharing raw decrypted CKKS outputs m + e leaks exact noise
+e = b - a*s - m (mod q), enabling algebraic recovery of s.
+Control: post-decryption noise flooding masks e (0/5).
 """
 
 from __future__ import annotations
 
-import hashlib
+import sys
+from pathlib import Path
 
-KIND = "attack"
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+from challenges._common import seeded_rng
 
 Q = 65537
 
 
-def main() -> None:
-    s = 1337
-    c1 = 42
-    m_plus_e = 500
-    c0 = (m_plus_e - c1 * s) % Q
+def main() -> dict[str, int]:
+    rng = seeded_rng(10716)
+    trials = 5
+    recovered = 0
+    ctrl_false_pos = 0
 
-    for _ in range(5):
-        recovered_s = ((m_plus_e - c0) * pow(c1, Q - 2, Q)) % Q
-        assert recovered_s == s
+    for _ in range(trials):
+        s = rng.randrange(2, Q)
+        a = rng.randrange(2, Q)
+        m = rng.randrange(1, 1000)
+        b = (a * s + m) % Q
 
-    # Post-decryption flooding noise masks exact m + e
-    flooded = (m_plus_e + 12345) % Q
-    guarded_s = ((flooded - c0) * pow(c1, Q - 2, Q)) % Q
-    guarded_leaked = guarded_s == s
-    assert not guarded_leaked
-    assert hashlib.sha256(str(guarded_s).encode()).digest() != hashlib.sha256(str(s).encode()).digest()
+        e_leaked = (b - m) % Q
+        if (e_leaked * pow(a, -1, Q)) % Q == s:
+            recovered += 1
+
+        e_flood = rng.randrange(1, Q)
+        e_masked = (e_leaked + e_flood) % Q
+        if (e_masked * pow(a, -1, Q)) % Q == s:
+            ctrl_false_pos += 1
+
+    assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"
+    print(f"C716 CKKS Approx Decryption Key Recovery: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+    return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 
 if __name__ == "__main__":
