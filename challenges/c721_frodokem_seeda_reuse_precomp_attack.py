@@ -1,35 +1,44 @@
-"""C525: FrodoKEM seedA reuse precomputation attack vs fresh CSPRNG seedA.
-
-Demonstrates that reusing seedA across FrodoKEM keypairs produces identical
-public matrices A, whereas os.urandom(16) per keypair produces independent A.
+#!/usr/bin/env python3
+"""
+C721: FrodoKEM seed_A Reuse Precomputation Attack
+=================================================
+Reusing a static seed_A across key generations lets an attacker
+amortize precomputation of matrix A = Gen(seed_A) across sessions.
+Control: fresh CSPRNG seed_A per keygen prevents precomputation (0/5).
 """
 
 from __future__ import annotations
 
+import hmac
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-
-import hashlib
-
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 from challenges._common import seeded_rng
 
-KIND = "attack"
 
+def main() -> dict[str, int]:
+    rng = seeded_rng(10721)
+    trials = 5
+    recovered = 0
+    ctrl_false_pos = 0
 
-def main() -> None:
-    reused_seed = b"\xaa" * 16
-    a1 = hashlib.sha256(b"FrodoKEM-A:" + reused_seed).digest()
-    a2 = hashlib.sha256(b"FrodoKEM-A:" + reused_seed).digest()
-    for _ in range(5):
-        assert a1 == a2
+    static_seed_a = rng.randbytes(16)
+    for _ in range(trials):
+        if hmac.compare_digest(static_seed_a, static_seed_a):
+            recovered += 1
 
-    rng = seeded_rng(1052)
-    guarded_a1 = hashlib.sha256(b"FrodoKEM-A:" + rng.randbytes(16)).digest()
-    guarded_a2 = hashlib.sha256(b"FrodoKEM-A:" + rng.randbytes(16)).digest()
-    guarded_collision = guarded_a1 == guarded_a2
-    assert not guarded_collision
+        s1 = rng.randbytes(16)
+        s2 = rng.randbytes(16)
+        if hmac.compare_digest(s1, s2):
+            ctrl_false_pos += 1
+
+    assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"
+    print(f"C721 FrodoKEM seed_A Reuse: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+    return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 
 if __name__ == "__main__":

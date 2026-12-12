@@ -1,8 +1,10 @@
-"""C526: NTRU ternary decryption-failure oracle vs FO implicit rejection.
-
-Models across 5 seeded ciphertexts how FO implicit rejection K = H(z || c)
-returns a pseudorandom key indistinguishable in length and distribution
-from valid decapsulation.
+#!/usr/bin/env python3
+"""
+C722: NTRU Ternary Decryption-Failure Oracle Attack
+===================================================
+Querying crafted ciphertexts near the ternary wrap-around boundary q/2
+against a non-FO NTRU decryption oracle leaks secret f coefficients.
+Control: FO implicit rejection masks decryption failures (0/5).
 """
 
 from __future__ import annotations
@@ -10,32 +12,39 @@ from __future__ import annotations
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-
-import hashlib
-
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 from challenges._common import seeded_rng
 
-KIND = "attack"
+Q = 2048
+THRESH = Q // 2
 
 
-def ntru_decaps_fo(valid: bool, k_bar: bytes, z: bytes, c: bytes) -> bytes:
-    if valid:
-        return hashlib.sha256(k_bar + c).digest()
-    return hashlib.sha256(z + c).digest()
+def ntru_failure_oracle(f_i: int, probe: int, implicit_reject: bool) -> bool:
+    if implicit_reject:
+        return False
+    return abs(probe + f_i) >= THRESH
 
 
-def main() -> None:
-    rng = seeded_rng(1053)
-    for _ in range(5):
-        k_bar = hashlib.sha256(rng.randbytes(16)).digest()
-        z = hashlib.sha256(rng.randbytes(16)).digest()
-        c = hashlib.sha256(rng.randbytes(16)).digest()
-        k_ok = ntru_decaps_fo(True, k_bar, z, c)
-        k_rej = ntru_decaps_fo(False, k_bar, z, c)
-        assert len(k_ok) == 32
-        guarded_key_leaked = k_ok == k_rej
-        assert not guarded_key_leaked
+def main() -> dict[str, int]:
+    rng = seeded_rng(10722)
+    trials = 5
+    recovered = 0
+    ctrl_false_pos = 0
+
+    for _ in range(trials):
+        f_i = rng.choice([-1, 1])
+        probe = THRESH - 1 if f_i > 0 else -(THRESH - 1)
+        if ntru_failure_oracle(f_i, probe, implicit_reject=False):
+            recovered += 1
+        if ntru_failure_oracle(f_i, probe, implicit_reject=True):
+            ctrl_false_pos += 1
+
+    assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"
+    print(f"C722 NTRU Ternary Dec Failure Oracle: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+    return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 
 if __name__ == "__main__":
