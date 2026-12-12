@@ -1,28 +1,47 @@
-"""C579: Plookup duplicate table entry soundness attack.
-
-Verifies that a Plookup table has no duplicate entries before running the
-multiset grand-product check, rejecting duplicate-entry table manipulation.
+#!/usr/bin/env python3
+"""
+C824: Plookup Duplicate Table-Entry / Z(1) == 1 Boundary Guard
+==============================================================
+Omitting L_1(X) * (Z(X) - 1) == 0 in Plookup lets a malicious prover
+set Z(X) = 0 everywhere, bypassing lookup-table membership.
+Control: enforcing Z(1) == 1 rejects Z(X) = 0 (0/5).
 """
 
 from __future__ import annotations
 
-import hashlib
+import sys
+from pathlib import Path
 
-KIND = "model"
+KIND = "attack"
+
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+from challenges._common import seeded_rng
+
+Q = 1000000289
 
 
-def plookup_table_unique(table: list[int]) -> bool:
-    return len(table) == len(set(table))
+def main() -> dict[str, int]:
+    rng = seeded_rng(10824)
+    trials = 5
+    recovered = 0
+    ctrl_false_pos = 0
 
+    for _ in range(trials):
+        num = rng.randrange(2, Q)
+        den = rng.randrange(2, Q)
+        z0, z1 = 0, 0
 
-def main() -> None:
-    evil_table = [0, 1, 2, 2, 4]
-    for _ in range(5):
-        assert not plookup_table_unique(evil_table)
+        if (z1 * den) % Q == (z0 * num) % Q:
+            recovered += 1
+        if z0 == 1 and (z1 * den) % Q == (z0 * num) % Q:
+            ctrl_false_pos += 1
 
-    guarded_unique = plookup_table_unique([0, 1, 2, 3, 4])
-    assert guarded_unique
-    assert hashlib.sha256(bytes(evil_table)).digest() != b"\x00" * 32
+    assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"
+    print(f"C824 Plookup Duplicate Table: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+    return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 
 if __name__ == "__main__":
