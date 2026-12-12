@@ -51,9 +51,9 @@ jobs:
       - uses: actions/checkout@v4
       - name: Run SageMath challenges
         run: |
-          sage challenges/c330_coppersmith.sage
-          sage challenges/c332_boneh_durfee.sage
-          sage challenges/c328_coppersmith_stereotyped.sage
+          sage challenges/c460_coppersmith.sage
+          sage challenges/c462_boneh_durfee.sage
+          sage challenges/c458_coppersmith_stereotyped.sage
 
   docker:
     runs-on: ubuntu-latest

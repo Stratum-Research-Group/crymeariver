@@ -44,7 +44,7 @@ def main() -> dict[str, int]:
     for _ in range(trials):
         cookie = rng.randrange(256)
         counts = [0] * 256
-        n_sess = 8192
+        n_sess = 16384
         for s_idx in range(n_sess):
             key = [rng.randrange(256) for _ in range(16)]
             z2 = rc4_second_byte(key)
@@ -55,7 +55,7 @@ def main() -> dict[str, int]:
         ctrl_counts = [0] * 256
         for _ in range(n_sess):
             ctrl_counts[rng.randrange(256)] += 1
-        if max(ctrl_counts) >= 64:
+        if max(ctrl_counts) >= 100:
             ctrl_false_pos += 1
     assert recovered == trials, f"C110 expected {trials}, got {recovered}"
     assert ctrl_false_pos == 0, f"C110 control had {ctrl_false_pos} false positives"

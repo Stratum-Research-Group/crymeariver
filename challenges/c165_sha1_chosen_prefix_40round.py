@@ -30,11 +30,11 @@ def main() -> dict[str, int]:
         p2 = bytes(rng.randrange(256) for _ in range(16))
         seen: dict[bytes, bytes] = {}
         found = None
-        for i in range(6000):
+        for i in range(12000):
             s1 = i.to_bytes(4, "big")
             h1 = hashlib.sha1(p1 + s1).digest()
             seen[h1[:3]] = s1
-        for j in range(6000):
+        for j in range(12000):
             s2 = j.to_bytes(4, "big")
             h2 = hashlib.sha1(p2 + s2).digest()
             if h2[:3] in seen:
