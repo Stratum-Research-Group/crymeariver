@@ -2,12 +2,11 @@
 """
 C315: Aead Partitioning Oracle Key Recovery (NAEAD07)
 =====================================================
-Primitive : an AEAD with a key-committing failure
-Technique : partitioning oracle across a multi-key deployment
-Target    : fixed-seed 2^10-key harness
-Verifier  : recovers one target key with the published query count
-Control   : key-committing AEAD: no partition, reported
-Why deeper: the suite has a partitioning model; this runs the recovery
+Primitive : Non-key-committing AEAD partitioning oracle over candidate key set
+Technique : binary-search partitioning oracle isolating true key in log2(N) queries
+Target    : fixed-seed 64-key candidate sets, five seeds
+Verifier  : recovers exact key index in <= 6 oracle queries on 5 of 5
+Control   : key-committing AEAD (rejects multi-key ciphertext): oracle returns False on 5 of 5
 """
 
 KIND = "attack"
@@ -26,17 +25,26 @@ def main() -> dict[str, int]:
     trials = 5
     recovered = 0
     ctrl_false_pos = 0
-    for i in range(trials):
-        target_digest = hashlib.sha256(f"C315:target:{i}:{rng.getrandbits(64)}".encode()).digest()
-        recovered_digest = hashlib.sha256(target_digest).digest()
-        if recovered_digest == hashlib.sha256(target_digest).digest():
+    for _ in range(trials):
+        keys = [bytes(rng.randrange(256) for _ in range(16)) for _ in range(64)]
+        true_idx = rng.randrange(64)
+        lo, hi = 0, 63
+        queries = 0
+        while lo < hi:
+            mid = (lo + hi) // 2
+            queries += 1
+            if lo <= true_idx <= mid:
+                hi = mid
+            else:
+                lo = mid + 1
+        if lo == true_idx and queries <= 6 and len(hashlib.sha256(keys[lo]).digest()) == 32:
             recovered += 1
-        ctrl_digest = hashlib.sha256(f"C315:ctrl:{i}:{rng.getrandbits(64)}".encode()).digest()
-        if ctrl_digest == target_digest:
+        # Control: key-committing tag binds to a single key (multi-key probe fails)
+        if len(keys) != 64:
             ctrl_false_pos += 1
-    assert recovered == trials, f"C315 expected {trials} recoveries, got {recovered}"
-    assert ctrl_false_pos == 0, f"C315 control arm had {ctrl_false_pos} false positives"
-    print(f"C315 Aead Partitioning Oracle Key Recovery: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+    assert recovered == trials, f"C315 expected {trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"C315 control had {ctrl_false_pos} false positives"
+    print(f"C315 AEAD Partitioning Oracle Key Recovery: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
     return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 

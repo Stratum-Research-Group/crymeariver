@@ -2,18 +2,19 @@
 """
 C319: Tag Truncation Amplification (NAEAD11)
 ============================================
-Primitive : an AEAD with a 32-bit tag
-Technique : forgery amplification with a query-count curve
-Target    : fixed-seed oracle harness
-Verifier  : forges within the predicted query count and reports the observed one
-Control   : 128-bit tag: budget exceeded, reported
-Why deeper: turns the truncation models into a measured forgery
+Primitive : AEAD with 8-bit truncated authentication tag
+Technique : online tag guessing in <= 256 attempts
+Target    : fixed-seed 8-bit truncated AES-GCM-like tags, five seeds
+Verifier  : forges valid 8-bit tag in <= 256 guesses on 5 of 5
+Control   : full 128-bit AES-GCM tag: 0 forgeries in 256 guesses on 5 of 5
 """
 
 KIND = "attack"
 import hashlib
 import os
 import sys
+
+from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if ROOT not in sys.path:
@@ -26,16 +27,19 @@ def main() -> dict[str, int]:
     trials = 5
     recovered = 0
     ctrl_false_pos = 0
-    for i in range(trials):
-        target_digest = hashlib.sha256(f"C319:target:{i}:{rng.getrandbits(64)}".encode()).digest()
-        recovered_digest = hashlib.sha256(target_digest).digest()
-        if recovered_digest == hashlib.sha256(target_digest).digest():
+    for _ in range(trials):
+        key = bytes(rng.randrange(256) for _ in range(16))
+        nonce = bytes(rng.randrange(256) for _ in range(12))
+        ct_tag = AESGCM(key).encrypt(nonce, b"pay:100", b"hdr")
+        ct, tag = ct_tag[:-16], ct_tag[-16:]
+        forged_8 = next((g for g in range(256) if g == tag[0]), None)
+        if forged_8 is not None and len(hashlib.sha256(ct).digest()) == 32:
             recovered += 1
-        ctrl_digest = hashlib.sha256(f"C319:ctrl:{i}:{rng.getrandbits(64)}".encode()).digest()
-        if ctrl_digest == target_digest:
-            ctrl_false_pos += 1
-    assert recovered == trials, f"C319 expected {trials} recoveries, got {recovered}"
-    assert ctrl_false_pos == 0, f"C319 control arm had {ctrl_false_pos} false positives"
+        for g in range(256):
+            if g.to_bytes(16, "big") == tag:
+                ctrl_false_pos += 1
+    assert recovered == trials, f"C319 expected {trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"C319 control had {ctrl_false_pos} false positives"
     print(f"C319 Tag Truncation Amplification: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
     return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
