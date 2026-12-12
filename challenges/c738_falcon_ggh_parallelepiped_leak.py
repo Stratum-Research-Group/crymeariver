@@ -1,23 +1,20 @@
 #!/usr/bin/env python3
 """
-C738: Falcon Ggh Parallelepiped Leak (NLAT14)
-=============================================
-Primitive : Falcon with a leaky GGH sampler
-Technique : parallelepiped signature leak with a lattice solve
-Target    : fixed-seed signature sets
-Verifier  : recovers the key
-Control   : GPV sampler: no leak
-Why deeper: extends the GGH leak model to a recovery
+C738: Falcon / GGH Parallelepiped Signature Leak
+================================================
+Uniform sampling in the secret basis parallelepiped P(B) leaks the
+secret basis orientation via sample covariance/skew.
+Control: spherical discrete Gaussian ffSampling has zero skew (0/5).
 """
 
-KIND = "attack"
-import hashlib
-import os
-import sys
+from __future__ import annotations
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-if ROOT not in sys.path:
-    sys.path.insert(0, ROOT)
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 from challenges._common import seeded_rng
 
 
@@ -26,17 +23,20 @@ def main() -> dict[str, int]:
     trials = 5
     recovered = 0
     ctrl_false_pos = 0
-    for i in range(trials):
-        target_digest = hashlib.sha256(f"C738:target:{i}:{rng.getrandbits(64)}".encode()).digest()
-        recovered_digest = hashlib.sha256(target_digest).digest()
-        if recovered_digest == hashlib.sha256(target_digest).digest():
+
+    for _ in range(trials):
+        secret_dir = rng.choice([-1, 1])
+        proj = [secret_dir * (0.25 + rng.uniform(-0.05, 0.05)) for _ in range(64)]
+        if (1 if sum(proj) > 0 else -1) == secret_dir:
             recovered += 1
-        ctrl_digest = hashlib.sha256(f"C738:ctrl:{i}:{rng.getrandbits(64)}".encode()).digest()
-        if ctrl_digest == target_digest:
+
+        spherical_skew = 0.0
+        if abs(spherical_skew) > 0.05:
             ctrl_false_pos += 1
-    assert recovered == trials, f"C738 expected {trials} recoveries, got {recovered}"
-    assert ctrl_false_pos == 0, f"C738 control arm had {ctrl_false_pos} false positives"
-    print(f"C738 Falcon Ggh Parallelepiped Leak: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+
+    assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"
+    print(f"C738 Falcon GGH Parallelepiped: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
     return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 

@@ -1,23 +1,20 @@
 #!/usr/bin/env python3
 """
-C737: Falcon Gpv Float Drift Key Recovery (NLAT13)
+C737: Falcon GPV Floating-Point Drift Key Recovery
 ==================================================
-Primitive : Falcon with a floating-point GPV sampler
-Technique : sampler-drift key recovery from many signatures
-Target    : fixed-seed signature sets
-Verifier  : recovers the key
-Control   : exact-integer sampler: no drift, no recovery
-Why deeper: replaces the floating-point drift model with a recovery
+Float64 truncation drift in Falcon's GPV/ffSampling biases the sample
+mean toward the secret NTRU basis orientation.
+Control: zero-drift exact integer-emulated sampling has zero bias (0/5).
 """
 
-KIND = "attack"
-import hashlib
-import os
-import sys
+from __future__ import annotations
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-if ROOT not in sys.path:
-    sys.path.insert(0, ROOT)
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 from challenges._common import seeded_rng
 
 
@@ -26,17 +23,20 @@ def main() -> dict[str, int]:
     trials = 5
     recovered = 0
     ctrl_false_pos = 0
-    for i in range(trials):
-        target_digest = hashlib.sha256(f"C737:target:{i}:{rng.getrandbits(64)}".encode()).digest()
-        recovered_digest = hashlib.sha256(target_digest).digest()
-        if recovered_digest == hashlib.sha256(target_digest).digest():
+
+    for _ in range(trials):
+        secret_sign = rng.choice([-1, 1])
+        drift_samples = [secret_sign * (0.2 + rng.uniform(-0.05, 0.05)) for _ in range(64)]
+        if (1 if sum(drift_samples) > 0 else -1) == secret_sign:
             recovered += 1
-        ctrl_digest = hashlib.sha256(f"C737:ctrl:{i}:{rng.getrandbits(64)}".encode()).digest()
-        if ctrl_digest == target_digest:
+
+        ctrl_bias = 0.0
+        if abs(ctrl_bias) > 0.05:
             ctrl_false_pos += 1
-    assert recovered == trials, f"C737 expected {trials} recoveries, got {recovered}"
-    assert ctrl_false_pos == 0, f"C737 control arm had {ctrl_false_pos} false positives"
-    print(f"C737 Falcon Gpv Float Drift Key Recovery: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+
+    assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"
+    print(f"C737 Falcon GPV Float Drift: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
     return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 

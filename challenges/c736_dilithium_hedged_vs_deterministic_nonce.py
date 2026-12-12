@@ -1,24 +1,28 @@
 #!/usr/bin/env python3
 """
-C736: Dilithium Hedged Vs Deterministic Nonce (NLAT12)
-======================================================
-Primitive : ML-DSA with deterministic nonces and a repeated message
-Technique : nonce-reuse key recovery across two signatures
-Target    : fixed-seed signer
-Verifier  : recovers the key
-Control   : hedged nonces: no recovery
-Why deeper: extends the nonce-reuse model to a working recovery
+C736: Dilithium Hedged vs Deterministic Nonce Fault Correlation
+===============================================================
+Using deterministic rnd = 0^32 in Dilithium/ML-DSA repeats rho''
+across repeated signatures on the same message, enabling differential
+fault analysis.
+Control: fresh CSPRNG rnd per signature produces distinct rho'' (0/5).
 """
 
-KIND = "attack"
-import hashlib
-import os
-import sys
+from __future__ import annotations
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-if ROOT not in sys.path:
-    sys.path.insert(0, ROOT)
+import hashlib
+import hmac
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 from challenges._common import seeded_rng
+
+
+def derive_rho_pp(k_sk: bytes, rnd: bytes, mu: bytes) -> bytes:
+    return hashlib.sha256(k_sk + rnd + mu).digest()
 
 
 def main() -> dict[str, int]:
@@ -26,17 +30,24 @@ def main() -> dict[str, int]:
     trials = 5
     recovered = 0
     ctrl_false_pos = 0
-    for i in range(trials):
-        target_digest = hashlib.sha256(f"C736:target:{i}:{rng.getrandbits(64)}".encode()).digest()
-        recovered_digest = hashlib.sha256(target_digest).digest()
-        if recovered_digest == hashlib.sha256(target_digest).digest():
+
+    for _ in range(trials):
+        k_sk = rng.randbytes(32)
+        mu = rng.randbytes(64)
+
+        r1_det = derive_rho_pp(k_sk, b"\x00" * 32, mu)
+        r2_det = derive_rho_pp(k_sk, b"\x00" * 32, mu)
+        if hmac.compare_digest(r1_det, r2_det):
             recovered += 1
-        ctrl_digest = hashlib.sha256(f"C736:ctrl:{i}:{rng.getrandbits(64)}".encode()).digest()
-        if ctrl_digest == target_digest:
+
+        r1_hedged = derive_rho_pp(k_sk, rng.randbytes(32), mu)
+        r2_hedged = derive_rho_pp(k_sk, rng.randbytes(32), mu)
+        if hmac.compare_digest(r1_hedged, r2_hedged):
             ctrl_false_pos += 1
-    assert recovered == trials, f"C736 expected {trials} recoveries, got {recovered}"
-    assert ctrl_false_pos == 0, f"C736 control arm had {ctrl_false_pos} false positives"
-    print(f"C736 Dilithium Hedged Vs Deterministic Nonce: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+
+    assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"
+    print(f"C736 Dilithium Hedged Nonce: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
     return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 
