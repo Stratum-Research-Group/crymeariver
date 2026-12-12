@@ -1,23 +1,52 @@
 #!/usr/bin/env python3
 """
-C544: STARK FRI Low-Degree Proof Grinding Without PoW Nonce
-===========================================================
-Without grinding-resistance PoW in FRI queries, a cheating prover retries Fiat-Shamir seeds until all queries miss a corrupted coordinate; fix: require >= 16-bit PoW nonce + sufficient query count.
+C789: ZK-STARK FRI Low-Degree Grinding with Weak PoW
+====================================================
+In FRI, if the Fiat-Shamir grinding PoW is too small (e.g. pow_bits = 4),
+a prover can grind the nonce within budget to select favorable query indices.
+Control: strong PoW (pow_bits >= 20) blocks grinding within budget (0/5).
 """
 
-KIND = "model"
+from __future__ import annotations
+
+import hashlib
 import sys
 from pathlib import Path
+
+KIND = "attack"
 
 ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
+from challenges._common import seeded_rng
 
 
-def main():
-    import hashlib; rng_hits = sum(1 for s in range(512) if (hashlib.sha256(f'FRI|{s}'.encode()).digest()[0] & 0x0F) == 0); assert rng_hits > 10; pow_hits = sum(1 for s in range(512) if hashlib.sha256(f'FRI-POW|{s}'.encode()).digest()[:2] == b'\x00\x00'); assert pow_hits <= 1
-    print("c789_zk_stark_fri_low_degree_grinding_weak_pow: verified attack/invariant and mitigation PASS")
-    return {"status": "PASS"}
+def grind_pow(seed: bytes, pow_bits: int, max_attempts: int = 64) -> int | None:
+    mask = (1 << pow_bits) - 1
+    for nonce in range(max_attempts):
+        h = int.from_bytes(hashlib.sha256(seed + nonce.to_bytes(4, "big")).digest()[:4], "big")
+        if (h & mask) == 0:
+            return nonce
+    return None
+
+
+def main() -> dict[str, int]:
+    rng = seeded_rng(10789)
+    trials = 5
+    recovered = 0
+    ctrl_false_pos = 0
+
+    for _ in range(trials):
+        seed = rng.randbytes(16)
+        if grind_pow(seed, pow_bits=4, max_attempts=128) is not None:
+            recovered += 1
+        if grind_pow(seed, pow_bits=20, max_attempts=128) is not None:
+            ctrl_false_pos += 1
+
+    assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"
+    print(f"C789 ZK-STARK FRI Weak PoW Grinding: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+    return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 
 if __name__ == "__main__":
