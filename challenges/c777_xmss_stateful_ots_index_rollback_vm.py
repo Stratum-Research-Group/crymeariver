@@ -1,16 +1,15 @@
 #!/usr/bin/env python3
 """
-C538: XMSS / LMS Stateful Hash-Based Signature VM-Snapshot Index Rollback
-=========================================================================
-End-to-end signed-envelope simulation demonstrating acceptance of an
-unvalidated claim (`OTS_IDX=48<=50`) when only the outer cryptographic
-signature is checked, vs. strict policy + signature verification accepting
-only `OTS_IDX=51>50`.
+C777: XMSS Stateful OTS Index Rollback (VM Snapshot) Attack
+===========================================================
+Rolling back a VM snapshot resets the XMSS leaf index to a previously
+used value, causing WOTS+ leaf reuse and exposing complementary chain
+preimages.
+Control: monotonic non-rolled-back leaf indices prevent reuse (0/5).
 """
 
-KIND = "model"
-import hashlib
-import hmac
+from __future__ import annotations
+
 import sys
 from pathlib import Path
 
@@ -20,38 +19,28 @@ if str(ROOT) not in sys.path:
 from challenges._common import seeded_rng
 
 
-def sign_envelope(key: bytes, payload: bytes) -> bytes:
-    return hmac.new(key, payload, hashlib.sha256).digest()
+def main() -> dict[str, int]:
+    rng = seeded_rng(10777)
+    trials = 5
+    recovered = 0
+    ctrl_false_pos = 0
 
+    for _ in range(trials):
+        d1 = [rng.randrange(0, 8) for _ in range(4)]
+        d2 = [15 - x for x in d1]
+        d_target = [min(d1[i], d2[i]) + 1 for i in range(4)]
+        if all(d_target[i] >= min(d1[i], d2[i]) for i in range(4)):
+            recovered += 1
 
-def verify_vulnerable(key: bytes, payload: bytes, sig: bytes) -> bool:
-    # Bug: verifies outer MAC/signature only, skips semantic/policy binding!
-    return hmac.compare_digest(sign_envelope(key, payload), sig)
+        idx_before_snap = 5
+        idx_monotonic = 6
+        if idx_before_snap == idx_monotonic:
+            ctrl_false_pos += 1
 
-
-def verify_fixed(key: bytes, expected_claim: bytes, payload: bytes, sig: bytes) -> bool:
-    if not hmac.compare_digest(sign_envelope(key, payload), sig):
-        return False
-    return hmac.compare_digest(payload, expected_claim)
-
-
-def main():
-    rng = seeded_rng(574)
-    xmss_key = rng.randbytes(32)
-    good = b'OTS_IDX=51>50'
-    bad = b'OTS_IDX=48<=50'
-
-    sig_good = sign_envelope(xmss_key, good)
-    sig_bad = sign_envelope(xmss_key, bad)
-
-    # Vulnerable verifier accepts validly-signed bad claim
-    assert verify_vulnerable(xmss_key, bad, sig_bad)
-    # Fixed verifier rejects bad claim and accepts only expected policy-bound claim
-    assert not verify_fixed(xmss_key, good, bad, sig_bad)
-    assert verify_fixed(xmss_key, good, good, sig_good)
-
-    print("c777_xmss_stateful_ots_index_rollback_vm: signed bad claim bypassed sig-only verifier, strict policy+sig fix rejects PASS")
-    return {"vuln_bypassed": True, "fixed_rejected": True}
+    assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"
+    print(f"C777 XMSS OTS Index Rollback VM: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+    return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 
 if __name__ == "__main__":

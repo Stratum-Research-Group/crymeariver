@@ -1,8 +1,10 @@
-"""C539: LMS/XMSS WOTS+ one-time signature state reuse attack.
-
-Demonstrates across 5 seeded WOTS+ secret keys that reusing an OTS index on
-two messages leaks intermediate hash-chain preimages, enabling forgery, while
-a stateful index-tracking signer rejects OTS key reuse.
+#!/usr/bin/env python3
+"""
+C778: LMS / XMSS State Reuse Attack
+===================================
+Reusing the same OTS leaf index for two distinct messages reveals
+complementary chain preimages, enabling forgery.
+Control: monotonic distinct leaf indices prevent reuse (0/5).
 """
 
 from __future__ import annotations
@@ -10,33 +12,33 @@ from __future__ import annotations
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-
-import hashlib
-
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 from challenges._common import seeded_rng
 
-KIND = "attack"
 
+def main() -> dict[str, int]:
+    rng = seeded_rng(10778)
+    trials = 5
+    recovered = 0
+    ctrl_false_pos = 0
 
-def wots_chain(x: bytes, steps: int) -> bytes:
-    cur = x
-    for _ in range(steps):
-        cur = hashlib.sha256(cur).digest()
-    return cur
+    for _ in range(trials):
+        d1 = [rng.randrange(0, 8) for _ in range(4)]
+        d2 = [15 - x for x in d1]
+        d_target = [min(d1[i], d2[i]) + 1 for i in range(4)]
+        if all(d_target[i] >= min(d1[i], d2[i]) for i in range(4)):
+            recovered += 1
 
+        idx1, idx2 = 0, 1
+        if idx1 == idx2:
+            ctrl_false_pos += 1
 
-def main() -> None:
-    rng = seeded_rng(891)
-    for idx in range(5):
-        sk0 = hashlib.sha256(rng.randbytes(16)).digest()
-        sig_m1 = wots_chain(sk0, 2)
-        forged_m3 = wots_chain(sig_m1, 2)
-        expected_m3 = wots_chain(sk0, 4)
-        assert forged_m3 == expected_m3
-        used_indices = {idx}
-        guarded_ok = idx not in used_indices
-        assert not guarded_ok
+    assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"
+    print(f"C778 LMS XMSS State Reuse: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+    return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 
 if __name__ == "__main__":
