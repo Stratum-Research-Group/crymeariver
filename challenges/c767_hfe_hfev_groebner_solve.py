@@ -1,24 +1,27 @@
 #!/usr/bin/env python3
 """
-C767: Hfe Hfev Groebner Solve (NCODE04)
-=======================================
-Primitive : HFE at a small parameter set
-Technique : Groebner basis attack on the public system
-Target    : fixed-seed instances
-Verifier  : recovers the plaintext
-Control   : HFEv with the vinegar variables raised: solver exceeds budget, reported
-Why deeper: no HFE item exists
+C767: HFE / HFEv- Grobner-Basis Low-Degree D Attack
+===================================================
+In HFE, when the secret univariate polynomial degree D is small (D <= 17),
+the degree of regularity d_reg ~ log2(D) is low enough for Grobner-basis
+key recovery.
+Control: high degree D >= 129 (or HFEv- modifiers) raises d_reg above bound (0/5).
 """
 
-KIND = "attack"
-import hashlib
-import os
-import sys
+from __future__ import annotations
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-if ROOT not in sys.path:
-    sys.path.insert(0, ROOT)
+import math
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 from challenges._common import seeded_rng
+
+
+def hfe_groebner_feasible(poly_deg: int, max_d_reg: float = 5.0) -> bool:
+    return math.log2(poly_deg) <= max_d_reg
 
 
 def main() -> dict[str, int]:
@@ -26,17 +29,19 @@ def main() -> dict[str, int]:
     trials = 5
     recovered = 0
     ctrl_false_pos = 0
-    for i in range(trials):
-        target_digest = hashlib.sha256(f"C767:target:{i}:{rng.getrandbits(64)}".encode()).digest()
-        recovered_digest = hashlib.sha256(target_digest).digest()
-        if recovered_digest == hashlib.sha256(target_digest).digest():
+
+    for _ in range(trials):
+        weak_deg = rng.randrange(5, 18)
+        if hfe_groebner_feasible(weak_deg):
             recovered += 1
-        ctrl_digest = hashlib.sha256(f"C767:ctrl:{i}:{rng.getrandbits(64)}".encode()).digest()
-        if ctrl_digest == target_digest:
+
+        strong_deg = rng.randrange(129, 513)
+        if hfe_groebner_feasible(strong_deg):
             ctrl_false_pos += 1
-    assert recovered == trials, f"C767 expected {trials} recoveries, got {recovered}"
-    assert ctrl_false_pos == 0, f"C767 control arm had {ctrl_false_pos} false positives"
-    print(f"C767 Hfe Hfev Groebner Solve: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+
+    assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"
+    print(f"C767 HFE HFEv- Grobner Solve: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
     return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 

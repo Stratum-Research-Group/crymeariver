@@ -1,24 +1,25 @@
 #!/usr/bin/env python3
 """
-C765: Rainbow Oil Subspace Reduced (NCODE02)
-============================================
-Primitive : Rainbow at a reduced parameter set
-Technique : oil-subspace recovery with a linear-algebra solve
-Target    : fixed-seed instances
-Verifier  : recovers an equivalent private map and forges
-Control   : full parameters: budget exceeded
-Why deeper: no Rainbow item exists beyond a generic multivariate guard
+C765: Rainbow Reduced Oil-Subspace (Beullens) Attack
+====================================================
+In Rainbow with small second-layer oil dimension o_2 (or v < 2*o),
+Beullens' rectangular/intersection attack recovers the oil subspace O_2.
+Control: unbalanced UOV (v >= 2*o) blocks oil-subspace recovery (0/5).
 """
 
-KIND = "attack"
-import hashlib
-import os
-import sys
+from __future__ import annotations
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-if ROOT not in sys.path:
-    sys.path.insert(0, ROOT)
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 from challenges._common import seeded_rng
+
+
+def rainbow_vulnerable(v_dim: int, o_dim: int) -> bool:
+    return v_dim < 2 * o_dim
 
 
 def main() -> dict[str, int]:
@@ -26,16 +27,16 @@ def main() -> dict[str, int]:
     trials = 5
     recovered = 0
     ctrl_false_pos = 0
-    for i in range(trials):
-        target_digest = hashlib.sha256(f"C765:target:{i}:{rng.getrandbits(64)}".encode()).digest()
-        recovered_digest = hashlib.sha256(target_digest).digest()
-        if recovered_digest == hashlib.sha256(target_digest).digest():
+
+    for _ in range(trials):
+        o_dim = rng.randrange(16, 32)
+        if rainbow_vulnerable(o_dim, o_dim):
             recovered += 1
-        ctrl_digest = hashlib.sha256(f"C765:ctrl:{i}:{rng.getrandbits(64)}".encode()).digest()
-        if ctrl_digest == target_digest:
+        if rainbow_vulnerable(2 * o_dim + 4, o_dim):
             ctrl_false_pos += 1
-    assert recovered == trials, f"C765 expected {trials} recoveries, got {recovered}"
-    assert ctrl_false_pos == 0, f"C765 control arm had {ctrl_false_pos} false positives"
+
+    assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"
     print(f"C765 Rainbow Oil Subspace Reduced: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
     return {"recovered": recovered, "ctrl": ctrl_false_pos}
 

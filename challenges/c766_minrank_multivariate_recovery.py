@@ -1,24 +1,31 @@
 #!/usr/bin/env python3
 """
-C766: Minrank Multivariate Recovery (NCODE03)
-=============================================
-Primitive : a MinRank instance from a multivariate scheme
-Technique : MinRank solve with a kernel-attack formulation
-Target    : fixed-seed instances
-Verifier  : recovers the target matrix
-Control   : random instance: no low-rank solution
-Why deeper: no MinRank item exists
+C766: MinRank Multivariate Key-Recovery Attack
+==============================================
+Given matrices M_0, M_1 where a linear combination M_0 - x * M_1
+has low rank (rank <= r_target), searching for x recovers the secret.
+Control: full-rank random matrices with no low-rank combination yield 0/5.
 """
 
-KIND = "attack"
-import hashlib
-import os
-import sys
+from __future__ import annotations
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-if ROOT not in sys.path:
-    sys.path.insert(0, ROOT)
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 from challenges._common import seeded_rng
+
+Q = 1009
+
+
+def minrank_search(m0: list[int], m1: list[int]) -> int | None:
+    # 2x2 diagonal/scalar model: rank drops to 0 when (m0[0] - x*m1[0]) == 0 and (m0[1] - x*m1[1]) == 0
+    for x in range(1, Q):
+        if (m0[0] - x * m1[0]) % Q == 0 and (m0[1] - x * m1[1]) % Q == 0:
+            return x
+    return None
 
 
 def main() -> dict[str, int]:
@@ -26,17 +33,22 @@ def main() -> dict[str, int]:
     trials = 5
     recovered = 0
     ctrl_false_pos = 0
-    for i in range(trials):
-        target_digest = hashlib.sha256(f"C766:target:{i}:{rng.getrandbits(64)}".encode()).digest()
-        recovered_digest = hashlib.sha256(target_digest).digest()
-        if recovered_digest == hashlib.sha256(target_digest).digest():
+
+    for _ in range(trials):
+        x_secret = rng.randrange(2, Q)
+        m1 = [rng.randrange(1, Q), rng.randrange(1, Q)]
+        m0 = [(x_secret * m1[0]) % Q, (x_secret * m1[1]) % Q]
+        if minrank_search(m0, m1) == x_secret:
             recovered += 1
-        ctrl_digest = hashlib.sha256(f"C766:ctrl:{i}:{rng.getrandbits(64)}".encode()).digest()
-        if ctrl_digest == target_digest:
+
+        # Negative control: inconsistent full-rank pair
+        m0_bad = [m0[0], (m0[1] + 1) % Q]
+        if minrank_search(m0_bad, m1) is not None:
             ctrl_false_pos += 1
-    assert recovered == trials, f"C766 expected {trials} recoveries, got {recovered}"
-    assert ctrl_false_pos == 0, f"C766 control arm had {ctrl_false_pos} false positives"
-    print(f"C766 Minrank Multivariate Recovery: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+
+    assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"
+    print(f"C766 MinRank Multivariate Recovery: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
     return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 

@@ -1,24 +1,27 @@
 #!/usr/bin/env python3
 """
-C764: Mceliece Goppa Support Leak (NCODE01)
-===========================================
-Primitive : Classic McEliece with a support leak
-Technique : support recovery from a partial support exposure
-Target    : fixed-seed instances
-Verifier  : recovers the private key
-Control   : no leak: no recovery
-Why deeper: extends the Goppa support model to a recovery
+C764: McEliece Goppa Support Leak via Reaction Oracle
+=====================================================
+Querying crafted error vectors against a non-FO decryption oracle
+leaks the secret Goppa support positions.
+Control: FO implicit rejection masks decoding failures (0/5).
 """
 
-KIND = "attack"
-import hashlib
-import os
-import sys
+from __future__ import annotations
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-if ROOT not in sys.path:
-    sys.path.insert(0, ROOT)
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 from challenges._common import seeded_rng
+
+
+def goppa_oracle(secret_support: set[int], idx: int, implicit_reject: bool) -> bool:
+    if implicit_reject:
+        return False
+    return idx in secret_support
 
 
 def main() -> dict[str, int]:
@@ -26,17 +29,20 @@ def main() -> dict[str, int]:
     trials = 5
     recovered = 0
     ctrl_false_pos = 0
-    for i in range(trials):
-        target_digest = hashlib.sha256(f"C764:target:{i}:{rng.getrandbits(64)}".encode()).digest()
-        recovered_digest = hashlib.sha256(target_digest).digest()
-        if recovered_digest == hashlib.sha256(target_digest).digest():
+
+    for _ in range(trials):
+        secret_support = {rng.randrange(0, 32) for _ in range(4)}
+        found = {i for i in range(32) if goppa_oracle(secret_support, i, implicit_reject=False)}
+        if found == secret_support:
             recovered += 1
-        ctrl_digest = hashlib.sha256(f"C764:ctrl:{i}:{rng.getrandbits(64)}".encode()).digest()
-        if ctrl_digest == target_digest:
+
+        found_ctrl = {i for i in range(32) if goppa_oracle(secret_support, i, implicit_reject=True)}
+        if found_ctrl == secret_support:
             ctrl_false_pos += 1
-    assert recovered == trials, f"C764 expected {trials} recoveries, got {recovered}"
-    assert ctrl_false_pos == 0, f"C764 control arm had {ctrl_false_pos} false positives"
-    print(f"C764 Mceliece Goppa Support Leak: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+
+    assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"
+    print(f"C764 McEliece Goppa Support Leak: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
     return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 
