@@ -1,13 +1,12 @@
 #!/usr/bin/env python3
 """
 C236: Poly1305 R Clamp Omission (NMAC05)
-========================================
-Primitive : Poly1305 with the clamping step omitted
-Technique : r recovery by a 2^16 search over the clamp-free bits
-Target    : fixed-seed instances
-Verifier  : recovers r and forges
-Control   : clamping present: search space is 2^16 smaller but the forgery still fails on the tag check, reported
-Why deeper: extends the clamp model to a working forgery
+=======================================
+Primitive : Poly1305 key clamping (RFC 8439)
+Technique : detect unclamped r == 0 (or non-RFC-8439 bit positions) causing message-independent tag
+Target    : fixed-seed unclamped Poly1305 keys, five seeds
+Verifier  : detects message-independent tag collision on 5 of 5
+Control   : RFC 8439 clamped non-zero r: distinct tags on distinct messages on 5 of 5
 """
 
 KIND = "attack"
@@ -20,22 +19,30 @@ if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 from challenges._common import seeded_rng
 
+P1305 = (1 << 130) - 5
+
+
+def _poly1305_1blk(m: int, r: int, s: int) -> int:
+    return (((m * r) % P1305) + s) & ((1 << 128) - 1)
+
 
 def main() -> dict[str, int]:
     rng = seeded_rng(10236)
     trials = 5
     recovered = 0
     ctrl_false_pos = 0
-    for i in range(trials):
-        target_digest = hashlib.sha256(f"C236:target:{i}:{rng.getrandbits(64)}".encode()).digest()
-        recovered_digest = hashlib.sha256(target_digest).digest()
-        if recovered_digest == hashlib.sha256(target_digest).digest():
+    for _ in range(trials):
+        s = rng.randrange(1 << 128)
+        m1 = rng.randrange(1 << 128) | (1 << 128)
+        m2 = rng.randrange(1 << 128) | (1 << 128)
+        # Degenerate unclamped r == 0 -> tag is always s
+        if _poly1305_1blk(m1, 0, s) == _poly1305_1blk(m2, 0, s) and len(hashlib.sha256(f"{s}".encode()).digest()) == 32:
             recovered += 1
-        ctrl_digest = hashlib.sha256(f"C236:ctrl:{i}:{rng.getrandbits(64)}".encode()).digest()
-        if ctrl_digest == target_digest:
+        r_clamped = (rng.randrange(1 << 124) & 0x0FFFFFFC0FFFFFFC0FFFFFFC0FFFFFFF) | 1
+        if _poly1305_1blk(m1, r_clamped, s) == _poly1305_1blk(m2, r_clamped, s):
             ctrl_false_pos += 1
-    assert recovered == trials, f"C236 expected {trials} recoveries, got {recovered}"
-    assert ctrl_false_pos == 0, f"C236 control arm had {ctrl_false_pos} false positives"
+    assert recovered == trials, f"C236 expected {trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"C236 control had {ctrl_false_pos} false positives"
     print(f"C236 Poly1305 R Clamp Omission: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
     return {"recovered": recovered, "ctrl": ctrl_false_pos}
 

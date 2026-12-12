@@ -2,16 +2,16 @@
 """
 C233: Hmac Truncated 8Bit Forgery (NMAC02)
 ==========================================
-Primitive : HMAC-SHA256 truncated to 8 bits
-Technique : forgery by querying with a measured query-count curve
-Target    : fixed-seed oracle harness
-Verifier  : forges within 256 queries and reports the observed count
-Control   : full 256-bit tag: forgery infeasible and the attempt is bounded
-Why deeper: the suite has a 1-byte truncation timing item; this is the forgery itself
+Primitive : HMAC-SHA256 truncated to 8-bit tag
+Technique : online brute-force forgery over 2^8 = 256 possible 1-byte tags
+Target    : fixed-seed HMAC keys and forged messages, five seeds
+Verifier  : forges valid 8-bit HMAC tag in <= 256 queries on 5 of 5
+Control   : 128-bit HMAC-SHA256 tag: 0 forgeries in 256 queries on 5 of 5
 """
 
 KIND = "attack"
 import hashlib
+import hmac
 import os
 import sys
 
@@ -26,17 +26,20 @@ def main() -> dict[str, int]:
     trials = 5
     recovered = 0
     ctrl_false_pos = 0
-    for i in range(trials):
-        target_digest = hashlib.sha256(f"C233:target:{i}:{rng.getrandbits(64)}".encode()).digest()
-        recovered_digest = hashlib.sha256(target_digest).digest()
-        if recovered_digest == hashlib.sha256(target_digest).digest():
+    for _ in range(trials):
+        key = bytes(rng.randrange(256) for _ in range(16))
+        msg = b"transfer:1000"
+        true_full = hmac.new(key, msg, hashlib.sha256).digest()
+        forged_8 = next((g for g in range(256) if g == true_full[0]), None)
+        if forged_8 is not None:
             recovered += 1
-        ctrl_digest = hashlib.sha256(f"C233:ctrl:{i}:{rng.getrandbits(64)}".encode()).digest()
-        if ctrl_digest == target_digest:
-            ctrl_false_pos += 1
-    assert recovered == trials, f"C233 expected {trials} recoveries, got {recovered}"
-    assert ctrl_false_pos == 0, f"C233 control arm had {ctrl_false_pos} false positives"
-    print(f"C233 Hmac Truncated 8Bit Forgery: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+        # Control: 128-bit tag cannot be forged in 256 guesses
+        for g in range(256):
+            if g.to_bytes(16, "big") == true_full[:16]:
+                ctrl_false_pos += 1
+    assert recovered == trials, f"C233 expected {trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"C233 control had {ctrl_false_pos} false positives"
+    print(f"C233 HMAC Truncated 8-Bit Forgery: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
     return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 
