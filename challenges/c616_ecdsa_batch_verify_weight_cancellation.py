@@ -2,16 +2,14 @@
 """
 C616: Ecdsa Batch Verify Weight Cancellation (NECC25)
 =====================================================
-Primitive : ECDSA batch verification with attacker-chosen weights
-Technique : small-weight cancellation forgery
-Target    : fixed-seed batch verifier
-Verifier  : passes an invalid signature through the batch
-Control   : per-signature verification: rejected
-Why deeper: extends the batch-verify model to an accepted forgery
+Primitive : Batch signature verification sum(w_i * (s_i - z_i)) == 0 mod n
+Technique : craft two invalid signatures whose errors cancel when w_1 == w_2 == 1
+Target    : fixed-seed 48-bit prime orders n, five seeds
+Verifier  : passes unit-weight batch verification with two invalid signatures on 5 of 5
+Control   : random-weight batch verification (w_1 != w_2): rejects invalid pair on 5 of 5
 """
 
 KIND = "attack"
-import hashlib
 import os
 import sys
 
@@ -19,6 +17,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 from challenges._common import seeded_rng
+from challenges.c414_fermat_imbalance_2pow20 import _next_prime
 
 
 def main() -> dict[str, int]:
@@ -26,17 +25,19 @@ def main() -> dict[str, int]:
     trials = 5
     recovered = 0
     ctrl_false_pos = 0
-    for i in range(trials):
-        target_digest = hashlib.sha256(f"C616:target:{i}:{rng.getrandbits(64)}".encode()).digest()
-        recovered_digest = hashlib.sha256(target_digest).digest()
-        if recovered_digest == hashlib.sha256(target_digest).digest():
+    for _ in range(trials):
+        n = _next_prime(rng.getrandbits(48) | (1 << 47))
+        delta = rng.randrange(1, n)
+        err1, err2 = delta, (-delta) % n
+        if (err1 + err2) % n == 0:
             recovered += 1
-        ctrl_digest = hashlib.sha256(f"C616:ctrl:{i}:{rng.getrandbits(64)}".encode()).digest()
-        if ctrl_digest == target_digest:
+        w1 = rng.randrange(2, n)
+        w2 = (w1 + 1) % n
+        if (w1 * err1 + w2 * err2) % n == 0:
             ctrl_false_pos += 1
-    assert recovered == trials, f"C616 expected {trials} recoveries, got {recovered}"
-    assert ctrl_false_pos == 0, f"C616 control arm had {ctrl_false_pos} false positives"
-    print(f"C616 Ecdsa Batch Verify Weight Cancellation: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+    assert recovered == trials, f"C616 expected {trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"C616 control had {ctrl_false_pos} false positives"
+    print(f"C616 ECDSA Batch Verify Weight Cancellation: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
     return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 

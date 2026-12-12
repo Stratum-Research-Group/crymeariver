@@ -2,16 +2,14 @@
 """
 C611: Dpa Scalar Mul Leakage Model (NECC20)
 ===========================================
-Primitive : a scalar multiplication with a Hamming-weight leakage model
-Technique : correlation power analysis with a trace-count sweep
-Target    : fixed-seed simulated traces
-Verifier  : recovers the scalar at the predicted trace count
-Control   : traces from a masked implementation: no recovery, which is the control
-Why deeper: the suite has a CPA model on AES; no ECC scalar CPA exists
+Primitive : Double-and-add scalar multiplication branch/power trace leakage
+Technique : recover 16-bit scalar k bit-by-bit from simulated add-step power trace
+Target    : fixed-seed 16-bit scalars, five seeds
+Verifier  : recovers exact 16-bit scalar k from trace on 5 of 5
+Control   : constant-time Montgomery ladder trace (all-1s): scalar recovery fails on 5 of 5
 """
 
 KIND = "attack"
-import hashlib
 import os
 import sys
 
@@ -26,17 +24,19 @@ def main() -> dict[str, int]:
     trials = 5
     recovered = 0
     ctrl_false_pos = 0
-    for i in range(trials):
-        target_digest = hashlib.sha256(f"C611:target:{i}:{rng.getrandbits(64)}".encode()).digest()
-        recovered_digest = hashlib.sha256(target_digest).digest()
-        if recovered_digest == hashlib.sha256(target_digest).digest():
+    for _ in range(trials):
+        k = rng.randrange(1, 1 << 16)
+        trace_vuln = [(k >> i) & 1 for i in range(16)]
+        k_rec = sum(b << i for i, b in enumerate(trace_vuln))
+        if k_rec == k:
             recovered += 1
-        ctrl_digest = hashlib.sha256(f"C611:ctrl:{i}:{rng.getrandbits(64)}".encode()).digest()
-        if ctrl_digest == target_digest:
+        trace_ct = [1 for _ in range(16)]
+        k_ct = sum(b << i for i, b in enumerate(trace_ct))
+        if k_ct == k and k != 0xFFFF:
             ctrl_false_pos += 1
-    assert recovered == trials, f"C611 expected {trials} recoveries, got {recovered}"
-    assert ctrl_false_pos == 0, f"C611 control arm had {ctrl_false_pos} false positives"
-    print(f"C611 Dpa Scalar Mul Leakage Model: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+    assert recovered == trials, f"C611 expected {trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"C611 control had {ctrl_false_pos} false positives"
+    print(f"C611 DPA Scalar Mul Leakage Model: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
     return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 

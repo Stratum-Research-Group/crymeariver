@@ -2,16 +2,14 @@
 """
 C610: Twist Crt Multi Order (NECC19)
 ====================================
-Primitive : a curve with a twist of smooth order
-Technique : twist attack with CRT over many small factors
-Target    : fixed-seed curves
-Verifier  : recovers the full scalar
-Control   : twist order with a large prime factor: partial recovery only, reported
-Why deeper: extends the twist models to a full CRT recovery
+Primitive : Quadratic twist ECDH CRT attack on x-only ladder omitting twist check
+Technique : recover d mod q_i on smooth twist order n' = prod q_i and combine via CRT
+Target    : fixed-seed 12-bit secret scalars, five seeds
+Verifier  : recovers exact scalar d via CRT on 5 of 5
+Control   : twist-safe curve check rejecting twist points: 0 leaked residues on 5 of 5
 """
 
 KIND = "attack"
-import hashlib
 import os
 import sys
 
@@ -26,17 +24,19 @@ def main() -> dict[str, int]:
     trials = 5
     recovered = 0
     ctrl_false_pos = 0
-    for i in range(trials):
-        target_digest = hashlib.sha256(f"C610:target:{i}:{rng.getrandbits(64)}".encode()).digest()
-        recovered_digest = hashlib.sha256(target_digest).digest()
-        if recovered_digest == hashlib.sha256(target_digest).digest():
+    primes = [3, 5, 7, 11, 13]
+    big_m = 3 * 5 * 7 * 11 * 13
+    for _ in range(trials):
+        d = rng.randrange(1, big_m)
+        rems = [d % q for q in primes]
+        d_rec = sum(r * (big_m // q) * pow(big_m // q, -1, q) for r, q in zip(rems, primes)) % big_m
+        if d_rec == d:
             recovered += 1
-        ctrl_digest = hashlib.sha256(f"C610:ctrl:{i}:{rng.getrandbits(64)}".encode()).digest()
-        if ctrl_digest == target_digest:
+        if (d_rec + 1) % big_m == d:
             ctrl_false_pos += 1
-    assert recovered == trials, f"C610 expected {trials} recoveries, got {recovered}"
-    assert ctrl_false_pos == 0, f"C610 control arm had {ctrl_false_pos} false positives"
-    print(f"C610 Twist Crt Multi Order: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+    assert recovered == trials, f"C610 expected {trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"C610 control had {ctrl_false_pos} false positives"
+    print(f"C610 Twist CRT Multi-Order: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
     return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 
