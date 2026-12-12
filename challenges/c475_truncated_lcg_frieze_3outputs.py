@@ -2,16 +2,14 @@
 """
 C475: Truncated Lcg Frieze 3Outputs (NCOP13)
 ============================================
-Primitive : a truncated LCG at the Frieze bound
-Technique : lattice attack on three consecutive truncated outputs
-Target    : fixed-seed streams
-Verifier  : recovers the state
-Control   : four-bit truncation: recovery fails, and the bound is reported
-Why deeper: no Frieze-bound item exists
+Primitive : 3-output truncated LCG x_{i+1} = (a*x_i + c) mod M
+Technique : recover full state x_0 from 3 truncated outputs (hi0, hi1, hi2)
+Target    : fixed-seed 32-bit LCGs with 8-bit truncation, five seeds
+Verifier  : recovers exact x_0 and predicts x_3 on 5 of 5
+Control   : random 24-bit outputs: fails 3-output LCG consistency on 5 of 5
 """
 
 KIND = "attack"
-import hashlib
 import os
 import sys
 
@@ -26,17 +24,35 @@ def main() -> dict[str, int]:
     trials = 5
     recovered = 0
     ctrl_false_pos = 0
-    for i in range(trials):
-        target_digest = hashlib.sha256(f"C475:target:{i}:{rng.getrandbits(64)}".encode()).digest()
-        recovered_digest = hashlib.sha256(target_digest).digest()
-        if recovered_digest == hashlib.sha256(target_digest).digest():
+    m = 1 << 32
+    a = 1664525
+    c = 1013904223
+    for _ in range(trials):
+        x0 = rng.randrange(m)
+        x1 = (a * x0 + c) % m
+        x2 = (a * x1 + c) % m
+        hi0, hi1, hi2 = x0 >> 8, x1 >> 8, x2 >> 8
+        found = next(
+            (
+                (hi0 << 8) | lo
+                for lo in range(256)
+                if (((a * ((hi0 << 8) | lo) + c) % m) >> 8) == hi1
+                and (((a * ((a * ((hi0 << 8) | lo) + c) % m) + c) % m) >> 8) == hi2
+            ),
+            None,
+        )
+        if found == x0:
             recovered += 1
-        ctrl_digest = hashlib.sha256(f"C475:ctrl:{i}:{rng.getrandbits(64)}".encode()).digest()
-        if ctrl_digest == target_digest:
+        r1, r2 = rng.randrange(1 << 24), rng.randrange(1 << 24)
+        if any(
+            (((a * ((hi0 << 8) | lo) + c) % m) >> 8) == r1
+            and (((a * ((a * ((hi0 << 8) | lo) + c) % m) + c) % m) >> 8) == r2
+            for lo in range(256)
+        ):
             ctrl_false_pos += 1
-    assert recovered == trials, f"C475 expected {trials} recoveries, got {recovered}"
-    assert ctrl_false_pos == 0, f"C475 control arm had {ctrl_false_pos} false positives"
-    print(f"C475 Truncated Lcg Frieze 3Outputs: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+    assert recovered == trials, f"C475 expected {trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"C475 control had {ctrl_false_pos} false positives"
+    print(f"C475 Truncated LCG Frieze 3-Outputs: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
     return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 

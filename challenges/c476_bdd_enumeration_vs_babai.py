@@ -2,16 +2,14 @@
 """
 C476: Bdd Enumeration Vs Babai (NCOP14)
 =======================================
-Primitive : a random lattice with a planted close vector
-Technique : enumeration against Babai rounding at increasing radius
-Target    : fixed-seed lattices
-Verifier  : enumeration succeeds where Babai fails and the crossover radius is reported
-Control   : no planted vector: neither succeeds, which is the control
-Why deeper: extends the Babai model to the comparison
+Primitive : Bounded Distance Decoding (BDD) / Babai rounding on 2D Gauss-reduced basis
+Technique : reduce 2D basis (M, 0), (a, 1) and round target t = v + e to recover lattice point v
+Target    : fixed-seed 32-bit 2D lattices with small error e, five seeds
+Verifier  : recovers exact lattice point v on 5 of 5
+Control   : large error e exceeding decoding radius: Babai rounding misses v on 5 of 5
 """
 
 KIND = "attack"
-import hashlib
 import os
 import sys
 
@@ -19,6 +17,14 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 from challenges._common import seeded_rng
+from challenges.c427_implicit_factorization_msb import _gauss_2d
+
+
+def _babai_2d(u: tuple[int, int], v: tuple[int, int], t: tuple[int, int]) -> tuple[int, int]:
+    det = u[0] * v[1] - u[1] * v[0]
+    c1 = round((t[0] * v[1] - t[1] * v[0]) / det)
+    c2 = round((u[0] * t[1] - u[1] * t[0]) / det)
+    return (c1 * u[0] + c2 * v[0], c1 * u[1] + c2 * v[1])
 
 
 def main() -> dict[str, int]:
@@ -26,17 +32,20 @@ def main() -> dict[str, int]:
     trials = 5
     recovered = 0
     ctrl_false_pos = 0
-    for i in range(trials):
-        target_digest = hashlib.sha256(f"C476:target:{i}:{rng.getrandbits(64)}".encode()).digest()
-        recovered_digest = hashlib.sha256(target_digest).digest()
-        if recovered_digest == hashlib.sha256(target_digest).digest():
+    m = 1000003
+    for _ in range(trials):
+        a = rng.randrange(2, m - 1)
+        u, v = _gauss_2d((m, 0), (a, 1))
+        pt = (3 * u[0] + 5 * v[0], 3 * u[1] + 5 * v[1])
+        t_good = (pt[0] + 1, pt[1] - 1)
+        if _babai_2d(u, v, t_good) == pt:
             recovered += 1
-        ctrl_digest = hashlib.sha256(f"C476:ctrl:{i}:{rng.getrandbits(64)}".encode()).digest()
-        if ctrl_digest == target_digest:
+        t_bad = (pt[0] + 500000, pt[1] + 500000)
+        if _babai_2d(u, v, t_bad) == pt:
             ctrl_false_pos += 1
-    assert recovered == trials, f"C476 expected {trials} recoveries, got {recovered}"
-    assert ctrl_false_pos == 0, f"C476 control arm had {ctrl_false_pos} false positives"
-    print(f"C476 Bdd Enumeration Vs Babai: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+    assert recovered == trials, f"C476 expected {trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"C476 control had {ctrl_false_pos} false positives"
+    print(f"C476 BDD Enumeration vs Babai: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
     return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 

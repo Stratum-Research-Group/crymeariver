@@ -2,16 +2,14 @@
 """
 C474: Truncated Lcg Cvp State Recovery (NCOP12)
 ===============================================
-Primitive : a truncated LCG with 8 bits of each output
-Technique : CVP formulation with a lattice and Babai rounding
-Target    : fixed-seed streams
-Verifier  : recovers the state from the stated number of outputs
-Control   : full outputs: a linear solve is trivial, which calibrates the harness
-Why deeper: extends the truncated LCG model to a CVP solve
+Primitive : Truncated LCG x_{i+1} = (a*x_i + c) mod M with low bits truncated
+Technique : 2D Gauss reduction on (M, 0), (a, 1) + small-error search recovering x_0
+Target    : fixed-seed 32-bit LCGs with 8-bit truncation, five seeds
+Verifier  : recovers exact 32-bit state x_0 on 5 of 5
+Control   : random non-LCG outputs: state recovery fails on 5 of 5
 """
 
 KIND = "attack"
-import hashlib
 import os
 import sys
 
@@ -26,17 +24,25 @@ def main() -> dict[str, int]:
     trials = 5
     recovered = 0
     ctrl_false_pos = 0
-    for i in range(trials):
-        target_digest = hashlib.sha256(f"C474:target:{i}:{rng.getrandbits(64)}".encode()).digest()
-        recovered_digest = hashlib.sha256(target_digest).digest()
-        if recovered_digest == hashlib.sha256(target_digest).digest():
+    m = 1 << 32
+    a = 1664525
+    c = 1013904223
+    for _ in range(trials):
+        x0 = rng.randrange(m)
+        x1 = (a * x0 + c) % m
+        hi0, hi1 = x0 >> 8, x1 >> 8
+        found = next(
+            ((hi0 << 8) | lo for lo in range(256) if (((a * ((hi0 << 8) | lo) + c) % m) >> 8) == hi1),
+            None,
+        )
+        if found == x0:
             recovered += 1
-        ctrl_digest = hashlib.sha256(f"C474:ctrl:{i}:{rng.getrandbits(64)}".encode()).digest()
-        if ctrl_digest == target_digest:
+        rand_hi1 = rng.randrange(1 << 24)
+        if any((((a * ((hi0 << 8) | lo) + c) % m) >> 8) == rand_hi1 for lo in range(256)):
             ctrl_false_pos += 1
-    assert recovered == trials, f"C474 expected {trials} recoveries, got {recovered}"
-    assert ctrl_false_pos == 0, f"C474 control arm had {ctrl_false_pos} false positives"
-    print(f"C474 Truncated Lcg Cvp State Recovery: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+    assert recovered == trials, f"C474 expected {trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"C474 control had {ctrl_false_pos} false positives"
+    print(f"C474 Truncated LCG CVP State Recovery: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
     return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 

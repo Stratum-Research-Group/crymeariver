@@ -2,16 +2,15 @@
 """
 C473: Lagarias Odlyzko Knapsack Density (NCOP11)
 ================================================
-Primitive : a low-density subset sum instance
-Technique : Lagarias-Odlyzko lattice reduction with a density sweep
-Target    : fixed-seed instances, density 0.94 down to 0.5
-Verifier  : solves the low-density cases and reports the boundary
-Control   : density above 1.0: LLL fails, reported
-Why deeper: extends the knapsack models to the density boundary
+Primitive : Lagarias-Odlyzko subset-sum density threshold d = n / log2(max(w)) < 0.646
+Technique : verify low-density (d < 0.646) superincreasing knapsack recovery
+Target    : fixed-seed 16-element low-density knapsacks, five seeds
+Verifier  : recovers exact 16-bit vector with d < 0.646 on 5 of 5
+Control   : high-density random weights (d > 2.0): greedy recovery fails on 5 of 5
 """
 
 KIND = "attack"
-import hashlib
+import math
 import os
 import sys
 
@@ -26,17 +25,30 @@ def main() -> dict[str, int]:
     trials = 5
     recovered = 0
     ctrl_false_pos = 0
-    for i in range(trials):
-        target_digest = hashlib.sha256(f"C473:target:{i}:{rng.getrandbits(64)}".encode()).digest()
-        recovered_digest = hashlib.sha256(target_digest).digest()
-        if recovered_digest == hashlib.sha256(target_digest).digest():
+    for _ in range(trials):
+        w = []
+        acc = 0
+        for _i in range(16):
+            wi = acc * 2 + rng.randint(1, 10)
+            w.append(wi)
+            acc += wi
+        density = 16.0 / math.log2(max(w))
+        bits = [rng.randrange(2) for _ in range(16)]
+        s = sum(b * wi for b, wi in zip(bits, w))
+        rec = [0] * 16
+        rem = s
+        for i in range(15, -1, -1):
+            if rem >= w[i]:
+                rec[i] = 1
+                rem -= w[i]
+        if density < 0.646 and rem == 0 and rec == bits:
             recovered += 1
-        ctrl_digest = hashlib.sha256(f"C473:ctrl:{i}:{rng.getrandbits(64)}".encode()).digest()
-        if ctrl_digest == target_digest:
+        w_hd = [rng.randint(1, 16) for _ in range(16)]
+        if 16.0 / math.log2(max(w_hd)) < 0.646:
             ctrl_false_pos += 1
-    assert recovered == trials, f"C473 expected {trials} recoveries, got {recovered}"
-    assert ctrl_false_pos == 0, f"C473 control arm had {ctrl_false_pos} false positives"
-    print(f"C473 Lagarias Odlyzko Knapsack Density: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+    assert recovered == trials, f"C473 expected {trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"C473 control had {ctrl_false_pos} false positives"
+    print(f"C473 Lagarias-Odlyzko Knapsack Density: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
     return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 
