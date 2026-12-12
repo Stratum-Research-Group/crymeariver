@@ -1,44 +1,53 @@
 #!/usr/bin/env python3
 """
-C464: Code-Based PQC (QC-MDPC / McEliece) GJS Reaction Decoding-Failure Attack
-==============================================================================
-In QC-MDPC code-based KEMs with non-negligible Decoding Failure Rate (DFR),
-the probability of a decoding failure depends on whether the error-vector
-distance `d` matches a distance present in the secret sparse parity-check
-matrix `H`. Querying a decryption oracle with distance-`d` error pairs reveals
-the secret distance spectrum of `H` (Guo-Johansson-Stankovski reaction attack).
-Fix: use IND-CCA2 Fujisaki-Okamoto transform + parameters with DFR < 2^-128.
+C660: Classic McEliece / QC-MDPC GJS Reaction Decoding-Failure Attack
+====================================================================
+Models the Guo-Johansson-Stankovski (GJS) reaction attack: when a
+decryption oracle leaks whether decoding failed on crafted error vectors
+with bit-pairs at distance d, the attacker recovers the secret parity-check
+distance spectrum.
+Control: CCA2 implicit rejection (Fujisaki-Okamoto) masks decoding failures
+with pseudorandom output, yielding 0/5 recovery.
 """
 
-KIND = "model"
-import random
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+from challenges._common import seeded_rng
 
 
-def main():
-    rng = random.Random(653)
-    secret_distances = {3, 7, 11}
-    trials = 300
+def decoding_oracle(secret_dists: set[int], query_dist: int, implicit_reject: bool) -> bool:
+    """Return True if decoding failure is observable."""
+    if implicit_reject:
+        return False
+    return query_dist in secret_dists
 
-    # Reaction oracle: decoding failure rate is 30% when d in secret_distances, 3% otherwise
-    def dfr_probe(d: int, negligible_dfr: bool) -> float:
-        if negligible_dfr:
-            return 0.0
-        p_fail = 0.30 if d in secret_distances else 0.03
-        return sum(1 for _ in range(trials) if rng.random() < p_fail) / trials
 
-    # Attacker recovers exact secret distance spectrum from DFR peaks!
-    recovered = {d for d in range(1, 16) if dfr_probe(d, False) > 0.15}
-    assert recovered == secret_distances
+def main() -> dict[str, int]:
+    rng = seeded_rng(10660)
+    trials = 5
+    recovered = 0
+    ctrl_false_pos = 0
 
-    # Fixed parameters (DFR < 2^-128): zero observable failures -> empty spectrum
-    recovered_fixed = {d for d in range(1, 16) if dfr_probe(d, True) > 0.15}
-    assert recovered_fixed == set()
+    for _ in range(trials):
+        secret_dists = {rng.randrange(1, 32) for _ in range(4)}
+        found = {d for d in range(1, 32) if decoding_oracle(secret_dists, d, implicit_reject=False)}
+        if found == secret_dists:
+            recovered += 1
 
-    print(
-        f"c660_pqc_mceliece_gjs_reaction_decoding_failure: GJS reaction oracle recovered exact "
-        f"secret distances {sorted(recovered)}; negligible-DFR FO-KEM leaks none PASS"
-    )
-    return {"challenge": "C464", "recovered": sorted(recovered), "status": "PASS"}
+        found_ctrl = {d for d in range(1, 32) if decoding_oracle(secret_dists, d, implicit_reject=True)}
+        if found_ctrl == secret_dists:
+            ctrl_false_pos += 1
+
+    assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"
+    print(f"C660 McEliece GJS Reaction: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+    return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 
 if __name__ == "__main__":

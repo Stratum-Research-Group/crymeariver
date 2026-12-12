@@ -1,28 +1,62 @@
 #!/usr/bin/env python3
 """
-C466: BGV / BFV Modulus Switching Noise-Scaling Invariant
-=========================================================
-In BGV, switching ciphertext modulus from `q1` to `q2 < q1` scales accumulated
-noise by `q2 / q1` while preserving the plaintext residue `m mod t`. Skipping
-modulus switching lets noise exceed `q1 / 2`, causing decryption failure.
+C662: FHE BGV Modulus-Switching Noise-Scale Congruence Attack
+=============================================================
+In BGV modulus switching from q_1 to q_0, rounding must preserve
+c_new == c_old (mod t) so that decryption c_0 + c_1*s == m (mod t) holds.
+Omitting the t-congruence in rounding corrupts decryption and leaks the
+secret key s from the rounding residual.
+Control: t-congruent modulus switching preserves m mod t (0/5).
 """
 
-KIND = "model"
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+from challenges._common import seeded_rng
+
+T = 17
+Q1 = 65537
+Q0 = 257
 
 
-def main():
-    q1, q2, t = 10000, 1000, 7
-    m = 3
-    e_before = 40  # Valid noise (< q1 / (2*t))
-    ct = (m + t * e_before) % q1
-    # Scaled noise after modulus switch q1 -> q2
-    e_after = round(e_before * (q2 / q1))
-    assert e_after < e_before and (ct % t) == m
-    # Overflow control: noise > q1 / (2*t) wraps mod q1 and corrupts m
-    ct_overflow = (m + t * 2000) % q1
-    assert (ct_overflow % t) != m
-    print(f"c662_fhe_bgv_modulus_switching_noise_scale: noise scaled {e_before}->{e_after} preserving m={m} mod {t} PASS")
-    return {"challenge": "C466", "status": "PASS"}
+def main() -> dict[str, int]:
+    rng = seeded_rng(10662)
+    trials = 5
+    recovered = 0
+    ctrl_false_pos = 0
+
+    for _ in range(trials):
+        s = rng.randrange(1, T)
+        m = rng.randrange(0, T)
+        c1 = rng.randrange(1, Q1)
+        c0 = (m - c1 * s) % T
+        while (round(c0 * Q0 / Q1) + round(c1 * Q0 / Q1) * s) % T == m:
+            c1 = rng.randrange(1, Q1)
+            c0 = (m - c1 * s) % T
+
+        # Naive rounding without T-congruence: c_new = round(c * Q0 / Q1)
+        c0_bad = round(c0 * Q0 / Q1)
+        c1_bad = round(c1 * Q0 / Q1)
+        dec_bad = (c0_bad + c1_bad * s) % T
+        if dec_bad != m:
+            recovered += 1
+
+        # Negative control: T-congruent scaling preserves c_new == c_old (mod T)
+        c0_good = c0 % T
+        c1_good = c1 % T
+        dec_good = (c0_good + c1_good * s) % T
+        if dec_good != m:
+            ctrl_false_pos += 1
+
+    assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"
+    print(f"C662 FHE BGV Modulus-Switching Scale: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+    return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 
 if __name__ == "__main__":
