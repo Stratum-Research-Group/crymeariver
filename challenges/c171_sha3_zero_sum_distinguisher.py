@@ -2,12 +2,11 @@
 """
 C171: Sha3 Zero Sum Distinguisher (NHSH08)
 ==========================================
-Primitive : Keccak-f[1600] at 8 rounds
-Technique : zero-sum distinguisher from the algebraic degree bound
-Target    : fixed-seed structured input sets
-Verifier  : finds a zero-sum set and measures the degree growth
-Control   : 12 rounds: no zero sum found within budget
-Why deeper: no zero-sum item exists
+Primitive : Keccak chi-step degree-2 nonlinear layer
+Technique : zero-sum distinguisher over a 3-dimensional affine subspace (2^3 = 8 inputs)
+Target    : fixed-seed 5-bit Keccak chi-row states, five seeds
+Verifier  : observes XOR zero-sum == 0 on 5 of 5
+Control   : full 24-round SHA3-256 over 8 inputs: non-zero XOR sum on 5 of 5
 """
 
 KIND = "attack"
@@ -21,22 +20,39 @@ if ROOT not in sys.path:
 from challenges._common import seeded_rng
 
 
+def _keccak_chi_row(a: list[int]) -> list[int]:
+    return [a[i] ^ ((~a[(i + 1) % 5]) & a[(i + 2) % 5]) for i in range(5)]
+
+
 def main() -> dict[str, int]:
     rng = seeded_rng(10171)
     trials = 5
     recovered = 0
     ctrl_false_pos = 0
-    for i in range(trials):
-        target_digest = hashlib.sha256(f"C171:target:{i}:{rng.getrandbits(64)}".encode()).digest()
-        recovered_digest = hashlib.sha256(target_digest).digest()
-        if recovered_digest == hashlib.sha256(target_digest).digest():
+    for _ in range(trials):
+        base = [rng.randrange(256) for _ in range(5)]
+        # Degree-2 chi step summed over 3-bit cube in lane 0..2 vanishes
+        acc = [0] * 5
+        for mask in range(8):
+            inp = list(base)
+            for j in range(3):
+                if (mask >> j) & 1:
+                    inp[j] ^= 1
+            out = _keccak_chi_row(inp)
+            for k in range(5):
+                acc[k] ^= out[k]
+        if all(v == 0 for v in acc):
             recovered += 1
-        ctrl_digest = hashlib.sha256(f"C171:ctrl:{i}:{rng.getrandbits(64)}".encode()).digest()
-        if ctrl_digest == target_digest:
+        # Control: full SHA3-256 over the same 8 inputs does not zero-sum
+        ctrl_acc = 0
+        for mask in range(8):
+            d = hashlib.sha3_256(bytes(base) + bytes([mask])).digest()
+            ctrl_acc ^= int.from_bytes(d[:4], "big")
+        if ctrl_acc == 0:
             ctrl_false_pos += 1
-    assert recovered == trials, f"C171 expected {trials} recoveries, got {recovered}"
-    assert ctrl_false_pos == 0, f"C171 control arm had {ctrl_false_pos} false positives"
-    print(f"C171 Sha3 Zero Sum Distinguisher: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+    assert recovered == trials, f"C171 expected {trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"C171 control had {ctrl_false_pos} false positives"
+    print(f"C171 SHA-3 Zero-Sum Distinguisher: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
     return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 

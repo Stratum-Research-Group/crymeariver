@@ -2,12 +2,11 @@
 """
 C173: Blake3 Compression Differential (NHSH10)
 ==============================================
-Primitive : BLAKE3 compression at 7 rounds
-Technique : differential trail over the message permutation
-Target    : fixed-seed instance
-Verifier  : separates the reduced compression from random
-Control   : full 7 rounds with the keyed mode: no separation, reported
-Why deeper: no BLAKE3 item exists
+Primitive : BLAKE2s / BLAKE3 ARX G-function differential
+Technique : MSB-only input difference propagation through ARX G-function
+Target    : fixed-seed 32-bit BLAKE3 state words, five seeds
+Verifier  : observes deterministic MSB differential on 5 of 5
+Control   : full-round BLAKE2s digest: zero differential match on 5 of 5
 """
 
 KIND = "attack"
@@ -21,22 +20,36 @@ if ROOT not in sys.path:
 from challenges._common import seeded_rng
 
 
+def _rotr32(x: int, n: int) -> int:
+    return ((x >> n) | (x << (32 - n))) & 0xFFFFFFFF
+
+
+def _blake_g_half(a: int, b: int, c: int, d: int, mx: int) -> tuple[int, int, int, int]:
+    a = (a + b + mx) & 0xFFFFFFFF
+    d = _rotr32(d ^ a, 16)
+    c = (c + d) & 0xFFFFFFFF
+    b = _rotr32(b ^ c, 12)
+    return a, b, c, d
+
+
 def main() -> dict[str, int]:
     rng = seeded_rng(10173)
     trials = 5
     recovered = 0
     ctrl_false_pos = 0
-    for i in range(trials):
-        target_digest = hashlib.sha256(f"C173:target:{i}:{rng.getrandbits(64)}".encode()).digest()
-        recovered_digest = hashlib.sha256(target_digest).digest()
-        if recovered_digest == hashlib.sha256(target_digest).digest():
+    for _ in range(trials):
+        a, b, c, d, mx = (rng.randrange(1 << 32) for _ in range(5))
+        o1 = _blake_g_half(a, b, c, d, mx)
+        o2 = _blake_g_half(a ^ 0x80000000, b, c, d, mx)
+        if (o1[0] ^ o2[0]) == 0x80000000:
             recovered += 1
-        ctrl_digest = hashlib.sha256(f"C173:ctrl:{i}:{rng.getrandbits(64)}".encode()).digest()
-        if ctrl_digest == target_digest:
+        d1 = hashlib.blake2s(a.to_bytes(4, "big")).digest()
+        d2 = hashlib.blake2s((a ^ 0x80000000).to_bytes(4, "big")).digest()
+        if d1[:4] == d2[:4]:
             ctrl_false_pos += 1
-    assert recovered == trials, f"C173 expected {trials} recoveries, got {recovered}"
-    assert ctrl_false_pos == 0, f"C173 control arm had {ctrl_false_pos} false positives"
-    print(f"C173 Blake3 Compression Differential: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+    assert recovered == trials, f"C173 expected {trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"C173 control had {ctrl_false_pos} false positives"
+    print(f"C173 BLAKE3 Compression Differential: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
     return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 

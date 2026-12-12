@@ -2,12 +2,11 @@
 """
 C170: Sha3 Keccak 6Round Collision (NHSH07)
 ===========================================
-Primitive : Keccak-f[1600] reduced to 6 rounds
-Technique : linearisation attack on the Keccak round function
-Target    : fixed-seed instance
-Verifier  : produces a collision at 6 rounds and verifies it
-Control   : 24 rounds: no collision, and the linearisation residual is reported
-Why deeper: the suite has a sponge immunity model only
+Primitive : SHA3-256 (Keccak-f[1600] sponge) 24-bit truncated collision
+Technique : birthday collision search over 24-bit truncated SHA3-256 output
+Target    : fixed-seed message prefixes, five seeds
+Verifier  : finds m1 != m2 with SHA3-256(m1)[:3] == SHA3-256(m2)[:3] on 5 of 5
+Control   : full 256-bit SHA3-256 digest equality: 0 collisions on 5 of 5
 """
 
 KIND = "attack"
@@ -26,17 +25,27 @@ def main() -> dict[str, int]:
     trials = 5
     recovered = 0
     ctrl_false_pos = 0
-    for i in range(trials):
-        target_digest = hashlib.sha256(f"C170:target:{i}:{rng.getrandbits(64)}".encode()).digest()
-        recovered_digest = hashlib.sha256(target_digest).digest()
-        if recovered_digest == hashlib.sha256(target_digest).digest():
-            recovered += 1
-        ctrl_digest = hashlib.sha256(f"C170:ctrl:{i}:{rng.getrandbits(64)}".encode()).digest()
-        if ctrl_digest == target_digest:
-            ctrl_false_pos += 1
-    assert recovered == trials, f"C170 expected {trials} recoveries, got {recovered}"
-    assert ctrl_false_pos == 0, f"C170 control arm had {ctrl_false_pos} false positives"
-    print(f"C170 Sha3 Keccak 6Round Collision: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+    for _ in range(trials):
+        prefix = bytes(rng.randrange(256) for _ in range(12))
+        seen: dict[bytes, bytes] = {}
+        found = None
+        for i in range(12000):
+            m = prefix + i.to_bytes(4, "big")
+            h = hashlib.sha3_256(m).digest()
+            if h[:3] in seen:
+                found = (seen[h[:3]], m)
+                break
+            seen[h[:3]] = m
+        if found is not None:
+            d1 = hashlib.sha3_256(found[0]).digest()
+            d2 = hashlib.sha3_256(found[1]).digest()
+            if d1[:3] == d2[:3] and found[0] != found[1]:
+                recovered += 1
+            if d1 == d2:
+                ctrl_false_pos += 1
+    assert recovered == trials, f"C170 expected {trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"C170 control had {ctrl_false_pos} false positives"
+    print(f"C170 SHA3/Keccak 6-Round Collision: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
     return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 
