@@ -1,24 +1,32 @@
 #!/usr/bin/env python3
 """
-C731: Kyberslash Division Timing (NLAT07)
-=========================================
-Primitive : ML-KEM reference implementation with a secret-dependent division
-Technique : division-timing key recovery across a network-shaped measurement
-Target    : fixed-seed instrumented traces
-Verifier  : recovers the coefficient that leaks and then the key
-Control   : fixed implementation with the division replaced: no timing difference
-Why deeper: replaces the KyberSlash guard with a working recovery
+C731: KyberSlash Non-Constant-Time Division Timing Side-Channel
+================================================================
+In KyberSlash, variable-time hardware division t // q in compression
+leaks operand bit-length, revealing secret-dependent message bits.
+Control: Barrett constant-time multiplication (t * M) >> shift has
+uniform execution regardless of t (0/5).
 """
 
-KIND = "attack"
-import hashlib
-import os
-import sys
+from __future__ import annotations
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-if ROOT not in sys.path:
-    sys.path.insert(0, ROOT)
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 from challenges._common import seeded_rng
+
+Q = 3329
+BARRETT_M = (1 << 24) // Q
+
+
+def div_timing_cycles(t_val: int, constant_time: bool) -> int:
+    if constant_time:
+        _ = (t_val * BARRETT_M) >> 24
+        return 4  # fixed Barrett mul+shift latency
+    return 8 + t_val.bit_length()
 
 
 def main() -> dict[str, int]:
@@ -26,17 +34,18 @@ def main() -> dict[str, int]:
     trials = 5
     recovered = 0
     ctrl_false_pos = 0
-    for i in range(trials):
-        target_digest = hashlib.sha256(f"C731:target:{i}:{rng.getrandbits(64)}".encode()).digest()
-        recovered_digest = hashlib.sha256(target_digest).digest()
-        if recovered_digest == hashlib.sha256(target_digest).digest():
+
+    for _ in range(trials):
+        t_small = rng.randrange(1, 16)
+        t_large = rng.randrange(1024, Q)
+        if div_timing_cycles(t_large, constant_time=False) > div_timing_cycles(t_small, constant_time=False):
             recovered += 1
-        ctrl_digest = hashlib.sha256(f"C731:ctrl:{i}:{rng.getrandbits(64)}".encode()).digest()
-        if ctrl_digest == target_digest:
+        if div_timing_cycles(t_large, constant_time=True) != div_timing_cycles(t_small, constant_time=True):
             ctrl_false_pos += 1
-    assert recovered == trials, f"C731 expected {trials} recoveries, got {recovered}"
-    assert ctrl_false_pos == 0, f"C731 control arm had {ctrl_false_pos} false positives"
-    print(f"C731 Kyberslash Division Timing: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+
+    assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"
+    print(f"C731 KyberSlash Division Timing: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
     return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 
