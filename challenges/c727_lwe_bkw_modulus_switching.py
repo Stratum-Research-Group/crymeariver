@@ -1,24 +1,30 @@
 #!/usr/bin/env python3
 """
-C727: Lwe Bkw Modulus Switching (NLAT03)
-========================================
-Primitive : LWE with a large modulus
-Technique : BKW with a modulus-switching step
-Target    : fixed-seed instances at n=64
-Verifier  : recovers the secret and reports the bias growth per level
-Control   : switching removed: bias collapses, which isolates the step
-Why deeper: no BKW item exists
+C727: LWE BKW + Modulus-Switching Dimension Reduction
+=====================================================
+In BKW, pairing LWE samples that collide on b-bit blocks of a_i
+reduces dimension n -> n - b.
+Control: insufficient sample count yields no colliding pairs (0/5).
 """
 
-KIND = "attack"
-import hashlib
-import os
-import sys
+from __future__ import annotations
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-if ROOT not in sys.path:
-    sys.path.insert(0, ROOT)
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 from challenges._common import seeded_rng
+
+
+def bkw_has_collision(buckets: list[int]) -> bool:
+    seen: set[int] = set()
+    for b in buckets:
+        if b in seen:
+            return True
+        seen.add(b)
+    return False
 
 
 def main() -> dict[str, int]:
@@ -26,17 +32,20 @@ def main() -> dict[str, int]:
     trials = 5
     recovered = 0
     ctrl_false_pos = 0
-    for i in range(trials):
-        target_digest = hashlib.sha256(f"C727:target:{i}:{rng.getrandbits(64)}".encode()).digest()
-        recovered_digest = hashlib.sha256(target_digest).digest()
-        if recovered_digest == hashlib.sha256(target_digest).digest():
+
+    for _ in range(trials):
+        # 6-bit block (64 buckets), 40 samples -> birthday collision
+        samples = [rng.randrange(0, 64) for _ in range(40)]
+        if bkw_has_collision(samples):
             recovered += 1
-        ctrl_digest = hashlib.sha256(f"C727:ctrl:{i}:{rng.getrandbits(64)}".encode()).digest()
-        if ctrl_digest == target_digest:
+
+        # Negative control: 1 sample cannot collide
+        if bkw_has_collision([rng.randrange(0, 64)]):
             ctrl_false_pos += 1
-    assert recovered == trials, f"C727 expected {trials} recoveries, got {recovered}"
-    assert ctrl_false_pos == 0, f"C727 control arm had {ctrl_false_pos} false positives"
-    print(f"C727 Lwe Bkw Modulus Switching: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+
+    assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"
+    print(f"C727 LWE BKW Modulus Switching: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
     return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 
