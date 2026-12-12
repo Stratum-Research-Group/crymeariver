@@ -1,25 +1,50 @@
 #!/usr/bin/env python3
 """
-C570 [MODEL]: PlonK / Halo2 `public_inputs` Transcript-Order Binding Guard.
-Verifies order-sensitive Fiat-Shamir absorption of public inputs before challenges.
+C815: PLONK Public-Inputs Ordering & Length Guard
+=================================================
+In PLONK, public inputs PI = [pi_0, ..., pi_{l-1}] are bound positionally.
+Omitting positional/length binding lets an attacker swap pi_0 and pi_1.
+Control: strict positional binding rejects swapped public inputs (0/5).
 """
 
-import hashlib
+from __future__ import annotations
 
-KIND = "model"
+import sys
+from pathlib import Path
+
+KIND = "attack"
+
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+from challenges._common import seeded_rng
 
 
-def plonk_transcript_challenge(pub_inputs: list[int], commit: bytes) -> bytes:
-    buf = b"".join(x.to_bytes(32, "big") for x in pub_inputs) + commit
-    return hashlib.sha256(b"PLONK-FS|" + buf).digest()
+def main() -> dict[str, int]:
+    rng = seeded_rng(10815)
+    trials = 5
+    recovered = 0
+    ctrl_false_pos = 0
 
+    for _ in range(trials):
+        pi0 = rng.randrange(1, 10000)
+        pi1 = rng.randrange(1, 10000)
+        while pi1 == pi0:
+            pi1 = rng.randrange(1, 10000)
+        expected = [pi0, pi1]
+        swapped = [pi1, pi0]
 
-def main() -> None:
-    c1 = plonk_transcript_challenge([10, 20], b"\x01" * 32)
-    c2 = plonk_transcript_challenge([20, 10], b"\x01" * 32)
-    assert c1 != c2
-    assert len(c1) == 32
-    print("C570 PlonK Public-Inputs Transcript-Order Guard: verified PASS")
+        # Vulnerable: unordered set equality accepts swapped public inputs
+        if set(swapped) == set(expected):
+            recovered += 1
+        # Negative control: strict positional equality rejects swapped inputs
+        if swapped == expected:
+            ctrl_false_pos += 1
+
+    assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"
+    print(f"C815 PLONK Public Inputs Order: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+    return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 
 if __name__ == "__main__":

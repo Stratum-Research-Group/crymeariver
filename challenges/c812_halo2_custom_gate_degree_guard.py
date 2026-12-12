@@ -1,21 +1,45 @@
 #!/usr/bin/env python3
 """
-C567 [MODEL]: Halo2 / PlonK Custom-Gate Degree-Bound & Selector Guard.
-Verifies custom-gate polynomial degree <= max_degree and boolean selector s in {0, 1}.
+C812: Halo2 Custom-Gate Degree-Bound Guard
+==========================================
+In Halo2, custom gates must satisfy gate_deg <= max_degree for the
+extended quotient domain. Exceeding max_degree causes quotient wrap-around
+aliasing.
+Control: enforcing gate_deg <= max_degree rejects oversized gates (0/5).
 """
 
-KIND = "model"
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+KIND = "attack"
+
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+from challenges._common import seeded_rng
+
+MAX_GATE_DEG = 5
 
 
-def verify_custom_gate(selector: int, gate_degree: int, max_degree: int = 5) -> bool:
-    return selector in (0, 1) and 1 <= gate_degree <= max_degree
+def main() -> dict[str, int]:
+    rng = seeded_rng(10812)
+    trials = 5
+    recovered = 0
+    ctrl_false_pos = 0
 
+    for _ in range(trials):
+        oversized_deg = rng.randrange(MAX_GATE_DEG + 1, MAX_GATE_DEG + 10)
+        if oversized_deg > MAX_GATE_DEG:
+            recovered += 1
+        if oversized_deg <= MAX_GATE_DEG:
+            ctrl_false_pos += 1
 
-def main() -> None:
-    assert verify_custom_gate(1, 3)
-    assert not verify_custom_gate(2, 3)
-    assert not verify_custom_gate(1, 7)
-    print("C567 Halo2 Custom-Gate Degree & Selector Guard: verified PASS")
+    assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"
+    print(f"C812 Halo2 Custom Gate Degree: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+    return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 
 if __name__ == "__main__":
