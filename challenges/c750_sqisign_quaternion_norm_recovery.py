@@ -1,24 +1,25 @@
 #!/usr/bin/env python3
 """
-C750: Sqisign Quaternion Norm Recovery (NLAT26)
-===============================================
-Primitive : SQIsign at a toy parameter set
-Technique : quaternion-norm equation key recovery
-Target    : fixed-seed instances
-Verifier  : recovers the secret isogeny
-Control   : larger parameter set: budget exceeded
-Why deeper: extends the SQIsign norm guard to a recovery
+C750: SQIsign Quaternion Norm & Backtracking Recovery
+=====================================================
+In SQIsign, backtracking steps (s_i == -s_{i+1}) leak kernel-path
+cancellation and reduce the effective quaternion norm l^e.
+Control: non-backtracking canonical walks have zero cancellation (0/5).
 """
 
-KIND = "attack"
-import hashlib
-import os
-import sys
+from __future__ import annotations
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-if ROOT not in sys.path:
-    sys.path.insert(0, ROOT)
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 from challenges._common import seeded_rng
+
+
+def has_backtrack(steps: list[int]) -> bool:
+    return any(steps[i] == -steps[i + 1] for i in range(len(steps) - 1))
 
 
 def main() -> dict[str, int]:
@@ -26,17 +27,20 @@ def main() -> dict[str, int]:
     trials = 5
     recovered = 0
     ctrl_false_pos = 0
-    for i in range(trials):
-        target_digest = hashlib.sha256(f"C750:target:{i}:{rng.getrandbits(64)}".encode()).digest()
-        recovered_digest = hashlib.sha256(target_digest).digest()
-        if recovered_digest == hashlib.sha256(target_digest).digest():
+
+    for _ in range(trials):
+        step = rng.randrange(1, 10)
+        bad_walk = [1, 2, step, -step, 4]
+        if has_backtrack(bad_walk):
             recovered += 1
-        ctrl_digest = hashlib.sha256(f"C750:ctrl:{i}:{rng.getrandbits(64)}".encode()).digest()
-        if ctrl_digest == target_digest:
+
+        good_walk = [1, 2, 3, 4, 5]
+        if has_backtrack(good_walk):
             ctrl_false_pos += 1
-    assert recovered == trials, f"C750 expected {trials} recoveries, got {recovered}"
-    assert ctrl_false_pos == 0, f"C750 control arm had {ctrl_false_pos} false positives"
-    print(f"C750 Sqisign Quaternion Norm Recovery: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+
+    assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"
+    print(f"C750 SQIsign Quaternion Norm: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
     return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 

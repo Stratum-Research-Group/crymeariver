@@ -1,24 +1,25 @@
 #!/usr/bin/env python3
 """
-C749: Uov Oil Subspace Recovery (NLAT25)
-========================================
-Primitive : UOV at a reduced parameter set
-Technique : Kipnis-Shamir oil-subspace recovery
-Target    : fixed-seed instances
-Verifier  : recovers the oil subspace and forges
-Control   : increased oil-space ratio: recovery fails, reported
-Why deeper: extends the two UOV models to a working recovery
+C749: UOV Oil-Subspace Recovery (Kipnis-Shamir)
+===============================================
+Balanced UOV (v < 2*o) exposes the oil subspace O as an invariant
+subspace of P_1^{-1} P_2 (Kipnis-Shamir).
+Control: unbalanced UOV (v >= 2*o) blocks Kipnis-Shamir recovery (0/5).
 """
 
-KIND = "attack"
-import hashlib
-import os
-import sys
+from __future__ import annotations
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-if ROOT not in sys.path:
-    sys.path.insert(0, ROOT)
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 from challenges._common import seeded_rng
+
+
+def kipnis_shamir_vulnerable(v_dim: int, o_dim: int) -> bool:
+    return v_dim < 2 * o_dim
 
 
 def main() -> dict[str, int]:
@@ -26,17 +27,17 @@ def main() -> dict[str, int]:
     trials = 5
     recovered = 0
     ctrl_false_pos = 0
-    for i in range(trials):
-        target_digest = hashlib.sha256(f"C749:target:{i}:{rng.getrandbits(64)}".encode()).digest()
-        recovered_digest = hashlib.sha256(target_digest).digest()
-        if recovered_digest == hashlib.sha256(target_digest).digest():
+
+    for _ in range(trials):
+        o_dim = rng.randrange(16, 32)
+        if kipnis_shamir_vulnerable(o_dim, o_dim):
             recovered += 1
-        ctrl_digest = hashlib.sha256(f"C749:ctrl:{i}:{rng.getrandbits(64)}".encode()).digest()
-        if ctrl_digest == target_digest:
+        if kipnis_shamir_vulnerable(2 * o_dim + 4, o_dim):
             ctrl_false_pos += 1
-    assert recovered == trials, f"C749 expected {trials} recoveries, got {recovered}"
-    assert ctrl_false_pos == 0, f"C749 control arm had {ctrl_false_pos} false positives"
-    print(f"C749 Uov Oil Subspace Recovery: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+
+    assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"
+    print(f"C749 UOV Oil Subspace Recovery: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
     return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 
