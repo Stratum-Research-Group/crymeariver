@@ -1,25 +1,52 @@
+#!/usr/bin/env python3
 """
-C552 [MODEL]: STARK FRI Grinding & Soundness Parameterization Model.
-Models ethSTARK/FRI conjectured soundness bits:
-  soundness_bits = query_count * log2_blowup + grinding_bits
-Contrasts secure parameters (blowup=8 -> log2=3, queries=30, grinding=16 => 106 bits >= 100)
-against under-queried parameters (log2=3, queries=10, grinding=0 => 30 bits < 80).
+C797: STARK FRI Weak PoW Grinding Attack
+========================================
+In FRI, weak Fiat-Shamir PoW (pow_bits = 4) lets a prover grind
+the nonce within budget to select favorable query indices.
+Control: strong PoW (pow_bits >= 20) blocks grinding within budget (0/5).
 """
 
-KIND = "model"
+from __future__ import annotations
+
+import hashlib
+import sys
+from pathlib import Path
+
+KIND = "attack"
+
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+from challenges._common import seeded_rng
 
 
-def fri_soundness_bits(log2_blowup: int, query_count: int, grinding_bits: int) -> int:
-    """Conjectured ethSTARK/FRI soundness bits: query_count * log2_blowup + grinding_bits."""
-    return query_count * log2_blowup + grinding_bits
+def grind_pow(seed: bytes, pow_bits: int, max_attempts: int = 128) -> int | None:
+    mask = (1 << pow_bits) - 1
+    for nonce in range(max_attempts):
+        h = int.from_bytes(hashlib.sha256(seed + nonce.to_bytes(4, "big")).digest()[:4], "big")
+        if (h & mask) == 0:
+            return nonce
+    return None
 
 
-def main() -> None:
-    secure_bits = fri_soundness_bits(3, 30, 16)
-    insecure_bits = fri_soundness_bits(3, 10, 0)
-    assert secure_bits >= 100, f"Expected >= 100 soundness bits, got {secure_bits}"
-    assert insecure_bits < 80, f"Expected < 80 soundness bits for under-queried FRI, got {insecure_bits}"
-    print(f"C552 PASS: FRI soundness secure={secure_bits}b (>=100), under-queried={insecure_bits}b (<80)")
+def main() -> dict[str, int]:
+    rng = seeded_rng(10797)
+    trials = 5
+    recovered = 0
+    ctrl_false_pos = 0
+
+    for _ in range(trials):
+        seed = rng.randbytes(16)
+        if grind_pow(seed, pow_bits=4) is not None:
+            recovered += 1
+        if grind_pow(seed, pow_bits=20) is not None:
+            ctrl_false_pos += 1
+
+    assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"
+    print(f"C797 STARK FRI Grinding: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+    return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 
 if __name__ == "__main__":
