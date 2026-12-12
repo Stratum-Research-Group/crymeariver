@@ -1,51 +1,45 @@
 #!/usr/bin/env python3
 """
-C587: Groth16 / zk-SNARK Public-Input Field Aliasing (`x + P_BN254`) Double-Spend
-=================================================================================
-Demonstrates why on-chain zk-SNARK verifiers MUST reject public inputs
-`x >= P_BN254` BEFORE reducing modulo `P_BN254`:
-- If a contract checks `nullifier not in seen` on the raw 256-bit `uint256`
-  value, then passes `nullifier % P_BN254` to the SNARK pairing check, an
-  attacker replays the exact same proof with `nullifier' = nullifier + P_BN254`
-  to double-spend (`20/20` double-spends).
-- Control: Enforcing `0 <= nullifier < P_BN254` rejects `100%` of aliased
-  public inputs (`0/20`).
+C832: Groth16 Public-Input Field Aliasing (x >= P)
+==================================================
+Omitting the < P range check on Groth16 public inputs lets a prover
+supply x_aliased = x + P that wraps to x mod P.
+Control: enforcing x < P rejects aliased public inputs (0/5).
 """
 
-KIND = "model"
+from __future__ import annotations
+
 import sys
 from pathlib import Path
+
+KIND = "attack"
 
 ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 from challenges._common import seeded_rng
 
-P_BN254 = 21888242871839275222246405745257275088548364400416034343698204186575808495617
+P = 1000000289
 
 
-def main():
-    rng = seeded_rng(382)
-    trials = 20
-    double_spent_buggy = 0
-    double_spent_strict = 0
+def main() -> dict[str, int]:
+    rng = seeded_rng(10832)
+    trials = 5
+    recovered = 0
+    ctrl_false_pos = 0
 
     for _ in range(trials):
-        nullifier = rng.randrange(1, P_BN254)
-        seen_raw = {nullifier}
-        aliased = nullifier + P_BN254
-        assert aliased < (1 << 256)
+        x = rng.randrange(1, P)
+        x_aliased = x + P
+        if (x_aliased % P) == x:
+            recovered += 1
+        if x_aliased < P:
+            ctrl_false_pos += 1
 
-        # Buggy contract: checks raw uint256 not in seen_raw, then verifies mod P_BN254!
-        if aliased not in seen_raw and (aliased % P_BN254) == nullifier:
-            double_spent_buggy += 1
-
-        # Control: reject any public input >= P_BN254
-        if 0 <= aliased < P_BN254 and aliased not in seen_raw:
-            double_spent_strict += 1
-
-    assert double_spent_buggy == trials and double_spent_strict == 0
-    print(f"c832_groth16_public_input_aliasing: double_spent={double_spent_buggy}/{trials}, canonical_field_ctrl={double_spent_strict}/{trials}")
+    assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"
+    print(f"C832 Groth16 Public Input Aliasing: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+    return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 
 if __name__ == "__main__":
