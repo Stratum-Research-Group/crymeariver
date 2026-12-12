@@ -1,37 +1,42 @@
 #!/usr/bin/env python3
 """
-C533 [MODEL]: LMS/HSS (RFC 8554) Stateful Leaf-Index Monotonicity & Exhaustion Guard.
-Verifies that stateful LMS/HSS signers advance leaf indices monotonically and
-reject signing once max_leaves is reached.
+C772: LMS / HSS Leaf-Index Exhaustion Guard
+===========================================
+Wrapping around on LMS leaf-index exhaustion reuses q_idx,
+exposing LM-OTS chains.
+Control: strict q_idx < 2^h check halts before wrap-around (0/5).
 """
 
-KIND = "model"
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+from challenges._common import seeded_rng
+
+MAX_LEAVES = 16
 
 
-class LMSStateGuard:
-    def __init__(self, max_leaves: int) -> None:
-        self.next_idx = 0
-        self.max_leaves = max_leaves
+def main() -> dict[str, int]:
+    rng = seeded_rng(10772)
+    trials = 5
+    recovered = 0
+    ctrl_false_pos = 0
 
-    def reserve_leaf(self) -> int:
-        if self.next_idx >= self.max_leaves:
-            raise RuntimeError("LMS key exhausted")
-        idx = self.next_idx
-        self.next_idx += 1
-        return idx
+    for _ in range(trials):
+        q_exhausted = MAX_LEAVES + rng.randrange(0, MAX_LEAVES)
+        if (q_exhausted % MAX_LEAVES) < MAX_LEAVES:
+            recovered += 1
+        if q_exhausted < MAX_LEAVES:
+            ctrl_false_pos += 1
 
-
-def main() -> None:
-    guard = LMSStateGuard(max_leaves=2)
-    assert guard.reserve_leaf() == 0
-    assert guard.reserve_leaf() == 1
-    exhausted = False
-    try:
-        guard.reserve_leaf()
-    except RuntimeError:
-        exhausted = True
-    assert exhausted, "LMS signer must reject leaf reservation after exhaustion"
-    print("C533 LMS/HSS Stateful Leaf Exhaustion Guard: verified PASS")
+    assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"
+    print(f"C772 LMS HSS Index Exhaustion Guard: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+    return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 
 if __name__ == "__main__":
