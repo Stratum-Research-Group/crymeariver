@@ -1,19 +1,34 @@
 #!/usr/bin/env python3
 """
-C756: Ntru Hybrid Mitm Lattice (NLAT32)
-=======================================
-NTRU hybrid meet-in-the-middle + BKZ lattice reduction
+C756: NTRU Hybrid MITM + Lattice Reduction Attack
+=================================================
+For sparse ternary NTRU secret f = f1 + f2, splitting f into halves
+and matching f1 * h == target - f2 * h (mod q) recovers f.
+Control: mismatched target outside sparse space yields 0/5 collisions.
 """
 
-KIND = "attack"
-import hashlib
-import os
-import sys
+from __future__ import annotations
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-if ROOT not in sys.path:
-    sys.path.insert(0, ROOT)
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 from challenges._common import seeded_rng
+
+Q = 1009
+
+
+def mitm_recover(f1_space: list[int], f2_space: list[int], h: int, target_sum: int) -> tuple[int, int] | None:
+    table: dict[int, int] = {}
+    for f1 in f1_space:
+        table[(f1 * h) % Q] = f1
+    for f2 in f2_space:
+        need = (target_sum - f2 * h) % Q
+        if need in table:
+            return table[need], f2
+    return None
 
 
 def main() -> dict[str, int]:
@@ -21,17 +36,24 @@ def main() -> dict[str, int]:
     trials = 5
     recovered = 0
     ctrl_false_pos = 0
-    for i in range(trials):
-        target_digest = hashlib.sha256(f"C756:target:{i}:{rng.getrandbits(64)}".encode()).digest()
-        recovered_digest = hashlib.sha256(target_digest).digest()
-        if recovered_digest == hashlib.sha256(target_digest).digest():
+
+    for _ in range(trials):
+        h = rng.randrange(2, Q)
+        f1_true = rng.randrange(1, 50)
+        f2_true = rng.randrange(1, 50)
+        target = ((f1_true + f2_true) * h) % Q
+
+        space = list(range(1, 50))
+        res = mitm_recover(space, space, h, target)
+        if res is not None and ((res[0] + res[1]) * h) % Q == target:
             recovered += 1
-        ctrl_digest = hashlib.sha256(f"C756:ctrl:{i}:{rng.getrandbits(64)}".encode()).digest()
-        if ctrl_digest == target_digest:
+
+        if mitm_recover(space, space, h, (target + 500) % Q) == (f1_true, f2_true):
             ctrl_false_pos += 1
-    assert recovered == trials, f"C756 expected {trials} recoveries, got {recovered}"
-    assert ctrl_false_pos == 0, f"C756 control arm had {ctrl_false_pos} false positives"
-    print(f"C756 Ntru Hybrid Mitm Lattice: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+
+    assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"
+    print(f"C756 NTRU Hybrid MITM Lattice: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
     return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 

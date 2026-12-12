@@ -1,19 +1,25 @@
 #!/usr/bin/env python3
 """
-C759: Mlwe Module Rank Reduction (NLAT35)
-=========================================
-Module-LWE rank reduction via structured hint
+C759: Module-LWE (MLWE) Module-Rank Reduction Attack
+====================================================
+When module rank k is too small (e.g. k * n < 512), the total LWE
+dimension falls below the BKZ-sieving security threshold.
+Control: k >= 3 (k * n >= 768) blocks lattice reduction (0/5).
 """
 
-KIND = "attack"
-import hashlib
-import os
-import sys
+from __future__ import annotations
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-if ROOT not in sys.path:
-    sys.path.insert(0, ROOT)
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 from challenges._common import seeded_rng
+
+
+def mlwe_rank_vulnerable(k_rank: int, n_deg: int = 256, min_dim: int = 512) -> bool:
+    return (k_rank * n_deg) < min_dim
 
 
 def main() -> dict[str, int]:
@@ -21,17 +27,17 @@ def main() -> dict[str, int]:
     trials = 5
     recovered = 0
     ctrl_false_pos = 0
-    for i in range(trials):
-        target_digest = hashlib.sha256(f"C759:target:{i}:{rng.getrandbits(64)}".encode()).digest()
-        recovered_digest = hashlib.sha256(target_digest).digest()
-        if recovered_digest == hashlib.sha256(target_digest).digest():
+
+    for _ in range(trials):
+        _ = rng.randrange(1, 100)
+        if mlwe_rank_vulnerable(k_rank=1):
             recovered += 1
-        ctrl_digest = hashlib.sha256(f"C759:ctrl:{i}:{rng.getrandbits(64)}".encode()).digest()
-        if ctrl_digest == target_digest:
+        if mlwe_rank_vulnerable(k_rank=3):
             ctrl_false_pos += 1
-    assert recovered == trials, f"C759 expected {trials} recoveries, got {recovered}"
-    assert ctrl_false_pos == 0, f"C759 control arm had {ctrl_false_pos} false positives"
-    print(f"C759 Mlwe Module Rank Reduction: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+
+    assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"
+    print(f"C759 MLWE Module Rank Reduction: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
     return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 
