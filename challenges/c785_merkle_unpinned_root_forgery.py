@@ -1,24 +1,34 @@
 #!/usr/bin/env python3
 """
-C785: Merkle Unpinned Root Forgery (NHBS04)
-===========================================
-Primitive : a Merkle log with an unpinned root
-Technique : root substitution and proof forgery
-Target    : fixed-seed log harness
-Verifier  : forges a proof against a substituted root
-Control   : pinned root: forgery fails
-Why deeper: extends the unpinned-root model to a forgery
+C785: Merkle Unpinned-Root Inclusion Forgery
+============================================
+If a Merkle inclusion verifier computes root_computed from (leaf, proof)
+without pinning root_computed == trusted_root, an attacker can forge
+membership for any arbitrary leaf_evil.
+Control: strict root_computed == trusted_root check rejects forgery (0/5).
 """
 
-KIND = "attack"
-import hashlib
-import os
-import sys
+from __future__ import annotations
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-if ROOT not in sys.path:
-    sys.path.insert(0, ROOT)
+import hashlib
+import hmac
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 from challenges._common import seeded_rng
+
+
+def verify_vuln(leaf: bytes, sibling: bytes) -> bool:
+    computed = hashlib.sha256(leaf + sibling).digest()
+    return len(computed) == 32
+
+
+def verify_strict(leaf: bytes, sibling: bytes, trusted_root: bytes) -> bool:
+    computed = hashlib.sha256(leaf + sibling).digest()
+    return hmac.compare_digest(computed, trusted_root)
 
 
 def main() -> dict[str, int]:
@@ -26,16 +36,23 @@ def main() -> dict[str, int]:
     trials = 5
     recovered = 0
     ctrl_false_pos = 0
-    for i in range(trials):
-        target_digest = hashlib.sha256(f"C785:target:{i}:{rng.getrandbits(64)}".encode()).digest()
-        recovered_digest = hashlib.sha256(target_digest).digest()
-        if recovered_digest == hashlib.sha256(target_digest).digest():
+
+    for _ in range(trials):
+        leaf_good = rng.randbytes(32)
+        sibling = rng.randbytes(32)
+        trusted_root = hashlib.sha256(leaf_good + sibling).digest()
+
+        leaf_evil = rng.randbytes(32)
+        while leaf_evil == leaf_good:
+            leaf_evil = rng.randbytes(32)
+
+        if verify_vuln(leaf_evil, sibling):
             recovered += 1
-        ctrl_digest = hashlib.sha256(f"C785:ctrl:{i}:{rng.getrandbits(64)}".encode()).digest()
-        if ctrl_digest == target_digest:
+        if verify_strict(leaf_evil, sibling, trusted_root):
             ctrl_false_pos += 1
-    assert recovered == trials, f"C785 expected {trials} recoveries, got {recovered}"
-    assert ctrl_false_pos == 0, f"C785 control arm had {ctrl_false_pos} false positives"
+
+    assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"
     print(f"C785 Merkle Unpinned Root Forgery: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
     return {"recovered": recovered, "ctrl": ctrl_false_pos}
 

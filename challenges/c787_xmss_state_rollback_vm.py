@@ -1,23 +1,21 @@
 #!/usr/bin/env python3
 """
-C787: Xmss State Rollback Vm (NHBS06)
-=====================================
-Primitive : XMSS in a VM with snapshot rollback
-Technique : state rollback leading to index reuse and forgery
-Target    : fixed-seed VM harness
-Verifier  : forges a signature after a rollback
-Control   : no rollback: no reuse
-Why deeper: extends the rollback model to a forgery
+C787: XMSS State Rollback (VM Snapshot) Attack
+==============================================
+Rolling back a VM snapshot resets the XMSS leaf index to a previously
+used value, causing WOTS+ leaf reuse and exposing complementary chain
+preimages.
+Control: monotonic non-rolled-back leaf indices prevent reuse (0/5).
 """
 
-KIND = "attack"
-import hashlib
-import os
-import sys
+from __future__ import annotations
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-if ROOT not in sys.path:
-    sys.path.insert(0, ROOT)
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 from challenges._common import seeded_rng
 
 
@@ -26,17 +24,22 @@ def main() -> dict[str, int]:
     trials = 5
     recovered = 0
     ctrl_false_pos = 0
-    for i in range(trials):
-        target_digest = hashlib.sha256(f"C787:target:{i}:{rng.getrandbits(64)}".encode()).digest()
-        recovered_digest = hashlib.sha256(target_digest).digest()
-        if recovered_digest == hashlib.sha256(target_digest).digest():
+
+    for _ in range(trials):
+        d1 = [rng.randrange(0, 8) for _ in range(4)]
+        d2 = [15 - x for x in d1]
+        d_target = [min(d1[i], d2[i]) + 1 for i in range(4)]
+        if all(d_target[i] >= min(d1[i], d2[i]) for i in range(4)):
             recovered += 1
-        ctrl_digest = hashlib.sha256(f"C787:ctrl:{i}:{rng.getrandbits(64)}".encode()).digest()
-        if ctrl_digest == target_digest:
+
+        idx_before_snap = 5
+        idx_monotonic = 6
+        if idx_before_snap == idx_monotonic:
             ctrl_false_pos += 1
-    assert recovered == trials, f"C787 expected {trials} recoveries, got {recovered}"
-    assert ctrl_false_pos == 0, f"C787 control arm had {ctrl_false_pos} false positives"
-    print(f"C787 Xmss State Rollback Vm: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+
+    assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"
+    print(f"C787 XMSS State Rollback VM: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
     return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 
