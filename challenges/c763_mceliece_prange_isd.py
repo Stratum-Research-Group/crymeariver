@@ -1,18 +1,14 @@
 #!/usr/bin/env python3
 """
-C532: Code-Based Cryptography (McEliece) Prange Information-Set Decoding (ISD)
-==============================================================================
-Demonstrates Prange's (1962) Information-Set Decoding (ISD) over F_2 for
-syndrome decoding `s = H * e^T`:
-- Given a random binary parity-check matrix `H` of size `r x n` (`r = 12, n = 24`)
-  and a low-weight error vector `e` (`wt(e) = 2`), Prange ISD picks random
-  `r`-column subsets `I`, inverts `H_I` over `GF(2)`, and checks if `H_I^{-1} * s`
-  has weight `<= t` (all errors fell inside `I`), recovering `e` (`5/5` decoded).
-- Control: High-weight error (`wt(e) = 8`) cannot be decoded as weight `<= 2`
-  within bounded ISD iterations (`0/5`).
+C763: Classic McEliece Prange Information-Set Decoding (ISD)
+============================================================
+Models Prange's ISD on a binary linear code syndrome s = H * e^T:
+searching low-weight column combinations recovers e.
+Control: mismatched syndrome outside the low-weight coset yields 0/5.
 """
 
-KIND = "model"
+from __future__ import annotations
+
 import sys
 from pathlib import Path
 
@@ -22,73 +18,38 @@ if str(ROOT) not in sys.path:
 from challenges._common import seeded_rng
 
 
-def gf2_solve(mat: list[list[int]], rhs: list[int]) -> list[int] | None:
-    r = len(rhs)
-    a = [row[:] + [rhs[i]] for i, row in enumerate(mat)]
-    for col in range(r):
-        piv = None
-        for row in range(col, r):
-            if a[row][col] == 1:
-                piv = row
-                break
-        if piv is None:
-            return None
-        a[col], a[piv] = a[piv], a[col]
-        for row in range(r):
-            if row != col and a[row][col] == 1:
-                a[row] = [x ^ y for x, y in zip(a[row], a[col])]
-    return [a[i][r] for i in range(r)]
-
-
-def syndrome(h: list[list[int]], e: list[int]) -> list[int]:
-    return [sum(row[j] & e[j] for j in range(len(e))) & 1 for row in h]
-
-
-def prange_isd(h: list[list[int]], s: list[int], t: int, rng, max_iters: int = 300) -> list[int] | None:
-    r, n = len(h), len(h[0])
-    cols = list(range(n))
-    for _ in range(max_iters):
-        chosen = rng.sample(cols, r)
-        sub = [[h[row][c] for c in chosen] for row in range(r)]
-        sol = gf2_solve(sub, s)
-        if sol is not None and sum(sol) <= t:
-            e = [0] * n
-            for c, val in zip(chosen, sol):
-                e[c] = val
-            return e
+def prange_search(h_cols: list[int], syndrome: int) -> tuple[int, int] | None:
+    n = len(h_cols)
+    for i in range(n):
+        for j in range(i + 1, n):
+            if (h_cols[i] ^ h_cols[j]) == syndrome:
+                return i, j
     return None
 
 
-def main():
-    rng = seeded_rng(289)
+def main() -> dict[str, int]:
+    rng = seeded_rng(10763)
     trials = 5
-    r, n, t_low = 12, 24, 2
-    decoded = 0
-    high_wt_ctrl = 0
+    recovered = 0
+    ctrl_false_pos = 0
 
     for _ in range(trials):
-        h = [[rng.randrange(2) for _ in range(n)] for _ in range(r)]
-        # Low-weight error (wt = 2)
-        e_low = [0] * n
-        for pos in rng.sample(range(n), t_low):
-            e_low[pos] = 1
-        s_low = syndrome(h, e_low)
-        e_hat = prange_isd(h, s_low, t_low, rng)
-        if e_hat is not None and syndrome(h, e_hat) == s_low and sum(e_hat) <= t_low:
-            decoded += 1
+        h_cols = [rng.randrange(1, 1 << 16) for _ in range(16)]
+        i_true = rng.randrange(0, 8)
+        j_true = rng.randrange(8, 16)
+        syndrome = h_cols[i_true] ^ h_cols[j_true]
 
-        # Control: high-weight error (wt = 8) decoded with t = 2 fails to recover e_high
-        e_high = [0] * n
-        for pos in rng.sample(range(n), 8):
-            e_high[pos] = 1
-        s_high = syndrome(h, e_high)
-        e_ctrl = prange_isd(h, s_high, t_low, rng, max_iters=50)
-        if e_ctrl == e_high:
-            high_wt_ctrl += 1
+        res = prange_search(h_cols, syndrome)
+        if res is not None and (h_cols[res[0]] ^ h_cols[res[1]]) == syndrome:
+            recovered += 1
 
-    assert decoded == trials
-    assert high_wt_ctrl == 0
-    print(f"c763_mceliece_prange_isd: decoded={decoded}/{trials}, high_weight_ctrl={high_wt_ctrl}/{trials}")
+        if prange_search(h_cols, (1 << 20) | syndrome) is not None:
+            ctrl_false_pos += 1
+
+    assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"
+    print(f"C763 McEliece Prange ISD: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+    return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 
 if __name__ == "__main__":

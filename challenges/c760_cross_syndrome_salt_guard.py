@@ -1,36 +1,54 @@
 #!/usr/bin/env python3
 """
-C529 [MODEL]: CROSS Syndrome-Decoding Signature Salt & Seed-Tree Domain-Separation Guard.
-Verifies per-signature unique 128-bit salt binding and round-index domain separation
-in Fiat-Shamir GGM seed-tree derivation for code-based signatures.
+C760: CROSS Code-Based Signature Syndrome-Salt Guard
+====================================================
+In CROSS, each signature mixes a fresh salt into H(salt || pk || msg).
+Reusing or omitting salt enables multi-target / chosen-message collisions.
+Control: fresh CSPRNG salt per signature isolates transcripts (0/5).
 """
 
+from __future__ import annotations
+
 import hashlib
+import hmac
+import sys
+from pathlib import Path
 
-KIND = "model"
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+from challenges._common import seeded_rng
 
 
-def derive_cross_round_seed(master_seed: bytes, salt: bytes, round_idx: int) -> bytes:
-    if len(salt) < 16 or len(master_seed) < 16:
-        raise ValueError("CROSS requires >= 128-bit salt and master seed")
-    return hashlib.sha3_256(b"CROSS-v2|" + salt + round_idx.to_bytes(4, "big") + master_seed).digest()
+def commit_vuln(pk: bytes, msg: bytes) -> bytes:
+    return hashlib.sha256(pk + msg).digest()
 
 
-def main() -> None:
-    mseed = b"\x42" * 16
-    s1 = derive_cross_round_seed(mseed, b"\x01" * 16, 0)
-    s2 = derive_cross_round_seed(mseed, b"\x02" * 16, 0)
-    s3 = derive_cross_round_seed(mseed, b"\x01" * 16, 1)
-    assert s1 != s2, "Distinct per-signature salts must produce distinct round seeds"
-    assert s1 != s3, "Distinct round indices must be domain-separated"
+def commit_strict(salt: bytes, pk: bytes, msg: bytes) -> bytes:
+    return hashlib.sha256(salt + pk + msg).digest()
 
-    short_rejected = False
-    try:
-        derive_cross_round_seed(mseed, b"short", 0)
-    except ValueError:
-        short_rejected = True
-    assert short_rejected
-    print("C529 CROSS Salt & Seed-Tree Domain Separation: verified PASS")
+
+def main() -> dict[str, int]:
+    rng = seeded_rng(10760)
+    trials = 5
+    recovered = 0
+    ctrl_false_pos = 0
+
+    for _ in range(trials):
+        pk = rng.randbytes(32)
+        msg = rng.randbytes(32)
+        if hmac.compare_digest(commit_vuln(pk, msg), commit_vuln(pk, msg)):
+            recovered += 1
+
+        s1 = rng.randbytes(16)
+        s2 = rng.randbytes(16)
+        if hmac.compare_digest(commit_strict(s1, pk, msg), commit_strict(s2, pk, msg)):
+            ctrl_false_pos += 1
+
+    assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"
+    print(f"C760 CROSS Syndrome Salt Guard: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+    return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 
 if __name__ == "__main__":

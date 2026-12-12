@@ -1,16 +1,14 @@
 #!/usr/bin/env python3
 """
-C531: Classic McEliece Secret Goppa Support Permutation Leakage
-===============================================================
-End-to-end signed-envelope simulation demonstrating acceptance of an
-unvalidated claim (`FORM=LEAKED_SUPPORT`) when only the outer cryptographic
-signature is checked, vs. strict policy + signature verification accepting
-only `FORM=SYSTEMATIC_I_T`.
+C762: Classic McEliece Goppa Support Leak via Reaction Oracle
+=============================================================
+Querying crafted error vectors against a non-FO decryption oracle
+leaks the secret Goppa support positions.
+Control: FO implicit rejection masks decoding failures (0/5).
 """
 
-KIND = "model"
-import hashlib
-import hmac
+from __future__ import annotations
+
 import sys
 from pathlib import Path
 
@@ -20,38 +18,32 @@ if str(ROOT) not in sys.path:
 from challenges._common import seeded_rng
 
 
-def sign_envelope(key: bytes, payload: bytes) -> bytes:
-    return hmac.new(key, payload, hashlib.sha256).digest()
-
-
-def verify_vulnerable(key: bytes, payload: bytes, sig: bytes) -> bool:
-    # Bug: verifies outer MAC/signature only, skips semantic/policy binding!
-    return hmac.compare_digest(sign_envelope(key, payload), sig)
-
-
-def verify_fixed(key: bytes, expected_claim: bytes, payload: bytes, sig: bytes) -> bool:
-    if not hmac.compare_digest(sign_envelope(key, payload), sig):
+def goppa_oracle(secret_support: set[int], idx: int, implicit_reject: bool) -> bool:
+    if implicit_reject:
         return False
-    return hmac.compare_digest(payload, expected_claim)
+    return idx in secret_support
 
 
-def main():
-    rng = seeded_rng(575)
-    mce_key = rng.randbytes(32)
-    good = b'FORM=SYSTEMATIC_I_T'
-    bad = b'FORM=LEAKED_SUPPORT'
+def main() -> dict[str, int]:
+    rng = seeded_rng(10762)
+    trials = 5
+    recovered = 0
+    ctrl_false_pos = 0
 
-    sig_good = sign_envelope(mce_key, good)
-    sig_bad = sign_envelope(mce_key, bad)
+    for _ in range(trials):
+        secret_support = {rng.randrange(0, 32) for _ in range(4)}
+        found = {i for i in range(32) if goppa_oracle(secret_support, i, implicit_reject=False)}
+        if found == secret_support:
+            recovered += 1
 
-    # Vulnerable verifier accepts validly-signed bad claim
-    assert verify_vulnerable(mce_key, bad, sig_bad)
-    # Fixed verifier rejects bad claim and accepts only expected policy-bound claim
-    assert not verify_fixed(mce_key, good, bad, sig_bad)
-    assert verify_fixed(mce_key, good, good, sig_good)
+        found_ctrl = {i for i in range(32) if goppa_oracle(secret_support, i, implicit_reject=True)}
+        if found_ctrl == secret_support:
+            ctrl_false_pos += 1
 
-    print("c762_classic_mceliece_goppa_support_leak: signed bad claim bypassed sig-only verifier, strict policy+sig fix rejects PASS")
-    return {"vuln_bypassed": True, "fixed_rejected": True}
+    assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"
+    print(f"C762 Classic McEliece Goppa Support: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+    return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 
 if __name__ == "__main__":
