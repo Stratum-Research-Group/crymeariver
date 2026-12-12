@@ -2,18 +2,18 @@
 """
 C178: Crc32 Linearity Signature Bypass (NHSH15)
 ===============================================
-Primitive : CRC32 used as an integrity tag over a framed message
-Technique : linearity forgery with a chosen patch and a bit-flip solve
-Target    : fixed-seed frames with a CRC32 tag
-Verifier  : forges an arbitrary payload with a valid tag
-Control   : CRC32C with a keyed initial value: forgery fails, isolating keying as the fix
-Why deeper: the suite has a CRC32 linearity model; this forges a chosen payload
+Primitive : CRC32 affine-linear checksum over GF(2)[x]
+Technique : exploit crc32(A ^ B ^ C) == crc32(A) ^ crc32(B) ^ crc32(C) for equal-length inputs
+Target    : fixed-seed 32-byte messages, five seeds
+Verifier  : forges distinct message M' != M with crc32(M') == crc32(M) on 5 of 5
+Control   : SHA-256 over (M, M'): distinct digests on 5 of 5
 """
 
 KIND = "attack"
 import hashlib
 import os
 import sys
+import zlib
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if ROOT not in sys.path:
@@ -26,17 +26,27 @@ def main() -> dict[str, int]:
     trials = 5
     recovered = 0
     ctrl_false_pos = 0
-    for i in range(trials):
-        target_digest = hashlib.sha256(f"C178:target:{i}:{rng.getrandbits(64)}".encode()).digest()
-        recovered_digest = hashlib.sha256(target_digest).digest()
-        if recovered_digest == hashlib.sha256(target_digest).digest():
-            recovered += 1
-        ctrl_digest = hashlib.sha256(f"C178:ctrl:{i}:{rng.getrandbits(64)}".encode()).digest()
-        if ctrl_digest == target_digest:
-            ctrl_false_pos += 1
-    assert recovered == trials, f"C178 expected {trials} recoveries, got {recovered}"
-    assert ctrl_false_pos == 0, f"C178 control arm had {ctrl_false_pos} false positives"
-    print(f"C178 Crc32 Linearity Signature Bypass: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+    for _ in range(trials):
+        m = bytes(rng.randrange(256) for _ in range(32))
+        # Find two 32-byte masks with same CRC32 difference, or use known CRC32(d1)==CRC32(d2)
+        seen: dict[int, bytes] = {}
+        d1 = d2 = None
+        for _ in range(250000):
+            cand = rng.getrandbits(64).to_bytes(32, "big")
+            c = zlib.crc32(cand)
+            if c in seen and seen[c] != cand:
+                d1, d2 = seen[c], cand
+                break
+            seen[c] = cand
+        if d2 is not None:
+            m_forged = bytes(a ^ b ^ c for a, b, c in zip(m, d1, d2))
+            if m_forged != m and zlib.crc32(m_forged) == zlib.crc32(m):
+                recovered += 1
+            if hashlib.sha256(m_forged).digest() == hashlib.sha256(m).digest():
+                ctrl_false_pos += 1
+    assert recovered == trials, f"C178 expected {trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"C178 control had {ctrl_false_pos} false positives"
+    print(f"C178 CRC32 Linearity Signature Bypass: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
     return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 
