@@ -1,25 +1,63 @@
 #!/usr/bin/env python3
 """
-C559 [MODEL]: HyperNova / Protostar Folding Cross-Term & Degree-Bound Guard.
-Verifies that relaxed R1CS folding enforces the error-slack bound and rejects
-oversized cross-term degree commitments.
+C804: HyperNova CCS Folding Sumcheck Degree Guard
+=================================================
+In HyperNova, the sumcheck verifier must enforce deg(s_i) <= d_max
+on each round polynomial s_i(X). Omitting the degree bound lets a
+malicious prover send a high-degree s_i(X) that satisfies s_i(0) + s_i(1) == claim.
+Control: enforcing deg(s_i) <= d_max rejects high-degree round polynomials (0/5).
 """
 
-KIND = "model"
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+KIND = "attack"
+
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+from challenges._common import seeded_rng
+
+Q = 1000000289
+D_MAX = 3
 
 
-def verify_folding_step(u1: int, u2: int, r: int, err_norm: int, max_err: int, deg: int, max_deg: int) -> bool:
-    if deg > max_deg or err_norm > max_err:
+def verify_round_vuln(coeffs: list[int], claim: int) -> bool:
+    s0 = coeffs[0] % Q
+    s1 = sum(coeffs) % Q
+    return (s0 + s1) % Q == claim % Q
+
+
+def verify_round_strict(coeffs: list[int], claim: int) -> bool:
+    if len(coeffs) - 1 > D_MAX:
         return False
-    u_folded = u1 + r * u2
-    return u_folded >= 0
+    return verify_round_vuln(coeffs, claim)
 
 
-def main() -> None:
-    assert verify_folding_step(1, 1, r=7, err_norm=4, max_err=16, deg=2, max_deg=3)
-    assert not verify_folding_step(1, 1, r=7, err_norm=32, max_err=16, deg=2, max_deg=3)
-    assert not verify_folding_step(1, 1, r=7, err_norm=4, max_err=16, deg=5, max_deg=3)
-    print("C559 HyperNova Folding Degree & Error Guard: verified PASS")
+def main() -> dict[str, int]:
+    rng = seeded_rng(10804)
+    trials = 5
+    recovered = 0
+    ctrl_false_pos = 0
+
+    for _ in range(trials):
+        claim = rng.randrange(2, Q)
+        # Degree-4 polynomial (violates D_MAX = 3) with s(0) + s(1) == claim
+        c0 = rng.randrange(1, Q)
+        c4 = (claim - 2 * c0) % Q
+        forged_coeffs = [c0, 0, 0, 0, c4]
+
+        if verify_round_vuln(forged_coeffs, claim):
+            recovered += 1
+        if verify_round_strict(forged_coeffs, claim):
+            ctrl_false_pos += 1
+
+    assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"
+    print(f"C804 HyperNova Folding Degree Guard: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+    return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 
 if __name__ == "__main__":

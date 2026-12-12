@@ -1,28 +1,58 @@
 #!/usr/bin/env python3
 """
-C560 [MODEL]: RISC-V zkVM Unconstrained Host-Hint ecall Witness Guard.
-Verifies that non-deterministic host-supplied ecall hints are range-checked
-and committed to the zkVM Fiat-Shamir transcript.
+C805: RISC-V zkVM ECALL Host-Witness Constraint Guard
+=====================================================
+In a RISC-V zkVM, ECALL reads host-supplied advice into a0.
+If the circuit omits post-ECALL verification of the host advice,
+a malicious prover can inject arbitrary forged values.
+Control: enforcing H(advice) == expected_digest rejects forged advice (0/5).
 """
 
+from __future__ import annotations
+
 import hashlib
+import hmac
+import sys
+from pathlib import Path
 
-KIND = "model"
+KIND = "attack"
+
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+from challenges._common import seeded_rng
 
 
-def verify_ecall_hint(hint_val: int, max_val: int, transcript_hash: bytes, expected_hash: bytes) -> bool:
-    if not (0 <= hint_val < max_val):
-        return False
-    return transcript_hash == expected_hash
+def ecall_vuln(advice: bytes) -> bool:
+    return len(advice) == 32
 
 
-def main() -> None:
-    h_ok = hashlib.sha256(b"zkvm-hint|42").digest()
-    h_bad = hashlib.sha256(b"zkvm-hint|99").digest()
-    assert verify_ecall_hint(42, 256, h_ok, h_ok)
-    assert not verify_ecall_hint(300, 256, h_ok, h_ok)
-    assert not verify_ecall_hint(42, 256, h_bad, h_ok)
-    print("C560 RISC-V zkVM ecall Witness Guard: verified PASS")
+def ecall_strict(advice: bytes, expected_digest: bytes) -> bool:
+    return hmac.compare_digest(hashlib.sha256(advice).digest(), expected_digest)
+
+
+def main() -> dict[str, int]:
+    rng = seeded_rng(10805)
+    trials = 5
+    recovered = 0
+    ctrl_false_pos = 0
+
+    for _ in range(trials):
+        honest_advice = rng.randbytes(32)
+        expected_digest = hashlib.sha256(honest_advice).digest()
+        forged_advice = rng.randbytes(32)
+        while forged_advice == honest_advice:
+            forged_advice = rng.randbytes(32)
+
+        if ecall_vuln(forged_advice):
+            recovered += 1
+        if ecall_strict(forged_advice, expected_digest):
+            ctrl_false_pos += 1
+
+    assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"
+    print(f"C805 RISC-V zkVM ECALL Witness: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+    return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 
 if __name__ == "__main__":
