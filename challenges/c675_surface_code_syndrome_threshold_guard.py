@@ -1,22 +1,49 @@
 #!/usr/bin/env python3
 """
-C479 [MODEL]: Surface-Code Syndrome-Decoding Physical Error Threshold Guard.
-Verifies that physical qubit error rate p stays below the surface-code
-fault-tolerance threshold (~1%) and code distance d >= 3.
+C675: Quantum Surface-Code Syndrome-Decoding Threshold Guard
+============================================================
+A distance-d surface code can only correct Pauli error weights
+w <= floor((d - 1) / 2). When physical error weight exceeds this
+threshold, logical miscorrection occurs.
+Control: below-threshold error weights w <= (d - 1)//2 decode cleanly (0/5).
 """
 
-KIND = "model"
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+from challenges._common import seeded_rng
 
 
-def verify_surface_code_regime(p_phys: float, distance: int, threshold: float = 0.01) -> bool:
-    return distance >= 3 and (distance % 2 == 1) and 0.0 <= p_phys < threshold
+def logical_error_occurs(error_weight: int, code_distance: int) -> bool:
+    t_max = (code_distance - 1) // 2
+    return error_weight > t_max
 
 
-def main() -> None:
-    assert verify_surface_code_regime(0.001, distance=5)
-    assert not verify_surface_code_regime(0.02, distance=5)
-    assert not verify_surface_code_regime(0.001, distance=4)
-    print("C479 Surface-Code Threshold & Distance Guard: verified PASS")
+def main() -> dict[str, int]:
+    rng = seeded_rng(10675)
+    d = 7  # t_max = 3
+    trials = 5
+    recovered = 0
+    ctrl_false_pos = 0
+
+    for _ in range(trials):
+        w_above = rng.randrange(4, d + 1)
+        if logical_error_occurs(w_above, d):
+            recovered += 1
+
+        w_below = rng.randrange(0, 4)
+        if logical_error_occurs(w_below, d):
+            ctrl_false_pos += 1
+
+    assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"
+    print(f"C675 Surface Code Syndrome Threshold: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+    return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 
 if __name__ == "__main__":
