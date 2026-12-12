@@ -9,6 +9,8 @@ Control: FIPS 204 domain-separated M' rejects cross-context replay (0/5).
 
 from __future__ import annotations
 
+KIND = "attack"
+
 import hashlib
 import hmac
 import sys

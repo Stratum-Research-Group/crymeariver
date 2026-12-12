@@ -11,6 +11,8 @@ rejects cross-KEM / downgraded combinations (0/5).
 
 from __future__ import annotations
 
+KIND = "attack"
+
 import hashlib
 import hmac
 import sys

@@ -10,6 +10,8 @@ Control: post-decryption noise flooding masks e and blocks recovery (0/5).
 
 from __future__ import annotations
 
+KIND = "attack"
+
 import sys
 from pathlib import Path
 

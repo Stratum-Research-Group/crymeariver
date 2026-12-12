@@ -10,6 +10,8 @@ Control: single-use FORS keypair (1 signature) prevents subset coverage (0/5).
 
 from __future__ import annotations
 
+KIND = "attack"
+
 import sys
 from pathlib import Path
 

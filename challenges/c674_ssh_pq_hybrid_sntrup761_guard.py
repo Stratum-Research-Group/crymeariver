@@ -10,6 +10,8 @@ Control: rejecting all-zero K_x25519 and binding both secrets blocks downgrade (
 
 from __future__ import annotations
 
+KIND = "attack"
+
 import hashlib
 import sys
 from pathlib import Path

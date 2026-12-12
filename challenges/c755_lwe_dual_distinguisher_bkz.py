@@ -9,6 +9,8 @@ Control: uniform random b has ~0 cosine correlation (0/5).
 
 from __future__ import annotations
 
+KIND = "attack"
+
 import math
 import sys
 from pathlib import Path

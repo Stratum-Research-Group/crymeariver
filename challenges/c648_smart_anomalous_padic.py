@@ -11,6 +11,8 @@ formal group kernel, so the p-adic lift fails (0/5).
 
 from __future__ import annotations
 
+KIND = "attack"
+
 import sys
 from pathlib import Path
 

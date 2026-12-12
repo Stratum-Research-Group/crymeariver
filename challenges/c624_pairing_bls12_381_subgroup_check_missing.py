@@ -9,6 +9,8 @@ so that a cofactor-cleared pairing check still passes.
 
 from __future__ import annotations
 
+KIND = "attack"
+
 import secrets
 
 # Safe-prime group: p = 2 * r + 1 with prime r and cofactor h = 2

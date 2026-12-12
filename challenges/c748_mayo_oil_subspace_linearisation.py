@@ -9,6 +9,8 @@ Control: full-rank whipping + o >= o_min blocks recovery (0/5).
 
 from __future__ import annotations
 
+KIND = "attack"
+
 import sys
 from pathlib import Path
 

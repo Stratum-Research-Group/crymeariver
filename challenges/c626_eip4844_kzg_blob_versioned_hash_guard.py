@@ -9,6 +9,8 @@ without binding C' to versioned_hash, an attacker can substitute any polynomial.
 
 from __future__ import annotations
 
+KIND = "attack"
+
 import hashlib
 import hmac
 import secrets

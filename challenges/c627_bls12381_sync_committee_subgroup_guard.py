@@ -9,6 +9,8 @@ an attacker can inject torsion or identity keys to forge aggregate checks.
 
 from __future__ import annotations
 
+KIND = "attack"
+
 import secrets
 
 R = 1000003

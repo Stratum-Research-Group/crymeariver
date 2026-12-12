@@ -10,6 +10,8 @@ Control: single-use Lamport OTS leaves complementary bits unrevealed (0/5).
 
 from __future__ import annotations
 
+KIND = "attack"
+
 import sys
 from pathlib import Path
 

@@ -9,6 +9,8 @@ Control: negacyclic Z_q[X]/(X^N + 1) has no X = 1 ring homomorphism (0/5).
 
 from __future__ import annotations
 
+KIND = "attack"
+
 import sys
 from pathlib import Path
 

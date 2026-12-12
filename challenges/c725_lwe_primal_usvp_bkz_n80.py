@@ -9,6 +9,8 @@ Control: when ||e||_2 exceeds the uSVP gap, uSVP fails (0/5).
 
 from __future__ import annotations
 
+KIND = "attack"
+
 import sys
 from pathlib import Path
 

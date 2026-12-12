@@ -9,6 +9,8 @@ Control: mismatched target outside sparse space yields 0/5 collisions.
 
 from __future__ import annotations
 
+KIND = "attack"
+
 import sys
 from pathlib import Path
 

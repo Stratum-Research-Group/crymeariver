@@ -9,6 +9,8 @@ Control: insufficient sample count yields no colliding pairs (0/5).
 
 from __future__ import annotations
 
+KIND = "attack"
+
 import sys
 from pathlib import Path
 

@@ -9,6 +9,8 @@ check lets an attacker pad a shorter walk with (s, -s) detours.
 
 from __future__ import annotations
 
+KIND = "attack"
+
 import secrets
 
 

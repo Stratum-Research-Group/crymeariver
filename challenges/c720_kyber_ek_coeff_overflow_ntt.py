@@ -9,6 +9,8 @@ Control: strict 0 <= t_i < 3329 check rejects out-of-range ek (0/5).
 
 from __future__ import annotations
 
+KIND = "attack"
+
 import sys
 from pathlib import Path
 

@@ -9,6 +9,8 @@ Control: fresh CSPRNG seed_A per keygen prevents precomputation (0/5).
 
 from __future__ import annotations
 
+KIND = "attack"
+
 import hmac
 import sys
 from pathlib import Path

@@ -9,6 +9,8 @@ Control: standard modulus q ~ O(n) blocks subfield reduction (0/5).
 
 from __future__ import annotations
 
+KIND = "attack"
+
 import sys
 from pathlib import Path
 

@@ -10,6 +10,8 @@ Control: when r does not divide p^d - 1 for d <= 6, the embedding fails (0/5).
 
 from __future__ import annotations
 
+KIND = "attack"
+
 import math
 import sys
 from pathlib import Path

@@ -9,6 +9,8 @@ producing off-curve points that fail the Jacobian curve equation.
 
 from __future__ import annotations
 
+KIND = "attack"
+
 import secrets
 
 # Short Weierstrass curve over F_p with a != -3 mod p

@@ -10,6 +10,8 @@ Control: full-entropy MPC-ceremony tau cannot be recovered by bounded BSGS (0/5)
 
 from __future__ import annotations
 
+KIND = "attack"
+
 import math
 import sys
 from pathlib import Path

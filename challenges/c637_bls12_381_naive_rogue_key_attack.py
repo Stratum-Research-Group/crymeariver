@@ -10,6 +10,8 @@ key cancellation.
 
 from __future__ import annotations
 
+KIND = "attack"
+
 import hashlib
 import secrets
 

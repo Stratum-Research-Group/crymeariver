@@ -9,6 +9,8 @@ Control: fixed-iteration constant-time BGF decoder leaks 0 timing bits (0/5).
 
 from __future__ import annotations
 
+KIND = "attack"
+
 import sys
 from pathlib import Path
 

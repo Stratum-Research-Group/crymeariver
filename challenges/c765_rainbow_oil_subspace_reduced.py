@@ -9,6 +9,8 @@ Control: unbalanced UOV (v >= 2*o) blocks oil-subspace recovery (0/5).
 
 from __future__ import annotations
 
+KIND = "attack"
+
 import sys
 from pathlib import Path
 

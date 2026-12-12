@@ -11,6 +11,8 @@ drift bias, yielding 0/5 key recovery.
 
 from __future__ import annotations
 
+KIND = "attack"
+
 import sys
 from pathlib import Path
 

@@ -10,6 +10,8 @@ Control: symmetric zero-mean CBD_eta has zero mean shift (0/5).
 
 from __future__ import annotations
 
+KIND = "attack"
+
 import sys
 from pathlib import Path
 

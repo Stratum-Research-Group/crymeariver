@@ -9,6 +9,8 @@ Control: cryptographic blocksize beta >= 380 exceeds 2^110, blocking sieving (0/
 
 from __future__ import annotations
 
+KIND = "attack"
+
 import sys
 from pathlib import Path
 

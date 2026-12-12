@@ -10,6 +10,8 @@ Control: standard non-overstretched modulus q ~ O(n) blocks subfield attack (0/5
 
 from __future__ import annotations
 
+KIND = "attack"
+
 import sys
 from pathlib import Path
 

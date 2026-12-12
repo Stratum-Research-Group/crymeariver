@@ -10,6 +10,8 @@ Control: larger noise |e_i| > 1 does not vanish on the degree-3 annihilator (0/5
 
 from __future__ import annotations
 
+KIND = "attack"
+
 import sys
 from pathlib import Path
 

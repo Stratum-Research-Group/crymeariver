@@ -10,6 +10,8 @@ Control: row-indexed expansion produces distinct rows (0/5 collisions).
 
 from __future__ import annotations
 
+KIND = "attack"
+
 import hashlib
 import hmac
 import sys

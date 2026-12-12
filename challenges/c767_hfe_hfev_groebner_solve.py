@@ -10,6 +10,8 @@ Control: high degree D >= 129 (or HFEv- modifiers) raises d_reg above bound (0/5
 
 from __future__ import annotations
 
+KIND = "attack"
+
 import math
 import sys
 from pathlib import Path

@@ -11,6 +11,8 @@ Control: strict order + Weil-pairing validation rejects perturbed points (0/5).
 
 from __future__ import annotations
 
+KIND = "attack"
+
 import hashlib
 import sys
 from pathlib import Path

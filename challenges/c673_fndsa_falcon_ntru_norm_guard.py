@@ -10,6 +10,8 @@ Control: strict l2-norm check rejects trivial (H(r || m), 0) forgeries (0/5).
 
 from __future__ import annotations
 
+KIND = "attack"
+
 import sys
 from pathlib import Path
 

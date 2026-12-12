@@ -10,6 +10,8 @@ Control: strict Gram-norm check rejects oversized vectors (0/5).
 
 from __future__ import annotations
 
+KIND = "attack"
+
 import sys
 from pathlib import Path
 

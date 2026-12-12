@@ -11,6 +11,8 @@ Control: strict validator-set hash + 2/3+1 power check rejects it (0/5).
 
 from __future__ import annotations
 
+KIND = "attack"
+
 import hashlib
 import hmac
 import sys

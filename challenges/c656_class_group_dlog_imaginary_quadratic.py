@@ -9,6 +9,8 @@ Control: target outside the smooth class-group subgroup fails (0/5).
 
 from __future__ import annotations
 
+KIND = "attack"
+
 import math
 import sys
 from pathlib import Path

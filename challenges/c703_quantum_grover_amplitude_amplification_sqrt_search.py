@@ -10,6 +10,8 @@ Control: unamplified uniform state (0 iterations) has prob 1/64 <= 0.02 (0/5).
 
 from __future__ import annotations
 
+KIND = "attack"
+
 import math
 import sys
 from pathlib import Path

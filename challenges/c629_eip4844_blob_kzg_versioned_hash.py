@@ -9,6 +9,8 @@ while verifying the 0x01-prefixed SHA-256 digest rejects it.
 
 from __future__ import annotations
 
+KIND = "attack"
+
 import hashlib
 import hmac
 import secrets

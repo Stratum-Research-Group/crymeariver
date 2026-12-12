@@ -10,6 +10,8 @@ Control: strict c_tilde' == c_tilde check rejects the forgery (0/5).
 
 from __future__ import annotations
 
+KIND = "attack"
+
 import hashlib
 import hmac
 import sys

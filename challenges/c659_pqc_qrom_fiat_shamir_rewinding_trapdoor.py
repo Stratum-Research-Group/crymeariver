@@ -11,6 +11,8 @@ Control: QROM-secure binding c = H(dom || pk || R || m) rejects forgery (0/5).
 
 from __future__ import annotations
 
+KIND = "attack"
+
 import hashlib
 import sys
 from pathlib import Path

@@ -10,6 +10,8 @@ Control: strict FIPS 203 modulus check rejects out-of-range ek (0/5).
 
 from __future__ import annotations
 
+KIND = "attack"
+
 import sys
 from pathlib import Path
 

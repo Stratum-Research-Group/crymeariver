@@ -10,6 +10,8 @@ Control: strict wt(e) == t check rejects non-t-weight vectors (0/5).
 
 from __future__ import annotations
 
+KIND = "attack"
+
 import sys
 from pathlib import Path
 

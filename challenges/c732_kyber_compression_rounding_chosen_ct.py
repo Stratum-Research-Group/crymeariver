@@ -9,6 +9,8 @@ Control: FO re-encryption check rejects crafted ciphertexts (0/5).
 
 from __future__ import annotations
 
+KIND = "attack"
+
 import hmac
 import sys
 from pathlib import Path

@@ -9,6 +9,8 @@ Control: when r does not divide p - 1, k > 1 and the F_p^* reduction fails (0/5)
 
 from __future__ import annotations
 
+KIND = "attack"
+
 import math
 import sys
 from pathlib import Path

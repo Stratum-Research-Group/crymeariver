@@ -10,6 +10,8 @@ Control: strict subgroup check Q^r == 1 rejects torsion-injected Q (0/5).
 
 from __future__ import annotations
 
+KIND = "attack"
+
 import sys
 from pathlib import Path
 

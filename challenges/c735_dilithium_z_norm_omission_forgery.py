@@ -9,6 +9,8 @@ Control: strict ||z||_inf < gamma_1 - beta rejects oversized z (0/5).
 
 from __future__ import annotations
 
+KIND = "attack"
+
 import sys
 from pathlib import Path
 

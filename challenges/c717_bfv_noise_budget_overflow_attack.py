@@ -10,6 +10,8 @@ Control: noise |e| < q / (2*t) decodes m cleanly (0/5).
 
 from __future__ import annotations
 
+KIND = "attack"
+
 import sys
 from pathlib import Path
 

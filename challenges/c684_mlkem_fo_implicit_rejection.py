@@ -10,6 +10,8 @@ Control: implicit rejection returns pseudorandom J(z || ct) with no oracle leak 
 
 from __future__ import annotations
 
+KIND = "attack"
+
 import hashlib
 import hmac
 import sys

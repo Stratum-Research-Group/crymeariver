@@ -10,6 +10,8 @@ Control: prime N has no non-trivial factors (0/5).
 
 from __future__ import annotations
 
+KIND = "attack"
+
 import math
 import sys
 from pathlib import Path

@@ -9,6 +9,8 @@ Control: cryptographic error weight w >= 64 exceeds budget (0/5).
 
 from __future__ import annotations
 
+KIND = "attack"
+
 import math
 import sys
 from pathlib import Path

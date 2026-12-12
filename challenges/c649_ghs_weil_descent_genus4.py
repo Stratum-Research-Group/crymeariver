@@ -12,6 +12,8 @@ produces no low-genus cover and key recovery fails (0/5).
 
 from __future__ import annotations
 
+KIND = "attack"
+
 import math
 import sys
 from pathlib import Path

@@ -9,6 +9,8 @@ Control: full FIPS 205 H_msg(R || PK.seed || PK.root || M) isolates keys (0/5).
 
 from __future__ import annotations
 
+KIND = "attack"
+
 import hashlib
 import hmac
 import sys

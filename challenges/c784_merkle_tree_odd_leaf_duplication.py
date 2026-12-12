@@ -9,6 +9,8 @@ Control: committing to leaf count H(len(leaves) || root) rejects [A, B, C, C] (0
 
 from __future__ import annotations
 
+KIND = "attack"
+
 import hashlib
 import hmac
 import sys

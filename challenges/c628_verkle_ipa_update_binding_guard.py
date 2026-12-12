@@ -10,6 +10,8 @@ update equation, an attacker can forge arbitrary leaf-update transitions.
 
 from __future__ import annotations
 
+KIND = "attack"
+
 import secrets
 
 Q = 1000000289

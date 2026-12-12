@@ -9,6 +9,8 @@ Control: noise |e| < delta / 2 decodes to the exact LUT bin (0/5).
 
 from __future__ import annotations
 
+KIND = "attack"
+
 import sys
 from pathlib import Path
 

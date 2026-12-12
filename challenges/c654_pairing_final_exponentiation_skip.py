@@ -11,6 +11,8 @@ Control: applying the full final exponentiation (p^k - 1)/r rejects it (0/5).
 
 from __future__ import annotations
 
+KIND = "attack"
+
 import sys
 from pathlib import Path
 
