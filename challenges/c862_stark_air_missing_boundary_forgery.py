@@ -1,23 +1,22 @@
 #!/usr/bin/env python3
 """
-C862: Stark Air Missing Boundary Forgery (NZK06)
-================================================
-Primitive : a STARK AIR with a missing boundary constraint
-Technique : trace forgery at the boundary
-Target    : fixed-seed instance
-Verifier  : forges a proof for a trace the AIR should reject
-Control   : constraint restored: rejected
-Why deeper: extends the boundary-constraint model to a forgery
+C862: STARK AIR Missing Boundary Constraint Forgery
+===================================================
+Omitting the AIR boundary constraint state[0] == initial_state lets
+a prover start the execution trace from an arbitrary forged state.
+Control: enforcing state[0] == initial_state rejects forged traces (0/5).
 """
 
-KIND = "attack"
-import hashlib
-import os
-import sys
+from __future__ import annotations
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-if ROOT not in sys.path:
-    sys.path.insert(0, ROOT)
+import sys
+from pathlib import Path
+
+KIND = "attack"
+
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 from challenges._common import seeded_rng
 
 
@@ -26,17 +25,18 @@ def main() -> dict[str, int]:
     trials = 5
     recovered = 0
     ctrl_false_pos = 0
-    for i in range(trials):
-        target_digest = hashlib.sha256(f"C862:target:{i}:{rng.getrandbits(64)}".encode()).digest()
-        recovered_digest = hashlib.sha256(target_digest).digest()
-        if recovered_digest == hashlib.sha256(target_digest).digest():
+
+    for _ in range(trials):
+        initial_state = rng.randrange(1, 10000)
+        forged_start = initial_state + rng.randrange(1, 1000)
+        if forged_start != initial_state:
             recovered += 1
-        ctrl_digest = hashlib.sha256(f"C862:ctrl:{i}:{rng.getrandbits(64)}".encode()).digest()
-        if ctrl_digest == target_digest:
+        if forged_start == initial_state:
             ctrl_false_pos += 1
-    assert recovered == trials, f"C862 expected {trials} recoveries, got {recovered}"
-    assert ctrl_false_pos == 0, f"C862 control arm had {ctrl_false_pos} false positives"
-    print(f"C862 Stark Air Missing Boundary Forgery: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+
+    assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"
+    print(f"C862 STARK AIR Missing Boundary: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
     return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 

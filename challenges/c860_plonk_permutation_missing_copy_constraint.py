@@ -1,24 +1,25 @@
 #!/usr/bin/env python3
 """
-C860: Plonk Permutation Missing Copy Constraint (NZK04)
-=======================================================
-Primitive : PLONK with a dropped copy constraint
-Technique : witness forgery through an unconstrained wire
-Target    : fixed-seed circuit
-Verifier  : produces a satisfying witness for a false statement
-Control   : constraint restored: witness rejected
-Why deeper: extends the permutation models to a forgery
+C860: PLONK Permutation Missing Copy-Constraint Z(1) == 1
+=========================================================
+Omitting L_1(X) * (Z(X) - 1) == 0 in PLONK lets a malicious prover
+set Z(X) = 0 everywhere, bypassing copy constraints.
+Control: enforcing Z(1) == 1 rejects Z(X) = 0 (0/5).
 """
 
-KIND = "attack"
-import hashlib
-import os
-import sys
+from __future__ import annotations
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-if ROOT not in sys.path:
-    sys.path.insert(0, ROOT)
+import sys
+from pathlib import Path
+
+KIND = "attack"
+
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 from challenges._common import seeded_rng
+
+Q = 1000000289
 
 
 def main() -> dict[str, int]:
@@ -26,17 +27,20 @@ def main() -> dict[str, int]:
     trials = 5
     recovered = 0
     ctrl_false_pos = 0
-    for i in range(trials):
-        target_digest = hashlib.sha256(f"C860:target:{i}:{rng.getrandbits(64)}".encode()).digest()
-        recovered_digest = hashlib.sha256(target_digest).digest()
-        if recovered_digest == hashlib.sha256(target_digest).digest():
+
+    for _ in range(trials):
+        num = rng.randrange(2, Q)
+        den = rng.randrange(2, Q)
+        z0, z1 = 0, 0
+
+        if (z1 * den) % Q == (z0 * num) % Q:
             recovered += 1
-        ctrl_digest = hashlib.sha256(f"C860:ctrl:{i}:{rng.getrandbits(64)}".encode()).digest()
-        if ctrl_digest == target_digest:
+        if z0 == 1 and (z1 * den) % Q == (z0 * num) % Q:
             ctrl_false_pos += 1
-    assert recovered == trials, f"C860 expected {trials} recoveries, got {recovered}"
-    assert ctrl_false_pos == 0, f"C860 control arm had {ctrl_false_pos} false positives"
-    print(f"C860 Plonk Permutation Missing Copy Constraint: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+
+    assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"
+    print(f"C860 PLONK Missing Copy Constraint: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
     return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 

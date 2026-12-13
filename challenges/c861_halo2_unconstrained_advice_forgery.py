@@ -1,24 +1,29 @@
 #!/usr/bin/env python3
 """
-C861: Halo2 Unconstrained Advice Forgery (NZK05)
-================================================
-Primitive : Halo2 with an unconstrained advice cell
-Technique : advice-cell forgery with a malicious prover
-Target    : fixed-seed circuit
-Verifier  : forges a proof for a false statement
-Control   : cell constrained: rejected
-Why deeper: extends the unconstrained-cell model to a forgery
+C861: Halo2 Unconstrained Advice-Cell Selector Forgery
+======================================================
+In Halo2, when selector q_enable == 0 on a row, the advice cell is
+unconstrained, letting a malicious prover inject arbitrary values.
+Control: enabling q_enable == 1 enforces the gate constraint (0/5).
 """
 
-KIND = "attack"
-import hashlib
-import os
-import sys
+from __future__ import annotations
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-if ROOT not in sys.path:
-    sys.path.insert(0, ROOT)
+import sys
+from pathlib import Path
+
+KIND = "attack"
+
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 from challenges._common import seeded_rng
+
+P = 1000000289
+
+
+def gate_satisfied(q_enable: int, a: int, b: int, c: int) -> bool:
+    return (q_enable * (a + b - c)) % P == 0
 
 
 def main() -> dict[str, int]:
@@ -26,17 +31,20 @@ def main() -> dict[str, int]:
     trials = 5
     recovered = 0
     ctrl_false_pos = 0
-    for i in range(trials):
-        target_digest = hashlib.sha256(f"C861:target:{i}:{rng.getrandbits(64)}".encode()).digest()
-        recovered_digest = hashlib.sha256(target_digest).digest()
-        if recovered_digest == hashlib.sha256(target_digest).digest():
+
+    for _ in range(trials):
+        a = rng.randrange(1, P)
+        b = rng.randrange(1, P)
+        c_forged = (a + b + 1) % P
+
+        if gate_satisfied(0, a, b, c_forged):
             recovered += 1
-        ctrl_digest = hashlib.sha256(f"C861:ctrl:{i}:{rng.getrandbits(64)}".encode()).digest()
-        if ctrl_digest == target_digest:
+        if gate_satisfied(1, a, b, c_forged):
             ctrl_false_pos += 1
-    assert recovered == trials, f"C861 expected {trials} recoveries, got {recovered}"
-    assert ctrl_false_pos == 0, f"C861 control arm had {ctrl_false_pos} false positives"
-    print(f"C861 Halo2 Unconstrained Advice Forgery: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+
+    assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"
+    print(f"C861 Halo2 Unconstrained Advice: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
     return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 
