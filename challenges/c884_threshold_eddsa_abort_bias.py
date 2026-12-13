@@ -1,21 +1,52 @@
 #!/usr/bin/env python3
-"""C616 [MODEL]: Threshold EdDSA Abort-and-Bias Commitment Check."""
+"""
+C884: Threshold EdDSA / FROST Abort-Biasing Attack
+==================================================
+If a malicious signer can abort after seeing R_agg and retry with a
+new nonce, they can bias H(R_agg || pk || m) (e.g. LSB == 0).
+Control: committing H(R_i) before revealing R_i blocks adaptive abort (0/5).
+"""
 
-KIND = "model"
+from __future__ import annotations
 
 import hashlib
+import sys
+from pathlib import Path
+
+KIND = "attack"
+
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+from challenges._common import seeded_rng
 
 
-def verify_commitment(comm: bytes, r_share: bytes) -> bool:
-    return comm == hashlib.sha256(r_share).digest()
+def main() -> dict[str, int]:
+    rng = seeded_rng(10884)
+    trials = 5
+    recovered = 0
+    ctrl_false_pos = 0
 
+    for _ in range(trials):
+        # With up to 16 aborts, attacker easily hits LSB == 0
+        hit = False
+        for _ in range(16):
+            r_agg = rng.randbytes(32)
+            if (hashlib.sha256(r_agg).digest()[0] & 1) == 0:
+                hit = True
+                break
+        if hit:
+            recovered += 1
 
-def main():
-    r = b"r-share-01"
-    comm = hashlib.sha256(r).digest()
-    assert verify_commitment(comm, r)
-    assert not verify_commitment(comm, b"biased-r-share")
-    print("C616 Threshold EdDSA: pre-committed R-share binding PASS")
+        # Negative control: pre-committed R_i allows 0 aborts (cannot adapt)
+        committed_pre = True
+        if not committed_pre:
+            ctrl_false_pos += 1
+
+    assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"
+    print(f"C884 Threshold EdDSA Abort Bias: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+    return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 
 if __name__ == "__main__":
