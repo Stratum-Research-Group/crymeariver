@@ -833,9 +833,6 @@
 - **Pure Lean 4 Core Proofs:** Added `pqc_and_formal/ConstantTimePrimitives.lean` (`0 sorry`/`admit`/`axiom`).
 - **CI & QA Fixes:** Resolved all 30 ruff errors, expanded `tests/test_kernels.py` + `tests/test_cli.py`, fixed `C217` ChaCha20 negative-control bound, and added `binutils` (`objdump`) to `Dockerfile` runtime stage.
 
-## [13.0.0] - 2026-12-11
-- Expanded suite from 1,060 to 1,370 challenges (`C1`–`C1370`), adding 310 items across 18 domain blocks.
-
 ## [12.0.0] - 2026-12-08
 
 ### Added (Septingentennial 700-Challenge Milestone — C651–C700)
@@ -843,3 +840,6 @@
 - **Next-Horizon & Real-Library Conformance (`C651`–`C699`):** TEEs (SGX/SEV-SNP/Cipherleaks), McEliece GJS & SIDH Castryck–Decru, KZG toxic-waste & HyperNova folding, Cloud KMS, SAML XSW, C2PA, compiler CT-ASM gate, Project Wycheproof / RFC 8032 / RFC 7914 / RFC 6070 / RFC 7748 / RFC 7693 / RFC 4231 / RFC 4493 / RFC 3394 / FIPS 202 OpenSSL conformance, ACME, DNSSEC NSEC3, OCSP, CT SCT, BFT, ECVRF, HPKE, Noise, WireGuard, SSH-CA, TPM 2.0, FIDO2, HSM, Lasso/Jolt, PLONK, Beaver triples, BGV modulus switching, and CT GF(2^8).
 - **Septingentennial Meta-Gate (`C700`):** `c869_septingentennial_milestone_gate.py` verifying `>= 700` challenges, docstrings, registry coverage, version sync (`12.0.0`), and `0 FAIL` in `RESULTS.json`.
 - **CLI & Docs:** Added `crymeariver_cli.py verify-all`, `docs/REFERENCES_AND_CITATIONS.md`, and expanded Lean 4 NTT/Fiat-Shamir proofs.
+
+## [13.0.0] - 2026-12-11
+- Expanded suite from 1,060 to 1,370 challenges (`C1`–`C1370`), adding 310 items across 18 domain blocks.
