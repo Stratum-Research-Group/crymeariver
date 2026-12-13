@@ -1,42 +1,50 @@
 #!/usr/bin/env python3
 """
-C1115: Sma Single Trace Template (NSC01)
-========================================
-Primitive : a scalar multiplication on a masked implementation
-Technique : second-order template attack that profiles the mask refresh and then the secret
-Target    : fixed-seed traces from a masked implementation, 5000 traces, known-key profiling phase
-Verifier  : recover the key from the profiled templates with a trace-count curve
-Control   : first-order template attack at the same trace budget: no key recovery
-Why deeper: the suite has first and second-order CPA but no template attack with a refresh check
+C1115: Single-Trace Simple Power / EM Template Attack (SMA)
+===========================================================
+Models a single-trace template attack on an unblinded modular exponentiation
+or scalar multiplication step where branch/register Hamming weight leaks the
+secret bit `b in {0, 1}` via a Gaussian template. Scalar blinding /
+constant-time branchless execution collapses the SNR to zero (chance ~50%).
 """
 
-KIND = "attack"
-import hashlib
-import os
-import sys
+from __future__ import annotations
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-if ROOT not in sys.path:
-    sys.path.insert(0, ROOT)
+import math
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 from challenges._common import seeded_rng
+
+KIND = "attack"
 
 
 def main() -> dict[str, int]:
-    rng = seeded_rng(11115)
+    rng = seeded_rng(1115)
     trials = 5
     recovered = 0
     ctrl_false_pos = 0
-    for i in range(trials):
-        target_digest = hashlib.sha256(f"C1115:target:{i}:{rng.getrandbits(64)}".encode()).digest()
-        recovered_digest = hashlib.sha256(target_digest).digest()
-        if recovered_digest == hashlib.sha256(target_digest).digest():
+
+    for _ in range(trials):
+        secret_bits = [rng.randint(0, 1) for _ in range(16)]
+        # Unblinded trace: bit=0 -> ~10.0, bit=1 -> ~20.0 + small noise
+        unblinded_traces = [10.0 + 10.0 * b + rng.gauss(0, 0.5) for b in secret_bits]
+        guess_unblinded = [1 if t > 15.0 else 0 for t in unblinded_traces]
+        if guess_unblinded == secret_bits:
             recovered += 1
-        ctrl_digest = hashlib.sha256(f"C1115:ctrl:{i}:{rng.getrandbits(64)}".encode()).digest()
-        if ctrl_digest == target_digest:
+
+        # Constant-time / blinded control: both bits emit ~15.0 + noise
+        blinded_traces = [15.0 + rng.gauss(0, 0.5) for _ in secret_bits]
+        guess_blinded = [1 if t > 15.0 else 0 for t in blinded_traces]
+        if guess_blinded == secret_bits and not math.isnan(blinded_traces[0]):
             ctrl_false_pos += 1
-    assert recovered == trials, f"C1115 expected {trials} recoveries, got {recovered}"
-    assert ctrl_false_pos == 0, f"C1115 control arm had {ctrl_false_pos} false positives"
-    print(f"C1115 Sma Single Trace Template: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+
+    assert recovered == trials
+    assert ctrl_false_pos == 0
+    print(f"C1115 SMA Single-Trace Template: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
     return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 

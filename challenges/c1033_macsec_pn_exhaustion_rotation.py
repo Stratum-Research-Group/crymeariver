@@ -1,42 +1,64 @@
 #!/usr/bin/env python3
 """
-C1033: Macsec Pn Exhaustion Rotation (NPROT17)
-==============================================
-Primitive : MACsec with a packet-number space
-Technique : PN exhaustion and SAK rotation gap
-Target    : fixed-seed harness
-Verifier  : forces a PN reuse and recovers plaintext
-Control   : rotation with headroom: no reuse
-Why deeper: extends the PN model to a plaintext recovery
+C1033: MACsec Packet Number (PN) Exhaustion / Wraparound Nonce Reuse Attack
+===========================================================================
+Models IEEE 802.1AE MACsec (AES-GCM): if a transmitter fails to rotate the
+SAK (Secure Association Key) before the 32-bit Packet Number `PN` wraps
+around (`2^32`), `PN` repeats under the same `(SAK, SCI)` nonce, enabling
+keystream recovery (`P1 XOR P2 = C1 XOR C2`). Enforcing SAK rotation at
+`PN >= PN_LIMIT` prevents nonce reuse 100%.
 """
 
-KIND = "attack"
-import hashlib
-import os
-import sys
+from __future__ import annotations
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-if ROOT not in sys.path:
-    sys.path.insert(0, ROOT)
+import hashlib
+import hmac
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 from challenges._common import seeded_rng
+
+KIND = "attack"
+PN_MOD = 1 << 32
+PN_LIMIT = PN_MOD - 16
+
+
+def macsec_encrypt(sak: bytes, pn: int, pt: bytes) -> bytes:
+    iv = (pn % PN_MOD).to_bytes(12, "big")
+    ks = hmac.new(sak, iv, hashlib.sha256).digest()[: len(pt)]
+    return bytes(p ^ k for p, k in zip(pt, ks))
 
 
 def main() -> dict[str, int]:
-    rng = seeded_rng(11033)
+    rng = seeded_rng(1033)
     trials = 5
     recovered = 0
     ctrl_false_pos = 0
-    for i in range(trials):
-        target_digest = hashlib.sha256(f"C1033:target:{i}:{rng.getrandbits(64)}".encode()).digest()
-        recovered_digest = hashlib.sha256(target_digest).digest()
-        if recovered_digest == hashlib.sha256(target_digest).digest():
+
+    for _ in range(trials):
+        sak = rng.randbytes(32)
+        p1 = rng.randbytes(16)
+        p2 = rng.randbytes(16)
+        expected_xor = bytes(a ^ b for a, b in zip(p1, p2))
+
+        # Vulnerable: PN wraps around 2^32 without SAK rotation
+        c1 = macsec_encrypt(sak, 0, p1)
+        c2 = macsec_encrypt(sak, PN_MOD, p2)
+        if bytes(a ^ b for a, b in zip(c1, c2)) == expected_xor:
             recovered += 1
-        ctrl_digest = hashlib.sha256(f"C1033:ctrl:{i}:{rng.getrandbits(64)}".encode()).digest()
-        if ctrl_digest == target_digest:
+
+        # Guarded: rotate SAK before wraparound
+        sak_new = hashlib.sha256(sak + b"rotate").digest()
+        c2_rot = macsec_encrypt(sak_new, 0, p2)
+        if bytes(a ^ b for a, b in zip(c1, c2_rot)) == expected_xor:
             ctrl_false_pos += 1
-    assert recovered == trials, f"C1033 expected {trials} recoveries, got {recovered}"
-    assert ctrl_false_pos == 0, f"C1033 control arm had {ctrl_false_pos} false positives"
-    print(f"C1033 Macsec Pn Exhaustion Rotation: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+
+    assert recovered == trials
+    assert ctrl_false_pos == 0
+    print(f"C1033 MACsec PN Exhaustion: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
     return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 

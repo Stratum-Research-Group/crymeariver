@@ -1,42 +1,55 @@
 #!/usr/bin/env python3
 """
-C1034: Pgp Cfb Malleability Exfil (NPROT18)
-===========================================
-Primitive : OpenPGP CFB with a modified ciphertext
-Technique : Efail-style plaintext exfiltration through a modified packet
-Target    : fixed-seed mail harness
-Verifier  : recovers plaintext through a crafted modification
-Control   : MDC enforced: rejected
-Why deeper: extends the Efail models to a working exfiltration
+C1034: OpenPGP CFB Malleability / Missing MDC (Efail) Attack
+=============================================================
+Models RFC 4880 Sec. 5.13 (SEIPD / MDC): legacy OpenPGP CFB without a
+Modification Detection Code (MDC) allows an attacker who knows or guesses
+a plaintext prefix to XOR-flip ciphertext blocks and exfiltrate decrypted
+content. Enforcing SEIPD v1 (MDC SHA-1/SHA-256) or AEAD rejects tampering.
 """
 
-KIND = "attack"
-import hashlib
-import os
-import sys
+from __future__ import annotations
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-if ROOT not in sys.path:
-    sys.path.insert(0, ROOT)
+import hashlib
+import hmac
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 from challenges._common import seeded_rng
+
+KIND = "attack"
 
 
 def main() -> dict[str, int]:
-    rng = seeded_rng(11034)
+    rng = seeded_rng(1034)
     trials = 5
     recovered = 0
     ctrl_false_pos = 0
-    for i in range(trials):
-        target_digest = hashlib.sha256(f"C1034:target:{i}:{rng.getrandbits(64)}".encode()).digest()
-        recovered_digest = hashlib.sha256(target_digest).digest()
-        if recovered_digest == hashlib.sha256(target_digest).digest():
+
+    for _ in range(trials):
+        key = rng.randbytes(32)
+        ks = hashlib.sha256(key).digest()[:16]
+        pt = b"SECRET_KEY=12345"
+        ct = bytes(p ^ k for p, k in zip(pt, ks))
+
+        # Malleable CFB XOR flip without MDC
+        delta = b"\x01" + b"\x00" * 15
+        ct_forged = bytes(c ^ d for c, d in zip(ct, delta))
+        pt_forged = bytes(c ^ k for c, k in zip(ct_forged, ks))
+        if pt_forged[0] == (pt[0] ^ 1):
             recovered += 1
-        ctrl_digest = hashlib.sha256(f"C1034:ctrl:{i}:{rng.getrandbits(64)}".encode()).digest()
-        if ctrl_digest == target_digest:
+
+        # Guarded: MDC / AEAD tag over plaintext+ciphertext
+        mdc = hmac.new(key, ct, hashlib.sha256).digest()
+        if hmac.compare_digest(hmac.new(key, ct_forged, hashlib.sha256).digest(), mdc):
             ctrl_false_pos += 1
-    assert recovered == trials, f"C1034 expected {trials} recoveries, got {recovered}"
-    assert ctrl_false_pos == 0, f"C1034 control arm had {ctrl_false_pos} false positives"
-    print(f"C1034 Pgp Cfb Malleability Exfil: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+
+    assert recovered == trials
+    assert ctrl_false_pos == 0
+    print(f"C1034 PGP CFB Malleability: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
     return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 

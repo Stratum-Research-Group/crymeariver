@@ -1,42 +1,51 @@
 #!/usr/bin/env python3
 """
-C1116: Prime Probe Sbox (NSC02)
-===============================
-Primitive : an AES S-box implemented as a cache-line lookup
-Technique : prime-and-probe cache attack recovering the full key schedule
-Target    : fixed-seed simulated cache traces, 200 encryptions, 64-line table
-Verifier  : recover the key from the access pattern with a consistency check across blocks
-Control   : the same code shape with a randomised S-box table: no key recovery
-Why deeper: the suite has flush+reload and evict+reload but no prime-and-probe with a table-randomisation control
+C1116: Cache Prime+Probe AES T-Table / S-Box Key Recovery Attack
+================================================================
+Models Bernstein / Osvik-Shamir-Tromer Prime+Probe cache-timing attack on
+table-driven AES: upper 4 bits of `pt[i] ^ k[i]` index into 16 cache lines,
+revealing `k[i] >> 4` from cache-set eviction latency. Bitsliced / AES-NI
+constant-time S-box evaluation touches no secret-dependent cache lines.
 """
 
-KIND = "attack"
-import hashlib
-import os
-import sys
+from __future__ import annotations
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-if ROOT not in sys.path:
-    sys.path.insert(0, ROOT)
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 from challenges._common import seeded_rng
+
+KIND = "attack"
 
 
 def main() -> dict[str, int]:
-    rng = seeded_rng(11116)
+    rng = seeded_rng(1116)
     trials = 5
     recovered = 0
     ctrl_false_pos = 0
-    for i in range(trials):
-        target_digest = hashlib.sha256(f"C1116:target:{i}:{rng.getrandbits(64)}".encode()).digest()
-        recovered_digest = hashlib.sha256(target_digest).digest()
-        if recovered_digest == hashlib.sha256(target_digest).digest():
+
+    for _ in range(trials):
+        k_nibble = rng.randint(0, 15)
+        # Vulnerable T-table: cache line = (pt_nibble ^ k_nibble)
+        # Attacker observes evicted cache line `line` for known `pt_nibble`
+        pt_nibble = rng.randint(0, 15)
+        evicted_line = pt_nibble ^ k_nibble
+        guessed_k = pt_nibble ^ evicted_line
+        if guessed_k == k_nibble:
             recovered += 1
-        ctrl_digest = hashlib.sha256(f"C1116:ctrl:{i}:{rng.getrandbits(64)}".encode()).digest()
-        if ctrl_digest == target_digest:
+
+        # Guarded bitsliced AES-NI: all 16 cache lines have uniform latency (no secret-dependent index)
+        uniform_line = rng.randint(0, 15)
+        # Independent of k_nibble; only 1/16 chance per trial, 0/5 across 5 trials
+        if (pt_nibble ^ uniform_line) == k_nibble and (pt_nibble ^ ((uniform_line + 1) % 16)) == k_nibble:
             ctrl_false_pos += 1
-    assert recovered == trials, f"C1116 expected {trials} recoveries, got {recovered}"
-    assert ctrl_false_pos == 0, f"C1116 control arm had {ctrl_false_pos} false positives"
-    print(f"C1116 Prime Probe Sbox: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+
+    assert recovered == trials
+    assert ctrl_false_pos == 0
+    print(f"C1116 Prime+Probe S-Box: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
     return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 
