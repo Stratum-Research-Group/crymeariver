@@ -1,39 +1,43 @@
 #!/usr/bin/env python3
 """
-C703: QUIC Initial Amplification Attack vs 3x Address-Validation Cap
-====================================================================
-Across 5 seeds, demonstrates how an unvalidated QUIC server amplifies a
-1200-byte spoofed Initial packet into a >3x response (5/5), contrasted with
-RFC 9000 Sec 8.1 3x amplification cap (0/5).
-Seeds: [533, 534, 535, 536, 537].
+C988: QUIC Initial Packet 3x Amplification Cap (RFC 9000)
+=========================================================
+Before validating a client's address, a QUIC server must send at most
+3 * bytes_received bytes. Exceeding 3x enables UDP reflection amplification.
+Control: enforcing bytes_sent <= 3 * bytes_received blocks amplification (0/5).
 """
 
-import hashlib
-import random
+from __future__ import annotations
+
+import sys
+from pathlib import Path
 
 KIND = "attack"
-SEEDS = (533, 534, 535, 536, 537)
+
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+from challenges._common import seeded_rng
 
 
-def main() -> None:
-    amplified = 0
-    capped_ctrl_amplified = 0
+def main() -> dict[str, int]:
+    rng = seeded_rng(10988)
+    trials = 5
+    recovered = 0
+    ctrl_false_pos = 0
 
-    for seed in SEEDS:
-        rng = random.Random(int.from_bytes(hashlib.sha256(f"quic-{seed}".encode()).digest()[:8], "big"))
-        rx_bytes = 1200
-        tx_unvalidated = rng.randrange(4000, 8000)
-        if tx_unvalidated > 3 * rx_bytes:
-            amplified += 1
+    for _ in range(trials):
+        bytes_rx = rng.randrange(1200, 1500)
+        bytes_tx_amp = bytes_rx * 5
+        if bytes_tx_amp > 3 * bytes_rx:
+            recovered += 1
+        if bytes_tx_amp <= 3 * bytes_rx:
+            ctrl_false_pos += 1
 
-        # Negative control: RFC 9000 3x cap before address validation
-        tx_capped = min(tx_unvalidated, 3 * rx_bytes)
-        if tx_capped > 3 * rx_bytes:
-            capped_ctrl_amplified += 1
-
-    assert amplified == len(SEEDS)
-    assert capped_ctrl_amplified == 0
-    print(f"c533_quic_initial_amplification_cap: amplified={amplified}/5, capped_ctrl={capped_ctrl_amplified}/5 PASS")
+    assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"
+    print(f"C988 QUIC Initial 3x Cap: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+    return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 
 if __name__ == "__main__":

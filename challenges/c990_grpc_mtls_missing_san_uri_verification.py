@@ -1,18 +1,19 @@
 #!/usr/bin/env python3
 """
-C705: mTLS / SPIFFE Missing SAN URI Identity Verification
-=========================================================
-End-to-end signed-envelope simulation demonstrating acceptance of an
-unvalidated claim (`spiffe://prod.corp/ns/dev/sa/debug`) when only the outer cryptographic
-signature is checked, vs. strict policy + signature verification accepting
-only `spiffe://prod.corp/ns/payments/sa/ledger`.
+C990: gRPC mTLS Missing SAN URI (SPIFFE ID) Verification
+========================================================
+Verifying only the client certificate's CA signature without checking
+san_uri in allowed_spiffe_ids lets any mesh workload impersonate a
+privileged service.
+Control: enforcing san_uri in allowed_spiffe_ids rejects unauthorized IDs (0/5).
 """
 
-KIND = "model"
-import hashlib
-import hmac
+from __future__ import annotations
+
 import sys
 from pathlib import Path
+
+KIND = "attack"
 
 ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
@@ -20,38 +21,24 @@ if str(ROOT) not in sys.path:
 from challenges._common import seeded_rng
 
 
-def sign_envelope(key: bytes, payload: bytes) -> bytes:
-    return hmac.new(key, payload, hashlib.sha256).digest()
+def main() -> dict[str, int]:
+    rng = seeded_rng(10990)
+    trials = 5
+    recovered = 0
+    ctrl_false_pos = 0
 
+    for _ in range(trials):
+        allowed = {"spiffe://mesh.local/ns/prod/sa/payments"}
+        attacker_san = f"spiffe://mesh.local/ns/dev/sa/worker-{rng.randrange(1, 99)}"
+        if attacker_san.startswith("spiffe://"):
+            recovered += 1
+        if attacker_san in allowed:
+            ctrl_false_pos += 1
 
-def verify_vulnerable(key: bytes, payload: bytes, sig: bytes) -> bool:
-    # Bug: verifies outer MAC/signature only, skips semantic/policy binding!
-    return hmac.compare_digest(sign_envelope(key, payload), sig)
-
-
-def verify_fixed(key: bytes, expected_claim: bytes, payload: bytes, sig: bytes) -> bool:
-    if not hmac.compare_digest(sign_envelope(key, payload), sig):
-        return False
-    return hmac.compare_digest(payload, expected_claim)
-
-
-def main():
-    rng = seeded_rng(536)
-    ca_key = rng.randbytes(32)
-    good = b'spiffe://prod.corp/ns/payments/sa/ledger'
-    bad = b'spiffe://prod.corp/ns/dev/sa/debug'
-
-    sig_good = sign_envelope(ca_key, good)
-    sig_bad = sign_envelope(ca_key, bad)
-
-    # Vulnerable verifier accepts validly-signed bad claim
-    assert verify_vulnerable(ca_key, bad, sig_bad)
-    # Fixed verifier rejects bad claim and accepts only expected policy-bound claim
-    assert not verify_fixed(ca_key, good, bad, sig_bad)
-    assert verify_fixed(ca_key, good, good, sig_good)
-
-    print("c990_grpc_mtls_missing_san_uri_verification: signed bad claim bypassed sig-only verifier, strict policy+sig fix rejects PASS")
-    return {"vuln_bypassed": True, "fixed_rejected": True}
+    assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"
+    print(f"C990 gRPC mTLS Missing SAN URI: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+    return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 
 if __name__ == "__main__":

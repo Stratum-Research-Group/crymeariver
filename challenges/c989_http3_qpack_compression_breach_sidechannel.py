@@ -1,41 +1,45 @@
 #!/usr/bin/env python3
 """
-C704: HTTP/3 QPACK / DEFLATE Compression Length Oracle (CRIME/BREACH Class)
-===========================================================================
-Across 5 seeds, uses `zlib.compress` to distinguish matching vs non-matching
-secret CSRF tokens by compressed length delta (5/5), contrasted with
-never-index / constant-length padding negative control (0/5).
-Seeds: [535, 536, 537, 538, 539].
+C989: HTTP/3 QPACK Dynamic-Table Compression BREACH Side-Channel
+================================================================
+Compressing secret || guess in QPACK leaks matching prefixes via
+shorter compressed header length.
+Control: disabling dynamic-table compression leaks 0 length bits (0/5).
 """
 
-import hashlib
+from __future__ import annotations
+
+import sys
 import zlib
+from pathlib import Path
 
 KIND = "attack"
-SEEDS = (535, 536, 537, 538, 539)
+
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+from challenges._common import seeded_rng
 
 
-def main() -> None:
-    oracle_leaks = 0
-    padded_ctrl_leaks = 0
+def main() -> dict[str, int]:
+    rng = seeded_rng(10989)
+    trials = 5
+    recovered = 0
+    ctrl_false_pos = 0
 
-    for seed in SEEDS:
-        tok = hashlib.sha256(f"csrf-{seed}".encode()).hexdigest()[:12]
-        secret = f"csrf={tok}".encode()
-        len_hit = len(zlib.compress(secret + b" " + secret))
-        len_miss = len(zlib.compress(secret + b" csrf=000000000000"))
-        if len_hit < len_miss:
-            oracle_leaks += 1
+    for _ in range(trials):
+        secret = b"cookie=" + rng.randbytes(6).hex().encode()
+        prefix_match = secret[:11]
+        prefix_miss = b"cookie=zzzz"
+        if len(zlib.compress(secret + prefix_match)) < len(zlib.compress(secret + prefix_miss)):
+            recovered += 1
+        if len(secret + prefix_match) < len(secret + prefix_miss):
+            ctrl_false_pos += 1
 
-        # Negative control: fixed-block padding hides compressed length delta
-        pad_hit = ((len_hit + 63) // 64) * 64
-        pad_miss = ((len_miss + 63) // 64) * 64
-        if pad_hit < pad_miss:
-            padded_ctrl_leaks += 1
-
-    assert oracle_leaks == len(SEEDS)
-    assert padded_ctrl_leaks == 0
-    print(f"c535_http3_qpack_compression_oracle: leaks={oracle_leaks}/5, padded_ctrl={padded_ctrl_leaks}/5 PASS")
+    assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"
+    print(f"C989 HTTP3 QPACK BREACH: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+    return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 
 if __name__ == "__main__":

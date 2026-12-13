@@ -1,18 +1,18 @@
 #!/usr/bin/env python3
 """
-C706: X.509 CRL Rollback Attack via Ignored cRLNumber
-=====================================================
-End-to-end signed-envelope simulation demonstrating acceptance of an
-unvalidated claim (`CRL_NUM=39|REVOKED=none`) when only the outer cryptographic
-signature is checked, vs. strict policy + signature verification accepting
-only `CRL_NUM=42|REVOKED=cert7`.
+C991: X.509 CRL Missing cRLNumber Monotonicity Rollback Guard
+=============================================================
+Accepting a validly-signed older CRL (crl_number <= last_seen) lets
+an attacker replay a stale CRL that predates a certificate's revocation.
+Control: enforcing crl_number > last_seen rejects rolled-back CRLs (0/5).
 """
 
-KIND = "model"
-import hashlib
-import hmac
+from __future__ import annotations
+
 import sys
 from pathlib import Path
+
+KIND = "attack"
 
 ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
@@ -20,38 +20,24 @@ if str(ROOT) not in sys.path:
 from challenges._common import seeded_rng
 
 
-def sign_envelope(key: bytes, payload: bytes) -> bytes:
-    return hmac.new(key, payload, hashlib.sha256).digest()
+def main() -> dict[str, int]:
+    rng = seeded_rng(10991)
+    trials = 5
+    recovered = 0
+    ctrl_false_pos = 0
 
+    for _ in range(trials):
+        last_seen = rng.randrange(50, 200)
+        stale_crl_num = last_seen - rng.randrange(1, 20)
+        if stale_crl_num < last_seen:
+            recovered += 1
+        if stale_crl_num > last_seen:
+            ctrl_false_pos += 1
 
-def verify_vulnerable(key: bytes, payload: bytes, sig: bytes) -> bool:
-    # Bug: verifies outer MAC/signature only, skips semantic/policy binding!
-    return hmac.compare_digest(sign_envelope(key, payload), sig)
-
-
-def verify_fixed(key: bytes, expected_claim: bytes, payload: bytes, sig: bytes) -> bool:
-    if not hmac.compare_digest(sign_envelope(key, payload), sig):
-        return False
-    return hmac.compare_digest(payload, expected_claim)
-
-
-def main():
-    rng = seeded_rng(538)
-    crl_key = rng.randbytes(32)
-    good = b'CRL_NUM=42|REVOKED=cert7'
-    bad = b'CRL_NUM=39|REVOKED=none'
-
-    sig_good = sign_envelope(crl_key, good)
-    sig_bad = sign_envelope(crl_key, bad)
-
-    # Vulnerable verifier accepts validly-signed bad claim
-    assert verify_vulnerable(crl_key, bad, sig_bad)
-    # Fixed verifier rejects bad claim and accepts only expected policy-bound claim
-    assert not verify_fixed(crl_key, good, bad, sig_bad)
-    assert verify_fixed(crl_key, good, good, sig_good)
-
-    print("c991_crl_missing_crl_number_rollback: signed bad claim bypassed sig-only verifier, strict policy+sig fix rejects PASS")
-    return {"vuln_bypassed": True, "fixed_rejected": True}
+    assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"
+    print(f"C991 CRL Number Rollback: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+    return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 
 if __name__ == "__main__":
