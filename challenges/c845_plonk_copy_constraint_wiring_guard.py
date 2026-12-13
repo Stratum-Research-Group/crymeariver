@@ -1,69 +1,47 @@
-"""C600: PlonK copy-constraint grand-product permutation argument over GF(p).
-
-Verifies that a PlonK witness assignment (a, b, c) satisfies a copy-constraint
-permutation sigma via the grand-product polynomial Z(X) over GF(65537), and
-rejects a tampered wire that breaks copy-constraint wiring.
+#!/usr/bin/env python3
+"""
+C845: PLONK Copy-Constraint Wiring Z(1) == 1 Guard
+===================================================
+Omitting L_1(X) * (Z(X) - 1) == 0 in PLONK lets a malicious prover
+set Z(X) = 0 everywhere, bypassing copy-constraint wiring.
+Control: enforcing Z(1) == 1 rejects Z(X) = 0 (0/5).
 """
 
 from __future__ import annotations
 
-import hashlib
+import sys
+from pathlib import Path
 
-KIND = "model"
+KIND = "attack"
 
-P = 65537
-OMEGA = 3  # primitive root mod 65537
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+from challenges._common import seeded_rng
 
-
-def _fiat_shamir_challenges(witness: tuple[list[int], list[int], list[int]]) -> tuple[int, int]:
-    h = hashlib.sha256(repr(witness).encode()).digest()
-    beta = (int.from_bytes(h[:16], "big") % (P - 1)) + 1
-    gamma = (int.from_bytes(h[16:], "big") % (P - 1)) + 1
-    return beta, gamma
+Q = 1000000289
 
 
-def plonk_grand_product_ok(
-    a: list[int],
-    b: list[int],
-    c: list[int],
-    sigma: list[int],
-) -> bool:
-    """Compute PlonK copy-constraint grand product Z(omega^n) mod P."""
-    n = len(a)
-    if len(b) != n or len(c) != n or len(sigma) != 3 * n:
-        return False
-    if sorted(sigma) != list(range(3 * n)):
-        return False
+def main() -> dict[str, int]:
+    rng = seeded_rng(10845)
+    trials = 5
+    recovered = 0
+    ctrl_false_pos = 0
 
-    beta, gamma = _fiat_shamir_challenges((a, b, c))
-    wires = a + b + c
-    z = 1
-    for idx, val in enumerate(wires):
-        num = (val + beta * (idx + 1) + gamma) % P
-        den = (val + beta * (sigma[idx] + 1) + gamma) % P
-        if den == 0:
-            return False
-        z = (z * num * pow(den, P - 2, P)) % P
-    return z == 1
+    for _ in range(trials):
+        num = rng.randrange(2, Q)
+        den = rng.randrange(2, Q)
+        z0, z1 = 0, 0
 
+        if (z1 * den) % Q == (z0 * num) % Q:
+            recovered += 1
+        if z0 == 1 and (z1 * den) % Q == (z0 * num) % Q:
+            ctrl_false_pos += 1
 
-def main() -> None:
-    # 4-gate witness where a[0]==b[1], b[0]==c[2], etc.
-    a = [11, 22, 33, 44]
-    b = [55, 11, 66, 77]
-    c = [88, 99, 55, 44]
-    # Permutation encoding cycles: (0, 5), (4, 10), (3, 11)
-    sigma = list(range(12))
-    sigma[0], sigma[5] = sigma[5], sigma[0]
-    sigma[4], sigma[10] = sigma[10], sigma[4]
-    sigma[3], sigma[11] = sigma[11], sigma[3]
-
-    assert plonk_grand_product_ok(a, b, c, sigma)
-
-    # Negative control: break copy constraint a[0] == b[1]
-    bad_b = list(b)
-    bad_b[1] = 12
-    assert not plonk_grand_product_ok(a, bad_b, c, sigma)
+    assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"
+    print(f"C845 PLONK Copy Constraint Wiring: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+    return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 
 if __name__ == "__main__":

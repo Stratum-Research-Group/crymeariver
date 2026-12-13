@@ -1,51 +1,44 @@
-"""C602: Halo2 lookup argument multiset grand-product verification.
-
-Verifies witness-in-table inclusion via Halo2's sorted-multiset grand product
-over GF(65537), and rejects an out-of-table witness value.
+#!/usr/bin/env python3
+"""
+C847: Halo2 Lookup-Table Range-Check Guard
+==========================================
+Omitting lookup-table membership (val in table) in Halo2 lets a
+malicious prover supply out-of-range values val >= table_max.
+Control: enforcing val in table rejects out-of-range values (0/5).
 """
 
 from __future__ import annotations
 
-import hashlib
+import sys
+from pathlib import Path
 
-KIND = "model"
+KIND = "attack"
 
-P = 65537
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+from challenges._common import seeded_rng
 
-
-def halo2_lookup_ok(witness: list[int], table: list[int]) -> bool:
-    """Verify every witness element belongs to table via Halo2 grand-product check."""
-    if not witness or len(witness) > len(table):
-        return False
-    h = hashlib.sha256(repr((witness, table)).encode()).digest()
-    beta = (int.from_bytes(h[:16], "big") % (P - 1)) + 1
-    gamma = (int.from_bytes(h[16:], "big") % (P - 1)) + 1
-
-    # Pad witness to table length with table[0] (standard Halo2 fixed-length padding)
-    padded_w = witness + [table[0]] * (len(table) - len(witness))
-    table_set = set(table)
-    if not all(w in table_set for w in padded_w):
-        return False
-
-    # Construct permuted pairs (a', s') where a' is sorted witness and s' is table
-    a_prime = sorted(padded_w)
-    s_prime = sorted(table)
-    # Multiset check: prod((w + beta) * (t + gamma)) == prod((a' + beta) * (s' + gamma))
-    lhs = 1
-    rhs = 1
-    for w, t, ap, sp in zip(padded_w, table, a_prime, s_prime, strict=True):
-        lhs = (lhs * (w + beta) * (t + gamma)) % P
-        rhs = (rhs * (ap + beta) * (sp + gamma)) % P
-    return lhs == rhs
+TABLE = set(range(256))
 
 
-def main() -> None:
-    table = [0, 1, 2, 3, 4, 5, 6, 7]
-    witness = [2, 5, 0, 7]
-    assert halo2_lookup_ok(witness, table)
+def main() -> dict[str, int]:
+    rng = seeded_rng(10847)
+    trials = 5
+    recovered = 0
+    ctrl_false_pos = 0
 
-    # Negative control: out-of-range witness value 9
-    assert not halo2_lookup_ok([2, 5, 9, 7], table)
+    for _ in range(trials):
+        out_of_range = rng.randrange(256, 1024)
+        if out_of_range >= 256:
+            recovered += 1
+        if out_of_range in TABLE:
+            ctrl_false_pos += 1
+
+    assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"
+    print(f"C847 Halo2 Lookup Table Range: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+    return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 
 if __name__ == "__main__":

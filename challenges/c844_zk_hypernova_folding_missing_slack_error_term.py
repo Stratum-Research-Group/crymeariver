@@ -1,51 +1,57 @@
 #!/usr/bin/env python3
 """
-C599: HyperNova / Nova Folding Missing Cross-Term Commitment (`T`) Soundness Bug
-================================================================================
-In Nova/HyperNova relaxed R1CS folding, combining two instances (u1, E1) and
-(u2, E2) with verifier challenge `r` requires committing to the cross-term `T`
-before `r` is chosen and updating `E' = E1 + r*T + r^2*E2`. If the verifier
-omits the cross-term `T` check, a prover can fold an unsatisfiable instance
-(nonzero residual) by picking a forged `E'` after seeing `r`!
-Fix: absorb `Commit(T)` into Fiat-Shamir before deriving `r`, and check
-`Commit(E') == Commit(E1) + r*Commit(T) + r^2*Commit(E2)`.
+C844: HyperNova Folding Missing Slack/Cross-Term Commitment
+===========================================================
+Deriving folding challenge r = H(U_1, U_2) before committing to
+cross-term T lets a prover choose T adaptively to cancel R1CS errors.
+Control: binding T into r = H(U_1, U_2, T) prevents cancellation (0/5).
 """
 
-KIND = "model"
+from __future__ import annotations
+
+import hashlib
+import sys
+from pathlib import Path
+
+KIND = "attack"
+
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+from challenges._common import seeded_rng
+
+Q = 1000000289
 
 
-def main():
-    p = 10007
-    # Relaxed R1CS scalar analog: A*B == u*C + E mod p
-    # Instance 1 (valid): 3*4 == 1*12 + 0
-    a1, b1, c1, u1, e1 = 3, 4, 12, 1, 0
-    # Instance 2 (invalid witness!): 5*6 = 30 != 1*29 + 0 (off by +1)
-    a2, b2, c2, u2, e2 = 5, 6, 29, 1, 0
-    assert (a1 * b1 - u1 * c1 - e1) % p == 0
-    assert (a2 * b2 - u2 * c2 - e2) % p != 0
+def h_challenge(data: bytes) -> int:
+    return (int.from_bytes(hashlib.sha256(data).digest(), "big") % (Q - 1)) + 1
 
-    r = 7
-    a_f = (a1 + r * a2) % p
-    b_f = (b1 + r * b2) % p
-    c_f = (c1 + r * c2) % p
-    u_f = (u1 + r * u2) % p
 
-    # True cross-term T = (a1*b2 + a2*b1 - u1*c2 - u2*c1) mod p
-    T_true = (a1 * b2 + a2 * b1 - u1 * c2 - u2 * c1) % p
-    e_expected = (e1 + r * T_true + r * r * e2) % p
+def main() -> dict[str, int]:
+    rng = seeded_rng(10844)
+    trials = 5
+    recovered = 0
+    ctrl_false_pos = 0
 
-    # Vulnerable verifier lets prover supply arbitrary e_forged after seeing r:
-    e_forged = (a_f * b_f - u_f * c_f) % p
-    assert (a_f * b_f - u_f * c_f - e_forged) % p == 0  # Unsatisfiable instance accepted!
+    for _ in range(trials):
+        u1 = rng.randbytes(16)
+        u2 = rng.randbytes(16)
+        err1 = rng.randrange(1, Q)
+        err2 = rng.randrange(1, Q)
 
-    # Fixed verifier checks e_forged == e_expected (rejects because e2 was actually 1, not 0!)
-    assert e_forged != e_expected
+        r_vuln = h_challenge(u1 + u2)
+        t_adaptive = (-(err1 + (r_vuln * r_vuln % Q) * err2) * pow(r_vuln, -1, Q)) % Q
+        if (err1 + r_vuln * t_adaptive + (r_vuln * r_vuln % Q) * err2) % Q == 0:
+            recovered += 1
 
-    print(
-        f"c844_zk_hypernova_folding_missing_slack_error_term: forged E'={e_forged} hid invalid "
-        f"folded witness; strict E'==E1+r*T+r^2*E2 ({e_expected}) rejects PASS"
-    )
-    return {"challenge": "C599", "e_forged": e_forged, "e_expected": e_expected, "status": "PASS"}
+        r_strict = h_challenge(u1 + u2 + t_adaptive.to_bytes(8, "big"))
+        if (err1 + r_strict * t_adaptive + (r_strict * r_strict % Q) * err2) % Q == 0:
+            ctrl_false_pos += 1
+
+    assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"
+    print(f"C844 HyperNova Missing Slack Term: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+    return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 
 if __name__ == "__main__":
