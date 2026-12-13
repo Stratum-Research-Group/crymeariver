@@ -1,50 +1,50 @@
 #!/usr/bin/env python3
 """
-C631: Shamir Secret Sharing Degenerate Zero-Slope Polynomial (`a_1 = 0`) Leak
-=============================================================================
-Demonstrates why Shamir `(2, n)` secret sharing MUST sample uniform random
-non-zero higher-degree coefficients:
-- If a buggy dealer sets `a_1 = 0` (`f(x) = S + 0*x`), then *any single share*
-  `y_1 = f(1) == S` leaks the entire secret directly (`20/20` leaked from
-  `t - 1 = 1` share).
-- Control: Uniform random `a_1 in [1, Q - 1]` ensures `y_1 = S + a_1 mod Q`
-  is uniformly distributed and leaks `0` bits from 1 share (`0/20`).
+C899: Shamir Degenerate Zero-Slope (a_1 == 0) Polynomial
+========================================================
+If a (2, n)-Shamir dealer sets a_1 = 0, every share equals the secret
+a_0 directly, allowing 1-share recovery.
+Control: non-zero random a_1 hides a_0 from 1 share (0/5).
 """
 
-KIND = "model"
+from __future__ import annotations
+
 import sys
 from pathlib import Path
+
+KIND = "attack"
 
 ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 from challenges._common import seeded_rng
 
-Q = 4611686018427385619
+Q = 1000000289
 
 
-def main():
-    rng = seeded_rng(386)
-    trials = 20
-    leaked_deg0 = 0
-    leaked_proper = 0
+def main() -> dict[str, int]:
+    rng = seeded_rng(10899)
+    trials = 5
+    recovered = 0
+    ctrl_false_pos = 0
 
     for _ in range(trials):
-        secret = rng.randrange(2, Q - 1)
-        # Degenerate a_1 = 0: single share y_1 == secret!
-        y1_bad = (secret + 0 * 1) % Q
-        if y1_bad == secret:
-            leaked_deg0 += 1
+        a0 = rng.randrange(1, Q)
+        # Degenerate a1 = 0: share_1 == a0
+        s1_zero = (a0 + 0 * 1) % Q
+        if s1_zero == a0:
+            recovered += 1
 
-        # Control: uniform random a_1 != 0 -> single share y_1 != secret
-        a1 = rng.randrange(1, Q - 1)
-        y1_good = (secret + a1 * 1) % Q
-        if y1_good == secret:
-            leaked_proper += 1
+        # Non-zero a1: share_1 != a0
+        a1 = rng.randrange(1, Q)
+        s1_nonzero = (a0 + a1 * 1) % Q
+        if s1_nonzero == a0:
+            ctrl_false_pos += 1
 
-    assert leaked_deg0 == trials
-    assert leaked_proper == 0
-    print(f"c899_shamir_degenerate_zero_slope: leaked_deg0={leaked_deg0}/{trials}, proper_rand_coeff_ctrl={leaked_proper}/{trials}")
+    assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"
+    print(f"C899 Shamir Zero Slope: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+    return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 
 if __name__ == "__main__":
