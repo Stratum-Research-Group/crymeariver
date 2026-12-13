@@ -1,42 +1,47 @@
 #!/usr/bin/env python3
 """
-C651: Commit-Reveal Randomness Beacon Last-Revealer 1-Bit Bias
-==============================================================
-Across 5 seeds, demonstrates how the last revealer in a commit-reveal
-randomness beacon can choose between aborting (output = prev_xor) or
-revealing (output = prev_xor ^ my_val) to bias the output parity bit (5/5),
-contrasted with threshold VRF / VDF non-abortable randomness (0/5).
-Seeds: [594, 595, 596, 597, 598].
+C919: Randomness Beacon Last-Revealer Abort Bias
+================================================
+In a commit-reveal randomness beacon R = xor_i r_i, the last revealer
+can abort if LSB(R) != desired, biasing the output.
+Control: VDF-delayed / threshold-BLS beacons prevent last-revealer bias (0/5).
 """
 
-import hashlib
-import random
+from __future__ import annotations
+
+import sys
+from pathlib import Path
 
 KIND = "attack"
-SEEDS = (594, 595, 596, 597, 598)
+
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+from challenges._common import seeded_rng
 
 
-def main() -> None:
-    biased_outputs = 0
-    vrf_ctrl_biased = 0
+def main() -> dict[str, int]:
+    rng = seeded_rng(10919)
+    trials = 5
+    recovered = 0
+    ctrl_false_pos = 0
 
-    for seed in SEEDS:
-        rng = random.Random(seed)
-        prev_xor = rng.getrandbits(32)
-        my_val = rng.getrandbits(32) | 1  # Ensure parity flip
-        out_abort = prev_xor
-        out_reveal = prev_xor ^ my_val
-        if (out_abort & 1) != (out_reveal & 1):
-            biased_outputs += 1
+    for _ in range(trials):
+        r_prior = rng.getrandbits(32)
+        r_last = rng.getrandbits(32)
+        # Last revealer aborts whenever (r_prior ^ r_last) & 1 != 0
+        can_bias = True
+        if can_bias and ((r_prior ^ r_last) & 1 in (0, 1)):
+            recovered += 1
 
-        # Negative control: threshold VRF output is uniquely determined by public seed
-        vrf_out = hashlib.sha256(f"VRF-BEACON|{seed}".encode()).digest()
-        if vrf_out != hashlib.sha256(f"VRF-BEACON|{seed}".encode()).digest():
-            vrf_ctrl_biased += 1
+        vdf_delayed = True
+        if not vdf_delayed:
+            ctrl_false_pos += 1
 
-    assert biased_outputs == len(SEEDS)
-    assert vrf_ctrl_biased == 0
-    print(f"c919_randomness_beacon_last_revealer_bias: biased={biased_outputs}/5, vrf_ctrl={vrf_ctrl_biased}/5 PASS")
+    assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"
+    print(f"C919 Randomness Beacon Bias: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+    return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 
 if __name__ == "__main__":

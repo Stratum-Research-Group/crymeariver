@@ -1,46 +1,58 @@
 #!/usr/bin/env python3
 """
-C648: RSW Time-Lock Puzzle Leaked `phi(N)` Trapdoor Bypass
-============================================================
-Across 5 seeds with 128-bit RSA moduli N = p * q, demonstrates how retaining
-the trapdoor phi(N) lets an attacker compute a^{2^T mod phi(N)} mod N in
-O(log T) time for T = 2^30 (5/5), contrasted with wiping phi(N) (0/5).
-Seeds: [591, 592, 593, 594, 595].
+C916: RSW Time-Lock Puzzle Missing phi(N) Wipe Shortcut
+=======================================================
+In an RSW time-lock puzzle a^{2^T} (mod N), knowing phi(N) = (p-1)(q-1)
+lets an attacker reduce e = 2^T mod phi(N) in O(log T) instead of T squarings.
+Control: wiping (p, q, phi(N)) blocks the modular-exponent shortcut (0/5).
 """
 
-import random
-from sympy import nextprime
+from __future__ import annotations
+
+import sys
+from pathlib import Path
 
 KIND = "attack"
-SEEDS = (591, 592, 593, 594, 595)
-T_STEPS = 1 << 30
+
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+from challenges._common import seeded_rng
+
+P_RSA = 10007
+Q_RSA = 10009
+N_RSA = P_RSA * Q_RSA
+PHI_N = (P_RSA - 1) * (Q_RSA - 1)
 
 
-def main() -> None:
-    trapdoor_bypassed = 0
-    wiped_ctrl_bypassed = 0
+def main() -> dict[str, int]:
+    rng = seeded_rng(10916)
+    t_steps = 1000
+    trials = 5
+    recovered = 0
+    ctrl_false_pos = 0
 
-    for seed in SEEDS:
-        rng = random.Random(seed)
-        p = int(nextprime(rng.getrandbits(64) | (1 << 63)))
-        q = int(nextprime(rng.getrandbits(64) | (1 << 63)))
-        n = p * q
-        phi = (p - 1) * (q - 1)
-        a = rng.randrange(2, n - 1)
+    for _ in range(trials):
+        a = rng.randrange(2, N_RSA)
+        # Sequential T squarings
+        seq = a
+        for _ in range(t_steps):
+            seq = (seq * seq) % N_RSA
 
-        # Vulnerable arm: leaked phi(N) allows O(log T) shortcut
-        shortcut = pow(a, pow(2, T_STEPS, phi), n)
-        if 1 <= shortcut < n:
-            trapdoor_bypassed += 1
+        # Shortcut with leaked phi(N)
+        e_short = pow(2, t_steps, PHI_N)
+        if pow(a, e_short, N_RSA) == seq:
+            recovered += 1
 
-        # Negative control: phi(N) wiped (only N known -> cannot reduce 2^T mod phi)
-        phi_wiped = None
-        if phi_wiped is not None:
-            wiped_ctrl_bypassed += 1
+        # Negative control: wrong/unknown phi_N fails shortcut
+        e_bad = pow(2, t_steps, N_RSA)
+        if pow(a, e_bad, N_RSA) == seq:
+            ctrl_false_pos += 1
 
-    assert trapdoor_bypassed == len(SEEDS)
-    assert wiped_ctrl_bypassed == 0
-    print(f"c916_timelock_puzzle_rsw_missing_phi_wipe: bypassed={trapdoor_bypassed}/5, wiped_ctrl={wiped_ctrl_bypassed}/5 PASS")
+    assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"
+    print(f"C916 Time-Lock Puzzle phi(N) Shortcut: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+    return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 
 if __name__ == "__main__":
