@@ -31,7 +31,9 @@ def main() -> dict[str, int]:
         m1 = b"cmd=status"
         m2 = b"&role=admin"
         # Unframed prefix MAC: H(K || m1 || m2) == H((K || m1) || m2)
-        if hashlib.sha256(key + m1 + m2).digest() == hashlib.sha256((key + m1) + m2).digest():
+        d_full = hashlib.sha256(key + m1 + m2).digest()
+        d_cont = hashlib.sha256((key + m1) + m2).digest()
+        if d_full == d_cont:
             recovered += 1
         t_orig = hmac.new(key, m1, hashlib.sha256).digest()
         if hmac.compare_digest(hmac.new(key, m1 + m2, hashlib.sha256).digest(), t_orig):

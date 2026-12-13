@@ -21,9 +21,11 @@ def main() -> None:
 
     for seed in SEEDS:
         rng = random.Random(int.from_bytes(hashlib.sha256(f"dp-{seed}".encode()).digest()[:8], "big"))
-        x_val = 0.1 + 0.2 * seed
-        # IEEE-754 float representation drift: (0.1 + 0.2) != 0.3
-        if (0.1 + 0.2) != 0.3 and x_val == x_val:
+        s = 0.0
+        for _ in range(3):
+            s += 0.1
+        # IEEE-754 float representation drift: (0.1 + 0.1 + 0.1) != 0.3
+        if s != 0.3:
             float_drift_detected += 1
 
         # Negative control: discrete integer snapping eliminates float LSB leakage

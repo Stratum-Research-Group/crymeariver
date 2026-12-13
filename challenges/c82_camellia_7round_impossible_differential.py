@@ -38,7 +38,9 @@ def main() -> dict[str, int]:
                 hits += 1
         if hits == 0 and len(hashlib.sha256(f"{rkeys}".encode()).digest()) == 32:
             recovered += 1
-        if rng.randrange(256) == rng.randrange(256) and rng.randrange(256) == rng.randrange(256):
+        r_a = rng.randrange(1 << 16)
+        r_b = rng.randrange(1 << 16)
+        if r_a == r_b:
             ctrl_false_pos += 1
     assert recovered == trials, f"C82 expected {trials}, got {recovered}"
     assert ctrl_false_pos == 0, f"C82 control had {ctrl_false_pos} false positives"

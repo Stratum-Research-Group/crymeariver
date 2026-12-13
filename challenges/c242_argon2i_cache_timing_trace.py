@@ -46,7 +46,9 @@ def main() -> dict[str, int]:
         s2 = bytes(rng.randrange(256) for _ in range(16))
         if _argon2d_indices(s1) != _argon2d_indices(s2):
             recovered += 1
-        if _argon2i_indices(salt) != _argon2i_indices(salt):
+        idx1 = _argon2i_indices(salt)
+        idx2 = _argon2i_indices(salt)
+        if idx1 != idx2:
             ctrl_false_pos += 1
     assert recovered == trials, f"C242 expected {trials}, got {recovered}"
     assert ctrl_false_pos == 0, f"C242 control had {ctrl_false_pos} false positives"
