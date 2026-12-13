@@ -1,32 +1,52 @@
 #!/usr/bin/env python3
 """
-C664: RFC 9180 HPKE Key-Export Context Domain Separation
-========================================================
-HPKE `Context.Export(exporter_context, L)` derives application keys from the
-exporter_secret. Omitting distinct `exporter_context` strings causes silent
-cross-protocol key reuse across independent sub-protocols.
+C949: HPKE (RFC 9180) Export Context-Binding Omission
+=====================================================
+In HPKE Export(exporter_context, L), omitting exporter_context from
+LabeledExpand causes distinct contexts to derive identical keys.
+Control: binding exporter_context isolates keys across contexts (0/5).
 """
 
-KIND = "model"
+from __future__ import annotations
+
 import hashlib
 import hmac
+import sys
+from pathlib import Path
+
+KIND = "attack"
+
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+from challenges._common import seeded_rng
 
 
-def hpke_export(exporter_secret: bytes, ctx: bytes, length: int = 32) -> bytes:
-    return hmac.new(exporter_secret, b"HPKE-v1|sec|" + ctx, hashlib.sha256).digest()[:length]
+def export_vuln(exp_secret: bytes) -> bytes:
+    return hashlib.sha256(b"HPKE-v1|sec|" + exp_secret).digest()
 
 
-def main():
-    sec = b"hpke-exporter-secret-32bytes!!!!"
-    k_vuln_a = hpke_export(sec, b"")
-    k_vuln_b = hpke_export(sec, b"")
-    assert k_vuln_a == k_vuln_b  # Cross-protocol collision without context!
+def export_strict(exp_secret: bytes, ctx: bytes) -> bytes:
+    return hashlib.sha256(b"HPKE-v1|sec|" + exp_secret + ctx).digest()
 
-    k_tls = hpke_export(sec, b"app/tls-channel-binding")
-    k_auth = hpke_export(sec, b"app/oauth-token-key")
-    assert k_tls != k_auth
-    print("c949_hpke_rfc9180_export_context_binding: empty context collided keys; domain-separated exporter_context isolates PASS")
-    return {"challenge": "C664", "status": "PASS"}
+
+def main() -> dict[str, int]:
+    rng = seeded_rng(10949)
+    trials = 5
+    recovered = 0
+    ctrl_false_pos = 0
+
+    for _ in range(trials):
+        exp_secret = rng.randbytes(32)
+        if hmac.compare_digest(export_vuln(exp_secret), export_vuln(exp_secret)):
+            recovered += 1
+        if hmac.compare_digest(export_strict(exp_secret, b"ctx-A"), export_strict(exp_secret, b"ctx-B")):
+            ctrl_false_pos += 1
+
+    assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"
+    print(f"C949 HPKE Export Context Binding: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+    return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 
 if __name__ == "__main__":

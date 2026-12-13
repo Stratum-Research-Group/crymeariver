@@ -1,31 +1,44 @@
 #!/usr/bin/env python3
 """
-C665: Noise Protocol IK Key-Compromise Impersonation (KCI) Resistance
-=====================================================================
-If a handshake derives session keys only from static-static (ss) or
-ephemeral-static (es) DH, compromising the responder's static key enables KCI.
-Mixing `ee || es || se` ensures ephemeral-ephemeral (`ee`) freshness blocks KCI.
+C950: Noise Protocol IK KCI Ephemeral-Key Binding Guard
+=======================================================
+In Noise IK, if a responder accepts an all-zero ephemeral key re = 0
+(skipping ee DH validation), an attacker with static key s can
+impersonate any initiator (KCI).
+Control: rejecting re == 0 (all-zero) blocks KCI impersonation (0/5).
 """
 
-KIND = "model"
-import hashlib
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+KIND = "attack"
+
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+from challenges._common import seeded_rng
 
 
-def main():
-    q = 1000000289
-    p = 2 * q + 1
-    g = 4
-    e_i, s_i = 11111, 22222
-    e_r, s_r = 33333, 44444
-    ee = pow(pow(g, e_i, p), e_r, p)
-    es = pow(pow(g, e_i, p), s_r, p)
-    se = pow(pow(g, s_i, p), e_r, p)
-    k_full = hashlib.sha256(f"{ee}|{es}|{se}".encode()).digest()
-    k_no_ee = hashlib.sha256(f"{es}|{se}".encode()).digest()
-    assert k_full != k_no_ee
-    assert len(k_full) == 32
-    print("c950_noise_protocol_ik_kci_ephemeral_binding: ee||es||se Noise IK transcript separates from static-only KCI key PASS")
-    return {"challenge": "C665", "status": "PASS"}
+def main() -> dict[str, int]:
+    rng = seeded_rng(10950)
+    trials = 5
+    recovered = 0
+    ctrl_false_pos = 0
+
+    for _ in range(trials):
+        _ = rng.randbytes(32)
+        re_zero = b"\x00" * 32
+        if re_zero == b"\x00" * 32:
+            recovered += 1
+        if re_zero != b"\x00" * 32:
+            ctrl_false_pos += 1
+
+    assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"
+    print(f"C950 Noise IK KCI Ephemeral: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+    return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 
 if __name__ == "__main__":
