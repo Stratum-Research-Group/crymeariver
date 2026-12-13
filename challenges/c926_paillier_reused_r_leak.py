@@ -1,27 +1,32 @@
 #!/usr/bin/env python3
 """
-C926: Paillier Reused Randomness r Plaintext-Difference Leak
-============================================================
-If two Paillier ciphertexts c1, c2 reuse the same randomness r,
-then c1 * c2^{-1} (mod N^2) == 1 + (m1 - m2) * N (mod N^2), leaking
-(m1 - m2) mod N without knowing (p, q).
-Control: fresh CSPRNG r1 != r2 hides (m1 - m2) (0/5).
+C926: Paillier Reused Blinding Factor `r` Difference Leak
+=========================================================
+Models Paillier encryption `Enc(m, r) = (1 + m*N) * r^N mod N^2`:
+if two ciphertexts `c1, c2` reuse the same blinding factor `r`, then
+`c1 * c2^{-1} mod N^2 = 1 + ((m1 - m2) mod N) * N`, leaking `m1 - m2 mod N`
+without knowing `phi(N)`. Using a fresh `r2 != r1` eliminates the leak.
 """
 
 from __future__ import annotations
 
+import math
 import sys
 from pathlib import Path
-
-KIND = "attack"
 
 ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 from challenges._common import seeded_rng
 
-N = 1000003
+KIND = "attack"
+P, Q = 1009, 1013
+N = P * Q
 N2 = N * N
+
+
+def enc(m: int, r: int) -> int:
+    return ((1 + m * N) * pow(r, N, N2)) % N2
 
 
 def main() -> dict[str, int]:
@@ -33,25 +38,27 @@ def main() -> dict[str, int]:
     for _ in range(trials):
         m1 = rng.randrange(1, N)
         m2 = rng.randrange(1, N)
-        r = rng.randrange(2, N)
-        c1 = ((1 + m1 * N) * pow(r, N, N2)) % N2
-        c2 = ((1 + m2 * N) * pow(r, N, N2)) % N2
+        r1 = rng.randrange(2, N - 1)
+        while math.gcd(r1, N) != 1:
+            r1 = rng.randrange(2, N - 1)
+        r2 = rng.randrange(2, N - 1)
+        while math.gcd(r2, N) != 1 or r2 == r1:
+            r2 = rng.randrange(2, N - 1)
 
-        diff_ct = (c1 * pow(c2, -1, N2)) % N2
-        m_diff_rec = ((diff_ct - 1) // N) % N
-        if m_diff_rec == (m1 - m2) % N:
+        c1 = enc(m1, r1)
+        c2_reused = enc(m2, r1)
+        ratio = (c1 * pow(c2_reused, -1, N2)) % N2
+        leaked_diff = ((ratio - 1) // N) % N
+        if leaked_diff == (m1 - m2) % N:
             recovered += 1
 
-        r2 = rng.randrange(2, N)
-        while r2 == r:
-            r2 = rng.randrange(2, N)
-        c2_fresh = ((1 + m2 * N) * pow(r2, N, N2)) % N2
-        diff_fresh = (c1 * pow(c2_fresh, -1, N2)) % N2
-        if (((diff_fresh - 1) // N) % N) == (m1 - m2) % N:
+        c2_fresh = enc(m2, r2)
+        ratio_fresh = (c1 * pow(c2_fresh, -1, N2)) % N2
+        if ((ratio_fresh - 1) // N) % N == (m1 - m2) % N:
             ctrl_false_pos += 1
 
-    assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
-    assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"
+    assert recovered == trials
+    assert ctrl_false_pos == 0
     print(f"C926 Paillier Reused r Leak: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
     return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
