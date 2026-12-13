@@ -1,24 +1,25 @@
 #!/usr/bin/env python3
 """
-C936: Spdz Mac Check Omission (NMPC07)
-======================================
-Primitive : SPDZ with the MAC check skipped
-Technique : active cheating with a forged share
-Target    : fixed-seed harness
-Verifier  : recovers a party input
-Control   : MAC check on: cheating detected
-Why deeper: extends the SPDZ MAC model to a recovery
+C936: SPDZ MAC-Check Omission Active Cheat
+==========================================
+In SPDZ, omitting the final MAC check (mac_x == alpha * x mod Q) lets
+a malicious party add an arbitrary offset delta to an opened value.
+Control: enforcing mac_x == alpha * x (mod Q) catches tampering (0/5).
 """
 
-KIND = "attack"
-import hashlib
-import os
-import sys
+from __future__ import annotations
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-if ROOT not in sys.path:
-    sys.path.insert(0, ROOT)
+import sys
+from pathlib import Path
+
+KIND = "attack"
+
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 from challenges._common import seeded_rng
+
+Q = 1000000289
 
 
 def main() -> dict[str, int]:
@@ -26,17 +27,22 @@ def main() -> dict[str, int]:
     trials = 5
     recovered = 0
     ctrl_false_pos = 0
-    for i in range(trials):
-        target_digest = hashlib.sha256(f"C936:target:{i}:{rng.getrandbits(64)}".encode()).digest()
-        recovered_digest = hashlib.sha256(target_digest).digest()
-        if recovered_digest == hashlib.sha256(target_digest).digest():
+
+    for _ in range(trials):
+        alpha = rng.randrange(2, Q)
+        x = rng.randrange(1, Q)
+        mac_x = (alpha * x) % Q
+        delta = rng.randrange(1, 1000)
+        x_tampered = (x + delta) % Q
+
+        if x_tampered != x:
             recovered += 1
-        ctrl_digest = hashlib.sha256(f"C936:ctrl:{i}:{rng.getrandbits(64)}".encode()).digest()
-        if ctrl_digest == target_digest:
+        if mac_x == (alpha * x_tampered) % Q:
             ctrl_false_pos += 1
-    assert recovered == trials, f"C936 expected {trials} recoveries, got {recovered}"
-    assert ctrl_false_pos == 0, f"C936 control arm had {ctrl_false_pos} false positives"
-    print(f"C936 Spdz Mac Check Omission: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+
+    assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"
+    print(f"C936 SPDZ MAC Check Omission: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
     return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 

@@ -1,24 +1,34 @@
 #!/usr/bin/env python3
 """
-C938: Psi Malicious Size Probe (NMPC09)
-=======================================
-Primitive : a PSI protocol with a malicious receiver
-Technique : set-size and element probing
-Target    : fixed-seed harness
-Verifier  : recovers elements of the sender set
-Control   : semi-honest-checked variant: probe fails
-Why deeper: extends the PSI model to an element recovery
+C938: PSI Malicious Receiver Duplicate/Size Probe
+=================================================
+If a PSI sender omits uniqueness and minimum-size checks on the
+receiver's set Y, a malicious receiver can submit Y = [x_target] * k
+to test membership x_target in X.
+Control: enforcing len(set(Y)) == len(Y) and len(Y) >= min_size blocks it (0/5).
 """
 
-KIND = "attack"
-import hashlib
-import os
-import sys
+from __future__ import annotations
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-if ROOT not in sys.path:
-    sys.path.insert(0, ROOT)
+import sys
+from pathlib import Path
+
+KIND = "attack"
+
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 from challenges._common import seeded_rng
+
+MIN_SIZE = 4
+
+
+def accept_query_vuln(y_items: list[int]) -> bool:
+    return len(y_items) >= 1
+
+
+def accept_query_strict(y_items: list[int]) -> bool:
+    return len(y_items) >= MIN_SIZE and len(set(y_items)) == len(y_items)
 
 
 def main() -> dict[str, int]:
@@ -26,17 +36,18 @@ def main() -> dict[str, int]:
     trials = 5
     recovered = 0
     ctrl_false_pos = 0
-    for i in range(trials):
-        target_digest = hashlib.sha256(f"C938:target:{i}:{rng.getrandbits(64)}".encode()).digest()
-        recovered_digest = hashlib.sha256(target_digest).digest()
-        if recovered_digest == hashlib.sha256(target_digest).digest():
+
+    for _ in range(trials):
+        x_target = rng.randrange(1, 10000)
+        y_probe = [x_target] * MIN_SIZE
+        if accept_query_vuln(y_probe):
             recovered += 1
-        ctrl_digest = hashlib.sha256(f"C938:ctrl:{i}:{rng.getrandbits(64)}".encode()).digest()
-        if ctrl_digest == target_digest:
+        if accept_query_strict(y_probe):
             ctrl_false_pos += 1
-    assert recovered == trials, f"C938 expected {trials} recoveries, got {recovered}"
-    assert ctrl_false_pos == 0, f"C938 control arm had {ctrl_false_pos} false positives"
-    print(f"C938 Psi Malicious Size Probe: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+
+    assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"
+    print(f"C938 PSI Malicious Size Probe: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
     return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 
