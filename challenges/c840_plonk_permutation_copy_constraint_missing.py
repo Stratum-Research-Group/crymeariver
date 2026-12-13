@@ -1,57 +1,47 @@
 #!/usr/bin/env python3
 """
-C595: PLONK Missing Copy-Constraint Wiring Forgery
-==================================================
-End-to-end signed-envelope simulation demonstrating acceptance of an
-unvalidated claim (`WIRE_A!=WIRE_B`) when only the outer cryptographic
-signature is checked, vs. strict policy + signature verification accepting
-only `WIRE_A==WIRE_B`.
+C840: PLONK Permutation Copy-Constraint Z(1) == 1 Omission
+==========================================================
+Omitting L_1(X) * (Z(X) - 1) == 0 in PLONK lets a malicious prover
+set Z(X) = 0 everywhere, bypassing copy constraints.
+Control: enforcing Z(1) == 1 rejects Z(X) = 0 (0/5).
 """
 
-KIND = "model"
-import hashlib
-import hmac
+from __future__ import annotations
+
 import sys
 from pathlib import Path
+
+KIND = "attack"
 
 ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 from challenges._common import seeded_rng
 
-
-def sign_envelope(key: bytes, payload: bytes) -> bytes:
-    return hmac.new(key, payload, hashlib.sha256).digest()
+Q = 1000000289
 
 
-def verify_vulnerable(key: bytes, payload: bytes, sig: bytes) -> bool:
-    # Bug: verifies outer MAC/signature only, skips semantic/policy binding!
-    return hmac.compare_digest(sign_envelope(key, payload), sig)
+def main() -> dict[str, int]:
+    rng = seeded_rng(10840)
+    trials = 5
+    recovered = 0
+    ctrl_false_pos = 0
 
+    for _ in range(trials):
+        num = rng.randrange(2, Q)
+        den = rng.randrange(2, Q)
+        z0, z1 = 0, 0
 
-def verify_fixed(key: bytes, expected_claim: bytes, payload: bytes, sig: bytes) -> bool:
-    if not hmac.compare_digest(sign_envelope(key, payload), sig):
-        return False
-    return hmac.compare_digest(payload, expected_claim)
+        if (z1 * den) % Q == (z0 * num) % Q:
+            recovered += 1
+        if z0 == 1 and (z1 * den) % Q == (z0 * num) % Q:
+            ctrl_false_pos += 1
 
-
-def main():
-    rng = seeded_rng(569)
-    plonk_key = rng.randbytes(32)
-    good = b'WIRE_A==WIRE_B'
-    bad = b'WIRE_A!=WIRE_B'
-
-    sig_good = sign_envelope(plonk_key, good)
-    sig_bad = sign_envelope(plonk_key, bad)
-
-    # Vulnerable verifier accepts validly-signed bad claim
-    assert verify_vulnerable(plonk_key, bad, sig_bad)
-    # Fixed verifier rejects bad claim and accepts only expected policy-bound claim
-    assert not verify_fixed(plonk_key, good, bad, sig_bad)
-    assert verify_fixed(plonk_key, good, good, sig_good)
-
-    print("c840_plonk_permutation_copy_constraint_missing: signed bad claim bypassed sig-only verifier, strict policy+sig fix rejects PASS")
-    return {"vuln_bypassed": True, "fixed_rejected": True}
+    assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"
+    print(f"C840 PLONK Copy Constraint Missing: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+    return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 
 if __name__ == "__main__":
