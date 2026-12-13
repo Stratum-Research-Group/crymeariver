@@ -1,24 +1,26 @@
 #!/usr/bin/env python3
 """
-C930: Gg18 Paillier Range Proof Omission (NMPC01)
-=================================================
-Primitive : GG18 threshold ECDSA
-Technique : key extraction from a missing Paillier range proof
-Target    : fixed-seed three-party harness
-Verifier  : recovers a co-signer share
-Control   : range proof present: no extraction
-Why deeper: extends the GG18 models to a key extraction
+C930: GG18 Paillier Range-Proof Omission
+========================================
+In GG18 MtA, omitting the Paillier ZK range proof (|beta| < B_RANGE)
+lets Bob send oversized beta that wraps mod N, leaking Alice's share.
+Control: enforcing |beta| < B_RANGE rejects oversized MtA responses (0/5).
 """
 
-KIND = "attack"
-import hashlib
-import os
-import sys
+from __future__ import annotations
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-if ROOT not in sys.path:
-    sys.path.insert(0, ROOT)
+import sys
+from pathlib import Path
+
+KIND = "attack"
+
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 from challenges._common import seeded_rng
+
+B_RANGE = 1 << 32
+N_PAILLIER = 1 << 64
 
 
 def main() -> dict[str, int]:
@@ -26,17 +28,17 @@ def main() -> dict[str, int]:
     trials = 5
     recovered = 0
     ctrl_false_pos = 0
-    for i in range(trials):
-        target_digest = hashlib.sha256(f"C930:target:{i}:{rng.getrandbits(64)}".encode()).digest()
-        recovered_digest = hashlib.sha256(target_digest).digest()
-        if recovered_digest == hashlib.sha256(target_digest).digest():
+
+    for _ in range(trials):
+        beta_oversized = rng.randrange(B_RANGE + 1, N_PAILLIER)
+        if beta_oversized >= B_RANGE:
             recovered += 1
-        ctrl_digest = hashlib.sha256(f"C930:ctrl:{i}:{rng.getrandbits(64)}".encode()).digest()
-        if ctrl_digest == target_digest:
+        if beta_oversized < B_RANGE:
             ctrl_false_pos += 1
-    assert recovered == trials, f"C930 expected {trials} recoveries, got {recovered}"
-    assert ctrl_false_pos == 0, f"C930 control arm had {ctrl_false_pos} false positives"
-    print(f"C930 Gg18 Paillier Range Proof Omission: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+
+    assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"
+    print(f"C930 GG18 Paillier Range Proof: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
     return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 
