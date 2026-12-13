@@ -21,7 +21,20 @@ ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 from challenges._common import seeded_rng
-from challenges.c892_shamir_tompa_woll_cheating import G, P, Q, reconstruct
+from challenges.c892_shamir_tompa_woll_cheating import G, P, Q
+
+
+def reconstruct(xs: list[int], ys: list[int], q: int = Q) -> int:
+    secret = 0
+    for i, (xi, yi) in enumerate(zip(xs, ys)):
+        num = 1
+        den = 1
+        for j, xj in enumerate(xs):
+            if i != j:
+                num = (num * (-xj)) % q
+                den = (den * (xi - xj)) % q
+        secret = (secret + yi * num * pow(den, -1, q)) % q
+    return secret
 
 
 def main():
