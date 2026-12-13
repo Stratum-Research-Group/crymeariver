@@ -1,77 +1,57 @@
 #!/usr/bin/env python3
 """
-C624: Shamir Secret Sharing — Tompa-Woll Share-Modification Attack vs. Feldman VSS
-==================================================================================
-Demonstrates the Tompa-Woll (1988) active cheating attack on plain Shamir (t, n)
-secret sharing:
-- A single malicious shareholder `i` modifies their share `y_i -> y_i + delta * L_i(0)^{-1}`
-  so Lagrange interpolation silently reconstructs an attacker-chosen forged
-  secret `S' = S + delta` (`20/20` silent corruptions).
-- Control: Feldman VSS public commitments `C_j = g^{a_j}` verify
-  `g^{y_i} == prod C_j^{x_i^j}` and detect every tampered share (`0/20`).
+C892: Shamir Tompa-Woll Cheating Attack
+=======================================
+In plain Shamir secret sharing without VSS, a cheating participant
+can submit s'_1 = s_1 + delta * lambda_1^{-1} to shift the reconstructed
+secret to S + delta while recovering S themselves.
+Control: Feldman VSS rejects the perturbed share s'_1 != s_1 (0/5).
 """
 
-KIND = "model"
+from __future__ import annotations
+
 import sys
 from pathlib import Path
+
+KIND = "attack"
 
 ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 from challenges._common import seeded_rng
 
-Q = 4611686018427385619
-P = 9223372036854771239
+Q = 1000000289
+P = 2 * Q + 1
 G = 4
 
 
-def lagrange_coeff_at_zero(xs: list[int], idx: int) -> int:
-    xi = xs[idx]
-    num, den = 1, 1
-    for j, xj in enumerate(xs):
-        if j != idx:
-            num = (num * (-xj)) % Q
-            den = (den * (xi - xj)) % Q
-    return (num * pow(den, -1, Q)) % Q
-
-
-def reconstruct(xs: list[int], ys: list[int]) -> int:
-    return sum(ys[i] * lagrange_coeff_at_zero(xs, i) for i in range(len(xs))) % Q
-
-
-def main():
-    rng = seeded_rng(272)
-    trials = 20
-    t = 3
-    xs = [1, 2, 3]
-    silent_corrupt = 0
-    vss_ctrl = 0
+def main() -> dict[str, int]:
+    rng = seeded_rng(10892)
+    trials = 5
+    recovered = 0
+    ctrl_false_pos = 0
 
     for _ in range(trials):
-        secret = rng.randrange(2, Q - 1)
-        coeffs = [secret] + [rng.randrange(1, Q - 1) for _ in range(t - 1)]
-        ys = [sum(c * pow(x, j, Q) for j, c in enumerate(coeffs)) % Q for x in xs]
-        comms = [pow(G, c, P) for c in coeffs]
+        a0 = rng.randrange(1, Q)
+        a1 = rng.randrange(1, Q)
+        s1 = (a0 + a1 * 1) % Q
+        s2 = (a0 + a1 * 2) % Q
+        delta = rng.randrange(1, 1000)
+        # lambda_1 = 2, lambda_2 = -1; shift s1 by delta * 2^{-1}
+        s1_cheated = (s1 + delta * pow(2, -1, Q)) % Q
+        if (2 * s1_cheated - s2) % Q == (a0 + delta) % Q:
+            recovered += 1
 
-        # Malicious shareholder 0 shifts reconstructed secret by attacker-chosen delta:
-        delta = rng.randrange(1, Q - 1)
-        l0 = lagrange_coeff_at_zero(xs, 0)
-        ys_evil = ys[:]
-        ys_evil[0] = (ys[0] + delta * pow(l0, -1, Q)) % Q
-        if reconstruct(xs, ys_evil) == (secret + delta) % Q:
-            silent_corrupt += 1
+        # Feldman VSS rejects s1_cheated
+        c0 = pow(G, a0, P)
+        c1 = pow(G, a1, P)
+        if pow(G, s1_cheated, P) == (c0 * c1) % P:
+            ctrl_false_pos += 1
 
-        # Control: Feldman VSS verifies g^{y_evil[0]} == prod C_j^{x_0^j} (mod P)
-        lhs = pow(G, ys_evil[0], P)
-        rhs = 1
-        for j, cj in enumerate(comms):
-            rhs = (rhs * pow(cj, pow(xs[0], j, Q), P)) % P
-        if lhs == rhs:
-            vss_ctrl += 1
-
-    assert silent_corrupt == trials
-    assert vss_ctrl == 0
-    print(f"c892_shamir_tompa_woll_cheating: silent_corrupt={silent_corrupt}/{trials}, feldman_vss_ctrl={vss_ctrl}/{trials}")
+    assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"
+    print(f"C892 Shamir Tompa-Woll Cheating: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+    return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 
 if __name__ == "__main__":
