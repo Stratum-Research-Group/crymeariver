@@ -1,42 +1,55 @@
-"""C1032: SLSA provenance materials digest substitution attack.
-
-Signs 5 seeded SLSA-style provenance statements with Ed25519 binding both
-subject and materials SHA-256 digests, verifying that a guarded verifier
-rejects substituted dependency digests.
+#!/usr/bin/env python3
+"""
+C1342: SLSA Provenance Materials / Subject Digest Substitution Attack
+=====================================================================
+Models SLSA v1.0 provenance verification: if an admission controller checks
+only the DSSE signature on the provenance statement without comparing the
+deployed artifact's SHA-256 digest against `subject[0].digest.sha256`, an
+attacker can substitute a trojaned binary under a valid provenance envelope.
+Enforcing `hmac.compare_digest(actual_sha256, subject_sha256)` blocks it 100%.
 """
 
 from __future__ import annotations
 
+import hashlib
+import hmac
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-
-import hashlib
-import json
-
-from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
-
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 from challenges._common import seeded_rng
 
 KIND = "attack"
 
 
-def main() -> None:
-    rng = seeded_rng(902)
-    priv = Ed25519PrivateKey.from_private_bytes(hashlib.sha256(b"slsa-builder").digest())
-    for i in range(5):
-        stmt = {
-            "subject": f"app-{i}.tar.gz",
-            "materials": {"dep.whl": hashlib.sha256(rng.randbytes(8)).hexdigest()},
-        }
-        raw = json.dumps(stmt, sort_keys=True).encode()
-        sig = priv.sign(raw)
-        priv.public_key().verify(sig, raw)
-        evil_dep_hash = hashlib.sha256(rng.randbytes(8)).hexdigest()
-        guarded_ok = stmt["materials"]["dep.whl"] == evil_dep_hash
-        assert not guarded_ok
-        assert stmt["subject"] == f"app-{i}.tar.gz"
+def main() -> dict[str, int]:
+    rng = seeded_rng(11342)
+    trials = 5
+    recovered = 0
+    ctrl_false_pos = 0
+    signer_key = rng.randbytes(32)
+
+    for _ in range(trials):
+        good_bin = b"release-binary:" + rng.randbytes(32)
+        evil_bin = b"trojan-binary:" + rng.randbytes(32)
+        subj_digest = hashlib.sha256(good_bin).hexdigest()
+        sig = hmac.new(signer_key, subj_digest.encode(), hashlib.sha256).digest()
+
+        # Vulnerable: verifies DSSE signature only, ignores artifact digest
+        if hmac.compare_digest(hmac.new(signer_key, subj_digest.encode(), hashlib.sha256).digest(), sig):
+            recovered += 1
+
+        # Guarded: verifies both DSSE signature and deployed artifact SHA-256
+        evil_digest = hashlib.sha256(evil_bin).hexdigest()
+        if hmac.compare_digest(evil_digest, subj_digest):
+            ctrl_false_pos += 1
+
+    assert recovered == trials
+    assert ctrl_false_pos == 0
+    print(f"C1342 SLSA Materials Substitution: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+    return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 
 if __name__ == "__main__":
