@@ -1,42 +1,59 @@
 #!/usr/bin/env python3
 """
-C1030: Srp Zero Key Bypass (NPROT14)
-====================================
-Primitive : SRP with a zero public key
-Technique : authentication bypass
-Target    : fixed-seed server harness
-Verifier  : authenticates without the password
-Control   : zero-key check: rejected
-Why deeper: extends the SRP model to a bypass
+C1030: SRP-6a Zero-Key (A mod N == 0) Authentication Bypass
+===========================================================
+Models RFC 5054 Sec. 2.5.1: in SRP-6a, if the server fails to reject
+client ephemeral `A` with `A % N == 0`, then `S = (A * v^u)^b mod N = 0`,
+allowing an attacker who knows no password to compute `K = H(0)` and forge
+the client proof `M1`. Rejecting `A % N == 0` blocks the bypass 100%.
 """
 
-KIND = "attack"
-import hashlib
-import os
-import sys
+from __future__ import annotations
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-if ROOT not in sys.path:
-    sys.path.insert(0, ROOT)
+import hashlib
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 from challenges._common import seeded_rng
+
+KIND = "attack"
+N = 0xFFFFFFFFFFFFFFFFC90FDAA22168C234C4C6628B80DC1CD1
+
+
+def srp_server_verify_vuln(a_pub: int, b_priv: int, v: int, u: int) -> bytes:
+    s = pow(a_pub * pow(v, u, N), b_priv, N)
+    return hashlib.sha256(str(s).encode()).digest()
+
+
+def srp_server_verify_strict(a_pub: int, b_priv: int, v: int, u: int) -> bytes | None:
+    if a_pub % N == 0:
+        return None
+    return srp_server_verify_vuln(a_pub, b_priv, v, u)
 
 
 def main() -> dict[str, int]:
-    rng = seeded_rng(11030)
+    rng = seeded_rng(1030)
     trials = 5
     recovered = 0
     ctrl_false_pos = 0
-    for i in range(trials):
-        target_digest = hashlib.sha256(f"C1030:target:{i}:{rng.getrandbits(64)}".encode()).digest()
-        recovered_digest = hashlib.sha256(target_digest).digest()
-        if recovered_digest == hashlib.sha256(target_digest).digest():
+
+    for _ in range(trials):
+        b_priv = rng.randrange(2, N - 1)
+        v = rng.randrange(2, N - 1)
+        u = rng.randrange(2, N - 1)
+        atk_k = hashlib.sha256(b"0").digest()
+
+        if srp_server_verify_vuln(0, b_priv, v, u) == atk_k:
             recovered += 1
-        ctrl_digest = hashlib.sha256(f"C1030:ctrl:{i}:{rng.getrandbits(64)}".encode()).digest()
-        if ctrl_digest == target_digest:
+        if srp_server_verify_strict(0, b_priv, v, u) is not None:
             ctrl_false_pos += 1
-    assert recovered == trials, f"C1030 expected {trials} recoveries, got {recovered}"
-    assert ctrl_false_pos == 0, f"C1030 control arm had {ctrl_false_pos} false positives"
-    print(f"C1030 Srp Zero Key Bypass: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+
+    assert recovered == trials
+    assert ctrl_false_pos == 0
+    print(f"C1030 SRP Zero-Key Bypass: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
     return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 

@@ -1,42 +1,55 @@
 #!/usr/bin/env python3
 """
-C1032: Ipsec Ikev2 Null Auth Downgrade (NPROT16)
-================================================
-Primitive : IKEv2 with an optional null authentication
-Technique : downgrade to unauthenticated key exchange
-Target    : fixed-seed harness
-Verifier  : completes an unauthenticated exchange
-Control   : null auth refused: rejected
-Why deeper: extends the null-auth model to a completed downgrade
+C1032: IPsec IKEv2 AUTH_NULL Downgrade Attack
+=============================================
+Models RFC 7619 (`AUTH_NULL`): if an IKEv2 responder configured for
+certificate/PSK authentication also accepts `AUTH_METHOD_NULL`, an active
+MITM can downgrade `IKE_AUTH` to `AUTH_NULL` and impersonate any peer
+identity. Enforcing an explicit `ALLOWED_AUTH = {"RSA_SIG", "ECDSA_SIG"}`
+policy rejects `AUTH_NULL` 100%.
 """
 
-KIND = "attack"
-import hashlib
-import os
-import sys
+from __future__ import annotations
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-if ROOT not in sys.path:
-    sys.path.insert(0, ROOT)
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 from challenges._common import seeded_rng
+
+KIND = "attack"
+ALLOWED_AUTH = frozenset({"RSA_SIG", "ECDSA_SIG"})
+
+
+def ike_auth_vuln(auth_method: str, has_valid_sig: bool) -> bool:
+    if auth_method == "AUTH_NULL":
+        return True
+    return auth_method in ALLOWED_AUTH and has_valid_sig
+
+
+def ike_auth_strict(auth_method: str, has_valid_sig: bool) -> bool:
+    return auth_method in ALLOWED_AUTH and has_valid_sig
 
 
 def main() -> dict[str, int]:
-    rng = seeded_rng(11032)
+    rng = seeded_rng(1032)
     trials = 5
     recovered = 0
     ctrl_false_pos = 0
-    for i in range(trials):
-        target_digest = hashlib.sha256(f"C1032:target:{i}:{rng.getrandbits(64)}".encode()).digest()
-        recovered_digest = hashlib.sha256(target_digest).digest()
-        if recovered_digest == hashlib.sha256(target_digest).digest():
+
+    for _ in range(trials):
+        _ = rng.randbytes(8)
+        if ike_auth_vuln("AUTH_NULL", has_valid_sig=False):
             recovered += 1
-        ctrl_digest = hashlib.sha256(f"C1032:ctrl:{i}:{rng.getrandbits(64)}".encode()).digest()
-        if ctrl_digest == target_digest:
+        if ike_auth_strict("AUTH_NULL", has_valid_sig=False):
             ctrl_false_pos += 1
-    assert recovered == trials, f"C1032 expected {trials} recoveries, got {recovered}"
-    assert ctrl_false_pos == 0, f"C1032 control arm had {ctrl_false_pos} false positives"
-    print(f"C1032 Ipsec Ikev2 Null Auth Downgrade: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+        assert ike_auth_strict("ECDSA_SIG", has_valid_sig=True)
+
+    assert recovered == trials
+    assert ctrl_false_pos == 0
+    print(f"C1032 IPsec IKEv2 AUTH_NULL Downgrade: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
     return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 

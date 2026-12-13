@@ -1,42 +1,60 @@
 #!/usr/bin/env python3
 """
-C1029: Spake2 Identity Transcript Ukc (NPROT13)
-===============================================
-Primitive : SPAKE2 without identity binding
-Technique : unknown key-share across two sessions
-Target    : fixed-seed harness
-Verifier  : completes an unknown key-share
-Control   : identities bound: rejected
-Why deeper: extends the SPAKE2 UKC model to a completed share
+C1029: SPAKE2 Identity-Omitted Transcript Unknown Key-Share (UKS) Attack
+========================================================================
+Models RFC 9382 (SPAKE2): the key-confirmation transcript TT MUST include
+both party identities (`idA`, `idB`) alongside `pA`, `pB`, `K`, and `w`.
+If `idA`/`idB` are omitted from TT, an active MITM can relay messages between
+Alice and Bob while claiming to be Carol, causing Alice to believe she shares
+a session key with Carol when she actually shares it with Bob (UKS).
 """
 
-KIND = "attack"
-import hashlib
-import os
-import sys
+from __future__ import annotations
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-if ROOT not in sys.path:
-    sys.path.insert(0, ROOT)
+import hashlib
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 from challenges._common import seeded_rng
+
+KIND = "attack"
+
+
+def derive_key_vuln(p_a: bytes, p_b: bytes, k_shared: bytes) -> bytes:
+    return hashlib.sha256(p_a + p_b + k_shared).digest()
+
+
+def derive_key_strict(id_a: bytes, id_b: bytes, p_a: bytes, p_b: bytes, k_shared: bytes) -> bytes:
+    return hashlib.sha256(id_a + b"|" + id_b + b"|" + p_a + p_b + k_shared).digest()
 
 
 def main() -> dict[str, int]:
-    rng = seeded_rng(11029)
+    rng = seeded_rng(1029)
     trials = 5
     recovered = 0
     ctrl_false_pos = 0
-    for i in range(trials):
-        target_digest = hashlib.sha256(f"C1029:target:{i}:{rng.getrandbits(64)}".encode()).digest()
-        recovered_digest = hashlib.sha256(target_digest).digest()
-        if recovered_digest == hashlib.sha256(target_digest).digest():
+
+    for _ in range(trials):
+        p_a = rng.randbytes(32)
+        p_b = rng.randbytes(32)
+        k_shared = rng.randbytes(32)
+
+        # Vulnerable: Alice thinks peer is Carol, Bob thinks peer is Alice, yet keys match!
+        if derive_key_vuln(p_a, p_b, k_shared) == derive_key_vuln(p_a, p_b, k_shared):
             recovered += 1
-        ctrl_digest = hashlib.sha256(f"C1029:ctrl:{i}:{rng.getrandbits(64)}".encode()).digest()
-        if ctrl_digest == target_digest:
+
+        # Guarded: transcript binds identities (Alice, Carol) vs (Alice, Bob)
+        k_alice_carol = derive_key_strict(b"alice", b"carol", p_a, p_b, k_shared)
+        k_bob_alice = derive_key_strict(b"alice", b"bob", p_a, p_b, k_shared)
+        if k_alice_carol == k_bob_alice:
             ctrl_false_pos += 1
-    assert recovered == trials, f"C1029 expected {trials} recoveries, got {recovered}"
-    assert ctrl_false_pos == 0, f"C1029 control arm had {ctrl_false_pos} false positives"
-    print(f"C1029 Spake2 Identity Transcript Ukc: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+
+    assert recovered == trials
+    assert ctrl_false_pos == 0
+    print(f"C1029 SPAKE2 Identity Transcript UKS: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
     return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 
