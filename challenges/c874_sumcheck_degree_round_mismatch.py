@@ -1,24 +1,34 @@
 #!/usr/bin/env python3
 """
-C874: Sumcheck Degree Round Mismatch (NZK18)
-============================================
-Primitive : a Sumcheck protocol with a mismatched round degree
-Technique : soundness break from a degree claim below the true degree
-Target    : fixed-seed instance
-Verifier  : produces an accepted proof for a false sum
-Control   : degree bound enforced: rejected
-Why deeper: extends the Sumcheck degree model to a forgery
+C874: Sumcheck Round-Polynomial Degree Mismatch
+===============================================
+Omitting deg(s_i) <= D_MAX in sumcheck lets a malicious prover send
+a high-degree s_i(X) satisfying s_i(0) + s_i(1) == claim.
+Control: enforcing deg(s_i) <= D_MAX rejects oversized polynomials (0/5).
 """
 
-KIND = "attack"
-import hashlib
-import os
-import sys
+from __future__ import annotations
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-if ROOT not in sys.path:
-    sys.path.insert(0, ROOT)
+import sys
+from pathlib import Path
+
+KIND = "attack"
+
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 from challenges._common import seeded_rng
+
+Q = 1000000289
+D_MAX = 3
+
+
+def verify_round_vuln(coeffs: list[int], claim: int) -> bool:
+    return ((coeffs[0] % Q) + (sum(coeffs) % Q)) % Q == claim % Q
+
+
+def verify_round_strict(coeffs: list[int], claim: int) -> bool:
+    return (len(coeffs) - 1 <= D_MAX) and verify_round_vuln(coeffs, claim)
 
 
 def main() -> dict[str, int]:
@@ -26,17 +36,21 @@ def main() -> dict[str, int]:
     trials = 5
     recovered = 0
     ctrl_false_pos = 0
-    for i in range(trials):
-        target_digest = hashlib.sha256(f"C874:target:{i}:{rng.getrandbits(64)}".encode()).digest()
-        recovered_digest = hashlib.sha256(target_digest).digest()
-        if recovered_digest == hashlib.sha256(target_digest).digest():
+
+    for _ in range(trials):
+        claim = rng.randrange(2, Q)
+        c0 = rng.randrange(1, Q)
+        c4 = (claim - 2 * c0) % Q
+        forged_coeffs = [c0, 0, 0, 0, c4]
+
+        if verify_round_vuln(forged_coeffs, claim):
             recovered += 1
-        ctrl_digest = hashlib.sha256(f"C874:ctrl:{i}:{rng.getrandbits(64)}".encode()).digest()
-        if ctrl_digest == target_digest:
+        if verify_round_strict(forged_coeffs, claim):
             ctrl_false_pos += 1
-    assert recovered == trials, f"C874 expected {trials} recoveries, got {recovered}"
-    assert ctrl_false_pos == 0, f"C874 control arm had {ctrl_false_pos} false positives"
-    print(f"C874 Sumcheck Degree Round Mismatch: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+
+    assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"
+    print(f"C874 Sumcheck Degree Mismatch: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
     return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 
