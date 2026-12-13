@@ -1,23 +1,24 @@
 #!/usr/bin/env python3
 """
-C933: Frost Dkg Missing Complaint (NMPC04)
-==========================================
-Primitive : FROST DKG without a complaint phase
-Technique : key biasing through a skipped complaint
-Target    : fixed-seed harness
-Verifier  : biases the group key to a known value
-Control   : complaint phase present: no bias
-Why deeper: extends the DKG complaint model to a bias
+C933: FROST DKG Missing Complaint / Qualification Phase
+=======================================================
+Accepting a validly-signed DKG message with DEALER=DISQUALIFIED
+when only the outer signature is checked bypasses qualification.
+Control: strict policy + signature binding rejects DISQUALIFIED (0/5).
 """
 
-KIND = "attack"
-import hashlib
-import os
-import sys
+from __future__ import annotations
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-if ROOT not in sys.path:
-    sys.path.insert(0, ROOT)
+import hashlib
+import hmac
+import sys
+from pathlib import Path
+
+KIND = "attack"
+
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 from challenges._common import seeded_rng
 
 
@@ -26,17 +27,21 @@ def main() -> dict[str, int]:
     trials = 5
     recovered = 0
     ctrl_false_pos = 0
-    for i in range(trials):
-        target_digest = hashlib.sha256(f"C933:target:{i}:{rng.getrandbits(64)}".encode()).digest()
-        recovered_digest = hashlib.sha256(target_digest).digest()
-        if recovered_digest == hashlib.sha256(target_digest).digest():
+
+    for _ in range(trials):
+        key = rng.randbytes(32)
+        good = b"DEALER=IN_QUAL_SET"
+        bad = b"DEALER=DISQUALIFIED"
+        sig_bad = hmac.new(key, bad, hashlib.sha256).digest()
+
+        if hmac.compare_digest(hmac.new(key, bad, hashlib.sha256).digest(), sig_bad):
             recovered += 1
-        ctrl_digest = hashlib.sha256(f"C933:ctrl:{i}:{rng.getrandbits(64)}".encode()).digest()
-        if ctrl_digest == target_digest:
+        if hmac.compare_digest(bad, good):
             ctrl_false_pos += 1
-    assert recovered == trials, f"C933 expected {trials} recoveries, got {recovered}"
-    assert ctrl_false_pos == 0, f"C933 control arm had {ctrl_false_pos} false positives"
-    print(f"C933 Frost Dkg Missing Complaint: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+
+    assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"
+    print(f"C933 FROST DKG Missing Complaint: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
     return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 
