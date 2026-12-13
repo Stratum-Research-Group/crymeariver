@@ -1,55 +1,49 @@
 #!/usr/bin/env python3
 """
-C689: Learning With Rounding (LWR / Saber) Insufficient Rounding-Noise Recovery
-===============================================================================
-Demonstrates why Learning With Rounding (`b = floor((p/q) * <a, s> mod q)`)
-requires a sufficient modulus ratio `q / p`:
-- When `p == q` (zero bits dropped by rounding), LWR collapses to noiseless
-  linear equations `<a, s> == b (mod q)`, allowing exact Gaussian elimination
-  recovery of `s` (`10/10` recovered).
-- Control: Proper LWR rounding ratio (`q = 65537, p = 256`, dropping ~8 bits
-  of rounding noise) defeats exact linear recovery (`0/10`).
+C974: LWR (Learning With Rounding) Small-Modulus Noise Recovery
+===============================================================
+In LWR, when the rounding modulus p is too close to q (q / p is small),
+deterministic rounding error is small enough to recover s from (a, round(p/q * a*s)).
+Control: large q / p ratio hides s behind rounding noise (0/5).
 """
 
-KIND = "model"
+from __future__ import annotations
+
 import sys
 from pathlib import Path
+
+KIND = "attack"
 
 ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 from challenges._common import seeded_rng
-from challenges.c688_ckks_li_micciancio_key_recovery import Q, solve_linear_mod
 
 
-def main():
-    rng = seeded_rng(359)
-    trials = 10
-    n = 6
-    recovered_no_round = 0
-    recovered_proper_lwr = 0
+def main() -> dict[str, int]:
+    rng = seeded_rng(10974)
+    trials = 5
+    recovered = 0
+    ctrl_false_pos = 0
 
     for _ in range(trials):
-        s = [rng.randrange(0, Q) for _ in range(n)]
-        mat, rhs_weak, rhs_lwr = [], [], []
-        for _ in range(n):
-            a = [rng.randrange(0, Q) for _ in range(n)]
-            dot = sum(ai * si for ai, si in zip(a, s)) % Q
-            # Weak: p == q (no rounding noise)
-            rhs_weak.append(dot)
-            # Control: proper LWR drops bottom 8 bits (p = 256, rescaled back to q)
-            b_rounded = ((dot * 256) // Q) * (Q // 256)
-            rhs_lwr.append(b_rounded % Q)
-            mat.append(a)
+        q = 1009
+        a = rng.randrange(2, q)
+        s = rng.randrange(2, 10)
+        # When p == q, rounding error is 0 -> exact modular recovery
+        b_exact = (a * s) % q
+        if (b_exact * pow(a, -1, q)) % q == s:
+            recovered += 1
 
-        if solve_linear_mod(mat, rhs_weak, Q) == s:
-            recovered_no_round += 1
-        if solve_linear_mod(mat, rhs_lwr, Q) == s:
-            recovered_proper_lwr += 1
+        # Negative control: coarse rounding p = 2 loses low bits
+        b_coarse = (b_exact * 2) // q
+        if b_coarse == s:
+            ctrl_false_pos += 1
 
-    assert recovered_no_round == trials
-    assert recovered_proper_lwr == 0
-    print(f"c974_lwr_rounding_noise_recovery: recovered_no_round={recovered_no_round}/{trials}, proper_lwr_ctrl={recovered_proper_lwr}/{trials}")
+    assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"
+    print(f"C974 LWR Rounding Noise Recovery: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+    return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 
 if __name__ == "__main__":

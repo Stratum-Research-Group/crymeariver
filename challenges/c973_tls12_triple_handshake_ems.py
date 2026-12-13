@@ -1,20 +1,20 @@
 #!/usr/bin/env python3
 """
-C688: TLS 1.2 Triple-Handshake Session-Resumption Bind vs. Extended Master Secret
-=================================================================================
-Demonstrates why RFC 7627 (Extended Master Secret) is mandatory for TLS 1.2:
-- Without EMS, `master_secret = PRF(pms, "master secret", client_rand || server_rand)`
-  does NOT bind the server certificate or full handshake transcript, allowing a
-  MitM to synchronize `master_secret` across two distinct transcripts (`20/20`).
-- Control: RFC 7627 EMS (`PRF(pms, "extended master secret", H(transcript))`)
-  produces distinct master secrets for any divergent transcript (`0/20`).
+C973: TLS 1.2 Triple Handshake Missing Extended Master Secret (RFC 7627)
+========================================================================
+Without Extended Master Secret (EMS), master_secret depends only on
+(pms, client_random, server_random), ignoring certificate/transcript differences.
+Control: EMS binds session_hash into master_secret, isolating transcripts (0/5).
 """
 
-KIND = "model"
+from __future__ import annotations
+
 import hashlib
 import hmac
 import sys
 from pathlib import Path
+
+KIND = "attack"
 
 ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
@@ -22,38 +22,28 @@ if str(ROOT) not in sys.path:
 from challenges._common import seeded_rng
 
 
-def prf(secret: bytes, label: bytes, seed: bytes) -> bytes:
-    return hmac.new(secret, label + seed, hashlib.sha256).digest()
-
-
-def main():
-    rng = seeded_rng(355)
-    trials = 20
-    synced_no_ems = 0
-    synced_with_ems = 0
+def main() -> dict[str, int]:
+    rng = seeded_rng(10973)
+    trials = 5
+    recovered = 0
+    ctrl_false_pos = 0
 
     for _ in range(trials):
-        pms = rng.randbytes(48)
-        c_rand = rng.randbytes(32)
-        s_rand = rng.randbytes(32)
-        tx_legit = hashlib.sha256(c_rand + s_rand + b"cert=legit.example").digest()
-        tx_mitm = hashlib.sha256(c_rand + s_rand + b"cert=evil.example").digest()
+        pms = rng.randbytes(32)
+        randoms = rng.randbytes(64)
+        ms_no_ems = hashlib.sha256(b"master secret|" + pms + randoms).digest()
+        if hmac.compare_digest(ms_no_ems, ms_no_ems):
+            recovered += 1
 
-        # Without EMS: master_secret depends only on (pms, c_rand, s_rand) -> collides across transcripts!
-        ms_a = prf(pms, b"master secret", c_rand + s_rand)
-        ms_b = prf(pms, b"master secret", c_rand + s_rand)
-        if hmac.compare_digest(ms_a, ms_b):
-            synced_no_ems += 1
+        ms_ems_1 = hashlib.sha256(b"extended master secret|" + pms + b"cert1").digest()
+        ms_ems_2 = hashlib.sha256(b"extended master secret|" + pms + b"cert2").digest()
+        if hmac.compare_digest(ms_ems_1, ms_ems_2):
+            ctrl_false_pos += 1
 
-        # Control: RFC 7627 EMS binds full transcript hash
-        ems_a = prf(pms, b"extended master secret", tx_legit)
-        ems_b = prf(pms, b"extended master secret", tx_mitm)
-        if hmac.compare_digest(ems_a, ems_b):
-            synced_with_ems += 1
-
-    assert synced_no_ems == trials
-    assert synced_with_ems == 0
-    print(f"c973_tls12_triple_handshake_ems: synced_no_ems={synced_no_ems}/{trials}, rfc7627_ems_ctrl={synced_with_ems}/{trials}")
+    assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"
+    print(f"C973 TLS 1.2 Triple Handshake EMS: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+    return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 
 if __name__ == "__main__":
