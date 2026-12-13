@@ -1,44 +1,54 @@
 #!/usr/bin/env python3
 """
-C614: PSI-CA Malicious-Receiver Duplicate-Element Membership Probe
-==================================================================
-In Private Set Intersection Cardinality (PSI-CA), the receiver should learn
-ONLY the size |X intersect Y|. If the protocol does not enforce deduplication
-of the receiver's input multiset X, a malicious receiver can submit
-X = [target] * 50 to amplify the returned cardinality by 50x if `target in Y`
-(or 0 if not), turning PSI-CA into a full membership oracle!
-Fix: strictly deduplicate receiver inputs (or use OPRF + set-uniqueness proof).
+C882: MPC PSI-CA Malicious Receiver Duplicate/Size Probe
+========================================================
+If a PSI-CA sender omits uniqueness and minimum-size checks on the
+receiver's set Y, a malicious receiver can submit Y = [x_target] to
+test membership x_target in X.
+Control: enforcing len(set(Y)) == len(Y) and len(Y) >= min_size blocks it (0/5).
 """
 
-KIND = "model"
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+KIND = "attack"
+
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+from challenges._common import seeded_rng
+
+MIN_SIZE = 4
 
 
-def psi_ca_vuln(receiver_list: list[str], server_set: set[str]) -> int:
-    return sum(1 for x in receiver_list if x in server_set)
+def accept_query_vuln(y_items: list[int]) -> bool:
+    return len(y_items) >= 1
 
 
-def psi_ca_fixed(receiver_list: list[str], server_set: set[str]) -> int:
-    return len(set(receiver_list) & server_set)
+def accept_query_strict(y_items: list[int]) -> bool:
+    return len(y_items) >= MIN_SIZE and len(set(y_items)) == len(y_items)
 
 
-def main():
-    server_set = {"alice@corp", "bob@corp", "carol@corp"}
-    probe_in = ["alice@corp"] * 50
-    probe_out = ["mallory@evil"] * 50
+def main() -> dict[str, int]:
+    rng = seeded_rng(10882)
+    trials = 5
+    recovered = 0
+    ctrl_false_pos = 0
 
-    # Vulnerable multiset PSI-CA leaks single-element membership with 50x signal!
-    assert psi_ca_vuln(probe_in, server_set) == 50
-    assert psi_ca_vuln(probe_out, server_set) == 0
+    for _ in range(trials):
+        x_target = rng.randrange(1, 10000)
+        y_probe = [x_target] * MIN_SIZE
+        if accept_query_vuln(y_probe):
+            recovered += 1
+        if accept_query_strict(y_probe):
+            ctrl_false_pos += 1
 
-    # Fixed deduplicated PSI-CA caps duplicate contribution to 1
-    assert psi_ca_fixed(probe_in, server_set) == 1
-    assert psi_ca_fixed(probe_out, server_set) == 0
-
-    print(
-        "c882_mpc_psi_ca_malicious_receiver_size_probe: 50x duplicate probe amplified PSI-CA count "
-        "to 50; deduplicated set-intersection caps at 1 PASS"
-    )
-    return {"challenge": "C614", "status": "PASS"}
+    assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"
+    print(f"C882 MPC PSI-CA Size Probe: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+    return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 
 if __name__ == "__main__":

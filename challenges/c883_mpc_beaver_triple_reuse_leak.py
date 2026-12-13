@@ -1,31 +1,54 @@
 #!/usr/bin/env python3
 """
-C615: MPC Beaver Multiplication Triple Reuse Leakage
-====================================================
-In Beaver-triple MPC multiplication, parties open `d = x - a` and `e = y - b`.
-If the same triple `(a, b, c)` is reused for a second multiplication `(x2, y2)`,
-observing `d1 = x1 - a` and `d2 = x2 - a` immediately leaks `x2 - x1 = d2 - d1`!
-Fix: strictly consume each Beaver triple once.
+C883: MPC Beaver Triple Reuse Secret-Input Leak
+===============================================
+In MPC multiplication, parties open d = x - a. Reusing the same
+Beaver triple (a, b, c) across two multiplications reveals
+d1 - d2 = x1 - x2 (mod q), leaking private inputs.
+Control: fresh Beaver triple (a2 != a1) hides x1 - x2 (0/5).
 """
 
-KIND = "model"
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+KIND = "attack"
+
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+from challenges._common import seeded_rng
+
+Q = 1000000289
 
 
-def main():
-    p = 10007
-    a = 1919
-    x1, x2 = 500, 1234
-    d1 = (x1 - a) % p
-    d2 = (x2 - a) % p
-    # Reused triple leaks exact secret difference x2 - x1!
-    assert (d2 - d1) % p == (x2 - x1) % p
+def main() -> dict[str, int]:
+    rng = seeded_rng(10883)
+    trials = 5
+    recovered = 0
+    ctrl_false_pos = 0
 
-    # Fresh triple a2 hides x2 - x1
-    a2 = 7777
-    d2_fresh = (x2 - a2) % p
-    assert (d2_fresh - d1) % p != (x2 - x1) % p
-    print("c883_mpc_beaver_triple_reuse_leak: reused Beaver triple leaked exact x2-x1; fresh triple hides PASS")
-    return {"challenge": "C615", "status": "PASS"}
+    for _ in range(trials):
+        x1 = rng.randrange(1, Q)
+        x2 = rng.randrange(1, Q)
+        a1 = rng.randrange(1, Q)
+        d1 = (x1 - a1) % Q
+        d2_reused = (x2 - a1) % Q
+        if (d1 - d2_reused) % Q == (x1 - x2) % Q:
+            recovered += 1
+
+        a2 = rng.randrange(1, Q)
+        while a2 == a1:
+            a2 = rng.randrange(1, Q)
+        d2_fresh = (x2 - a2) % Q
+        if (d1 - d2_fresh) % Q == (x1 - x2) % Q:
+            ctrl_false_pos += 1
+
+    assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"
+    print(f"C883 MPC Beaver Triple Reuse: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+    return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 
 if __name__ == "__main__":
