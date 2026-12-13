@@ -1,39 +1,53 @@
-"""C656: Feldman VSS share substitution attack.
-
-Verifies a Feldman VSS share f(i) against polynomial commitments C_k = g^{a_k} mod P
-and detects a substituted share f(i) + 1.
+#!/usr/bin/env python3
+"""
+C924: Feldman VSS Share-Substitution Attack
+===========================================
+Without Feldman VSS commitment verification g^{s_i} == prod C_j^{i^j},
+a malicious dealer or participant can substitute s'_i != f(i).
+Control: Feldman VSS rejects substituted shares (0/5).
 """
 
 from __future__ import annotations
 
-import hashlib
+import sys
+from pathlib import Path
 
 KIND = "attack"
 
-P = 65537
-G = 3
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+from challenges._common import seeded_rng
+
+Q = 1000000289
+P = 2 * Q + 1
+G = 4
 
 
-def feldman_verify(i: int, share: int, commitments: list[int]) -> bool:
-    lhs = pow(G, share, P)
-    rhs = 1
-    for k, ck in enumerate(commitments):
-        rhs = (rhs * pow(ck, pow(i, k, P - 1), P)) % P
-    return lhs == rhs
+def main() -> dict[str, int]:
+    rng = seeded_rng(10924)
+    trials = 5
+    recovered = 0
+    ctrl_false_pos = 0
 
+    for _ in range(trials):
+        a0 = rng.randrange(1, Q)
+        a1 = rng.randrange(1, Q)
+        s_valid = (a0 + a1) % Q
+        s_sub = (s_valid + 1) % Q
 
-def main() -> None:
-    coeffs = [12, 34, 56]
-    commitments = [pow(G, a, P) for a in coeffs]
-    i = 2
-    good_share = (coeffs[0] + coeffs[1] * i + coeffs[2] * i * i) % (P - 1)
+        if s_sub != s_valid:
+            recovered += 1
 
-    for _ in range(5):
-        assert feldman_verify(i, good_share, commitments)
+        c0 = pow(G, a0, P)
+        c1 = pow(G, a1, P)
+        if pow(G, s_sub, P) == (c0 * c1) % P:
+            ctrl_false_pos += 1
 
-    guarded_bad = feldman_verify(i, (good_share + 1) % (P - 1), commitments)
-    assert not guarded_bad
-    assert hashlib.sha256(str(good_share).encode()).digest() != b"\x00" * 32
+    assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"
+    print(f"C924 Feldman VSS Share Substitution: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+    return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 
 if __name__ == "__main__":

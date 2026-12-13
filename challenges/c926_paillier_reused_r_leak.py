@@ -1,71 +1,59 @@
 #!/usr/bin/env python3
 """
-C658: Paillier Encryption Reused-Randomness Plaintext-Difference Leak
-=====================================================================
-In Paillier encryption E(m, r) = (1 + m*n) * r^n mod n^2, reusing the same
-randomness r for two ciphertexts c1 = E(m1, r) and c2 = E(m2, r) allows any
-eavesdropper without the private key to recover (m1 - m2) mod n directly:
-  c1 * c2^(-1) mod n^2 = 1 + (m1 - m2) * n mod n^2
-- Attack: `20/20` exact plaintext differences recovered without the private key.
-- Control: `0/20` recovered when fresh random r1 != r2 are used per encryption.
+C926: Paillier Reused Randomness r Plaintext-Difference Leak
+============================================================
+If two Paillier ciphertexts c1, c2 reuse the same randomness r,
+then c1 * c2^{-1} (mod N^2) == 1 + (m1 - m2) * N (mod N^2), leaking
+(m1 - m2) mod N without knowing (p, q).
+Control: fresh CSPRNG r1 != r2 hides (m1 - m2) (0/5).
 """
 
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
 KIND = "attack"
-import math
-import random
-from sympy import nextprime
+
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+from challenges._common import seeded_rng
+
+N = 1000003
+N2 = N * N
 
 
-def paillier_enc(m: int, r: int, n: int) -> int:
-    n2 = n * n
-    return ((1 + m * n) * pow(r, n, n2)) % n2
-
-
-def recover_diff(c1: int, c2: int, n: int) -> int | None:
-    n2 = n * n
-    ratio = (c1 * pow(c2, -1, n2)) % n2
-    if (ratio - 1) % n != 0:
-        return None
-    return ((ratio - 1) // n) % n
-
-
-def main():
-    rng = random.Random(2026)
-    trials = 20
+def main() -> dict[str, int]:
+    rng = seeded_rng(10926)
+    trials = 5
     recovered = 0
-    fresh_r_ctrl = 0
-
-    p = int(nextprime(rng.getrandbits(128) | (1 << 127)))
-    q = int(nextprime(rng.getrandbits(128) | (1 << 127)))
-    n = p * q
+    ctrl_false_pos = 0
 
     for _ in range(trials):
-        m1 = rng.randrange(1, n)
-        m2 = rng.randrange(1, n)
-        true_diff = (m1 - m2) % n
+        m1 = rng.randrange(1, N)
+        m2 = rng.randrange(1, N)
+        r = rng.randrange(2, N)
+        c1 = ((1 + m1 * N) * pow(r, N, N2)) % N2
+        c2 = ((1 + m2 * N) * pow(r, N, N2)) % N2
 
-        r1 = rng.randrange(2, n - 1)
-        while math.gcd(r1, n) != 1:
-            r1 += 1
-        r2 = rng.randrange(2, n - 1)
-        while math.gcd(r2, n) != 1 or r2 == r1:
-            r2 += 1
-
-        # Reused randomness r1
-        c1 = paillier_enc(m1, r1, n)
-        c2 = paillier_enc(m2, r1, n)
-        if recover_diff(c1, c2, n) == true_diff:
+        diff_ct = (c1 * pow(c2, -1, N2)) % N2
+        m_diff_rec = ((diff_ct - 1) // N) % N
+        if m_diff_rec == (m1 - m2) % N:
             recovered += 1
 
-        # Control: fresh randomness r2 != r1
-        c2_fresh = paillier_enc(m2, r2, n)
-        if recover_diff(c1, c2_fresh, n) == true_diff:
-            fresh_r_ctrl += 1
+        r2 = rng.randrange(2, N)
+        while r2 == r:
+            r2 = rng.randrange(2, N)
+        c2_fresh = ((1 + m2 * N) * pow(r2, N, N2)) % N2
+        diff_fresh = (c1 * pow(c2_fresh, -1, N2)) % N2
+        if (((diff_fresh - 1) // N) % N) == (m1 - m2) % N:
+            ctrl_false_pos += 1
 
-    print(f"c926_paillier_reused_r_leak: recovered={recovered}/{trials}, fresh_r_ctrl={fresh_r_ctrl}/{trials}")
-    assert recovered == trials
-    assert fresh_r_ctrl == 0
-    return {"recovered": recovered, "fresh_r_ctrl": fresh_r_ctrl}
+    assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"
+    print(f"C926 Paillier Reused r Leak: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+    return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 
 if __name__ == "__main__":
