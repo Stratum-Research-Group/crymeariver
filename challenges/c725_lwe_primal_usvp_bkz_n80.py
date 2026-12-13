@@ -46,7 +46,12 @@ def solve_usvp(A: list[list[int]], b: list[int], q: int) -> list[int] | None:
         row = [M[row_idx, c] for c in range(dim)]
         if abs(row[m + n]) == 1:
             sign = row[m + n]
-            return [(-sign * row[m + j]) % q for j in range(n)]
+            cand = [(-sign * row[m + j]) % q for j in range(n)]
+            if all(
+                (b[i] - sum(A[i][j] * cand[j] for j in range(n))) % q in (0, 1, q - 1)
+                for i in range(m)
+            ):
+                return cand
     return None
 
 

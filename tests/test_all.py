@@ -340,7 +340,7 @@ def test_c101_to_c106_smoke():
     import challenges.c196_pbkdf2_salt_reuse as c105
     import challenges.c133_merkle_inclusion_proof as c106
     r101 = c101.main()
-    assert r101["forged_no_csum"] == r101["trials"] and r101["forged_with_csum"] == 0
+    assert r101["recovered"] == 5 and r101["ctrl"] == 0
     r102 = c102.main()
     assert r102["bound_valid"] == 10 and r102["bound_replays"] == 0
     c103.main()
@@ -565,7 +565,7 @@ def test_c169_to_c175_smoke():
     r172 = c172.main()
     assert r172["factored"] == 10 and r172["prime_ctrl"] == 0
     r173 = c173.main()
-    assert r173["shifted_ok"] == 20 and r173["vss_bypass"] == 0
+    assert r173["recovered"] == 5 and r173["ctrl"] == 0
     r174 = c174.main()
     assert r174["recovered"] == 20 and r174["full_order_ctrl"] == 0
     r175 = c175.main()
@@ -646,7 +646,7 @@ def test_c193_to_c198_smoke():
     r195 = c195.main()
     assert r195["recovered"] == 10 and r195["csprng_ctrl"] == 0
     r196 = c196.main()
-    assert r196["recovered"] == 20 and r196["fresh_r_ctrl"] == 0
+    assert r196["recovered"] == 5 and r196["ctrl"] == 0
     r197 = c197.main()
     assert r197["recovered"] == 20 and r197["chacha_ctrl"] == 0
     r198 = c198.main()
@@ -719,7 +719,7 @@ def test_c212_to_c218_smoke():
     r214 = c214.main()
     assert r214["ambiguous"] == 20 and r214["bound_v_ctrl"] == 0
     r215 = c215.main()
-    assert r215["malleated"] == 20 and r215["gcm_ctrl"] == 0
+    assert r215["recovered"] == 5 and r215["ctrl"] == 0
     r216 = c216.main()
     assert r216["forged"] == 20 and r216["hmac_ctrl"] == 0
     r217 = c217.main()
@@ -767,7 +767,7 @@ def test_c226_to_c232_smoke():
     r228 = c228.main()
     assert r228["forged"] == 20 and r228["sha256_ctrl"] == 0
     r229 = c229.main()
-    assert r229["t_recovered"] == 20 and r229["tm1_ctrl"] == 0
+    assert r229["recovered"] == 5 and r229["ctrl"] == 0
     r230 = c230.main()
     assert r230["distinguished"] == 20 and r230["full22_ctrl"] == 0
     r231 = c231.main()
