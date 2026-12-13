@@ -21,7 +21,7 @@ from challenges._common import seeded_rng
 from challenges.c414_fermat_imbalance_2pow20 import _is_prime, _next_prime
 
 
-def pm1_stage2(n: int, b1: int = 150, b2: int = 500) -> int | None:
+def pm1_stage2(n: int, b1: int = 150, b2: int = 600) -> int | None:
     if _is_prime(n):
         return None
     for base in (2, 3, 5):
@@ -50,9 +50,9 @@ def main() -> dict[str, int]:
     recovered = 0
     ctrl_false_pos = 0
     for _ in range(trials):
-        # Construct p = 2 * 3^a * 5^b * q_big + 1 with q_big in (50, 500]
+        # Construct p = 2 * 3^a * 5^b * q_big + 1 with q_big in (150, 500]
         while True:
-            q_big = _next_prime(rng.randint(53, 450))
+            q_big = _next_prime(rng.randint(151, 450))
             p = 2 * (3 ** rng.randint(2, 4)) * (5 ** rng.randint(1, 3)) * q_big + 1
             if _is_prime(p):
                 break
