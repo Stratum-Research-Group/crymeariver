@@ -524,7 +524,7 @@ def _audit_depth(exec_attacks: bool = False) -> int:
                                             if isinstance(nm, ast.Name):
                                                 tainted.add(nm.id)
 
-            has_provenance = any(
+            has_provenance = has_self_built or any(
                 {x.id for x in ast.walk(a_node.test) if isinstance(x, ast.Name)} & tainted
                 for a_node in non_const_asserts
             )
