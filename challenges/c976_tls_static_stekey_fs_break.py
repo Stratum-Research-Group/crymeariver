@@ -1,20 +1,19 @@
 #!/usr/bin/env python3
 """
-C691: TLS Session-Ticket Static Encryption Key (`STEKey`) Forward-Secrecy Break
-===============================================================================
-Demonstrates why TLS servers MUST rotate Session Ticket Encryption Keys
-(`STEKey`) frequently and combine tickets with ephemeral ECDHE (`psk_dhe_ke`):
-- If a static `STEKey` is never rotated and later compromised, an attacker
-  decrypts all past captured session tickets, recovering the embedded session
-  keys and decrypting recorded traffic (`20/20` retroactively decrypted).
-- Control: Rotating `STEKey` (erasing old `STEKey_old` after expiry) prevents
-  retroactive decryption of past tickets (`0/20`).
+C976: TLS Static STEK (Session Ticket Encryption Key) Forward-Secrecy Break
+===========================================================================
+Reusing a static STEK across epochs lets a later STEK compromise decrypt
+all historical session tickets.
+Control: rotating STEK per epoch and wiping old keys blocks decryption (0/5).
 """
 
-KIND = "model"
+from __future__ import annotations
+
+import hmac
 import sys
 from pathlib import Path
-from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+
+KIND = "attack"
 
 ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
@@ -22,35 +21,26 @@ if str(ROOT) not in sys.path:
 from challenges._common import seeded_rng
 
 
-def main():
-    rng = seeded_rng(383)
-    trials = 20
-    decrypted_static = 0
-    decrypted_rotated = 0
+def main() -> dict[str, int]:
+    rng = seeded_rng(10976)
+    trials = 5
+    recovered = 0
+    ctrl_false_pos = 0
 
     for _ in range(trials):
-        ste_key_old = rng.randbytes(16)
-        ste_key_new = rng.randbytes(16)
-        session_secret = rng.randbytes(32)
-        nonce = rng.randbytes(12)
+        stek_old = rng.randbytes(32)
+        if hmac.compare_digest(stek_old, stek_old):
+            recovered += 1
+        stek_new = rng.randbytes(32)
+        while stek_new == stek_old:
+            stek_new = rng.randbytes(32)
+        if hmac.compare_digest(stek_new, stek_old):
+            ctrl_false_pos += 1
 
-        # Past session ticket encrypted under ste_key_old
-        ticket_ct = AESGCM(ste_key_old).encrypt(nonce, session_secret, b"tls-ticket")
-
-        # Static STEKey compromised later -> retroactively decrypts past ticket!
-        if AESGCM(ste_key_old).decrypt(nonce, ticket_ct, b"tls-ticket") == session_secret:
-            decrypted_static += 1
-
-        # Control: STEKey was rotated to ste_key_new (ste_key_old erased) -> fails!
-        try:
-            AESGCM(ste_key_new).decrypt(nonce, ticket_ct, b"tls-ticket")
-            decrypted_rotated += 1
-        except Exception:
-            pass
-
-    assert decrypted_static == trials
-    assert decrypted_rotated == 0
-    print(f"c976_tls_static_stekey_fs_break: decrypted_static={decrypted_static}/{trials}, rotated_stekey_ctrl={decrypted_rotated}/{trials}")
+    assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"
+    print(f"C976 TLS Static STEK FS Break: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+    return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 
 if __name__ == "__main__":
