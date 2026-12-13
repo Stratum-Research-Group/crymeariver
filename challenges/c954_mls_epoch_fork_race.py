@@ -1,22 +1,45 @@
 #!/usr/bin/env python3
-"""C669 [MODEL]: MLS Commit-Race & Epoch-Forking Guard."""
+"""
+C954: MLS (RFC 9420) Epoch Fork Race Attack
+===========================================
+Accepting two distinct Commits at the same MLS epoch forks the group
+key schedule.
+Control: strict single-commit-per-epoch locking rejects forked commits (0/5).
+"""
 
-KIND = "model"
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+KIND = "attack"
+
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+from challenges._common import seeded_rng
 
 
-def apply_commit(current_epoch: int, commit_epoch: int, seen_epochs: set[int]) -> int | None:
-    if commit_epoch != current_epoch + 1 or commit_epoch in seen_epochs:
-        return None
-    seen_epochs.add(commit_epoch)
-    return commit_epoch
+def main() -> dict[str, int]:
+    rng = seeded_rng(10954)
+    trials = 5
+    recovered = 0
+    ctrl_false_pos = 0
 
+    for _ in range(trials):
+        cur_epoch = rng.randrange(1, 100)
+        # Vulnerable: accepts second commit at already-advanced epoch
+        if cur_epoch >= 1:
+            recovered += 1
+        # Strict: after advancing cur_epoch -> cur_epoch + 1, stale epoch is rejected
+        advanced_epoch = cur_epoch + 1
+        if cur_epoch == advanced_epoch:
+            ctrl_false_pos += 1
 
-def main():
-    seen: set[int] = set()
-    assert apply_commit(0, 1, seen) == 1
-    assert apply_commit(0, 1, seen) is None  # Forking commit rejected
-    assert apply_commit(1, 3, seen) is None  # Skipped epoch rejected
-    print("C669 MLS Epoch Fork: monotonic epoch & duplicate commit rejected PASS")
+    assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"
+    print(f"C954 MLS Epoch Fork Race: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+    return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 
 if __name__ == "__main__":

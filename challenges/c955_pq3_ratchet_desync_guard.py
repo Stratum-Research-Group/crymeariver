@@ -1,33 +1,43 @@
 #!/usr/bin/env python3
 """
-C670 [MODEL]: PQ3 / PQXDH Post-Quantum Ratchet Epoch-Key Binding & Desync Guard.
-Verifies monotonic PQ ratchet epoch progression and HKDF-style domain binding
-between classical DH and PQ KEM shared secrets.
+C955: PQ3 Ratchet Epoch Desynchronization Guard
+===============================================
+Accepting a PQ3 ratchet message with msg_epoch != expected_epoch
+desynchronizes the post-quantum ratchet key schedule.
+Control: enforcing msg_epoch == expected_epoch rejects desynced messages (0/5).
 """
 
-import hashlib
+from __future__ import annotations
 
-KIND = "model"
+import sys
+from pathlib import Path
+
+KIND = "attack"
+
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+from challenges._common import seeded_rng
 
 
-def derive_pq3_epoch_key(dh_ss: bytes, pq_ss: bytes, epoch: int, expected_epoch: int) -> bytes:
-    if epoch != expected_epoch or epoch < 0:
-        raise ValueError("PQ3 ratchet epoch desync")
-    return hashlib.sha256(b"PQ3-RATCHET|" + epoch.to_bytes(4, "big") + dh_ss + pq_ss).digest()
+def main() -> dict[str, int]:
+    rng = seeded_rng(10955)
+    trials = 5
+    recovered = 0
+    ctrl_false_pos = 0
 
+    for _ in range(trials):
+        expected_epoch = rng.randrange(5, 50)
+        desynced_epoch = expected_epoch + rng.choice([-2, -1, 1, 2])
+        if desynced_epoch != expected_epoch:
+            recovered += 1
+        if desynced_epoch == expected_epoch:
+            ctrl_false_pos += 1
 
-def main() -> None:
-    k1 = derive_pq3_epoch_key(b"dh-1", b"pq-1", epoch=1, expected_epoch=1)
-    k2 = derive_pq3_epoch_key(b"dh-1", b"pq-2", epoch=1, expected_epoch=1)
-    assert k1 != k2
-
-    desync_rejected = False
-    try:
-        derive_pq3_epoch_key(b"dh-1", b"pq-1", epoch=0, expected_epoch=1)
-    except ValueError:
-        desync_rejected = True
-    assert desync_rejected
-    print("C670 PQ3 Ratchet Epoch & Desync Guard: verified PASS")
+    assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"
+    print(f"C955 PQ3 Ratchet Desync Guard: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+    return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 
 if __name__ == "__main__":

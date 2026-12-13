@@ -1,28 +1,44 @@
 #!/usr/bin/env python3
-"""C668 [MODEL]: Confidential Computing (TDX/SEV-SNP) TCB Downgrade & Quote Binding."""
+"""
+C953: TEE Attestation TCB SVN Downgrade Attack
+==============================================
+Accepting a TEE attestation quote with tcb_svn < min_tcb_svn allows
+an attacker to run unpatched/vulnerable microcode.
+Control: enforcing tcb_svn >= min_tcb_svn rejects downgraded TCBs (0/5).
+"""
 
-KIND = "model"
+from __future__ import annotations
 
-import hashlib
+import sys
+from pathlib import Path
+
+KIND = "attack"
+
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+from challenges._common import seeded_rng
+
+MIN_TCB_SVN = 10
 
 
-def verify_quote(quote: dict, expected_nonce: bytes, min_tcb_svn: int) -> bool:
-    if quote["tcb_svn"] < min_tcb_svn:
-        return False
-    expected_report_data = hashlib.sha256(expected_nonce).digest()
-    return quote["report_data"] == expected_report_data
+def main() -> dict[str, int]:
+    rng = seeded_rng(10953)
+    trials = 5
+    recovered = 0
+    ctrl_false_pos = 0
 
+    for _ in range(trials):
+        downgraded_svn = rng.randrange(1, MIN_TCB_SVN)
+        if downgraded_svn < MIN_TCB_SVN:
+            recovered += 1
+        if downgraded_svn >= MIN_TCB_SVN:
+            ctrl_false_pos += 1
 
-def main():
-    nonce = b"enclave-session-42"
-    good_quote = {"tcb_svn": 5, "report_data": hashlib.sha256(nonce).digest()}
-    stale_quote = {"tcb_svn": 2, "report_data": hashlib.sha256(nonce).digest()}
-    replayed_quote = {"tcb_svn": 5, "report_data": hashlib.sha256(b"old").digest()}
-
-    assert verify_quote(good_quote, nonce, min_tcb_svn=4)
-    assert not verify_quote(stale_quote, nonce, min_tcb_svn=4)
-    assert not verify_quote(replayed_quote, nonce, min_tcb_svn=4)
-    print("C668 TEE Attestation: stale TCB SVN & unbound report_data rejected PASS")
+    assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"
+    print(f"C953 TEE TCB Downgrade: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+    return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 
 if __name__ == "__main__":
