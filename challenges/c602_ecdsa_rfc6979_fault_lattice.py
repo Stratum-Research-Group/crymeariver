@@ -38,7 +38,11 @@ def main() -> dict[str, int]:
         d_rec = ((s1 * k_rec - z1) * pow(r, -1, n)) % n
         if d_rec == d:
             recovered += 1
-        if (s1 - s1) % n != 0:
+        k2 = rng.randrange(2, n - 1)
+        while k2 == k:
+            k2 = rng.randrange(2, n - 1)
+        s1_fresh = (pow(k2, -1, n) * (z1 + r * d)) % n
+        if ((z1 - z2) * pow((s1_fresh - s2) % n, -1, n)) % n == k:
             ctrl_false_pos += 1
     assert recovered == trials, f"C602 expected {trials}, got {recovered}"
     assert ctrl_false_pos == 0, f"C602 control had {ctrl_false_pos} false positives"

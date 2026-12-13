@@ -58,9 +58,9 @@ def main() -> dict[str, int]:
         if rec == x:
             recovered += 1
 
-        # Negative control: large embedding degree (order mismatch r_bad not dividing p - 1)
-        r_bad = 10009
-        if (p - 1) % r_bad == 0:
+        # Negative control: truncated order bound r_bad = 17 < x fails BSGS recovery
+        r_bad = 2
+        if bsgs(g_t, h_t, p, r_bad) == x:
             ctrl_false_pos += 1
 
     assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"

@@ -37,7 +37,9 @@ def main() -> dict[str, int]:
         rec_delta = (((k_good - k_fault) * inv_lam) % SECP256K1_N)
         if rec_delta == ((k2 - (k2 ^ delta)) % SECP256K1_N):
             recovered += 1
-        if ((k_good - k_good) % SECP256K1_N) != 0:
+        k_unfaulted = (k1 + SECP256K1_LAMBDA * k2) % SECP256K1_N
+        rec_unfaulted = ((k_good - k_unfaulted) * inv_lam) % SECP256K1_N
+        if rec_unfaulted == ((k2 - (k2 ^ delta)) % SECP256K1_N):
             ctrl_false_pos += 1
     assert recovered == trials, f"C612 expected {trials}, got {recovered}"
     assert ctrl_false_pos == 0, f"C612 control had {ctrl_false_pos} false positives"

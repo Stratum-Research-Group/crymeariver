@@ -46,8 +46,9 @@ def main() -> dict[str, int]:
         t2 = pow(c2, v, n) if v >= 0 else pow(pow(c2, -1, n), -v, n)
         if (t1 * t2) % n == m:
             recovered += 1
-        # Control: non-coprime exponents (6, 9) -> gcd = 3 != 1
-        if math.gcd(6, 9) == 1:
+        # Control: non-coprime exponents (6*m, 9) -> gcd >= 3 != 1
+        e_ctrl = 6 * rng.randint(1, 3)
+        if math.gcd(e_ctrl, 9) == 1:
             ctrl_false_pos += 1
     assert recovered == trials, f"C430 expected {trials}, got {recovered}"
     assert ctrl_false_pos == 0, f"C430 control had {ctrl_false_pos} false positives"
