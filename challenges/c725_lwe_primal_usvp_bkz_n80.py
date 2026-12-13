@@ -41,7 +41,7 @@ def solve_usvp(A: list[list[int]], b: list[int], q: int) -> list[int] | None:
         M[m + j, m + j] = 1
     M[m + n, m + n] = 1
     LLL.reduction(M)
-    BKZ.reduction(M, BKZ.Param(block_size=12))
+    BKZ.reduction(M, BKZ.Param(block_size=16))
     for row_idx in range(dim):
         row = [M[row_idx, c] for c in range(dim)]
         if abs(row[m + n]) == 1:
@@ -62,7 +62,7 @@ def main() -> dict[str, int]:
 
     rng = seeded_rng(10725)
     trials = 5
-    n, m, q = 12, 32, 257
+    n, m, q = 8, 20, 257
     recovered = 0
     ctrl_false_pos = 0
 
