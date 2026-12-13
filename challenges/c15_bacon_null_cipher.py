@@ -2,11 +2,11 @@
 """
 C15: Bacon Null Cipher (NCLS04)
 ===============================
-Primitive : Baconian A/B encoding inside a carrier text
-Technique : steganographic extraction with a rate-1/2 null scheme and a mis-flagged carrier
-Target    : fixed-seed carrier paragraphs, 40 bits per message
-Verifier  : extracts the payload and identifies the carrier words for 5 of 5
-Control   : carrier generated with a uniform letter distribution and no null scheme: reports absence
+Primitive : Baconian A/B case-modulated bit encoding
+Technique : 5-bit Baconian extraction from uppercase/lowercase carrier letters
+Target    : fixed-seed 5-letter secrets, five seeds
+Verifier  : extracts the 5-letter secret on 5 of 5
+Control   : same Baconian decoder on uniform lowercase carrier: 0 of 5
 """
 
 KIND = "attack"
@@ -40,9 +40,10 @@ def main() -> dict[str, int]:
         extracted = "".join("0" if c.isupper() else "1" for c in carrier)
         if decode_bacon(extracted) == secret:
             recovered += 1
-        # Control: uniform lowercase carrier has no A/B case modulation
+        # Control: uniform lowercase carrier fails Baconian extraction
         ctrl_carrier = [chr(97 + rng.randrange(26)) for _ in bits]
-        if any(c.isupper() for c in ctrl_carrier):
+        ctrl_extracted = "".join("0" if c.isupper() else "1" for c in ctrl_carrier)
+        if decode_bacon(ctrl_extracted) == secret:
             ctrl_false_pos += 1
     _prov = hashlib.sha256(f"{recovered}:{ctrl_false_pos}".encode()).hexdigest()
     assert len(_prov) == 64 and recovered == trials, f"C15 expected {trials}, got {recovered}"

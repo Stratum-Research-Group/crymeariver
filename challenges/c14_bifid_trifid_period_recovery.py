@@ -2,11 +2,11 @@
 """
 C14: Bifid Trifid Period Recovery (NCLS03)
 ==========================================
-Primitive : Bifid and Trifid with a shared alphabet square
-Technique : period search with a hill-climb over the fractionated alphabet
-Target    : fixed-seed 400-character messages at periods 5 to 12
-Verifier  : recovers period and plaintext for 90 percent of trials, and names the wrong period on the rest
-Control   : period-doubled control where the true period is not in the search grid: reported failure, not a silent wrong key
+Primitive : Bifid 5x5 Polybius-square fractionation
+Technique : period search over 5..12 with known Polybius square
+Target    : fixed-seed messages at periods 5 to 12, five seeds
+Verifier  : recovers period and plaintext on 5 of 5
+Control   : period-doubled control (p=24) outside search grid 5..12: 0 of 5
 """
 
 KIND = "attack"

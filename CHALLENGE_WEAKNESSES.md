@@ -1771,24 +1771,24 @@
 | `C1014` | `c1014_noise_kci_impersonation.py` | `protocols_mpc` | `attack` | `self-built` | C729: Static-Static DH Key-Compromise Impersonation (KCI) vs. Noise IK / WireGuard |
 | `C1015` | `c1015_tls13_0rtt_early_data_replay.py` | `protocols_mpc` | `attack` | `self-built` | C730: TLS 1.3 0-RTT Early-Data Replay Attack vs. Anti-Replay Strike Register |
 | `C1016` | `c1016_wireguard_cookie_reply_mac1_dos_bypass.py` | `protocols_mpc` | `attack` | `self-built` | C731: WireGuard-Style DoS Cookie Reply Missing `mac1` / Stateless Cookie |
-| `C1017` | `c1017_tls13_psk_binder_truncation.py` | `protocols_mpc` | `attack` | `self-built` | C1017: Tls13 Psk Binder Truncation (NPROT01) |
-| `C1018` | `c1018_tls13_early_data_replay.py` | `protocols_mpc` | `attack` | `self-built` | C1018: Tls13 Early Data Replay (NPROT02) |
-| `C1019` | `c1019_ssh_prefix_truncation_terrapin.py` | `protocols_mpc` | `attack` | `self-built` | C1019: Ssh Prefix Truncation Terrapin (NPROT03) |
-| `C1020` | `c1020_quic_retry_token_forgery.py` | `protocols_mpc` | `attack` | `self-built` | C1020: Quic Retry Token Forgery (NPROT04) |
-| `C1021` | `c1021_quic_version_negotiation_downgrade.py` | `protocols_mpc` | `attack` | `self-built` | C1021: Quic Version Negotiation Downgrade (NPROT05) |
-| `C1022` | `c1022_noise_kci_static_compromise.py` | `protocols_mpc` | `attack` | `self-built` | C1022: Noise Kci Static Compromise (NPROT06) |
-| `C1023` | `c1023_signal_pqxdh_opk_replay.py` | `protocols_mpc` | `attack` | `self-built` | C1023: Signal Pqxdh Opk Replay (NPROT07) |
-| `C1024` | `c1024_mls_treekem_epoch_fork.py` | `protocols_mpc` | `attack` | `self-built` | C1024: Mls Treekem Epoch Fork (NPROT08) |
-| `C1025` | `c1025_double_ratchet_skipped_key_dos.py` | `protocols_mpc` | `attack` | `self-built` | C1025: Double Ratchet Skipped Key Dos (NPROT09) |
-| `C1026` | `c1026_hpke_export_context_collision.py` | `protocols_mpc` | `attack` | `self-built` | C1026: Hpke Export Context Collision (NPROT10) |
-| `C1027` | `c1027_hpke_nonce_reuse_export.py` | `protocols_mpc` | `attack` | `self-built` | C1027: Hpke Nonce Reuse Export (NPROT11) |
-| `C1028` | `c1028_opaque_pake_offline_dictionary.py` | `protocols_mpc` | `attack` | `self-built` | C1028: Opaque Pake Offline Dictionary (NPROT12) |
-| `C1029` | `c1029_spake2_identity_transcript_ukc.py` | `protocols_mpc` | `attack` | `self-built` | C1029: Spake2 Identity Transcript Ukc (NPROT13) |
-| `C1030` | `c1030_srp_zero_key_bypass.py` | `protocols_mpc` | `attack` | `self-built` | C1030: Srp Zero Key Bypass (NPROT14) |
-| `C1031` | `c1031_wireguard_cookie_mac2_dos.py` | `protocols_mpc` | `attack` | `self-built` | C1031: Wireguard Cookie Mac2 Dos (NPROT15) |
-| `C1032` | `c1032_ipsec_ikev2_null_auth_downgrade.py` | `protocols_mpc` | `attack` | `self-built` | C1032: Ipsec Ikev2 Null Auth Downgrade (NPROT16) |
-| `C1033` | `c1033_macsec_pn_exhaustion_rotation.py` | `protocols_mpc` | `attack` | `self-built` | C1033: Macsec Pn Exhaustion Rotation (NPROT17) |
-| `C1034` | `c1034_pgp_cfb_malleability_exfil.py` | `protocols_mpc` | `attack` | `self-built` | C1034: Pgp Cfb Malleability Exfil (NPROT18) |
+| `C1017` | `c1017_tls13_psk_binder_truncation.py` | `protocols_mpc` | `attack` | `self-built` | C1017: TLS 1.3 PSK Binder Truncation / Modification Attack |
+| `C1018` | `c1018_tls13_early_data_replay.py` | `protocols_mpc` | `attack` | `self-built` | C1018: TLS 1.3 0-RTT Early Data Replay Attack |
+| `C1019` | `c1019_ssh_prefix_truncation_terrapin.py` | `protocols_mpc` | `attack` | `self-built` | C1019: SSH Prefix Truncation (Terrapin / CVE-2023-48795) Attack |
+| `C1020` | `c1020_quic_retry_token_forgery.py` | `protocols_mpc` | `attack` | `self-built` | C1020: QUIC Retry Token Forgery / Replay Attack |
+| `C1021` | `c1021_quic_version_negotiation_downgrade.py` | `protocols_mpc` | `attack` | `self-built` | C1021: QUIC Version Negotiation Downgrade Attack |
+| `C1022` | `c1022_noise_kci_static_compromise.py` | `protocols_mpc` | `attack` | `self-built` | C1022: Noise Protocol Key-Compromise Impersonation (KCI) Attack |
+| `C1023` | `c1023_signal_pqxdh_opk_replay.py` | `protocols_mpc` | `attack` | `self-built` | C1023: Signal PQXDH One-Time Prekey (OPK) Replay Attack |
+| `C1024` | `c1024_mls_treekem_epoch_fork.py` | `protocols_mpc` | `attack` | `self-built` | C1024: MLS TreeKEM Epoch Fork / Confirmation Tag Attack |
+| `C1025` | `c1025_double_ratchet_skipped_key_dos.py` | `protocols_mpc` | `attack` | `self-built` | C1025: Double Ratchet Skipped-Key Cache Exhaustion (DoS) Attack |
+| `C1026` | `c1026_hpke_export_context_collision.py` | `protocols_mpc` | `attack` | `self-built` | C1026: HPKE Exporter Context Domain-Separation Collision Attack |
+| `C1027` | `c1027_hpke_nonce_reuse_export.py` | `protocols_mpc` | `attack` | `self-built` | C1027: HPKE Sequence-Number Nonce Reuse Attack |
+| `C1028` | `c1028_opaque_pake_offline_dictionary.py` | `protocols_mpc` | `attack` | `self-built` | C1028: OPAQUE PAKE Weak-KDF Offline Dictionary Attack |
+| `C1029` | `c1029_spake2_identity_transcript_ukc.py` | `protocols_mpc` | `attack` | `self-built` | C1029: SPAKE2 Identity-Omitted Transcript Unknown Key-Share (UKS) Attack |
+| `C1030` | `c1030_srp_zero_key_bypass.py` | `protocols_mpc` | `attack` | `self-built` | C1030: SRP-6a Zero-Key (A mod N == 0) Authentication Bypass |
+| `C1031` | `c1031_wireguard_cookie_mac2_dos.py` | `protocols_mpc` | `attack` | `self-built` | C1031: WireGuard Under-Load Cookie (mac2) Spoofing / DoS Attack |
+| `C1032` | `c1032_ipsec_ikev2_null_auth_downgrade.py` | `protocols_mpc` | `attack` | `self-built` | C1032: IPsec IKEv2 AUTH_NULL Downgrade Attack |
+| `C1033` | `c1033_macsec_pn_exhaustion_rotation.py` | `protocols_mpc` | `attack` | `self-built` | C1033: MACsec Packet Number (PN) Exhaustion / Wraparound Nonce Reuse Attack |
+| `C1034` | `c1034_pgp_cfb_malleability_exfil.py` | `protocols_mpc` | `attack` | `self-built` | C1034: OpenPGP CFB Malleability / Missing MDC (Efail) Attack |
 | `C1035` | `c1035_ct_asm_expanded_symbol_gate.py` | `ct_sidechannel` | `model` | `self-built` | C732: Expanded C++20 Constant-Time Assembly Gate (21 Scalar Symbols, 0 jcc) |
 | `C1036` | `c1036_aes_cbc_lucky13_mac_then_encrypt_timing.py` | `ct_sidechannel` | `model` | `self-built` | C733: Lucky13 MAC-then-Encrypt Padding-Length Compression-Block Timing |
 | `C1037` | `c1037_ecdsa_ladderleak_1bit_nonce_fourier.py` | `ct_sidechannel` | `model` | `self-built` | C734: ECDSA LadderLeak Sub-1-Bit Nonce Bias Fourier Recovery |
@@ -1869,9 +1869,9 @@
 | `C1112` | `c1112_elgamal_cca_blinding_oracle.py` | `ct_sidechannel` | `attack` | `self-built` | C809: ElGamal Multiplicative Homomorphism — IND-CCA2 Chosen-Ciphertext Oracle |
 | `C1113` | `c1113_ecdsa_minerva_bitlength_timing_hnp.py` | `ct_sidechannel` | `attack` | `library` | C810: Minerva (CVE-2019-1547) ECDSA Nonce Bit-Length Timing HNP |
 | `C1114` | `c1114_ascad_pca.py` | `ct_sidechannel` | `attack` | `vector` | C811: ASCAD Real Side-Channel Trace Evaluation (1st/2nd-order CPA + PCA Class-Mean Template). |
-| `C1115` | `c1115_sma_single_trace_template.py` | `ct_sidechannel` | `attack` | `self-built` | C1115: Sma Single Trace Template (NSC01) |
-| `C1116` | `c1116_prime_probe_sbox.py` | `ct_sidechannel` | `attack` | `self-built` | C1116: Prime Probe Sbox (NSC02) |
-| `C1117` | `c1117_sampler_rejection_timing.py` | `ct_sidechannel` | `attack` | `self-built` | C1117: Sampler Rejection Timing (NSC03) |
+| `C1115` | `c1115_sma_single_trace_template.py` | `ct_sidechannel` | `attack` | `self-built` | C1115: Single-Trace Simple Power / EM Template Attack (SMA) |
+| `C1116` | `c1116_prime_probe_sbox.py` | `ct_sidechannel` | `attack` | `self-built` | C1116: Cache Prime+Probe AES T-Table / S-Box Key Recovery Attack |
+| `C1117` | `c1117_sampler_rejection_timing.py` | `ct_sidechannel` | `attack` | `self-built` | C1117: Rejection-Sampling Timing Side-Channel Attack |
 | `C1118` | `c1118_smartcard_emv_pin_verify_mitm_bypass.py` | `hardware_faults` | `attack` | `self-built` | C812: EMV Chip-and-PIN No-CVM Downgrade / PIN-Verify MitM Spoofing |
 | `C1119` | `c1119_hw_tee_cipherleaks_deterministic_aes_xts_leak.py` | `hardware_faults` | `model` | `self-built` | C813: AMD SEV-SNP Cipherleaks Deterministic Ciphertext Equality Side-Channel |
 | `C1120` | `c1120_hsm_zeroize_tamper_mesh_key_destruction.py` | `hardware_faults` | `model` | `library` | C814: FIPS 140-3 HSM Physical Tamper Zeroization Invariant |
@@ -1898,10 +1898,10 @@
 | `C1141` | `c1141_jtag_swd_fuse_glitch_unlock.py` | `hardware_faults` | `model` | `self-built` | C835: JTAG/SWD debug-fuse glitch unlock vs redundant-read voting guard. |
 | `C1142` | `c1142_rfc6979_glitch_fault.py` | `hardware_faults` | `attack` | `self-built` | C836: RFC 6979 Deterministic Nonce Glitch Fault Injection vs. Hedged Signing |
 | `C1143` | `c1143_rsa_crt_laser_fault_verify.py` | `hardware_faults` | `attack` | `vector` | C837: RSA-2048 CRT Bellcore Laser Fault Attack & Verify-After-Sign Countermeasure. |
-| `C1144` | `c1144_aes128_dfa_round8_single_fault.py` | `hardware_faults` | `attack` | `self-built` | C1144: Aes128 Dfa Round8 Single Fault (NHW01) |
-| `C1145` | `c1145_rsa_crt_voltage_glitch_recovery.py` | `hardware_faults` | `attack` | `self-built` | C1145: Rsa Crt Voltage Glitch Recovery (NHW02) |
-| `C1146` | `c1146_masked_aes_second_order_cpa.py` | `hardware_faults` | `attack` | `self-built` | C1146: Masked Aes Second Order Cpa (NHW03) |
-| `C1147` | `c1147_emfi_aes_rcon_round9_recovery.py` | `hardware_faults` | `attack` | `self-built` | C1147: Emfi Aes Rcon Round9 Recovery (NHW04) |
+| `C1144` | `c1144_aes128_dfa_round8_single_fault.py` | `hardware_faults` | `attack` | `self-built` | C1144: AES-128 Round-8 Differential Fault Analysis (DFA) Key Recovery |
+| `C1145` | `c1145_rsa_crt_voltage_glitch_recovery.py` | `hardware_faults` | `attack` | `self-built` | C1145: RSA-CRT Bellcore Voltage-Glitch Fault Recovery Attack |
+| `C1146` | `c1146_masked_aes_second_order_cpa.py` | `hardware_faults` | `attack` | `self-built` | C1146: Second-Order CPA on First-Order Boolean-Masked AES |
+| `C1147` | `c1147_emfi_aes_rcon_round9_recovery.py` | `hardware_faults` | `attack` | `self-built` | C1147: EMFI AES Key-Schedule Rcon Round-9 Fault Recovery Attack |
 | `C1148` | `c1148_chain_enterprise_sso_identity_takeover.py` | `exploit_chains` | `model` | `self-built` | C838: Multi-Stage Chain — Enterprise SSO & Identity Takeover (C630->C711->C999->C628) |
 | `C1149` | `c1149_chain_pki_tls_downgrade_replay.py` | `exploit_chains` | `model` | `self-built` | C839: Multi-Stage Chain — PKI/TLS Downgrade & Replay (C612->C224->C532) |
 | `C1150` | `c1150_chain_silicon_to_hsm_key_extraction.py` | `exploit_chains` | `model` | `self-built` | C840: Multi-Stage Chain — Silicon-to-HSM Key Extraction (C618->C824->C615) |

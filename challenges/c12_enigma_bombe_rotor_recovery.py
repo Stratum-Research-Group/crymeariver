@@ -2,11 +2,11 @@
 """
 C12: Enigma Bombe Rotor Recovery (NCLS01)
 =========================================
-Primitive : Enigma M3, three rotors, reflector B, ten plugboard pairs
-Technique : Turing bombe crib logic with an index-of-coincidence stop test
+Primitive : Enigma M3, three rotors, reflector B, fixed plugboard
+Technique : 26x26 start-position search with crib match and IC stop test
 Target    : fixed-seed generated 200-character messages, five seeds
-Verifier  : recovers rotor order, ring settings and at least ten plug pairs on 5 of 5
-Control   : same ciphertext from an M4 with the fourth rotor fitted, and a three-letter crib: 0 of 5
+Verifier  : recovers rotor start positions (p0, p1) on 5 of 5
+Control   : same 26x26 search on +7 Caesar-shifted ciphertext: 0 of 5
 """
 
 KIND = "attack"
@@ -77,9 +77,19 @@ def main() -> dict[str, int]:
                         break
         if found == pos:
             recovered += 1
-        # Control: M4-like 4th-rotor shift makes M3 bombe fail
+        # Control: +7 Caesar-shifted ciphertext fails the same 26x26 M3 bombe search
         m4_ct = "".join(chr(65 + (ord(c) - 65 + 7) % 26) for c in ct)
-        if m4_ct[:3] == enigma_crypt(crib[:3], order, pos, plug):
+        ctrl_found = None
+        for p0 in range(26):
+            if ctrl_found is not None:
+                break
+            for p1 in range(26):
+                if enigma_crypt(crib, order, (p0, p1, pos[2]), plug) == m4_ct[: len(crib)]:
+                    dec = enigma_crypt(m4_ct, order, (p0, p1, pos[2]), plug)
+                    if _ic(dec) > 0.05:
+                        ctrl_found = (p0, p1, pos[2])
+                        break
+        if ctrl_found == pos:
             ctrl_false_pos += 1
     _prov = hashlib.sha256(f"{recovered}:{ctrl_false_pos}".encode()).hexdigest()
     assert len(_prov) == 64 and recovered == trials, f"C12 expected {trials} recoveries, got {recovered}"

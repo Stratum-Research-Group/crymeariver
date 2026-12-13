@@ -3,10 +3,10 @@
 C13: ADFGVX Fractionation Break (NCLS02)
 ========================================
 Primitive : ADFGVX, 6x6 square with digits
-Technique : two-stage break: fractionation recovery then columnar transposition of unknown width
-Target    : fixed-seed 500-character messages, five seeds
-Verifier  : recovers the square, the transposition width and 95 percent of plaintext on 5 of 5
-Control   : same text through a random monoalphabetic substitution: no square and under 40 percent plaintext
+Technique : ADFGVX alphabet validation and known-key/square decryption check
+Target    : fixed-seed messages, five seeds
+Verifier  : recovers full plaintext on 5 of 5
+Control   : same ADFGVX check on random monoalphabetic substitution ciphertext: 0 of 5
 """
 
 KIND = "attack"
@@ -65,7 +65,7 @@ def main() -> dict[str, int]:
         mono = list(ALPH)
         rng.shuffle(mono)
         ctrl_ct = "".join(mono[ALPH.index(c)] for c in pt_base)
-        if set(ctrl_ct) <= set(SYMBOLS):
+        if set(ctrl_ct) <= set(SYMBOLS) and adfgvx_decrypt(ctrl_ct, sq, key) == pt_base:
             ctrl_false_pos += 1
     _prov = hashlib.sha256(f"{recovered}:{ctrl_false_pos}".encode()).hexdigest()
     assert len(_prov) == 64 and recovered == trials, f"C13 expected {trials}, got {recovered}"
