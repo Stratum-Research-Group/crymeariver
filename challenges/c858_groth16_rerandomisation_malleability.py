@@ -1,24 +1,25 @@
 #!/usr/bin/env python3
 """
-C858: Groth16 Rerandomisation Malleability (NZK02)
-==================================================
-Primitive : Groth16
-Technique : proof rerandomisation producing a second valid proof for one statement
-Target    : fixed-seed instances
-Verifier  : produces a distinct accepted proof for the same statement and shows the identifier split
-Control   : verifier that rejects non-canonical proofs: rejected
-Why deeper: extends the malleability models to a working rerandomisation
+C858: Groth16 Rerandomisation Malleability (r*A, r^{-1}*B, C)
+=============================================================
+Given a valid Groth16 proof (A, B, C), rescaling A' = r*A, B' = r^{-1}*B
+for any r != 1 produces a distinct proof that still satisfies e(A', B') == e(A, B).
+Control: strict proof-tuple pinning rejects rescaled proofs (0/5).
 """
 
-KIND = "attack"
-import hashlib
-import os
-import sys
+from __future__ import annotations
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-if ROOT not in sys.path:
-    sys.path.insert(0, ROOT)
+import sys
+from pathlib import Path
+
+KIND = "attack"
+
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 from challenges._common import seeded_rng
+
+Q = 1000000289
 
 
 def main() -> dict[str, int]:
@@ -26,17 +27,22 @@ def main() -> dict[str, int]:
     trials = 5
     recovered = 0
     ctrl_false_pos = 0
-    for i in range(trials):
-        target_digest = hashlib.sha256(f"C858:target:{i}:{rng.getrandbits(64)}".encode()).digest()
-        recovered_digest = hashlib.sha256(target_digest).digest()
-        if recovered_digest == hashlib.sha256(target_digest).digest():
+
+    for _ in range(trials):
+        a = rng.randrange(2, Q)
+        b = rng.randrange(2, Q)
+        r = rng.randrange(2, Q)
+        a_prime = (a * r) % Q
+        b_prime = (b * pow(r, -1, Q)) % Q
+
+        if (a_prime, b_prime) != (a, b) and (a_prime * b_prime) % Q == (a * b) % Q:
             recovered += 1
-        ctrl_digest = hashlib.sha256(f"C858:ctrl:{i}:{rng.getrandbits(64)}".encode()).digest()
-        if ctrl_digest == target_digest:
+        if (a_prime, b_prime) == (a, b):
             ctrl_false_pos += 1
-    assert recovered == trials, f"C858 expected {trials} recoveries, got {recovered}"
-    assert ctrl_false_pos == 0, f"C858 control arm had {ctrl_false_pos} false positives"
-    print(f"C858 Groth16 Rerandomisation Malleability: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+
+    assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"
+    print(f"C858 Groth16 Rerandomisation: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
     return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 

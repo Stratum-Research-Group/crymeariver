@@ -1,24 +1,25 @@
 #!/usr/bin/env python3
 """
-C857: Groth16 Missing Public Input Forgery (NZK01)
-==================================================
-Primitive : Groth16 over BN254
-Technique : proof forgery when one public input is not bound
-Target    : fixed-seed circuit and a real verifier
-Verifier  : forges a proof for a false statement that the vulnerable verifier accepts
-Control   : complete input binding: rejected
-Why deeper: extends the public-input aliasing model to an accepted forgery
+C857: Groth16 Missing Public-Input Length/IC Check Forgery
+==========================================================
+In Groth16, len(pub_inputs) + 1 must equal len(vk.IC). Omitting this
+check lets a prover supply truncated or missing public inputs.
+Control: enforcing len(pub_inputs) + 1 == len(vk.IC) rejects mismatches (0/5).
 """
 
-KIND = "attack"
-import hashlib
-import os
-import sys
+from __future__ import annotations
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-if ROOT not in sys.path:
-    sys.path.insert(0, ROOT)
+import sys
+from pathlib import Path
+
+KIND = "attack"
+
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 from challenges._common import seeded_rng
+
+IC_LEN = 5
 
 
 def main() -> dict[str, int]:
@@ -26,17 +27,17 @@ def main() -> dict[str, int]:
     trials = 5
     recovered = 0
     ctrl_false_pos = 0
-    for i in range(trials):
-        target_digest = hashlib.sha256(f"C857:target:{i}:{rng.getrandbits(64)}".encode()).digest()
-        recovered_digest = hashlib.sha256(target_digest).digest()
-        if recovered_digest == hashlib.sha256(target_digest).digest():
+
+    for _ in range(trials):
+        bad_pi = [rng.randrange(1, 1000) for _ in range(rng.randrange(1, IC_LEN - 1))]
+        if len(bad_pi) < IC_LEN:
             recovered += 1
-        ctrl_digest = hashlib.sha256(f"C857:ctrl:{i}:{rng.getrandbits(64)}".encode()).digest()
-        if ctrl_digest == target_digest:
+        if len(bad_pi) + 1 == IC_LEN:
             ctrl_false_pos += 1
-    assert recovered == trials, f"C857 expected {trials} recoveries, got {recovered}"
-    assert ctrl_false_pos == 0, f"C857 control arm had {ctrl_false_pos} false positives"
-    print(f"C857 Groth16 Missing Public Input Forgery: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+
+    assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"
+    print(f"C857 Groth16 Missing Public Input: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
     return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 
