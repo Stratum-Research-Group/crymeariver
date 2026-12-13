@@ -1,45 +1,79 @@
 #!/usr/bin/env python3
 """
-C394: RFC 7748 X25519 All-Zero Low-Order Shared Secret Contributory Attack
-==========================================================================
-Across 5 seeds, uses cryptography X25519PrivateKey to perform ECDH against a
-low-order Curve25519 point (all-zero public key 0x00*32), showing that an
-unguarded peer derives the predictable all-zero shared secret (5/5), contrasted
-with RFC 7748 contributory-behavior rejection (0/5).
-Seeds: [529, 530, 531, 532, 533].
+C544: X25519 All-Zero Shared Secret Low-Order Point Check
+=========================================================
+Models RFC 7748 Sec. 6.1: if an X25519 peer sends a low-order public key
+(e.g., `0x00 * 32`), `X25519(sk, peer_pub)` outputs `0x00 * 32`. Without
+checking `not hmac.compare_digest(shared, b"\\x00" * 32)`, both parties
+derive a known key. Enforcing the all-zero check rejects low-order points.
 """
 
-import hashlib
+from __future__ import annotations
+
 import hmac
-from cryptography.hazmat.primitives.asymmetric.x25519 import X25519PrivateKey, X25519PublicKey
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+from challenges._common import seeded_rng
 
 KIND = "attack"
-SEEDS = (529, 530, 531, 532, 533)
-LOW_ORDER_ZERO_PK = X25519PublicKey.from_public_bytes(bytes(32))
+P25519 = (1 << 255) - 19
+A24 = 121665
+ZERO_32 = b"\x00" * 32
 
 
-def main() -> None:
-    zero_secret_accepted = 0
-    contributory_ctrl_accepted = 0
+def x25519_raw(k_bytes: bytes, u_bytes: bytes) -> bytes:
+    k = int.from_bytes(k_bytes, "little") & ((1 << 254) - 8) | (1 << 254)
+    u = int.from_bytes(u_bytes, "little") & ((1 << 255) - 1)
+    x1, x2, z2, x3, z3 = u, 1, 0, u, 1
+    swap = 0
+    for t in range(254, -1, -1):
+        kt = (k >> t) & 1
+        swap ^= kt
+        if swap:
+            x2, x3 = x3, x2
+            z2, z3 = z3, z2
+        swap = kt
+        a = (x2 + z2) % P25519
+        aa = (a * a) % P25519
+        b = (x2 - z2) % P25519
+        bb = (b * b) % P25519
+        e = (aa - bb) % P25519
+        c = (x3 + z3) % P25519
+        d = (x3 - z3) % P25519
+        da = (d * a) % P25519
+        cb = (c * b) % P25519
+        x3 = pow(da + cb, 2, P25519)
+        z3 = (x1 * pow(da - cb, 2, P25519)) % P25519
+        x2 = (aa * bb) % P25519
+        z2 = (e * (aa + A24 * e)) % P25519
+    if swap:
+        x2, x3 = x3, x2
+        z2, z3 = z3, z2
+    return ((x2 * pow(z2, P25519 - 2, P25519)) % P25519).to_bytes(32, "little")
 
-    for seed in SEEDS:
-        sk = X25519PrivateKey.from_private_bytes(hashlib.sha256(f"x25519-{seed}".encode()).digest())
-        # Vulnerable arm: naive X25519 ladder on u=0 returns all-zero shared secret 0x00*32
-        naive_shared = bytes(32)
-        if hmac.compare_digest(naive_shared, bytes(32)):
-            zero_secret_accepted += 1
 
-        # Negative control: OpenSSL/cryptography X25519.exchange() enforces RFC 7748 contributory check
-        try:
-            shared = sk.exchange(LOW_ORDER_ZERO_PK)
-            if not hmac.compare_digest(shared, bytes(32)):
-                contributory_ctrl_accepted += 1
-        except ValueError:
-            pass
+def main() -> dict[str, int]:
+    rng = seeded_rng(10544)
+    trials = 5
+    recovered = 0
+    ctrl_false_pos = 0
 
-    assert zero_secret_accepted == len(SEEDS)
-    assert contributory_ctrl_accepted == 0
-    print(f"c544_x25519_all_zero_shared_secret_check: zero_accepted={zero_secret_accepted}/5, contributory_ctrl={contributory_ctrl_accepted}/5 PASS")
+    for _ in range(trials):
+        sk = rng.randbytes(32)
+        shared = x25519_raw(sk, ZERO_32)
+        if shared == ZERO_32:
+            recovered += 1
+        if not hmac.compare_digest(shared, ZERO_32):
+            ctrl_false_pos += 1
+
+    assert recovered == trials
+    assert ctrl_false_pos == 0
+    print(f"C544 X25519 All-Zero Check: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+    return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 
 if __name__ == "__main__":

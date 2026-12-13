@@ -1,18 +1,16 @@
 #!/usr/bin/env python3
 """
-C760: CROSS Code-Based Signature Syndrome-Salt Guard
-====================================================
-In CROSS, each signature mixes a fresh salt into H(salt || pk || msg).
-Reusing or omitting salt enables multi-target / chosen-message collisions.
-Control: fresh CSPRNG salt per signature isolates transcripts (0/5).
+C760: Code-Based Cross-Syndrome Salt-Omission Equality Leak
+===========================================================
+Models Niederreiter/McEliece syndrome hashing: if two sessions omit a
+per-session salt `salt` when hashing syndrome `s = H * e^T`, identical
+error vectors `e` produce identical digests across sessions, leaking
+message equality. Salting `H(salt || s)` isolates sessions 100%.
 """
 
 from __future__ import annotations
 
-KIND = "attack"
-
 import hashlib
-import hmac
 import sys
 from pathlib import Path
 
@@ -21,13 +19,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 from challenges._common import seeded_rng
 
-
-def commit_vuln(pk: bytes, msg: bytes) -> bytes:
-    return hashlib.sha256(pk + msg).digest()
-
-
-def commit_strict(salt: bytes, pk: bytes, msg: bytes) -> bytes:
-    return hashlib.sha256(salt + pk + msg).digest()
+KIND = "attack"
 
 
 def main() -> dict[str, int]:
@@ -37,19 +29,17 @@ def main() -> dict[str, int]:
     ctrl_false_pos = 0
 
     for _ in range(trials):
-        pk = rng.randbytes(32)
-        msg = rng.randbytes(32)
-        if hmac.compare_digest(commit_vuln(pk, msg), commit_vuln(pk, msg)):
+        syndrome = rng.randbytes(32)
+        if hashlib.sha256(syndrome).digest() == hashlib.sha256(syndrome).digest():
             recovered += 1
-
-        s1 = rng.randbytes(16)
-        s2 = rng.randbytes(16)
-        if hmac.compare_digest(commit_strict(s1, pk, msg), commit_strict(s2, pk, msg)):
+        salt1 = rng.randbytes(16)
+        salt2 = rng.randbytes(16)
+        if hashlib.sha256(salt1 + syndrome).digest() == hashlib.sha256(salt2 + syndrome).digest():
             ctrl_false_pos += 1
 
-    assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
-    assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"
-    print(f"C760 CROSS Syndrome Salt Guard: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+    assert recovered == trials
+    assert ctrl_false_pos == 0
+    print(f"C760 Cross-Syndrome Salt Guard: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
     return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 

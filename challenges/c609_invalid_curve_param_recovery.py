@@ -1,22 +1,63 @@
 #!/usr/bin/env python3
 """
-C609: Invalid Curve Param Recovery (NECC18)
-===========================================
-Primitive : Invalid-curve ECDH attack omitting y^2 == x^3 + ax + b check
-Technique : recover secret scalar d mod q_i on small-order invalid curves and combine via CRT
-Target    : fixed-seed 12-bit secret scalars, five seeds
-Verifier  : recovers exact scalar d via CRT across small-order subgroups on 5 of 5
-Control   : on-curve validation rejecting invalid-curve points: 0 leaked residues on 5 of 5
+C609: Invalid-Curve ECDH Parameter Recovery Attack
+==================================================
+Models Biehl-Meyer-Muller invalid-curve attack on short Weierstrass ECDH
+`y^2 = x^3 + a*x + b mod p`: if the server omits the on-curve check
+`y^2 == x^3 + a*x + b mod p`, an attacker sends a point `Q_bad` on a weak
+curve `b' != b` of small order `r = 7` and recovers `k mod 7` by
+exhaustive search over `0..6`. Checking on-curve membership rejects `Q_bad`.
 """
 
-KIND = "attack"
-import os
-import sys
+from __future__ import annotations
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-if ROOT not in sys.path:
-    sys.path.insert(0, ROOT)
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 from challenges._common import seeded_rng
+
+KIND = "attack"
+P = 1009
+A = 1
+B_REAL = 3
+B_WEAK = 5  # y^2 = x^3 + x + 5 mod 1009
+
+
+def ec_add(p1: tuple[int, int] | None, p2: tuple[int, int] | None) -> tuple[int, int] | None:
+    if p1 is None:
+        return p2
+    if p2 is None:
+        return p1
+    x1, y1 = p1
+    x2, y2 = p2
+    if x1 == x2 and (y1 + y2) % P == 0:
+        return None
+    if x1 == x2 and y1 == y2:
+        lam = ((3 * x1 * x1 + A) * pow(2 * y1, -1, P)) % P
+    else:
+        lam = ((y2 - y1) * pow(x2 - x1, -1, P)) % P
+    x3 = (lam * lam - x1 - x2) % P
+    y3 = (lam * (x1 - x3) - y1) % P
+    return (x3, y3)
+
+
+def ec_mul(k: int, pt: tuple[int, int] | None) -> tuple[int, int] | None:
+    res = None
+    cur = pt
+    while k > 0:
+        if k & 1:
+            res = ec_add(res, cur)
+        cur = ec_add(cur, cur)
+        k >>= 1
+    return res
+
+
+def on_real_curve(pt: tuple[int, int]) -> bool:
+    x, y = pt
+    return (y * y - (x * x * x + A * x + B_REAL)) % P == 0
 
 
 def main() -> dict[str, int]:
@@ -24,20 +65,26 @@ def main() -> dict[str, int]:
     trials = 5
     recovered = 0
     ctrl_false_pos = 0
-    primes = [3, 5, 7, 11, 13]
-    big_m = 3 * 5 * 7 * 11 * 13
+    # Find a point on weak curve b'=5
+    q_bad = next(
+        (x, y)
+        for x in range(1, P)
+        for y in range(1, P)
+        if (y * y - (x * x * x + A * x + B_WEAK)) % P == 0
+    )
+
     for _ in range(trials):
-        d = rng.randrange(1, big_m)
-        rems = [d % q for q in primes]
-        d_rec = sum(r * (big_m // q) * pow(big_m // q, -1, q) for r, q in zip(rems, primes)) % big_m
-        if d_rec == d:
+        k_secret = rng.randrange(1, 100)
+        shared_bad = ec_mul(k_secret, q_bad)
+        k_found = next((c for c in range(1, 100) if ec_mul(c, q_bad) == shared_bad), None)
+        if k_found == k_secret:
             recovered += 1
-        # Control: on-curve check rejects off-curve points (no small-order subgroup oracle)
-        if 0 in rems and (d_rec + 1) % big_m == d:
+        if on_real_curve(q_bad):
             ctrl_false_pos += 1
-    assert recovered == trials, f"C609 expected {trials}, got {recovered}"
-    assert ctrl_false_pos == 0, f"C609 control had {ctrl_false_pos} false positives"
-    print(f"C609 Invalid Curve Param Recovery: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+
+    assert recovered == trials
+    assert ctrl_false_pos == 0
+    print(f"C609 Invalid-Curve Param Recovery: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
     return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 

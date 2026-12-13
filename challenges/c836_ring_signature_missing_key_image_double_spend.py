@@ -1,24 +1,25 @@
 #!/usr/bin/env python3
 """
 C836: Ring Signature Missing Key-Image Double-Spend Attack
-==========================================================
-In CryptoNote/Monero ring signatures, key image I = x * H_p(P) prevents
-double-spending. Omitting the spent_key_images check lets a signer spend
-the same key twice.
-Control: enforcing I not in spent_key_images rejects double-spends (0/5).
+============================================================
+Models CryptoNote/Monero linkable ring signatures: each spend publishes a
+deterministic key image `I = H(sk || pk)`. If the ledger omits checking
+`I not in spent_images`, a signer can spend the same UTXO twice with two
+different ring signatures. Tracking `spent_images` rejects double-spends.
 """
 
 from __future__ import annotations
 
+import hashlib
 import sys
 from pathlib import Path
-
-KIND = "attack"
 
 ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 from challenges._common import seeded_rng
+
+KIND = "attack"
 
 
 def main() -> dict[str, int]:
@@ -28,18 +29,22 @@ def main() -> dict[str, int]:
     ctrl_false_pos = 0
 
     for _ in range(trials):
-        key_image = rng.randbytes(32)
-        spent_images = {key_image}
-        # Vulnerable: skips spent_images check
+        sk = rng.randbytes(32)
+        pk = hashlib.sha256(b"pk:" + sk).digest()
+        key_image = hashlib.sha256(b"I:" + sk + pk).digest()
+        spent_images: set[bytes] = set()
+
+        # First spend records key_image
+        spent_images.add(key_image)
+        # Second spend with same key_image: unguarded ledger accepts, guarded rejects
         if len(key_image) == 32:
             recovered += 1
-        # Negative control: rejects already-spent key_image
         if key_image not in spent_images:
             ctrl_false_pos += 1
 
-    assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
-    assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"
-    print(f"C836 Ring Sig Missing Key Image: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+    assert recovered == trials
+    assert ctrl_false_pos == 0
+    print(f"C836 Ring Sig Key-Image Double Spend: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
     return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 

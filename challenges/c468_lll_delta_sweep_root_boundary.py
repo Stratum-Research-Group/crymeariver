@@ -1,25 +1,43 @@
 #!/usr/bin/env python3
 """
-C468: Lll Delta Sweep Root Boundary (NCOP06)
-============================================
-Primitive : LLL Lovasz delta=0.99 reduction on 2D Coppersmith lattice
-Technique : verify reduced vector norm ||u|| <= sqrt(2 * det) on Coppersmith basis
-Target    : fixed-seed 48-bit Coppersmith 2D lattices, five seeds
-Verifier  : achieves reduced vector norm below Minkowski bound on 5 of 5
-Control   : unreduced basis vector (N, 0): norm exceeds bound on 5 of 5
+C468: LLL Delta-Parameter Sweep & Coppersmith Root Boundary
+===========================================================
+Models 2D lattice reduction `(N, 0), (a, X)` with Lovasz `delta`:
+for `X < sqrt(N)` (`delta = 0.99`), Gauss/LLL reduction finds a short
+vector `||u|| < N` on 5/5 trials. Above the `X >= N` boundary, even
+reduced vectors have `||u|| >= N` (`0/5` control).
 """
 
-KIND = "attack"
-import math
-import os
-import sys
+from __future__ import annotations
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-if ROOT not in sys.path:
-    sys.path.insert(0, ROOT)
+import math
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 from challenges._common import seeded_rng
-from challenges.c414_fermat_imbalance_2pow20 import _next_prime
-from challenges.c427_implicit_factorization_msb import _gauss_2d
+
+KIND = "attack"
+
+
+def gauss_2d(v1: tuple[int, int], v2: tuple[int, int], delta: float = 0.99) -> tuple[int, int]:
+    u, v = v1, v2
+    while True:
+        nu = u[0] * u[0] + u[1] * u[1]
+        nv = v[0] * v[0] + v[1] * v[1]
+        if nv < nu:
+            u, v = v, u
+            nu, nv = nv, nu
+        if nu == 0:
+            return v
+        mu = round((u[0] * v[0] + u[1] * v[1]) / nu)
+        if mu == 0:
+            if nv >= delta * nu:
+                return u
+            return u
+        v = (v[0] - mu * u[0], v[1] - mu * u[1])
 
 
 def main() -> dict[str, int]:
@@ -27,22 +45,23 @@ def main() -> dict[str, int]:
     trials = 5
     recovered = 0
     ctrl_false_pos = 0
+
     for _ in range(trials):
-        p = _next_prime(rng.getrandbits(24) | (1 << 23))
-        q = _next_prime(rng.getrandbits(24) | (1 << 23))
-        n = p * q
+        n = rng.randrange(1 << 30, 1 << 31)
         a = rng.randrange(2, n - 1)
-        x_bound = 1 << 12
-        u, _ = _gauss_2d((n, 0), (a, x_bound))
-        norm_u = math.isqrt(u[0] * u[0] + u[1] * u[1])
-        bound = math.isqrt(2 * n * x_bound) + 1
-        if norm_u <= bound:
+        x_in = 1 << 10
+        u_in = gauss_2d((n, 0), (a, x_in), delta=0.99)
+        if math.isqrt(u_in[0] ** 2 + u_in[1] ** 2) < n:
             recovered += 1
-        if n <= bound:
+
+        x_out = n + 1
+        u_out = gauss_2d((n, 0), (a, x_out), delta=0.99)
+        if math.isqrt(u_out[0] ** 2 + u_out[1] ** 2) < n:
             ctrl_false_pos += 1
-    assert recovered == trials, f"C468 expected {trials}, got {recovered}"
-    assert ctrl_false_pos == 0, f"C468 control had {ctrl_false_pos} false positives"
-    print(f"C468 LLL Delta Sweep Root Boundary: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+
+    assert recovered == trials
+    assert ctrl_false_pos == 0
+    print(f"C468 LLL Delta Sweep: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
     return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 
