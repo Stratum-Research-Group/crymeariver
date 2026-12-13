@@ -17,22 +17,22 @@
 [![CUDA](https://img.shields.io/badge/CUDA-sm__120-76B900.svg)](https://developer.nvidia.com/cuda-toolkit)
 [![Organization](https://img.shields.io/badge/Owner-Stratum%20Research%20Group-black.svg)](https://github.com/Stratum-Research-Group/crymeariver)
 
-**Crymeariver** (*Cry Me a River*) is an open-source cryptographic research, attack-reproduction, and hardening workbench created by **Nicholas Charles Mynhardt** (**Stratum Research Group**). Spanning **1370 challenges (`C1`–`C1370`: `333` attack reproductions, `727` guard/conformance models)** organized into **21 contiguous dependency-ordered family blocks** (`CLS`–`RET`, including **20 multi-stage exploit chains (`C838`–`C857`)**, **13 suite meta-gates (`C858`–`C870`)**, and **190 retained platform/identity/microarchitecture items (`C871`–`C1370`)**) — it pairs real-world classical, lattice, post-quantum, zero-knowledge, FHE, MPC, side-channel, hardware, and protocol-level cryptographic failures and conformance models with bare-metal **C++20/OpenMP/AVX2** and **CUDA (`sm_120`)** kernels, automated **`objdump` branchless (`0 jcc` / ARM64) verification**, **`dudect` Welch's *t*-tests**, pure **Lean 4 formal proofs**, and verified mitigations.
+**Crymeariver** (*Cry Me a River*) is an open-source cryptographic research, attack-reproduction, and hardening workbench created by **Nicholas Charles Mynhardt** (**Stratum Research Group**). Spanning **1370 challenges (`C1`–`C1370`: `850` attack reproductions, `520` guard/conformance models)** organized into **21 contiguous dependency-ordered family blocks** (`CLS`–`RET`, including **20 multi-stage exploit chains (`C1148`–`C1167`)**, **13 suite meta-gates (`C1168`–`C1180`)**, and **190 retained platform/identity/microarchitecture items (`C1181`–`C1370`)**) — it pairs real-world classical, lattice, post-quantum, zero-knowledge, FHE, MPC, side-channel, hardware, and protocol-level cryptographic failures and conformance models with bare-metal **C++20/OpenMP/AVX2** and **CUDA (`sm_120`)** kernels, automated **`objdump` branchless (`0 jcc` / ARM64) verification**, **`dudect` Welch's *t*-tests**, pure **Lean 4 formal proofs**, and verified mitigations.
 
 ---
 
-## At a Glance (`v12.0.0`)
+## At a Glance (`v13.0.0`)
 
 | Metric | Value | Verification Gate |
 | :--- | :--- | :--- |
-| **Total Challenges** | **1370** (`1057` Python + `3` SageMath, `333` attacks + `727` models, `11` categories, `20` multi-stage chains) | `challenges/registry.py` + `audit-depth` AST gate |
+| **Total Challenges** | **1370** (`1367` Python + `3` SageMath, `850` attacks + `520` models, `11` categories, `20` multi-stage chains) | `challenges/registry.py` + `audit-depth` AST gate |
 | **Milestone Meta-Gates** | **11** (`C860`, `C861`, `C862`, `C863`, `C864`, `C865`, `C866`, `C867`, `C868`, `C869`, `C870`) | Serial post-pool integrity & version sync |
 | **Branchless C++20 CT Kernels** | **28** scalar `c_ct_*` symbols (`0 jcc`) + PQC `c_mlkem_barrett_reduce_ct` & `c_mldsa_montgomery_reduce_ct` + AVX2 SIMD | `crymeariver_cli.py verify-ct-asm` |
 | **Lean 4 Formal Proofs** | **8** Lean 4 specs (`ConstantTimePrimitives`, `LatticeCryptoDefs`, `QuantumFactoringSpec`, `WordRAMComplexity`, `AnalyticNumberTheorySpec`, `ETHUncrossingSpec`, `NestedHypercubeCell`, `PvsNPDecomposition`) | `make lean-check` (`C314` pilot) |
 | **Statistical Timing Tests** | **4** `dudect` Welch's *t*-test kernels (`pow_mod64`, `memcmp`, `sbox`, `pow_mod896`) | `crypto_kernels.cpp` + `kernels_ctypes.py` |
 | **Full Parallel Fast Sweep** | `C1`–`C1370` (with `C236` & `C330` `--fast` support, `--seed 1337`) | `python3 challenges/run_all.py --fast --json` |
 | **Interactive Dashboard** | Static dark-mode explorer + charts ([GitHub Pages](https://stratum-research-group.github.io/crymeariver/)) | `crymeariver_cli.py build-dashboard` |
-| **Repo & Docs Hygiene** | `0` secret/PEM leaks, `1370/1370` IDs documented, `1057/1057` Python scripts `>= 2` non-constant asserts | `audit-repo`, `check-docs`, `audit-depth` |
+| **Repo & Docs Hygiene** | `0` secret/PEM leaks, `1370/1370` IDs documented, `1367/1367` Python scripts `>= 2` non-constant asserts | `audit-repo`, `check-docs`, `audit-depth` |
 
 ---
 
@@ -41,7 +41,7 @@
 Crymeariver is built around four strict engineering principles:
 
 1. **Reproducible Weaknesses Paired with Controls:**  
-   Of the `333` `KIND = "attack"` files (`330` Python + `3` SageMath; registry `strength`: `3` vector-backed, `191` external-crypto-library-backed, `139` stdlib/self-built), `audit-depth --exec` AST-verifies all `640/640` Python attack scripts for transitive crypto/vector provenance, `>= 5` loop iterations, and two arms (`640/640` pair a non-constant control-named `0`/`False`/`not` assertion alongside a positive attack assertion; `76` are seeded via `CRYMEARIVER_SEED` / `seeded_rng`), and executes every script in CI. The remaining `727` `KIND = "model"` scripts cover RFC/ACVP/Wycheproof conformance, C++20 CT-kernel equivalence, milestone gates, and guard/invariant predicates.
+   Of the `850` `KIND = "attack"` files (`847` Python + `3` SageMath; registry `strength`: `17` vector-backed, `317` external-crypto-library-backed, `1036` stdlib/self-built), `audit-depth --exec` AST-verifies all `847/847` Python attack scripts for transitive crypto/vector provenance, `>= 5` loop iterations, and two arms (`847/847` pair a non-constant control-named `0`/`False`/`not` assertion alongside a positive attack assertion; `621` are seeded via `CRYMEARIVER_SEED` / `seeded_rng`), and executes every script in CI. The remaining `520` `KIND = "model"` scripts cover RFC/ACVP/Wycheproof conformance, C++20 CT-kernel equivalence, milestone gates, and guard/invariant predicates.
 2. **Strict Target Boundaries:**  
    All demonstrations target **published historical factorizations** (RSA-896, RSA-250) or **locally generated, deterministic seeded keys, oracles, and fault models**. None of the scripts attack external systems or break properly generated, full-entropy RSA-3072, P-384, or FIPS 203/204/205 keys.
 3. **Bare-Metal C++20 & GPU Acceleration:**  
@@ -145,39 +145,43 @@ docker run --rm crymeariver:latest python3 crymeariver_cli.py verify-ct-asm
 
 | Category | Count | Focus Areas |
 | :--- | :---: | :--- |
-| `general` | **184** | ZK/SNARKs/STARKs, FHE, Blockchain/Web3, TEE/SGX/SEV-SNP, PKI/CT/Sigstore/TUF/SLSA, OAuth/WebAuthn/SAML, Quantum |
-| `symmetric_hash` | **153** | AES-GCM/SIV/OCB2/CBC/CTR/ECB/XTS, ChaCha20-Poly1305, Ascon, SipHash, SHA-2/3, Poseidon, Merkle–Damgård, HKDF, Argon2 |
-| `rsa_factoring` | **86** | Wiener, Boneh–Durfee, Coppersmith, Hastad, Franklin–Reiter, Bellcore CRT, Bleichenbacher, Manger, Marvin, ROCA, Rabin, Williams $p+1$ |
-| `ecc_dlog` | **67** | HNP/Minerva/Polynonce, Smart's anomalous curve, Pohlig–Hellman, Kangaroo, BSGS, invalid-curve/twist, Ed25519/Ed448, BLS, FROST, Schnorr |
-| `ct_sidechannel` | **51** | 28 branchless C++20 CT kernels, `dudect` Welch's *t*-tests, Kocher timing, KyberSlash, Lucky13, CRIME/BREACH, ASCAD CPA/PCA, Cache/Spectre |
-| `protocols_mpc` | **33** | TLS 1.3/0-RTT, SSH Terrapin, Noise, Signal X3DH/Double Ratchet, MLS TreeKEM, OPAQUE/SPAKE2, Shamir/Feldman VSS, SPDZ, Yao, OT, PSI |
-| `pqc_lattice` | **26** | ML-KEM (FIPS 203), ML-DSA (FIPS 204), SLH-DSA (FIPS 205), NTRU, Falcon, BIKE/HQC, McEliece, UOV, SQIsign, LWE/BKZ/Babai CVP |
+| `general` | **13** | Suite meta-gates, integrity, and benchmarks |
+| `symmetric_hash` | **325** | AES-GCM/SIV/OCB2/CBC/CTR/ECB/XTS, ChaCha20-Poly1305, Ascon, SipHash, SHA-2/3, Poseidon, Merkle–Damgård, HKDF, Argon2 |
+| `rsa_factoring` | **157** | Wiener, Boneh–Durfee, Coppersmith, Hastad, Franklin–Reiter, Bellcore CRT, Bleichenbacher, Manger, Marvin, ROCA, Rabin, Williams $p+1$ |
+| `ecc_dlog` | **174** | HNP/Minerva/Polynonce, Smart's anomalous curve, Pohlig–Hellman, Kangaroo, BSGS, invalid-curve/twist, Ed25519/Ed448, BLS, FROST, Schnorr |
+| `ct_sidechannel` | **83** | 28 branchless C++20 CT kernels, `dudect` Welch's *t*-tests, Kocher timing, KyberSlash, Lucky13, CRIME/BREACH, ASCAD CPA/PCA, Cache/Spectre |
+| `protocols_mpc` | **155** | TLS 1.3/0-RTT, SSH Terrapin, Noise, Signal X3DH/Double Ratchet, MLS TreeKEM, OPAQUE/SPAKE2, Shamir/Feldman VSS, SPDZ, Yao, OT, PSI |
+| `pqc_lattice` | **131** | ML-KEM (FIPS 203), ML-DSA (FIPS 204), SLH-DSA (FIPS 205), NTRU, Falcon, BIKE/HQC, McEliece, UOV, SQIsign, LWE/BKZ/Babai CVP |
+| `exploit_chains` | **20** | Multi-stage exploit chains |
+| `hardware_faults` | **30** | Faults, glitching, probing, hardware key extraction |
+| `web3_supply_ai` | **190** | Retained out-of-book items (web, platform, identity, supply chain, TEE, microarch, AI) |
+| `zk_verifiable` | **92** | Zero-knowledge proofs and verifiable computation |
 
 ### Contiguous Family Blocks (`C1`–`C1370`)
 
 | Block | Count | Range | Tier Sub-Ranges | Domain |
 | :--- | :---: | :--- | :--- | :--- |
-| **`CLS`** | 11 | `C1`–`C11` | `medium`: `C1`–`C4`, `hard`: `C5`–`C11` | Classic ciphers (hand and mechanical systems) |
-| **`BLK`** | 41 | `C12`–`C52` | `easy`: `C12`–`C13`, `medium`: `C14`–`C35`, `hard`: `C36`–`C52` | Block ciphers, modes, tweakable, and FPE |
-| **`STR`** | 20 | `C53`–`C72` | `easy`: `C53`–`C54`, `medium`: `C55`–`C66`, `hard`: `C67`–`C71`, `extra`: `C72` | Stream ciphers, ARX, and PRNG state recovery |
-| **`HSH`** | 39 | `C73`–`C111` | `easy`: `C73`–`C78`, `medium`: `C79`–`C104`, `hard`: `C105`–`C110`, `extra`: `C111` | Hash functions |
-| **`MAC`** | 51 | `C112`–`C162` | `easy`: `C112`–`C119`, `medium`: `C120`–`C158`, `hard`: `C159`–`C162` | MACs, KDFs, PRFs, commitments, token signature confusion |
-| **`AEAD`** | 61 | `C163`–`C223` | `easy`: `C163`, `medium`: `C164`–`C214`, `hard`: `C215`–`C223` | Authenticated encryption, sponge, and nonce misuse |
-| **`RSA`** | 88 | `C224`–`C311` | `easy`: `C224`–`C233`, `medium`: `C234`–`C284`, `hard`: `C285`–`C309`, `advanced`: `C310`–`C311` | RSA and integer factorisation |
-| **`COP`** | 21 | `C312`–`C332` | `easy`: `C312`–`C313`, `medium`: `C314`–`C318`, `hard`: `C319`–`C326`, `advanced`: `C327`–`C328`, `extra`: `C329`–`C332` | Coppersmith, lattices on RSA, knapsacks, and HNP |
-| **`ECC`** | 109 | `C333`–`C441` | `easy`: `C333`–`C345`, `medium`: `C346`–`C414`, `hard`: `C415`–`C438`, `advanced`: `C439`–`C440`, `extra`: `C441` | Elliptic curves, ECDLP, ECDSA, EdDSA, and DH |
-| **`PAIR`** | 19 | `C442`–`C460` | `easy`: `C442`–`C447`, `medium`: `C448`–`C456`, `hard`: `C457`–`C460` | Pairings, isogenies, finite-field DLP, other groups |
-| **`LAT`** | 68 | `C461`–`C528` | `easy`: `C461`–`C485`, `medium`: `C486`–`C526`, `hard`: `C527`–`C528` | Lattices, LWE, RLWE, NTRU, KEMs, PQC signatures, FHE |
-| **`CODE`** | 4 | `C529`–`C532` | `easy`: `C529`–`C530`, `medium`: `C531`, `extra`: `C532` | Code-based and multivariate primitives |
-| **`HBS`** | 10 | `C533`–`C542` | `easy`: `C533`–`C534`, `medium`: `C535`–`C539`, `hard`: `C540`–`C542` | Hash-based and stateful signatures |
-| **`ZK`** | 69 | `C543`–`C611` | `easy`: `C543`–`C579`, `medium`: `C580`–`C606`, `hard`: `C607`–`C611` | Zero-knowledge proofs and verifiable computation |
-| **`MPC`** | 50 | `C612`–`C661` | `easy`: `C612`–`C617`, `medium`: `C618`–`C656`, `hard`: `C657`–`C661` | MPC, threshold signing, secret sharing, VDF, accumulators |
-| **`PROT`** | 70 | `C662`–`C731` | `easy`: `C662`–`C681`, `medium`: `C682`–`C724`, `hard`: `C725`–`C731` | Protocol cryptanalysis (TLS, SSH, QUIC, Noise, HPKE, E2EE, PAKE) |
-| **`SC`** | 80 | `C732`–`C811` | `easy`: `C732`–`C755`, `medium`: `C756`–`C805`, `hard`: `C806`–`C810`, `extra`: `C811` | Side-channel and constant-time failures |
-| **`HW`** | 26 | `C812`–`C837` | `medium`: `C812`–`C814`, `hard`: `C815`, `advanced`: `C816`–`C835`, `extra`: `C836`–`C837` | Faults, glitching, probing, hardware key extraction |
-| **`CHN`** | 20 | `C838`–`C857` | `extra`: `C838`–`C857` | Multi-stage exploit chains |
-| **`META`** | 13 | `C858`–`C870` | `medium`: `C858`–`C870` | Suite meta-gates, integrity, and benchmarks |
-| **`RET`** | 190 | `C871`–`C1370` | `easy`: `C871`–`C975`, `medium`: `C976`–`C1050`, `hard`: `C1051`–`C1058`, `advanced`: `C1059`, `extra`: `C1370` | Retained out-of-book items (web, platform, identity, supply chain, TEE, microarch, AI) |
+| **`CLS`** | 21 | `C1`–`C21` | `easy`: `C15`, `medium`: `C1`–`C4`, `medium`: `C14`, `medium`: `C17`–`C18`, `medium`: `C20`–`C21`, `hard`: `C5`–`C11`, `hard`: `C13`, `hard`: `C16`, `advanced`: `C12`, `advanced`: `C19` | Classic ciphers (hand and mechanical systems) |
+| **`BLK`** | 67 | `C22`–`C88` | `easy`: `C22`–`C23`, `easy`: `C82`–`C83`, `medium`: `C24`–`C45`, `medium`: `C68`, `medium`: `C71`, `medium`: `C75`, `medium`: `C78`–`C81`, `medium`: `C84`–`C85`, `medium`: `C88`, `hard`: `C46`–`C62`, `hard`: `C66`–`C67`, `hard`: `C69`, `hard`: `C73`–`C74`, `hard`: `C76`, `advanced`: `C63`–`C64`, `advanced`: `C70`, `advanced`: `C72`, `advanced`: `C86`–`C87`, `extra`: `C65`, `extra`: `C77` | Block ciphers, modes, tweakable, and FPE |
+| **`STR`** | 36 | `C89`–`C124` | `easy`: `C89`–`C90`, `easy`: `C122`, `medium`: `C91`–`C102`, `medium`: `C118`, `medium`: `C121`, `medium`: `C123`, `hard`: `C103`–`C107`, `hard`: `C110`, `hard`: `C112`, `hard`: `C114`, `hard`: `C116`, `hard`: `C119`–`C120`, `hard`: `C124`, `advanced`: `C109`, `advanced`: `C111`, `advanced`: `C113`, `advanced`: `C115`, `advanced`: `C117`, `extra`: `C108` | Stream ciphers, ARX, and PRNG state recovery |
+| **`HSH`** | 56 | `C125`–`C180` | `easy`: `C125`–`C130`, `easy`: `C173`, `easy`: `C178`–`C179`, `medium`: `C131`–`C156`, `medium`: `C172`, `medium`: `C176`–`C177`, `medium`: `C180`, `hard`: `C157`–`C162`, `hard`: `C167`–`C168`, `hard`: `C171`, `hard`: `C175`, `advanced`: `C164`–`C166`, `advanced`: `C169`, `advanced`: `C174`, `extra`: `C163`, `extra`: `C170` | Hash functions |
+| **`MAC`** | 67 | `C181`–`C247` | `easy`: `C181`–`C188`, `easy`: `C238`–`C239`, `easy`: `C246`–`C247`, `medium`: `C189`–`C227`, `medium`: `C233`–`C234`, `medium`: `C236`–`C237`, `medium`: `C240`, `medium`: `C243`–`C244`, `hard`: `C228`–`C232`, `hard`: `C241`–`C242`, `hard`: `C245`, `advanced`: `C235` | MACs, KDFs, PRFs, commitments, token signature confusion |
+| **`AEAD`** | 78 | `C248`–`C325` | `easy`: `C248`, `easy`: `C319`–`C320`, `easy`: `C323`, `medium`: `C249`–`C299`, `medium`: `C309`–`C310`, `medium`: `C312`–`C314`, `medium`: `C318`, `medium`: `C321`–`C322`, `medium`: `C325`, `hard`: `C300`–`C308`, `hard`: `C311`, `hard`: `C315`–`C316`, `hard`: `C324`, `advanced`: `C317` | Authenticated encryption, sponge, and nonce misuse |
+| **`RSA`** | 116 | `C326`–`C441` | `easy`: `C326`–`C335`, `easy`: `C414`, `easy`: `C439`–`C440`, `medium`: `C336`–`C386`, `medium`: `C415`–`C417`, `medium`: `C419`, `medium`: `C421`, `medium`: `C424`, `medium`: `C435`, `medium`: `C441`, `hard`: `C387`–`C411`, `hard`: `C420`, `hard`: `C425`, `hard`: `C428`–`C429`, `hard`: `C434`, `hard`: `C436`, `advanced`: `C412`–`C413`, `advanced`: `C418`, `advanced`: `C422`, `advanced`: `C426`–`C427`, `advanced`: `C430`–`C433`, `advanced`: `C437`–`C438`, `extra`: `C423` | RSA and integer factorisation |
+| **`COP`** | 41 | `C442`–`C482` | `easy`: `C442`–`C443`, `easy`: `C482`, `medium`: `C444`–`C448`, `medium`: `C465`–`C466`, `medium`: `C468`–`C469`, `medium`: `C472`, `medium`: `C479`–`C480`, `hard`: `C449`–`C456`, `hard`: `C464`, `hard`: `C467`, `hard`: `C475`–`C476`, `hard`: `C478`, `advanced`: `C457`–`C458`, `advanced`: `C463`, `advanced`: `C470`–`C471`, `advanced`: `C473`–`C474`, `advanced`: `C477`, `advanced`: `C481`, `extra`: `C459`–`C462` | Coppersmith, lattices on RSA, knapsacks, and HNP |
+| **`ECC`** | 141 | `C483`–`C623` | `easy`: `C483`–`C495`, `easy`: `C600`, `easy`: `C605`–`C607`, `easy`: `C617`, `easy`: `C621`–`C622`, `medium`: `C496`–`C564`, `medium`: `C594`–`C595`, `medium`: `C599`, `medium`: `C601`, `medium`: `C604`, `medium`: `C608`–`C609`, `medium`: `C613`–`C614`, `medium`: `C616`, `medium`: `C618`–`C620`, `hard`: `C565`–`C588`, `hard`: `C593`, `hard`: `C602`, `hard`: `C610`–`C612`, `hard`: `C615`, `advanced`: `C589`–`C590`, `advanced`: `C592`, `advanced`: `C596`–`C597`, `advanced`: `C603`, `advanced`: `C623`, `extra`: `C591`, `extra`: `C598` | Elliptic curves, ECDLP, ECDSA, EdDSA, and DH |
+| **`PAIR`** | 33 | `C624`–`C656` | `easy`: `C624`–`C629`, `easy`: `C652`, `easy`: `C654`, `medium`: `C630`–`C638`, `medium`: `C648`, `medium`: `C650`–`C651`, `medium`: `C653`, `medium`: `C655`–`C656`, `hard`: `C639`–`C642`, `hard`: `C645`–`C647`, `hard`: `C649`, `advanced`: `C644`, `extra`: `C643` | Pairings, isogenies, finite-field DLP, other groups |
+| **`LAT`** | 103 | `C657`–`C759` | `easy`: `C657`–`C681`, `easy`: `C735`, `easy`: `C741`, `easy`: `C752`–`C753`, `medium`: `C682`–`C722`, `medium`: `C736`, `medium`: `C739`–`C740`, `medium`: `C746`–`C747`, `medium`: `C749`, `medium`: `C754`, `medium`: `C758`, `hard`: `C723`–`C724`, `hard`: `C727`–`C730`, `hard`: `C732`–`C733`, `hard`: `C738`, `hard`: `C744`–`C745`, `hard`: `C748`, `hard`: `C751`, `hard`: `C755`–`C756`, `advanced`: `C725`–`C726`, `advanced`: `C731`, `advanced`: `C734`, `advanced`: `C742`–`C743`, `advanced`: `C757`, `advanced`: `C759`, `extra`: `C737`, `extra`: `C750` | Lattices, LWE, RLWE, NTRU, KEMs, PQC signatures, FHE |
+| **`CODE`** | 12 | `C760`–`C771` | `easy`: `C760`–`C761`, `medium`: `C762`, `medium`: `C768`, `medium`: `C771`, `hard`: `C764`, `hard`: `C766`–`C767`, `hard`: `C769`–`C770`, `advanced`: `C765`, `extra`: `C763` | Code-based and multivariate primitives |
+| **`HBS`** | 16 | `C772`–`C787` | `easy`: `C772`–`C773`, `easy`: `C782`–`C784`, `medium`: `C774`–`C778`, `medium`: `C785`–`C787`, `hard`: `C779`–`C781` | Hash-based and stateful signatures |
+| **`ZK`** | 92 | `C788`–`C879` | `easy`: `C788`–`C824`, `easy`: `C857`, `easy`: `C867`, `easy`: `C876`, `medium`: `C825`–`C851`, `medium`: `C858`, `medium`: `C862`, `medium`: `C866`, `medium`: `C868`, `medium`: `C873`–`C875`, `medium`: `C877`–`C878`, `hard`: `C852`–`C856`, `hard`: `C861`, `hard`: `C863`–`C865`, `hard`: `C869`, `hard`: `C871`, `hard`: `C879`, `advanced`: `C859`–`C860`, `advanced`: `C870`, `advanced`: `C872` | Zero-knowledge proofs and verifiable computation |
+| **`MPC`** | 67 | `C880`–`C946` | `easy`: `C880`–`C885`, `easy`: `C940`, `medium`: `C886`–`C924`, `medium`: `C932`–`C934`, `medium`: `C936`–`C938`, `medium`: `C941`–`C942`, `medium`: `C944`–`C946`, `hard`: `C925`–`C929`, `hard`: `C931`, `hard`: `C935`, `hard`: `C939`, `advanced`: `C930`, `advanced`: `C943` | MPC, threshold signing, secret sharing, VDF, accumulators |
+| **`PROT`** | 88 | `C947`–`C1034` | `easy`: `C947`–`C966`, `easy`: `C1030`–`C1031`, `easy`: `C1033`, `medium`: `C967`–`C1009`, `medium`: `C1020`–`C1021`, `medium`: `C1023`, `medium`: `C1025`–`C1029`, `medium`: `C1032`, `medium`: `C1034`, `hard`: `C1010`–`C1016`, `hard`: `C1018`, `hard`: `C1022`, `hard`: `C1024`, `advanced`: `C1017`, `advanced`: `C1019` | Protocol cryptanalysis (TLS, SSH, QUIC, Noise, HPKE, E2EE, PAKE) |
+| **`SC`** | 83 | `C1035`–`C1117` | `easy`: `C1035`–`C1058`, `medium`: `C1059`–`C1108`, `medium`: `C1116`, `hard`: `C1109`–`C1113`, `hard`: `C1115`, `advanced`: `C1117`, `extra`: `C1114` | Side-channel and constant-time failures |
+| **`HW`** | 30 | `C1118`–`C1147` | `medium`: `C1118`–`C1120`, `medium`: `C1147`, `hard`: `C1121`, `hard`: `C1144`–`C1145`, `advanced`: `C1122`–`C1141`, `advanced`: `C1146`, `extra`: `C1142`–`C1143` | Faults, glitching, probing, hardware key extraction |
+| **`CHN`** | 20 | `C1148`–`C1167` | `extra`: `C1148`–`C1167` | Multi-stage exploit chains |
+| **`META`** | 13 | `C1168`–`C1180` | `medium`: `C1168`–`C1180` | Suite meta-gates, integrity, and benchmarks |
+| **`RET`** | 190 | `C1181`–`C1370` | `easy`: `C1181`–`C1285`, `medium`: `C1286`–`C1360`, `hard`: `C1361`–`C1368`, `advanced`: `C1369`, `extra`: `C1370` | Retained out-of-book items (web, platform, identity, supply chain, TEE, microarch, AI) |
 
 For the complete 1370-challenge index with exact weakness descriptions, tiers, and mitigations, see [CHALLENGE_WEAKNESSES.md](CHALLENGE_WEAKNESSES.md), [PCA_REPORT.md](PCA_REPORT.md), and [RESULTS.md](RESULTS.md). For historical release-by-release milestones, see [CHANGELOG.md](CHANGELOG.md).
 

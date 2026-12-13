@@ -91,6 +91,72 @@ def test_cli_export_inventory():
     assert f'"total_challenges": {n_total}' in r.stdout
 
 
+def test_stats_docs_match_registry():
+    r = subprocess.run(
+        [sys.executable, str(ROOT / "scripts" / "sync_stats.py"), "--check"],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert r.returncode == 0, r.stdout + r.stderr
+    assert "STATS CHECK PASS" in r.stdout
+
+
+def test_registry_evidence_tiers():
+    import tempfile
+
+    if str(ROOT) not in sys.path:
+        sys.path.insert(0, str(ROOT))
+    from challenges.registry import EVIDENCE_TIERS, discover_challenges
+
+    entries = discover_challenges(ROOT / "challenges")
+    assert entries
+    assert {e.evidence for e in entries} <= set(EVIDENCE_TIERS)
+
+    with tempfile.TemporaryDirectory() as td:
+        declared = Path(td) / "c9999_declared_evidence.py"
+        declared.write_text(
+            '"""Doc."""\nKIND = "attack"\nEVIDENCE = "published_constant"\n'
+            'EVIDENCE_REF = "FIPS 202 B.1"\n\n\ndef main():\n    assert 1 + 1 == 2\n    assert "abc" != ""\n',
+            encoding="utf-8",
+        )
+        entry = discover_challenges(td)[0]
+    assert entry.evidence == "published_constant"
+    assert entry.evidence_ref == "FIPS 202 B.1"
+    assert entry.evidence_source == "declared"
+
+
+def test_vacuity_detector_flags_constant_arms():
+    import ast
+
+    if str(ROOT) not in sys.path:
+        sys.path.insert(0, str(ROOT))
+    import crymeariver_cli as cli
+
+    prelude = 'KIND = "attack"\nAUTH_NULL = 13\n\n\ndef main():\n    ctrl_false_pos = 0\n    recovered = 0\n    for _ in range(5):\n'
+    epilogue = "    assert recovered == 5\n    assert ctrl_false_pos == 0\n"
+    bodies = {
+        "identical comparison": "        x1 = 3\n        if x1 == x1:\n            ctrl_false_pos += 1\n",
+        "self comparison": "        n = 7\n        if n < n:\n            ctrl_false_pos += 1\n",
+        "zero difference": "        s1 = 3\n        if (s1 - s1) % n != 0:\n            ctrl_false_pos += 1\n",
+        "literal gcd": "        if math.gcd(6, 9) == 1:\n            ctrl_false_pos += 1\n",
+        "literal constant": "        if AUTH_NULL == 13:\n            recovered += 1\n",
+        "literal pair": "        idx1, idx2 = 0, 1\n        if idx1 == idx2:\n            ctrl_false_pos += 1\n",
+        "literal bias": "        ctrl_bias = 0.0\n        if abs(ctrl_bias) > 0.05:\n            ctrl_false_pos += 1\n",
+    }
+    for name, body in bodies.items():
+        findings = cli._vacuous_arms(ast.parse(prelude + body + epilogue), cli._AUDIT_CTRL_TOKENS)
+        assert findings, f"vacuity detector missed the {name} arm"
+
+    clean = (
+        'KIND = "attack"\n\n\ndef main():\n    recovered = 0\n    for _ in range(5):\n'
+        "        if pow(2, 10, 7) == 2:\n            recovered += 1\n"
+        "    assert recovered == 5\n    assert pow(2, 10, 7) != 0\n"
+    )
+    assert cli._vacuous_arms(ast.parse(clean), cli._AUDIT_CTRL_TOKENS) == []
+
+
 def test_registry_requires_kind():
     import tempfile
 

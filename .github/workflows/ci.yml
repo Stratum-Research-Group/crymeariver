@@ -25,6 +25,7 @@ jobs:
         run: |
           ruff check .
           python3 scripts/generate_weaknesses_doc.py --check
+          python3 scripts/sync_stats.py --check
           python3 crymeariver_cli.py audit-repo
           python3 crymeariver_cli.py check-docs
           python3 crymeariver_cli.py audit-depth
@@ -32,6 +33,7 @@ jobs:
         run: |
           make clean && make all && make verify-ct-asm && make test-sanitizers && make fuzz-smoke && make test-corpora
           python3 crymeariver_cli.py audit-depth --exec
+          python3 crymeariver_cli.py audit-mutation --jobs 4
           python3 tests/test_differential.py
           python3 challenges/run_all.py --fast --json --summary --jobs 4 --seed 1337
           make check-results

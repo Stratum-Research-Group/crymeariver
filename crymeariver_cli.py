@@ -313,6 +313,390 @@ def _eval_ast_iter_len(iter_node, consts: dict[str, int]) -> int:
     return 0
 
 
+# Evidence tiers that satisfy the has_crypto leg on their own (no crypto import needed).
+_AUDIT_EVIDENCE_TIERS = ("external_vector", "published_constant")
+
+
+class _Unfoldable(Exception):
+    """Raised when an expression cannot be folded to a constant."""
+
+
+def _fold(node, consts):
+    """Best-effort constant folding over literals, literal names and pure calls."""
+    import ast
+
+    if isinstance(node, ast.Constant):
+        return node.value
+    if isinstance(node, ast.Name):
+        if node.id in consts:
+            return consts[node.id]
+        raise _Unfoldable
+    if isinstance(node, (ast.Set, ast.List, ast.Tuple)):
+        return tuple(_fold(e, consts) for e in node.elts)
+    if isinstance(node, ast.UnaryOp):
+        v = _fold(node.operand, consts)
+        if isinstance(node.op, ast.Not):
+            return not v
+        if isinstance(node.op, ast.USub) and isinstance(v, (int, float)):
+            return -v
+        if isinstance(node.op, ast.UAdd) and isinstance(v, (int, float)):
+            return v
+        raise _Unfoldable
+    if isinstance(node, ast.BinOp):
+        if isinstance(node.op, (ast.Sub, ast.BitXor)) and ast.dump(node.left) == ast.dump(node.right):
+            return 0
+        if isinstance(node.op, ast.Mult):
+            for side in (node.left, node.right):
+                try:
+                    if _fold(side, consts) == 0:
+                        return 0
+                except _Unfoldable:
+                    pass
+        if isinstance(node.op, ast.Mod):
+            left = _fold(node.left, consts)
+            if left == 0:
+                return 0
+            right = _fold(node.right, consts)
+            if isinstance(right, (int, float)) and right != 0:
+                return left % right
+            raise _Unfoldable
+        a = _fold(node.left, consts)
+        b = _fold(node.right, consts)
+        if not isinstance(a, (int, float)) or not isinstance(b, (int, float)):
+            raise _Unfoldable
+        if isinstance(node.op, ast.Add):
+            return a + b
+        if isinstance(node.op, ast.Sub):
+            return a - b
+        if isinstance(node.op, ast.Mult):
+            return a * b
+        if isinstance(node.op, ast.FloorDiv):
+            return a // b
+        if isinstance(node.op, ast.BitAnd):
+            return int(a) & int(b)
+        if isinstance(node.op, ast.BitOr):
+            return int(a) | int(b)
+        if isinstance(node.op, ast.Pow) and abs(int(b)) <= 4096 and abs(int(a)) < 2**128:
+            return a**b
+        raise _Unfoldable
+    if isinstance(node, ast.Call):
+        fn = node.func
+        name = fn.id if isinstance(fn, ast.Name) else (fn.attr if isinstance(fn, ast.Attribute) else None)
+        args = [_fold(a, consts) for a in node.args]
+        if name == "abs" and len(args) == 1:
+            return abs(args[0])
+        if name == "gcd" and len(args) == 2:
+            import math
+
+            return math.gcd(int(args[0]), int(args[1]))
+        if name == "len" and len(args) == 1:
+            return len(args[0])
+        if name in ("min", "max") and args:
+            return min(args) if name == "min" else max(args)
+        if name == "sum" and len(args) == 1 and isinstance(args[0], (list, tuple)):
+            return sum(args[0])
+        if name == "int" and len(args) == 1:
+            return int(args[0])
+        raise _Unfoldable
+    if isinstance(node, ast.Compare):
+        if len(node.ops) == 1 and ast.dump(node.left) == ast.dump(node.comparators[0]):
+            op = node.ops[0]
+            if isinstance(op, (ast.Eq, ast.LtE, ast.GtE, ast.Is)):
+                return True
+            if isinstance(op, (ast.NotEq, ast.Lt, ast.Gt, ast.IsNot)):
+                return False
+        vals = [_fold(node.left, consts)] + [_fold(c, consts) for c in node.comparators]
+        ok = True
+        for op, a, b in zip(node.ops, vals, vals[1:]):
+            if isinstance(op, ast.Eq):
+                ok = ok and a == b
+            elif isinstance(op, ast.NotEq):
+                ok = ok and a != b
+            elif isinstance(op, ast.Lt):
+                ok = ok and a < b
+            elif isinstance(op, ast.LtE):
+                ok = ok and a <= b
+            elif isinstance(op, ast.Gt):
+                ok = ok and a > b
+            elif isinstance(op, ast.GtE):
+                ok = ok and a >= b
+            elif isinstance(op, ast.In):
+                ok = ok and a in b
+            elif isinstance(op, ast.NotIn):
+                ok = ok and a not in b
+            elif isinstance(op, ast.Is):
+                ok = ok and a is b
+            elif isinstance(op, ast.IsNot):
+                ok = ok and a is not b
+            else:
+                raise _Unfoldable
+        return ok
+    if isinstance(node, ast.BoolOp):
+        vals = [_fold(v, consts) for v in node.values]
+        return all(vals) if isinstance(node.op, ast.And) else any(vals)
+    raise _Unfoldable
+
+
+def _collect_consts(tree):
+    """Names assigned exactly once from a foldable expression (module or function scope)."""
+    import ast
+
+    _MUTATORS = {
+        "append",
+        "extend",
+        "update",
+        "insert",
+        "pop",
+        "remove",
+        "discard",
+        "add",
+        "sort",
+        "reverse",
+        "clear",
+        "setdefault",
+        "popitem",
+    }
+    values: dict[str, list] = {}
+    counts: dict[str, int] = {}
+    mutated: set[str] = set()
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Assign):
+            for target in node.targets:
+                if isinstance(target, ast.Name):
+                    counts[target.id] = counts.get(target.id, 0) + 1
+                    values.setdefault(target.id, []).append(node.value)
+                elif isinstance(target, ast.Tuple) and isinstance(node.value, ast.Tuple):
+                    if len(target.elts) == len(node.value.elts):
+                        for name_node, val_node in zip(target.elts, node.value.elts):
+                            if isinstance(name_node, ast.Name):
+                                counts[name_node.id] = counts.get(name_node.id, 0) + 1
+                                values.setdefault(name_node.id, []).append(val_node)
+                elif isinstance(target, ast.Subscript) and isinstance(target.value, ast.Name):
+                    mutated.add(target.value.id)
+        elif isinstance(node, (ast.AugAssign, ast.AnnAssign)) and isinstance(node.target, ast.Name):
+            mutated.add(node.target.id)
+        elif (
+            isinstance(node, ast.Call)
+            and isinstance(node.func, ast.Attribute)
+            and node.func.attr in _MUTATORS
+            and isinstance(node.func.value, ast.Name)
+        ):
+            mutated.add(node.func.value.id)
+    consts: dict[str, object] = {}
+    for name, exprs in values.items():
+        if counts.get(name, 0) != 1 or name in mutated or len(exprs) != 1:
+            continue
+        try:
+            consts[name] = _fold(exprs[0], consts)
+        except _Unfoldable:
+            continue
+    return consts
+
+
+def _vacuous_arms(tree, ctrl_tokens) -> list[str]:
+    """Arms the gate counts whose truth value is fixed before the attack runs.
+
+    Returns human-readable findings such as
+    'line 50: if-test folds to False but writes asserted name ctrl_false_pos'.
+    """
+    import ast
+
+    consts = _collect_consts(tree)
+    asserted: set[str] = set()
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Assert):
+            asserted |= {n.id for n in ast.walk(node.test) if isinstance(n, ast.Name)}
+    findings: list[str] = []
+    for node in ast.walk(tree):
+        if not isinstance(node, (ast.If, ast.While)):
+            continue
+        try:
+            folded = _fold(node.test, consts)
+        except _Unfoldable:
+            continue
+        if not isinstance(folded, bool):
+            continue
+        written: list[str] = []
+        for sub in ast.walk(node):
+            if isinstance(sub, ast.Assign):
+                written += [t.id for t in sub.targets if isinstance(t, ast.Name)]
+            elif isinstance(sub, (ast.AugAssign, ast.AnnAssign)) and isinstance(sub.target, ast.Name):
+                written.append(sub.target.id)
+        hits = [w for w in written if w in asserted]
+        if hits:
+            findings.append(f"line {node.lineno}: if-test folds to {folded} but writes asserted name {hits[0]}")
+    literal_controls: dict[str, list] = {}
+    mutated: set[str] = set()
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Assign):
+            for target in node.targets:
+                if isinstance(target, ast.Name) and any(t in target.id.lower() for t in ctrl_tokens):
+                    literal_controls.setdefault(target.id, []).append(node.value)
+        elif isinstance(node, (ast.AugAssign, ast.AnnAssign)) and isinstance(node.target, ast.Name):
+            mutated.add(node.target.id)
+    for name, exprs in literal_controls.items():
+        if name in mutated or not exprs:
+            continue
+        if all(isinstance(e, ast.Constant) for e in exprs) and name in asserted:
+            findings.append(f"line {exprs[0].lineno}: control '{name}' is a literal, so its assert cannot fail")
+    return findings
+
+
+def _published_literal_spans(src: str, tree) -> list[tuple[int, int, int, int, object]]:
+    """Literal spans on the published side of a known-answer assert: (lineno, col, end_lineno, end_col, value)."""
+    import ast
+
+    from challenges.registry import published_assert_lines
+
+    lines = set(published_assert_lines(src))
+    spans: list[tuple[int, int, int, int, object]] = []
+    for node in ast.walk(tree):
+        if not isinstance(node, ast.Assert) or node.lineno not in lines:
+            continue
+        for lit in ast.walk(node.test):
+            if not isinstance(lit, ast.Constant) or getattr(lit, "end_lineno", None) is None:
+                continue
+            value = lit.value
+            published = (
+                (isinstance(value, str) and len(value) >= 16)
+                or (isinstance(value, bytes) and len(value) >= 8)
+                or (isinstance(value, int) and not isinstance(value, bool) and abs(value) >= 2**32)
+            )
+            if published:
+                end_lineno = lit.end_lineno
+                end_col = lit.end_col_offset
+                if end_lineno is None or end_col is None:
+                    continue
+                spans.append((lit.lineno, lit.col_offset, end_lineno, end_col, value))
+    spans.sort()
+    return spans
+
+
+def _any_literal_spans(src: str, tree) -> list[tuple[int, int, int, int, object]]:
+    """Every numeric literal that can be perturbed (no 0/1), in source order."""
+    import ast
+
+    spans: list[tuple[int, int, int, int, object]] = []
+    for node in ast.walk(tree):
+        if not isinstance(node, ast.Constant) or isinstance(node.value, bool):
+            continue
+        if not isinstance(node.value, (int, float)) or node.value in (0, 1):
+            continue
+        end_lineno = getattr(node, "end_lineno", None)
+        end_col = getattr(node, "end_col_offset", None)
+        if end_lineno is None or end_col is None:
+            continue
+        spans.append((node.lineno, node.col_offset, end_lineno, end_col, node.value))
+    spans.sort()
+    return spans
+
+
+def _mutate_span(src: str, span) -> str:
+    """Return src with one literal replaced by a value the item must reject."""
+    lineno, col, end_lineno, end_col, value = span
+    if isinstance(value, int) and not isinstance(value, bool):
+        replacement = str(value + 1)
+    elif isinstance(value, str):
+        replacement = repr(value[:-1] + ("0" if value[-1] != "0" else "1"))
+    elif isinstance(value, bytes):
+        replacement = repr(value[:-1] + (b"\x00" if value[-1:] != b"\x00" else b"\x01"))
+    else:
+        replacement = repr(value)
+    lines = src.splitlines(keepends=True)
+    if lineno == end_lineno:
+        line = lines[lineno - 1]
+        lines[lineno - 1] = line[:col] + replacement + line[end_col:]
+    else:
+        head = lines[lineno - 1][:col]
+        tail = lines[end_lineno - 1][end_col:]
+        lines[lineno - 1:end_lineno] = [head + replacement + tail]
+    return "".join(lines)
+
+
+def _audit_mutation(
+    jobs: int = 4, timeout: float = 90.0, limit: int | None = None, max_mutations: int = 3, target: str = "published"
+) -> int:
+    """Can-fail gate: perturb the published constant an item asserts against and require it to fail.
+
+    An assertion that still passes after its known-answer value is changed is not anchored to
+    that value, so the item proves nothing. Cost is one extra script run per item that carries a
+    published constant; items without one are reported as skipped.
+    """
+    import ast
+    import os
+    import tempfile
+    import time
+    from concurrent.futures import ThreadPoolExecutor
+
+    from challenges.registry import FAST_FLAG_PREFIXES, TIMING_SENSITIVE_PREFIXES, discover_challenges
+
+    entries = [
+        e
+        for e in discover_challenges(ROOT / "challenges")
+        if e.kind == "attack"
+        and e.runner == "python3"
+        and (target == "any" or e.evidence in _AUDIT_EVIDENCE_TIERS)
+    ]
+    if limit:
+        entries = entries[:limit]
+    env = os.environ.copy()
+    env["PYTHONPATH"] = str(ROOT) + os.pathsep + env.get("PYTHONPATH", "")
+
+    def _probe(entry):
+        path = ROOT / entry.script
+        src = path.read_text(encoding="utf-8")
+        spans = (
+            _any_literal_spans(src, ast.parse(src))
+            if target == "any"
+            else _published_literal_spans(src, ast.parse(src))
+        )
+        if not spans:
+            if target == "published" and entry.evidence == "published_constant":
+                return entry.script, "unbacked_claim", None
+            return entry.script, "no_published_constant", None
+        last_rc = None
+        for span in spans[:max_mutations]:
+            tmpdir = Path(tempfile.mkdtemp(prefix="crmut-", dir=ROOT / "challenges"))
+            mutated = tmpdir / path.name
+            mutated.write_text(_mutate_span(src, span), encoding="utf-8")
+            cmd = [sys.executable, str(mutated)]
+            if any(path.name.startswith(k) for k in FAST_FLAG_PREFIXES):
+                cmd.append("--fast")
+            try:
+                proc = subprocess.run(cmd, cwd=ROOT, env=env, capture_output=True, text=True, timeout=timeout)
+                last_rc = proc.returncode
+            except subprocess.TimeoutExpired:
+                last_rc = 124
+            finally:
+                shutil.rmtree(tmpdir, ignore_errors=True)
+            if last_rc != 0:
+                return entry.script, "can_fail", last_rc
+        return entry.script, "still_passes", last_rc
+
+    t0 = time.time()
+    serial = [e for e in entries if any(Path(e.script).name.startswith(k) for k in TIMING_SENSITIVE_PREFIXES)]
+    parallel = [e for e in entries if e not in serial]
+    with ThreadPoolExecutor(max_workers=max(1, jobs)) as pool:
+        results = list(pool.map(_probe, parallel)) + [_probe(e) for e in serial]
+    elapsed = time.time() - t0
+    survivors = [script for script, verdict, _ in results if verdict == "still_passes"]
+    unbacked = [script for script, verdict, _ in results if verdict == "unbacked_claim"]
+    skipped = [script for script, verdict, _ in results if verdict == "no_published_constant"]
+    checked = len(results) - len(skipped)
+    if survivors or unbacked:
+        what = "their published constant" if target == "published" else "a constant"
+        print(
+            f"AUDIT-MUTATION FAIL: {len(survivors)}/{checked} items still pass after {what} is changed "
+            f"and {len(unbacked)} claim a published constant they do not assert: {survivors + unbacked}"
+        )
+        return 1
+    print(
+        f"AUDIT-MUTATION PASS: {checked}/{checked} items failed as required after their published constant was changed "
+        f"(skipped {len(skipped)} with no perturbable constant) in {elapsed:.1f}s"
+    )
+    return 0
+
+
 def _audit_depth(exec_attacks: bool = False) -> int:
     """Strict AST depth gate enforcing docstrings, main(), KIND, >=2 non-trivial asserts, and KIND='attack' evidence."""
     import ast
@@ -331,6 +715,8 @@ def _audit_depth(exec_attacks: bool = False) -> int:
     n_prov_ok = 0
     n_two_arms_ok = 0
     n_zero_false_ctrl = 0
+    n_evidence = {"external_vector": 0, "published_constant": 0, "self_check": 0}
+    vacuous_hits: list[str] = []
 
     def _is_zero_false_or_not(t: ast.AST) -> bool:
         if isinstance(t, ast.UnaryOp) and isinstance(t.op, ast.Not):
@@ -449,7 +835,14 @@ def _audit_depth(exec_attacks: bool = False) -> int:
                 fn in src for fn in ("read_text", "json.load", "json.loads", "h5py.File", "open(")
             )
             has_self_built = "seeded_rng(" in src or "pow(" in src or "math.gcd(" in src
-            has_crypto = bool(imps & _AUDIT_CRYPTO_LIBS) or has_vec or has_self_built
+            from challenges.registry import infer_evidence
+
+            evidence_tier, _evidence_ref, _evidence_source = infer_evidence(
+                src, p.suffix.lstrip("."), "vector" if has_vec else "self-built"
+            )
+            n_evidence[evidence_tier] = n_evidence.get(evidence_tier, 0) + 1
+            has_evidence = evidence_tier in _AUDIT_EVIDENCE_TIERS
+            has_crypto = bool(imps & _AUDIT_CRYPTO_LIBS) or has_vec or has_self_built or has_evidence
             tainted: set[str] = (
                 set(crypto_syms)
                 | ({"json", "open", "Path"} if has_vec else set())
@@ -617,6 +1010,9 @@ def _audit_depth(exec_attacks: bool = False) -> int:
                 for a_node in non_const_asserts
             )
             has_two_arms = has_ctrl_zero_arm and has_pos_arm
+            has_vacuous = _vacuous_arms(tree, _AUDIT_CTRL_TOKENS)
+            if has_vacuous:
+                vacuous_hits.append(f"{p.name}: {has_vacuous[0]}")
             has_self_tautology = any(
                 isinstance(a_node.test, ast.Compare)
                 and len(a_node.test.comparators) == 1
@@ -630,14 +1026,20 @@ def _audit_depth(exec_attacks: bool = False) -> int:
             if has_zero_false and has_pos_arm:
                 n_zero_false_ctrl += 1
 
-            if not (has_crypto and has_provenance and max_loop >= 5 and has_two_arms) or has_self_tautology:
+            if (
+                not (has_crypto and has_provenance and max_loop >= 5 and has_two_arms)
+                or has_self_tautology
+                or has_vacuous
+            ):
                 invalid_attack.append(
-                    f"{p.name}(prov={has_provenance},loop={max_loop},two_arms={has_two_arms},zero_ctrl={has_zero_false})"
+                    f"{p.name}(prov={has_provenance},loop={max_loop},two_arms={has_two_arms},"
+                    f"zero_ctrl={has_zero_false},evidence={evidence_tier}"
+                    f"{',vacuous=' + has_vacuous[0] if has_vacuous else ''})"
                 )
 
     exec_ok = 0
     exec_skip = 0
-    if exec_attacks and attack_paths and not invalid_attack:
+    if exec_attacks and attack_paths:
         env = os.environ.copy()
         env["PYTHONPATH"] = str(ROOT) + os.pathsep + env.get("PYTHONPATH", "")
 
@@ -748,6 +1150,8 @@ def _serve_dashboard(port: int = 8765) -> int:
 
 
 def _export_inventory() -> int:
+    import collections
+
     from challenges.registry import discover_challenges
     entries = discover_challenges(ROOT / "challenges")
     by_cat: dict[str, int] = {}
@@ -758,6 +1162,8 @@ def _export_inventory() -> int:
         "version": "12.0.0",
         "total_challenges": len(entries),
         "categories": dict(sorted(by_cat.items())),
+        "strength": dict(sorted(collections.Counter(e.strength for e in entries).items())),
+        "evidence": dict(sorted(collections.Counter(e.evidence for e in entries).items())),
         "ct_asm_symbols": 28,
         "docs_guides": sorted(p.name for p in (ROOT / "docs").glob("*.md")) if (ROOT / "docs").exists() else [],
         "lean_files": sorted(p.name for p in (ROOT / "pqc_and_formal").glob("*.lean")),
@@ -966,6 +1372,22 @@ def main(argv: list[str] | None = None) -> int:
     p_serve.add_argument("--port", type=int, default=8765, help="Local HTTP port (default: 8765)")
     p_audit_depth = sub.add_parser("audit-depth", help="AST-check all Python challenges for docstrings, main(), and assertions")
     p_audit_depth.add_argument("--exec", action="store_true", help="Execute every KIND=attack script.")
+    p_audit_mut = sub.add_parser(
+        "audit-mutation",
+        help="Can-fail gate: change each published known-answer constant and require the item to fail",
+    )
+    p_audit_mut.add_argument("--jobs", type=int, default=4, help="Parallel script runs (default 4)")
+    p_audit_mut.add_argument("--timeout", type=float, default=90.0, help="Per-run timeout in seconds (default 90)")
+    p_audit_mut.add_argument("--limit", type=int, default=None, help="Only probe the first N items (sampling)")
+    p_audit_mut.add_argument(
+        "--max-mutations", type=int, default=3, help="Published constants to perturb per item (default 3)"
+    )
+    p_audit_mut.add_argument(
+        "--target",
+        choices=("published", "any"),
+        default="published",
+        help="Which constants to perturb: the published known-answer value (default) or any numeric literal",
+    )
     sub.add_parser("export-inventory", help="Emit machine-readable JSON inventory of challenges, categories, CT kernels & docs")
     sub.add_parser("verify-all", help="Run all quality gates (check-docs, audit-repo, audit-depth, verify-ct-asm, lean, tests, bench-ct)")
 
@@ -1039,6 +1461,15 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.command == "audit-depth":
         return _audit_depth(exec_attacks=bool(args.exec))
+
+    if args.command == "audit-mutation":
+        return _audit_mutation(
+            jobs=args.jobs,
+            timeout=args.timeout,
+            limit=args.limit,
+            max_mutations=args.max_mutations,
+            target=args.target,
+        )
 
     if args.command == "export-inventory":
         return _export_inventory()
