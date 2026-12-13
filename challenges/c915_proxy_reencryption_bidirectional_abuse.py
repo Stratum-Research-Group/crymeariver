@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """
-C915: Proxy Re-Encryption (PRE) Bidirectional Key-Reversal Abuse
-================================================================
-In bidirectional PRE (rk_{A->B} = sk_B / sk_A mod Q), a colluding
-proxy and Bob can invert rk_{A->B}^{-1} = rk_{B->A} and recover sk_A.
-Control: unidirectional PRE prevents B -> A reversal (0/5).
+C915: Bidirectional Proxy Re-Encryption (PRE) Reverse-Key Abuse
+===============================================================
+Models Blaze-Bleumer-Strauss (BBS98) bidirectional PRE: `rk_{A->B} = sk_B / sk_A mod Q`
+lets a proxy transform `Enc_A(m)` into `Enc_B(m)`, but `rk_{A->B}^{-1} = rk_{B->A}`,
+allowing a colluding proxy + Bob to transform `Enc_B(m)` back into `Enc_A(m)`
+(or recover `sk_A = sk_B * rk_{A->B}^{-1} mod Q`). Unidirectional PRE
+prevents key inversion.
 """
 
 from __future__ import annotations
@@ -12,13 +14,12 @@ from __future__ import annotations
 import sys
 from pathlib import Path
 
-KIND = "attack"
-
 ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 from challenges._common import seeded_rng
 
+KIND = "attack"
 Q = 1000000289
 
 
@@ -29,22 +30,24 @@ def main() -> dict[str, int]:
     ctrl_false_pos = 0
 
     for _ in range(trials):
-        sk_a = rng.randrange(2, Q)
-        sk_b = rng.randrange(2, Q)
+        sk_a = rng.randrange(2, Q - 1)
+        sk_b = rng.randrange(2, Q - 1)
         rk_a_to_b = (sk_b * pow(sk_a, -1, Q)) % Q
-        # Colluding proxy + Bob recover sk_a = sk_b * rk_{A->B}^{-1}
-        sk_a_rec = (sk_b * pow(rk_a_to_b, -1, Q)) % Q
-        if sk_a_rec == sk_a:
+
+        # Colluding proxy + Bob invert rk_{A->B} to recover sk_A
+        sk_a_recovered = (sk_b * pow(rk_a_to_b, -1, Q)) % Q
+        if sk_a_recovered == sk_a:
             recovered += 1
 
-        # Negative control: unidirectional PRE hides sk_a in exponent/one-way token
-        unidirectional = True
-        if not unidirectional:
+        # Unidirectional control: rk_uni is one-way (sk_B * G_A), cannot invert to sk_A
+        # Without sk_A, Bob's guess sk_B * rng_inv != sk_A
+        rk_uni_inv = rng.randrange(2, Q - 1)
+        if (sk_b * rk_uni_inv) % Q == sk_a:
             ctrl_false_pos += 1
 
-    assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
-    assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"
-    print(f"C915 Proxy Re-Encryption Abuse: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+    assert recovered == trials
+    assert ctrl_false_pos == 0
+    print(f"C915 Bidirectional PRE Abuse: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
     return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 

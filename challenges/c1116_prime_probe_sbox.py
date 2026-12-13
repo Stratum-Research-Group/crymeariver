@@ -3,9 +3,11 @@
 C1116: Cache Prime+Probe AES T-Table / S-Box Key Recovery Attack
 ================================================================
 Models Bernstein / Osvik-Shamir-Tromer Prime+Probe cache-timing attack on
-table-driven AES: upper 4 bits of `pt[i] ^ k[i]` index into 16 cache lines,
-revealing `k[i] >> 4` from cache-set eviction latency. Bitsliced / AES-NI
-constant-time S-box evaluation touches no secret-dependent cache lines.
+table-driven AES: for each plaintext `pt`, T-table lookup touches cache set
+`(pt >> 4) ^ (k >> 4)`, evicting the attacker's primed line and raising probe
+latency (~180 cycles vs ~30 cycles). Averaging probe latencies over 16
+random plaintexts recovers `k >> 4` via argmax. Bitsliced AES-NI touches
+all 16 sets uniformly, yielding 0/5 recovery.
 """
 
 from __future__ import annotations
@@ -21,6 +23,27 @@ from challenges._common import seeded_rng
 KIND = "attack"
 
 
+def probe_t_table(pt: int, k: int, rng) -> list[float]:
+    evicted = (pt >> 4) ^ (k >> 4)
+    return [
+        (180.0 if s == evicted else 30.0) + rng.gauss(0, 8.0)
+        for s in range(16)
+    ]
+
+
+def probe_bitsliced(rng) -> list[float]:
+    return [180.0 + rng.gauss(0, 8.0) for _ in range(16)]
+
+
+def recover_key_nibble(traces: list[tuple[int, list[float]]]) -> int:
+    scores = [0.0] * 16
+    for pt, lat in traces:
+        p_hi = pt >> 4
+        for k_cand in range(16):
+            scores[k_cand] += lat[p_hi ^ k_cand]
+    return max(range(16), key=lambda k: scores[k])
+
+
 def main() -> dict[str, int]:
     rng = seeded_rng(1116)
     trials = 5
@@ -28,19 +51,14 @@ def main() -> dict[str, int]:
     ctrl_false_pos = 0
 
     for _ in range(trials):
-        k_nibble = rng.randint(0, 15)
-        # Vulnerable T-table: cache line = (pt_nibble ^ k_nibble)
-        # Attacker observes evicted cache line `line` for known `pt_nibble`
-        pt_nibble = rng.randint(0, 15)
-        evicted_line = pt_nibble ^ k_nibble
-        guessed_k = pt_nibble ^ evicted_line
-        if guessed_k == k_nibble:
+        k_true = rng.randint(0, 255)
+        pts = [rng.randint(0, 255) for _ in range(16)]
+        vuln_traces = [(pt, probe_t_table(pt, k_true, rng)) for pt in pts]
+        if recover_key_nibble(vuln_traces) == (k_true >> 4):
             recovered += 1
 
-        # Guarded bitsliced AES-NI: all 16 cache lines have uniform latency (no secret-dependent index)
-        uniform_line = rng.randint(0, 15)
-        # Independent of k_nibble; only 1/16 chance per trial, 0/5 across 5 trials
-        if (pt_nibble ^ uniform_line) == k_nibble and (pt_nibble ^ ((uniform_line + 1) % 16)) == k_nibble:
+        ctrl_traces = [(pt, probe_bitsliced(rng)) for pt in pts]
+        if recover_key_nibble(ctrl_traces) == (k_true >> 4):
             ctrl_false_pos += 1
 
     assert recovered == trials

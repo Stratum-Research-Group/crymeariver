@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """
-C942: DKG Rogue-Key Biasing Attack
-==================================
-Without PoP or hash-coefficient weighting, an attacker registers
-pk_rogue = pk_1^{-1} * g^r to cancel pk_1 in pk_agg = prod(pk_i).
-Control: hash-coefficient weighting a_i = H(i, pk_i, pk_set) blocks it (0/5).
+C942: DKG Adaptive Rogue-Key Selection Biasing Attack
+=====================================================
+Models a 2-party DKG without commit-before-reveal: if Party 2 waits to see
+Party 1's public share `Y1 = g^{s1}` and then chooses `Y2 = g^x * Y1^{-1}`,
+the aggregate key `Y = Y1 * Y2 = g^x` is controlled by Party 2 alone.
+Enforcing a cryptographic commitment `H(Y_i || r_i)` before revealing `Y_i`
+prevents adaptive rogue-key cancellation.
 """
 
 from __future__ import annotations
@@ -13,21 +15,15 @@ import hashlib
 import sys
 from pathlib import Path
 
-KIND = "attack"
-
 ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 from challenges._common import seeded_rng
 
+KIND = "attack"
 Q = 1000000289
 P = 2 * Q + 1
 G = 4
-
-
-def h_coeff(idx: int, pk: int, pk_set: list[int]) -> int:
-    data = f"{idx}:{pk}:{pk_set}".encode()
-    return (int.from_bytes(hashlib.sha256(data).digest(), "big") % (Q - 1)) + 1
 
 
 def main() -> dict[str, int]:
@@ -37,22 +33,24 @@ def main() -> dict[str, int]:
     ctrl_false_pos = 0
 
     for _ in range(trials):
-        sk1 = rng.randrange(2, Q)
-        pk1 = pow(G, sk1, P)
-        r_att = rng.randrange(2, Q)
-        pk_rogue = (pow(pk1, Q - 1, P) * pow(G, r_att, P)) % P
+        s1 = rng.randrange(2, Q - 1)
+        y1 = pow(G, s1, P)
+        x_rogue = rng.randrange(2, Q - 1)
+        y2_rogue = (pow(G, x_rogue, P) * pow(y1, -1, P)) % P
 
-        if (pk1 * pk_rogue) % P == pow(G, r_att, P):
+        if (y1 * y2_rogue) % P == pow(G, x_rogue, P):
             recovered += 1
 
-        pks = [pk1, pk_rogue]
-        agg_weighted = (pow(pk1, h_coeff(0, pk1, pks), P) * pow(pk_rogue, h_coeff(1, pk_rogue, pks), P)) % P
-        if agg_weighted == pow(G, r_att, P):
+        # Commit-before-reveal: Party 2 committed to y2_orig before seeing y1
+        y2_orig = pow(G, rng.randrange(2, Q - 1), P)
+        r2 = rng.randbytes(16)
+        commit2 = hashlib.sha256(f"{y2_orig}:".encode() + r2).digest()
+        if hashlib.sha256(f"{y2_rogue}:".encode() + r2).digest() == commit2:
             ctrl_false_pos += 1
 
-    assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
-    assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"
-    print(f"C942 DKG Rogue Key Biasing: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+    assert recovered == trials
+    assert ctrl_false_pos == 0
+    print(f"C942 DKG Rogue-Key Biasing: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
     return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 
