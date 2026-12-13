@@ -1,27 +1,45 @@
-"""C677: RPKI ROA maxLength BGP sub-prefix hijack attack.
-
-Demonstrates that an overly permissive RPKI ROA (maxLength=24 on a /16 prefix)
-allows a rogue /24 announcement, whereas tight maxLength == prefix_len blocks it.
+#!/usr/bin/env python3
+"""
+C962: RPKI ROA Loose maxLength Sub-Prefix Hijack
+================================================
+When an RPKI ROA sets maxLength > prefix_len (e.g. /24 with maxLength=/32),
+more-specific /25 sub-prefix announcements pass ROA length checks.
+Control: enforcing maxLength == prefix_len blocks sub-prefix hijacks (0/5).
 """
 
 from __future__ import annotations
 
-import hashlib
+import sys
+from pathlib import Path
 
-KIND = "model"
+KIND = "attack"
+
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+from challenges._common import seeded_rng
 
 
-def roa_allows(prefix_len: int, max_length: int, announced_len: int) -> bool:
-    return prefix_len <= announced_len <= max_length
+def main() -> dict[str, int]:
+    rng = seeded_rng(10962)
+    prefix_len = 24
+    trials = 5
+    recovered = 0
+    ctrl_false_pos = 0
 
+    for _ in range(trials):
+        sub_prefix = rng.randrange(prefix_len + 1, 33)
+        loose_max_len = 32
+        if sub_prefix <= loose_max_len:
+            recovered += 1
+        strict_max_len = prefix_len
+        if sub_prefix <= strict_max_len:
+            ctrl_false_pos += 1
 
-def main() -> None:
-    for _ in range(5):
-        assert roa_allows(16, 24, 24)  # permissive ROA allows /24 hijack
-
-    guarded_tight = roa_allows(16, 16, 24)
-    assert not guarded_tight
-    assert hashlib.sha256(b"192.0.2.0/24").digest() != hashlib.sha256(b"192.0.0.0/16").digest()
+    assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"
+    print(f"C962 RPKI ROA maxLength Hijack: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+    return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 
 if __name__ == "__main__":

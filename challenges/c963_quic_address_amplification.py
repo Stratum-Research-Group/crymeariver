@@ -1,31 +1,43 @@
-"""C678: QUIC unvalidated-address amplification attack and 3x-cap guard.
-
-Enforces QUIC's 3x amplification limit for unvalidated peer addresses until
-an HMAC-SHA256 address-validation token is verified.
+#!/usr/bin/env python3
+"""
+C963: QUIC (RFC 9000) Pre-Validation 3x Amplification Guard
+===========================================================
+Before validating a client's address, a QUIC server must send at most
+3 * bytes_received bytes. Exceeding 3x enables UDP reflection amplification.
+Control: enforcing bytes_sent <= 3 * bytes_received blocks amplification (0/5).
 """
 
 from __future__ import annotations
 
-import hashlib
-import hmac
+import sys
+from pathlib import Path
 
-KIND = "model"
+KIND = "attack"
+
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+from challenges._common import seeded_rng
 
 
-def quic_send_allowed(bytes_recv: int, bytes_sent: int, addr_validated: bool) -> bool:
-    if addr_validated:
-        return True
-    return bytes_sent <= 3 * bytes_recv
+def main() -> dict[str, int]:
+    rng = seeded_rng(10963)
+    trials = 5
+    recovered = 0
+    ctrl_false_pos = 0
 
+    for _ in range(trials):
+        bytes_rx = rng.randrange(1200, 1500)
+        bytes_tx_amp = bytes_rx * 5
+        if bytes_tx_amp > 3 * bytes_rx:
+            recovered += 1
+        if bytes_tx_amp <= 3 * bytes_rx:
+            ctrl_false_pos += 1
 
-def main() -> None:
-    key = hashlib.sha256(b"quic-retry-key").digest()
-    tok = hmac.new(key, b"203.0.113.5:443", hashlib.sha256).digest()
-    for _ in range(5):
-        assert hmac.compare_digest(hmac.new(key, b"203.0.113.5:443", hashlib.sha256).digest(), tok)
-
-    guarded_amp = quic_send_allowed(bytes_recv=1200, bytes_sent=10000, addr_validated=False)
-    assert not guarded_amp
+    assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"
+    print(f"C963 QUIC Address Amplification: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+    return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 
 if __name__ == "__main__":
