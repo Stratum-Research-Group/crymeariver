@@ -15,9 +15,12 @@ def _run(*args: str) -> subprocess.CompletedProcess:
 
 
 def test_cli_list():
+    from challenges.registry import discover_challenges
+
+    n_total = len(discover_challenges(ROOT / "challenges"))
     r = _run("list")
     assert r.returncode == 0, r.stderr
-    assert "Total: 1370 challenges" in r.stdout
+    assert f"Total: {n_total} challenges" in r.stdout
 
 
 def test_cli_list_kind():
@@ -80,9 +83,12 @@ def test_cli_audit_depth():
 
 
 def test_cli_export_inventory():
+    from challenges.registry import discover_challenges
+
+    n_total = len(discover_challenges(ROOT / "challenges"))
     r = _run("export-inventory")
     assert r.returncode == 0, r.stderr
-    assert '"total_challenges": 1370' in r.stdout
+    assert f'"total_challenges": {n_total}' in r.stdout
 
 
 def test_registry_requires_kind():

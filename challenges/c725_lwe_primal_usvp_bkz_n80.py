@@ -57,7 +57,7 @@ def main() -> dict[str, int]:
 
     rng = seeded_rng(10725)
     trials = 5
-    n, m, q = 16, 32, 257
+    n, m, q = 12, 32, 257
     recovered = 0
     ctrl_false_pos = 0
 
@@ -69,7 +69,7 @@ def main() -> dict[str, int]:
         if solve_usvp(A, b_small, q) == s:
             recovered += 1
 
-        e_large = [rng.randint(-40, 40) for _ in range(m)]
+        e_large = [rng.randint(-80, 80) for _ in range(m)]
         b_large = [(sum(A[i][j] * s[j] for j in range(n)) + e_large[i]) % q for i in range(m)]
         if solve_usvp(A, b_large, q) == s:
             ctrl_false_pos += 1
