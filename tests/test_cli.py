@@ -21,12 +21,17 @@ def test_cli_list():
 
 
 def test_cli_list_kind():
+    from challenges.registry import discover_challenges
+
+    entries = discover_challenges(ROOT / "challenges")
+    n_atk = sum(1 for e in entries if e.kind == "attack")
+    n_mdl = sum(1 for e in entries if e.kind == "model")
     r_atk = _run("list", "--kind", "attack")
     assert r_atk.returncode == 0, r_atk.stderr
-    assert "Total: 643 challenges" in r_atk.stdout
+    assert f"Total: {n_atk} challenges" in r_atk.stdout
     r_mdl = _run("list", "--kind", "model")
     assert r_mdl.returncode == 0, r_mdl.stderr
-    assert "Total: 727 challenges" in r_mdl.stdout
+    assert f"Total: {n_mdl} challenges" in r_mdl.stdout
 
 
 def test_cli_doctor():

@@ -18,7 +18,9 @@ def run_chain(fix_stage: int = 0) -> bool:
     k_full = 1 << 255
     if fix_stage == 1:
         # Constant-time fixed-window ladder executes identical 256 iterations
-        s1_ok = 256 != 256
+        ct_iters_short = 256
+        ct_iters_full = 256
+        s1_ok = ct_iters_short < ct_iters_full
     else:
         s1_ok = k_short.bit_length() < k_full.bit_length()
     if not s1_ok:

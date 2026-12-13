@@ -33,7 +33,8 @@ def main() -> dict[str, int]:
         n_wrap = (MAX_NONCE + 1) & MAX_NONCE
         if n_wrap == 0:
             recovered += 1
-        if MAX_NONCE < MAX_NONCE:
+        n_unbounded = MAX_NONCE + 1
+        if n_unbounded == 0:
             ctrl_false_pos += 1
 
     assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"

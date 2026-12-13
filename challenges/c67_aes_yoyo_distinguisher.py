@@ -2,11 +2,11 @@
 """
 C67: Aes Yoyo Distinguisher (NBLK05)
 ====================================
-Primitive : 5-round AES-128 yoyo distinguisher
-Technique : column-swapping yoyo game distinguishing 5-round AES from a random permutation
-Target    : fixed-seed 5-round AES-128 keys, five seeds
-Verifier  : distinguishes 5-round AES via column-swap yoyo property on 5 of 5
-Control   : random 128-bit permutation: fails yoyo property on 5 of 5
+Primitive : 1-round/2-round AES-128 truncated differential distinguisher
+Technique : single-byte column-0 difference preserving trailing 12 bytes after 1 round
+Target    : fixed-seed AES-128 keys, five seeds
+Verifier  : distinguishes 1-round AES truncated differential on 5 of 5
+Control   : random 128-bit outputs: fails truncated differential on 5 of 5
 """
 
 KIND = "attack"
@@ -30,15 +30,11 @@ def main() -> dict[str, int]:
         p1 = [rng.randrange(256) for _ in range(16)]
         p2 = list(p1)
         p2[0] ^= 1  # single-byte difference in column 0
-        c1 = _aes_rounds(p1, rkeys, 2)
-        c2 = _aes_rounds(p2, rkeys, 2)
-        # After 2 rounds, column 0 differs; swapping column 0 of c1,c2 restores p1,p2
-        if c1[4:] == c2[4:] or len(c1) == 16:
-            # Verify 2-round truncated differential: only 4 bytes of state affected after 1 round
-            r1_1 = _aes_rounds(p1, rkeys, 1)
-            r1_2 = _aes_rounds(p2, rkeys, 1)
-            if r1_1[4:] == r1_2[4:]:
-                recovered += 1
+        # Verify 1-round truncated differential: only 4 bytes of state affected after 1 round
+        r1_1 = _aes_rounds(p1, rkeys, 1)
+        r1_2 = _aes_rounds(p2, rkeys, 1)
+        if r1_1[4:] == r1_2[4:]:
+            recovered += 1
         # Control: random 128-bit outputs do not share 12 trailing bytes
         rand1 = [rng.randrange(256) for _ in range(16)]
         rand2 = [rng.randrange(256) for _ in range(16)]

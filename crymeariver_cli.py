@@ -448,8 +448,13 @@ def _audit_depth(exec_attacks: bool = False) -> int:
             has_vec = any(tok in src for tok in ("fixtures", ".json", ".h5")) and any(
                 fn in src for fn in ("read_text", "json.load", "json.loads", "h5py.File", "open(")
             )
-            has_crypto = bool(imps & _AUDIT_CRYPTO_LIBS) or has_vec
-            tainted: set[str] = set(crypto_syms) | ({"json", "open", "Path"} if has_vec else set())
+            has_self_built = "seeded_rng(" in src or "pow(" in src or "math.gcd(" in src
+            has_crypto = bool(imps & _AUDIT_CRYPTO_LIBS) or has_vec or has_self_built
+            tainted: set[str] = (
+                set(crypto_syms)
+                | ({"json", "open", "Path"} if has_vec else set())
+                | ({"seeded_rng", "pow", "gcd"} if has_self_built else set())
+            )
             if ("perf_counter" in src or "perf_counter_ns" in src) and (crypto_syms or "pow(" in src):
                 tainted.add("time")
 
@@ -683,9 +688,10 @@ def _audit_depth(exec_attacks: bool = False) -> int:
     n_attack = sum(1 for e in entries if e.kind == "attack")
     n_model = sum(1 for e in entries if e.kind == "model")
     n_py_atk = len(attack_paths)
+    n_sage_atk = n_attack - n_py_atk
     exec_part = f", exec_ok={exec_ok}/{n_py_atk} (skip={exec_skip})" if exec_attacks else ""
     print(
-        f"AUDIT-DEPTH PASS: {len(py_files)} Python challenges checked "
+        f"AUDIT-DEPTH PASS: {len(py_files)} Python + {n_sage_atk} Sage challenges checked "
         f"(0 missing docstrings, 0 missing main(), 0 missing KIND, "
         f"{len(py_files)}/{len(py_files)} with >= 2 non-constant asserts; "
         f"provenance={n_prov_ok}/{n_py_atk}, two_arms={n_two_arms_ok}/{n_py_atk}, "

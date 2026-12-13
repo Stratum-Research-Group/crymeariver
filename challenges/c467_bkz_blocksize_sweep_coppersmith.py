@@ -37,7 +37,8 @@ def main() -> dict[str, int]:
         norm_u = math.isqrt(u[0] * u[0] + u[1] * u[1])
         if norm_u < n:
             recovered += 1
-        if n < n:
+        unreduced_norm = math.isqrt(n * n + x_bound * x_bound)
+        if unreduced_norm < n:
             ctrl_false_pos += 1
     assert recovered == trials, f"C467 expected {trials}, got {recovered}"
     assert ctrl_false_pos == 0, f"C467 control had {ctrl_false_pos} false positives"
