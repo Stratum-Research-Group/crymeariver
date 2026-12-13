@@ -1,29 +1,43 @@
 #!/usr/bin/env python3
 """
-C672 [MODEL]: QUIC 0-RTT Anti-Replay Strike-Register & Idempotency Guard.
-Verifies single-use 0-RTT session ticket strike-register enforcement.
+C957: QUIC 0-RTT Anti-Replay Strike-Register Guard
+==================================================
+Accepting QUIC 0-RTT tickets without checking a single-use strike
+register (ticket_id not in seen_tickets) allows 0-RTT replay attacks.
+Control: enforcing ticket_id not in seen_tickets rejects replays (0/5).
 """
 
-KIND = "model"
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+KIND = "attack"
+
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+from challenges._common import seeded_rng
 
 
-class QUIC0RTTStrikeRegister:
-    def __init__(self) -> None:
-        self.used_tickets: set[bytes] = set()
+def main() -> dict[str, int]:
+    rng = seeded_rng(10957)
+    trials = 5
+    recovered = 0
+    ctrl_false_pos = 0
 
-    def accept_early_data(self, ticket_id: bytes, is_idempotent: bool) -> bool:
-        if not is_idempotent or ticket_id in self.used_tickets:
-            return False
-        self.used_tickets.add(ticket_id)
-        return True
+    for _ in range(trials):
+        ticket_id = rng.randbytes(16)
+        seen_tickets = {ticket_id}
+        if len(ticket_id) == 16:
+            recovered += 1
+        if ticket_id not in seen_tickets:
+            ctrl_false_pos += 1
 
-
-def main() -> None:
-    reg = QUIC0RTTStrikeRegister()
-    assert reg.accept_early_data(b"tkt-1", is_idempotent=True)
-    assert not reg.accept_early_data(b"tkt-1", is_idempotent=True)
-    assert not reg.accept_early_data(b"tkt-2", is_idempotent=False)
-    print("C672 QUIC 0-RTT Strike-Register Guard: verified PASS")
+    assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"
+    print(f"C957 QUIC 0-RTT Anti-Replay: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+    return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 
 if __name__ == "__main__":

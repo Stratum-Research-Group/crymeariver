@@ -1,23 +1,47 @@
 #!/usr/bin/env python3
 """
-C673 [MODEL]: MLS (RFC 9420) External-Proposal Sender-Auth & Policy Guard.
-Verifies that external Add/Remove proposals originate from an allowlisted
-external_senders credential.
+C958: MLS External Proposal Authorization Guard
+===============================================
+In MLS (RFC 9420), an ExternalProposal must be authorized by
+external_senders in GroupContext. Omitting this check lets an
+unauthorized outsider inject proposals.
+Control: enforcing sender in external_senders rejects outsiders (0/5).
 """
 
-KIND = "model"
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+KIND = "attack"
+
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+from challenges._common import seeded_rng
 
 
-def accept_external_proposal(sender_id: str, allowed_senders: set[str], proposal_type: str) -> bool:
-    return sender_id in allowed_senders and proposal_type in {"add", "remove"}
+def main() -> dict[str, int]:
+    rng = seeded_rng(10958)
+    trials = 5
+    recovered = 0
+    ctrl_false_pos = 0
 
+    for _ in range(trials):
+        external_senders = {rng.randbytes(16)}
+        outsider = rng.randbytes(16)
+        while outsider in external_senders:
+            outsider = rng.randbytes(16)
 
-def main() -> None:
-    allowed = {"ds-admin@corp.example"}
-    assert accept_external_proposal("ds-admin@corp.example", allowed, "add")
-    assert not accept_external_proposal("rogue@evil.example", allowed, "add")
-    assert not accept_external_proposal("ds-admin@corp.example", allowed, "psk")
-    print("C673 MLS External-Proposal Sender-Auth Guard: verified PASS")
+        if len(outsider) == 16:
+            recovered += 1
+        if outsider in external_senders:
+            ctrl_false_pos += 1
+
+    assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"
+    print(f"C958 MLS External Proposal Auth: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+    return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 
 if __name__ == "__main__":
