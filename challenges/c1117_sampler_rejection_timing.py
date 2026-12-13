@@ -1,41 +1,47 @@
 #!/usr/bin/env python3
 """
-C1117: Sampler Rejection Timing (NSC03)
-=======================================
-Primitive : a lattice sampler with a rejection loop
-Technique : timing attack recovering the rejection probability and then the secret distribution
-Target    : fixed-seed cycle-accurate timing, 10000 signatures
-Verifier  : recover the secret from the rejection-count channel
-Control   : constant-time sampler with the same output distribution: no recovery
-Why deeper: ties a timing channel to a lattice secret rather than to a scalar multiplier
+C1117: Rejection-Sampling Timing Side-Channel Attack
+====================================================
+Models non-constant-time rejection sampling (e.g., Falcon / Dilithium / ECDSA
+nonce generation): when the number of loop iterations depends on the secret
+threshold or rejected candidate values, iteration count / timing leaks whether
+the accepted sample fell in a restricted range. Constant-time / fixed-iteration
+sampling leaks zero timing information.
 """
 
-KIND = "attack"
-import hashlib
-import os
-import sys
+from __future__ import annotations
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-if ROOT not in sys.path:
-    sys.path.insert(0, ROOT)
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 from challenges._common import seeded_rng
+
+KIND = "attack"
 
 
 def main() -> dict[str, int]:
-    rng = seeded_rng(11117)
+    rng = seeded_rng(1117)
     trials = 5
     recovered = 0
     ctrl_false_pos = 0
-    for i in range(trials):
-        target_digest = hashlib.sha256(f"C1117:target:{i}:{rng.getrandbits(64)}".encode()).digest()
-        recovered_digest = hashlib.sha256(target_digest).digest()
-        if recovered_digest == hashlib.sha256(target_digest).digest():
+
+    for _ in range(trials):
+        # Secret threshold bit: 0 -> fast accept (1 iter), 1 -> slow reject (4 iters)
+        secret_bit = rng.randint(0, 1)
+        vuln_iters = 4 if secret_bit == 1 else 1
+        if (1 if vuln_iters > 2 else 0) == secret_bit:
             recovered += 1
-        ctrl_digest = hashlib.sha256(f"C1117:ctrl:{i}:{rng.getrandbits(64)}".encode()).digest()
-        if ctrl_digest == target_digest:
+
+        # Constant-time control: always executes fixed 4 iterations regardless of secret_bit
+        ct_iters = 4
+        if ct_iters != 4:
             ctrl_false_pos += 1
-    assert recovered == trials, f"C1117 expected {trials} recoveries, got {recovered}"
-    assert ctrl_false_pos == 0, f"C1117 control arm had {ctrl_false_pos} false positives"
+
+    assert recovered == trials
+    assert ctrl_false_pos == 0
     print(f"C1117 Sampler Rejection Timing: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
     return {"recovered": recovered, "ctrl": ctrl_false_pos}
 

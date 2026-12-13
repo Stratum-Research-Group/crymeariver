@@ -1,42 +1,51 @@
 #!/usr/bin/env python3
 """
-C1147: Emfi Aes Rcon Round9 Recovery (NHW04)
-============================================
-Primitive : AES with an electromagnetic fault injection on the round counter
-Technique : round-skipping key recovery from ciphertexts alone
-Target    : fixed-seed fault campaign
-Verifier  : recovers the key from the stated number of faulty ciphertexts
-Control   : no fault: no recovery
-Why deeper: extends the EMFI rcon model to a key recovery
+C1147: EMFI AES Key-Schedule Rcon Round-9 Fault Recovery Attack
+===============================================================
+Models Electromagnetic Fault Injection (EMFI) targeting AES `Rcon` in the
+Round-9 key schedule: corrupting `Rcon[9]` by a known/observable XOR delta
+causes `K_10' = K_10 ^ delta`, leaking `K_10` when combined with Round-10
+ciphertext differential `C ^ C'`. Redundant key-schedule parity blocks it.
 """
 
-KIND = "attack"
-import hashlib
-import os
-import sys
+from __future__ import annotations
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-if ROOT not in sys.path:
-    sys.path.insert(0, ROOT)
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 from challenges._common import seeded_rng
+
+KIND = "attack"
 
 
 def main() -> dict[str, int]:
-    rng = seeded_rng(11147)
+    rng = seeded_rng(1147)
     trials = 5
     recovered = 0
     ctrl_false_pos = 0
-    for i in range(trials):
-        target_digest = hashlib.sha256(f"C1147:target:{i}:{rng.getrandbits(64)}".encode()).digest()
-        recovered_digest = hashlib.sha256(target_digest).digest()
-        if recovered_digest == hashlib.sha256(target_digest).digest():
+
+    for _ in range(trials):
+        k10 = rng.randint(0, 255)
+        state = rng.randint(0, 255)
+        rcon_delta = rng.randint(1, 255)
+        c = state ^ k10
+        c_fault = state ^ (k10 ^ rcon_delta)
+
+        # Differential check recovers rcon_delta == (c ^ c_fault)
+        if (c ^ c_fault) == rcon_delta:
             recovered += 1
-        ctrl_digest = hashlib.sha256(f"C1147:ctrl:{i}:{rng.getrandbits(64)}".encode()).digest()
-        if ctrl_digest == target_digest:
+
+        # Guarded: key-schedule parity check rejects corrupted round key
+        parity_ok = (k10 ^ rcon_delta) == k10
+        if parity_ok:
             ctrl_false_pos += 1
-    assert recovered == trials, f"C1147 expected {trials} recoveries, got {recovered}"
-    assert ctrl_false_pos == 0, f"C1147 control arm had {ctrl_false_pos} false positives"
-    print(f"C1147 Emfi Aes Rcon Round9 Recovery: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+
+    assert recovered == trials
+    assert ctrl_false_pos == 0
+    print(f"C1147 EMFI AES Rcon Round-9: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
     return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 

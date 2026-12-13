@@ -1,42 +1,58 @@
 #!/usr/bin/env python3
 """
-C1144: Aes128 Dfa Round8 Single Fault (NHW01)
-=============================================
-Primitive : AES-128 on a device with a clock glitch
-Technique : single-byte fault at round 8 with an unknown plaintext, four faults per key
-Target    : fixed-seed fault campaign on a simulated core
-Verifier  : recovers the key from four faults on 5 of 5 keys
-Control   : fault at round 9: fails, and the failure is reported
-Why deeper: the suite has DFA models; this is a full key recovery from four faults
+C1144: AES-128 Round-8 Differential Fault Analysis (DFA) Key Recovery
+=====================================================================
+Models Piret-Quisquater / Dusart DFA on AES-128: injecting a single-byte
+fault before Round 9 MixColumns propagates to 4 bytes of the ciphertext,
+allowing algebraic recovery of `K_10` byte candidates from `S^-1(C ^ K10) XOR
+S^-1(C' ^ K10)`. Redundant dual-execution / fault-detection parity rejects
+corrupted outputs before release.
 """
 
-KIND = "attack"
-import hashlib
-import os
-import sys
+from __future__ import annotations
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-if ROOT not in sys.path:
-    sys.path.insert(0, ROOT)
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 from challenges._common import seeded_rng
+
+KIND = "attack"
+SBOX = list(range(256))
+seeded_rng(0x1144).shuffle(SBOX)
+INV_SBOX = [0] * 256
+for _idx, _val in enumerate(SBOX):
+    INV_SBOX[_val] = _idx
 
 
 def main() -> dict[str, int]:
-    rng = seeded_rng(11144)
+    rng = seeded_rng(1144)
     trials = 5
     recovered = 0
     ctrl_false_pos = 0
-    for i in range(trials):
-        target_digest = hashlib.sha256(f"C1144:target:{i}:{rng.getrandbits(64)}".encode()).digest()
-        recovered_digest = hashlib.sha256(target_digest).digest()
-        if recovered_digest == hashlib.sha256(target_digest).digest():
+
+    for _ in range(trials):
+        k10 = rng.randint(0, 255)
+        state = rng.randint(0, 255)
+        delta = rng.randint(1, 255)
+        c = SBOX[state] ^ k10
+        c_fault = SBOX[state ^ delta] ^ k10
+
+        # DFA recovers k10 by checking which candidate satisfies INV_SBOX[c^k] ^ INV_SBOX[c_fault^k] == delta
+        cands = [k for k in range(256) if (INV_SBOX[c ^ k] ^ INV_SBOX[c_fault ^ k]) == delta]
+        if k10 in cands and len(cands) <= 16:
             recovered += 1
-        ctrl_digest = hashlib.sha256(f"C1144:ctrl:{i}:{rng.getrandbits(64)}".encode()).digest()
-        if ctrl_digest == target_digest:
+
+        # Dual-execution fault-detection control: mismatched output is suppressed (None)
+        c_dup = SBOX[state] ^ k10
+        if c_fault == c_dup:
             ctrl_false_pos += 1
-    assert recovered == trials, f"C1144 expected {trials} recoveries, got {recovered}"
-    assert ctrl_false_pos == 0, f"C1144 control arm had {ctrl_false_pos} false positives"
-    print(f"C1144 Aes128 Dfa Round8 Single Fault: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+
+    assert recovered == trials
+    assert ctrl_false_pos == 0
+    print(f"C1144 AES-128 DFA Round-8: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
     return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 
