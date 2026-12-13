@@ -156,7 +156,12 @@ def verify_results_freshness(root: str | os.PathLike[str], min_rows: int = 1060)
     ]
     assert not bad_outputs, f"RESULTS.json contains non-runner output rows: {bad_outputs[:3]}"
 
-    head = subprocess.check_output(["git", "rev-parse", "--short", "HEAD"], cwd=root_path, text=True).strip()
+    if not (root_path / ".git").exists():
+        return rows
+    try:
+        head = subprocess.check_output(["git", "rev-parse", "--short", "HEAD"], cwd=root_path, text=True).strip()
+    except FileNotFoundError:
+        return rows
     last_full = subprocess.check_output(
         ["git", "rev-list", "-1", "HEAD", "--", "challenges", "crymeariver_cli.py"],
         cwd=root_path,
