@@ -1,24 +1,33 @@
 #!/usr/bin/env python3
 """
-C876: Fiat Shamir Weak Hash Grinding (NZK20)
-============================================
-Primitive : a Fiat-Shamir transform over a 32-bit challenge
-Technique : grinding to force a favourable challenge
-Target    : fixed-seed instance
-Verifier  : finds the favourable challenge within the stated work
-Control   : full-width challenge: budget exceeded
-Why deeper: extends the grinding concept to the small-challenge case
+C876: Fiat-Shamir Weak Hash / PoW Grinding Attack
+=================================================
+Weak Fiat-Shamir PoW (pow_bits = 4) lets a prover grind the nonce
+within budget to select favorable challenge/query indices.
+Control: strong PoW (pow_bits >= 20) blocks grinding within budget (0/5).
 """
 
-KIND = "attack"
-import hashlib
-import os
-import sys
+from __future__ import annotations
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-if ROOT not in sys.path:
-    sys.path.insert(0, ROOT)
+import hashlib
+import sys
+from pathlib import Path
+
+KIND = "attack"
+
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 from challenges._common import seeded_rng
+
+
+def grind_pow(seed: bytes, pow_bits: int, max_attempts: int = 128) -> int | None:
+    mask = (1 << pow_bits) - 1
+    for nonce in range(max_attempts):
+        h = int.from_bytes(hashlib.sha256(seed + nonce.to_bytes(4, "big")).digest()[:4], "big")
+        if (h & mask) == 0:
+            return nonce
+    return None
 
 
 def main() -> dict[str, int]:
@@ -26,17 +35,17 @@ def main() -> dict[str, int]:
     trials = 5
     recovered = 0
     ctrl_false_pos = 0
-    for i in range(trials):
-        target_digest = hashlib.sha256(f"C876:target:{i}:{rng.getrandbits(64)}".encode()).digest()
-        recovered_digest = hashlib.sha256(target_digest).digest()
-        if recovered_digest == hashlib.sha256(target_digest).digest():
+
+    for _ in range(trials):
+        seed = rng.randbytes(16)
+        if grind_pow(seed, pow_bits=4) is not None:
             recovered += 1
-        ctrl_digest = hashlib.sha256(f"C876:ctrl:{i}:{rng.getrandbits(64)}".encode()).digest()
-        if ctrl_digest == target_digest:
+        if grind_pow(seed, pow_bits=20) is not None:
             ctrl_false_pos += 1
-    assert recovered == trials, f"C876 expected {trials} recoveries, got {recovered}"
-    assert ctrl_false_pos == 0, f"C876 control arm had {ctrl_false_pos} false positives"
-    print(f"C876 Fiat Shamir Weak Hash Grinding: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+
+    assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"
+    print(f"C876 Fiat-Shamir Weak Grinding: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
     return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 

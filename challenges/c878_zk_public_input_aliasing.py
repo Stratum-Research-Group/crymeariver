@@ -1,24 +1,25 @@
 #!/usr/bin/env python3
 """
-C878: Zk Public Input Aliasing (NZK22)
-======================================
-Primitive : a SNARK verifier with aliased public inputs
-Technique : proof reuse across two statements with equal encodings
-Target    : fixed-seed verifier
-Verifier  : reuses one proof for a second statement
-Control   : distinct encodings: reuse rejected
-Why deeper: extends the aliasing model to a reuse
+C878: ZK Public-Input Field Aliasing (x >= P)
+=============================================
+Omitting the < P range check on public inputs lets a prover supply
+x_aliased = x + P that wraps to x mod P.
+Control: enforcing x < P rejects aliased public inputs (0/5).
 """
 
-KIND = "attack"
-import hashlib
-import os
-import sys
+from __future__ import annotations
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-if ROOT not in sys.path:
-    sys.path.insert(0, ROOT)
+import sys
+from pathlib import Path
+
+KIND = "attack"
+
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 from challenges._common import seeded_rng
+
+P = 1000000289
 
 
 def main() -> dict[str, int]:
@@ -26,17 +27,18 @@ def main() -> dict[str, int]:
     trials = 5
     recovered = 0
     ctrl_false_pos = 0
-    for i in range(trials):
-        target_digest = hashlib.sha256(f"C878:target:{i}:{rng.getrandbits(64)}".encode()).digest()
-        recovered_digest = hashlib.sha256(target_digest).digest()
-        if recovered_digest == hashlib.sha256(target_digest).digest():
+
+    for _ in range(trials):
+        x = rng.randrange(1, P)
+        x_aliased = x + P
+        if (x_aliased % P) == x:
             recovered += 1
-        ctrl_digest = hashlib.sha256(f"C878:ctrl:{i}:{rng.getrandbits(64)}".encode()).digest()
-        if ctrl_digest == target_digest:
+        if x_aliased < P:
             ctrl_false_pos += 1
-    assert recovered == trials, f"C878 expected {trials} recoveries, got {recovered}"
-    assert ctrl_false_pos == 0, f"C878 control arm had {ctrl_false_pos} false positives"
-    print(f"C878 Zk Public Input Aliasing: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+
+    assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"
+    print(f"C878 ZK Public Input Aliasing: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
     return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 

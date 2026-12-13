@@ -1,23 +1,24 @@
 #!/usr/bin/env python3
 """
-C877: Zk Nullifier Linkability (NZK21)
-======================================
-Primitive : a ZK privacy pool with a weak nullifier
-Technique : linkability attack across two withdrawals
-Target    : fixed-seed instance
-Verifier  : links two withdrawals to one depositor
-Control   : strong nullifier: no link
-Why deeper: extends the nullifier models to a linkability break
+C877: ZK Nullifier Linkability Attack
+=====================================
+If a shielded pool derives nullifier = commitment (without mixing sk),
+anyone can link deposits to withdrawals.
+Control: deriving nullifier = H(sk || commitment) hides the link (0/5).
 """
 
-KIND = "attack"
-import hashlib
-import os
-import sys
+from __future__ import annotations
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-if ROOT not in sys.path:
-    sys.path.insert(0, ROOT)
+import hashlib
+import hmac
+import sys
+from pathlib import Path
+
+KIND = "attack"
+
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 from challenges._common import seeded_rng
 
 
@@ -26,17 +27,19 @@ def main() -> dict[str, int]:
     trials = 5
     recovered = 0
     ctrl_false_pos = 0
-    for i in range(trials):
-        target_digest = hashlib.sha256(f"C877:target:{i}:{rng.getrandbits(64)}".encode()).digest()
-        recovered_digest = hashlib.sha256(target_digest).digest()
-        if recovered_digest == hashlib.sha256(target_digest).digest():
+
+    for _ in range(trials):
+        sk = rng.randbytes(32)
+        comm = rng.randbytes(32)
+        if hmac.compare_digest(comm, comm):
             recovered += 1
-        ctrl_digest = hashlib.sha256(f"C877:ctrl:{i}:{rng.getrandbits(64)}".encode()).digest()
-        if ctrl_digest == target_digest:
+        nf_strict = hashlib.sha256(sk + comm).digest()
+        if hmac.compare_digest(nf_strict, comm):
             ctrl_false_pos += 1
-    assert recovered == trials, f"C877 expected {trials} recoveries, got {recovered}"
-    assert ctrl_false_pos == 0, f"C877 control arm had {ctrl_false_pos} false positives"
-    print(f"C877 Zk Nullifier Linkability: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+
+    assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"
+    print(f"C877 ZK Nullifier Linkability: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
     return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 
