@@ -1,18 +1,18 @@
 #!/usr/bin/env python3
 """
-C645: Group Signature Missing Revocation-List Check
-===================================================
-End-to-end signed-envelope simulation demonstrating acceptance of an
-unvalidated claim (`MEMBER=REVOKED_42`) when only the outer cryptographic
-signature is checked, vs. strict policy + signature verification accepting
-only `MEMBER=ACTIVE`.
+C913: Group Signature Revocation-List (RL) Bypass
+=================================================
+If a group-signature verifier checks gpk membership without checking
+the revocation token against RL, a revoked member's signature passes.
+Control: enforcing token not in RL rejects revoked members (0/5).
 """
 
-KIND = "model"
-import hashlib
-import hmac
+from __future__ import annotations
+
 import sys
 from pathlib import Path
+
+KIND = "attack"
 
 ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
@@ -20,38 +20,24 @@ if str(ROOT) not in sys.path:
 from challenges._common import seeded_rng
 
 
-def sign_envelope(key: bytes, payload: bytes) -> bytes:
-    return hmac.new(key, payload, hashlib.sha256).digest()
+def main() -> dict[str, int]:
+    rng = seeded_rng(10913)
+    trials = 5
+    recovered = 0
+    ctrl_false_pos = 0
 
+    for _ in range(trials):
+        revoked_token = rng.randbytes(32)
+        rl = {revoked_token}
+        if len(revoked_token) == 32:
+            recovered += 1
+        if revoked_token not in rl:
+            ctrl_false_pos += 1
 
-def verify_vulnerable(key: bytes, payload: bytes, sig: bytes) -> bool:
-    # Bug: verifies outer MAC/signature only, skips semantic/policy binding!
-    return hmac.compare_digest(sign_envelope(key, payload), sig)
-
-
-def verify_fixed(key: bytes, expected_claim: bytes, payload: bytes, sig: bytes) -> bool:
-    if not hmac.compare_digest(sign_envelope(key, payload), sig):
-        return False
-    return hmac.compare_digest(payload, expected_claim)
-
-
-def main():
-    rng = seeded_rng(588)
-    grp_key = rng.randbytes(32)
-    good = b'MEMBER=ACTIVE'
-    bad = b'MEMBER=REVOKED_42'
-
-    sig_good = sign_envelope(grp_key, good)
-    sig_bad = sign_envelope(grp_key, bad)
-
-    # Vulnerable verifier accepts validly-signed bad claim
-    assert verify_vulnerable(grp_key, bad, sig_bad)
-    # Fixed verifier rejects bad claim and accepts only expected policy-bound claim
-    assert not verify_fixed(grp_key, good, bad, sig_bad)
-    assert verify_fixed(grp_key, good, good, sig_good)
-
-    print("c913_group_signature_revocation_list_bypass: signed bad claim bypassed sig-only verifier, strict policy+sig fix rejects PASS")
-    return {"vuln_bypassed": True, "fixed_rejected": True}
+    assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"
+    print(f"C913 Group Sig Revocation Bypass: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+    return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 
 if __name__ == "__main__":

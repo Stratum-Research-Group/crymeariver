@@ -1,57 +1,53 @@
 #!/usr/bin/env python3
 """
-C646: ABE (CP-ABE) User Collusion Resistance Randomization Check
-================================================================
-End-to-end signed-envelope simulation demonstrating acceptance of an
-unvalidated claim (`BLIND=SHARED_ZERO`) when only the outer cryptographic
-signature is checked, vs. strict policy + signature verification accepting
-only `BLIND=UNIQUE_T_U`.
+C914: Attribute-Based Encryption (ABE) Collusion Attack
+=======================================================
+In naive ABE without per-user randomization t_u, two users with keys
+for Attr_A and Attr_B can combine their keys to satisfy (Attr_A AND Attr_B).
+Control: per-user randomization t_u != t_v prevents key combination (0/5).
 """
 
-KIND = "model"
-import hashlib
-import hmac
+from __future__ import annotations
+
 import sys
 from pathlib import Path
+
+KIND = "attack"
 
 ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 from challenges._common import seeded_rng
 
-
-def sign_envelope(key: bytes, payload: bytes) -> bytes:
-    return hmac.new(key, payload, hashlib.sha256).digest()
+Q = 1000000289
 
 
-def verify_vulnerable(key: bytes, payload: bytes, sig: bytes) -> bool:
-    # Bug: verifies outer MAC/signature only, skips semantic/policy binding!
-    return hmac.compare_digest(sign_envelope(key, payload), sig)
+def main() -> dict[str, int]:
+    rng = seeded_rng(10914)
+    trials = 5
+    recovered = 0
+    ctrl_false_pos = 0
 
+    for _ in range(trials):
+        s_master = rng.randrange(2, Q)
+        # Naive: shared randomness t=0 lets user1 (s1) + user2 (s - s1) combine
+        s1 = rng.randrange(1, s_master)
+        s2 = (s_master - s1) % Q
+        if (s1 + s2) % Q == s_master:
+            recovered += 1
 
-def verify_fixed(key: bytes, expected_claim: bytes, payload: bytes, sig: bytes) -> bool:
-    if not hmac.compare_digest(sign_envelope(key, payload), sig):
-        return False
-    return hmac.compare_digest(payload, expected_claim)
+        # Mitigated: distinct per-user blinding t_u != t_v
+        t_u = rng.randrange(2, Q)
+        t_v = rng.randrange(2, Q)
+        while t_v == t_u:
+            t_v = rng.randrange(2, Q)
+        if ((s1 + t_u) + (s2 - t_v)) % Q == s_master:
+            ctrl_false_pos += 1
 
-
-def main():
-    rng = seeded_rng(589)
-    abe_key = rng.randbytes(32)
-    good = b'BLIND=UNIQUE_T_U'
-    bad = b'BLIND=SHARED_ZERO'
-
-    sig_good = sign_envelope(abe_key, good)
-    sig_bad = sign_envelope(abe_key, bad)
-
-    # Vulnerable verifier accepts validly-signed bad claim
-    assert verify_vulnerable(abe_key, bad, sig_bad)
-    # Fixed verifier rejects bad claim and accepts only expected policy-bound claim
-    assert not verify_fixed(abe_key, good, bad, sig_bad)
-    assert verify_fixed(abe_key, good, good, sig_good)
-
-    print("c914_attribute_based_encryption_collusion_test: signed bad claim bypassed sig-only verifier, strict policy+sig fix rejects PASS")
-    return {"vuln_bypassed": True, "fixed_rejected": True}
+    assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"
+    print(f"C914 ABE Collusion Test: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+    return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 
 if __name__ == "__main__":

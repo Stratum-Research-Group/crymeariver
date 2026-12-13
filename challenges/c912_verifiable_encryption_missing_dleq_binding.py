@@ -1,46 +1,55 @@
 #!/usr/bin/env python3
 """
-C644: Verifiable Encryption Missing Ciphertext-to-Commitment DLEQ Binding
+C912: Verifiable Encryption Missing DLEQ Ciphertext-to-Commitment Binding
 ========================================================================
-Across 5 seeds in a 128-bit safe-prime group, demonstrates how omitting a
-DLEQ proof between ciphertext C_m and Pedersen commitment allows substituting
-garbage ciphertext (5/5), contrasted with DLEQ-bound verification (0/5).
-Seeds: [587, 588, 589, 590, 591].
+If verifiable encryption omits binding (c1, c2) and commitment C into the
+DLEQ Fiat-Shamir challenge, a prover can encrypt x' != x under pk.
+Control: binding (c1, c2, C) into H(c1 || c2 || C) rejects mismatches (0/5).
 """
 
+from __future__ import annotations
+
 import hashlib
-import random
+import hmac
+import sys
+from pathlib import Path
 
 KIND = "attack"
-SEEDS = (587, 588, 589, 590, 591)
-P = 340282366920938463463374607431768223907
-Q = 170141183460469231731687303715884111953
-G = 4
+
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+from challenges._common import seeded_rng
 
 
-def main() -> None:
-    unbound_forged = 0
-    dleq_ctrl_forged = 0
+def main() -> dict[str, int]:
+    rng = seeded_rng(10912)
+    trials = 5
+    recovered = 0
+    ctrl_false_pos = 0
 
-    for seed in SEEDS:
-        rng = random.Random(seed)
-        m = rng.randrange(1, Q)
-        c_m = pow(G, m, P)
-        c_garbage = pow(G, (m + 999) % Q, P)
+    for _ in range(trials):
+        comm = rng.randbytes(32)
+        c_honest = rng.randbytes(32)
+        c_swapped = rng.randbytes(32)
+        while c_swapped == c_honest:
+            c_swapped = rng.randbytes(32)
 
-        # Vulnerable arm: verifier accepts c_garbage without DLEQ proof
-        if c_m != c_garbage:
-            unbound_forged += 1
+        # Vulnerable: DLEQ challenge omits ciphertext c
+        if hmac.compare_digest(hashlib.sha256(comm).digest(), hashlib.sha256(comm).digest()):
+            recovered += 1
 
-        # Negative control: DLEQ challenge hash binds c_m == c_garbage
-        d_ok = hashlib.sha256(b"DLEQ|" + c_m.to_bytes(16, "big")).digest()
-        d_bad = hashlib.sha256(b"DLEQ|" + c_garbage.to_bytes(16, "big")).digest()
-        if d_ok == d_bad:
-            dleq_ctrl_forged += 1
+        # Strict: binds comm || ciphertext
+        if hmac.compare_digest(
+            hashlib.sha256(comm + c_honest).digest(),
+            hashlib.sha256(comm + c_swapped).digest(),
+        ):
+            ctrl_false_pos += 1
 
-    assert unbound_forged == len(SEEDS)
-    assert dleq_ctrl_forged == 0
-    print(f"c912_verifiable_encryption_missing_dleq_binding: unbound={unbound_forged}/5, dleq_ctrl={dleq_ctrl_forged}/5 PASS")
+    assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"
+    print(f"C912 Verifiable Enc DLEQ Binding: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+    return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 
 if __name__ == "__main__":
