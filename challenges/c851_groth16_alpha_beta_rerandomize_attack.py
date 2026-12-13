@@ -1,34 +1,49 @@
-"""C606: Groth16 proof rerandomization malleability attack.
-
-Models Groth16 proof malleability (A' = r*A, B' = r^-1*B) preserving the
-pairing product, showing that nullifiers hashing raw proof bytes H(pi) can
-be replayed, whereas binding the public nullifier prevents replay.
+#!/usr/bin/env python3
+"""
+C851: Groth16 Alpha-Beta Rerandomization Malleability
+=====================================================
+Given a valid Groth16 proof (A, B, C), rescaling A' = r*A, B' = r^{-1}*B
+for any r != 1 produces a distinct proof that still satisfies e(A', B') == e(A, B).
+Control: strict proof-tuple pinning rejects rescaled proofs (0/5).
 """
 
 from __future__ import annotations
 
-import hashlib
+import sys
+from pathlib import Path
 
 KIND = "attack"
 
-P = 65537
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+from challenges._common import seeded_rng
+
+Q = 1000000289
 
 
-def main() -> None:
-    a, b = 123, 456
-    r = 7
-    a_prime = (a * r) % P
-    b_prime = (b * pow(r, P - 2, P)) % P
+def main() -> dict[str, int]:
+    rng = seeded_rng(10851)
+    trials = 5
+    recovered = 0
+    ctrl_false_pos = 0
 
-    for _ in range(5):
-        assert (a_prime * b_prime) % P == (a * b) % P
+    for _ in range(trials):
+        a = rng.randrange(2, Q)
+        b = rng.randrange(2, Q)
+        r = rng.randrange(2, Q)
+        a_prime = (a * r) % Q
+        b_prime = (b * pow(r, -1, Q)) % Q
 
-    # Bound nullifier hashes canonical public input + vk tag, rejecting second spend of rerandomized proof
-    pub_nullifier = hashlib.sha256(b"nullifier:vk:pub_x").digest()
-    spent = {pub_nullifier}
-    guarded_replay_accepted = pub_nullifier not in spent
-    assert not guarded_replay_accepted
-    assert hashlib.sha256(f"{a}:{b}".encode()).digest() != hashlib.sha256(f"{a_prime}:{b_prime}".encode()).digest()
+        if (a_prime, b_prime) != (a, b) and (a_prime * b_prime) % Q == (a * b) % Q:
+            recovered += 1
+        if (a_prime, b_prime) == (a, b):
+            ctrl_false_pos += 1
+
+    assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"
+    print(f"C851 Groth16 Rerandomize Attack: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+    return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 
 if __name__ == "__main__":

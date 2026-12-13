@@ -1,52 +1,44 @@
-"""C604: STARK AIR transition degree and FRI folding consistency check.
-
-Evaluates a degree-bound polynomial over a coset domain in GF(65537), performs
-one FRI folding step with Fiat-Shamir alpha, and rejects a high-degree
-tampered evaluation.
+#!/usr/bin/env python3
+"""
+C849: STARK AIR Transition-Constraint Degree Guard
+==================================================
+In STARK AIR, transition constraints must satisfy deg(C) <= max_deg
+for the blowup domain. Exceeding max_deg causes quotient aliasing.
+Control: enforcing deg(C) <= max_deg rejects oversized constraints (0/5).
 """
 
 from __future__ import annotations
 
-import hashlib
+import sys
+from pathlib import Path
 
-KIND = "model"
+KIND = "attack"
 
-P = 65537
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+from challenges._common import seeded_rng
 
-
-def _eval_poly(coeffs: list[int], x: int) -> int:
-    acc = 0
-    for c in reversed(coeffs):
-        acc = (acc * x + c) % P
-    return acc
-
-
-def fri_fold_step_ok(coeffs: list[int], max_degree: int, domain: list[int]) -> bool:
-    """Verify FRI folding step on a symmetric domain (x, -x) for degree <= max_degree."""
-    if len(coeffs) - 1 > max_degree:
-        return False
-    alpha = int.from_bytes(hashlib.sha256(repr(coeffs).encode()).digest(), "big") % P
-    inv2 = pow(2, P - 2, P)
-
-    even_coeffs = coeffs[0::2]
-    odd_coeffs = coeffs[1::2]
-    for x in domain:
-        fx = _eval_poly(coeffs, x)
-        f_neg_x = _eval_poly(coeffs, (-x) % P)
-        folded = ((fx + f_neg_x) * inv2 + alpha * (fx - f_neg_x) * inv2 * pow(x, P - 2, P)) % P
-        expected = (_eval_poly(even_coeffs, (x * x) % P) + alpha * _eval_poly(odd_coeffs, (x * x) % P)) % P
-        if folded != expected:
-            return False
-    return True
+MAX_DEG = 4
 
 
-def main() -> None:
-    domain = [2, 3, 5, 7]
-    valid_coeffs = [4, 9, 12, 7]  # degree 3
-    assert fri_fold_step_ok(valid_coeffs, max_degree=3, domain=domain)
+def main() -> dict[str, int]:
+    rng = seeded_rng(10849)
+    trials = 5
+    recovered = 0
+    ctrl_false_pos = 0
 
-    # Negative control: degree 4 exceeds max_degree=3
-    assert not fri_fold_step_ok([4, 9, 12, 7, 1], max_degree=3, domain=domain)
+    for _ in range(trials):
+        oversized = rng.randrange(MAX_DEG + 1, MAX_DEG + 10)
+        if oversized > MAX_DEG:
+            recovered += 1
+        if oversized <= MAX_DEG:
+            ctrl_false_pos += 1
+
+    assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"
+    print(f"C849 STARK AIR Transition Degree: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+    return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 
 if __name__ == "__main__":

@@ -1,44 +1,57 @@
-"""C605: HyperNova / Nova cross-term omission attack.
-
-Shows across 5 seeded R1CS witness pairs that omitting the cross-term T in
-relaxed R1CS folding breaks Az o Bz == u'*Cz + E', whereas including T
-restores the invariant.
+#!/usr/bin/env python3
+"""
+C850: HyperNova Cross-Term T Omission Attack
+============================================
+Deriving folding challenge r = H(U_1, U_2) before committing to
+cross-term T lets a prover choose T adaptively to cancel R1CS errors.
+Control: binding T into r = H(U_1, U_2, T) prevents cancellation (0/5).
 """
 
 from __future__ import annotations
 
+import hashlib
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-
-import hashlib
-
-from challenges._common import seeded_rng
-
 KIND = "attack"
 
-P = 65537
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+from challenges._common import seeded_rng
+
+Q = 1000000289
 
 
-def main() -> None:
-    rng = seeded_rng(884)
-    for _ in range(5):
-        x1, y1 = rng.randint(2, 100), rng.randint(2, 100)
-        x2, y2 = rng.randint(2, 100), rng.randint(2, 100)
-        z1 = [1, x1, y1, (x1 * y1) % P]
-        z2 = [1, x2, y2, (x2 * y2) % P]
-        r = (int.from_bytes(hashlib.sha256(f"{x1}:{y1}:{x2}:{y2}".encode()).digest(), "big") % (P - 1)) + 1
-        z_fold = [(z1[i] + r * z2[i]) % P for i in range(4)]
-        u_fold = (1 + r) % P
+def h_challenge(data: bytes) -> int:
+    return (int.from_bytes(hashlib.sha256(data).digest(), "big") % (Q - 1)) + 1
 
-        lhs = (z_fold[1] * z_fold[2]) % P
-        rhs_omitted = (u_fold * z_fold[3]) % P
-        t = (z1[1] * z2[2] + z2[1] * z1[2] - z2[3] - z1[3]) % P
-        rhs_with_t = (u_fold * z_fold[3] + r * t) % P
-        assert lhs == rhs_with_t
-        guarded_match = lhs == rhs_omitted
-        assert not guarded_match
+
+def main() -> dict[str, int]:
+    rng = seeded_rng(10850)
+    trials = 5
+    recovered = 0
+    ctrl_false_pos = 0
+
+    for _ in range(trials):
+        u1 = rng.randbytes(16)
+        u2 = rng.randbytes(16)
+        err1 = rng.randrange(1, Q)
+        err2 = rng.randrange(1, Q)
+
+        r_vuln = h_challenge(u1 + u2)
+        t_adaptive = (-(err1 + (r_vuln * r_vuln % Q) * err2) * pow(r_vuln, -1, Q)) % Q
+        if (err1 + r_vuln * t_adaptive + (r_vuln * r_vuln % Q) * err2) % Q == 0:
+            recovered += 1
+
+        r_strict = h_challenge(u1 + u2 + t_adaptive.to_bytes(8, "big"))
+        if (err1 + r_strict * t_adaptive + (r_strict * r_strict % Q) * err2) % Q == 0:
+            ctrl_false_pos += 1
+
+    assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"
+    print(f"C850 HyperNova Cross-Term Omission: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+    return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 
 if __name__ == "__main__":
