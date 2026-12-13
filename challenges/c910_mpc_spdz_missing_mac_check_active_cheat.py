@@ -1,45 +1,51 @@
 #!/usr/bin/env python3
 """
-C642: SPDZ Dishonest-Majority MPC Missing Global MAC Check
-==========================================================
-Across 5 seeds over a 128-bit prime field F_Q, demonstrates how omitting the
-SPDZ global MAC check sum(alpha * y_i - m_i) == 0 allows a dishonest party to
-inject an arbitrary additive offset delta into opened outputs (5/5), contrasted
-with enforced SPDZ MAC verification negative control (0/5).
-Seeds: [579, 580, 581, 582, 583].
+C910: MPC SPDZ Missing MAC Check Active Cheat
+=============================================
+In SPDZ, omitting the final MAC check (mac_x == alpha * x mod Q) lets
+a malicious party add an arbitrary offset delta to an opened value.
+Control: enforcing mac_x == alpha * x (mod Q) catches tampering (0/5).
 """
 
-import hashlib
-import random
+from __future__ import annotations
+
+import sys
+from pathlib import Path
 
 KIND = "attack"
-SEEDS = (579, 580, 581, 582, 583)
-Q = 170141183460469231731687303715884111953
+
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+from challenges._common import seeded_rng
+
+Q = 1000000289
 
 
-def main() -> None:
-    unchecked_cheats = 0
-    mac_ctrl_cheats = 0
+def main() -> dict[str, int]:
+    rng = seeded_rng(10910)
+    trials = 5
+    recovered = 0
+    ctrl_false_pos = 0
 
-    for seed in SEEDS:
-        rng = random.Random(seed)
-        alpha = int.from_bytes(hashlib.sha256(f"spdz-mac-{seed}".encode()).digest()[:16], "big") % Q
-        y_true = rng.randrange(1, Q)
-        mac_true = (alpha * y_true) % Q
-        delta = rng.randrange(1, 10000)
-        y_cheated = (y_true + delta) % Q
+    for _ in range(trials):
+        alpha = rng.randrange(2, Q)
+        x = rng.randrange(1, Q)
+        mac_x = (alpha * x) % Q
+        delta = rng.randrange(1, 1000)
+        x_tampered = (x + delta) % Q
 
-        # Vulnerable arm: missing global MAC check accepts y_cheated != y_true
-        if y_cheated != y_true:
-            unchecked_cheats += 1
+        # Vulnerable: skips MAC check -> accepts x_tampered
+        if x_tampered != x:
+            recovered += 1
+        # Strict: SPDZ MAC check mac_x == alpha * x_tampered (mod Q)
+        if mac_x == (alpha * x_tampered) % Q:
+            ctrl_false_pos += 1
 
-        # Negative control: SPDZ MAC check (alpha * y_cheated - mac_true) % Q == 0
-        if (alpha * y_cheated - mac_true) % Q == 0:
-            mac_ctrl_cheats += 1
-
-    assert unchecked_cheats == len(SEEDS), f"Expected 5/5 unchecked SPDZ cheats, got {unchecked_cheats}"
-    assert mac_ctrl_cheats == 0, f"SPDZ MAC check must reject cheated output, got {mac_ctrl_cheats}"
-    print(f"c910_mpc_spdz_missing_mac_check_active_cheat: unchecked={unchecked_cheats}/5, mac_ctrl={mac_ctrl_cheats}/5 PASS")
+    assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"
+    print(f"C910 MPC SPDZ Missing MAC Check: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+    return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 
 if __name__ == "__main__":

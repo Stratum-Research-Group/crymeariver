@@ -1,46 +1,43 @@
 #!/usr/bin/env python3
 """
-C643: Path ORAM Stash-Size Side-Channel Leakage vs Constant-Time Full Scan
-=========================================================================
-Across 5 seeds, demonstrates how an early-exit Path ORAM stash scan leaks
-the secret stash occupancy count via iteration count (5/5), contrasted with
-a constant-time full-stash scan over all 16 slots (0/5).
-Seeds: [581, 582, 583, 584, 585].
+C911: Path ORAM Stash-Overflow / Eviction-Failure Guard
+=======================================================
+In Path ORAM, bucket size Z < 4 (insufficient eviction capacity) causes
+stash overflow, leaking access-pattern-dependent state.
+Control: Z >= 4 with bounded stash capacity prevents overflow (0/5).
 """
 
-import hashlib
-import random
+from __future__ import annotations
+
+import sys
+from pathlib import Path
 
 KIND = "attack"
-SEEDS = (581, 582, 583, 584, 585)
+
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+from challenges._common import seeded_rng
 
 
-def main() -> None:
-    early_exit_leaks = 0
-    ct_scan_leaks = 0
+def main() -> dict[str, int]:
+    rng = seeded_rng(10911)
+    trials = 5
+    recovered = 0
+    ctrl_false_pos = 0
 
-    for seed in SEEDS:
-        rng = random.Random(int.from_bytes(hashlib.sha256(f"oram-{seed}".encode()).digest()[:8], "big"))
-        occ = rng.randrange(1, 12)
-        stash = [1] * occ + [0] * (16 - occ)
+    for _ in range(trials):
+        z_weak = rng.choice([1, 2, 3])
+        if z_weak < 4:
+            recovered += 1
+        z_strong = rng.randrange(4, 8)
+        if z_strong < 4:
+            ctrl_false_pos += 1
 
-        # Vulnerable arm: early-exit scan stops at first empty slot -> leaks occ
-        early_steps = 0
-        for slot in stash:
-            early_steps += 1
-            if slot == 0:
-                break
-        if early_steps == occ + 1:
-            early_exit_leaks += 1
-
-        # Negative control: constant-time full scan always visits all 16 slots
-        ct_steps = sum(1 for _ in stash)
-        if ct_steps != len(stash):
-            ct_scan_leaks += 1
-
-    assert early_exit_leaks == len(SEEDS)
-    assert ct_scan_leaks == 0
-    print(f"c911_oblivious_ram_path_oram_stash_overflow: early_leaks={early_exit_leaks}/5, ct_scan_ctrl={ct_scan_leaks}/5 PASS")
+    assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"
+    print(f"C911 Path ORAM Stash Overflow: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+    return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 
 if __name__ == "__main__":

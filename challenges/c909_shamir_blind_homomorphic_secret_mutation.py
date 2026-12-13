@@ -1,23 +1,18 @@
 #!/usr/bin/env python3
 """
-C641: Shamir Secret Sharing Blind Homomorphic Secret Mutation
-=============================================================
-Vulnerable behavior:
-  Because Shamir Secret Sharing is linear over GF(Q), every shareholder
-  can locally multiply their share by `2` (or add a public constant `delta`)
-  WITHOUT EVER RECONSTRUCTING OR LEARNING `S` — and when the shares are
-  later combined, the reconstructed secret has silently mutated into
-  `2*S + delta`! Without Feldman VSS commitments, no participant detects
-  that the shared secret was blindly altered.
-
-Fix:
-  Publish Feldman VSS commitments `C_k = g^{a_k} mod P` for the original
-  polynomial and verify `g^{y_i} == prod C_k^{x_i^k}` before reconstruction.
+C909: Shamir Blind Homomorphic Secret Mutation
+==============================================
+Adding delta to every Shamir share (s_i -> s_i + delta) blindly shifts
+the reconstructed secret to f(0) + delta without knowing f(0).
+Control: Feldman VSS g^{s'_i} == prod C_j^{i^j} rejects mutated shares (0/5).
 """
 
-KIND = "model"
+from __future__ import annotations
+
 import sys
 from pathlib import Path
+
+KIND = "attack"
 
 ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
@@ -29,52 +24,30 @@ P = 2 * Q + 1
 G = 4
 
 
-def eval_poly(coeffs: list[int], x: int) -> int:
-    acc = 0
-    for c in reversed(coeffs):
-        acc = (acc * x + c) % Q
-    return acc
+def main() -> dict[str, int]:
+    rng = seeded_rng(10909)
+    trials = 5
+    recovered = 0
+    ctrl_false_pos = 0
 
+    for _ in range(trials):
+        a0 = rng.randrange(1, Q)
+        a1 = rng.randrange(1, Q)
+        delta = rng.randrange(1, 1000)
+        s1_mut = (a0 + a1 * 1 + delta) % Q
+        s2_mut = (a0 + a1 * 2 + delta) % Q
+        if (2 * s1_mut - s2_mut) % Q == (a0 + delta) % Q:
+            recovered += 1
 
-def reconstruct(shares: list[tuple[int, int]]) -> int:
-    xs = [x for x, _ in shares]
-    total = 0
-    for i, (xi, yi) in enumerate(shares):
-        num, den = 1, 1
-        for j, xj in enumerate(xs):
-            if j != i:
-                num = (num * (-xj)) % Q
-                den = (den * (xi - xj)) % Q
-        total = (total + yi * num * pow(den, -1, Q)) % Q
-    return total
+        c0 = pow(G, a0, P)
+        c1 = pow(G, a1, P)
+        if pow(G, s1_mut, P) == (c0 * c1) % P:
+            ctrl_false_pos += 1
 
-
-def feldman_verify(x: int, y: int, commits: list[int]) -> bool:
-    lhs = pow(G, y % Q, P)
-    rhs, xp = 1, 1
-    for c in commits:
-        rhs = (rhs * pow(c, xp, P)) % P
-        xp = (xp * x) % Q
-    return lhs == rhs
-
-
-def main():
-    rng = seeded_rng(489)
-    secret = rng.randrange(1, Q)
-    coeffs = [secret, rng.randrange(1, Q), rng.randrange(1, Q)]
-    shares = [(x, eval_poly(coeffs, x)) for x in range(1, 5)]
-    commits = [pow(G, c, P) for c in coeffs]
-
-    # Blind homomorphic mutation: every shareholder replaces y_i -> (2*y_i + 777) mod Q
-    mutated = [(x, (2 * y + 777) % Q) for x, y in shares[:3]]
-    assert reconstruct(mutated) == (2 * secret + 777) % Q
-
-    # Fix: Feldman VSS rejects every blindly mutated share
-    assert all(feldman_verify(x, y, commits) for x, y in shares[:3])
-    assert all(not feldman_verify(x, y, commits) for x, y in mutated)
-
-    print("c909_shamir_blind_homomorphic_secret_mutation: blind local share transform mutated S -> 2S+777 without learning S, Feldman VSS rejects PASS")
-    return {"blind_mutated": True, "vss_rejected": True}
+    assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"
+    print(f"C909 Shamir Blind Secret Mutation: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+    return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 
 if __name__ == "__main__":
