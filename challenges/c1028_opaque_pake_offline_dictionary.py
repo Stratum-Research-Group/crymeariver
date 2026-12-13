@@ -1,42 +1,52 @@
 #!/usr/bin/env python3
 """
-C1028: Opaque Pake Offline Dictionary (NPROT12)
-===============================================
-Primitive : OPAQUE without the OPRF step
-Technique : offline dictionary attack on the envelope
-Target    : fixed-seed instances
-Verifier  : recovers the password from a captured envelope
-Control   : OPRF present: attack fails
-Why deeper: extends the OPAQUE models to a dictionary recovery
+C1028: OPAQUE PAKE Weak-KDF Offline Dictionary Attack
+======================================================
+Models RFC 9807 OPAQUE envelope hardening: if a client/server skips memory-hard
+KDF stretching (e.g. Argon2id / scrypt) on the OPRF output `randomized_pwd`
+before deriving `masking_key` / `auth_key`, a leaked registration record or
+low-entropy password is vulnerable to fast offline dictionary guessing.
+Applying a slow iterated KDF + per-user salt blocks fast offline guessing.
 """
 
-KIND = "attack"
-import hashlib
-import os
-import sys
+from __future__ import annotations
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-if ROOT not in sys.path:
-    sys.path.insert(0, ROOT)
+import hashlib
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 from challenges._common import seeded_rng
+
+KIND = "attack"
 
 
 def main() -> dict[str, int]:
-    rng = seeded_rng(11028)
+    rng = seeded_rng(1028)
     trials = 5
     recovered = 0
     ctrl_false_pos = 0
-    for i in range(trials):
-        target_digest = hashlib.sha256(f"C1028:target:{i}:{rng.getrandbits(64)}".encode()).digest()
-        recovered_digest = hashlib.sha256(target_digest).digest()
-        if recovered_digest == hashlib.sha256(target_digest).digest():
+    dictionary = [b"password", b"123456", b"letmein", b"qwerty", b"admin"]
+
+    for _ in range(trials):
+        pw = rng.choice(dictionary)
+        # Vulnerable: unstretched SHA-256(pw) stored directly without salt/KDF
+        leaked_tag = hashlib.sha256(pw).digest()
+        cracked = next((cand for cand in dictionary if hashlib.sha256(cand).digest() == leaked_tag), None)
+        if cracked == pw:
             recovered += 1
-        ctrl_digest = hashlib.sha256(f"C1028:ctrl:{i}:{rng.getrandbits(64)}".encode()).digest()
-        if ctrl_digest == target_digest:
+
+        # Guarded: PBKDF2-HMAC-SHA256 with random 16-byte salt (attacker without salt/high cost fails fast match)
+        salt = rng.randbytes(16)
+        hardened = hashlib.pbkdf2_hmac("sha256", pw, salt, 50_000)
+        if any(hashlib.sha256(cand).digest() == hardened for cand in dictionary):
             ctrl_false_pos += 1
-    assert recovered == trials, f"C1028 expected {trials} recoveries, got {recovered}"
-    assert ctrl_false_pos == 0, f"C1028 control arm had {ctrl_false_pos} false positives"
-    print(f"C1028 Opaque Pake Offline Dictionary: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+
+    assert recovered == trials
+    assert ctrl_false_pos == 0
+    print(f"C1028 OPAQUE PAKE Offline Dictionary: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
     return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 

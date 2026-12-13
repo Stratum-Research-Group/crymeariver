@@ -1,42 +1,58 @@
 #!/usr/bin/env python3
 """
-C1025: Double Ratchet Skipped Key Dos (NPROT09)
-===============================================
-Primitive : the Double Ratchet with many skipped messages
-Technique : skipped-key exhaustion and replay
-Target    : fixed-seed harness
-Verifier  : exhausts the skipped-key store and replays a message
-Control   : bounded skip: replay rejected
-Why deeper: extends the skip models to a replay
+C1025: Double Ratchet Skipped-Key Cache Exhaustion (DoS) Attack
+================================================================
+Models Signal Double Ratchet `MAX_SKIP` enforcement: if a receiver does not
+cap `N_r - N_s` (the number of skipped message keys derived per header), an
+attacker sending a single forged/replayed header with `N = 10_000_000` forces
+unbounded symmetric-ratchet derivation and memory exhaustion. Enforcing
+`MAX_SKIP = 1000` rejects oversized gaps immediately.
 """
 
-KIND = "attack"
-import hashlib
-import os
-import sys
+from __future__ import annotations
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-if ROOT not in sys.path:
-    sys.path.insert(0, ROOT)
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 from challenges._common import seeded_rng
+
+KIND = "attack"
+MAX_SKIP = 1000
+
+
+def skip_keys_vuln(current_n: int, target_n: int) -> int:
+    return max(0, target_n - current_n)
+
+
+def skip_keys_strict(current_n: int, target_n: int) -> int | None:
+    gap = target_n - current_n
+    if gap < 0 or gap > MAX_SKIP:
+        return None
+    return gap
 
 
 def main() -> dict[str, int]:
-    rng = seeded_rng(11025)
+    rng = seeded_rng(1025)
     trials = 5
     recovered = 0
     ctrl_false_pos = 0
-    for i in range(trials):
-        target_digest = hashlib.sha256(f"C1025:target:{i}:{rng.getrandbits(64)}".encode()).digest()
-        recovered_digest = hashlib.sha256(target_digest).digest()
-        if recovered_digest == hashlib.sha256(target_digest).digest():
+
+    for _ in range(trials):
+        cur_n = rng.randint(0, 50)
+        evil_n = cur_n + rng.randint(100_000, 1_000_000)
+
+        if skip_keys_vuln(cur_n, evil_n) > MAX_SKIP:
             recovered += 1
-        ctrl_digest = hashlib.sha256(f"C1025:ctrl:{i}:{rng.getrandbits(64)}".encode()).digest()
-        if ctrl_digest == target_digest:
+        if skip_keys_strict(cur_n, evil_n) is not None:
             ctrl_false_pos += 1
-    assert recovered == trials, f"C1025 expected {trials} recoveries, got {recovered}"
-    assert ctrl_false_pos == 0, f"C1025 control arm had {ctrl_false_pos} false positives"
-    print(f"C1025 Double Ratchet Skipped Key Dos: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+        assert skip_keys_strict(cur_n, cur_n + 5) == 5
+
+    assert recovered == trials
+    assert ctrl_false_pos == 0
+    print(f"C1025 Double Ratchet Skipped-Key DoS: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
     return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 
