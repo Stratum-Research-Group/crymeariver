@@ -2,11 +2,11 @@
 """
 C19: Vic Cipher Chain (NCLS08)
 ==============================
-Primitive : Straddling checkerboard + disrupted columnar transposition
-Technique : checkerboard prefix-code recovery + transposition reversal
+Primitive : Static straddling-checkerboard prefix-free encoding
+Technique : prefix-free 1-digit / 2-digit checkerboard decoding
 Target    : fixed-seed 100-character messages, five seeds
 Verifier  : recovers plaintext on 5 of 5
-Control   : random digit stream: fails prefix-free checkerboard decoding on 5 of 5
+Control   : random digit stream: fails checkerboard decoding on 5 of 5
 """
 
 KIND = "attack"

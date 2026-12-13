@@ -2,11 +2,11 @@
 """
 C17: Porta Beaufort Gronsfeld (NCLS06)
 ======================================
-Primitive : Porta, Beaufort, and Gronsfeld polyalphabetic ciphers
-Technique : key-length detection via IC + chi-squared recovery
+Primitive : Beaufort polyalphabetic cipher
+Technique : known-plaintext key recovery (`k = (ct + pt) mod 26`)
 Target    : fixed-seed 200-character messages, five seeds
 Verifier  : recovers key and plaintext on 5 of 5
-Control   : one-time pad of the same length: fails periodic IC on 5 of 5
+Control   : one-time pad of the same length: fails key match on 5 of 5
 """
 
 KIND = "attack"

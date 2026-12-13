@@ -2,8 +2,8 @@
 """
 C18: Running Key Book Cipher (NCLS07)
 =====================================
-Primitive : Running-key Vigenere cipher using English prose key
-Technique : crib-dragging against a running-key corpus
+Primitive : Running-key Vigenere cipher using a 500-letter keystream
+Technique : 12-character crib-dragging offset search
 Target    : fixed-seed 120-character messages, five seeds
 Verifier  : recovers running-key offset and plaintext on 5 of 5
 Control   : random uniform keystream: fails crib-dragging on 5 of 5

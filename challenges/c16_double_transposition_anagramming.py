@@ -2,11 +2,11 @@
 """
 C16: Double Transposition Anagramming (NCLS05)
 ==============================================
-Primitive : double columnar transposition with two short keys
-Technique : crib-dragging and simultaneous column anagramming
+Primitive : double columnar transposition with two 4-column keys
+Technique : 24x24 key-pair enumeration with crib prefix match
 Target    : fixed-seed 160-character messages, five seeds
 Verifier  : recovers both permutations and 100 percent of plaintext on 5 of 5
-Control   : random permutation of the same length: fails anagramming on 5 of 5
+Control   : random permutation of the same length: fails crib search on 5 of 5
 """
 
 KIND = "attack"
