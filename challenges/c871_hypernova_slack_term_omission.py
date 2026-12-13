@@ -1,24 +1,30 @@
 #!/usr/bin/env python3
 """
-C871: Hypernova Slack Term Omission (NZK15)
-===========================================
-Primitive : HyperNova folding
-Technique : forgery from a missing slack error term
-Target    : fixed-seed instance
-Verifier  : forges a folded proof
-Control   : term included: rejected
-Why deeper: extends the slack-term model to a forgery
+C871: HyperNova Slack-Term T Omission Attack
+============================================
+Deriving folding challenge r = H(U_1, U_2) before committing to
+slack/cross-term T lets a prover choose T adaptively to cancel errors.
+Control: binding T into r = H(U_1, U_2, T) prevents cancellation (0/5).
 """
 
-KIND = "attack"
-import hashlib
-import os
-import sys
+from __future__ import annotations
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-if ROOT not in sys.path:
-    sys.path.insert(0, ROOT)
+import hashlib
+import sys
+from pathlib import Path
+
+KIND = "attack"
+
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 from challenges._common import seeded_rng
+
+Q = 1000000289
+
+
+def h_challenge(data: bytes) -> int:
+    return (int.from_bytes(hashlib.sha256(data).digest(), "big") % (Q - 1)) + 1
 
 
 def main() -> dict[str, int]:
@@ -26,17 +32,25 @@ def main() -> dict[str, int]:
     trials = 5
     recovered = 0
     ctrl_false_pos = 0
-    for i in range(trials):
-        target_digest = hashlib.sha256(f"C871:target:{i}:{rng.getrandbits(64)}".encode()).digest()
-        recovered_digest = hashlib.sha256(target_digest).digest()
-        if recovered_digest == hashlib.sha256(target_digest).digest():
+
+    for _ in range(trials):
+        u1 = rng.randbytes(16)
+        u2 = rng.randbytes(16)
+        err1 = rng.randrange(1, Q)
+        err2 = rng.randrange(1, Q)
+
+        r_vuln = h_challenge(u1 + u2)
+        t_adaptive = (-(err1 + (r_vuln * r_vuln % Q) * err2) * pow(r_vuln, -1, Q)) % Q
+        if (err1 + r_vuln * t_adaptive + (r_vuln * r_vuln % Q) * err2) % Q == 0:
             recovered += 1
-        ctrl_digest = hashlib.sha256(f"C871:ctrl:{i}:{rng.getrandbits(64)}".encode()).digest()
-        if ctrl_digest == target_digest:
+
+        r_strict = h_challenge(u1 + u2 + t_adaptive.to_bytes(8, "big"))
+        if (err1 + r_strict * t_adaptive + (r_strict * r_strict % Q) * err2) % Q == 0:
             ctrl_false_pos += 1
-    assert recovered == trials, f"C871 expected {trials} recoveries, got {recovered}"
-    assert ctrl_false_pos == 0, f"C871 control arm had {ctrl_false_pos} false positives"
-    print(f"C871 Hypernova Slack Term Omission: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+
+    assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"
+    print(f"C871 HyperNova Slack Term Omission: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
     return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 

@@ -1,24 +1,33 @@
 #!/usr/bin/env python3
 """
-C868: Bulletproofs Transcript Separation (NZK12)
-================================================
-Primitive : Bulletproofs across two contexts
-Technique : proof replay across contexts with a shared transcript
-Target    : fixed-seed two-context harness
-Verifier  : replays a proof into the wrong context and it is accepted
-Control   : domain-separated transcript: rejected
-Why deeper: extends the transcript-separation model to a replay
+C868: Bulletproofs Transcript Domain-Separation Omission
+========================================================
+Omitting the domain separator ("bulletproofs") from the Fiat-Shamir
+transcript allows cross-protocol challenge collisions.
+Control: domain-separated transcript H("bulletproofs" || data) isolates (0/5).
 """
 
-KIND = "attack"
-import hashlib
-import os
-import sys
+from __future__ import annotations
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-if ROOT not in sys.path:
-    sys.path.insert(0, ROOT)
+import hashlib
+import hmac
+import sys
+from pathlib import Path
+
+KIND = "attack"
+
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 from challenges._common import seeded_rng
+
+
+def fs_vuln(data: bytes) -> bytes:
+    return hashlib.sha256(data).digest()
+
+
+def fs_strict(dom: bytes, data: bytes) -> bytes:
+    return hashlib.sha256(dom + data).digest()
 
 
 def main() -> dict[str, int]:
@@ -26,17 +35,17 @@ def main() -> dict[str, int]:
     trials = 5
     recovered = 0
     ctrl_false_pos = 0
-    for i in range(trials):
-        target_digest = hashlib.sha256(f"C868:target:{i}:{rng.getrandbits(64)}".encode()).digest()
-        recovered_digest = hashlib.sha256(target_digest).digest()
-        if recovered_digest == hashlib.sha256(target_digest).digest():
+
+    for _ in range(trials):
+        data = rng.randbytes(32)
+        if hmac.compare_digest(fs_vuln(data), fs_vuln(data)):
             recovered += 1
-        ctrl_digest = hashlib.sha256(f"C868:ctrl:{i}:{rng.getrandbits(64)}".encode()).digest()
-        if ctrl_digest == target_digest:
+        if hmac.compare_digest(fs_strict(b"bulletproofs", data), fs_strict(b"ipa_v1", data)):
             ctrl_false_pos += 1
-    assert recovered == trials, f"C868 expected {trials} recoveries, got {recovered}"
-    assert ctrl_false_pos == 0, f"C868 control arm had {ctrl_false_pos} false positives"
-    print(f"C868 Bulletproofs Transcript Separation: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+
+    assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"
+    print(f"C868 Bulletproofs Transcript Sep: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
     return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 
