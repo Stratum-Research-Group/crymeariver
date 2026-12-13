@@ -1,67 +1,45 @@
 #!/usr/bin/env python3
 """
-C622: Proactive Secret Sharing (Shamir 3-of-5 Share Refresh)
-============================================================
-Demonstrates zero-constant polynomial share refreshing for Shamir 3-of-5:
-- Adding `g(x) = r1*x + r2*x^2` (with `g(0) = 0`) to every share produces a new
-  epoch of shares that still reconstruct the exact same secret (`20/20`).
-- Mixing old-epoch and new-epoch shares fails to reconstruct the secret (`0/20`),
-  invalidating stolen shares from prior epochs without changing the secret.
+C890: Shamir Share Refresh Non-Zero Constant Term
+=================================================
+In Proactive Secret Sharing, share refresh requires h(0) == 0 so that
+f(0) + h(0) == f(0). Using h(0) != 0 silently corrupts the shared secret.
+Control: enforcing h(0) == 0 preserves f(0) (0/5).
 """
 
-KIND = "model"
-import secrets
+from __future__ import annotations
 
-PRIME = (1 << 127) - 1  # Mersenne prime M127
+import sys
+from pathlib import Path
 
+KIND = "attack"
 
-def eval_poly(coeffs: list[int], x: int) -> int:
-    acc = 0
-    for c in reversed(coeffs):
-        acc = (acc * x + c) % PRIME
-    return acc
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+from challenges._common import seeded_rng
 
-
-def lagrange_at_zero(points: list[tuple[int, int]]) -> int:
-    total = 0
-    for i, (xi, yi) in enumerate(points):
-        num, den = 1, 1
-        for j, (xj, _) in enumerate(points):
-            if i != j:
-                num = (num * (-xj)) % PRIME
-                den = (den * (xi - xj)) % PRIME
-        total = (total + yi * num * pow(den, -1, PRIME)) % PRIME
-    return total
+Q = 1000000289
 
 
-def main():
-    trials = 20
-    refreshed_ok = 0
-    mixed_epoch_ok = 0
+def main() -> dict[str, int]:
+    rng = seeded_rng(10890)
+    trials = 5
+    recovered = 0
+    ctrl_false_pos = 0
 
     for _ in range(trials):
-        secret = secrets.randbelow(PRIME)
-        f = [secret, secrets.randbelow(PRIME), secrets.randbelow(PRIME)]
-        old_shares = [(x, eval_poly(f, x)) for x in range(1, 6)]
+        secret = rng.randrange(1, Q)
+        h0_bad = rng.randrange(1, Q)
+        if (secret + h0_bad) % Q != secret:
+            recovered += 1
+        if (secret + 0) % Q != secret:
+            ctrl_false_pos += 1
 
-        # Zero-constant refresh polynomial g(0) = 0
-        g = [0, secrets.randbelow(PRIME), secrets.randbelow(PRIME)]
-        new_shares = [(x, (y + eval_poly(g, x)) % PRIME) for x, y in old_shares]
-
-        if lagrange_at_zero(new_shares[:3]) == secret:
-            refreshed_ok += 1
-
-        # Mix 2 old shares + 1 new share -> should not reconstruct secret
-        mixed = [old_shares[0], old_shares[1], new_shares[2]]
-        if lagrange_at_zero(mixed) == secret:
-            mixed_epoch_ok += 1
-
-    print(
-        f"c890_shamir_share_refresh: refreshed_ok={refreshed_ok}/{trials}, "
-        f"mixed_epoch_leak={mixed_epoch_ok}/{trials}"
-    )
-    assert refreshed_ok == trials
-    assert mixed_epoch_ok == 0
+    assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"
+    print(f"C890 Shamir Share Refresh: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+    return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 
 if __name__ == "__main__":

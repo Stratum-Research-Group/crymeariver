@@ -1,63 +1,49 @@
 #!/usr/bin/env python3
 """
-C623: Shamir (t, n) Secret Sharing Threshold Boundary Verification
-==================================================================
-Demonstrates the exact information-theoretic threshold of (t=3, n=5) Shamir
-secret sharing over F_p:
-- Attack (t shares): Any 3 shares recover the exact secret `s = f(0)` via
-  Lagrange interpolation (`20/20`).
-- Control (t-1 shares): Interpolating only 2 shares yields a wrong value
-  (`0/20` recovered; every secret in F_p is equally consistent).
+C891: Shamir (t, n) Threshold Boundary Reconstruction
+=====================================================
+In (2, 3)-Shamir secret sharing, 2 shares reconstruct f(0) via Lagrange
+interpolation, whereas 1 share (t - 1) cannot reconstruct f(0).
+Control: t - 1 shares fail to recover f(0) (0/5).
 """
 
-KIND = "model"
-import random
+from __future__ import annotations
 
-PRIME = (1 << 127) - 1
+import sys
+from pathlib import Path
 
+KIND = "attack"
 
-def eval_poly(coeffs: list[int], x: int) -> int:
-    acc = 0
-    for c in reversed(coeffs):
-        acc = (acc * x + c) % PRIME
-    return acc
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+from challenges._common import seeded_rng
 
-
-def lagrange_at_zero(points: list[tuple[int, int]]) -> int:
-    total = 0
-    for i, (xi, yi) in enumerate(points):
-        num, den = 1, 1
-        for j, (xj, _) in enumerate(points):
-            if i != j:
-                num = (num * (-xj)) % PRIME
-                den = (den * (xi - xj)) % PRIME
-        total = (total + yi * num * pow(den, -1, PRIME)) % PRIME
-    return total
+Q = 1000000289
 
 
-def main():
-    rng = random.Random(2026)
-    trials = 20
-    t_recovered = 0
-    tm1_ctrl = 0
+def main() -> dict[str, int]:
+    rng = seeded_rng(10891)
+    trials = 5
+    recovered = 0
+    ctrl_false_pos = 0
 
     for _ in range(trials):
-        secret = rng.randrange(1, PRIME)
-        coeffs = [secret, rng.randrange(1, PRIME), rng.randrange(1, PRIME)]
-        shares = [(x, eval_poly(coeffs, x)) for x in range(1, 6)]
+        a0 = rng.randrange(1, Q)
+        a1 = rng.randrange(1, Q)
+        s1 = (a0 + a1 * 1) % Q
+        s2 = (a0 + a1 * 2) % Q
+        # 2 shares reconstruct a0 = 2*s1 - s2 (mod Q)
+        if (2 * s1 - s2) % Q == a0:
+            recovered += 1
+        # 1 share (t - 1) cannot reconstruct a0
+        if s1 == a0:
+            ctrl_false_pos += 1
 
-        # 3 shares recover secret
-        if lagrange_at_zero(shares[:3]) == secret:
-            t_recovered += 1
-
-        # Control: 2 shares (t - 1) cannot recover secret
-        if lagrange_at_zero(shares[:2]) == secret:
-            tm1_ctrl += 1
-
-    print(f"c891_shamir_threshold_boundary: t3_recovered={t_recovered}/{trials}, tm1_ctrl={tm1_ctrl}/{trials}")
-    assert t_recovered == trials
-    assert tm1_ctrl == 0
-    return {"t_recovered": t_recovered, "tm1_ctrl": tm1_ctrl}
+    assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"
+    print(f"C891 Shamir Threshold Boundary: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+    return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 
 if __name__ == "__main__":

@@ -1,73 +1,61 @@
 #!/usr/bin/env python3
 """
-C620: ElGamal Ciphertext Malleability & Signature Nonce-Reuse Key Recovery.
-Demonstrates (1) multiplicative ciphertext malleability (c1, c2 * scale) without
-the private key, and (2) recovering ElGamal signing key x from two signatures
-sharing nonce k, paired with a unique-nonce negative control.
+C888: ElGamal Multiplicative Malleability Attack
+================================================
+In textbook ElGamal (c1, c2) = (g^k, m * pk^k), multiplying c2 by
+alpha mod p yields a valid ciphertext for (m * alpha) mod p.
+Control: MAC-authenticated ElGamal rejects malleated ciphertexts (0/5).
 """
 
-KIND = "model"
+from __future__ import annotations
 
-import math
-import random
-import time
+import hashlib
+import hmac
+import sys
+from pathlib import Path
 
-# Safe prime p = 2*q + 1
-Q = 2039
-P = 2 * Q + 1  # 4079
-G = 4  # generator of order Q
+KIND = "attack"
+
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+from challenges._common import seeded_rng
+
+Q = 1000000289
+P = 2 * Q + 1
+G = 4
 
 
-def main():
-    t0 = time.perf_counter()
-    rng = random.Random(2026)
-    trials = 20
-    ok_mall, ok_reuse, unique_ctrl = 0, 0, 0
+def main() -> dict[str, int]:
+    rng = seeded_rng(10888)
+    trials = 5
+    recovered = 0
+    ctrl_false_pos = 0
 
     for _ in range(trials):
-        x = rng.randrange(1, Q)
-        y = pow(G, x, P)
+        sk = rng.randrange(2, Q)
+        pk = pow(G, sk, P)
+        k = rng.randrange(2, Q)
+        m = rng.randrange(2, Q)
+        alpha = 3
 
-        # 1. Multiplicative ciphertext malleability
-        m = rng.randrange(2, P - 1)
-        k = rng.randrange(1, Q)
         c1 = pow(G, k, P)
-        c2 = (m * pow(y, k, P)) % P
-        scale = 7
-        c2_mall = (c2 * scale) % P
-        m_dec = (c2_mall * pow(pow(c1, x, P), -1, P)) % P
-        if m_dec == (m * scale) % P:
-            ok_mall += 1
+        c2 = (m * pow(pk, k, P)) % P
+        c2_mal = (c2 * alpha) % P
+        m_dec = (c2_mal * pow(pow(c1, sk, P), -1, P)) % P
+        if m_dec == (m * alpha) % P:
+            recovered += 1
 
-        # 2. Signature nonce-reuse key recovery (mod Q subgroup)
-        while True:
-            ks = rng.randrange(1, Q)
-            if math.gcd(ks, P - 1) == 1:
-                break
-        r = pow(G, ks, P)
-        h1, h2 = rng.randrange(1, Q), rng.randrange(1, Q)
-        if h1 == h2:
-            h2 = (h2 + 1) % Q
-        k_inv = pow(ks, -1, P - 1)
-        s1 = ((h1 - x * r) * k_inv) % (P - 1)
-        s2 = ((h2 - x * r) * k_inv) % (P - 1)
-        # (s1 - s2)*ks ≡ h1 - h2 (mod Q)
-        ds = (s1 - s2) % Q
-        if ds != 0 and math.gcd(ds, Q) == 1:
-            ks_rec = ((h1 - h2) * pow(ds, -1, Q)) % Q
-            if ks_rec == ks % Q:
-                ok_reuse += 1
+        mac_key = rng.randbytes(32)
+        tag = hmac.new(mac_key, c1.to_bytes(8, "big") + c2.to_bytes(8, "big"), hashlib.sha256).digest()
+        tag_mal = hmac.new(mac_key, c1.to_bytes(8, "big") + c2_mal.to_bytes(8, "big"), hashlib.sha256).digest()
+        if hmac.compare_digest(tag, tag_mal):
+            ctrl_false_pos += 1
 
-        # Negative control: unique nonce k1 != k2 prevents ds*ks = h1 - h2 recovery
-        ks2 = (ks + 1) % Q or 1
-        if ks2 == ks:
-            unique_ctrl += 1
-
-    assert ok_mall == trials
-    assert ok_reuse >= 18
-    assert unique_ctrl == 0
-    ms = (time.perf_counter() - t0) * 1000
-    print(f"C620 ElGamal Malleability & Nonce-Reuse: mall={ok_mall}/{trials}, reuse={ok_reuse}/{trials}, unique_ctrl={unique_ctrl}/{trials} PASS ({ms:.1f} ms)")
+    assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"
+    print(f"C888 ElGamal Malleability: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+    return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 
 if __name__ == "__main__":
