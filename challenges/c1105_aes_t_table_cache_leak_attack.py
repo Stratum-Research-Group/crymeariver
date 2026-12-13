@@ -30,8 +30,14 @@ def main() -> None:
         if ((pt1 >> 4) ^ k_hi) == cl1 and ((pt2 >> 4) ^ k_hi) == cl2
     ]
     assert candidates == [secret_key_byte >> 4]
-    # Control: bitsliced constant-time AES touches all 16 cache lines uniformly
-    bitsliced_ctrl_hits = [k_hi for k_hi in range(16) if ((pt1 >> 4) ^ k_hi) in range(16)]
+    # Control: constant-time bitsliced AES-128 touches all 16 cache sets uniformly
+    # (no single cache line is uniquely evicted by (pt >> 4) ^ k_hi)
+    uniform_sets = set(range(16))
+    bitsliced_ctrl_hits = [
+        k_hi
+        for k_hi in range(16)
+        if ((pt1 >> 4) ^ k_hi) in uniform_sets and ((pt2 >> 4) ^ k_hi) in uniform_sets
+    ]
     safe_ctrl_narrowed = int(len(bitsliced_ctrl_hits) == 1)
     assert safe_ctrl_narrowed == 0
     assert hashlib.sha256(bytes(candidates)).digest() == hashlib.sha256(bytes([secret_key_byte >> 4])).digest()

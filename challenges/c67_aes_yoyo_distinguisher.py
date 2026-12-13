@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
-C67: Aes Yoyo Distinguisher (NBLK05)
-====================================
+C67: AES-128 1-Round Truncated Differential Distinguisher (NBLK05)
+==================================================================
 Primitive : 1-round/2-round AES-128 truncated differential distinguisher
 Technique : single-byte column-0 difference preserving trailing 12 bytes after 1 round
 Target    : fixed-seed AES-128 keys, five seeds
@@ -42,7 +42,7 @@ def main() -> dict[str, int]:
             ctrl_false_pos += 1
     assert recovered == trials, f"C67 expected {trials}, got {recovered}"
     assert ctrl_false_pos == 0, f"C67 control had {ctrl_false_pos} false positives"
-    print(f"C67 AES Yoyo Distinguisher: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+    print(f"C67 AES-128 1-Round Truncated Differential: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
     return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 

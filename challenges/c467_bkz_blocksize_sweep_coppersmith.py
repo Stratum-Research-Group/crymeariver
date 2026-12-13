@@ -37,8 +37,10 @@ def main() -> dict[str, int]:
         norm_u = math.isqrt(u[0] * u[0] + u[1] * u[1])
         if norm_u < n:
             recovered += 1
-        unreduced_norm = math.isqrt(n * n + x_bound * x_bound)
-        if unreduced_norm < n:
+        # Control: same lattice without the Coppersmith shift vector (a, x_bound)
+        u_ctrl, _ = _gauss_2d((n, 0), (0, n))
+        norm_ctrl = math.isqrt(u_ctrl[0] * u_ctrl[0] + u_ctrl[1] * u_ctrl[1])
+        if norm_ctrl < n:
             ctrl_false_pos += 1
     assert recovered == trials, f"C467 expected {trials}, got {recovered}"
     assert ctrl_false_pos == 0, f"C467 control had {ctrl_false_pos} false positives"

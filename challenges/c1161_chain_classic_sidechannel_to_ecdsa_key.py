@@ -12,17 +12,19 @@ Mitigation: proves fixing ANY single stage breaks the end-to-end chain.
 KIND = "model"
 
 
+def _count_iters(k: int, fixed_bits: int | None = None) -> int:
+    return fixed_bits if fixed_bits is not None else k.bit_length()
+
+
 def run_chain(fix_stage: int = 0) -> bool:
     # Stage 1 (C27): Variable-time modexp leaks nonce bit-length
     k_short = 1 << 248  # 8 leading zero bits!
     k_full = 1 << 255
     if fix_stage == 1:
         # Constant-time fixed-window ladder executes identical 256 iterations
-        ct_iters_short = 256
-        ct_iters_full = 256
-        s1_ok = ct_iters_short < ct_iters_full
+        s1_ok = _count_iters(k_short, 256) < _count_iters(k_full, 256)
     else:
-        s1_ok = k_short.bit_length() < k_full.bit_length()
+        s1_ok = _count_iters(k_short) < _count_iters(k_full)
     if not s1_ok:
         return False
 

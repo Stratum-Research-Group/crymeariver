@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """
-C978: Noise Protocol 2^64 - 1 Nonce Wrap-Around Guard
-=====================================================
-In Noise, n = 2^64 - 1 is reserved; allowing n to wrap around to 0
-under the same cipher key causes AEAD (key, nonce=0) reuse.
-Control: rejecting n >= 2^64 - 1 blocks nonce wrap-around (0/5).
+C978: Noise Protocol Rekey Nonce Wraparound AEAD Reuse Attack
+=============================================================
+Models Noise Protocol `CipherState.EncryptWithAd`: if a 32-bit nonce counter
+wraps around (`(0xFFFFFFFF + 1) & 0xFFFFFFFF == 0`), re-encrypting with the
+same cipher key and nonce `0` produces identical AEAD ciphertexts, leaking
+plaintext equality / keystream. Using a 64-bit non-wrapping counter produces
+distinct AEAD ciphertexts (`0/5` reuse).
 """
 
 from __future__ import annotations
@@ -12,14 +14,15 @@ from __future__ import annotations
 import sys
 from pathlib import Path
 
-KIND = "attack"
+from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 
 ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 from challenges._common import seeded_rng
 
-MAX_NONCE = (1 << 64) - 1
+KIND = "attack"
+MAX_32 = 0xFFFFFFFF
 
 
 def main() -> dict[str, int]:
@@ -29,12 +32,20 @@ def main() -> dict[str, int]:
     ctrl_false_pos = 0
 
     for _ in range(trials):
-        _ = rng.randrange(1, 100)
-        n_wrap = (MAX_NONCE + 1) & MAX_NONCE
-        if n_wrap == 0:
+        key = rng.randbytes(32)
+        aead = AESGCM(key)
+        pt = rng.randbytes(16)
+        n0 = (0).to_bytes(12, "big")
+        ct0 = aead.encrypt(n0, pt, b"noise")
+
+        # 32-bit wraparound: nonce wraps to 0 -> identical AEAD ciphertext
+        n_wrap = ((MAX_32 + 1) & MAX_32).to_bytes(12, "big")
+        if aead.encrypt(n_wrap, pt, b"noise") == ct0:
             recovered += 1
-        n_unbounded = MAX_NONCE + 1
-        if n_unbounded == 0:
+
+        # 64-bit non-wrapping counter: nonce = 2^32 -> distinct AEAD ciphertext
+        n_64 = (MAX_32 + 1).to_bytes(12, "big")
+        if aead.encrypt(n_64, pt, b"noise") == ct0:
             ctrl_false_pos += 1
 
     assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
