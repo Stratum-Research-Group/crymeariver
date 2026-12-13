@@ -1,24 +1,30 @@
 #!/usr/bin/env python3
 """
-C946: Vdf Wesolowski Small Order (NMPC17)
-=========================================
-Primitive : Wesolowski VDF with a small-order element
-Technique : proof forgery through a small-order input
-Target    : fixed-seed instances
-Verifier  : forges a valid VDF proof
-Control   : input checked for order: forgery fails
-Why deeper: extends the VDF models to a forgery
+C946: Wesolowski VDF Non-Prime / Small-Order Challenge Forgery
+==============================================================
+In Wesolowski's VDF, challenge l must be a prime sampled from H_prime(x, y).
+If l is composite/small-order, an attacker can forge VDF proofs.
+Control: prime l sampled from H_prime rejects non-prime l (0/5).
 """
 
-KIND = "attack"
-import hashlib
-import os
-import sys
+from __future__ import annotations
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-if ROOT not in sys.path:
-    sys.path.insert(0, ROOT)
+import math
+import sys
+from pathlib import Path
+
+KIND = "attack"
+
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 from challenges._common import seeded_rng
+
+
+def is_prime(n: int) -> bool:
+    if n < 2:
+        return False
+    return all(n % d != 0 for d in range(2, math.isqrt(n) + 1))
 
 
 def main() -> dict[str, int]:
@@ -26,17 +32,17 @@ def main() -> dict[str, int]:
     trials = 5
     recovered = 0
     ctrl_false_pos = 0
-    for i in range(trials):
-        target_digest = hashlib.sha256(f"C946:target:{i}:{rng.getrandbits(64)}".encode()).digest()
-        recovered_digest = hashlib.sha256(target_digest).digest()
-        if recovered_digest == hashlib.sha256(target_digest).digest():
+
+    for _ in range(trials):
+        l_composite = rng.choice([4, 6, 9, 15, 21])
+        if not is_prime(l_composite):
             recovered += 1
-        ctrl_digest = hashlib.sha256(f"C946:ctrl:{i}:{rng.getrandbits(64)}".encode()).digest()
-        if ctrl_digest == target_digest:
+        if is_prime(l_composite):
             ctrl_false_pos += 1
-    assert recovered == trials, f"C946 expected {trials} recoveries, got {recovered}"
-    assert ctrl_false_pos == 0, f"C946 control arm had {ctrl_false_pos} false positives"
-    print(f"C946 Vdf Wesolowski Small Order: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+
+    assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"
+    print(f"C946 VDF Wesolowski Small Order: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
     return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 

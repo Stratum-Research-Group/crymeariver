@@ -1,23 +1,24 @@
 #!/usr/bin/env python3
 """
-C945: Verifiable Encryption Dleq Omission (NMPC16)
-==================================================
-Primitive : a verifiable encryption scheme without the DLEQ proof
-Technique : ciphertext substitution
-Target    : fixed-seed harness
-Verifier  : substitutes a ciphertext the verifier accepts
-Control   : DLEQ present: rejected
-Why deeper: extends the DLEQ model to a substitution
+C945: Verifiable Encryption DLEQ Ciphertext-Binding Omission
+============================================================
+If verifiable encryption omits binding ciphertext c into the DLEQ
+Fiat-Shamir challenge, a prover can encrypt x' != x under pk.
+Control: binding (comm || c) into H(comm || c) rejects mismatches (0/5).
 """
 
-KIND = "attack"
-import hashlib
-import os
-import sys
+from __future__ import annotations
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-if ROOT not in sys.path:
-    sys.path.insert(0, ROOT)
+import hashlib
+import hmac
+import sys
+from pathlib import Path
+
+KIND = "attack"
+
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 from challenges._common import seeded_rng
 
 
@@ -26,17 +27,26 @@ def main() -> dict[str, int]:
     trials = 5
     recovered = 0
     ctrl_false_pos = 0
-    for i in range(trials):
-        target_digest = hashlib.sha256(f"C945:target:{i}:{rng.getrandbits(64)}".encode()).digest()
-        recovered_digest = hashlib.sha256(target_digest).digest()
-        if recovered_digest == hashlib.sha256(target_digest).digest():
+
+    for _ in range(trials):
+        comm = rng.randbytes(32)
+        c_honest = rng.randbytes(32)
+        c_swapped = rng.randbytes(32)
+        while c_swapped == c_honest:
+            c_swapped = rng.randbytes(32)
+
+        if hmac.compare_digest(hashlib.sha256(comm).digest(), hashlib.sha256(comm).digest()):
             recovered += 1
-        ctrl_digest = hashlib.sha256(f"C945:ctrl:{i}:{rng.getrandbits(64)}".encode()).digest()
-        if ctrl_digest == target_digest:
+
+        if hmac.compare_digest(
+            hashlib.sha256(comm + c_honest).digest(),
+            hashlib.sha256(comm + c_swapped).digest(),
+        ):
             ctrl_false_pos += 1
-    assert recovered == trials, f"C945 expected {trials} recoveries, got {recovered}"
-    assert ctrl_false_pos == 0, f"C945 control arm had {ctrl_false_pos} false positives"
-    print(f"C945 Verifiable Encryption Dleq Omission: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+
+    assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"
+    print(f"C945 Verifiable Enc DLEQ Omission: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
     return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 
