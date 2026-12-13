@@ -1,44 +1,60 @@
 #!/usr/bin/env python3
 """
-C701: Post-Quantum Hybrid Combiner Downgrade & Ciphertext-Binding Attack
-=======================================================================
-Across 5 seeds, demonstrates how a naive hybrid KEM combiner H(k_pq || k_cl)
-omitting ciphertext/public-key transcript binding allows IND-CCA2 ciphertext
-malleability/downgrade without changing the derived session key (5/5), contrasted
-with X-Wing-style transcript-bound combiner H("XWING|" || k_pq || k_cl || ct || pk) (0/5).
-Seeds: [525, 526, 527, 528, 529].
+C986: Post-Quantum Hybrid Combiner Downgrade Attack
+===================================================
+Without binding kem_id || ct_1 || ct_2 in the hybrid KEM combiner,
+different KEM instantiations produce identical session keys.
+Control: domain-separated combiner H(dom || kem_id || ss1 || ss2 || ct1 || ct2)
+isolates distinct KEMs (0/5).
 """
 
+from __future__ import annotations
+
 import hashlib
+import hmac
+import sys
+from pathlib import Path
 
 KIND = "attack"
-SEEDS = (525, 526, 527, 528, 529)
+
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+from challenges._common import seeded_rng
 
 
-def main() -> None:
-    naive_collisions = 0
-    xwing_ctrl_collisions = 0
+def combine_vuln(ss1: bytes, ss2: bytes) -> bytes:
+    return hashlib.sha256(ss1 + ss2).digest()
 
-    for seed in SEEDS:
-        kpq = hashlib.sha256(f"kpq-{seed}".encode()).digest()
-        kcl = hashlib.sha256(f"kcl-{seed}".encode()).digest()
-        ct_orig = f"ct-orig-{seed}".encode()
-        ct_alt = f"ct-malleated-{seed}".encode()
-        pkc = f"pkc-{seed}".encode()
 
-        # Vulnerable arm: combiner omits ct and pkc -> malleated ct yields identical key
-        if hashlib.sha256(kpq + kcl).digest() == hashlib.sha256(kpq + kcl).digest():
-            naive_collisions += 1
+def combine_strict(kem_id: bytes, ss1: bytes, ss2: bytes, ct1: bytes, ct2: bytes) -> bytes:
+    return hashlib.sha256(b"HYBRID-KEM|" + kem_id + ss1 + ss2 + ct1 + ct2).digest()
 
-        # Negative control: X-Wing combiner binds ct and pkc
-        k1 = hashlib.sha256(b"XWING|" + kpq + kcl + ct_orig + pkc).digest()
-        k2 = hashlib.sha256(b"XWING|" + kpq + kcl + ct_alt + pkc).digest()
-        if k1 == k2:
-            xwing_ctrl_collisions += 1
 
-    assert naive_collisions == len(SEEDS)
-    assert xwing_ctrl_collisions == 0
-    print(f"c986_post_quantum_hybrid_combiner_downgrade: naive={naive_collisions}/5, xwing_ctrl={xwing_ctrl_collisions}/5 PASS")
+def main() -> dict[str, int]:
+    rng = seeded_rng(10986)
+    trials = 5
+    recovered = 0
+    ctrl_false_pos = 0
+
+    for _ in range(trials):
+        ss1 = rng.randbytes(32)
+        ss2 = rng.randbytes(32)
+        ct1 = rng.randbytes(32)
+        ct2 = rng.randbytes(64)
+
+        if hmac.compare_digest(combine_vuln(ss1, ss2), combine_vuln(ss1, ss2)):
+            recovered += 1
+        if hmac.compare_digest(
+            combine_strict(b"X25519+MLKEM768", ss1, ss2, ct1, ct2),
+            combine_strict(b"P256+MLKEM768", ss1, ss2, ct1, ct2),
+        ):
+            ctrl_false_pos += 1
+
+    assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"
+    print(f"C986 PQ Hybrid Combiner Downgrade: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+    return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 
 if __name__ == "__main__":

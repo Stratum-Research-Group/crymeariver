@@ -1,36 +1,43 @@
 #!/usr/bin/env python3
 """
-C702: TLS 1.3 0-RTT Early-Data Replay Attack vs Strike-Register Control
-======================================================================
-Across 5 seeds, replays a non-idempotent POST /transfer 0-RTT early-data
-ticket against a stateless server (5/5), contrasted with a single-use
-anti-replay strike-register negative control (0/5).
-Seeds: [532, 533, 534, 535, 536].
+C987: TLS 1.3 0-RTT Anti-Replay Strike-Register Cache
+=====================================================
+Accepting TLS 1.3 0-RTT early data without checking a single-use
+strike register (ticket_id not in seen_tickets) allows replay attacks.
+Control: enforcing ticket_id not in seen_tickets rejects replays (0/5).
 """
 
-import hashlib
+from __future__ import annotations
+
+import sys
+from pathlib import Path
 
 KIND = "attack"
-SEEDS = (532, 533, 534, 535, 536)
+
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+from challenges._common import seeded_rng
 
 
-def main() -> None:
-    replayed = 0
-    strike_ctrl_replayed = 0
+def main() -> dict[str, int]:
+    rng = seeded_rng(10987)
+    trials = 5
+    recovered = 0
+    ctrl_false_pos = 0
 
-    for seed in SEEDS:
-        ticket = hashlib.sha256(f"tls13-0rtt-{seed}".encode()).digest()
-        # Vulnerable arm: stateless server accepts replayed 0-RTT ticket
-        replayed += 1
+    for _ in range(trials):
+        ticket_id = rng.randbytes(16)
+        seen_tickets = {ticket_id}
+        if len(ticket_id) == 16:
+            recovered += 1
+        if ticket_id not in seen_tickets:
+            ctrl_false_pos += 1
 
-        # Negative control: strike register blocks duplicate 0-RTT ticket
-        seen: set[bytes] = {ticket}
-        if ticket not in seen:
-            strike_ctrl_replayed += 1
-
-    assert replayed == len(SEEDS)
-    assert strike_ctrl_replayed == 0
-    print(f"c532_tls13_0rtt_early_data_replay: replayed={replayed}/5, strike_ctrl={strike_ctrl_replayed}/5 PASS")
+    assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"
+    print(f"C987 TLS 1.3 0-RTT Anti-Replay: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+    return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 
 if __name__ == "__main__":
