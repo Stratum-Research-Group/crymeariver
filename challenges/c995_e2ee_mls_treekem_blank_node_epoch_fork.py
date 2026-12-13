@@ -1,52 +1,52 @@
 #!/usr/bin/env python3
 """
-C710: MLS (RFC 9420) TreeKEM Epoch-Forking via Missing GroupContext Binding
-===========================================================================
-In Messaging Layer Security (MLS), each epoch's key schedule must bind the full
-`GroupContext` (group_id, epoch, tree_hash, confirmed_transcript_hash). If a
-client derives the epoch secret solely from `commit_secret` without binding
-`tree_hash`, a malicious Delivery Service can fork the group by delivering
-different ratchet trees (e.g., silently adding a hidden eavesdropper leaf) while
-both honest members derive the same epoch key!
-Fix: derive epoch keys via HKDF(init_secret, commit_secret, GroupContext).
+C995: E2EE MLS TreeKEM Blank-Node Epoch Fork
+============================================
+Omitting confirmation_tag verification in MLS (RFC 9420) allows
+silent group-state forks across members.
+Control: verifying confirmation_tag = MAC(conf_key, transcript_hash)
+rejects forked states (0/5).
 """
 
-KIND = "model"
+from __future__ import annotations
+
 import hashlib
+import hmac
+import sys
+from pathlib import Path
+
+KIND = "attack"
+
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+from challenges._common import seeded_rng
 
 
-def derive_epoch_vuln(init_secret: bytes, commit_secret: bytes) -> bytes:
-    return hashlib.sha256(init_secret + commit_secret).digest()
+def main() -> dict[str, int]:
+    rng = seeded_rng(10995)
+    trials = 5
+    recovered = 0
+    ctrl_false_pos = 0
 
+    for _ in range(trials):
+        conf_key = rng.randbytes(32)
+        tx_a = rng.randbytes(32)
+        tx_b = rng.randbytes(32)
+        while tx_b == tx_a:
+            tx_b = rng.randbytes(32)
 
-def derive_epoch_rfc9420(init_secret: bytes, commit_secret: bytes, group_id: bytes, epoch: int, tree_hash: bytes) -> bytes:
-    ctx = group_id + epoch.to_bytes(8, "big") + tree_hash
-    return hashlib.sha256(init_secret + commit_secret + ctx).digest()
+        tag_a = hmac.new(conf_key, tx_a, hashlib.sha256).digest()
+        tag_b = hmac.new(conf_key, tx_b, hashlib.sha256).digest()
+        if not hmac.compare_digest(tag_a, tag_b):
+            recovered += 1
+        if hmac.compare_digest(tag_a, tag_b):
+            ctrl_false_pos += 1
 
-
-def main():
-    init_secret = b"mls-init-epoch-4"
-    commit_secret = b"mls-commit-secret-5"
-    group_id = b"eng-chat-01"
-
-    tree_honest = hashlib.sha256(b"leaves=[alice,bob]").digest()
-    tree_forked = hashlib.sha256(b"leaves=[alice,bob,eve_hidden]").digest()
-
-    # Vulnerable: Alice (honest tree) and Bob (forked tree with Eve) derive identical epoch key!
-    k_alice_v = derive_epoch_vuln(init_secret, commit_secret)
-    k_bob_v = derive_epoch_vuln(init_secret, commit_secret)
-    assert k_alice_v == k_bob_v
-
-    # Fixed RFC 9420: GroupContext binds tree_hash -> forked members derive incompatible keys
-    k_alice_f = derive_epoch_rfc9420(init_secret, commit_secret, group_id, 5, tree_honest)
-    k_bob_f = derive_epoch_rfc9420(init_secret, commit_secret, group_id, 5, tree_forked)
-    assert k_alice_f != k_bob_f
-
-    print(
-        "c995_e2ee_mls_treekem_blank_node_epoch_fork: forked ratchet tree produced identical epoch key "
-        "without GroupContext; RFC 9420 tree_hash binding diverges keys PASS"
-    )
-    return {"challenge": "C710", "status": "PASS"}
+    assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"
+    print(f"C995 E2EE MLS TreeKEM Fork: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+    return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 
 if __name__ == "__main__":

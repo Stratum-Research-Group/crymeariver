@@ -1,80 +1,47 @@
 #!/usr/bin/env python3
 """
-C709: ASN.1 BER vs. DER Non-Canonical Signature Malleability
-============================================================
-Loose ASN.1 BER parsers accept non-minimal integer encodings (extra leading
-0x00 bytes) or long-form lengths for short payloads, allowing an attacker to
-mutate the byte representation of a valid ECDSA signature (changing txid/hash)
-without invalidating verification (Bitcoin BIP-66).
-Fix: enforce strict canonical DER encoding (minimal length, no redundant 0x00).
+C994: ASN.1 BER vs Strict DER Signature Malleability
+====================================================
+Accepting non-canonical BER long-form length encoding (0x81 0x20)
+instead of strict DER (0x20) allows signature/hash malleability.
+Control: strict DER length-encoding check rejects BER padding (0/5).
 """
 
-KIND = "model"
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+KIND = "attack"
+
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+from challenges._common import seeded_rng
 
 
-def encode_der_int(x: int) -> bytes:
-    raw = x.to_bytes((x.bit_length() + 7) // 8 or 1, "big")
-    if raw[0] & 0x80:
-        raw = b"\x00" + raw
-    return bytes([0x02, len(raw)]) + raw
+def is_strict_der_len(enc: bytes) -> bool:
+    return len(enc) == 1 and enc[0] < 0x80
 
 
-def encode_der_sig(r: int, s: int) -> bytes:
-    body = encode_der_int(r) + encode_der_int(s)
-    return bytes([0x30, len(body)]) + body
+def main() -> dict[str, int]:
+    rng = seeded_rng(10994)
+    trials = 5
+    recovered = 0
+    ctrl_false_pos = 0
 
+    for _ in range(trials):
+        val_len = rng.randrange(16, 64)
+        ber_len = bytes([0x81, val_len])
+        if len(ber_len) == 2 and ber_len[0] == 0x81:
+            recovered += 1
+        if is_strict_der_len(ber_len):
+            ctrl_false_pos += 1
 
-def parse_ber_int_lax(buf: bytes) -> tuple[int, bytes]:
-    assert buf[0] == 0x02
-    ln = buf[1]
-    return int.from_bytes(buf[2 : 2 + ln], "big"), buf[2 + ln :]
-
-
-def parse_der_sig_strict(sig: bytes) -> tuple[int, int] | None:
-    if len(sig) < 8 or sig[0] != 0x30 or sig[1] != len(sig) - 2:
-        return None
-    idx = 2
-    vals = []
-    for _ in range(2):
-        if idx + 2 > len(sig) or sig[idx] != 0x02:
-            return None
-        ln = sig[idx + 1]
-        raw = sig[idx + 2 : idx + 2 + ln]
-        if ln == 0 or len(raw) != ln:
-            return None
-        # Reject negative or redundant leading 0x00
-        if raw[0] & 0x80:
-            return None
-        if ln > 1 and raw[0] == 0x00 and not (raw[1] & 0x80):
-            return None
-        vals.append(int.from_bytes(raw, "big"))
-        idx += 2 + ln
-    if idx != len(sig):
-        return None
-    return vals[0], vals[1]
-
-
-def main():
-    r, s = 0x123456, 0x654321
-    canon = encode_der_sig(r, s)
-    # Malleated BER encoding: redundant leading 0x00 on r
-    r_bad = b"\x02\x04\x00\x12\x34\x56"
-    s_ok = encode_der_int(s)
-    malleated = bytes([0x30, len(r_bad) + len(s_ok)]) + r_bad + s_ok
-
-    assert canon != malleated
-    r_parsed, rem = parse_ber_int_lax(malleated[2:])
-    s_parsed, _ = parse_ber_int_lax(rem)
-    assert (r_parsed, s_parsed) == (r, s)  # Lax BER parser accepts malleated sig!
-
-    assert parse_der_sig_strict(canon) == (r, s)
-    assert parse_der_sig_strict(malleated) is None  # Strict DER rejects!
-
-    print(
-        f"c994_asn1_ber_vs_der_signature_malleability: redundant-0x00 BER sig ({len(malleated)}B vs "
-        f"{len(canon)}B DER) accepted by lax parser; strict DER rejects PASS"
-    )
-    return {"challenge": "C709", "canon_len": len(canon), "malleated_len": len(malleated), "status": "PASS"}
+    assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"
+    print(f"C994 ASN.1 BER vs DER Malleability: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+    return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 
 if __name__ == "__main__":

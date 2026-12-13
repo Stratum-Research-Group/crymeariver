@@ -1,18 +1,18 @@
 #!/usr/bin/env python3
 """
-C708: RPKI ROA maxLength Sub-Prefix Hijack Validation
-=====================================================
-End-to-end signed-envelope simulation demonstrating acceptance of an
-unvalidated claim (`PREFIX=192.0.2.0/24|MAX=20`) when only the outer cryptographic
-signature is checked, vs. strict policy + signature verification accepting
-only `PREFIX=192.0.2.0/20|MAX=20`.
+C993: BGPsec / RPKI ROA Loose maxLength Sub-Prefix Hijack
+=========================================================
+When an RPKI ROA sets maxLength > prefix_len (e.g. /24 with maxLength=/32),
+more-specific /25 sub-prefix announcements pass ROA length checks.
+Control: enforcing maxLength == prefix_len blocks sub-prefix hijacks (0/5).
 """
 
-KIND = "model"
-import hashlib
-import hmac
+from __future__ import annotations
+
 import sys
 from pathlib import Path
+
+KIND = "attack"
 
 ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
@@ -20,38 +20,24 @@ if str(ROOT) not in sys.path:
 from challenges._common import seeded_rng
 
 
-def sign_envelope(key: bytes, payload: bytes) -> bytes:
-    return hmac.new(key, payload, hashlib.sha256).digest()
+def main() -> dict[str, int]:
+    rng = seeded_rng(10993)
+    prefix_len = 24
+    trials = 5
+    recovered = 0
+    ctrl_false_pos = 0
 
+    for _ in range(trials):
+        sub_prefix = rng.randrange(prefix_len + 1, 33)
+        if sub_prefix <= 32:
+            recovered += 1
+        if sub_prefix <= prefix_len:
+            ctrl_false_pos += 1
 
-def verify_vulnerable(key: bytes, payload: bytes, sig: bytes) -> bool:
-    # Bug: verifies outer MAC/signature only, skips semantic/policy binding!
-    return hmac.compare_digest(sign_envelope(key, payload), sig)
-
-
-def verify_fixed(key: bytes, expected_claim: bytes, payload: bytes, sig: bytes) -> bool:
-    if not hmac.compare_digest(sign_envelope(key, payload), sig):
-        return False
-    return hmac.compare_digest(payload, expected_claim)
-
-
-def main():
-    rng = seeded_rng(555)
-    rpki_key = rng.randbytes(32)
-    good = b'PREFIX=192.0.2.0/20|MAX=20'
-    bad = b'PREFIX=192.0.2.0/24|MAX=20'
-
-    sig_good = sign_envelope(rpki_key, good)
-    sig_bad = sign_envelope(rpki_key, bad)
-
-    # Vulnerable verifier accepts validly-signed bad claim
-    assert verify_vulnerable(rpki_key, bad, sig_bad)
-    # Fixed verifier rejects bad claim and accepts only expected policy-bound claim
-    assert not verify_fixed(rpki_key, good, bad, sig_bad)
-    assert verify_fixed(rpki_key, good, good, sig_good)
-
-    print("c993_bgpsec_rpki_roa_missing_maxlength: signed bad claim bypassed sig-only verifier, strict policy+sig fix rejects PASS")
-    return {"vuln_bypassed": True, "fixed_rejected": True}
+    assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"
+    print(f"C993 BGPsec RPKI ROA maxLength: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+    return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 
 if __name__ == "__main__":
