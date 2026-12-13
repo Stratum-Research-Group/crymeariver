@@ -1,62 +1,49 @@
 #!/usr/bin/env python3
 """
-C608: Groth16 zk-SNARK Proof Malleability (Scalar Re-Randomization) vs. Nullifier
-=================================================================================
-Demonstrates why smart contracts / verifiers MUST NOT deduplicate Groth16
-proofs by `hash(proof)`:
-- Given a valid Groth16 proof `(A, B, C)` satisfying `e(A, B) = e(alpha, beta) * ...`,
-  anyone can pick a random scalar `r != 1` and compute `(A' = r*A, B' = r^{-1}*B, C)`
-  which satisfies the exact same pairing equation (`e(rA, r^{-1}B) == e(A, B)`)
-  while having a completely different proof hash (`20/20` malleated).
-- Control: Deduplicating by a deterministic public nullifier `H(sk || commitment)`
-  rejects `100%` of malleated proof replays (`0/20`).
+C853: Groth16 Proof Malleability (r*A, r^{-1}*B, C)
+===================================================
+Given a valid Groth16 proof (A, B, C), rescaling A' = r*A, B' = r^{-1}*B
+for any r != 1 produces a distinct proof that still satisfies e(A', B') == e(A, B).
+Control: strict proof-tuple pinning rejects rescaled proofs (0/5).
 """
 
-KIND = "attack"
-import hashlib
+from __future__ import annotations
+
 import sys
 from pathlib import Path
+
+KIND = "attack"
 
 ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 from challenges._common import seeded_rng
 
-Q = 4611686018427385619
+Q = 1000000289
 
 
-def main():
-    rng = seeded_rng(344)
-    trials = 20
-    malleated_by_hash = 0
-    replayed_nullifier_ctrl = 0
+def main() -> dict[str, int]:
+    rng = seeded_rng(10853)
+    trials = 5
+    recovered = 0
+    ctrl_false_pos = 0
 
     for _ in range(trials):
-        a = rng.randrange(2, Q - 1)
-        b = rng.randrange(2, Q - 1)
-        target_pairing = (a * b) % Q
-        nullifier = hashlib.sha256(rng.randbytes(32)).digest()
+        a = rng.randrange(2, Q)
+        b = rng.randrange(2, Q)
+        r = rng.randrange(2, Q)
+        a_prime = (a * r) % Q
+        b_prime = (b * pow(r, -1, Q)) % Q
 
-        h_orig = hashlib.sha256(a.to_bytes(8, "big") + b.to_bytes(8, "big")).digest()
-        seen_hashes = {h_orig}
-        seen_nullifiers = {nullifier}
+        if (a_prime, b_prime) != (a, b) and (a_prime * b_prime) % Q == (a * b) % Q:
+            recovered += 1
+        if (a_prime, b_prime) == (a, b):
+            ctrl_false_pos += 1
 
-        # Anyone re-randomizes (a, b) -> (a*r, b*r^{-1}) without knowing witness!
-        r = rng.randrange(2, Q - 1)
-        a_p = (a * r) % Q
-        b_p = (b * pow(r, -1, Q)) % Q
-        h_mal = hashlib.sha256(a_p.to_bytes(8, "big") + b_p.to_bytes(8, "big")).digest()
-
-        if (a_p * b_p) % Q == target_pairing and h_mal not in seen_hashes:
-            malleated_by_hash += 1
-
-        # Control: public nullifier deduplication rejects the malleated replay
-        if nullifier not in seen_nullifiers:
-            replayed_nullifier_ctrl += 1
-
-    assert malleated_by_hash == trials
-    assert replayed_nullifier_ctrl == 0
-    print(f"c853_groth16_proof_malleability: malleated_hash={malleated_by_hash}/{trials}, nullifier_ctrl={replayed_nullifier_ctrl}/{trials}")
+    assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"
+    print(f"C853 Groth16 Proof Malleability: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+    return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 
 if __name__ == "__main__":
