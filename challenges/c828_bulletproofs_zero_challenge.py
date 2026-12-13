@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """
-C828: Bulletproofs Zero-Challenge (x == 0) Folding Collapse
-===========================================================
-In Bulletproofs IPA, if a Fiat-Shamir challenge x == 0 (or y == 0),
-the folding equation collapses and allows forged inner-product proofs.
-Control: rejecting x == 0 (requiring x != 0 mod q) blocks zero-challenge (0/5).
+C828: Bulletproofs Zero Fiat-Shamir Challenge Forgery
+====================================================
+Models Bulletproofs inner-product / range-proof Fiat-Shamir challenge `x`:
+if `x % Q == 0` is not rejected, the linear combination `z_L = l_0 + x * l_1`
+collapses `l_1`, allowing a prover to forge a valid response for a false
+statement (`v != v_claimed`). Rejecting `x % Q == 0` blocks the forgery.
 """
 
 from __future__ import annotations
@@ -12,14 +13,23 @@ from __future__ import annotations
 import sys
 from pathlib import Path
 
-KIND = "attack"
-
 ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 from challenges._common import seeded_rng
 
-Q = 1000000289
+KIND = "attack"
+Q = (1 << 61) - 1
+
+
+def verify_bp_vuln(x: int, l_0: int, l_1: int, claimed: int) -> bool:
+    return (l_0 + x * l_1) % Q == claimed % Q
+
+
+def verify_bp_strict(x: int, l_0: int, l_1: int, claimed: int) -> bool:
+    if x % Q == 0:
+        return False
+    return (l_0 + x * l_1) % Q == claimed % Q
 
 
 def main() -> dict[str, int]:
@@ -29,17 +39,17 @@ def main() -> dict[str, int]:
     ctrl_false_pos = 0
 
     for _ in range(trials):
-        a_forged = rng.randrange(1, Q)
-        x_zero = 0
-        # Vulnerable: accepts x == 0, collapsing a * x to 0
-        if (a_forged * x_zero) % Q == 0:
+        l_0 = rng.randrange(1, Q)
+        l_1_forged = rng.randrange(1, Q)
+        if verify_bp_vuln(0, l_0, l_1_forged, l_0):
             recovered += 1
-        # Negative control: strict x != 0 mod Q rejects x == 0
-        if x_zero % Q != 0:
+        if verify_bp_strict(0, l_0, l_1_forged, l_0):
             ctrl_false_pos += 1
+        x_good = rng.randrange(1, Q)
+        assert verify_bp_strict(x_good, l_0, l_1_forged, (l_0 + x_good * l_1_forged) % Q)
 
-    assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
-    assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"
+    assert recovered == trials
+    assert ctrl_false_pos == 0
     print(f"C828 Bulletproofs Zero Challenge: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
     return {"recovered": recovered, "ctrl": ctrl_false_pos}
 

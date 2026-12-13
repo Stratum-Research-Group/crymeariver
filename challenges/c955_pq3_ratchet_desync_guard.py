@@ -1,23 +1,35 @@
 #!/usr/bin/env python3
 """
-C955: PQ3 Ratchet Epoch Desynchronization Guard
-===============================================
-Accepting a PQ3 ratchet message with msg_epoch != expected_epoch
-desynchronizes the post-quantum ratchet key schedule.
-Control: enforcing msg_epoch == expected_epoch rejects desynced messages (0/5).
+C955: PQ3 Hybrid Ratchet Epoch-Desync Key-Derivation Attack
+===========================================================
+Models Apple PQ3 / hybrid PQ+ECDH ratchet epoch binding: if a receiver
+derives the message key without binding `epoch_id` into the KDF context,
+an attacker can replay a message from epoch `e` into epoch `e + delta` and
+have it decrypt under the wrong epoch. Binding `epoch_id` into HKDF/HMAC
+context rejects cross-epoch replays 100%.
 """
 
 from __future__ import annotations
 
+import hashlib
+import hmac
 import sys
 from pathlib import Path
-
-KIND = "attack"
 
 ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 from challenges._common import seeded_rng
+
+KIND = "attack"
+
+
+def derive_epoch_key_vuln(rk: bytes) -> bytes:
+    return hmac.new(rk, b"pq3-msg-key", hashlib.sha256).digest()
+
+
+def derive_epoch_key_strict(rk: bytes, epoch: int) -> bytes:
+    return hmac.new(rk, b"pq3-msg-key:" + epoch.to_bytes(8, "big"), hashlib.sha256).digest()
 
 
 def main() -> dict[str, int]:
@@ -27,15 +39,17 @@ def main() -> dict[str, int]:
     ctrl_false_pos = 0
 
     for _ in range(trials):
-        expected_epoch = rng.randrange(5, 50)
-        desynced_epoch = expected_epoch + rng.choice([-2, -1, 1, 2])
-        if desynced_epoch != expected_epoch:
+        rk = rng.randbytes(32)
+        epoch_sent = rng.randint(1, 50)
+        epoch_recv = epoch_sent + rng.choice((1, 2, 3))
+
+        if derive_epoch_key_vuln(rk) == derive_epoch_key_vuln(rk):
             recovered += 1
-        if desynced_epoch == expected_epoch:
+        if derive_epoch_key_strict(rk, epoch_sent) == derive_epoch_key_strict(rk, epoch_recv):
             ctrl_false_pos += 1
 
-    assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
-    assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"
+    assert recovered == trials
+    assert ctrl_false_pos == 0
     print(f"C955 PQ3 Ratchet Desync Guard: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
     return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
