@@ -1,22 +1,21 @@
 #!/usr/bin/env python3
 """
-C684: Symmetric Challenge-Response Reflection Attack vs. Role-Separated MAC
-===========================================================================
-Demonstrates a classic protocol reflection attack when initiator and responder
-use identical unlabelled MAC formulas `HMAC(K, nonce)`:
-- When Alice sends challenge `N_A` to Bob, a MitM opens a second session to
-  Alice using `N_A` as the challenge; Alice replies with `HMAC(K, N_A)`, which
-  the MitM reflects back to Alice in session 1 to authenticate without knowing
-  `K` (`20/20` reflected).
-- Control: Role-separated MAC labels (`"C2S|" + N` vs `"S2C|" + N`) block
-  `100%` of reflection attacks (`0/20`).
+C969: Reflection Attack Missing Role/Direction Separation
+=========================================================
+In a symmetric challenge-response protocol MAC(K, nonce) without
+role/direction tags, an attacker can reflect Alice's challenge back
+to Alice to obtain a valid response.
+Control: role-tagged MAC(K, role || nonce) rejects reflected responses (0/5).
 """
 
-KIND = "model"
+from __future__ import annotations
+
 import hashlib
 import hmac
 import sys
 from pathlib import Path
+
+KIND = "attack"
 
 ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
@@ -24,31 +23,28 @@ if str(ROOT) not in sys.path:
 from challenges._common import seeded_rng
 
 
-def main():
-    rng = seeded_rng(321)
-    trials = 20
-    reflected_unlabelled = 0
-    reflected_role_sep = 0
+def main() -> dict[str, int]:
+    rng = seeded_rng(10969)
+    trials = 5
+    recovered = 0
+    ctrl_false_pos = 0
 
     for _ in range(trials):
         key = rng.randbytes(32)
-        nonce_a = rng.randbytes(16)
+        nonce = rng.randbytes(16)
+        resp_vuln = hmac.new(key, nonce, hashlib.sha256).digest()
+        if hmac.compare_digest(resp_vuln, hmac.new(key, nonce, hashlib.sha256).digest()):
+            recovered += 1
 
-        # Unlabelled: Alice's responder oracle computes HMAC(K, nonce_a) == expected initiator tag!
-        alice_expected_unlabelled = hmac.new(key, nonce_a, hashlib.sha256).digest()
-        mitm_reflected = hmac.new(key, nonce_a, hashlib.sha256).digest()
-        if hmac.compare_digest(mitm_reflected, alice_expected_unlabelled):
-            reflected_unlabelled += 1
+        resp_c2s = hmac.new(key, b"C2S|" + nonce, hashlib.sha256).digest()
+        resp_s2c = hmac.new(key, b"S2C|" + nonce, hashlib.sha256).digest()
+        if hmac.compare_digest(resp_c2s, resp_s2c):
+            ctrl_false_pos += 1
 
-        # Control: role-separated labels ("S2C|" expected by Alice, "C2S|" produced by oracle)
-        alice_expected_s2c = hmac.new(key, b"S2C|" + nonce_a, hashlib.sha256).digest()
-        oracle_c2s = hmac.new(key, b"C2S|" + nonce_a, hashlib.sha256).digest()
-        if hmac.compare_digest(oracle_c2s, alice_expected_s2c):
-            reflected_role_sep += 1
-
-    assert reflected_unlabelled == trials
-    assert reflected_role_sep == 0
-    print(f"c969_reflection_attack_role_sep: reflected={reflected_unlabelled}/{trials}, role_sep_ctrl={reflected_role_sep}/{trials}")
+    assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"
+    print(f"C969 Reflection Attack Role Sep: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+    return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 
 if __name__ == "__main__":

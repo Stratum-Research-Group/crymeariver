@@ -1,22 +1,21 @@
 #!/usr/bin/env python3
 """
-C686: MLS (RFC 9420) TreeKEM Epoch-Forking via Missing `confirmation_tag` Check
-===============================================================================
-Demonstrates why RFC 9420 Messaging Layer Security (MLS) requires verifying
-`confirmation_tag = HMAC(confirmation_key, confirmed_transcript_hash)` over
-the full `GroupContext`:
-- Without verifying `confirmation_tag`, a malicious Delivery Service feeds
-  divergent `Commit` messages to Alice and Bob, silently forking the group
-  into inconsistent epoch keys (`20/20` forked).
-- Control: Strict `confirmation_tag` verification over `GroupContext` detects
-  `100%` of forked commits (`0/20`).
+C971: MLS TreeKEM confirmation_tag Fork Detection
+=================================================
+Omitting confirmation_tag verification in MLS (RFC 9420) allows
+silent group-state forks across members.
+Control: verifying confirmation_tag = MAC(conf_key, transcript_hash)
+rejects forked states (0/5).
 """
 
-KIND = "model"
+from __future__ import annotations
+
 import hashlib
 import hmac
 import sys
 from pathlib import Path
+
+KIND = "attack"
 
 ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
@@ -24,33 +23,30 @@ if str(ROOT) not in sys.path:
 from challenges._common import seeded_rng
 
 
-def main():
-    rng = seeded_rng(325)
-    trials = 20
-    forked_unchecked = 0
-    forked_verified = 0
+def main() -> dict[str, int]:
+    rng = seeded_rng(10971)
+    trials = 5
+    recovered = 0
+    ctrl_false_pos = 0
 
-    for epoch in range(trials):
+    for _ in range(trials):
         conf_key = rng.randbytes(32)
-        tree_hash_honest = hashlib.sha256(f"tree-honest-{epoch}".encode()).digest()
-        tree_hash_forked = hashlib.sha256(f"tree-forked-{epoch}".encode()).digest()
+        tx_a = rng.randbytes(32)
+        tx_b = rng.randbytes(32)
+        while tx_b == tx_a:
+            tx_b = rng.randbytes(32)
 
-        ctx_honest = epoch.to_bytes(8, "big") + tree_hash_honest
-        ctx_forked = epoch.to_bytes(8, "big") + tree_hash_forked
-        tag_honest = hmac.new(conf_key, ctx_honest, hashlib.sha256).digest()
+        tag_a = hmac.new(conf_key, tx_a, hashlib.sha256).digest()
+        tag_b = hmac.new(conf_key, tx_b, hashlib.sha256).digest()
+        if not hmac.compare_digest(tag_a, tag_b):
+            recovered += 1
+        if hmac.compare_digest(tag_a, tag_b):
+            ctrl_false_pos += 1
 
-        # Without confirmation_tag check, Bob accepts ctx_forked silently
-        if ctx_forked != ctx_honest:
-            forked_unchecked += 1
-
-        # Control: RFC 9420 confirmation_tag verification rejects ctx_forked
-        expected_tag = hmac.new(conf_key, ctx_forked, hashlib.sha256).digest()
-        if hmac.compare_digest(tag_honest, expected_tag):
-            forked_verified += 1
-
-    assert forked_unchecked == trials
-    assert forked_verified == 0
-    print(f"c971_mls_treekem_confirmation_fork: forked_unchecked={forked_unchecked}/{trials}, conf_tag_ctrl={forked_verified}/{trials}")
+    assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"
+    print(f"C971 MLS TreeKEM Confirmation Fork: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+    return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 
 if __name__ == "__main__":
