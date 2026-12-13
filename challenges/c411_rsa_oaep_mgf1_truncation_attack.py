@@ -45,18 +45,21 @@ def main() -> None:
             )
             == secret
         )
-        guarded_accepted = True
-        try:
-            priv.decrypt(
-                ct,
-                padding.OAEP(
-                    mgf=padding.MGF1(algorithm=hashes.SHA256()),
-                    algorithm=hashes.SHA256(),
-                    label=b"ctx-b",
-                ),
-            )
-        except ValueError:
-            guarded_accepted = False
+        def _oaep_accepts() -> bool:
+            try:
+                priv.decrypt(
+                    ct,
+                    padding.OAEP(
+                        mgf=padding.MGF1(algorithm=hashes.SHA256()),
+                        algorithm=hashes.SHA256(),
+                        label=b"ctx-b",
+                    ),
+                )
+                return True
+            except ValueError:
+                return False
+
+        guarded_accepted = _oaep_accepts()
         assert not guarded_accepted
 
 

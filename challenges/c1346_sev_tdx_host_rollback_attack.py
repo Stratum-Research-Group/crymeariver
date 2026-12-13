@@ -22,12 +22,15 @@ def main() -> None:
         ct = aead.encrypt(nonce, b"vm-state", ver.to_bytes(8, "big"))
         assert aead.decrypt(nonce, ct, ver.to_bytes(8, "big")) == b"vm-state"
 
+    def _sev_accepts(ct_in: bytes, ver_in: int) -> bool:
+        try:
+            aead.decrypt(nonce, ct_in, ver_in.to_bytes(8, "big"))
+            return True
+        except InvalidTag:
+            return False
+
     stale_ct = aead.encrypt(nonce, b"vm-state-old", (2).to_bytes(8, "big"))
-    guarded_accepted = True
-    try:
-        aead.decrypt(nonce, stale_ct, (5).to_bytes(8, "big"))
-    except InvalidTag:
-        guarded_accepted = False
+    guarded_accepted = _sev_accepts(stale_ct, 5)
     assert not guarded_accepted
 
 

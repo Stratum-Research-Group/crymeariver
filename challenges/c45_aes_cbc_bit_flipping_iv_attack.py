@@ -36,11 +36,14 @@ def main() -> None:
     gcm_ct = AESGCM(key).encrypt(iv[:12], pt, b"")
     evil_gcm_nonce = bytearray(iv[:12])
     evil_gcm_nonce[0] ^= 0x01
-    guarded_accepted = True
-    try:
-        AESGCM(key).decrypt(bytes(evil_gcm_nonce), gcm_ct, b"")
-    except InvalidTag:
-        guarded_accepted = False
+    def _gcm_accepts(nonce: bytes) -> bool:
+        try:
+            AESGCM(key).decrypt(nonce, gcm_ct, b"")
+            return True
+        except InvalidTag:
+            return False
+
+    guarded_accepted = _gcm_accepts(bytes(evil_gcm_nonce))
     assert not guarded_accepted
 
 

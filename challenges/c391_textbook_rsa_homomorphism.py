@@ -39,16 +39,19 @@ def main():
         padding.PSS(mgf=padding.MGF1(hashes.SHA256()), salt_length=padding.PSS.MAX_LENGTH),
         hashes.SHA256(),
     )
-    try:
-        key.public_key().verify(
-            sig_pss,
-            b"msg1msg2",
-            padding.PSS(mgf=padding.MGF1(hashes.SHA256()), salt_length=padding.PSS.MAX_LENGTH),
-            hashes.SHA256(),
-        )
-        pss_ctrl = 1
-    except Exception:
-        pass
+    def _verify_pss() -> int:
+        try:
+            key.public_key().verify(
+                sig_pss,
+                b"msg1msg2",
+                padding.PSS(mgf=padding.MGF1(hashes.SHA256()), salt_length=padding.PSS.MAX_LENGTH),
+                hashes.SHA256(),
+            )
+            return 1
+        except Exception:
+            return 0
+
+    pss_ctrl = _verify_pss()
 
     assert ok_forged == trials
     assert pss_ctrl == 0

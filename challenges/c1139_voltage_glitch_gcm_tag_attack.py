@@ -27,15 +27,18 @@ def main() -> None:
     rng = seeded_rng(905)
     key = hashlib.sha256(b"glitch-gcm-key").digest()
     aead = AESGCM(key)
+    def _gcm_rejects(nonce: bytes, forged: bytes) -> bool:
+        try:
+            aead.decrypt(nonce, forged, b"hdr")
+            return False
+        except InvalidTag:
+            return True
+
     for _ in range(5):
         nonce = rng.randbytes(12)
         ct = aead.encrypt(nonce, rng.randbytes(16), b"hdr")
         forged = ct[:-1] + bytes([ct[-1] ^ 0x01])
-        guarded_rejected = False
-        try:
-            aead.decrypt(nonce, forged, b"hdr")
-        except InvalidTag:
-            guarded_rejected = True
+        guarded_rejected = _gcm_rejects(nonce, forged)
         assert guarded_rejected
         assert not hmac.compare_digest(ct[-16:], forged[-16:])
 

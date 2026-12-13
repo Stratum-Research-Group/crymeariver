@@ -33,12 +33,15 @@ def main() -> None:
         clamped_s = unclamped_s & ~7
         assert (unclamped_s % 8) == lsb and (clamped_s % 8) == 0
 
+    def _x25519_accepts(pub: X25519PublicKey) -> bool:
+        try:
+            alice_priv.exchange(pub)
+            return True
+        except ValueError:
+            return False
+
     low_order = X25519PublicKey.from_public_bytes(b"\x01" + b"\x00" * 31)
-    guarded_accepted = True
-    try:
-        alice_priv.exchange(low_order)
-    except ValueError:
-        guarded_accepted = False
+    guarded_accepted = _x25519_accepts(low_order)
     assert not guarded_accepted
 
 
