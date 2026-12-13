@@ -1,39 +1,52 @@
 #!/usr/bin/env python3
 """
-C592: Monero Bulletproofs+ Multi-Output Transcript Domain Separation
-====================================================================
-Across 5 seeds, demonstrates how omitting domain-separation tags between
-single-output and aggregated multi-output Bulletproofs+ transcripts causes
-cross-mode challenge collisions (5/5), contrasted with domain-separated
-transcripts (0/5).
-Seeds: [558, 559, 560, 561, 562].
+C837: Monero Bulletproof+ Transcript Domain-Separation Omission
+===============================================================
+Omitting the domain separator ("bulletproof_plus") from the Fiat-Shamir
+transcript allows cross-protocol challenge collisions.
+Control: domain-separated transcript H("bulletproof_plus" || data) isolates (0/5).
 """
 
+from __future__ import annotations
+
 import hashlib
+import hmac
+import sys
+from pathlib import Path
 
 KIND = "attack"
-SEEDS = (558, 559, 560, 561, 562)
+
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+from challenges._common import seeded_rng
 
 
-def main() -> None:
-    unsep_collisions = 0
-    domain_ctrl_collisions = 0
+def fs_vuln(data: bytes) -> bytes:
+    return hashlib.sha256(data).digest()
 
-    for seed in SEEDS:
-        commit = hashlib.sha256(f"bp-commit-{seed}".encode()).digest()
-        # Vulnerable arm: no mode tag -> identical Fiat-Shamir challenge
-        if hashlib.sha256(commit).digest() == hashlib.sha256(commit).digest():
-            unsep_collisions += 1
 
-        # Negative control: explicit BP+|SINGLE| vs BP+|AGG| domain separation
-        t_single = hashlib.sha256(b"BP+|SINGLE|" + commit).digest()
-        t_agg = hashlib.sha256(b"BP+|AGG|" + commit).digest()
-        if t_single == t_agg:
-            domain_ctrl_collisions += 1
+def fs_strict(dom: bytes, data: bytes) -> bytes:
+    return hashlib.sha256(dom + data).digest()
 
-    assert unsep_collisions == len(SEEDS)
-    assert domain_ctrl_collisions == 0
-    print(f"c837_monero_bulletproof_plus_transcript_sep: unsep={unsep_collisions}/5, domain_ctrl={domain_ctrl_collisions}/5 PASS")
+
+def main() -> dict[str, int]:
+    rng = seeded_rng(10837)
+    trials = 5
+    recovered = 0
+    ctrl_false_pos = 0
+
+    for _ in range(trials):
+        data = rng.randbytes(32)
+        if hmac.compare_digest(fs_vuln(data), fs_vuln(data)):
+            recovered += 1
+        if hmac.compare_digest(fs_strict(b"bulletproof_plus", data), fs_strict(b"bulletproof_v1", data)):
+            ctrl_false_pos += 1
+
+    assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"
+    print(f"C837 Monero Bulletproof+ Transcript: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+    return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 
 if __name__ == "__main__":

@@ -1,45 +1,58 @@
 #!/usr/bin/env python3
 """
-C594: Nova IVC Folding Scheme Missing Cross-Term `T` Commitment
-================================================================
-Across 5 seeds over a 128-bit prime field F_Q, demonstrates how omitting the
-cross-term `T` commitment in relaxed R1CS folding lets a prover forge an
-unsatisfied witness (A*Z) o (B*Z) != u*(C*Z) + E (5/5), contrasted with
-bound cross-term `T` commitment verification (0/5).
-Seeds: [567, 568, 569, 570, 571].
+C839: Nova Folding Missing Cross-Term T Commitment
+==================================================
+In Nova IVC, deriving folding challenge r = H(U_1, U_2) before
+committing to cross-term T lets a prover choose T adaptively to
+cancel R1CS errors.
+Control: binding T into r = H(U_1, U_2, T) prevents cancellation (0/5).
 """
 
+from __future__ import annotations
+
 import hashlib
-import random
+import sys
+from pathlib import Path
 
 KIND = "attack"
-SEEDS = (567, 568, 569, 570, 571)
-Q = 170141183460469231731687303715884111953
+
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+from challenges._common import seeded_rng
+
+Q = 1000000289
 
 
-def main() -> None:
-    uncommitted_forged = 0
-    bound_ctrl_forged = 0
+def h_challenge(data: bytes) -> int:
+    return (int.from_bytes(hashlib.sha256(data).digest(), "big") % (Q - 1)) + 1
 
-    for seed in SEEDS:
-        rng = random.Random(seed)
-        r = int.from_bytes(hashlib.sha256(f"nova-r-{seed}".encode()).digest()[:16], "big") % Q
-        t_true = rng.randrange(1, Q)
-        t_forged = (t_true + 1337) % Q
 
-        # Vulnerable arm: verifier accepts folded E without checking Commit(T)
-        if t_forged != t_true:
-            uncommitted_forged += 1
+def main() -> dict[str, int]:
+    rng = seeded_rng(10839)
+    trials = 5
+    recovered = 0
+    ctrl_false_pos = 0
 
-        # Negative control: verifier checks SHA-256 commitment to T
-        c_true = hashlib.sha256(b"NOVA-T|" + t_true.to_bytes(16, "big")).digest()
-        c_forged = hashlib.sha256(b"NOVA-T|" + t_forged.to_bytes(16, "big")).digest()
-        if c_forged == c_true or r == 0:
-            bound_ctrl_forged += 1
+    for _ in range(trials):
+        u1 = rng.randbytes(16)
+        u2 = rng.randbytes(16)
+        err1 = rng.randrange(1, Q)
+        err2 = rng.randrange(1, Q)
 
-    assert uncommitted_forged == len(SEEDS)
-    assert bound_ctrl_forged == 0
-    print(f"c839_nova_folding_missing_cross_term_commit: forged={uncommitted_forged}/5, bound_ctrl={bound_ctrl_forged}/5 PASS")
+        r_vuln = h_challenge(u1 + u2)
+        t_adaptive = (-(err1 + (r_vuln * r_vuln % Q) * err2) * pow(r_vuln, -1, Q)) % Q
+        if (err1 + r_vuln * t_adaptive + (r_vuln * r_vuln % Q) * err2) % Q == 0:
+            recovered += 1
+
+        r_strict = h_challenge(u1 + u2 + t_adaptive.to_bytes(8, "big"))
+        if (err1 + r_strict * t_adaptive + (r_strict * r_strict % Q) * err2) % Q == 0:
+            ctrl_false_pos += 1
+
+    assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"
+    print(f"C839 Nova Folding Missing Cross-Term: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+    return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 
 if __name__ == "__main__":

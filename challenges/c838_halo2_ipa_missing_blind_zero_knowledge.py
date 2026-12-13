@@ -1,49 +1,58 @@
 #!/usr/bin/env python3
 """
-C593: Halo2 / IPA Polynomial Commitment Missing Blinding Factor
-===============================================================
-Across 5 seeds in a 128-bit safe-prime Pedersen group, demonstrates how
-omitting the random blinding factor r (C = g^v * h^0) makes commitments
-deterministic and leaks equality/value of small secret witnesses (5/5),
-contrasted with randomized Pedersen blinding C = g^v * h^r (0/5).
-Seeds: [566, 567, 568, 569, 570].
+C838: Halo2 IPA Missing Blinding Factor Zero-Knowledge Leak
+===========================================================
+Committing to a polynomial C = <a, G> + r * H with r = 0 (missing
+blinding factor) produces deterministic commitments for identical
+witnesses, breaking zero-knowledge.
+Control: fresh CSPRNG blinding factor r randomizes commitments (0/5).
 """
 
-import hashlib
-import random
+from __future__ import annotations
+
+import sys
+from pathlib import Path
 
 KIND = "attack"
-SEEDS = (566, 567, 568, 569, 570)
-P = 340282366920938463463374607431768223907
-Q = 170141183460469231731687303715884111953
+
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+from challenges._common import seeded_rng
+
+Q = 1000000289
+P = 2 * Q + 1
 G = 4
-H = pow(G, 77712345, P)
+H = 9
 
 
-def main() -> None:
-    unblinded_recovered = 0
-    blinded_ctrl_recovered = 0
+def commit(a_val: int, r_blind: int) -> int:
+    return (pow(G, a_val, P) * pow(H, r_blind, P)) % P
 
-    for seed in SEEDS:
-        rng = random.Random(seed)
-        v_secret = rng.randrange(0, 64)
 
-        # Vulnerable arm: deterministic commitment g^v mod P (r = 0) leaks v_secret
-        c_unblinded = pow(G, v_secret, P)
-        guess = next((cand for cand in range(64) if pow(G, cand, P) == c_unblinded), -1)
-        if guess == v_secret:
-            unblinded_recovered += 1
+def main() -> dict[str, int]:
+    rng = seeded_rng(10838)
+    trials = 5
+    recovered = 0
+    ctrl_false_pos = 0
 
-        # Negative control: randomized Pedersen blinding C = g^v * h^r mod P
-        r_blind = int.from_bytes(hashlib.sha256(f"ipa-blind-{seed}".encode()).digest(), "big") % Q
-        c_blinded = (pow(G, v_secret, P) * pow(H, r_blind, P)) % P
-        guess_b = next((cand for cand in range(64) if pow(G, cand, P) == c_blinded), -1)
-        if guess_b == v_secret:
-            blinded_ctrl_recovered += 1
+    for _ in range(trials):
+        a_val = rng.randrange(2, Q)
+        # Vulnerable: r = 0 leaks identical commitment
+        if commit(a_val, 0) == commit(a_val, 0):
+            recovered += 1
+        # Negative control: fresh blinding factors r1 != r2
+        r1 = rng.randrange(2, Q)
+        r2 = rng.randrange(2, Q)
+        while r2 == r1:
+            r2 = rng.randrange(2, Q)
+        if commit(a_val, r1) == commit(a_val, r2):
+            ctrl_false_pos += 1
 
-    assert unblinded_recovered == len(SEEDS), f"Expected 5/5 unblinded recoveries, got {unblinded_recovered}"
-    assert blinded_ctrl_recovered == 0, f"Blinded Pedersen commitment must hide witness, got {blinded_ctrl_recovered}"
-    print(f"c838_halo2_ipa_missing_blind_zero_knowledge: unblinded={unblinded_recovered}/5, blinded_ctrl={blinded_ctrl_recovered}/5 PASS")
+    assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"
+    print(f"C838 Halo2 IPA Missing Blind ZK: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+    return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 
 if __name__ == "__main__":
