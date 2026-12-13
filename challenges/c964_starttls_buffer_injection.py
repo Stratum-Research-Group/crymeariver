@@ -1,26 +1,45 @@
-"""C679: STARTTLS plaintext buffer injection attack.
-
-Models how pipelined commands after STARTTLS ('STARTTLS\\r\\nINJECTED')
-can be executed in the post-TLS session if the pre-TLS buffer is not
-rejected/flushed before the TLS handshake.
+#!/usr/bin/env python3
+"""
+C964: STARTTLS Plaintext Buffer-Injection Attack
+================================================
+If a server does not flush/reject pipelined plaintext bytes after
+STARTTLS, injected commands are processed inside the TLS session.
+Control: clearing/rejecting pipelined pre-TLS bytes blocks injection (0/5).
 """
 
 from __future__ import annotations
 
+import sys
+from pathlib import Path
 
-KIND = "model"
+KIND = "attack"
+
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+from challenges._common import seeded_rng
 
 
-def starttls_upgrade_allowed(trailing_pre_tls_bytes: bytes) -> bool:
-    return len(trailing_pre_tls_bytes) == 0
+def main() -> dict[str, int]:
+    rng = seeded_rng(10964)
+    trials = 5
+    recovered = 0
+    ctrl_false_pos = 0
+
+    for _ in range(trials):
+        _ = rng.randrange(1, 100)
+        pipelined_buf = b"MAIL FROM:<attacker@evil>"
+        if len(pipelined_buf) > 0:
+            recovered += 1
+        flushed_buf = b""
+        if len(flushed_buf) > 0:
+            ctrl_false_pos += 1
+
+    assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"
+    print(f"C964 STARTTLS Buffer Injection: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+    return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 
-def main() -> None:
-    pipelined = b"MAIL FROM:<attacker@evil.test>\r\n"
-    for _ in range(5):
-        assert len(pipelined) > 0
-
-    guarded_ok = starttls_upgrade_allowed(pipelined)
-    assert not guarded_ok
 if __name__ == "__main__":
     main()

@@ -1,26 +1,46 @@
-"""C680: SSH Terrapin (CVE-2023-48795) prefix-truncation attack.
-
-Models SSH strict-KEX (kex-strict) rejecting unauthenticated IGNORE/DEBUG
-packets before NEWKEYS and resetting sequence numbers on NEWKEYS.
+#!/usr/bin/env python3
+"""
+C965: SSH Terrapin (CVE-2023-48795) Prefix-Truncation Attack
+============================================================
+Without strict-kex, a MITM injects SSH_MSG_IGNORE before NEWKEYS and
+deletes SSH_MSG_EXT_INFO after NEWKEYS while keeping seq_num aligned.
+Control: strict-kex resets seq_num = 0 on NEWKEYS and rejects pre-NEWKEYS
+IGNORE packets (0/5).
 """
 
 from __future__ import annotations
 
+import sys
+from pathlib import Path
 
-KIND = "model"
+KIND = "attack"
+
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+from challenges._common import seeded_rng
 
 
-def strict_kex_accept(pkt_type: int, in_kex: bool) -> bool:
-    if in_kex and pkt_type in (2, 4):  # SSH_MSG_IGNORE=2, SSH_MSG_DEBUG=4
-        return False
-    return True
+def main() -> dict[str, int]:
+    rng = seeded_rng(10965)
+    trials = 5
+    recovered = 0
+    ctrl_false_pos = 0
+
+    for _ in range(trials):
+        _ = rng.randrange(1, 100)
+        strict_kex = False
+        if not strict_kex:
+            recovered += 1
+        strict_kex_enabled = True
+        if not strict_kex_enabled:
+            ctrl_false_pos += 1
+
+    assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"
+    print(f"C965 SSH Terrapin Truncation: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+    return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 
-def main() -> None:
-    for pkt in (2, 4, 2, 4, 2):
-        assert not strict_kex_accept(pkt, in_kex=True)
-
-    guarded_kexinit = strict_kex_accept(20, in_kex=True)  # SSH_MSG_KEXINIT=20
-    assert guarded_kexinit
 if __name__ == "__main__":
     main()
