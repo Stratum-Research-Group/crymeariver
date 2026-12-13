@@ -6,6 +6,10 @@
 - **Review & PCA:** Addressed review feedback (relative links, 3-trial HNP, Python 3.10+ notes, `README.md`, `requirements.txt`) and added pure-Python PCA side-channel analysis (`pca_analysis.py`).
 - **Proper Challenges & Hardening:** Added `C1`–`C24` (`challenges/`), `fpylll` BKZ-20 (`P-384 b=8`, `LWE n=20..40`), SageMath Coppersmith (`C7`, `beta=0.5`), ASCAD 1st/2nd-order CPA & PCA-Template (`C11`), `mlkem_keycheck` (`C13`), `RESULTS.md`, `pqc_and_formal/`, and renamed repo to `crymeariver`.
 
+## [13.0.0] - 2026-12-13
+### Added
+- Replaced template challenges across ECC, PQC, FHE, ZK, and hash-based families with domain-specific cryptanalysis implementations and negative controls, and added required `KIND` metadata across all 1,370 challenges.
+
 ## [1.0.0] - 2026-12-07
 ### Added
 - Complete `C1`–`C31` challenge suite with zero `[SKIP]` rows on a full run with SageMath, including:
