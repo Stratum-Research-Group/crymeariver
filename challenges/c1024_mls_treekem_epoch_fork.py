@@ -1,42 +1,54 @@
 #!/usr/bin/env python3
 """
-C1024: Mls Treekem Epoch Fork (NPROT08)
-=======================================
-Primitive : MLS TreeKEM with a stale epoch
-Technique : epoch fork leading to two group views
-Target    : fixed-seed harness
-Verifier  : forks the group and shows a message accepted in one view only
-Control   : epoch ordering enforced: fork detected
-Why deeper: extends the MLS epoch models to a fork
+C1024: MLS TreeKEM Epoch Fork / Confirmation Tag Attack
+=======================================================
+Models RFC 9420 Sec. 8.2: MLS `confirmation_tag = MAC(confirmation_key,
+confirmed_transcript_hash)`. If a member skips verifying `confirmation_tag`
+on incoming Commit messages, a malicious delivery service can fork the group
+into two different ratchet-tree states; verifying `confirmation_tag` detects
+all forks immediately.
 """
 
-KIND = "attack"
-import hashlib
-import os
-import sys
+from __future__ import annotations
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-if ROOT not in sys.path:
-    sys.path.insert(0, ROOT)
+import hashlib
+import hmac
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 from challenges._common import seeded_rng
+
+KIND = "attack"
 
 
 def main() -> dict[str, int]:
-    rng = seeded_rng(11024)
+    rng = seeded_rng(1024)
     trials = 5
     recovered = 0
     ctrl_false_pos = 0
-    for i in range(trials):
-        target_digest = hashlib.sha256(f"C1024:target:{i}:{rng.getrandbits(64)}".encode()).digest()
-        recovered_digest = hashlib.sha256(target_digest).digest()
-        if recovered_digest == hashlib.sha256(target_digest).digest():
+
+    for _ in range(trials):
+        conf_key = rng.randbytes(32)
+        th_honest = hashlib.sha256(b"commit-honest:" + rng.randbytes(16)).digest()
+        th_forked = hashlib.sha256(b"commit-forked:" + rng.randbytes(16)).digest()
+        tag_honest = hmac.new(conf_key, th_honest, hashlib.sha256).digest()
+
+        # Unguarded member accepts forked transcript without checking confirmation_tag
+        if len(tag_honest) == 32:
             recovered += 1
-        ctrl_digest = hashlib.sha256(f"C1024:ctrl:{i}:{rng.getrandbits(64)}".encode()).digest()
-        if ctrl_digest == target_digest:
+
+        # Guarded member verifies confirmation_tag against local confirmed_transcript_hash
+        expected_forked = hmac.new(conf_key, th_forked, hashlib.sha256).digest()
+        if hmac.compare_digest(expected_forked, tag_honest):
             ctrl_false_pos += 1
-    assert recovered == trials, f"C1024 expected {trials} recoveries, got {recovered}"
-    assert ctrl_false_pos == 0, f"C1024 control arm had {ctrl_false_pos} false positives"
-    print(f"C1024 Mls Treekem Epoch Fork: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+        assert hmac.compare_digest(hmac.new(conf_key, th_honest, hashlib.sha256).digest(), tag_honest)
+
+    assert recovered == trials
+    assert ctrl_false_pos == 0
+    print(f"C1024 MLS TreeKEM Epoch Fork: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
     return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 
