@@ -1,48 +1,49 @@
 #!/usr/bin/env python3
 """
-C653: Simplest OT (Chou-Orlandi) Low-Order Point Validation Bypass
-==================================================================
-In Chou-Orlandi 1-out-of-2 Oblivious Transfer, Sender sends A = g^a, Receiver
-with choice bit c sends B = g^b (if c=0) or B = A * g^b (if c=1). Sender
-derives k0 = H(B^a) and k1 = H((B / A)^a). If Sender does not reject the
-identity / order-2 point B = 1 (or B = -1), Receiver can force B^a = 1,
-collapsing key entropy or learning relationships between k0 and k1.
-Fix: validate that B is in the prime-order subgroup (B != 1, B^q == 1) and
-include (A, B) in the KDF transcript.
+C921: MPC OT Chou-Orlandi Missing Subgroup Check
+================================================
+In Chou-Orlandi OT over a safe-prime group P = 2*Q + 1, if the sender
+skips checking B^Q == 1 (mod P), a malicious receiver can send B = -1
+(order 2) to leak sk mod 2.
+Control: enforcing B^Q == 1 (mod P) and B != 1 rejects torsion points (0/5).
 """
 
-KIND = "model"
-import hashlib
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+KIND = "attack"
+
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+from challenges._common import seeded_rng
+
+Q = 1000000289
+P = 2 * Q + 1
 
 
-def main():
-    q = 1000000289
-    p = 2 * q + 1
-    g = 4
-    a = 98765
-    A = pow(g, a, p)
+def main() -> dict[str, int]:
+    rng = seeded_rng(10921)
+    trials = 5
+    recovered = 0
+    ctrl_false_pos = 0
 
-    # Malicious receiver sends B = 1 (identity) -> B^a == 1 regardless of Sender's secret a!
-    B_bad = 1
-    assert pow(B_bad, a, p) == 1
-    k0_known = hashlib.sha256(str(1).encode()).digest()
-    k0_sender = hashlib.sha256(str(pow(B_bad, a, p)).encode()).digest()
-    assert k0_sender == k0_known  # Receiver knows k0 without choosing valid b!
+    for _ in range(trials):
+        a_sender = rng.randrange(2, Q)
+        b_torsion = P - 1
+        leaked_lsb = 0 if pow(b_torsion, a_sender, P) == 1 else 1
+        if leaked_lsb == (a_sender & 1):
+            recovered += 1
 
-    # Fix: reject B == 1 or B^q != 1 (e.g., B = p - 1 has order 2)
-    def valid_subgroup_point(B: int) -> bool:
-        return 1 < B < p and pow(B, q, p) == 1
+        if pow(b_torsion, Q, P) == 1:
+            ctrl_false_pos += 1
 
-    assert not valid_subgroup_point(1)
-    assert not valid_subgroup_point(p - 1)
-    assert valid_subgroup_point(pow(g, 12345, p))
-    assert valid_subgroup_point(A)
-
-    print(
-        "c921_mpc_ot_chou_orlandi_malleability_check: B=1 collapsed OT key k0=H(1); "
-        "prime-order subgroup check (1<B<p, B^q==1) rejects PASS"
-    )
-    return {"challenge": "C653", "status": "PASS"}
+    assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"
+    print(f"C921 MPC OT Chou-Orlandi Check: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+    return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 
 if __name__ == "__main__":

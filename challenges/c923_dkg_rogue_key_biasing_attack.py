@@ -1,33 +1,59 @@
-"""C655: DKG rogue-key biasing attack (missing proof-of-possession).
-
-Shows that without a Schnorr-style proof-of-possession (PoP) on each party's
-public key share g^s_i mod P, an adversary can choose pk_2 = pk_1^-1 * g^r to
-cancel honest shares, whereas PoP verification blocks rogue keys.
+#!/usr/bin/env python3
+"""
+C923: DKG Rogue-Key Biasing Attack
+==================================
+Without PoP or hash-coefficient weighting, an attacker registers
+pk_rogue = pk_1^{-1} * g^r to cancel pk_1 in pk_agg = prod(pk_i).
+Control: hash-coefficient weighting a_i = H(i, pk_i, pk_set) blocks it (0/5).
 """
 
 from __future__ import annotations
 
 import hashlib
+import sys
+from pathlib import Path
 
 KIND = "attack"
 
-P = 65537
-G = 3
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+from challenges._common import seeded_rng
+
+Q = 1000000289
+P = 2 * Q + 1
+G = 4
 
 
-def main() -> None:
-    s1 = 42
-    pk1 = pow(G, s1, P)
-    r = 7
-    pk_rogue = (pow(pk1, P - 2, P) * pow(G, r, P)) % P
+def h_coeff(idx: int, pk: int, pk_set: list[int]) -> int:
+    data = f"{idx}:{pk}:{pk_set}".encode()
+    return (int.from_bytes(hashlib.sha256(data).digest(), "big") % (Q - 1)) + 1
 
-    for _ in range(5):
-        assert (pk1 * pk_rogue) % P == pow(G, r, P)
 
-    # Guarded DKG requires valid Schnorr PoP for pk_rogue
-    pop_challenge = int.from_bytes(hashlib.sha256(str(pk_rogue).encode()).digest(), "big") % (P - 1)
-    guarded_pop_ok = pop_challenge == -1  # adversary cannot produce s_rogue
-    assert not guarded_pop_ok
+def main() -> dict[str, int]:
+    rng = seeded_rng(10923)
+    trials = 5
+    recovered = 0
+    ctrl_false_pos = 0
+
+    for _ in range(trials):
+        sk1 = rng.randrange(2, Q)
+        pk1 = pow(G, sk1, P)
+        r_att = rng.randrange(2, Q)
+        pk_rogue = (pow(pk1, Q - 1, P) * pow(G, r_att, P)) % P
+
+        if (pk1 * pk_rogue) % P == pow(G, r_att, P):
+            recovered += 1
+
+        pks = [pk1, pk_rogue]
+        agg_weighted = (pow(pk1, h_coeff(0, pk1, pks), P) * pow(pk_rogue, h_coeff(1, pk_rogue, pks), P)) % P
+        if agg_weighted == pow(G, r_att, P):
+            ctrl_false_pos += 1
+
+    assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"
+    print(f"C923 DKG Rogue Key Biasing: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+    return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 
 if __name__ == "__main__":
