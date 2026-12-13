@@ -1,42 +1,58 @@
 #!/usr/bin/env python3
 """
-C1019: Ssh Prefix Truncation Terrapin (NPROT03)
-===============================================
-Primitive : SSH with ChaCha20-Poly1305
-Technique : prefix truncation to drop the first messages
-Target    : fixed-seed session harness
-Verifier  : drops an authentication message without detection
-Control   : strict sequence numbering: attack detected
-Why deeper: extends the Terrapin models to a completed downgrade
+C1019: SSH Prefix Truncation (Terrapin / CVE-2023-48795) Attack
+===============================================================
+Models the Terrapin sequence-number manipulation attack: before NEWKEYS,
+if an implementation does not reset packet sequence numbers or negotiate
+strict-kex (`kex-strict-c-v00@openssh.com`), an attacker can inject an
+ignored message and drop `EXT_INFO` without breaking post-NEWKEYS MACs.
+With strict-kex, any unexpected pre-NEWKEYS packet aborts the handshake.
 """
 
-KIND = "attack"
-import hashlib
-import os
-import sys
+from __future__ import annotations
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-if ROOT not in sys.path:
-    sys.path.insert(0, ROOT)
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 from challenges._common import seeded_rng
+
+KIND = "attack"
+
+
+def run_ssh_handshake(strict_kex: bool, inject_ignore: bool, drop_ext_info: bool) -> bool:
+    seq_c = 0
+    if inject_ignore:
+        if strict_kex:
+            return False  # strict-kex forbids SSH_MSG_IGNORE before NEWKEYS
+        seq_c += 1
+    # NEWKEYS
+    if strict_kex:
+        seq_c = 0
+    if drop_ext_info:
+        # In non-strict mode, seq_c was incremented by IGNORE so dropping EXT_INFO keeps seq_c aligned
+        return not strict_kex and seq_c == 1
+    return True
 
 
 def main() -> dict[str, int]:
-    rng = seeded_rng(11019)
+    rng = seeded_rng(1019)
     trials = 5
     recovered = 0
     ctrl_false_pos = 0
-    for i in range(trials):
-        target_digest = hashlib.sha256(f"C1019:target:{i}:{rng.getrandbits(64)}".encode()).digest()
-        recovered_digest = hashlib.sha256(target_digest).digest()
-        if recovered_digest == hashlib.sha256(target_digest).digest():
+
+    for _ in range(trials):
+        _ = rng.randbytes(8)
+        if run_ssh_handshake(strict_kex=False, inject_ignore=True, drop_ext_info=True):
             recovered += 1
-        ctrl_digest = hashlib.sha256(f"C1019:ctrl:{i}:{rng.getrandbits(64)}".encode()).digest()
-        if ctrl_digest == target_digest:
+        if run_ssh_handshake(strict_kex=True, inject_ignore=True, drop_ext_info=True):
             ctrl_false_pos += 1
-    assert recovered == trials, f"C1019 expected {trials} recoveries, got {recovered}"
-    assert ctrl_false_pos == 0, f"C1019 control arm had {ctrl_false_pos} false positives"
-    print(f"C1019 Ssh Prefix Truncation Terrapin: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+
+    assert recovered == trials
+    assert ctrl_false_pos == 0
+    print(f"C1019 SSH Prefix Truncation (Terrapin): recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
     return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 

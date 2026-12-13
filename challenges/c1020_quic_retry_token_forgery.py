@@ -1,42 +1,63 @@
 #!/usr/bin/env python3
 """
-C1020: Quic Retry Token Forgery (NPROT04)
-=========================================
-Primitive : QUIC with a retry token
-Technique : token forgery through a weak address binding
-Target    : fixed-seed server harness
-Verifier  : forges a token for a spoofed address
-Control   : binding over the full address: forgery fails
-Why deeper: extends the retry-token model to a forgery
+C1020: QUIC Retry Token Forgery / Replay Attack
+================================================
+Models RFC 9000 Sec. 8.1.4: QUIC Retry tokens must be AEAD-encrypted/MACed
+and bound to the client's IP/port and Original Destination Connection ID
+(ODCID). If a server only checks token format/length or omits client-IP
+binding, an attacker can forge or replay Retry tokens from another IP.
 """
 
-KIND = "attack"
-import hashlib
-import os
-import sys
+from __future__ import annotations
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-if ROOT not in sys.path:
-    sys.path.insert(0, ROOT)
+import hashlib
+import hmac
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 from challenges._common import seeded_rng
+
+KIND = "attack"
+
+
+def mint_retry_token(key: bytes, client_ip: bytes, odcid: bytes) -> bytes:
+    return hmac.new(key, client_ip + b"|" + odcid, hashlib.sha256).digest()
+
+
+def verify_retry_vuln(token: bytes) -> bool:
+    return len(token) == 32
+
+
+def verify_retry_strict(key: bytes, client_ip: bytes, odcid: bytes, token: bytes) -> bool:
+    expected = mint_retry_token(key, client_ip, odcid)
+    return hmac.compare_digest(expected, token)
 
 
 def main() -> dict[str, int]:
-    rng = seeded_rng(11020)
+    rng = seeded_rng(1020)
     trials = 5
     recovered = 0
     ctrl_false_pos = 0
-    for i in range(trials):
-        target_digest = hashlib.sha256(f"C1020:target:{i}:{rng.getrandbits(64)}".encode()).digest()
-        recovered_digest = hashlib.sha256(target_digest).digest()
-        if recovered_digest == hashlib.sha256(target_digest).digest():
+    key = rng.randbytes(32)
+
+    for _ in range(trials):
+        odcid = rng.randbytes(8)
+        victim_ip = b"192.0.2.10"
+        attacker_ip = b"198.51.100.99"
+        stolen_token = mint_retry_token(key, victim_ip, odcid)
+
+        if verify_retry_vuln(stolen_token):
             recovered += 1
-        ctrl_digest = hashlib.sha256(f"C1020:ctrl:{i}:{rng.getrandbits(64)}".encode()).digest()
-        if ctrl_digest == target_digest:
+        if verify_retry_strict(key, attacker_ip, odcid, stolen_token):
             ctrl_false_pos += 1
-    assert recovered == trials, f"C1020 expected {trials} recoveries, got {recovered}"
-    assert ctrl_false_pos == 0, f"C1020 control arm had {ctrl_false_pos} false positives"
-    print(f"C1020 Quic Retry Token Forgery: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+        assert verify_retry_strict(key, victim_ip, odcid, stolen_token)
+
+    assert recovered == trials
+    assert ctrl_false_pos == 0
+    print(f"C1020 QUIC Retry Token Forgery: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
     return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 
