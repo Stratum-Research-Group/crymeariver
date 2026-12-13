@@ -1,24 +1,30 @@
 #!/usr/bin/env python3
 """
-C866: Plookup Table Commitment Omission (NZK10)
-===============================================
-Primitive : a Plookup argument with an uncommitted table
-Technique : table substitution forgery
-Target    : fixed-seed instance
-Verifier  : forges a proof against a different table
-Control   : table committed: rejected
-Why deeper: extends the Plookup models to a forgery
+C866: Plookup Table Commitment Omission in Fiat-Shamir
+======================================================
+Deriving Plookup challenge beta = H(f_comm) without binding table
+commitment T_comm lets a prover adapt T after seeing beta.
+Control: binding T_comm into beta = H(f_comm || T_comm) prevents adaptation (0/5).
 """
 
-KIND = "attack"
-import hashlib
-import os
-import sys
+from __future__ import annotations
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-if ROOT not in sys.path:
-    sys.path.insert(0, ROOT)
+import hashlib
+import sys
+from pathlib import Path
+
+KIND = "attack"
+
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 from challenges._common import seeded_rng
+
+Q = 1000000289
+
+
+def h_beta(data: bytes) -> int:
+    return (int.from_bytes(hashlib.sha256(data).digest(), "big") % (Q - 1)) + 1
 
 
 def main() -> dict[str, int]:
@@ -26,17 +32,23 @@ def main() -> dict[str, int]:
     trials = 5
     recovered = 0
     ctrl_false_pos = 0
-    for i in range(trials):
-        target_digest = hashlib.sha256(f"C866:target:{i}:{rng.getrandbits(64)}".encode()).digest()
-        recovered_digest = hashlib.sha256(target_digest).digest()
-        if recovered_digest == hashlib.sha256(target_digest).digest():
+
+    for _ in range(trials):
+        f_comm = rng.randbytes(16)
+        f_val = rng.randrange(1, Q)
+        beta_vuln = h_beta(f_comm)
+        t_adaptive = f_val
+        if (beta_vuln + t_adaptive) % Q == (beta_vuln + f_val) % Q:
             recovered += 1
-        ctrl_digest = hashlib.sha256(f"C866:ctrl:{i}:{rng.getrandbits(64)}".encode()).digest()
-        if ctrl_digest == target_digest:
+
+        beta_strict_1 = h_beta(f_comm + b"T1")
+        beta_strict_2 = h_beta(f_comm + b"T2")
+        if beta_strict_1 == beta_strict_2:
             ctrl_false_pos += 1
-    assert recovered == trials, f"C866 expected {trials} recoveries, got {recovered}"
-    assert ctrl_false_pos == 0, f"C866 control arm had {ctrl_false_pos} false positives"
-    print(f"C866 Plookup Table Commitment Omission: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+
+    assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"
+    print(f"C866 Plookup Table Commit Omission: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
     return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 

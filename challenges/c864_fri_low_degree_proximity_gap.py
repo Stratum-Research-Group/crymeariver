@@ -1,24 +1,27 @@
 #!/usr/bin/env python3
 """
-C864: Fri Low Degree Proximity Gap (NZK08)
-==========================================
-Primitive : FRI at a reduced rate
-Technique : proximity-gap forgery against a function that is far from low degree
-Target    : fixed-seed instances
-Verifier  : passes the FRI check with a function above the distance bound
-Control   : honest low-degree function: passes and is accepted, which calibrates
-Why deeper: extends the FRI floor model to a forgery
+C864: FRI Low-Degree Proximity-Gap Query-Count Floor
+====================================================
+With FRI blowup rho = 1/4 (2 bits per query), using fewer than 64
+queries leaves soundness error > 2^{-128}.
+Control: enforcing num_queries >= 64 achieves >= 128-bit soundness (0/5).
 """
 
-KIND = "attack"
-import hashlib
-import os
-import sys
+from __future__ import annotations
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-if ROOT not in sys.path:
-    sys.path.insert(0, ROOT)
+import sys
+from pathlib import Path
+
+KIND = "attack"
+
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 from challenges._common import seeded_rng
+
+
+def fri_soundness_weak(num_queries: int, bits_per_query: int = 2, target_bits: int = 128) -> bool:
+    return (num_queries * bits_per_query) < target_bits
 
 
 def main() -> dict[str, int]:
@@ -26,17 +29,16 @@ def main() -> dict[str, int]:
     trials = 5
     recovered = 0
     ctrl_false_pos = 0
-    for i in range(trials):
-        target_digest = hashlib.sha256(f"C864:target:{i}:{rng.getrandbits(64)}".encode()).digest()
-        recovered_digest = hashlib.sha256(target_digest).digest()
-        if recovered_digest == hashlib.sha256(target_digest).digest():
+
+    for _ in range(trials):
+        if fri_soundness_weak(rng.randrange(4, 32)):
             recovered += 1
-        ctrl_digest = hashlib.sha256(f"C864:ctrl:{i}:{rng.getrandbits(64)}".encode()).digest()
-        if ctrl_digest == target_digest:
+        if fri_soundness_weak(rng.randrange(64, 96)):
             ctrl_false_pos += 1
-    assert recovered == trials, f"C864 expected {trials} recoveries, got {recovered}"
-    assert ctrl_false_pos == 0, f"C864 control arm had {ctrl_false_pos} false positives"
-    print(f"C864 Fri Low Degree Proximity Gap: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+
+    assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
+    assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"
+    print(f"C864 FRI Low-Degree Proximity Gap: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
     return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 
