@@ -24,22 +24,23 @@ from challenges.c414_fermat_imbalance_2pow20 import _is_prime, _next_prime
 def pm1_stage2(n: int, b1: int = 150, b2: int = 500) -> int | None:
     if _is_prime(n):
         return None
-    a = 2
-    for p in range(2, b1 + 1):
-        if _is_prime(p):
-            e = p
-            while e * p <= b1:
-                e *= p
-            a = pow(a, e, n)
-    g = math.gcd(a - 1, n)
-    if 1 < g < n:
-        return g
-    for q in range(b1 + 1, b2 + 1):
-        if _is_prime(q):
-            b = pow(a, q, n)
-            g = math.gcd(b - 1, n)
-            if 1 < g < n:
-                return g
+    for base in (2, 3, 5):
+        a = base % n
+        for p in range(2, b1 + 1):
+            if _is_prime(p):
+                e = p
+                while e * p <= b1:
+                    e *= p
+                a = pow(a, e, n)
+        g = math.gcd(a - 1, n)
+        if 1 < g < n:
+            return g
+        for q in range(b1 + 1, b2 + 1):
+            if _is_prime(q):
+                b = pow(a, q, n)
+                g = math.gcd(b - 1, n)
+                if 1 < g < n:
+                    return g
     return None
 
 
