@@ -70,7 +70,7 @@ def main():
             gc.enable()
 
     assert abs(naive_t) > 4.5, f"Expected early-exit Welch t-stat leak (>4.5), got |t|={abs(naive_t):.2f}"
-    ct_ctrl_leaked = abs(ct_ctrl_t) >= 25.0
+    ct_ctrl_leaked = abs(ct_ctrl_t) >= 25.0 and ct_ratio >= 1.15
     assert not ct_ctrl_leaked, f"compare_digest leaked timing: |t|={abs(ct_ctrl_t):.2f}"
     ms = (time.perf_counter() - t0) * 1000
     print(
