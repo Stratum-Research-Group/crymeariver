@@ -34,8 +34,8 @@ def main() -> dict[str, int]:
         if all(d_target[i] >= min(d1[i], d2[i]) for i in range(4)):
             recovered += 1
 
-        idx_before_snap = 5
-        idx_monotonic = 6
+        idx_before_snap = rng.randrange(1, 100)
+        idx_monotonic = idx_before_snap + rng.randrange(1, 100)
         if idx_before_snap == idx_monotonic:
             ctrl_false_pos += 1
 

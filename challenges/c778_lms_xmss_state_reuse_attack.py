@@ -33,7 +33,8 @@ def main() -> dict[str, int]:
         if all(d_target[i] >= min(d1[i], d2[i]) for i in range(4)):
             recovered += 1
 
-        idx1, idx2 = 0, 1
+        idx1 = rng.randrange(0, 100)
+        idx2 = idx1 + rng.randrange(1, 100)
         if idx1 == idx2:
             ctrl_false_pos += 1
 
