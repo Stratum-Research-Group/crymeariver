@@ -34,7 +34,8 @@ def main() -> dict[str, int]:
         if ((a + b - c_cancel) + (a * b - c_cancel)) == 0:
             recovered += 1
 
-        q_add, q_mul = 1, 1
+        q_add = rng.choice((1, 2))
+        q_mul = rng.choice((1, 2))
         if (q_add * q_mul) == 0:
             ctrl_false_pos += 1
 

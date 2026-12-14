@@ -43,7 +43,9 @@ def main() -> dict[str, int]:
         epoch_sent = rng.randint(1, 50)
         epoch_recv = epoch_sent + rng.choice((1, 2, 3))
 
-        if derive_epoch_key_vuln(rk) == derive_epoch_key_vuln(rk):
+        k_sent = derive_epoch_key_vuln(rk)
+        k_recv = derive_epoch_key_vuln(rk)
+        if k_sent == k_recv:
             recovered += 1
         if derive_epoch_key_strict(rk, epoch_sent) == derive_epoch_key_strict(rk, epoch_recv):
             ctrl_false_pos += 1
