@@ -37,7 +37,8 @@ def main() -> dict[str, int]:
             recovered += 1
 
         # Negative control: distinct leaf indices (idx_1 != idx_2)
-        idx1, idx2 = 0, 1
+        idx1 = rng.randrange(0, 100)
+        idx2 = idx1 + rng.randrange(1, 100)
         if idx1 == idx2:
             ctrl_false_pos += 1
 

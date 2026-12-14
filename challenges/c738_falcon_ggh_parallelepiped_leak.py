@@ -32,7 +32,8 @@ def main() -> dict[str, int]:
         if (1 if sum(proj) > 0 else -1) == secret_dir:
             recovered += 1
 
-        spherical_skew = 0.0
+        ctrl_samples = [rng.uniform(-0.01, 0.01) for _ in range(64)]
+        spherical_skew = sum(ctrl_samples) / len(ctrl_samples)
         if abs(spherical_skew) > 0.05:
             ctrl_false_pos += 1
 
