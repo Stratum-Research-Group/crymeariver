@@ -1574,7 +1574,7 @@
 | `C817` | `c817_r1cs_booleanity_omission.py` | `zk_verifiable` | `attack` | `self-built` | `self_check` | C817: R1CS Booleanity b * (b - 1) == 0 Omission |
 | `C818` | `c818_circom_unassigned_output_signal.py` | `zk_verifiable` | `attack` | `self-built` | `self_check` | C818: Circom Unassigned / Unconstrained Output Signal (<-- vs <==) |
 | `C819` | `c819_halo2_advice_unconstrained_cell.py` | `zk_verifiable` | `attack` | `self-built` | `self_check` | C819: Halo2 Advice-Cell Selector-Gate Omission |
-| `C820` | `c820_stark_deep_ali_z_in_domain.py` | `zk_verifiable` | `attack` | `self-built` | `self_check` | C820: STARK DEEP-ALI Out-of-Domain Point z in Domain Attack |
+| `C820` | `c820_stark_deep_ali_z_in_domain.py` | `zk_verifiable` | `attack` | `self-built` | `self_check` | C820: STARK DEEP-ALI Out-of-Domain Point `z in H` Forgery |
 | `C821` | `c821_recursive_snark_pasta_field_wrap.py` | `zk_verifiable` | `attack` | `self-built` | `self_check` | C821: Recursive SNARK Pasta (Pallas/Vesta) Field-Wrap Guard |
 | `C822` | `c822_plonk_custom_gate_selector_overlap.py` | `zk_verifiable` | `attack` | `self-built` | `self_check` | C822: PLONK Custom-Gate Selector Overlap Guard |
 | `C823` | `c823_fri_low_degree_query_floor.py` | `zk_verifiable` | `attack` | `self-built` | `self_check` | C823: FRI Low-Degree Query-Count Floor Guard |
@@ -1673,7 +1673,7 @@
 | `C916` | `c916_timelock_puzzle_rsw_missing_phi_wipe.py` | `protocols_mpc` | `attack` | `self-built` | `self_check` | C916: RSW Time-Lock Puzzle Missing phi(N) Wipe Shortcut |
 | `C917` | `c917_commit_reveal_front_running_missing_salt.py` | `protocols_mpc` | `attack` | `self-built` | `self_check` | C917: Commit-Reveal Front-Running Missing Salt |
 | `C918` | `c918_sealed_bid_auction_missing_deposit_abort.py` | `protocols_mpc` | `attack` | `self-built` | `self_check` | C918: Sealed-Bid Auction Missing Deposit Abort Attack |
-| `C919` | `c919_randomness_beacon_last_revealer_bias.py` | `protocols_mpc` | `attack` | `self-built` | `self_check` | C919: Randomness Beacon Last-Revealer Abort Bias |
+| `C919` | `c919_randomness_beacon_last_revealer_bias.py` | `protocols_mpc` | `attack` | `self-built` | `self_check` | C919: Randomness Beacon Last-Revealer Biasing Attack |
 | `C920` | `c920_mpc_frost_musig2_rogue_key_aggregation.py` | `protocols_mpc` | `attack` | `self-built` | `self_check` | C920: MPC FROST / MuSig2 Rogue-Key Aggregation Attack |
 | `C921` | `c921_mpc_ot_chou_orlandi_malleability_check.py` | `protocols_mpc` | `attack` | `self-built` | `self_check` | C921: MPC OT Chou-Orlandi Missing Subgroup Check |
 | `C922` | `c922_tuf_root_rotation_threshold_guard.py` | `protocols_mpc` | `attack` | `self-built` | `self_check` | C922: TUF Root-Rotation Threshold Guard |
@@ -1705,7 +1705,7 @@
 | `C948` | `c948_bluetooth_ble_knob_entropy_downgrade.py` | `protocols_mpc` | `attack` | `self-built` | `self_check` | C948: Bluetooth KNOB Entropy-Length Downgrade Attack |
 | `C949` | `c949_hpke_rfc9180_export_context_binding.py` | `protocols_mpc` | `attack` | `self-built` | `self_check` | C949: HPKE (RFC 9180) Export Context-Binding Omission |
 | `C950` | `c950_noise_protocol_ik_kci_ephemeral_binding.py` | `protocols_mpc` | `attack` | `self-built` | `self_check` | C950: Noise Protocol IK KCI Ephemeral-Key Binding Guard |
-| `C951` | `c951_wireguard_cookie_mac2_under_load_dos.py` | `protocols_mpc` | `attack` | `self-built` | `self_check` | C951: WireGuard Cookie mac2 Under-Load DoS Guard |
+| `C951` | `c951_wireguard_cookie_mac2_under_load_dos.py` | `protocols_mpc` | `attack` | `self-built` | `self_check` | C951: WireGuard Under-Load Cookie (mac2) Verification Bypass |
 | `C952` | `c952_ssh_ca_missing_principals_wildcard_bypass.py` | `protocols_mpc` | `attack` | `self-built` | `self_check` | C952: SSH CA Certificate Empty-Principals / Wildcard Bypass |
 | `C953` | `c953_tee_tcb_downgrade.py` | `protocols_mpc` | `attack` | `self-built` | `self_check` | C953: TEE Attestation TCB SVN Downgrade Attack |
 | `C954` | `c954_mls_epoch_fork_race.py` | `protocols_mpc` | `attack` | `self-built` | `self_check` | C954: MLS (RFC 9420) Epoch Fork Race Attack |
@@ -1724,7 +1724,7 @@
 | `C967` | `c967_ssh_terrapin_cve_2023_48795.py` | `protocols_mpc` | `attack` | `self-built` | `self_check` | C967: SSH Terrapin CVE-2023-48795 strict-kex Guard |
 | `C968` | `c968_crime_breach_compression_oracle.py` | `protocols_mpc` | `attack` | `self-built` | `self_check` | C968: CRIME / BREACH Compression-Oracle Secret Extraction |
 | `C969` | `c969_reflection_attack_role_sep.py` | `protocols_mpc` | `attack` | `self-built` | `self_check` | C969: Reflection Attack Missing Role/Direction Separation |
-| `C970` | `c970_quic_retry_token_forgery.py` | `protocols_mpc` | `attack` | `self-built` | `self_check` | C970: QUIC Retry-Token Integrity-Tag Forgery (RFC 9001) |
+| `C970` | `c970_quic_retry_token_forgery.py` | `protocols_mpc` | `attack` | `self-built` | `self_check` | C970: QUIC Retry Token Client-IP Binding Bypass |
 | `C971` | `c971_mls_treekem_confirmation_fork.py` | `protocols_mpc` | `attack` | `self-built` | `self_check` | C971: MLS TreeKEM confirmation_tag Fork Detection |
 | `C972` | `c972_tls13_keyupdate_seq_reset.py` | `protocols_mpc` | `attack` | `self-built` | `self_check` | C972: TLS 1.3 KeyUpdate Sequence-Number Reset Nonce Reuse |
 | `C973` | `c973_tls12_triple_handshake_ems.py` | `protocols_mpc` | `attack` | `self-built` | `self_check` | C973: TLS 1.2 Triple Handshake Missing Extended Master Secret (RFC 7627) |

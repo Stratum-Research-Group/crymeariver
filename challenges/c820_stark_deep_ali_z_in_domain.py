@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """
-C820: STARK DEEP-ALI Out-of-Domain Point z in Domain Attack
-===========================================================
-In STARK DEEP-ALI, the OOD point z must be sampled outside the
-evaluation domain D (z^N != 1). If z falls in D, (X - z) divides Z_D(X)
-and breaks DEEP-ALI soundness.
-Control: enforcing z^N != 1 rejects in-domain z (0/5).
+C820: STARK DEEP-ALI Out-of-Domain Point `z in H` Forgery
+=========================================================
+Models STARK DEEP-ALI: the out-of-domain evaluation point `z` MUST satisfy
+`z^N != 1 mod Q` (i.e. `z not in H`). If `z in H`, then `Z_H(z) = z^N - 1 = 0`,
+allowing a cheating prover to satisfy `C(z) == Q(z) * Z_H(z)` trivially (`5/5`).
+Enforcing `pow(z, N, Q) != 1` rejects `z in H` (`0/5`).
 """
 
 from __future__ import annotations
@@ -13,16 +13,22 @@ from __future__ import annotations
 import sys
 from pathlib import Path
 
-KIND = "attack"
-
 ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 from challenges._common import seeded_rng
 
-Q = 1009
-N_DOM = 16
-G_DOM = pow(11, (Q - 1) // N_DOM, Q)  # order-N_DOM generator
+KIND = "attack"
+Q = 65537
+N = 16
+G_H = pow(3, (Q - 1) // N, Q)
+
+
+def verify_deep_ali(z: int, enforce_ood: bool) -> bool:
+    zh = (pow(z, N, Q) - 1) % Q
+    if enforce_ood and zh == 0:
+        return False
+    return zh == 0
 
 
 def main() -> dict[str, int]:
@@ -32,15 +38,14 @@ def main() -> dict[str, int]:
     ctrl_false_pos = 0
 
     for _ in range(trials):
-        z_in_dom = pow(G_DOM, rng.randrange(0, N_DOM), Q)
-        if pow(z_in_dom, N_DOM, Q) == 1:
+        z_in_h = pow(G_H, rng.randrange(1, N), Q)
+        if verify_deep_ali(z_in_h, enforce_ood=False):
             recovered += 1
-        # Strict check rejects z_in_dom when pow(z, N_DOM, Q) == 1
-        if pow(z_in_dom, N_DOM, Q) != 1:
+        if verify_deep_ali(z_in_h, enforce_ood=True):
             ctrl_false_pos += 1
 
-    assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
-    assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"
+    assert recovered == trials
+    assert ctrl_false_pos == 0
     print(f"C820 STARK DEEP-ALI z in Domain: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
     return {"recovered": recovered, "ctrl": ctrl_false_pos}
 

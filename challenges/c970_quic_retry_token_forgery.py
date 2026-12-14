@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """
-C970: QUIC Retry-Token Integrity-Tag Forgery (RFC 9001)
-=======================================================
-Skipping QUIC Retry integrity-tag verification lets an attacker forge
-Retry packets with arbitrary address-validation tokens.
-Control: verifying the Retry integrity tag rejects forged packets (0/5).
+C970: QUIC Retry Token Client-IP Binding Bypass
+===============================================
+Models RFC 9000 Sec. 8.1.4: if a QUIC server verifies only the Retry token
+MAC over `ODCID` without binding `client_ip`, an attacker can replay a
+captured token from `attacker_ip != victim_ip` (`5/5` bypasses). Binding
+`client_ip` into the HMAC rejects cross-IP replay (`0/5`).
 """
 
 from __future__ import annotations
@@ -14,12 +15,17 @@ import hmac
 import sys
 from pathlib import Path
 
-KIND = "attack"
-
 ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 from challenges._common import seeded_rng
+
+KIND = "attack"
+
+
+def mint_token(key: bytes, ip: bytes, odcid: bytes, bind_ip: bool) -> bytes:
+    msg = (ip + b"|" + odcid) if bind_ip else odcid
+    return hmac.new(key, msg, hashlib.sha256).digest()[:16]
 
 
 def main() -> dict[str, int]:
@@ -27,20 +33,23 @@ def main() -> dict[str, int]:
     trials = 5
     recovered = 0
     ctrl_false_pos = 0
+    key = rng.randbytes(32)
 
     for _ in range(trials):
-        retry_key = rng.randbytes(16)
         odcid = rng.randbytes(8)
-        expected_tag = hmac.new(retry_key, odcid, hashlib.sha256).digest()[:16]
-        forged_tag = b"\x00" * 16
+        victim_ip = b"192.0.2.10"
+        attacker_ip = b"198.51.100.77"
 
-        if len(forged_tag) == 16:
+        tok_vuln = mint_token(key, victim_ip, odcid, bind_ip=False)
+        if hmac.compare_digest(mint_token(key, attacker_ip, odcid, bind_ip=False), tok_vuln):
             recovered += 1
-        if hmac.compare_digest(forged_tag, expected_tag):
+
+        tok_strict = mint_token(key, victim_ip, odcid, bind_ip=True)
+        if hmac.compare_digest(mint_token(key, attacker_ip, odcid, bind_ip=True), tok_strict):
             ctrl_false_pos += 1
 
-    assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
-    assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"
+    assert recovered == trials
+    assert ctrl_false_pos == 0
     print(f"C970 QUIC Retry Token Forgery: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
     return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
