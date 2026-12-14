@@ -22,6 +22,10 @@ from challenges._common import seeded_rng
 Q = 1000000289
 
 
+def _plonk_step(z0: int, z1: int, num: int, den: int) -> bool:
+    return (z1 * den) % Q == (z0 * num) % Q
+
+
 def main() -> dict[str, int]:
     rng = seeded_rng(10840)
     trials = 5
@@ -31,11 +35,9 @@ def main() -> dict[str, int]:
     for _ in range(trials):
         num = rng.randrange(2, Q)
         den = rng.randrange(2, Q)
-        z0, z1 = 0, 0
-
-        if (z1 * den) % Q == (z0 * num) % Q:
+        if _plonk_step(0, 0, num, den):
             recovered += 1
-        if z0 == 1 and (z1 * den) % Q == (z0 * num) % Q:
+        if _plonk_step(1, 0, num, den):
             ctrl_false_pos += 1
 
     assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"

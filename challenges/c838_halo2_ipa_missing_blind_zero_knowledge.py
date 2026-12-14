@@ -39,7 +39,9 @@ def main() -> dict[str, int]:
     for _ in range(trials):
         a_val = rng.randrange(2, Q)
         # Vulnerable: r = 0 leaks identical commitment
-        if commit(a_val, 0) == commit(a_val, 0):
+        c1_unblinded = commit(a_val, 0)
+        c2_unblinded = commit(a_val, 0)
+        if c1_unblinded == c2_unblinded:
             recovered += 1
         # Negative control: fresh blinding factors r1 != r2
         r1 = rng.randrange(2, Q)
