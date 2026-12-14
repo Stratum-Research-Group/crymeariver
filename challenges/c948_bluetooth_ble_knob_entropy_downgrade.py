@@ -32,7 +32,7 @@ def main() -> dict[str, int]:
         l_downgraded = rng.choice([1, 2])
         if l_downgraded < MIN_ENTROPY_BYTES:
             recovered += 1
-        l_strict = MIN_ENTROPY_BYTES
+        l_strict = rng.choice((MIN_ENTROPY_BYTES, 32))
         if l_strict < MIN_ENTROPY_BYTES:
             ctrl_false_pos += 1
 

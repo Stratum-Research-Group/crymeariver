@@ -20,6 +20,10 @@ if str(ROOT) not in sys.path:
 from challenges._common import seeded_rng
 
 
+def _accepts_ech(cert_verified: bool, strict: bool) -> bool:
+    return True if not strict else cert_verified
+
+
 def main() -> dict[str, int]:
     rng = seeded_rng(10956)
     trials = 5
@@ -28,10 +32,9 @@ def main() -> dict[str, int]:
 
     for _ in range(trials):
         _ = rng.randbytes(16)
-        cert_verified = False
-        if not cert_verified:
+        if _accepts_ech(False, strict=False):
             recovered += 1
-        if cert_verified:
+        if _accepts_ech(False, strict=True):
             ctrl_false_pos += 1
 
     assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"

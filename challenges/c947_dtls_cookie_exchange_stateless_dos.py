@@ -22,6 +22,10 @@ if str(ROOT) not in sys.path:
 from challenges._common import seeded_rng
 
 
+def _accepts_dtls(cookie: bytes, expected: bytes, strict: bool) -> bool:
+    return True if not strict else hmac.compare_digest(cookie, expected)
+
+
 def main() -> dict[str, int]:
     rng = seeded_rng(10947)
     trials = 5
@@ -35,11 +39,9 @@ def main() -> dict[str, int]:
         expected_cookie = hmac.new(server_secret, client_ip + client_rand, hashlib.sha256).digest()
         spoofed_cookie = b""
 
-        # Vulnerable: accepts empty/missing cookie
-        if len(spoofed_cookie) == 0:
+        if _accepts_dtls(spoofed_cookie, expected_cookie, strict=False):
             recovered += 1
-        # Strict: verifies stateless HMAC cookie
-        if hmac.compare_digest(spoofed_cookie, expected_cookie):
+        if _accepts_dtls(spoofed_cookie, expected_cookie, strict=True):
             ctrl_false_pos += 1
 
     assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"

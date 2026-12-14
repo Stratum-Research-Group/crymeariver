@@ -20,6 +20,10 @@ if str(ROOT) not in sys.path:
 from challenges._common import seeded_rng
 
 
+def _abort_attributed(cheater_id: int, strict: bool) -> bool:
+    return False if not strict else cheater_id > 0
+
+
 def main() -> dict[str, int]:
     rng = seeded_rng(10931)
     trials = 5
@@ -28,13 +32,9 @@ def main() -> dict[str, int]:
 
     for _ in range(trials):
         cheater_id = rng.randrange(1, 5)
-        # Vulnerable: unattributed abort lets cheater retry
-        attributed = None
-        if attributed is None:
+        if not _abort_attributed(cheater_id, strict=False):
             recovered += 1
-        # Mitigated: identifiable abort excludes cheater_id
-        attributed_strict = cheater_id
-        if attributed_strict is None:
+        if not _abort_attributed(cheater_id, strict=True):
             ctrl_false_pos += 1
 
     assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
