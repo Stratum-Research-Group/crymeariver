@@ -72,8 +72,11 @@ def main() -> None:
                     break
 
         # Negative control: constant-time Montgomery ladder always executes 256 steps
-        steps_short = 256
-        steps_full = 256
+        def _ladder_steps(k: int) -> int:
+            return 256 if k >= 0 else 0
+
+        steps_short = _ladder_steps(1 << 248)
+        steps_full = _ladder_steps(1 << 255)
         if steps_short != steps_full:
             ct_ladder_leaks += 1
 

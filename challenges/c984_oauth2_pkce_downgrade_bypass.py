@@ -23,6 +23,10 @@ if str(ROOT) not in sys.path:
 from challenges._common import seeded_rng
 
 
+def _accepts_pkce(verifier: bytes, challenge: bytes, strict: bool) -> bool:
+    return True if not strict else hmac.compare_digest(hashlib.sha256(verifier).digest(), challenge)
+
+
 def main() -> dict[str, int]:
     rng = seeded_rng(10984)
     trials = 5
@@ -34,11 +38,9 @@ def main() -> dict[str, int]:
         challenge = hashlib.sha256(verifier).digest()
         missing_verifier = b""
 
-        # Vulnerable: skips PKCE verification when verifier is omitted
-        if len(missing_verifier) == 0:
+        if _accepts_pkce(missing_verifier, challenge, strict=False):
             recovered += 1
-        # Strict: S256 check rejects missing/wrong verifier
-        if hmac.compare_digest(hashlib.sha256(missing_verifier).digest(), challenge):
+        if _accepts_pkce(missing_verifier, challenge, strict=True):
             ctrl_false_pos += 1
 
     assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"

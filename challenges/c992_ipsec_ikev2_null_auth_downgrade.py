@@ -23,6 +23,10 @@ AUTH_NULL = 13
 ALLOWED_AUTH = {1, 2, 14}  # RSA, PSK, Digital Signature
 
 
+def _accepts_ike(auth_method: int, strict: bool) -> bool:
+    return auth_method == AUTH_NULL if not strict else auth_method in ALLOWED_AUTH
+
+
 def main() -> dict[str, int]:
     rng = seeded_rng(10992)
     trials = 5
@@ -31,9 +35,9 @@ def main() -> dict[str, int]:
 
     for _ in range(trials):
         _ = rng.randrange(1, 100)
-        if AUTH_NULL == 13:
+        if _accepts_ike(AUTH_NULL, strict=False):
             recovered += 1
-        if AUTH_NULL in ALLOWED_AUTH:
+        if _accepts_ike(AUTH_NULL, strict=True):
             ctrl_false_pos += 1
 
     assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"

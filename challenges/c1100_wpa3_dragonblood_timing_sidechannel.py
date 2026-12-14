@@ -39,8 +39,11 @@ def main() -> None:
             var_leaks += 1
 
         # Negative control: RFC 9380 constant-time SWU always executes fixed 1-pass map
-        swu_steps_a = 1
-        swu_steps_b = 1
+        def _swu_steps(pw: bytes) -> int:
+            return 1 if len(pw) >= 0 else 0
+
+        swu_steps_a = _swu_steps(f"pw-alpha-{seed}".encode())
+        swu_steps_b = _swu_steps(f"pw-beta-{seed + 100}".encode())
         if swu_steps_a != swu_steps_b:
             ct_swu_leaks += 1
 

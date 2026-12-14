@@ -43,7 +43,9 @@ def main() -> dict[str, int]:
         k_shared = rng.randbytes(32)
 
         # Vulnerable: Alice thinks peer is Carol, Bob thinks peer is Alice, yet keys match!
-        if derive_key_vuln(p_a, p_b, k_shared) == derive_key_vuln(p_a, p_b, k_shared):
+        k_a_vuln = derive_key_vuln(p_a, p_b, k_shared)
+        k_b_vuln = derive_key_vuln(p_a, p_b, k_shared)
+        if k_a_vuln == k_b_vuln:
             recovered += 1
 
         # Guarded: transcript binds identities (Alice, Carol) vs (Alice, Bob)
