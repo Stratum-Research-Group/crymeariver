@@ -27,31 +27,53 @@ except ImportError:
     IntegerMatrix = None
 
 
+def _solve_mod_q(A: list[list[int]], rhs: list[int], q: int) -> list[int] | None:
+    m, n = len(A), len(A[0])
+    mat = [list(A[i]) + [rhs[i] % q] for i in range(m)]
+    pivots: list[int] = []
+    r = 0
+    for c in range(n):
+        piv = next((i for i in range(r, m) if mat[i][c] % q != 0), None)
+        if piv is None:
+            continue
+        mat[r], mat[piv] = mat[piv], mat[r]
+        inv = pow(mat[r][c], -1, q)
+        mat[r] = [(v * inv) % q for v in mat[r]]
+        for i in range(m):
+            if i != r and mat[i][c] % q != 0:
+                f = mat[i][c]
+                mat[i] = [(mat[i][j] - f * mat[r][j]) % q for j in range(n + 1)]
+        pivots.append(c)
+        r += 1
+    if len(pivots) < n:
+        return None
+    return [mat[i][n] % q for i in range(n)]
+
+
 def solve_usvp(A: list[list[int]], b: list[int], q: int) -> list[int] | None:
     m = len(A)
     n = len(A[0])
-    dim = m + n + 1
-    M = IntegerMatrix(dim, dim)
+    M = IntegerMatrix(m + n + 1, m + 1)
     for i in range(m):
         M[i, i] = q
         M[m + n, i] = b[i] % q
         for j in range(n):
             M[m + j, i] = A[i][j] % q
-    for j in range(n):
-        M[m + j, m + j] = 1
-    M[m + n, m + n] = 1
+    M[m + n, m] = 1
     LLL.reduction(M)
     BKZ.reduction(M, BKZ.Param(block_size=16))
-    for row_idx in range(dim):
-        row = [M[row_idx, c] for c in range(dim)]
-        if abs(row[m + n]) == 1:
-            sign = row[m + n]
-            cand = [(-sign * row[m + j]) % q for j in range(n)]
-            if all(
-                (b[i] - sum(A[i][j] * cand[j] for j in range(n))) % q in (0, 1, q - 1)
+    for row_idx in range(m + n + 1):
+        row = [M[row_idx, c] for c in range(m + 1)]
+        if abs(row[m]) == 1:
+            sign = row[m]
+            e_cand = [sign * row[i] for i in range(m)]
+            rhs = [(b[i] - e_cand[i]) % q for i in range(m)]
+            s_cand = _solve_mod_q(A, rhs, q)
+            if s_cand is not None and all(
+                (b[i] - sum(A[i][j] * s_cand[j] for j in range(n))) % q in (0, 1, q - 1)
                 for i in range(m)
             ):
-                return cand
+                return s_cand
     return None
 
 
