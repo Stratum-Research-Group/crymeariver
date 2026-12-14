@@ -34,7 +34,11 @@ def main() -> dict[str, int]:
             recovered += 1
 
         # Negative control: zero-mean symmetric CBD_2 has expected mean 0
-        ctrl_mean = 0.0
+        cbd_samples = [
+            (rng.randrange(0, 2) + rng.randrange(0, 2)) - (rng.randrange(0, 2) + rng.randrange(0, 2))
+            for _ in range(64)
+        ]
+        ctrl_mean = sum(cbd_samples) / len(cbd_samples)
         if abs(ctrl_mean) > 0.5:
             ctrl_false_pos += 1
 

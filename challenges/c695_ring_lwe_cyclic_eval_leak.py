@@ -43,7 +43,7 @@ def main() -> dict[str, int]:
             recovered += 1
 
         # Negative control: in Z_q[X]/(X^N + 1), X = 1 is not a root (1^N + 1 = 2 != 0)
-        if (1**8 + 1) % Q == 0:
+        if (pow(1, len(s_vec), Q) + 1) % Q == 0:
             ctrl_false_pos += 1
 
     assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
