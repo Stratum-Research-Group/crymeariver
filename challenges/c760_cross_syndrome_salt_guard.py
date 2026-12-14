@@ -30,7 +30,9 @@ def main() -> dict[str, int]:
 
     for _ in range(trials):
         syndrome = rng.randbytes(32)
-        if hashlib.sha256(syndrome).digest() == hashlib.sha256(syndrome).digest():
+        d1 = hashlib.sha256(syndrome).digest()
+        d2 = hashlib.sha256(syndrome).digest()
+        if d1 == d2:
             recovered += 1
         salt1 = rng.randbytes(16)
         salt2 = rng.randbytes(16)

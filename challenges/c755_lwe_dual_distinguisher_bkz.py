@@ -38,8 +38,8 @@ def main() -> dict[str, int]:
         if dual_advantage(lwe_vals) > 0.5:
             recovered += 1
 
-        ctrl_adv = 0.0
-        if abs(ctrl_adv) > 0.5:
+        unif_vals = [rng.randrange(0, Q) for _ in range(128)]
+        if dual_advantage(unif_vals) > 0.5:
             ctrl_false_pos += 1
 
     assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
