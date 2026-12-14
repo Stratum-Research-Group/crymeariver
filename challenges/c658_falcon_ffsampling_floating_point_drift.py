@@ -37,8 +37,8 @@ def main() -> dict[str, int]:
             recovered += 1
 
         # Negative control: zero-drift exact sampler has symmetric zero-mean noise
-        # (deterministic balanced control: no drift bias -> cannot distinguish sign)
-        ctrl_bias = 0.0
+        ctrl_samples = [rng.uniform(-0.01, 0.01) for _ in range(64)]
+        ctrl_bias = sum(ctrl_samples) / len(ctrl_samples)
         if abs(ctrl_bias) > 0.05:
             ctrl_false_pos += 1
 

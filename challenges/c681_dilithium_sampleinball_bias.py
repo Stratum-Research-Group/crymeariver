@@ -37,9 +37,9 @@ def main() -> dict[str, int]:
         if has_modulo_bias(i_biased):
             recovered += 1
 
-        # Negative control: rejection sampling (only accept < floor(256/m)*m) has 0 bias
-        rejection_bias = False
-        if rejection_bias:
+        # Negative control: power-of-2 modulus divides 256 evenly (0 modulo bias)
+        i_power2 = rng.choice((64, 128, 256))
+        if has_modulo_bias(i_power2):
             ctrl_false_pos += 1
 
     assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"

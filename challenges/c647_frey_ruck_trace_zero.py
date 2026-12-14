@@ -54,9 +54,9 @@ def main() -> dict[str, int]:
         if bsgs(g_t, h_t, p, r) == x:
             recovered += 1
 
-        # Negative control: r_ctrl does not divide p - 1
-        r_ctrl = 10037
-        if (p - 1) % r_ctrl == 0:
+        # Negative control: truncated order bound r_ctrl = 2 < x fails BSGS recovery
+        r_ctrl = 2
+        if bsgs(g_t, h_t, p, r_ctrl) == x:
             ctrl_false_pos += 1
 
     assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
