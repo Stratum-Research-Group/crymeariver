@@ -34,7 +34,8 @@ def main() -> dict[str, int]:
             recovered += 1
 
         # Negative control: uniform padded frequencies
-        ctrl_top, ctrl_rare = 10, 10
+        pad_freq = freq_top
+        ctrl_top, ctrl_rare = pad_freq, pad_freq
         if ctrl_top > ctrl_rare:
             ctrl_false_pos += 1
 

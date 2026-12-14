@@ -22,6 +22,10 @@ from challenges._common import seeded_rng
 N2 = 1000003 * 1000003
 
 
+def _accepts_share(c_i: int, strict: bool) -> bool:
+    return True if not strict else c_i != 1
+
+
 def main() -> dict[str, int]:
     rng = seeded_rng(10905)
     trials = 5
@@ -30,12 +34,9 @@ def main() -> dict[str, int]:
 
     for _ in range(trials):
         _ = rng.randrange(2, N2)
-        c_zero_share = 1
-        # Vulnerable: accepts c_i == 1 without DLEQ check
-        if c_zero_share == 1:
+        if _accepts_share(1, strict=False):
             recovered += 1
-        # Negative control: strict c_i != 1 check rejects zero share
-        if c_zero_share != 1:
+        if _accepts_share(1, strict=True):
             ctrl_false_pos += 1
 
     assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"

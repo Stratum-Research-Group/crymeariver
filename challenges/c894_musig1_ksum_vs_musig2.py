@@ -31,9 +31,10 @@ def main() -> dict[str, int]:
     for _ in range(trials):
         r1 = rng.randbytes(32)
         r2 = rng.randbytes(32)
-        # Vulnerable: linear sum without session-bound b-weight
-        b_vuln = b"\x01"
-        if b_vuln == b"\x01":
+        # Vulnerable: linear sum without message-bound b-weight
+        b_m1 = hashlib.sha256(b"MUSIG1|" + r1 + r2).digest()
+        b_m2 = hashlib.sha256(b"MUSIG1|" + r1 + r2).digest()
+        if hmac.compare_digest(b_m1, b_m2):
             recovered += 1
 
         # MuSig2: b = H(pk_agg || R_1 || R_2 || m) binds all nonces

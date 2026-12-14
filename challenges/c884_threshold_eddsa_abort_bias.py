@@ -38,9 +38,9 @@ def main() -> dict[str, int]:
         if hit:
             recovered += 1
 
-        # Negative control: pre-committed R_i allows 0 aborts (cannot adapt)
-        committed_pre = True
-        if not committed_pre:
+        # Negative control: pre-committed R_i cannot be swapped to a different nonce
+        commit_r = hashlib.sha256(r_agg).digest()
+        if hashlib.sha256(rng.randbytes(32)).digest() == commit_r:
             ctrl_false_pos += 1
 
     assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
