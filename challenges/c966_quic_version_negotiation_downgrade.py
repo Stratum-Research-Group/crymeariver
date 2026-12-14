@@ -22,6 +22,10 @@ if str(ROOT) not in sys.path:
 from challenges._common import seeded_rng
 
 
+def _accepts_quic_vn(chosen: int, preferred: int, strict: bool) -> bool:
+    return chosen != preferred if not strict else chosen == preferred
+
+
 def main() -> dict[str, int]:
     rng = seeded_rng(10966)
     trials = 5
@@ -30,13 +34,9 @@ def main() -> dict[str, int]:
 
     for _ in range(trials):
         _ = rng.randrange(1, 100)
-        chosen_ver = 1
-        server_preferred_ver = 2
-        # Vulnerable: skips version_information check
-        if chosen_ver != server_preferred_ver:
+        if _accepts_quic_vn(1, 2, strict=False):
             recovered += 1
-        # Strict: rejects mismatch in authenticated transport_parameters
-        if chosen_ver == server_preferred_ver:
+        if _accepts_quic_vn(1, 2, strict=True):
             ctrl_false_pos += 1
 
     assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"

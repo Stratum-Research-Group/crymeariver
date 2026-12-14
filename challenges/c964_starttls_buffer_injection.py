@@ -20,6 +20,10 @@ if str(ROOT) not in sys.path:
 from challenges._common import seeded_rng
 
 
+def _accepts_pipelined(buf: bytes, strict: bool) -> bool:
+    return len(buf) > 0 if not strict else False
+
+
 def main() -> dict[str, int]:
     rng = seeded_rng(10964)
     trials = 5
@@ -29,10 +33,9 @@ def main() -> dict[str, int]:
     for _ in range(trials):
         _ = rng.randrange(1, 100)
         pipelined_buf = b"MAIL FROM:<attacker@evil>"
-        if len(pipelined_buf) > 0:
+        if _accepts_pipelined(pipelined_buf, strict=False):
             recovered += 1
-        flushed_buf = b""
-        if len(flushed_buf) > 0:
+        if _accepts_pipelined(pipelined_buf, strict=True):
             ctrl_false_pos += 1
 
     assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"

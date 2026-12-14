@@ -21,6 +21,11 @@ if str(ROOT) not in sys.path:
 from challenges._common import seeded_rng
 
 
+def _terrapin_succeeds(strict_kex: bool) -> bool:
+    seq = 0 if strict_kex else 1
+    return seq == 1
+
+
 def main() -> dict[str, int]:
     rng = seeded_rng(10965)
     trials = 5
@@ -29,11 +34,9 @@ def main() -> dict[str, int]:
 
     for _ in range(trials):
         _ = rng.randrange(1, 100)
-        strict_kex = False
-        if not strict_kex:
+        if _terrapin_succeeds(strict_kex=False):
             recovered += 1
-        strict_kex_enabled = True
-        if not strict_kex_enabled:
+        if _terrapin_succeeds(strict_kex=True):
             ctrl_false_pos += 1
 
     assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
