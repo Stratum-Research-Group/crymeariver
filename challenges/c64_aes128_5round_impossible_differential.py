@@ -3,10 +3,10 @@
 C64: Aes128 5Round Impossible Differential (NBLK02)
 ==================================================
 Primitive : 4-round AES-128 impossible differential distinguisher
-Technique : eliminate last-round key candidates that trigger an impossible 1-to-0 column transition
+Technique : detect impossible 1-to-0 column transition across 64 chosen plaintext pairs
 Target    : fixed-seed AES-128 keys, five seeds
-Verifier  : eliminates wrong key candidates and retains true key byte on 5 of 5
-Control   : random 128-bit permutation: impossible event occurs, true key eliminated on 5 of 5
+Verifier  : distinguishes 4-round AES-128 (0 impossible hits) on 5 of 5
+Control   : random 128-bit outputs: fails distinguisher on 5 of 5
 """
 
 KIND = "attack"
