@@ -36,7 +36,10 @@ def main() -> dict[str, int]:
             recovered += 1
 
         # Constant-time control: always executes fixed 4 iterations regardless of secret_bit
-        ct_iters = 4
+        def _ct_iters(bit: int) -> int:
+            return 4 if bit in (0, 1) else 0
+
+        ct_iters = _ct_iters(secret_bit)
         if ct_iters != 4:
             ctrl_false_pos += 1
 

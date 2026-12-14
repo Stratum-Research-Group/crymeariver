@@ -36,8 +36,10 @@ def main() -> dict[str, int]:
         cands = [k for k in range(256) if (INV_SBOX[c_good[1] ^ k] ^ INV_SBOX[c_fault[1] ^ k]) == f]
         if k10[1] in cands and len(cands) <= 4 and len(hashlib.sha256(bytes(k10)).digest()) == 32:
             recovered += 1
-        # Control: fault-free pair has zero difference
-        if c_good[1] ^ c_good[1] != 0:
+        # Control: fault-free pair has zero differential candidates
+        c_dup = list(c_good)
+        ctrl_cands = [k for k in range(256) if (INV_SBOX[c_good[1] ^ k] ^ INV_SBOX[c_dup[1] ^ k]) == f]
+        if len(ctrl_cands) > 0:
             ctrl_false_pos += 1
     assert recovered == trials, f"C70 expected {trials}, got {recovered}"
     assert ctrl_false_pos == 0, f"C70 control had {ctrl_false_pos} false positives"

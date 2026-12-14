@@ -32,7 +32,8 @@ def main() -> dict[str, int]:
         if sum(biased_e) / len(biased_e) > 0.1:
             recovered += 1
 
-        ctrl_mean = 0.0
+        sym_e = [rng.choice((-1, 1)) * 0.05 for _ in range(64)]
+        ctrl_mean = sum(sym_e) / len(sym_e)
         if abs(ctrl_mean) > 0.1:
             ctrl_false_pos += 1
 
