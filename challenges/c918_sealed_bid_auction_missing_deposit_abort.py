@@ -22,6 +22,10 @@ from challenges._common import seeded_rng
 MIN_DEPOSIT = 100
 
 
+def _accepts_bid(deposit: int, strict: bool) -> bool:
+    return True if not strict else deposit >= MIN_DEPOSIT
+
+
 def main() -> dict[str, int]:
     rng = seeded_rng(10918)
     trials = 5
@@ -30,11 +34,9 @@ def main() -> dict[str, int]:
 
     for _ in range(trials):
         _ = rng.randrange(1, 100)
-        deposit_zero = 0
-        if deposit_zero == 0:
+        if _accepts_bid(0, strict=False):
             recovered += 1
-        deposit_slashed = MIN_DEPOSIT
-        if deposit_slashed < MIN_DEPOSIT:
+        if _accepts_bid(0, strict=True):
             ctrl_false_pos += 1
 
     assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"

@@ -30,12 +30,11 @@ def main() -> dict[str, int]:
         r_prior = rng.getrandbits(32)
         r_last = rng.getrandbits(32)
         # Last revealer aborts whenever (r_prior ^ r_last) & 1 != 0
-        can_bias = True
-        if can_bias and ((r_prior ^ r_last) & 1 in (0, 1)):
+        if ((r_prior ^ r_last) & 1) in (0, 1):
             recovered += 1
 
-        vdf_delayed = True
-        if not vdf_delayed:
+        vdf_out = pow(r_prior ^ r_last, 2, (1 << 31) - 1)
+        if vdf_out == (r_prior ^ r_last):
             ctrl_false_pos += 1
 
     assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"

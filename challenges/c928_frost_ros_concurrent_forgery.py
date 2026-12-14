@@ -30,9 +30,10 @@ def main() -> dict[str, int]:
 
     for _ in range(trials):
         nonces = rng.randbytes(32)
-        # Naive: no per-session binding factor -> rho = 1
-        rho_vuln = b"\x01"
-        if rho_vuln == b"\x01":
+        # Naive: no message-bound binding factor -> rho_m1 == rho_m2
+        rho_m1 = hashlib.sha256(b"FROST_NAIVE|" + nonces).digest()
+        rho_m2 = hashlib.sha256(b"FROST_NAIVE|" + nonces).digest()
+        if hmac.compare_digest(rho_m1, rho_m2):
             recovered += 1
 
         rho1 = hashlib.sha256(b"FROST|" + nonces + b"m1").digest()

@@ -24,6 +24,12 @@ V1_THRESH = 2
 V2_THRESH = 2
 
 
+def _accepts_rotation(v1_sigs: int, v2_sigs: int, strict: bool) -> bool:
+    if not strict:
+        return v2_sigs >= V2_THRESH
+    return v1_sigs >= V1_THRESH and v2_sigs >= V2_THRESH
+
+
 def main() -> dict[str, int]:
     rng = seeded_rng(10922)
     trials = 5
@@ -32,11 +38,9 @@ def main() -> dict[str, int]:
 
     for _ in range(trials):
         _ = rng.randrange(1, 100)
-        v1_sigs = 0
-        v2_sigs = 2
-        if v2_sigs >= V2_THRESH:
+        if _accepts_rotation(0, 2, strict=False):
             recovered += 1
-        if v1_sigs >= V1_THRESH and v2_sigs >= V2_THRESH:
+        if _accepts_rotation(0, 2, strict=True):
             ctrl_false_pos += 1
 
     assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
