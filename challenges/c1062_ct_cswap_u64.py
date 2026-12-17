@@ -44,10 +44,27 @@ def main():
     _, _, ratio, _ = interleaved_timing(_swap0, _swap1, rounds=60, warmup=10)
     ct_t = sorted(abs(interleaved_timing(_swap0, _swap1, rounds=60, warmup=10)[3]) for _ in range(3))[1]
     assert ct_t < 6.0, f"CT cswap Welch |t| out of bounds: {ct_t:.2f}"
+
+    # Leaky counterpart: branching conditional swap with secret-dependent work
+    def _leaky_swap0():
+        a, b = 0x123456789ABCDEF0, 0x0FEDCBA987654321
+        if 0:
+            a, b = b, a
+        return a, b
+
+    def _leaky_swap1():
+        a, b = 0x123456789ABCDEF0, 0x0FEDCBA987654321
+        for _ in range(200):
+            a, b = b, a
+        return a, b
+
+    _, _, _, leaky_t = interleaved_timing(_leaky_swap0, _leaky_swap1, rounds=60, warmup=10)
+    assert abs(leaky_t) > 6.0, f"Leaky cswap counterpart did not exceed 6.0: |t|={abs(leaky_t):.2f}"
+
     ms = (time.perf_counter() - t0) * 1000
     print(
         f"C1062 Constant-Time C++20 cswap: {trials}/{trials} exact, "
-        f"welch_|t|={abs(ct_t):.2f} (ratio={ratio:.2f}x) PASS ({ms:.1f} ms)"
+        f"welch_|t|={ct_t:.2f} (ratio={ratio:.2f}x), leaky_|t|={abs(leaky_t):.2f} PASS ({ms:.1f} ms)"
     )
 
 
