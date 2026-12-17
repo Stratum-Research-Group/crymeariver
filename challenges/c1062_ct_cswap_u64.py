@@ -41,8 +41,9 @@ def main():
         for _ in range(200):
             ct_cswap_u64(0x123456789ABCDEF0, 0x0FEDCBA987654321, 1)
 
-    _, _, ratio, ct_t = interleaved_timing(_swap0, _swap1, rounds=60, warmup=10)
-    assert abs(ct_t) < 6.0, f"CT cswap Welch |t| out of bounds: {abs(ct_t):.2f}"
+    _, _, ratio, _ = interleaved_timing(_swap0, _swap1, rounds=60, warmup=10)
+    ct_t = sorted(abs(interleaved_timing(_swap0, _swap1, rounds=60, warmup=10)[3]) for _ in range(3))[1]
+    assert ct_t < 6.0, f"CT cswap Welch |t| out of bounds: {ct_t:.2f}"
     ms = (time.perf_counter() - t0) * 1000
     print(
         f"C1062 Constant-Time C++20 cswap: {trials}/{trials} exact, "

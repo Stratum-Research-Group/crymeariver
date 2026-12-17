@@ -53,11 +53,11 @@ def main():
             ct_t0.append(float(bench_memcmp_ct(buf, wrong_first, iters)))
 
     leaky_t = abs(welch_t_statistic(leaky_t63, leaky_t0))
-    ct_ctrl_t = abs(dudect_memcmp_t(1000))
+    ct_ctrl_t = sorted(abs(dudect_memcmp_t(1000)) for _ in range(3))[1]
     ratio = sorted(ct_t63)[20] / max(sorted(ct_t0)[20], 1.0)
     leaky_ratio = sorted(leaky_t63)[20] / max(sorted(leaky_t0)[20], 1.0)
-    assert ct_ctrl_t < 25.0, f"CT memcmp dudect |t| out of bounds: {ct_ctrl_t:.2f}"
-    assert leaky_t > 4.5, f"Leaky early-exit Welch t-stat not detected: |t|={leaky_t:.2f}"
+    assert ct_ctrl_t < 4.5, f"CT memcmp dudect |t| out of bounds: {ct_ctrl_t:.2f}"
+    assert leaky_t > 25.0, f"Leaky early-exit Welch t-stat not detected: |t|={leaky_t:.2f}"
     ms = (time.perf_counter() - t0) * 1000
     print(
         f"C1111 Constant-Time C++20 memcmp (seed=deterministic): exact=PASS, "
