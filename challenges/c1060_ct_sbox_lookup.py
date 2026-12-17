@@ -42,8 +42,34 @@ def main():
     ratio = dt255 / max(dt0, 1)
     ct_t = sorted(abs(dudect_sbox_t(10000)) for _ in range(3))[1]
     assert ct_t < 60.0, f"CT S-Box dudect |t| out of bounds: {ct_t:.2f}"
+
+    # Leaky counterpart: secret-dependent early-exit scan over 256-entry S-box
+    def _leaky_sbox_ns(target_idx: int, n_samples: int = 2000) -> list[int]:
+        times = []
+        for _ in range(n_samples):
+            t_s = time.perf_counter_ns()
+            val = 0
+            for j in range(256):
+                if j == target_idx:
+                    val = sbox_bytes[j]
+                    break
+            _ = val
+            times.append(time.perf_counter_ns() - t_s)
+        return times
+
+    t_lo = _leaky_sbox_ns(0)
+    t_hi = _leaky_sbox_ns(255)
+    m0, m1 = sum(t_lo) / len(t_lo), sum(t_hi) / len(t_hi)
+    v0 = sum((x - m0) ** 2 for x in t_lo) / (len(t_lo) - 1)
+    v1 = sum((x - m1) ** 2 for x in t_hi) / (len(t_hi) - 1)
+    leaky_t = abs(m1 - m0) / ((v0 / len(t_lo) + v1 / len(t_hi)) ** 0.5 or 1e-9)
+    assert leaky_t > 60.0, f"Leaky S-Box counterpart did not exceed 60.0: |t|={leaky_t:.2f}"
+
     ms = (time.perf_counter() - t0) * 1000
-    print(f"C1060 Constant-Time C++20 S-Box: 256/256 exact, dudect_|t|={ct_t:.2f} (ratio={ratio:.2f}x) PASS ({ms:.1f} ms)")
+    print(
+        f"C1060 Constant-Time C++20 S-Box: 256/256 exact, dudect_|t|={ct_t:.2f} (ratio={ratio:.2f}x), "
+        f"leaky_|t|={leaky_t:.2f} PASS ({ms:.1f} ms)"
+    )
 
 
 if __name__ == "__main__":
