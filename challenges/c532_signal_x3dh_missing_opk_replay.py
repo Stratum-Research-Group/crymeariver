@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C382: Signal X3DH Missing One-Time Prekey (OPK) Handshake Replay
+C532: Signal X3DH Missing One-Time Prekey (OPK) Handshake Replay
 ================================================================
 Vulnerable behavior:
   In Signal's X3DH key agreement, if the server strips the receiver's

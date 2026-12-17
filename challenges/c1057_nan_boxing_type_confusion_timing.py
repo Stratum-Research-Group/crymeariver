@@ -1,4 +1,4 @@
-"""C754: NaN-boxing type-confusion attack vs strict 16-bit tag check.
+"""C1057: NaN-boxing type-confusion attack vs strict 16-bit tag check.
 
 Models IEEE-754 quiet-NaN pointer boxing (0x7FF8_0000_0000_0000 | ptr)
 and enforces exact 16-bit NaN-tag validation before unboxing a pointer.

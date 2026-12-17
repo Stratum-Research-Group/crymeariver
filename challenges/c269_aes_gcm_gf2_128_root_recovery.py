@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C184: AES-GCM Forbidden Attack — Exact GF(2^128) GHASH Key Recovery
+C269: AES-GCM Forbidden Attack — Exact GF(2^128) GHASH Key Recovery
 ===================================================================
 Demonstrates exact GF(2^128) algebraic recovery of the AES-GCM authentication
 key `H = AES_K(0^128)` under nonce reuse:

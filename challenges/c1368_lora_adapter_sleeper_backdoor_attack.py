@@ -1,4 +1,4 @@
-"""C1058: LoRA adapter sleeper backdoor vs Ed25519 weight-hash + norm guard.
+"""C1368: LoRA adapter sleeper backdoor vs Ed25519 weight-hash + norm guard.
 
 Signs clean LoRA adapter weight tensors with Ed25519 across 5 seeded adapters
 and demonstrates that replacing tensor bytes after manifest signing (or signing

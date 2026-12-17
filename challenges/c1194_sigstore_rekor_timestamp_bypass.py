@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""C884 [MODEL]: Sigstore/Rekor Inclusion-Proof IntegratedTime Window Check."""
+"""C1194 [MODEL]: Sigstore/Rekor Inclusion-Proof IntegratedTime Window Check."""
 
 KIND = "model"
 

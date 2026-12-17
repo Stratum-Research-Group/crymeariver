@@ -1,4 +1,4 @@
-"""C156: SLH-DSA (SPHINCS+) WOTS+ checksum omission forgery attack.
+"""C225: SLH-DSA (SPHINCS+) WOTS+ checksum omission forgery attack.
 
 Shows across 5 seeded WOTS+ message digit vectors that without the checksum
 sum(w - 1 - d_i), advancing a digit d_i -> d_i + 1 is trivially forged,

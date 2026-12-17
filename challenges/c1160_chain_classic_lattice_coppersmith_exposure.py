@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C850: Classic Chain — Lattice / Coppersmith Partial-Exposure (C4->C319->C30)
+C1160: Classic Chain — Lattice / Coppersmith Partial-Exposure (C4->C319->C30)
 ===========================================================================
 End-to-end 3-stage classic RSA-lattice chain:
   1. Wiener small-d continued-fraction bound (C4) exposes private exponent d < N^{0.25}/3.

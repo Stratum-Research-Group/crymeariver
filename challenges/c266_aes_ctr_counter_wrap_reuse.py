@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C181: AES-CTR Small-Counter (8-bit) Wraparound Keystream Reuse
+C266: AES-CTR Small-Counter (8-bit) Wraparound Keystream Reuse
 ==============================================================
 When an AES-CTR implementation restricts its block counter to a narrow width
 (here 8 bits -> 256 blocks), encrypting more than 256 blocks wraps the counter

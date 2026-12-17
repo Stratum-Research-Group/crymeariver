@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C857: C301-C600 Chain — AI/DP/MPC/Beacon Manipulation (C579->C31->C1009->C594)
+C1167: C301-C600 Chain — AI/DP/MPC/Beacon Manipulation (C579->C31->C1009->C594)
 ==============================================================================
 End-to-end 4-stage privacy-preserving AI & decentralized protocol chain:
   1. SPDZ MPC missing global MAC check (C579) lets active cheater inject delta.

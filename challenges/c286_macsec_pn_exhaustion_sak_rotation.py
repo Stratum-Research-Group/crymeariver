@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C201: MACsec (802.1AE) 32-Bit Packet-Number Exhaustion Without XPN/SAK Rotation
+C286: MACsec (802.1AE) 32-Bit Packet-Number Exhaustion Without XPN/SAK Rotation
 ===============================================================================
 End-to-end signed-envelope simulation demonstrating acceptance of an
 unvalidated claim (`PN=32bit|WRAPPED=True`) when only the outer cryptographic

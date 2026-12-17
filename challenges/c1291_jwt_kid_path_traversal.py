@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C981: JWT `kid` Path-Traversal Empty-Key (`/dev/null`) HMAC Forgery
+C1291: JWT `kid` Path-Traversal Empty-Key (`/dev/null`) HMAC Forgery
 ===================================================================
 Demonstrates why JWT `kid` (Key ID) headers MUST be looked up in an explicit
 in-memory allowlist and NEVER interpolated into filesystem paths:

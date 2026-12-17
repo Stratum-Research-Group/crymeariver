@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C138: OPRF / PrivacyPass Missing DLEQ Proof Key-Mismatch Tagging Attack
+C207: OPRF / PrivacyPass Missing DLEQ Proof Key-Mismatch Tagging Attack
 =======================================================================
 Demonstrates why RFC 9497 Verifiable OPRF (VOPRF) requires a Chaum-Pedersen
 DLEQ proof:

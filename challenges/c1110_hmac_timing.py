@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C807: HMAC Early-Exit Timing Side-Channel vs hmac.compare_digest.
+C1110: HMAC Early-Exit Timing Side-Channel vs hmac.compare_digest.
 Demonstrates measurable timing separation between an early-exit byte-by-byte
 comparison (mismatch at byte 0 vs byte 31) and constant-time hmac.compare_digest.
 """

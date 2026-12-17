@@ -1,4 +1,4 @@
-"""C312: Boneh-Durfee small private exponent (d < N^0.292) attack.
+"""C442: Boneh-Durfee small private exponent (d < N^0.292) attack.
 
 Checks whether an RSA private exponent d falls below the Boneh-Durfee bound
 (d_bits < 0.292 * n_bits), and contrasts with standard e = 65537 where d ~ N.

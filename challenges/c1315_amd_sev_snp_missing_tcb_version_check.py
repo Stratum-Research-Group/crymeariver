@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C1005: AMD SEV-SNP Attestation Missing Minimum TCB_VERSION Check
+C1315: AMD SEV-SNP Attestation Missing Minimum TCB_VERSION Check
 ===============================================================
 End-to-end signed-envelope simulation demonstrating acceptance of an
 unvalidated claim (`TCB=2.0.100.50`) when only the outer cryptographic

@@ -1,4 +1,4 @@
-"""C409: SM2 / ECDSA cross-curve key reuse guard.
+"""C559: SM2 / ECDSA cross-curve key reuse guard.
 
 Generates distinct P-256 and secp256k1 keys via cryptography and enforces
 that a key's curve OID/domain is pinned so keys cannot be reused cross-curve.

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C829: 2nd-Order DPA (Centered-Product 2O-CPA) on 1st-Order Masked AES vs 3-Share Control.
+C1135: 2nd-Order DPA (Centered-Product 2O-CPA) on 1st-Order Masked AES vs 3-Share Control.
 Implements Oswald-Mangard centered-product 2nd-order CPA against Boolean-masked AES SubBytes:
 - A 1st-order (2-share) masked S-Box leaks L_1 = HW(m) + eps_1 at mask load and
   L_2 = HW(SBox(p ^ k) ^ m) + eps_2 at S-Box output. While 1st-order CPA on L_2 fails,

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C69: Xorshift32 Bijective State Inversion Attack
+C105: Xorshift32 Bijective State Inversion Attack
 =================================================
 Marsaglia's `xorshift32` (`x ^= x << 13; x ^= x >> 17; x ^= x << 5`) is an
 invertible GF(2)-linear bijection:

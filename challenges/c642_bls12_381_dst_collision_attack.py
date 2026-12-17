@@ -1,4 +1,4 @@
-"""C460: BLS12-381 domain separation tag (DST) collision attack.
+"""C642: BLS12-381 domain separation tag (DST) collision attack.
 
 Uses RFC 9380 `hash_to_G2` (SHA-256 SSWU random-oracle map to BLS12-381 G2)
 and real BLS12-381 aggregate pairing verification (`py_ecc`) across 5 seeded

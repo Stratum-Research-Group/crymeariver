@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C262: RSA Factoring `(N, e, d) -> (p, q)` via Miller-Rabin Square-Root Extraction
+C364: RSA Factoring `(N, e, d) -> (p, q)` via Miller-Rabin Square-Root Extraction
 =================================================================================
 Demonstrates why leaking the RSA private exponent `d` is equivalent to factoring
 `N = p * q` (and why `(N, e, d)` can NEVER be safely shared across users):

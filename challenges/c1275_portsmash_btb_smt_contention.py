@@ -1,4 +1,4 @@
-"""C965: PortSmash SMT execution-port contention side-channel attack.
+"""C1275: PortSmash SMT execution-port contention side-channel attack.
 
 Models how a co-scheduled SMT sibling thread infers secret-dependent
 port contention, and verifies that disabling SMT (nosmt) or using

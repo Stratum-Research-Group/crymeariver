@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C450: KZG Polynomial Commitment Toxic-Waste Tau Trapdoor Forgery
+C632: KZG Polynomial Commitment Toxic-Waste Tau Trapdoor Forgery
 ================================================================
 Vulnerable behavior:
   A KZG polynomial commitment commits to `f(X)` as `C = g^{f(tau)}` using

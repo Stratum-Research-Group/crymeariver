@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C1054: X.509 Certificate Chain `BasicConstraints(CA:FALSE)` Leaf-as-CA Bypass
+C1364: X.509 Certificate Chain `BasicConstraints(CA:FALSE)` Leaf-as-CA Bypass
 ============================================================================
 Demonstrates why X.509 chain validators MUST enforce `BasicConstraints(ca=True)`
 and `KeyUsage(keyCertSign=True)` on every intermediate certificate:

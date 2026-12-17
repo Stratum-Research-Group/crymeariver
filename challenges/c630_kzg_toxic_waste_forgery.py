@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C448: KZG Polynomial Commitment Trusted-Setup Toxic-Waste (tau) Forgery
+C630: KZG Polynomial Commitment Trusted-Setup Toxic-Waste (tau) Forgery
 =======================================================================
 Demonstrates why KZG polynomial commitments require a 1-of-N honest Powers-of-Tau
 ceremony:

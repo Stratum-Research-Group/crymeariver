@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C1056: Sigstore Fulcio/Rekor Missing Transparency-Log Inclusion Proof
+C1366: Sigstore Fulcio/Rekor Missing Transparency-Log Inclusion Proof
 ==================================================================
 Across 5 seeds, signs an artifact with an ephemeral Fulcio-issued Ed25519 key
 (via `cryptography`) without logging the entry in the Rekor RFC 6962 Merkle

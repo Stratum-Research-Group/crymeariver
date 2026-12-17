@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C326: ROCA (CVE-2017-15361) Infineon Primorial Prime Fingerprinting
+C456: ROCA (CVE-2017-15361) Infineon Primorial Prime Fingerprinting
 ===================================================================
 Generates 5 seeded Infineon-style ROCA RSA moduli N = p * q where p, q = k * M + (65537^a mod M)
 (M = 2*3*5*7*11*13 = 30030) and fingerprints 5/5 vulnerable keys via N mod M membership in

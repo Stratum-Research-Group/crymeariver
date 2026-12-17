@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C792: 8-Bit Truncated MAC Online Forgery (1/256 Success)
+C1095: 8-Bit Truncated MAC Online Forgery (1/256 Success)
 ========================================================
 Truncating an HMAC-SHA256 tag to 1 byte (8 bits) allows an online attacker to
 forge a valid tag for any arbitrary message in at most 256 queries (expected 128).

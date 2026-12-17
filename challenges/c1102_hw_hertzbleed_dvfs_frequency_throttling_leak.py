@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C799: Hertzbleed DVFS Frequency-Throttling Side Channel
+C1102: Hertzbleed DVFS Frequency-Throttling Side Channel
 =======================================================
 Even when software is strictly constant-time (0 secret-dependent branches or
 memory accesses), Dynamic Voltage and Frequency Scaling (DVFS) throttles CPU

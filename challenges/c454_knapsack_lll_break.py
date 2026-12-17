@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C324: Merkle-Hellman Knapsack Cryptosystem Break via fpylll LLL
+C454: Merkle-Hellman Knapsack Cryptosystem Break via fpylll LLL
 ===============================================================
 Constructs a 24-bit Merkle-Hellman public knapsack `a_i = (r * w_i) mod q`
 from a superincreasing sequence `w` and breaks ciphertext `S = sum(m_i * a_i)`

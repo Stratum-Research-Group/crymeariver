@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C317: Franklin-Reiter Related-Message RSA Recovery via Polynomial GCD
+C447: Franklin-Reiter Related-Message RSA Recovery via Polynomial GCD
 =====================================================================
 Vulnerable behavior:
   Encrypting two related messages `m1` and `m2 = m1 + delta` under the

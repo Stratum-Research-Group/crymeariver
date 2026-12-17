@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C920 [MODEL]: Agentic MCP Tool-Schema Integrity & Rug-Pull Pinning Guard.
+C1230 [MODEL]: Agentic MCP Tool-Schema Integrity & Rug-Pull Pinning Guard.
 Verifies SHA-256 pinning of MCP tool JSON schemas before invocation to block
 post-approval tool-description poisoning.
 """

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C789: Constant-Time C++20 Keccak-f[1600] Chi Nonlinear Row Step
+C1092: Constant-Time C++20 Keccak-f[1600] Chi Nonlinear Row Step
 ===============================================================
 Verifies the branchless C++20 `c_ct_keccak_chi_row(row[5])` kernel across
 10,000 random 5-lane 64-bit Keccak/SHA-3 rows against the FIPS 202

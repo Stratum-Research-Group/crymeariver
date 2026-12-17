@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C741 [MODEL]: ML-DSA (FIPS 204) Constant-Time ||z||_inf Norm-Bound Check Guard.
+C1044 [MODEL]: ML-DSA (FIPS 204) Constant-Time ||z||_inf Norm-Bound Check Guard.
 Verifies branchless full-vector norm checking across all coefficients so rejection
 decisions do not short-circuit on the first out-of-bounds coefficient.
 """

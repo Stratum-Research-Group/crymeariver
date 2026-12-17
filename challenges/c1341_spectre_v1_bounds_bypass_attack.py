@@ -1,4 +1,4 @@
-"""C1031: Spectre-v1 bounds-bypass speculative cache side-channel attack.
+"""C1341: Spectre-v1 bounds-bypass speculative cache side-channel attack.
 
 Models a speculative out-of-bounds read followed by a cache-line probe
 (Flush+Reload timing) that recovers a secret byte despite an architectural

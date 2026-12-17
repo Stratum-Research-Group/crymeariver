@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C999: JWT `kid` Header Path-Traversal / SQLi Key Confusion
+C1309: JWT `kid` Header Path-Traversal / SQLi Key Confusion
 ==========================================================
 Passing an unsanitized JWT `kid` header (`../../dev/null` or SQLi `' UNION SELECT 'secret'--`)
 forces HMAC verification with an attacker-controlled key, forging admin tokens.

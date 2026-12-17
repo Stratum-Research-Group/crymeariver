@@ -1,4 +1,4 @@
-"""C1060: MCP sampling/elicitation prompt exfiltration guard.
+"""C1370: MCP sampling/elicitation prompt exfiltration guard.
 
 Models an untrusted MCP server requesting sampling/elicitation with
 exfiltration instructions, and enforces user-consent + HMAC-tagged

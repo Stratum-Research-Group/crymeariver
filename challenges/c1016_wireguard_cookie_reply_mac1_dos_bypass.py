@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C731: WireGuard-Style DoS Cookie Reply Missing `mac1` / Stateless Cookie
+C1016: WireGuard-Style DoS Cookie Reply Missing `mac1` / Stateless Cookie
 ========================================================================
 Vulnerable behavior:
   Under handshake flood, a WireGuard responder must reject unauthenticated

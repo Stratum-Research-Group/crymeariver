@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C170: AEAD Key Commitment (SHA-256 Key-Commitment Tag)
+C255: AEAD Key Commitment (SHA-256 Key-Commitment Tag)
 ======================================================
 Standard AES-GCM is not key-committing (multi-key / "invisible salamander"
 ciphertexts can decrypt under two distinct keys). Adding a 32-byte key

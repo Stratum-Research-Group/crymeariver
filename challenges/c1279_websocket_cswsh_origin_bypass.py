@@ -1,4 +1,4 @@
-"""C969: WebSocket Cross-Site WebSocket Hijacking (CSWSH) origin guard.
+"""C1279: WebSocket Cross-Site WebSocket Hijacking (CSWSH) origin guard.
 
 Validates the WebSocket handshake Origin header against an exact allowlist
 and verifies an HMAC-SHA256 CSRF token to block cross-origin hijacking.

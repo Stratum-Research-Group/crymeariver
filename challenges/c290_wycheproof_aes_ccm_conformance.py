@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C205: Wycheproof AES-128-CCM Conformance & Tag Rejection
+C290: Wycheproof AES-128-CCM Conformance & Tag Rejection
 ========================================================
 Verifies OpenSSL AES-128-CCM authenticated encryption, AAD binding, and tag tamper rejection.
 """

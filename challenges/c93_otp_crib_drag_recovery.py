@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C57: Two-Time-Pad (OTP Key Reuse) Automated Crib-Dragging Attack
+C93: Two-Time-Pad (OTP Key Reuse) Automated Crib-Dragging Attack
 =================================================================
 When a one-time pad key `K` is reused across two messages `P1` and `P2`:
 `C1 ^ C2 = P1 ^ P2`. Sliding a known crib word (`b"transfer"`) across

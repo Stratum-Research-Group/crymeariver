@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C20: Identical-Round-Key Feistel Slide-Attack Distinguisher
+C30: Identical-Round-Key Feistel Slide-Attack Distinguisher
 ============================================================
 When a Feistel cipher reuses the exact same round function F_k in every round
 (no round constants), any slid pair `(P, P')` with `P' = F_round(P)` satisfies

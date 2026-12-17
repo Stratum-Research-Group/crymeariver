@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C311: RSA LSB / Parity Oracle Attack (1024-bit RSA).
+C413: RSA LSB / Parity Oracle Attack (1024-bit RSA).
 Recovers plaintext m via binary search using only a 1-bit parity oracle
 (m_dec % 2) in ~1024 queries, paired with an RSA-OAEP negative control.
 """

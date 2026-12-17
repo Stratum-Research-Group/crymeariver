@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C895 [MODEL]: Confidential AI TEE-Bound Model-Weight Integrity Guard.
+C1205 [MODEL]: Confidential AI TEE-Bound Model-Weight Integrity Guard.
 Verifies SHA-256 weight-shard digests against an attested TEE manifest before
 loading weights into confidential GPU memory.
 """

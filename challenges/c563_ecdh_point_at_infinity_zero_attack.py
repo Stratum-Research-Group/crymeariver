@@ -1,4 +1,4 @@
-"""C413: ECDH point-at-infinity / all-zero public key rejection + RFC 7748 vector.
+"""C563: ECDH point-at-infinity / all-zero public key rejection + RFC 7748 vector.
 
 Verifies RFC 7748 Section 6.1 X25519 key-exchange test vector and confirms
 that cryptography's X25519PrivateKey.exchange() rejects the all-zero

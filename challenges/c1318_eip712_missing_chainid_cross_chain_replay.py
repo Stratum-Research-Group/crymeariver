@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C1008: EIP-712 Typed-Data Signature Missing `chainId` Cross-Chain Replay
+C1318: EIP-712 Typed-Data Signature Missing `chainId` Cross-Chain Replay
 ======================================================================
 Across 5 seeds using cryptography SECP256K1 ECDSA, signs an EIP-712 permit
 omitting `chainId` from the domain separator and replays it from Sepolia (11155111)

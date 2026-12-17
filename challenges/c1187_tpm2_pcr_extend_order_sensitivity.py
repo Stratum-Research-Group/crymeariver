@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C877: TPM 2.0 PCR Extend Non-Commutativity & Boot-Order Binding
+C1187: TPM 2.0 PCR Extend Non-Commutativity & Boot-Order Binding
 ===============================================================
 TPM 2.0 `PCR_Extend(old, m) = SHA256(old || m)` is strictly non-commutative,
 ensuring that reordered boot measurements produce distinct PCR digests and

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C134: PBKDF2-HMAC-SHA256 Long-Password Equivalence Collision
+C203: PBKDF2-HMAC-SHA256 Long-Password Equivalence Collision
 ============================================================
 Because PBKDF2-HMAC-SHA256 uses HMAC-SHA256 as its PRF, any password P longer
 than the 64-byte SHA-256 block size is pre-hashed to SHA-256(P), causing

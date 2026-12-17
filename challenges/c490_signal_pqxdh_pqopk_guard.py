@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C340 [MODEL]: Signal PQXDH One-Time Post-Quantum Prekey (`PQOPK`) Consumption Guard.
+C490 [MODEL]: Signal PQXDH One-Time Post-Quantum Prekey (`PQOPK`) Consumption Guard.
 Verifies that each uploaded PQOPK is consumed at most once to preserve forward secrecy.
 """
 

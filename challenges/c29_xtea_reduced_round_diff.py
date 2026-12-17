@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C19: Reduced-Round (2-Round) XTEA Differential Distinguisher
+C29: Reduced-Round (2-Round) XTEA Differential Distinguisher
 =============================================================
 Demonstrates a high-probability MSB differential characteristic on 2-round
 XTEA: flipping bit 31 of v0 (`dv0 = 0x80000000, dv1 = 0`) propagates with

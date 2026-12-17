@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C114: Cairo / StarkNet Pedersen Hash Shift-Point Non-Zero Binding
+C183: Cairo / StarkNet Pedersen Hash Shift-Point Non-Zero Binding
 =================================================================
 Omitting the initial shift point `P_0` in elliptic-curve Pedersen hashing allows `H(0, 0) = O` trivial collisions; fix: always add `P_0`.
 """

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C120: Weak Unsalted SHA-256 KDF Brute-Force vs PBKDF2-HMAC-SHA256 Stretch.
+C189: Weak Unsalted SHA-256 KDF Brute-Force vs PBKDF2-HMAC-SHA256 Stretch.
 Demonstrates cracking 4-digit PINs hashed with unsalted SHA-256 in milliseconds,
 contrasted with PBKDF2-HMAC-SHA256 (100,000 iterations) throughput penalty.
 """

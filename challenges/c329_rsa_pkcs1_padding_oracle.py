@@ -1,4 +1,4 @@
-"""C227: RSA PKCS#1 v1.5 Bleichenbacher padding oracle attack.
+"""C329: RSA PKCS#1 v1.5 Bleichenbacher padding oracle attack.
 
 Simulates a Bleichenbacher-style oracle that leaks whether c' = c * s^e mod n
 decrypts to PKCS#1 v1.5 0x00 0x02 ... padding, narrowing the plaintext interval,

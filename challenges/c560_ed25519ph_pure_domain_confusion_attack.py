@@ -1,4 +1,4 @@
-"""C410: Ed25519ph vs pure Ed25519 domain separation attack.
+"""C560: Ed25519ph vs pure Ed25519 domain separation attack.
 
 Uses cryptography's Ed25519PrivateKey to show that signing a raw message
 under pure Ed25519 does not verify against Ed25519ph's dom2(1, ctx) || SHA512(msg).

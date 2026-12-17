@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C711: OAuth 2.0 PKCE Downgrade (`plain` / Omitted `code_verifier`) Bypass
+C996: OAuth 2.0 PKCE Downgrade (`plain` / Omitted `code_verifier`) Bypass
 =========================================================================
 If an OAuth 2.0 authorization server allows downgrading `code_challenge_method`
 from `S256` to `plain` (or skips verification when `code_challenge` is omitted

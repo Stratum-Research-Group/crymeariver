@@ -1,4 +1,4 @@
-"""C945: Container cgroup release_agent escape vs CAP_SYS_ADMIN drop guard.
+"""C1255: Container cgroup release_agent escape vs CAP_SYS_ADMIN drop guard.
 
 Models the cgroup v1 notify_on_release + release_agent container escape
 and verifies that dropping CAP_SYS_ADMIN and mounting cgroupfs read-only

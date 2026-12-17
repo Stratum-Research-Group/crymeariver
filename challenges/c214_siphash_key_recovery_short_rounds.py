@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C145: Reduced-Round SipHash (c=1, d=0) Differential Bias & HashDoS Fix
+C214: Reduced-Round SipHash (c=1, d=0) Differential Bias & HashDoS Fix
 ======================================================================
 Vulnerable behavior:
   SipHash-2-4 relies on 2 compression rounds per 64-bit block and 4

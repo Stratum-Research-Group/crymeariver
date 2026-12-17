@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C425: Baby-Step Giant-Step (BSGS) O(sqrt(q)) Discrete-Log Attack
+C575: Baby-Step Giant-Step (BSGS) O(sqrt(q)) Discrete-Log Attack
 ================================================================
 Recovers a 24-bit secret exponent `x` from `h = g^x mod p` in `<= 2^12 = 4096`
 baby steps and `<= 4096` giant steps (`O(sqrt(q))` time & space):

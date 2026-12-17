@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C994: ACME (RFC 8555) HTTP-01 Missing JWK Thumbprint Binding
+C1304: ACME (RFC 8555) HTTP-01 Missing JWK Thumbprint Binding
 ============================================================
 Vulnerable behavior:
   In ACME HTTP-01 domain validation (RFC 8555 Section 8.3), the client

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C906 [MODEL]: zkML ONNX Operator-Constraint Completeness Guard.
+C1216 [MODEL]: zkML ONNX Operator-Constraint Completeness Guard.
 Verifies that every ONNX graph operator is mapped to a constrained ZK gadget
 before proof generation.
 """

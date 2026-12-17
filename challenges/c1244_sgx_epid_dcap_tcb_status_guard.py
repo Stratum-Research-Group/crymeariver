@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C934 [MODEL]: Intel SGX DCAP Quote `TCB_STATUS` Up-to-Date Policy Guard.
+C1244 [MODEL]: Intel SGX DCAP Quote `TCB_STATUS` Up-to-Date Policy Guard.
 Verifies that SGX DCAP attestation rejects `OutOfDate` and `Revoked` TCBs.
 """
 

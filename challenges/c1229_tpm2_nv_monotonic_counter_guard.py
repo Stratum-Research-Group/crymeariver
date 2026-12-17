@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C919 [MODEL]: TPM 2.0 `NV_WriteLock` Monotonic Rollback-Counter Guard.
+C1229 [MODEL]: TPM 2.0 `NV_WriteLock` Monotonic Rollback-Counter Guard.
 Verifies strict monotonic NV counter increments and rejects counter rollback.
 """
 

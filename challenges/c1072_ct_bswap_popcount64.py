@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C769: Constant-Time SWAR 64-Bit Byte-Swap & Popcount (c_ct_bswap64 / popcount64)
+C1072: Constant-Time SWAR 64-Bit Byte-Swap & Popcount (c_ct_bswap64 / popcount64)
 ================================================================================
 Verifies the branchless SWAR C++20 `c_ct_bswap64` and `c_ct_popcount64` kernels
 in `crypto_kernels.cpp` against Python reference implementations over:

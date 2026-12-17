@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C839: Multi-Stage Chain — PKI/TLS Downgrade & Replay (C612->C224->C532)
+C1149: Multi-Stage Chain — PKI/TLS Downgrade & Replay (C612->C224->C532)
 =======================================================================
 End-to-end 3-stage TLS/PKI chain:
   1. Rogue SAN bypasses CN-only X.509 Name Constraints (C612).

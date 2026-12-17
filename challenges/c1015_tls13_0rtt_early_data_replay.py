@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C730: TLS 1.3 0-RTT Early-Data Replay Attack vs. Anti-Replay Strike Register
+C1015: TLS 1.3 0-RTT Early-Data Replay Attack vs. Anti-Replay Strike Register
 ============================================================================
 Demonstrates why RFC 8446 Section 8 warns against non-idempotent 0-RTT data:
 - A 0-RTT `early_data` flight is encrypted under a PSK derived solely from a

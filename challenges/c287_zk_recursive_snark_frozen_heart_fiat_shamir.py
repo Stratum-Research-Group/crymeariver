@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C202: Recursive SNARK "Frozen Heart" Fiat-Shamir Missing Public-Input Absorption
+C287: Recursive SNARK "Frozen Heart" Fiat-Shamir Missing Public-Input Absorption
 ================================================================================
 When a recursive SNARK verifier derives the Fiat-Shamir challenge e = H(R)
 without absorbing the public statement/inputs `pub_in`, a prover can reuse or

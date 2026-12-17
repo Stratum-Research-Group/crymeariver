@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C125: HKDF-Extract Entropy Extraction from Biased IKM.
+C194: HKDF-Extract Entropy Extraction from Biased IKM.
 Demonstrates how HKDF-SHA256 extracts uniform pseudorandom key material (PRK)
 from highly biased low-diversity input keying material (IKM = b'A'*32 + counter),
 verified via byte-mean & uniqueness checks across 100 derivations.

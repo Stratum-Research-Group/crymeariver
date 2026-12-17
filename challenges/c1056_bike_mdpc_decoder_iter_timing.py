@@ -1,4 +1,4 @@
-"""C753: BIKE QC-MDPC Bit-Flipping decoder iteration-count timing leak.
+"""C1056: BIKE QC-MDPC Bit-Flipping decoder iteration-count timing leak.
 
 Contrasts a variable-iteration BGF decoder (leaking syndrome weight) with
 a fixed-iteration constant-time decoder running MAX_ITERS unconditionally.

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C83: HMAC-SHA3-256 Message Authentication & Tamper Rejection
+C135: HMAC-SHA3-256 Message Authentication & Tamper Rejection
 =============================================================
 Verifies HMAC-SHA3-256:
 - `20/20` valid 32-byte tags verify cleanly.

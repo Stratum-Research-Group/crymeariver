@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C771: Constant-Time 64-Bit abs_diff & sat_sub (c_ct_abs_diff_u64 / sat_sub_u64)
+C1074: Constant-Time 64-Bit abs_diff & sat_sub (c_ct_abs_diff_u64 / sat_sub_u64)
 ===============================================================================
 Verifies the branchless C++20 `c_ct_abs_diff_u64` (`|a - b|`) and
 `c_ct_sat_sub_u64` (`max(0, a - b)`) kernels in `crypto_kernels.cpp` over:

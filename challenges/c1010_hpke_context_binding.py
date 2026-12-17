@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C725: HPKE (X25519 + HKDF-SHA256 + AES-256-GCM) Context Binding
+C1010: HPKE (X25519 + HKDF-SHA256 + AES-256-GCM) Context Binding
 ===============================================================
 Demonstrates RFC 9180-style HPKE context binding:
 - Without binding `info` / AAD to the protocol context (e.g., `svc=billing` vs

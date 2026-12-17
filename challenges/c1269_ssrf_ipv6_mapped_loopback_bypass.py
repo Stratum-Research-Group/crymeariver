@@ -1,4 +1,4 @@
-"""C959: SSRF IPv6-mapped IPv4 loopback (::ffff:127.0.0.1) bypass attack.
+"""C1269: SSRF IPv6-mapped IPv4 loopback (::ffff:127.0.0.1) bypass attack.
 
 Unwraps IPv6-mapped IPv4 addresses via ipaddress.IPv6Address.ipv4_mapped
 before checking is_loopback/is_private, blocking ::ffff:127.0.0.1 SSRF.

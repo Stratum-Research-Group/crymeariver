@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C274: DROWN Cross-Protocol SSLv2 Bleichenbacher Key Reuse Attack
+C376: DROWN Cross-Protocol SSLv2 Bleichenbacher Key Reuse Attack
 ================================================================
 Vulnerable behavior:
   Sharing an RSA key `(N, e, d)` between a modern TLS 1.2 server and a

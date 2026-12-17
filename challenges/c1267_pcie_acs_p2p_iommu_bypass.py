@@ -1,4 +1,4 @@
-"""C957: PCIe ACS P2P IOMMU bypass attack and ACS enforcement guard.
+"""C1267: PCIe ACS P2P IOMMU bypass attack and ACS enforcement guard.
 
 Models peer-to-peer DMA bypassing the IOMMU when PCIe Access Control
 Services (ACS) redirect bits are disabled, and enforces ACS_SV | ACS_RR | ACS_CR.

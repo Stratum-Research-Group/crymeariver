@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C338: BabyJubjub Cofactor-8 Subgroup Check in Circom EdDSA
+C488: BabyJubjub Cofactor-8 Subgroup Check in Circom EdDSA
 ==========================================================
 Omitting cofactor-8 clearing on BabyJubjub public keys allows 8 equivalent public keys per signature; fix: enforce `8 * A != O` and prime-order check.
 """

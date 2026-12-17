@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C900 [MODEL]: OIDC Back-Channel Logout Token `events` & `jti` Replay Guard.
+C1210 [MODEL]: OIDC Back-Channel Logout Token `events` & `jti` Replay Guard.
 Verifies required `events` claim and single-use `jti` tracking, rejecting
 non-logout tokens (no `nonce` allowed in logout_token).
 """

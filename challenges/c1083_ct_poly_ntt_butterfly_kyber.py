@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C780: Constant-Time C++20 Kyber/ML-KEM NTT Butterfly Kernel
+C1083: Constant-Time C++20 Kyber/ML-KEM NTT Butterfly Kernel
 ===========================================================
 Verifies the branchless in-place C++20 `c_ct_kyber_ntt_butterfly(a, b, zeta)`
 kernel over 10,000 random `(a, b, zeta)` triples in `[0, 3328]`, confirming

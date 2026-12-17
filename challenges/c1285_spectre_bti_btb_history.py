@@ -1,4 +1,4 @@
-"""C975: Spectre-BTI (v2) Branch Target Buffer (BTB) poisoning attack.
+"""C1285: Spectre-BTI (v2) Branch Target Buffer (BTB) poisoning attack.
 
 Models cross-privilege BTB history poisoning on indirect branches and
 verifies that eIBRS/retpoline isolation blocks speculative target hijacking.

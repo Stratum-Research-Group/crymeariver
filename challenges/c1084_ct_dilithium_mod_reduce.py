@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C781: Constant-Time C++20 Dilithium/ML-DSA Modular Reduction (q=8380417)
+C1084: Constant-Time C++20 Dilithium/ML-DSA Modular Reduction (q=8380417)
 ========================================================================
 Verifies the branchless C++20 `c_ct_reduce_q8380417(int64_t a)` kernel
 in `libcrypto_kernels.so` across 20,000 signed boundary and random inputs

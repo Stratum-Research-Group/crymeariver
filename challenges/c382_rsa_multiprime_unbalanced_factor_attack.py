@@ -1,4 +1,4 @@
-"""C280: RSA multi-prime unbalanced factor attack.
+"""C382: RSA multi-prime unbalanced factor attack.
 
 Demonstrates that an unbalanced multi-prime RSA modulus N = p * q * r with
 a small prime factor r is trivially factored by trial division, whereas

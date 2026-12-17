@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C221: AES-CBC-R — Arbitrary Ciphertext Forgery via Padding Oracle
+C306: AES-CBC-R — Arbitrary Ciphertext Forgery via Padding Oracle
 =================================================================
 Demonstrates Rizzo & Duong's CBC-R attack (using a PKCS#7 padding oracle in
 reverse to encrypt an arbitrary attacker-chosen plaintext block without knowing

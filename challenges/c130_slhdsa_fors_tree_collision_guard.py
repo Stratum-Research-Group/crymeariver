@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C78 [MODEL]: SLH-DSA (FIPS 205) FORS Tree-Index Domain-Separation Guard.
+C130 [MODEL]: SLH-DSA (FIPS 205) FORS Tree-Index Domain-Separation Guard.
 Verifies distinct tree-index and layer-address encoding across FORS trees.
 """
 

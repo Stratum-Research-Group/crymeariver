@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C845: Multi-Stage Chain — Encrypted Mail & Storage Exfiltration (C613->C189->C515)
+C1155: Multi-Stage Chain — Encrypted Mail & Storage Exfiltration (C613->C189->C515)
 ==================================================================================
 End-to-end 3-stage unauthenticated-encryption exfiltration chain:
   1. OpenPGP EFAIL CFB malleability (C613) injects HTML exfil prefix.

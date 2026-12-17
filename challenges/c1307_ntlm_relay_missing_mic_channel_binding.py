@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C997: NTLM Relay Without TLS Channel-Binding Token (CBT) / MIC
+C1307: NTLM Relay Without TLS Channel-Binding Token (CBT) / MIC
 ==============================================================
 Vulnerable behavior:
   In Net-NTLMv2 authentication over TLS (e.g., LDAPS / HTTPS), if the

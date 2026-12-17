@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C263: RSA-OAEP Ignored Label (`lHash`) Cross-Context Ciphertext Confusion
+C365: RSA-OAEP Ignored Label (`lHash`) Cross-Context Ciphertext Confusion
 =========================================================================
 Demonstrates why RSA-OAEP decryption MUST verify `lHash == Hash(expected_L)`:
 - When a decryptor ignores the application-specified label `L` (accepting

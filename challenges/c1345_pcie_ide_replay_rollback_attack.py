@@ -1,4 +1,4 @@
-"""C1035: PCIe IDE TLP replay/rollback attack with AES-GCM counter guard.
+"""C1345: PCIe IDE TLP replay/rollback attack with AES-GCM counter guard.
 
 Encrypts 5 seeded PCIe TLPs with cryptography's AESGCM using a 64-bit
 monotonic invocation counter in AAD, rejecting replayed older counters.

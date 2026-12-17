@@ -1,4 +1,4 @@
-"""C1045: Mutable Git tag hijack vs immutable commit OID pinning.
+"""C1355: Mutable Git tag hijack vs immutable commit OID pinning.
 
 Models 5 seeded release tags (refs/tags/v1.0.i) repointed to malicious
 commits and verifies that immutable SHA-256 commit OID pinning detects

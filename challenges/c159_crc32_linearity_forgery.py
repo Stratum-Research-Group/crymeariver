@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C107: CRC32 Linearity / Unkeyed Integrity Forgery
+C159: CRC32 Linearity / Unkeyed Integrity Forgery
 =================================================
 CRC32 is an affine GF(2)-linear checksum, not a cryptographic MAC:
 - Given any original message `m1` and any arbitrary modified message `m2`,

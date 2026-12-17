@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C58: ChaCha20 Overlapping Block-Counter Keystream Reuse
+C94: ChaCha20 Overlapping Block-Counter Keystream Reuse
 ========================================================
 In ChaCha20, the 16-byte nonce argument is `counter (4B LE) || nonce (12B)`.
 Encrypting a 128-byte message at `counter=0` and a 64-byte message at

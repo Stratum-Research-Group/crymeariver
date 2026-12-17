@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C89: TLS / SSH Cipher-Suite Downgrade via Missing Handshake Transcript Hash
+C141: TLS / SSH Cipher-Suite Downgrade via Missing Handshake Transcript Hash
 ============================================================================
 Demonstrates why TLS 1.3 and SSHv2 sign the *entire* handshake transcript
 (`H(ClientHello || ServerHello || KEX)`) rather than just the ephemeral key:

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C778: Compiler-Safe C++20 Secure Zeroization Kernel (Anti-DSE)
+C1081: Compiler-Safe C++20 Secure Zeroization Kernel (Anti-DSE)
 ==============================================================
 Vulnerable behavior:
   Standard `memset(key, 0, len)` at the end of a function is frequently

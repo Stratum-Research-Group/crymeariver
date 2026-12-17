@@ -1,4 +1,4 @@
-"""C1037: ARM CCA Realm attestation token substitution attack.
+"""C1347: ARM CCA Realm attestation token substitution attack.
 
 Signs an ARM CCA-style Realm token (challenge + RIM) with Ed25519, showing
 that substituting a token from another session/Realm fails challenge/RIM binding.

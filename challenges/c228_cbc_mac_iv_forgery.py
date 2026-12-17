@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C159: CBC-MAC Attacker-Controlled IV Forgery (Cryptopals #49)
+C228: CBC-MAC Attacker-Controlled IV Forgery (Cryptopals #49)
 =============================================================
 When a CBC-MAC protocol accepts an attacker-controlled IV alongside the message:
 - Given valid `(msg, iv, mac)` where `msg = P1 || P2`, the attacker modifies

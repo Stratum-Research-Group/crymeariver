@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C1007: Zcash Sapling Diversified Generator Non-Identity Check
+C1317: Zcash Sapling Diversified Generator Non-Identity Check
 ============================================================
 End-to-end signed-envelope simulation demonstrating acceptance of an
 unvalidated claim (`G_D=IDENTITY_ZERO`) when only the outer cryptographic

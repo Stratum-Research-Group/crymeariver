@@ -1,4 +1,4 @@
-"""C936: EVM precompile out-of-gas (OOG) silent failure attack.
+"""C1246: EVM precompile out-of-gas (OOG) silent failure attack.
 
 Models an EVM staticcall to a precompile (e.g. ecrecover/sha256) that runs
 out of gas and returns (success=False, returndata=b""), showing that an

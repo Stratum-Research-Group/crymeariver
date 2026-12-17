@@ -1,4 +1,4 @@
-"""C958: HTTP CL.TE request smuggling attack and RFC 9112 rejection guard.
+"""C1268: HTTP CL.TE request smuggling attack and RFC 9112 rejection guard.
 
 Detects ambiguous HTTP requests containing both Content-Length and
 Transfer-Encoding headers (RFC 9112 Section 6.3), rejecting smuggling attempts.

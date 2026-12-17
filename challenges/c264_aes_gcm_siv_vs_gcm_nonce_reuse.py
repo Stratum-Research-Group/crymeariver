@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C179: AES-GCM Nonce-Reuse Keystream Recovery vs AES-GCM-SIV Resistance
+C264: AES-GCM Nonce-Reuse Keystream Recovery vs AES-GCM-SIV Resistance
 ======================================================================
 Head-to-head comparison under identical nonce reuse:
 - Attack (AES-GCM): Reusing a 96-bit nonce XORs away the CTR keystream,

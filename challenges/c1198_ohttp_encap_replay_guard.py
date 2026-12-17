@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C888 [MODEL]: Oblivious HTTP (RFC 9458) Gateway HPKE Encapsulated-Key Replay Guard.
+C1198 [MODEL]: Oblivious HTTP (RFC 9458) Gateway HPKE Encapsulated-Key Replay Guard.
 Verifies single-use HPKE encapsulated-key (enc) tracking at the OHTTP gateway
 to block cross-relay request replay.
 """

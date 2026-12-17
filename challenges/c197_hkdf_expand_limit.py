@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C128: RFC 5869 HKDF-SHA256 Output Length Limit (255 * HashLen)
+C197: RFC 5869 HKDF-SHA256 Output Length Limit (255 * HashLen)
 ==============================================================
 Verifies the RFC 5869 HKDF-Expand output ceiling (`255 * 32 = 8,160` bytes for
 SHA-256):

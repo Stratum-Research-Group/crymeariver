@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C247: Multi-Target RSA Shared-Prime GCD Corpus Attack (50 Keys)
+C349: Multi-Target RSA Shared-Prime GCD Corpus Attack (50 Keys)
 ===============================================================
 Generates a 50-key 1024-bit RSA corpus containing 5 injected shared-prime pairs
 (10 vulnerable moduli) alongside 40 independent moduli:

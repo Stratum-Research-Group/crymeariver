@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C898 [MODEL]: CXL 3.0 IDE Link-Encryption Key-Refresh & IV-Monotonicity Guard.
+C1208 [MODEL]: CXL 3.0 IDE Link-Encryption Key-Refresh & IV-Monotonicity Guard.
 Verifies monotonic 64-bit IV progression and mandatory key rotation before IV wrap.
 """
 

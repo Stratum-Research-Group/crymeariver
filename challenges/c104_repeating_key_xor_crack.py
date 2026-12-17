@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C68: Repeating-Key XOR / Vigenere Cryptanalysis (Cryptopals #6)
+C104: Repeating-Key XOR / Vigenere Cryptanalysis (Cryptopals #6)
 ================================================================
 Recovers unknown multi-byte repeating-XOR keys using normalized Hamming-distance
 keysize estimation + English letter-frequency scoring on transposed blocks:

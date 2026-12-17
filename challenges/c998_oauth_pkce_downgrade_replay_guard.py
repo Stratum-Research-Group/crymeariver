@@ -1,4 +1,4 @@
-"""C713: OAuth 2.0 PKCE S256 code_challenge verification and replay guard.
+"""C998: OAuth 2.0 PKCE S256 code_challenge verification and replay guard.
 
 Computes base64url(SHA-256(code_verifier)) without padding, enforces S256
 method (rejecting plain downgrade), and rejects replayed authorization codes.

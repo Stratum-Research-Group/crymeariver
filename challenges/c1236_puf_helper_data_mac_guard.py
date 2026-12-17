@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C926 [MODEL]: Hardware PUF Helper-Data Fuzzy-Extractor MAC Integrity Guard.
+C1236 [MODEL]: Hardware PUF Helper-Data Fuzzy-Extractor MAC Integrity Guard.
 Verifies HMAC-SHA256 authentication of PUF helper data before syndrome decoding.
 """
 

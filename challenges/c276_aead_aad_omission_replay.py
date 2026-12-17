@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C191: AEAD Unauthenticated Associated-Data (AAD) Omission Cross-Tenant Replay
+C276: AEAD Unauthenticated Associated-Data (AAD) Omission Cross-Tenant Replay
 =============================================================================
 Demonstrates why multi-tenant AEAD encryption MUST bind routing/context
 metadata (`tenant_id || record_type`) into the AAD parameter:

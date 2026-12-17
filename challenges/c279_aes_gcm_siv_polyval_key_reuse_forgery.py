@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C194: AES-GCM-SIV / POLYVAL Auth-Key Reuse Forgery
+C279: AES-GCM-SIV / POLYVAL Auth-Key Reuse Forgery
 ==================================================
 Vulnerable behavior:
   A broken GCM-SIV wrapper reuses the same derived POLYVAL authentication

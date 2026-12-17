@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C182: AES-GCM Zero GHASH Subkey (H = 0) Universal Tag Forgery
+C267: AES-GCM Zero GHASH Subkey (H = 0) Universal Tag Forgery
 =============================================================
 In AES-GCM, the authentication tag is `T = GHASH(H, A, C) XOR E_K(J_0)`.
 If a buggy implementation leaves the GHASH subkey `H = 0` (e.g., uninitialized

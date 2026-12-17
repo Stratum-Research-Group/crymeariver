@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C777: Constant-Time C++20 Kyber/ML-KEM Barrett Reduction (q=3329)
+C1080: Constant-Time C++20 Kyber/ML-KEM Barrett Reduction (q=3329)
 =================================================================
 Verifies the branchless C++20 `c_ct_barrett_reduce_q3329(int32_t a)` kernel
 in `libcrypto_kernels.so` across the full signed range `[-16384, 16384]`

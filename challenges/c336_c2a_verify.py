@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C234 (RSA-896) and C2A (RSA-250) Published Factorization Verification.
+C336 (RSA-896) and C2A (RSA-250) Published Factorization Verification.
 Independent verifier: checks p*q == N, bit lengths, and 40-round Miller-Rabin.
 """
 

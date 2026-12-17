@@ -1,4 +1,4 @@
-"""C939: Spectre-RSB underflow speculative return-target hijacking attack.
+"""C1249: Spectre-RSB underflow speculative return-target hijacking attack.
 
 Models Return Stack Buffer (RSB) underflow causing speculative execution to
 use an attacker-controlled fallback target, and RSB stuffing mitigation.

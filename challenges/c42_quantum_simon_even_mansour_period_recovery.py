@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C32: Simon's Quantum Algorithm on 1-Round Even-Mansour (Exact Period Recovery)
+C42: Simon's Quantum Algorithm on 1-Round Even-Mansour (Exact Period Recovery)
 ===============================================================================
 For 1-round Even-Mansour E_{k1,k2}(x) = P(x ^ k1) ^ k2, the function
 f(x) = E_{k1,k2}(x) ^ P(x) satisfies f(x ^ k1) = f(x) for all x (hidden XOR

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C356: NIST P-256 ECDH Off-Curve Public Key Point Rejection
+C506: NIST P-256 ECDH Off-Curve Public Key Point Rejection
 ==========================================================
 Verifies that `cryptography`'s `EllipticCurvePublicKey.from_encoded_point`
 validates NIST P-256 curve membership (`y^2 = x^3 - 3x + b mod p`):

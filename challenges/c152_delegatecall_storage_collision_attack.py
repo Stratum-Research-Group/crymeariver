@@ -1,4 +1,4 @@
-"""C100: EVM delegatecall proxy storage-slot collision attack.
+"""C152: EVM delegatecall proxy storage-slot collision attack.
 
 Demonstrates across 5 seeded EIP-1967-style slot names that naive slot 0
 collides with an implementation contract's owner at slot 0, whereas

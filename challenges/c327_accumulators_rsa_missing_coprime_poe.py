@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C225: RSA Cryptographic Accumulator Missing Proof-of-Exponentiation Check
+C327: RSA Cryptographic Accumulator Missing Proof-of-Exponentiation Check
 =========================================================================
 Omitting Wesolowski PoE verification on batch witness updates lets a malicious aggregator forge non-membership; fix: verify PoE.
 """

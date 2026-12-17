@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C1000: OCSP Stapling Expired nextUpdate Revoked-Cert Replay
+C1310: OCSP Stapling Expired nextUpdate Revoked-Cert Replay
 ==========================================================
 End-to-end signed-envelope simulation demonstrating acceptance of an
 unvalidated claim (`STATUS=GOOD|NEXT=1765100000`) when only the outer cryptographic

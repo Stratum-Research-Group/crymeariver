@@ -1,6 +1,6 @@
 #!/usr/bin/env sage
 """
-C330: Coppersmith Partial-p Factoring (1024-bit RSA, SageMath small_roots).
+C460: Coppersmith Partial-p Factoring (1024-bit RSA, SageMath small_roots).
 Tests 45% (below threshold), 50% (boundary), 55%, and 60% of p's MSBs known.
 """
 

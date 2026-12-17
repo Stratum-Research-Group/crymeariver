@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C399: Project Wycheproof Real-Library Conformance — ECDSA P-256 Strict DER
+C549: Project Wycheproof Real-Library Conformance — ECDSA P-256 Strict DER
 ==========================================================================
 Exercises Python `cryptography` (OpenSSL) against canonical Project Wycheproof
 ECDSA P-256 edge cases: valid DER signature acceptance, trailing-garbage

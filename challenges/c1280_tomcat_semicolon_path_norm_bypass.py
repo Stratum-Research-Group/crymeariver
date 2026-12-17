@@ -1,4 +1,4 @@
-"""C970: Tomcat semicolon (;) path-normalization bypass attack.
+"""C1280: Tomcat semicolon (;) path-normalization bypass attack.
 
 Detects matrix-parameter semicolons (e.g. /public/..;/admin) that cause
 proxy/backend path-normalization differentials, rejecting ';' in paths.

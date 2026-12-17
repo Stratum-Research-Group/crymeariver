@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C115: RFC 6070 PBKDF2-HMAC-SHA1 Official Vector Conformance
+C184: RFC 6070 PBKDF2-HMAC-SHA1 Official Vector Conformance
 ===========================================================
 Verifies OpenSSL PBKDF2-HMAC-SHA1 against RFC 6070 Section 2 test vector (c=4096).
 """

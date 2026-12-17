@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C161: Memory-Hard KDF Static-Salt & Low-Cost TMTO Precomputation Attack
+C230: Memory-Hard KDF Static-Salt & Low-Cost TMTO Precomputation Attack
 =======================================================================
 Vulnerable behavior:
   A password-hashing wrapper misconfigures its KDF with a static/empty

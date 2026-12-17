@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C203: Project Wycheproof Real-Library Conformance — AES-GCM Edge Cases
+C288: Project Wycheproof Real-Library Conformance — AES-GCM Edge Cases
 ======================================================================
 Exercises Python `cryptography` (OpenSSL) AES-256-GCM against canonical
 Wycheproof edge cases: empty plaintext (AAD-only authentication), 1-bit tag

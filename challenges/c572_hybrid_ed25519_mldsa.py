@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C422: Post-Quantum Hybrid Signature (Ed25519 + ML-DSA-65).
+C572: Post-Quantum Hybrid Signature (Ed25519 + ML-DSA-65).
 Demonstrates dual-signature verification combining classical Ed25519 and
 FIPS 204 ML-DSA-65, verifying that tampering with either signature causes
 hybrid verification to fail (0/10 bypasses).

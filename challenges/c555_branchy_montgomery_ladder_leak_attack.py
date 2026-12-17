@@ -1,4 +1,4 @@
-"""C405: Branchy square-and-multiply exponentiation timing/power leak attack.
+"""C555: Branchy square-and-multiply exponentiation timing/power leak attack.
 
 Recovers every bit of a secret exponent from the operation trace ('S' vs 'SM')
 of a non-constant-time square-and-multiply modular exponentiation, and

@@ -1,4 +1,4 @@
-"""C943: postMessage wildcard targetOrigin leak vs exact origin pinning.
+"""C1253: postMessage wildcard targetOrigin leak vs exact origin pinning.
 
 Shows that postMessage(secret, "*") leaks to any embedded origin, whereas
 pinning exact targetOrigin and checking event.origin blocks cross-origin leaks.

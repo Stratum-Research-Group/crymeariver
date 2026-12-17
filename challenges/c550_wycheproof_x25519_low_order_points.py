@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C400: Project Wycheproof Real-Library Conformance — X25519 Low-Order Points
+C550: Project Wycheproof Real-Library Conformance — X25519 Low-Order Points
 ===========================================================================
 Exercises Python `cryptography` (OpenSSL) X25519 against RFC 7748 / Wycheproof
 low-order public keys (all-zero point and order-2/4/8 torsion points), verifying

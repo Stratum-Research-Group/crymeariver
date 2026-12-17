@@ -1,4 +1,4 @@
-"""C231: RSA partial key exposure (d LSBs) attack.
+"""C333: RSA partial key exposure (d LSBs) attack.
 
 Demonstrates that leaking the low k bits of d (d mod 2^k) determines
 (p + q) mod 2^k via e*d - 1 = k_phi * (N - (p + q) + 1) mod 2^k.

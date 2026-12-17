@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C1015: SAML 2.0 XML Signature Wrapping (XSW) Assertion-Identity Confusion
+C1325: SAML 2.0 XML Signature Wrapping (XSW) Assertion-Identity Confusion
 ========================================================================
 In SAML 2.0 XML Signature Wrapping (XSW), a vulnerable Service Provider verifies
 the XML digital signature over the `<Assertion id="orig">` referenced by

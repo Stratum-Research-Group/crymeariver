@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C457: BLS Aggregate Signature Rogue-Key Forgery vs. Proof-of-Possession (PoP)
+C639: BLS Aggregate Signature Rogue-Key Forgery vs. Proof-of-Possession (PoP)
 =============================================================================
 Demonstrates the classic rogue-key attack against naive BLS signature
 aggregation (without Proof-of-Possession):

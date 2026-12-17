@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C220: Unpadded Sponge-Hash MAC State-Continuation Forgery vs. Keyed BLAKE2b
+C305: Unpadded Sponge-Hash MAC State-Continuation Forgery vs. Keyed BLAKE2b
 ===========================================================================
 Demonstrates why a naive sponge MAC without finalization domain separation or
 capacity isolation (`S = perm(S ^ block); tag = S[:rate]`) is vulnerable to

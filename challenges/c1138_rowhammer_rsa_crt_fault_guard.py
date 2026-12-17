@@ -1,4 +1,4 @@
-"""C832: RSA-CRT signing with Bellcore fault-attack verification.
+"""C1138: RSA-CRT signing with Bellcore fault-attack verification.
 
 Generates a real 2048-bit RSA key via cryptography, computes CRT signature
 s = CRT(s_p, s_q), and verifies pow(s, e, n) == m_pad before releasing s to

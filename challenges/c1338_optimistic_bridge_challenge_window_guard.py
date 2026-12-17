@@ -1,4 +1,4 @@
-"""C1028: Optimistic bridge Merkle inclusion proof and challenge-window guard.
+"""C1338: Optimistic bridge Merkle inclusion proof and challenge-window guard.
 
 Verifies a SHA-256 Merkle inclusion proof for a cross-chain withdrawal leaf
 and enforces that finalization is rejected until the challenge window elapses.

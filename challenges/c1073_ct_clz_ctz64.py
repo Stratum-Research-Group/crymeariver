@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C770: Constant-Time UB-Free 64-Bit CLZ & CTZ (c_ct_clz64 / c_ct_ctz64)
+C1073: Constant-Time UB-Free 64-Bit CLZ & CTZ (c_ct_clz64 / c_ct_ctz64)
 ======================================================================
 Verifies the branchless SWAR C++20 `c_ct_clz64` and `c_ct_ctz64` kernels in
 `crypto_kernels.cpp` (returning `64` for `x == 0`, UB-free) over:

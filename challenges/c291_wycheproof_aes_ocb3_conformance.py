@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C206: Wycheproof AES-128-OCB3 Conformance & Tag Rejection
+C291: Wycheproof AES-128-OCB3 Conformance & Tag Rejection
 =========================================================
 Verifies OpenSSL AES-128-OCB3 authenticated encryption and ciphertext tamper rejection.
 """

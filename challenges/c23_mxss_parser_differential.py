@@ -1,4 +1,4 @@
-"""C13: mXSS parser differential vs canonical DOM + CSP hash guard.
+"""C23: mXSS parser differential vs canonical DOM + CSP hash guard.
 
 Demonstrates how HTML5 re-parsing mutates nested SVG/style markup into an
 active event handler, whereas canonical DOM serialization + strict CSP

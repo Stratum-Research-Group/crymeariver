@@ -1,4 +1,4 @@
-"""C345: ECDSA LCG nonce prediction key-recovery attack vs RFC 6979.
+"""C495: ECDSA LCG nonce prediction key-recovery attack vs RFC 6979.
 
 Models an LCG-generated ECDSA nonce sequence k2 = (a * k1 + c) mod N
 allowing private-key recovery from two signatures, and contrasts with

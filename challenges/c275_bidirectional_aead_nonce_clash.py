@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C190: Bidirectional AEAD Shared-Key Counter Nonce Clash vs. Directional HKDF
+C275: Bidirectional AEAD Shared-Key Counter Nonce Clash vs. Directional HKDF
 ============================================================================
 Demonstrates why bidirectional encrypted channels MUST derive separate keys
 (or disjoint nonce prefixes) for client-to-server (`C2S`) vs. server-to-client

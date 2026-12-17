@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C325: RSA e=3 Known-Prefix Short-Suffix Recovery
+C455: RSA e=3 Known-Prefix Short-Suffix Recovery
 ================================================
 When textbook RSA with e=3 encrypts a message with a known fixed prefix and
 a small 12-bit unknown suffix (e.g., a 4-digit PIN or short OTP), an attacker

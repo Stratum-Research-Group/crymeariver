@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C55: MT19937 State Cloning (Weak Randomness, 100/100 future outputs predicted).
+C91: MT19937 State Cloning (Weak Randomness, 100/100 future outputs predicted).
 Untempers 624 consecutive 32-bit outputs from Python's random.Random to clone state.
 """
 

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C454: KZG Polynomial Commitment Trusted-Setup Toxic-Waste (`tau`) Forgery
+C636: KZG Polynomial Commitment Trusted-Setup Toxic-Waste (`tau`) Forgery
 =========================================================================
 Full degree-d polynomial implementation over F_q[x] (d = 6) with SRS
 `[g^{tau^0}, ..., g^{tau^d}]`:

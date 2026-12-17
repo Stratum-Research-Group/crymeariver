@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C256: TLS 1.2 DROWN Cross-Protocol Shared-RSA-Key Oracle Decryption
+C358: TLS 1.2 DROWN Cross-Protocol Shared-RSA-Key Oracle Decryption
 ===================================================================
 Demonstrates the Aviram et al. (USENIX Security 2016) DROWN cross-protocol
 attack principle:

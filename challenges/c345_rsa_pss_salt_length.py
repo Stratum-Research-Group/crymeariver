@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C243: RSA-PSS Salt Length (salt_length=0 Deterministic vs MAX_LENGTH)
+C345: RSA-PSS Salt Length (salt_length=0 Deterministic vs MAX_LENGTH)
 =====================================================================
 Compares RSA-PSS signatures with `salt_length=0` (deterministic) vs
 `padding.PSS.MAX_LENGTH` (probabilistic):

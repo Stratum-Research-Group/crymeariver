@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C772: ECDSA LadderLeak — Sub-Byte (3-Bit MSB) Biased Nonce HNP Recovery
+C1075: ECDSA LadderLeak — Sub-Byte (3-Bit MSB) Biased Nonce HNP Recovery
 =======================================================================
 Demonstrates the LadderLeak / Hidden Number Problem (HNP) attack when only
 3 most-significant bits of the ECDSA nonce `k` are leaked (e.g., via a scalar

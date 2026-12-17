@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C70: LFSR Stream Cipher Break via Berlekamp-Massey Algorithm
+C106: LFSR Stream Cipher Break via Berlekamp-Massey Algorithm
 =============================================================
 Given `2*L = 64` consecutive output bits of a 32-bit Linear Feedback Shift
 Register (LFSR), the Berlekamp-Massey algorithm recovers the exact minimal

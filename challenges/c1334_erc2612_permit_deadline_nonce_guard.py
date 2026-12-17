@@ -1,4 +1,4 @@
-"""C1024: ERC-2612 EIP-712 Permit digest, ECDSA verification, nonce, and deadline.
+"""C1334: ERC-2612 EIP-712 Permit digest, ECDSA verification, nonce, and deadline.
 
 Computes an EIP-712 structured Permit digest (\\x19\\x01 || domainSeparator || structHash),
 signs and verifies it with secp256k1 ECDSA, and rejects expired deadlines or

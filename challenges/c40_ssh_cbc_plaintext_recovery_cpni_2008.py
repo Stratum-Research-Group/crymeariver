@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C30: SSH-CBC Plaintext Recovery via Encrypted Packet-Length Oracle (CPNI-2008)
+C40: SSH-CBC Plaintext Recovery via Encrypted Packet-Length Oracle (CPNI-2008)
 ===============================================================================
 Vulnerable behavior:
   In legacy SSH-CBC (Encrypt-and-MAC), the 4-byte packet length is

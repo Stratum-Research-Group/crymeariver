@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C18: AES-CBC Unauthenticated Tail-Truncation Forgery
+C28: AES-CBC Unauthenticated Tail-Truncation Forgery
 =====================================================
 Demonstrates how unauthenticated AES-CBC allows an attacker to drop trailing
 ciphertext blocks (e.g., removing `;role=user` or `;limit=100` clauses) while

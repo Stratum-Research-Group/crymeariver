@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C80: SHA-3 (Keccak Sponge) Length-Extension Immunity vs SHA-256.
+C132: SHA-3 (Keccak Sponge) Length-Extension Immunity vs SHA-256.
 Demonstrates that SHA3-256 (capacity-protected sponge) is immune to
 Merkle-Damgard length-extension attacks (0/20 forged), contrasted with
 SHA-256 length-extension vulnerability (C22).

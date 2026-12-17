@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C75: FIPS 180-4 SHA-512/256 Distinct IVs vs Naive Truncated SHA-512
+C127: FIPS 180-4 SHA-512/256 Distinct IVs vs Naive Truncated SHA-512
 ====================================================================
 Verifies that FIPS 180-4 `SHA-512/256` uses distinct initial hash values (IVs)
 so its 32-byte digest never equals `SHA-512(msg)[:32]` (`20/20` distinct),

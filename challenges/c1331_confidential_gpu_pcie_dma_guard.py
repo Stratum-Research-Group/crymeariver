@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C1021 [MODEL]: Confidential GPU (CC-On PCIe) Bounce-Buffer DMA Anti-Replay Guard.
+C1331 [MODEL]: Confidential GPU (CC-On PCIe) Bounce-Buffer DMA Anti-Replay Guard.
 Verifies monotonic AES-GCM-256 DMA transfer sequence numbers and AAD channel
 binding using cryptography AESGCM.
 """

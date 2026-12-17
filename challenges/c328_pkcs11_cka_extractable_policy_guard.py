@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C226 [MODEL]: PKCS#11 HSM `CKA_EXTRACTABLE=False` & `CKA_SENSITIVE=True` Policy Guard.
+C328 [MODEL]: PKCS#11 HSM `CKA_EXTRACTABLE=False` & `CKA_SENSITIVE=True` Policy Guard.
 Verifies HSM key-attribute policy blocks raw key export and untrusted wrapping.
 """
 

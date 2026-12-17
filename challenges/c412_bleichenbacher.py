@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C310: Bleichenbacher (1998) PKCS#1 v1.5 Padding-Oracle Attack (1024-bit RSA).
+C412: Bleichenbacher (1998) PKCS#1 v1.5 Padding-Oracle Attack (1024-bit RSA).
 Reports oracle query count per message + implicit-rejection control (0 recoveries).
 """
 

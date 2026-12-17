@@ -1,4 +1,4 @@
-"""C835: JTAG/SWD debug-fuse glitch unlock vs redundant-read voting guard.
+"""C1141: JTAG/SWD debug-fuse glitch unlock vs redundant-read voting guard.
 
 Models a single-glitch fault flipping one debug-fuse read, and verifies
 that 3-way redundant fuse voting rejects the glitched unlock.

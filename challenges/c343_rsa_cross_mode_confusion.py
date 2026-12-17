@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C241: RSA PKCS#1 v1.5 Cross-Mode Padding Confusion (0x00 0x02 vs 0x00 0x01).
+C343: RSA PKCS#1 v1.5 Cross-Mode Padding Confusion (0x00 0x02 vs 0x00 0x01).
 Demonstrates how reusing an RSA key across decryption (0x00 0x02) and raw
 signing (0x00 0x01) allows a decryption oracle to forge a signature, paired
 with strict key-usage separation negative control.

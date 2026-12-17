@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C266: RSA Multi-Recipient Common-Modulus Bezout Recovery (`gcd(e_1, e_2) = 1`)
+C368: RSA Multi-Recipient Common-Modulus Bezout Recovery (`gcd(e_1, e_2) = 1`)
 ==============================================================================
 Demonstrates why two RSA recipients MUST NEVER share the same modulus `N`:
 - Encrypting the same message `m` to `(N, e_1)` and `(N, e_2)` with

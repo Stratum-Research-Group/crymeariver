@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C878: FIDO2 / WebAuthn Monotonic `signCount` Clone Detection
+C1188: FIDO2 / WebAuthn Monotonic `signCount` Clone Detection
 ============================================================
 Per W3C WebAuthn Level 2, if a hardware authenticator's `signCount` is non-zero
 and an incoming assertion presents `new_count <= stored_count`, the Relying

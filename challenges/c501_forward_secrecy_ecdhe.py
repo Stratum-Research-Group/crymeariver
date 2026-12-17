@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C351: Static-Static DH Forward-Secrecy Failure vs Ephemeral ECDHE.
+C501: Static-Static DH Forward-Secrecy Failure vs Ephemeral ECDHE.
 Demonstrates how compromising Bob's long-term X25519 key exposes 10/10 recorded
 past sessions under static-static DH, whereas ephemeral ECDHE (with destroyed
 ephemeral private keys) exposes 0/10 past sessions.

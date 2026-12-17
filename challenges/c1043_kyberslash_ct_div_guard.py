@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C740 [MODEL]: KyberSlash Constant-Time Barrett Division-Free Compression Guard.
+C1043 [MODEL]: KyberSlash Constant-Time Barrett Division-Free Compression Guard.
 Verifies division-free Barrett-style multiply-shift ((x * 80635) >> 28) against
 exact round(x * 16 / 3329) across all q = 3329 field elements without variable-time
 hardware division.

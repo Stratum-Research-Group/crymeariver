@@ -1,4 +1,4 @@
-"""C414: Schnorr MuSig rogue-key attack vs MuSig2 key-aggregation coefficients.
+"""C564: Schnorr MuSig rogue-key attack vs MuSig2 key-aggregation coefficients.
 
 Demonstrates that naive Schnorr public-key product aggregation allows
 X_evil = g^r * X_1^-1, whereas MuSig2 coefficient weighting a_i = H(L, X_i)

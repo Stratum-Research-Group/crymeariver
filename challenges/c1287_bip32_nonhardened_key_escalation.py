@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C977: BIP-32 HD Wallet Non-Hardened Child Private-Key Escalation to Master Key
+C1287: BIP-32 HD Wallet Non-Hardened Child Private-Key Escalation to Master Key
 ==============================================================================
 Demonstrates the classic BIP-32 key-escalation attack on non-hardened child
 derivation (`index < 2^31`):

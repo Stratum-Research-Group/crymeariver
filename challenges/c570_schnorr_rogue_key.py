@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C420: Schnorr Nonce-Reuse Key Recovery & Naive Multi-Sig Rogue-Key Attack.
+C570: Schnorr Nonce-Reuse Key Recovery & Naive Multi-Sig Rogue-Key Attack.
 Demonstrates (1) recovering private key x from two Schnorr signatures sharing
 nonce k, and (2) rogue-key forgery on naive P_agg = P1 + P2 by setting
 P2 = G*x2 - P1, paired with a Proof-of-Possession (PoP) negative control.

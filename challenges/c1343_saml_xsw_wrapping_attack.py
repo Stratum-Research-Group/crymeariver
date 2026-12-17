@@ -1,4 +1,4 @@
-"""C1033: SAML XML Signature Wrapping (XSW) assertion-binding attack.
+"""C1343: SAML XML Signature Wrapping (XSW) assertion-binding attack.
 
 Models across 5 seeded SAML assertions how binding the Ed25519 signature
 to the exact evaluated element digest blocks XSW assertion substitution.

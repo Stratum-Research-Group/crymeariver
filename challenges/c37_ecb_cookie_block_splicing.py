@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C27: Unauthenticated AES-ECB Session-Cookie Block-Splicing Privilege Escalation
+C37: Unauthenticated AES-ECB Session-Cookie Block-Splicing Privilege Escalation
 ================================================================================
 Demonstrates block-splicing privilege escalation against unauthenticated
 AES-ECB session cookies:

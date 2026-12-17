@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C62: RC4 Mantin-Shamir Second-Byte Bias Distinguisher (P(Z_2=0) ~ 2/256)
+C98: RC4 Mantin-Shamir Second-Byte Bias Distinguisher (P(Z_2=0) ~ 2/256)
 =========================================================================
 Vulnerable behavior:
   Mantin & Shamir (FSE 2001) proved that the second output byte `Z_2` of

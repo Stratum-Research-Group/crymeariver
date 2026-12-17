@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C148: RFC 5869 Official Test Vector Conformance — HKDF-SHA256
+C217: RFC 5869 Official Test Vector Conformance — HKDF-SHA256
 =============================================================
 Verifies Python `cryptography` (OpenSSL) HKDF-SHA256 byte-for-byte against
 RFC 5869 Appendix A.1 (Basic test case with SHA-256).

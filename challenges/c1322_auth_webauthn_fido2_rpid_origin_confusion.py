@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C1012: WebAuthn / FIDO2 Missing `rpIdHash` & `origin` Verification Bypass
+C1322: WebAuthn / FIDO2 Missing `rpIdHash` & `origin` Verification Bypass
 ========================================================================
 In WebAuthn/FIDO2, an authenticator signs `authData || SHA256(clientDataJSON)`
 where `authData[0:32]` is `SHA256(rpId)`. If a Relying Party verifies only the

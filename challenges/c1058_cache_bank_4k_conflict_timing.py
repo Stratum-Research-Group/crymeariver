@@ -1,4 +1,4 @@
-"""C755: L1D cache-bank conflict timing leak vs bank-uniform access.
+"""C1058: L1D cache-bank conflict timing leak vs bank-uniform access.
 
 Models how secret-dependent address bits ((addr >> 2) & 0xF) cause L1D
 cache-bank conflicts, and contrasts with a constant-time bank-uniform scan.

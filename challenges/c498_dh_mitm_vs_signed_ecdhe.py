@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C348: Unauthenticated Diffie-Hellman MitM vs Signed-Ephemeral ECDHE.
+C498: Unauthenticated Diffie-Hellman MitM vs Signed-Ephemeral ECDHE.
 Demonstrates active Man-in-the-Middle key substitution on unauthenticated X25519
 DH (Mallory establishes independent shared secrets with Alice & Bob), paired
 with an ECDSA-signed ephemeral key exchange (TLS 1.3 style) negative control.

@@ -1,4 +1,4 @@
-"""C938: Model weight pickle RCE vs HMAC-verified SafeTensors header.
+"""C1248: Model weight pickle RCE vs HMAC-verified SafeTensors header.
 
 Demonstrates that an unguarded pickle-style opcode stream containing REDUCE
 triggers arbitrary execution, whereas an HMAC-SHA256-verified SafeTensors-style

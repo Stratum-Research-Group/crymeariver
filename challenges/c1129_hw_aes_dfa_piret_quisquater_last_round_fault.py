@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C823: AES Differential Fault Analysis (Piret-Quisquater Last-Round Fault)
+C1129: AES Differential Fault Analysis (Piret-Quisquater Last-Round Fault)
 =========================================================================
 Injecting a single-byte fault delta before the final AES SubBytes produces a
 ciphertext pair (c, c') satisfying S^{-1}(c ^ k) ^ S^{-1}(c' ^ k) == delta.

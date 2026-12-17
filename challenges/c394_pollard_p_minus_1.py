@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C292: Pollard's p - 1 Smooth-Prime RSA Factoring.
+C394: Pollard's p - 1 Smooth-Prime RSA Factoring.
 Demonstrates factoring a 512-bit RSA modulus where p - 1 is B-smooth (B = 10000)
 in milliseconds, paired with a random-prime negative control.
 """

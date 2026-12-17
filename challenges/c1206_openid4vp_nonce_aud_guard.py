@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C896 [MODEL]: OpenID4VP Verifiable Presentation `nonce` & `aud` Replay Guard.
+C1206 [MODEL]: OpenID4VP Verifiable Presentation `nonce` & `aud` Replay Guard.
 Verifies single-use verifier `nonce` and exact `aud == client_id` binding.
 """
 

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C81: RFC 6962 Domain-Separated Merkle Inclusion Proofs
+C133: RFC 6962 Domain-Separated Merkle Inclusion Proofs
 =======================================================
 Builds a 16-leaf Merkle tree with RFC 6962 domain separation (`0x00` for leaves,
 `0x01` for internal nodes) and verifies:

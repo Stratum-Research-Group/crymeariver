@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C1053: SAML XML Signature Wrapping (XSW) — Signed-Element Detachment Bypass
+C1363: SAML XML Signature Wrapping (XSW) — Signed-Element Detachment Bypass
 ==========================================================================
 Demonstrates XML Signature Wrapping (Somorovsky et al. USENIX Security 2012):
 - A buggy SAML SP verifies the Ed25519 signature over the assertion referenced

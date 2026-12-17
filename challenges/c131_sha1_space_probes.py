@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C79: Three Cryptanalytic Space Probes on SHA-1 (Differential, Algebraic, Grover).
+C131: Three Cryptanalytic Space Probes on SHA-1 (Differential, Algebraic, Grover).
 Shows why 1-round SHA-1 has structure while 80-round SHA-1 flattens,
 and simulates Grover amplitude amplification on a 10-bit target.
 """

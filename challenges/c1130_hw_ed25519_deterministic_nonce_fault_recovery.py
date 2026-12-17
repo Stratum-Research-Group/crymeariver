@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C824: Ed25519 Deterministic-Nonce Fault Attack (Romailler-Pelissier)
+C1130: Ed25519 Deterministic-Nonce Fault Attack (Romailler-Pelissier)
 ====================================================================
 Ed25519 computes deterministic nonce r = H(prefix || M), R = r*B,
 h = H(R || A || M), and S = r + h * a mod L. If a single glitch faults the

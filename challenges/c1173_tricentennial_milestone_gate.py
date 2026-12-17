@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C863: Tricentennial Milestone Integrity & Coverage Gate (C1-C300)
+C1173: Tricentennial Milestone Integrity & Coverage Gate (C1-C300)
 =================================================================
 Meta-verification gate confirming the 300-challenge Tricentennial Milestone:
 - At least 300 challenge files exist in `challenges/` (`c*.py` + `c*.sage`).

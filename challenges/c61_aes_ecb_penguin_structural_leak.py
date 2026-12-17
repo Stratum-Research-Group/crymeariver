@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C51: The "ECB Penguin" — Seeing a Secret 2D Pattern Through Unbroken AES-256
+C61: The "ECB Penguin" — Seeing a Secret 2D Pattern Through Unbroken AES-256
 =============================================================================
 Vulnerable behavior:
   Even with an unbroken 256-bit block cipher, Electronic Codebook (ECB)

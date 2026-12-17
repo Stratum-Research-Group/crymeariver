@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C370: ECVRF Non-Unique Output Grinding via Cofactor Torsion vs. RFC 9381
+C520: ECVRF Non-Unique Output Grinding via Cofactor Torsion vs. RFC 9381
 ========================================================================
 Demonstrates why Verifiable Random Functions (VRFs) MUST enforce prime-order
 uniqueness on the VRF point `Gamma`:

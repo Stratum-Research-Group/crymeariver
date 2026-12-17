@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C453: Threshold BLS DKG Missing Complaint / Qualification Phase
+C635: Threshold BLS DKG Missing Complaint / Qualification Phase
 ===============================================================
 End-to-end signed-envelope simulation demonstrating acceptance of an
 unvalidated claim (`DEALER=DISQUALIFIED`) when only the outer cryptographic

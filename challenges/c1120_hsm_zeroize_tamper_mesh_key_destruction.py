@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C814: FIPS 140-3 HSM Physical Tamper Zeroization Invariant
+C1120: FIPS 140-3 HSM Physical Tamper Zeroization Invariant
 ==========================================================
 On physical tamper-mesh trigger, FIPS 140-3 Level 3/4 HSMs must immediately
 overwrite all Critical Security Parameters (CSPs) using anti-DSE zeroization

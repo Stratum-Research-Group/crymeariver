@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C21: Reduced-Round (1-Round) Speck32/64 Differential Distinguisher
+C31: Reduced-Round (1-Round) Speck32/64 Differential Distinguisher
 ===================================================================
 Demonstrates a probability-1 MSB differential characteristic on 1-round
 Speck32/64: input difference `(dx = 0x0080, dy = 0x0000)` rotates right by 7

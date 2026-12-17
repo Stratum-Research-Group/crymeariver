@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C852: C301-C600 Chain — COSE/Kerberos/Cookie/JWT Auth Escalation (C440->C991->C27->C511)
+C1162: C301-C600 Chain — COSE/Kerberos/Cookie/JWT Auth Escalation (C440->C991->C27->C511)
 =========================================================================================
 End-to-end 4-stage enterprise auth escalation chain:
   1. COSE/CBOR duplicate map-key smuggling (C440) desyncs verifier vs app `kid`.

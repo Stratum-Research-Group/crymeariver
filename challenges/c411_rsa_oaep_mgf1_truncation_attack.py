@@ -1,4 +1,4 @@
-"""C309: RSA-OAEP MGF1 label/truncation mismatch attack.
+"""C411: RSA-OAEP MGF1 label/truncation mismatch attack.
 
 Encrypts 5 seeded secrets with RSA-2048 OAEP(SHA-256, label=b"ctx-a")
 using cryptography and verifies that decrypting with a mismatched label

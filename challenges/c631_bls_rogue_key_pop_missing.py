@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C449: BLS Aggregate / Multi-Signature Rogue-Key Attack
+C631: BLS Aggregate / Multi-Signature Rogue-Key Attack
 ======================================================
 Vulnerable behavior:
   A BLS-style multiplicative aggregate signature scheme verifies an

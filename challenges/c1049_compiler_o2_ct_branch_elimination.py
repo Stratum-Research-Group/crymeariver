@@ -1,4 +1,4 @@
-"""C746: Compiler -O2 constant-time branch elimination vs bitwise mask select.
+"""C1049: Compiler -O2 constant-time branch elimination vs bitwise mask select.
 
 Models how a branchy secret-dependent selection leaks via execution path,
 whereas constant-time bitwise masking selects without secret-dependent branches.

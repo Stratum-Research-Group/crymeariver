@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C911 [MODEL]: Spectre-v2 / Retbleed IBPB & eIBRS Branch-Target Isolation Guard.
+C1221 [MODEL]: Spectre-v2 / Retbleed IBPB & eIBRS Branch-Target Isolation Guard.
 Verifies eIBRS hardware mode or IBPB flush on context switch between untrusted tenants.
 """
 

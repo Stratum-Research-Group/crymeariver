@@ -1,4 +1,4 @@
-"""C1036: SEV-SNP / TDX host rollback attack with AES-GCM and monotonic counter.
+"""C1346: SEV-SNP / TDX host rollback attack with AES-GCM and monotonic counter.
 
 Encrypts confidential-VM disk blocks with cryptography's AESGCM bound to a
 monotonic NV counter in AAD, rejecting replayed stale-counter snapshots.

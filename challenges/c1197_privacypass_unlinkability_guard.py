@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C887 [MODEL]: Privacy Pass (RFC 9578) Key-Rotation & Unlinkability Guard.
+C1197 [MODEL]: Privacy Pass (RFC 9578) Key-Rotation & Unlinkability Guard.
 Verifies that issuer key-IDs meet minimum anonymity-set epoch thresholds and
 rejects per-client bespoke key-IDs that enable tracking.
 """

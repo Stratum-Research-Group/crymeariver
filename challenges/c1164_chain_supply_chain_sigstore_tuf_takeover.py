@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C854: C301-C600 Chain — Software Supply-Chain Sigstore/TUF Takeover (C540->C1057->C542)
+C1164: C301-C600 Chain — Software Supply-Chain Sigstore/TUF Takeover (C540->C1057->C542)
 ======================================================================================
 End-to-end 3-stage software supply-chain compromise:
   1. Sigstore Fulcio/Rekor missing transparency-log inclusion proof (C540).

@@ -1,4 +1,4 @@
-"""C210: AEAD Invisible Salamanders key-commitment failure attack.
+"""C295: AEAD Invisible Salamanders key-commitment failure attack.
 
 Demonstrates that standard AES-GCM is not key-committing, and adds a
 key-commitment tag H(key || nonce || ct) so two distinct keys cannot

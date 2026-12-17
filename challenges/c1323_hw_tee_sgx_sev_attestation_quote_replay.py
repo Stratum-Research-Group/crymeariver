@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C1013: TEE (SGX/TDX/SEV-SNP) Attestation Quote Replay Without Fresh Nonce
+C1323: TEE (SGX/TDX/SEV-SNP) Attestation Quote Replay Without Fresh Nonce
 ========================================================================
 When a Relying Party verifies a TEE attestation quote's signature and
 `MRENCLAVE` measurement but omits a fresh per-session challenge `nonce` inside

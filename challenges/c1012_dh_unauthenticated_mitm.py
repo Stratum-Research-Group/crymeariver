@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C727: Unauthenticated Diffie-Hellman Active MITM Attack
+C1012: Unauthenticated Diffie-Hellman Active MITM Attack
 =======================================================
 Demonstrates active Man-in-the-Middle key substitution on unauthenticated
 X25519 Diffie-Hellman key exchange: Mallory intercepts Alice's and Bob's

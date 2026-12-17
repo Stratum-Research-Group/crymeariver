@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C1017 [MODEL]: WebAuthn Level 2 Sec 6.1 Binary authenticatorData UV Flag & RP-ID Guard.
+C1327 [MODEL]: WebAuthn Level 2 Sec 6.1 Binary authenticatorData UV Flag & RP-ID Guard.
 Parses a real 37-byte W3C WebAuthn binary authenticatorData structure
 (32-byte rpIdHash || 1-byte flags || 4-byte big-endian signCount) and verifies a
 real P-256 ECDSA assertion signature over authenticatorData || SHA-256(clientDataJSON),

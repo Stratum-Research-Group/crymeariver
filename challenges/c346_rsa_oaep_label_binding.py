@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C244: RSA-OAEP Label Context Binding
+C346: RSA-OAEP Label Context Binding
 ====================================
 Demonstrates RSA-OAEP `label` parameter binding (RFC 8017):
 - Ciphertexts encrypted with `label=b"ctx-A"` decrypt cleanly with `label=b"ctx-A"`

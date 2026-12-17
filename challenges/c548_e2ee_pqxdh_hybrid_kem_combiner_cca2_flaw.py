@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C398: PQXDH / Hybrid KEM Combiner Non-IND-CCA2 Ciphertext-Swap Flaw
+C548: PQXDH / Hybrid KEM Combiner Non-IND-CCA2 Ciphertext-Swap Flaw
 ===================================================================
 A naive hybrid KEM combiner `K = H(ss_ecdh || ss_mlkem)` that omits the
 ciphertexts `(ct_ecdh, ct_mlkem)` and public keys from the KDF is NOT IND-CCA2

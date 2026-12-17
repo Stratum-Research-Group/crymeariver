@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C160: JWT `alg: none` Signature-Stripping Authentication Bypass
+C229: JWT `alg: none` Signature-Stripping Authentication Bypass
 =============================================================
 Demonstrates the classic JWT `alg: none` vulnerability where a server trusts
 the untrusted `alg` header field and skips HMAC verification when `alg == "none"`:

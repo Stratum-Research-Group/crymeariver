@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C119 [MODEL]: SPIFFE JWT-SVID `aud` & `exp` Validation Guard.
+C188 [MODEL]: SPIFFE JWT-SVID `aud` & `exp` Validation Guard.
 Verifies audience membership and non-expired `exp > now_ts` on JWT-SVIDs.
 """
 

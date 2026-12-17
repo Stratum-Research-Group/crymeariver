@@ -1,4 +1,4 @@
-"""C972: npm postinstall build-hook RCE vs --ignore-scripts + SHA-256 guard.
+"""C1282: npm postinstall build-hook RCE vs --ignore-scripts + SHA-256 guard.
 
 Detects lifecycle install scripts (preinstall/postinstall) in untrusted
 package manifests and enforces --ignore-scripts + lockfile SHA-256 pinning.

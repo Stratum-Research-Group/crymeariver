@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C238: RSA-PSS Randomized Salt vs PKCS#1 v1.5 Deterministic Signature Comparison.
+C340: RSA-PSS Randomized Salt vs PKCS#1 v1.5 Deterministic Signature Comparison.
 Demonstrates that PKCS#1 v1.5 produces identical signatures for repeated messages
 (deterministic, vulnerable to lax-parser Bleichenbacher e=3 forgery), whereas
 RSA-PSS produces distinct, unlinkable randomized signatures per signing call.

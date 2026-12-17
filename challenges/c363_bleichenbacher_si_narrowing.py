@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C261: RSA-PKCS#1 v1.5 Bleichenbacher Adaptive `s_i` Interval-Narrowing Step
+C363: RSA-PKCS#1 v1.5 Bleichenbacher Adaptive `s_i` Interval-Narrowing Step
 ===========================================================================
 Demonstrates Bleichenbacher's (CRYPTO 1998) adaptive interval-narrowing step:
 - Given an initial `00 02`-conforming message `m in [2B, 3B - 1]`, finding

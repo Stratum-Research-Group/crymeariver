@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C779: Branchless C++20 Constant-Time 64-bit Comparators & Clamping
+C1082: Branchless C++20 Constant-Time 64-bit Comparators & Clamping
 ==================================================================
 Verifies the branchless C++20 `c_ct_ge_u64(a, b)` and
 `c_ct_clamp_u64(x, lo, hi)` kernels across extreme 64-bit unsigned

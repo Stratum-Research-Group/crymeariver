@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C174: Standalone Poly1305 One-Time MAC Integrity & Tamper Rejection
+C259: Standalone Poly1305 One-Time MAC Integrity & Tamper Rejection
 ===================================================================
 Verifies RFC 8439 standalone Poly1305 one-time MAC with fresh 32-byte keys:
 - `20/20` valid 16-byte tags verify cleanly.

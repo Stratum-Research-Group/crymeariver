@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C186: Streaming AEAD Chunk Reordering & Truncation vs. STREAM AAD Binding
+C271: Streaming AEAD Chunk Reordering & Truncation vs. STREAM AAD Binding
 =========================================================================
 Demonstrates why encrypting a file in independent AES-GCM chunks without
 binding `(chunk_index, is_final)` into AAD is vulnerable to reordering and

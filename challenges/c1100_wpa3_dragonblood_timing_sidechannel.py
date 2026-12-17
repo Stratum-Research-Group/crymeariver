@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C797: WPA3 Dragonblood Hunt-and-Peck Iteration Timing Side-Channel
+C1100: WPA3 Dragonblood Hunt-and-Peck Iteration Timing Side-Channel
 ==================================================================
 Across 5 seeds, simulates SAE hunt-and-peck hash-to-curve where variable
 iteration counts k_iter leak password-dependent quadratic-residue branches (5/5),

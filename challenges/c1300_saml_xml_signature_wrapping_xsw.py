@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C990: SAML / XML-DSig Signature Wrapping (XSW) Reference-ID Confusion
+C1300: SAML / XML-DSig Signature Wrapping (XSW) Reference-ID Confusion
 =====================================================================
 Vulnerable behavior:
   An XML-DSig / SAML verifier validates `<Signature>` over the `<Assertion>`

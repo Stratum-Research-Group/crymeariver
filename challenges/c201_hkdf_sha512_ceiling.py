@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C132: RFC 5869 HKDF-SHA512 vs HKDF-SHA256 & 16,320-Byte Ceiling
+C201: RFC 5869 HKDF-SHA512 vs HKDF-SHA256 & 16,320-Byte Ceiling
 ===============================================================
 Verifies RFC 5869 HKDF-SHA512:
 - `20/20` distinct derived keys compared to HKDF-SHA256 on identical inputs.

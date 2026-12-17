@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C46: AES-CBC Predictable-IV IND-CPA Distinguisher (BEAST-Style)
+C56: AES-CBC Predictable-IV IND-CPA Distinguisher (BEAST-Style)
 ================================================================
 When AES-128-CBC uses a predictable IV (e.g., previous ciphertext block or
 incrementing counter), an attacker observing `(IV1, C1 = E_K(P1 ^ IV1))` and

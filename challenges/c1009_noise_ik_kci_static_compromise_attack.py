@@ -1,4 +1,4 @@
-"""C724: Noise IK Key Compromise Impersonation (KCI) vs X25519 ss-binding.
+"""C1009: Noise IK Key Compromise Impersonation (KCI) vs X25519 ss-binding.
 
 Uses cryptography's X25519PrivateKey to model Noise_IK where responder
 static key compromise enables KCI unless initiator's static-static (ss)

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C365: ECDSA Low-r Signature Grinding Bias Distinguisher
+C515: ECDSA Low-r Signature Grinding Bias Distinguisher
 =======================================================
 Demonstrates how ECDSA low-r grinding (re-sampling nonces until `r < 2^252`
 to save 1 byte in DER encoding) creates a statistically detectable bias

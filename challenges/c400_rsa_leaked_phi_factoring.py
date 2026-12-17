@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C298: RSA-2048 Closed-Form Factoring from Leaked phi(N)
+C400: RSA-2048 Closed-Form Factoring from Leaked phi(N)
 =======================================================
 Given `(N, phi(N))`, we have `p + q = N - phi(N) + 1` and `p * q = N`, so `p, q`
 are the exact integer roots of `x^2 - S*x + N = 0`, solved in `< 1 ms` via

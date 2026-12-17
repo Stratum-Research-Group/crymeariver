@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C927 [MODEL]: HTTP Message Signatures (RFC 9421) Covered-Component Guard.
+C1237 [MODEL]: HTTP Message Signatures (RFC 9421) Covered-Component Guard.
 Verifies that `@method`, `@target-uri`, and `content-digest` are included in
 the covered-components list before signature verification.
 """

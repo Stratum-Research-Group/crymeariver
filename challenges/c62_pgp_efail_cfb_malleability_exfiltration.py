@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C52: EFAIL OpenPGP CFB Gadget Malleability Exfiltration
+C62: EFAIL OpenPGP CFB Gadget Malleability Exfiltration
 ========================================================
 Uses real cryptography AES-128-CFB across 5 seeds to splice an HTML exfiltration
 gadget (`<img src="http:/`) into an unauthenticated CFB ciphertext block via IV XOR,

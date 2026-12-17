@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C434: ECDSA Cross-Domain Deterministic-Nonce Reuse Key Recovery
+C584: ECDSA Cross-Domain Deterministic-Nonce Reuse Key Recovery
 ===============================================================
 If a custom deterministic ECDSA signer derives `k = H(d || msg)` without
 domain separation across two protocols (e.g., signing raw `msg` in Protocol A

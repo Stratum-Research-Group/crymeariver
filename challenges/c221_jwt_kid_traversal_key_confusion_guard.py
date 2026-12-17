@@ -1,4 +1,4 @@
-"""C152: JWT kid allowlist and asymmetric EdDSA verification (no HS256 confusion).
+"""C221: JWT kid allowlist and asymmetric EdDSA verification (no HS256 confusion).
 
 Verifies a JWT-like compact token signed with Ed25519, pinning alg=EdDSA and
 validating kid against an explicit allowlist to prevent path-traversal kid

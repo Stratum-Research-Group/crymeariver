@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C387: Shanks Baby-Step Giant-Step (BSGS) Exact ECDLP Solver
+C537: Shanks Baby-Step Giant-Step (BSGS) Exact ECDLP Solver
 ===========================================================
 Vulnerable behavior:
   On an elliptic curve `E(F_p)` of small order `n` (e.g., 16-bit curve),

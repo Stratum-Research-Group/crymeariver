@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C735: Tor v3 Onion Service Periodic Key Blinding Unlinkability
+C1038: Tor v3 Onion Service Periodic Key Blinding Unlinkability
 ==============================================================
 Verifies that daily blinded Ed25519 keys `A' = h_period * A` are unlinkable across periods without knowing the master identity key.
 """

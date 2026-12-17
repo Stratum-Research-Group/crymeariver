@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C93: Polyglot Hash Collision — Two Opposite Payloads with the EXACT Same Digest
+C145: Polyglot Hash Collision — Two Opposite Payloads with the EXACT Same Digest
 ================================================================================
 Vulnerable behavior:
   Given a collision `H(C1) == H(C2)` in a weak Merkle-Damgard hash (like

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C368: Diffie-Hellman Small-Subgroup Confinement + Pohlig-Hellman CRT Recovery
+C518: Diffie-Hellman Small-Subgroup Confinement + Pohlig-Hellman CRT Recovery
 =============================================================================
 Demonstrates recovering a static Diffie-Hellman private exponent `x` when the
 modulus `p` is NOT a safe prime (`p - 1` has multiple small prime factors):

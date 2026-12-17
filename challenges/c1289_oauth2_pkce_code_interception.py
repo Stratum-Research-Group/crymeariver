@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C979: OAuth 2.0 / OIDC Missing PKCE `code_verifier` Code-Interception Attack
+C1289: OAuth 2.0 / OIDC Missing PKCE `code_verifier` Code-Interception Attack
 ============================================================================
 Demonstrates why RFC 7636 PKCE (`S256`) is mandatory for public OAuth 2.0 clients:
 - Without PKCE, an attacker who intercepts the authorization `code` from the

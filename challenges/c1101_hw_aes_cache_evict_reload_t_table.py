@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C798: AES T-Table Cache-Timing Side-Channel vs Constant-Time SIMD Lookup
+C1101: AES T-Table Cache-Timing Side-Channel vs Constant-Time SIMD Lookup
 =======================================================================
 Across 5 seeds, contrasts secret-dependent T-table cache-line indexing
 (leaking cache-line index idx >> 4) (5/5) against C++20 `ct_sbox_lookup_simd`

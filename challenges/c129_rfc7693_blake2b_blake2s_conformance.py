@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C77: RFC 7693 BLAKE2b & BLAKE2s Official Vector Conformance
+C129: RFC 7693 BLAKE2b & BLAKE2s Official Vector Conformance
 ============================================================
 Verifies hashlib BLAKE2b-512 and BLAKE2s-256 against RFC 7693 'abc' reference digests.
 """

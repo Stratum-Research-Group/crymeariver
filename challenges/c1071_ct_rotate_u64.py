@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C768: Constant-Time UB-Free 64-Bit Bit Rotations (c_ct_rotl64 / c_ct_rotr64)
+C1071: Constant-Time UB-Free 64-Bit Bit Rotations (c_ct_rotl64 / c_ct_rotr64)
 ============================================================================
 Verifies the branchless, UB-free C++20 `c_ct_rotl64` and `c_ct_rotr64` kernels
 in `crypto_kernels.cpp` (safe for `r=0` and `r>=64` via `(-s) & 63`):

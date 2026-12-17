@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C837: RSA-2048 CRT Bellcore Laser Fault Attack & Verify-After-Sign Countermeasure.
+C1143: RSA-2048 CRT Bellcore Laser Fault Attack & Verify-After-Sign Countermeasure.
 1. Loads the published RFC 7517 Appendix A.2 RSA-2048 CRT private key vector,
    verifies standard CRT signing with cryptography RSA public-key verification,
    and demonstrates single-fault Bellcore prime recovery p = gcd(s_fault^e - m, N).

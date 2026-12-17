@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C817: Native C++20 RSA-CRT Fault Guard & OpenMP Batched ModExp Verification.
+C1123: Native C++20 RSA-CRT Fault Guard & OpenMP Batched ModExp Verification.
 Exercises libcrypto_kernels.so (c_rsa_crt_decrypt_verified & c_batch_pow_mod64_omp)
 directly: verifies 100/100 fault injections are caught (returning 0) while 100/100
 valid decrypts succeed, and benchmarks OpenMP batched constant-time modexp.

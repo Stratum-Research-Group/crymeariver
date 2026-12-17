@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C421: Post-Quantum Hybrid KEM (X25519 + ML-KEM-768 via HKDF-SHA256).
+C571: Post-Quantum Hybrid KEM (X25519 + ML-KEM-768 via HKDF-SHA256).
 Demonstrates IETF-style hybrid key exchange combining classical X25519 and
 FIPS 203 ML-KEM-768 shared secrets through HKDF-SHA256, verifying exact
 initiator/responder agreement and that compromising either component alone

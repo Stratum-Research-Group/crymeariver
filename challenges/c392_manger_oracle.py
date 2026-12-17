@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C290: RSA-OAEP Manger's Attack (1-Bit >= B Oracle) vs Uniform-Error Control.
+C392: RSA-OAEP Manger's Attack (1-Bit >= B Oracle) vs Uniform-Error Control.
 Demonstrates recovering plaintext m on 512-bit RSA using Manger's 3-step
 adaptive chosen-ciphertext attack against an oracle leaking (m_dec >= B),
 paired with a uniform-error negative control.

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C764: Volatile Secure Memory Zeroization (c_ct_memzero)
+C1067: Volatile Secure Memory Zeroization (c_ct_memzero)
 ======================================================
 Demonstrates why compilers optimize away plain `memset` on dead stack buffers
 (dead-store elimination) vs a `volatile uint8_t*` wipe (`c_ct_memzero` in

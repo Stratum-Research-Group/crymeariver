@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C377: Forked-VM PRNG State Reuse — Cross-Process ECDSA Nonce Collision
+C527: Forked-VM PRNG State Reuse — Cross-Process ECDSA Nonce Collision
 ======================================================================
 Demonstrates why userspace PRNGs MUST re-seed on `fork()` / VM snapshot clone:
 - Two cloned VM instances sharing the same PRNG seed generate identical ECDSA

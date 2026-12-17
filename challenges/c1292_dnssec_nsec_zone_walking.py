@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C982: DNSSEC NSEC Cleartext Zone-Walking Enumeration vs. NSEC3 Salted Hashes
+C1292: DNSSEC NSEC Cleartext Zone-Walking Enumeration vs. NSEC3 Salted Hashes
 ============================================================================
 Demonstrates why plain DNSSEC NSEC leaks private zone contents:
 - NSEC records chain every existing domain name in canonical lexicographical

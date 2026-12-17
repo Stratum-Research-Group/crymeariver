@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C296: RSA Factoring from Leaked (N, e, d) via Square-Root of Unity
+C398: RSA Factoring from Leaked (N, e, d) via Square-Root of Unity
 ==================================================================
 Given a leaked RSA private exponent `d` (without `p, q`), write
 `k = e * d - 1 = 2^s * t` with `t` odd. For random `g in [2, N-2]`, repeated

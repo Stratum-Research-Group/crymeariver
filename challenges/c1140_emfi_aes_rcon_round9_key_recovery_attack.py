@@ -1,4 +1,4 @@
-"""C834: EMFI AES Round-9 Differential Fault Analysis (DFA) attack.
+"""C1140: EMFI AES Round-9 Differential Fault Analysis (DFA) attack.
 
 Encrypts a 16-byte block with cryptography's AES-128-ECB, models a 4-byte
 Round-9 MixColumns fault difference, and verifies redundant-computation

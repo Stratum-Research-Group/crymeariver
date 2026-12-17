@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C306: Generalized Fermat Factoring on Small-Ratio Primes (p ~ k*q)
+C408: Generalized Fermat Factoring on Small-Ratio Primes (p ~ k*q)
 ==================================================================
 When RSA primes satisfy `p ≈ k * q` for a small integer ratio `k` (here k=3),
 standard Fermat factoring on `N = p*q` fails, but applying Fermat's method to

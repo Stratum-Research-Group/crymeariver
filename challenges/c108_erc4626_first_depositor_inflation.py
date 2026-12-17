@@ -1,4 +1,4 @@
-"""C72: ERC-4626 first-depositor vault share inflation attack.
+"""C108: ERC-4626 first-depositor vault share inflation attack.
 
 Models how a 1-wei first deposit + large asset donation rounds a second
 depositor's shares to 0 without virtual-share/asset offsets, and verifies

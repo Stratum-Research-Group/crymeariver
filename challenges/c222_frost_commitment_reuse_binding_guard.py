@@ -1,4 +1,4 @@
-"""C153: FROST threshold Schnorr commitment binding and nonce-reuse guard.
+"""C222: FROST threshold Schnorr commitment binding and nonce-reuse guard.
 
 Computes FROST binding factors rho_i = H(i, msg, commitments) mod Q, derives
 group commitment R, and rejects commitment-nonce reuse across two distinct

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C299: Pollard's p-1 Factoring on B-Smooth RSA Primes
+C401: Pollard's p-1 Factoring on B-Smooth RSA Primes
 ====================================================
 Demonstrates Pollard's p-1 algorithm against RSA moduli where one prime factor
 p has a B-smooth totient p-1 (all prime factors of p-1 <= B):

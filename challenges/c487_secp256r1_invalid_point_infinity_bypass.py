@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C337: NIST P-256 Point-at-Infinity Public Key Verification Bypass
+C487: NIST P-256 Point-at-Infinity Public Key Verification Bypass
 =================================================================
 Accepting `Q = O` in ECDSA/ECDH collapses shared secrets to infinity; fix: reject `Q = O`.
 """

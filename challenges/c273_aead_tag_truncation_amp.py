@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C188: AEAD Tag-Truncation Forgery Amplification (12-Bit Tag vs. 128-Bit Tag)
+C273: AEAD Tag-Truncation Forgery Amplification (12-Bit Tag vs. 128-Bit Tag)
 ============================================================================
 Demonstrates why NIST SP 800-38D forbids short authentication tags:
 - Truncating an HMAC/AEAD tag to 12 bits (`2^12 = 4096` space) lets an online

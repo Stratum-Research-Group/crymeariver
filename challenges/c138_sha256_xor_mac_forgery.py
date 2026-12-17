@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C86: Naive XOR-of-Block-Hashes MAC Forgery
+C138: Naive XOR-of-Block-Hashes MAC Forgery
 ===========================================
 Demonstrates why defining a MAC as `T = XOR_i H(K || B_i)` is catastrophically
 malleable: reordering blocks or appending duplicate block pairs `(X, X)` leaves

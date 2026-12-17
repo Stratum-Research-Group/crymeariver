@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C254: RSA Partial Key Exposure — Recovering Private Exponent `d` from Top Half of `d`
+C356: RSA Partial Key Exposure — Recovering Private Exponent `d` from Top Half of `d`
 =====================================================================================
 Demonstrates Boneh-Durfee-Frankel (CRYPTO 1998) partial key exposure for small
 public exponent `e = 3`:

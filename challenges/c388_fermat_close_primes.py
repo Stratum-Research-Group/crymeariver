@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C286: Fermat's Close-Prime RSA Factorization (2048-bit, |p - q| < 2^520, 20 seeded trials).
+C388: Fermat's Close-Prime RSA Factorization (2048-bit, |p - q| < 2^520, 20 seeded trials).
 """
 
 KIND = "attack"

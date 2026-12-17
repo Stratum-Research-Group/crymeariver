@@ -1,4 +1,4 @@
-"""C949: HTTP/2 CONTINUATION flood DoS attack and frame-limit guard.
+"""C1259: HTTP/2 CONTINUATION flood DoS attack and frame-limit guard.
 
 Enforces a strict maximum number of consecutive CONTINUATION frames without
 END_HEADERS to prevent unbounded HPACK/header memory exhaustion.

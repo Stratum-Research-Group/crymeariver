@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C395: Solana Ed25519 Precompile Missing Instruction Program-ID Check
+C545: Solana Ed25519 Precompile Missing Instruction Program-ID Check
 ====================================================================
 End-to-end signed-envelope simulation demonstrating acceptance of an
 unvalidated claim (`PID=EvilSpoofProgram`) when only the outer cryptographic

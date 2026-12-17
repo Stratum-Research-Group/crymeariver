@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C135: Byte-by-Byte HMAC Forgery via Early-Exit Prefix-Length Oracle
+C204: Byte-by-Byte HMAC Forgery via Early-Exit Prefix-Length Oracle
 ===================================================================
 Models an early-exit MAC verifier that leaks the index of the first
 mismatching byte (e.g., via timing side-channel): an attacker forges a full

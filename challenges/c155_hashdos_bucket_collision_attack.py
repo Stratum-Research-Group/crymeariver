@@ -1,4 +1,4 @@
-"""C103: HashDoS bucket collision attack vs keyed HMAC-SHA256 hashing.
+"""C155: HashDoS bucket collision attack vs keyed HMAC-SHA256 hashing.
 
 Demonstrates that an unkeyed hash (sum(bytes) % 16) allows crafting colliding
 keys all landing in bucket 0, whereas keyed HMAC-SHA256(seed, k) % 16

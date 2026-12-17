@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C31: Differential Privacy Naive Floating-Point Laplace LSB Leakage (Mironov)
+C41: Differential Privacy Naive Floating-Point Laplace LSB Leakage (Mironov)
 =============================================================================
 Across 5 seeds, demonstrates how naive IEEE-754 floating-point Laplace addition
 exhibits non-uniform LSB parity / representation drift (5/5), contrasted with

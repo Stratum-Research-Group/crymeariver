@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C92: Kelsey-Kohno "Nostradamus / Herding" Attack — Predicting the Future with a Hash
+C144: Kelsey-Kohno "Nostradamus / Herding" Attack — Predicting the Future with a Hash
 =====================================================================================
 Vulnerable behavior:
   In a narrow-pipe Merkle-Damgard hash with `b`-bit internal state (modeled

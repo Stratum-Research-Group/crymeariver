@@ -1,4 +1,4 @@
-"""C966: Stride prefetcher secret-dependent memory-access leak attack.
+"""C1276: Stride prefetcher secret-dependent memory-access leak attack.
 
 Contrasts secret-indexed table lookups (which train the hardware stride
 prefetcher) with a constant-time linear scan over all table entries.

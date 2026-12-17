@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C416: Pohlig-Hellman Discrete Log on Smooth-Order Multiplicative Group (50 seeded trials).
+C566: Pohlig-Hellman Discrete Log on Smooth-Order Multiplicative Group (50 seeded trials).
 Recovers x from g^x = h (mod p) when p - 1 factors into small primes.
 """
 

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C209 [MODEL]: HPKE (RFC 9180) Encryption Context, Vector Conformance & Seq Overflow Guard.
+C294 [MODEL]: HPKE (RFC 9180) Encryption Context, Vector Conformance & Seq Overflow Guard.
 Verifies official RFC 9180 Appendix A.1.1 encryption vectors
 (DHKEM(X25519, HKDF-SHA256), HKDF-SHA256, AES-128-GCM) across sequence numbers
 0, 1, 2, 4, and 255 using cryptography AESGCM, and verifies that sequence-number

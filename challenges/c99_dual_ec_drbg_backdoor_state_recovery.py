@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C63: Dual_EC_DRBG Kleptographic Backdoor (`P = e * Q`) State Recovery
+C99: Dual_EC_DRBG Kleptographic Backdoor (`P = e * Q`) State Recovery
 ======================================================================
 In Dual_EC_DRBG, each step updates state `s_{i+1} = x(s_i * P)` and outputs
 `r_i = x(s_i * Q)` (truncated). If the designer chose `P = e * Q` with secret

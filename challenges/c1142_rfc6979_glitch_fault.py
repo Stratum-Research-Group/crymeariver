@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C836: RFC 6979 Deterministic Nonce Glitch Fault Injection vs. Hedged Signing
+C1142: RFC 6979 Deterministic Nonce Glitch Fault Injection vs. Hedged Signing
 ==========================================================================
 Demonstrates fault-injection key recovery against pure deterministic ECDSA
 (RFC 6979 without hedging):

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C169: AES-GCM Tag Truncation Blind Forgery
+C254: AES-GCM Tag Truncation Blind Forgery
 =========================================
 Demonstrates why truncating AES-GCM authentication tags (e.g., to 8 bits)
 destroys integrity: a blind attacker forges a valid ciphertext/tag pair in

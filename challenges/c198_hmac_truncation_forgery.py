@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C129: 8-Bit Truncated HMAC-SHA512 Blind Forgery vs Full 512-Bit Tag
+C198: 8-Bit Truncated HMAC-SHA512 Blind Forgery vs Full 512-Bit Tag
 ===================================================================
 Demonstrates why truncating HMAC tags to 1 byte (8 bits) enables blind forgery
 in <= 256 attempts (`1/1`), whereas full 512-bit HMAC-SHA512 rejects `256/256`

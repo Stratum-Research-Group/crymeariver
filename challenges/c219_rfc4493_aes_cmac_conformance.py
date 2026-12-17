@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C150: RFC 4493 AES-128-CMAC Official Test Vector Conformance
+C219: RFC 4493 AES-128-CMAC Official Test Vector Conformance
 ============================================================
 Verifies OpenSSL AES-128-CMAC against RFC 4493 Section 4 Example 1 (empty message).
 """

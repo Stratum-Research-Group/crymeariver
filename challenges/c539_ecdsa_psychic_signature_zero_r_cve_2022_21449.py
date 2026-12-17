@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C389: Java "Psychic Signatures" (CVE-2022-21449) — Forging ANY ECDSA Signature with (0, 0)
+C539: Java "Psychic Signatures" (CVE-2022-21449) — Forging ANY ECDSA Signature with (0, 0)
 ==========================================================================================
 Vulnerable behavior:
   ECDSA verification computes `u1 = z * s^{-1} mod n`, `u2 = r * s^{-1} mod n`,

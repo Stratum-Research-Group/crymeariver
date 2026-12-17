@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C117: RFC 9381 ECVRF Output Uniqueness & Grinding Prevention
+C186: RFC 9381 ECVRF Output Uniqueness & Grinding Prevention
 ============================================================
 A Verifiable Random Function (VRF) must map each (sk, alpha) to a unique
 verifiable output beta; allowing randomized/malleable VRF proofs lets a

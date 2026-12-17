@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C106: Joux's Merkle-Damgard 2^k Multicollision Attack
+C158: Joux's Merkle-Damgard 2^k Multicollision Attack
 =====================================================
 Demonstrates Joux's (2004) multicollision attack on iterated Merkle-Damgard
 hashes:

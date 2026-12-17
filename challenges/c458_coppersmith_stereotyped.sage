@@ -1,6 +1,6 @@
 #!/usr/bin/env sage
 """
-C328: Coppersmith Stereotyped-Message RSA Attack (e = 3, 1024-bit).
+C458: Coppersmith Stereotyped-Message RSA Attack (e = 3, 1024-bit).
 Recovers an unknown 64-bit suffix x_0 from c = (M_known + x_0)^3 mod N using
 univariate Coppersmith small_roots(), plus a 512-bit unknown-suffix negative
 control (above the N^(1/3) ≈ 341-bit bound) where small_roots() returns 0/5.

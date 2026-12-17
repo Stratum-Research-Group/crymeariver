@@ -1,4 +1,4 @@
-"""C953: TCP off-path blind RST injection vs RFC 5961 exact-SEQ + PRF ISN guard.
+"""C1263: TCP off-path blind RST injection vs RFC 5961 exact-SEQ + PRF ISN guard.
 
 Models RFC 5961 exact-sequence RST validation and HMAC-SHA256 ISN generation,
 rejecting off-path blind RST packets outside RCV.NXT.

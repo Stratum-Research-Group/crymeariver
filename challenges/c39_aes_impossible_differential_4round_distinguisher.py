@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C29: 4-Round AES Impossible Differential Distinguisher
+C39: 4-Round AES Impossible Differential Distinguisher
 =======================================================
 Vulnerable behavior:
   Biham & Keller (1999) proved that 4-round AES (without final MixColumns)

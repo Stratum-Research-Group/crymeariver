@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C358: RFC 8032 Ed448 (114-Byte Signature) Sign/Verify & Tamper Rejection
+C508: RFC 8032 Ed448 (114-Byte Signature) Sign/Verify & Tamper Rejection
 ========================================================================
 Verifies Ed448 digital signatures:
 - `20/20` valid 114-byte signatures verify cleanly.

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C903 [MODEL]: Intel TDX MRTD / RTMR Quote-Measurement Pinning Guard.
+C1213 [MODEL]: Intel TDX MRTD / RTMR Quote-Measurement Pinning Guard.
 Verifies both static MRTD and runtime RTMR[0..3] against attested golden values.
 """
 

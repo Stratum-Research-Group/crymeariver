@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C116: RFC 4231 HMAC-SHA256 Official Test Case 1 Conformance
+C185: RFC 4231 HMAC-SHA256 Official Test Case 1 Conformance
 ===========================================================
 Verifies hmac-sha256 against RFC 4231 Section 4.2 Test Case 1 ('Hi There').
 """

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C246: Dixon's Random Squares Factoring Attack
+C348: Dixon's Random Squares Factoring Attack
 =============================================
 Finds B-smooth relations `x^2 ≡ prod(p_i^{e_i}) (mod N)` over a small factor
 base `B = {2, 3, ..., 61}`, solves the GF(2) exponent nullspace to combine

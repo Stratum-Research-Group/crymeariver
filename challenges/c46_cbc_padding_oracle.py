@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C36: AES-CBC PKCS#7 Padding Oracle Attack (20 seeded messages).
+C46: AES-CBC PKCS#7 Padding Oracle Attack (20 seeded messages).
 Recovers full plaintext byte-by-byte against a local CBC padding oracle.
 """
 

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C840: Multi-Stage Chain — Silicon-to-HSM Key Extraction (C618->C824->C615)
+C1150: Multi-Stage Chain — Silicon-to-HSM Key Extraction (C618->C824->C615)
 ==========================================================================
 End-to-end 3-stage hardware-to-HSM chain:
   1. Hertzbleed DVFS frequency throttling (C618) leaks Hamming-weight timing delta.

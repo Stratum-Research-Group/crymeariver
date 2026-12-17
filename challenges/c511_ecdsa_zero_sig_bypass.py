@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C361: ECDSA r=0 / s=0 Signature Verification Bypass (Psychic Signatures)
+C511: ECDSA r=0 / s=0 Signature Verification Bypass (Psychic Signatures)
 ========================================================================
 Demonstrates CVE-2022-21449 ("Psychic Signatures") style ECDSA bypass:
 - An unvalidated verifier that skips `1 <= r < n` and `1 <= s < n` accepts

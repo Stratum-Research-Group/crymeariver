@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C136: HKDF-SHA256 RFC 5869 `salt=None` vs All-Zero Salt Equivalence
+C205: HKDF-SHA256 RFC 5869 `salt=None` vs All-Zero Salt Equivalence
 ===================================================================
 Per RFC 5869 Section 2.2, HKDF-Extract with `salt=None` (or `b""`) defaults
 to a string of `HashLen` (32) zero bytes, so `HKDF(ikm, salt=None)` and

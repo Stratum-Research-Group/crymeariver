@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C352: Ed25519 Batch Verification & Single-Invalid-Signature Detection.
+C502: Ed25519 Batch Verification & Single-Invalid-Signature Detection.
 Verifies a batch of 20 valid Ed25519 signatures and confirms that corrupting
 any single signature in the batch is caught 20/20 times.
 """

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C381: Threshold ECDSA (GG18 / BitForge-Style) Missing Paillier MtA Range Proof
+C531: Threshold ECDSA (GG18 / BitForge-Style) Missing Paillier MtA Range Proof
 ==============================================================================
 Vulnerable behavior:
   In GG18 / Lindell threshold ECDSA, Multiplicative-to-Additive (MtA)

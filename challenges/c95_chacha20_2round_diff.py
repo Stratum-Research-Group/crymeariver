@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C59: ChaCha20 Reduced-Round (2-Round) ARX Differential Distinguisher
+C95: ChaCha20 Reduced-Round (2-Round) ARX Differential Distinguisher
 =====================================================================
 Demonstrates differential propagation in reduced-round ChaCha20:
 - Flipping bit 0 of input word 12 (counter) produces a deterministic / strongly

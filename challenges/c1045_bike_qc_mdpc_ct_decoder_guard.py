@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C742 [MODEL]: BIKE QC-MDPC Constant-Time Fixed-Iteration Decoder Guard.
+C1045 [MODEL]: BIKE QC-MDPC Constant-Time Fixed-Iteration Decoder Guard.
 Verifies that BGF/QC-MDPC syndrome decoding always executes a fixed number
 of iterations without early-exit timing leaks on syndrome weight.
 """

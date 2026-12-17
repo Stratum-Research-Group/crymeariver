@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C918 [MODEL]: Confidential Space OIDC `hwmodel` & `swname` Attestation Guard.
+C1228 [MODEL]: Confidential Space OIDC `hwmodel` & `swname` Attestation Guard.
 Verifies TEE hardware model, software name, and `secboot == True` claims.
 """
 

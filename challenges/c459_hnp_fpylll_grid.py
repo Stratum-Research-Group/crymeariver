@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C329: ECDSA Biased-Nonce HNP Grid (P-256 & P-384) using fpylll LLL.
+C459: ECDSA Biased-Nonce HNP Grid (P-256 & P-384) using fpylll LLL.
 Tests b in {32, 24, 16, 12, 8} and b=0 negative control (uniform nonces).
 """
 

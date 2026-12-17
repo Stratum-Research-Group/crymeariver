@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C168: ChaCha20-Poly1305 AAD Tampering & Tag-Corruption Rejection.
+C253: ChaCha20-Poly1305 AAD Tampering & Tag-Corruption Rejection.
 Verifies that single-bit AAD tampering or tag bit-flips are rejected 50/50
 times under ChaCha20-Poly1305 while authentic ciphertexts decrypt cleanly.
 """

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C334: secp256k1 GLV Endomorphism Cube-Root-of-Unity Verification
+C484: secp256k1 GLV Endomorphism Cube-Root-of-Unity Verification
 ================================================================
 Verifies secp256k1's famous Gallant-Lambert-Vanstone (GLV) endomorphism `lambda^3 == 1 mod n` and `beta^3 == 1 mod p` that halves scalar multiplication cost.
 """

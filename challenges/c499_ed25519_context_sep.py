@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C349: Ed25519 Deterministic Signing & Domain-Separation Context Check.
+C499: Ed25519 Deterministic Signing & Domain-Separation Context Check.
 Demonstrates RFC 8032 Ed25519 deterministic signing (identical signatures for
 identical messages without nonce-reuse vulnerability) and cross-context
 domain-separation rejection control.

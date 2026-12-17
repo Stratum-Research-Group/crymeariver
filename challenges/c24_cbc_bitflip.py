@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C14: AES-CBC Bit-Flipping / Malleability Attack.
+C24: AES-CBC Bit-Flipping / Malleability Attack.
 Demonstrates forging 'role=admn' from 'role=user' by flipping IV bytes in
 unauthenticated AES-CBC, paired with an AES-GCM authenticated negative control.
 """

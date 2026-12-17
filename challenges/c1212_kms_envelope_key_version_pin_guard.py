@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C902 [MODEL]: Cloud KMS Envelope DEK Key-Version Pinning & Context Guard.
+C1212 [MODEL]: Cloud KMS Envelope DEK Key-Version Pinning & Context Guard.
 Verifies encryption-context AAD binding and minimum key-version enforcement.
 """
 

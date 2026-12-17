@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C1003: Keyless Cosign Missing OIDC Issuer & Subject Pinning
+C1313: Keyless Cosign Missing OIDC Issuer & Subject Pinning
 ==========================================================
 End-to-end signed-envelope simulation demonstrating acceptance of an
 unvalidated claim (`ISS=github|SUB=attacker/fork`) when only the outer cryptographic

@@ -1,4 +1,4 @@
-"""C1041: AWS IMDSv1 SSRF credential exfiltration vs IMDSv2 session-token guard.
+"""C1351: AWS IMDSv1 SSRF credential exfiltration vs IMDSv2 session-token guard.
 
 Models how unauthenticated GET SSRF exfiltrates IMDSv1 credentials, whereas
 IMDSv2 requires a PUT-issued session token in X-aws-ec2-metadata-token.

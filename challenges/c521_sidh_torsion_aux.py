@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C371: SIDH / Isogeny Torsion-Point Auxiliary-Information Attack (Castryck-Decru Model)
+C521: SIDH / Isogeny Torsion-Point Auxiliary-Information Attack (Castryck-Decru Model)
 ======================================================================================
 Demonstrates why publishing auxiliary torsion-point images `phi(P_B), phi(Q_B)`
 alongside an isogeny of known smooth degree `2^e` breaks SIDH/SIKE:

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C821: ECDH-PSI Static-Key Membership Probing Attack
+C1127: ECDH-PSI Static-Key Membership Probing Attack
 ===================================================
 Vulnerable behavior:
   In ECDH-based Private Set Intersection (PSI), the server blinds its

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C1018 [MODEL]: OAuth2 DPoP (RFC 9449) Sender-Constrained Proof Verification & Binding.
+C1328 [MODEL]: OAuth2 DPoP (RFC 9449) Sender-Constrained Proof Verification & Binding.
 Parses and cryptographically verifies the official RFC 9449 Section 4.1 Figure 2
 DPoP ES256 proof JWT against its embedded P-256 JWK, checks the RFC 9449 Section 6.1
 RFC 7638 SHA-256 JWK Thumbprint (jkt = 0ZcOCORZNYy-DWpqq30jZyJGHTN0d2HglBV3uiguA4I),

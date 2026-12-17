@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C43: AES-128-CFB Unauthenticated Bit-Flipping Forgery
+C53: AES-128-CFB Unauthenticated Bit-Flipping Forgery
 ======================================================
 In CFB mode, block 0 is decrypted as `P_0 = C_0 ^ E_K(IV)`, so flipping a byte
 in `C_0` flips the exact same bit in `P_0`:

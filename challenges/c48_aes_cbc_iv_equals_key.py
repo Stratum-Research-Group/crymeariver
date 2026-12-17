@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C38: AES-CBC IV == Key Key-Recovery Attack (Cryptopals #27)
+C48: AES-CBC IV == Key Key-Recovery Attack (Cryptopals #27)
 ============================================================
 When an AES-CBC implementation reuses the secret key `K` as the IV (`IV = K`),
 an attacker with a decryption oracle modifies a 3-block ciphertext

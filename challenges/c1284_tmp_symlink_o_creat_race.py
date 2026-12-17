@@ -1,4 +1,4 @@
-"""C974: /tmp symlink O_CREAT race vs O_CREAT | O_EXCL | O_NOFOLLOW guard.
+"""C1284: /tmp symlink O_CREAT race vs O_CREAT | O_EXCL | O_NOFOLLOW guard.
 
 Models the classic /tmp predictable-filename symlink race and verifies that
 requiring O_CREAT | O_EXCL | O_NOFOLLOW flags rejects pre-existing symlinks.

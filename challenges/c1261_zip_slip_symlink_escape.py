@@ -1,4 +1,4 @@
-"""C951: Zip-Slip path traversal and symlink escape attack.
+"""C1261: Zip-Slip path traversal and symlink escape attack.
 
 Validates archive member extraction paths using os.path.realpath and
 os.path.commonpath against the extraction root, rejecting '../../' escapes.

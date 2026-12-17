@@ -1,4 +1,4 @@
-"""C1042: DNSSEC DS delegation-chain stripping attack.
+"""C1352: DNSSEC DS delegation-chain stripping attack.
 
 Verifies an Ed25519-signed DNSKEY against the parent zone's DS SHA-256 digest
 and rejects a rogue DNSKEY whose digest does not match the DS record.

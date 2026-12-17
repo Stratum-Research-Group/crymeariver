@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C729: Static-Static DH Key-Compromise Impersonation (KCI) vs. Noise IK / WireGuard
+C1014: Static-Static DH Key-Compromise Impersonation (KCI) vs. Noise IK / WireGuard
 ==================================================================================
 Demonstrates Key-Compromise Impersonation (KCI) when a handshake relies solely
 on static-static DH `DH(s_A, s_B)`:

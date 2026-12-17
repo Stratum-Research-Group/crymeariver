@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C383: FROST / MuSig1 Parallel-Session Nonce-Linearity Forgery
+C533: FROST / MuSig1 Parallel-Session Nonce-Linearity Forgery
 =============================================================
 Vulnerable behavior:
   In a naive 2-round threshold Schnorr scheme (MuSig1-style without

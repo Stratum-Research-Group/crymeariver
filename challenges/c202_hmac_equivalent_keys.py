@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C133: HMAC-SHA256 Equivalent-Key Collisions
+C202: HMAC-SHA256 Equivalent-Key Collisions
 ===========================================
 Demonstrates RFC 2104 HMAC key-normalization equivalences:
 1. Any key K longer than the 64-byte block size is hashed to SHA-256(K), so

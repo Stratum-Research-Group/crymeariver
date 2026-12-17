@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C451: Verkle Tree / IPA Inner-Product Argument Missing Domain Separation
+C633: Verkle Tree / IPA Inner-Product Argument Missing Domain Separation
 ========================================================================
 Vulnerable behavior:
   In a Verkle tree using IPA polynomial commitments, leaf nodes and

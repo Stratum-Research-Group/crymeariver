@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C353: Diffie-Hellman Malicious Peer Public Key (pub=1 / pub=p-1) Collapse
+C503: Diffie-Hellman Malicious Peer Public Key (pub=1 / pub=p-1) Collapse
 ========================================================================
 Demonstrates why Diffie-Hellman peers must validate received public keys:
 - If an attacker sends `pub = 1`, the shared secret is always `1` regardless of

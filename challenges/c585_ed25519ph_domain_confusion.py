@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C435: Ed25519 vs. Ed25519ph Domain-Separation Confusion
+C585: Ed25519 vs. Ed25519ph Domain-Separation Confusion
 =======================================================
 Demonstrates cross-mode signature confusion when a pre-hashed signing mode
 omits RFC 8032 `dom2(phflag=1, ctx)` domain separation:

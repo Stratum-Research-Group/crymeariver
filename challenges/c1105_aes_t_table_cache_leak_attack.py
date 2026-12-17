@@ -1,4 +1,4 @@
-"""C802: AES T-table cache-line timing leak attack.
+"""C1105: AES T-table cache-line timing leak attack.
 
 Demonstrates how first-round AES T-table lookups leak the upper nibble of
 plaintext[i] ^ key[i] via cache-line index (idx >> 4), uniquely recovering the

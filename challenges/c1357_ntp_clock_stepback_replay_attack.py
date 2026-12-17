@@ -1,4 +1,4 @@
-"""C1047: NTP clock step-back replay attack vs NTS AEAD + monotonicity guard.
+"""C1357: NTP clock step-back replay attack vs NTS AEAD + monotonicity guard.
 
 Shows that an unauthenticated NTP step-back re-enables expired tokens,
 whereas NTS (AES-GCM authenticated time) + monotonic step-back limits

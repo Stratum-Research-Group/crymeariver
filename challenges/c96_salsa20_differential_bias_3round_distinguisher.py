@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C60: Reduced-Round Salsa20/2 Differential Bias Distinguisher
+C96: Reduced-Round Salsa20/2 Differential Bias Distinguisher
 =============================================================
 Vulnerable behavior:
   Salsa20 uses 20 ARX rounds (10 double-rounds) to achieve full diffusion.

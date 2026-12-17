@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C270: Williams' p+1 Factoring via Lucas Sequences
+C372: Williams' p+1 Factoring via Lucas Sequences
 =================================================
 Vulnerable behavior:
   Even if an RSA prime `p` resists Pollard's `p - 1` attack (large prime

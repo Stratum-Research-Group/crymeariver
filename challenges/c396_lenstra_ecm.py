@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C294: Lenstra Elliptic-Curve Method (ECM) Small-Factor Extraction.
+C396: Lenstra Elliptic-Curve Method (ECM) Small-Factor Extraction.
 Demonstrates extracting a 24-bit prime factor from a 128-bit composite using
 affine elliptic-curve scalar multiplication (catching non-invertible denominators
 via gcd), paired with a prime-modulus negative control.

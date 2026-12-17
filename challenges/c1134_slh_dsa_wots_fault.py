@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C828: SLH-DSA / SPHINCS+ Faulted WOTS+ Chain Grafting Forgery vs Self-Verify Control.
+C1134: SLH-DSA / SPHINCS+ Faulted WOTS+ Chain Grafting Forgery vs Self-Verify Control.
 Implements Castelnovi-Martinelli-Prest (CHES 2018) fault-induced WOTS+ two-time
 key reuse in stateless hash-based hypertrees (FIPS 205 / SLH-DSA):
 When a transient fault flips the intermediate child root fed into an upper-layer

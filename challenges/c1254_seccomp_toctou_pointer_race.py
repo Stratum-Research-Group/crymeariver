@@ -1,4 +1,4 @@
-"""C944: Seccomp TOCTOU user-pointer race vs kernel-copied buffer guard.
+"""C1254: Seccomp TOCTOU user-pointer race vs kernel-copied buffer guard.
 
 Models how inspecting a mutable user-space pointer in seccomp allows a
 concurrent thread to swap '/tmp/ok' for '/etc/shadow', whereas copying the

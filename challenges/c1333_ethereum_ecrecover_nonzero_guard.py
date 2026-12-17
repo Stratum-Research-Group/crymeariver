@@ -1,4 +1,4 @@
-"""C1023: Ethereum ecrecover secp256k1 ECDSA verification and zero-address guard.
+"""C1333: Ethereum ecrecover secp256k1 ECDSA verification and zero-address guard.
 
 Verifies a secp256k1 ECDSA signature using cryptography, enforces low-S
 malleability and non-zero (r, s), derives the 20-byte Ethereum-style address

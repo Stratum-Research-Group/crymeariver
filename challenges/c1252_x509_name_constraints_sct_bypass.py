@@ -1,4 +1,4 @@
-"""C942: X.509 NameConstraints SAN bypass attack.
+"""C1252: X.509 NameConstraints SAN bypass attack.
 
 Verifies leaf SAN DNS names against a CA's permitted NameConstraints subtree
 and rejects out-of-subtree SANs (e.g. evil.com under .example.com).

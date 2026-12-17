@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C813: AMD SEV-SNP Cipherleaks Deterministic Ciphertext Equality Side-Channel
+C1119: AMD SEV-SNP Cipherleaks Deterministic Ciphertext Equality Side-Channel
 ============================================================================
 In deterministic memory encryption (AES-XEX without per-write randomization),
 an untrusted hypervisor observing repeated writes to the same guest physical

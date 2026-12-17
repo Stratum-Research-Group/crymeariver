@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C844: Multi-Stage Chain — Kleptographic RNG to PQC Key Compromise (C614->C516->C606)
+C1154: Multi-Stage Chain — Kleptographic RNG to PQC Key Compromise (C614->C516->C606)
 ====================================================================================
 End-to-end 3-stage kleptographic/PQC compromise chain:
   1. Dual_EC_DRBG trapdoor `P = Q^e` (C614) predicts next internal PRNG state.

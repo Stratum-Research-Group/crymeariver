@@ -1,4 +1,4 @@
-"""C715: MLS TreeKEM unmerged-leaf epoch transcript desync attack.
+"""C1000: MLS TreeKEM unmerged-leaf epoch transcript desync attack.
 
 Models an MLS TreeKEM group epoch hash that binds the ratchet tree root
 and unmerged_leaves list, showing that omitting unmerged_leaves causes

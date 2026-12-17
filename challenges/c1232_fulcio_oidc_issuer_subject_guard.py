@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C922 [MODEL]: Sigstore Fulcio OIDC `issuer` & `subject` SAN Pinning Guard.
+C1232 [MODEL]: Sigstore Fulcio OIDC `issuer` & `subject` SAN Pinning Guard.
 Verifies exact OIDC issuer and SAN identity match on Fulcio code-signing certs.
 """
 

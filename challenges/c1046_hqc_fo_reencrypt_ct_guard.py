@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C743 [MODEL]: HQC Fujisaki-Okamoto Constant-Time Re-Encryption & Implicit Rejection Guard.
+C1046 [MODEL]: HQC Fujisaki-Okamoto Constant-Time Re-Encryption & Implicit Rejection Guard.
 Verifies that HQC decapsulation uses constant-time ciphertext comparison
 (hmac.compare_digest) and deterministic implicit rejection on mismatch.
 """

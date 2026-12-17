@@ -1,4 +1,4 @@
-"""C962: YAML !!python/object/apply deserialization RCE attack.
+"""C1272: YAML !!python/object/apply deserialization RCE attack.
 
 Detects dangerous YAML Python object tags (!!python/object, !!python/module)
 and enforces safe-loader tag allowlisting + HMAC-SHA256 config integrity.

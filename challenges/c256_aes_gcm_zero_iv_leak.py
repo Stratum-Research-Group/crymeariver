@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C171: AES-GCM Fixed/Zero-IV Deterministic Ciphertext Equality Leak
+C256: AES-GCM Fixed/Zero-IV Deterministic Ciphertext Equality Leak
 ==================================================================
 Demonstrates why reusing a fixed or all-zero 96-bit IV with AES-GCM leaks
 plaintext equality (violating IND-CPA):

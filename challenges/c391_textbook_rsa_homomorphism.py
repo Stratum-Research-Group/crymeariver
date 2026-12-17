@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C289: Textbook RSA Multiplicative Homomorphism & Existential Signature Forgery.
+C391: Textbook RSA Multiplicative Homomorphism & Existential Signature Forgery.
 Demonstrates (1) chosen-ciphertext blinding decryption without querying c, and
 (2) forging signature s(m1*m2) = s(m1)*s(m2) mod N on textbook RSA, paired with
 an RSA-PSS negative control.

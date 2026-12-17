@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C364: ECDSA Raw-Message Truncation Confusion Forgery
+C514: ECDSA Raw-Message Truncation Confusion Forgery
 ====================================================
 When a buggy ECDSA wrapper passes raw messages directly (truncated to 32 bytes)
 instead of hashing them with SHA-256, any message sharing the same 32-byte

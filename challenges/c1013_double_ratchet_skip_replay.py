@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C728: Signal Double Ratchet — Skipped-Message Key Exhaustion & Replay Desync
+C1013: Signal Double Ratchet — Skipped-Message Key Exhaustion & Replay Desync
 ============================================================================
 Demonstrates two classic Double Ratchet implementation bugs:
 - Without a `MAX_SKIP` cap and one-time deletion of consumed skipped-message

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C267: Blind RSA Homomorphic Multiplicative Forgery vs. RFC 9474 RSABSSA
+C369: Blind RSA Homomorphic Multiplicative Forgery vs. RFC 9474 RSABSSA
 =======================================================================
 Vulnerable behavior:
   In textbook Blind RSA without PSS padding or message randomization,

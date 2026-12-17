@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C776: Certificate Transparency (CT) Missing Pinned Log-Key SCT Forgery
+C1079: Certificate Transparency (CT) Missing Pinned Log-Key SCT Forgery
 ======================================================================
 Demonstrates why TLS clients MUST verify Signed Certificate Timestamps (SCTs)
 against a pinned list of trusted CT Log public keys and valid timestamps:

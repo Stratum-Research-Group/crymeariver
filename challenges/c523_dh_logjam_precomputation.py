@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C373: Diffie-Hellman Logjam (CVE-2015-4000) — Shared-Prime Precomputation
+C523: Diffie-Hellman Logjam (CVE-2015-4000) — Shared-Prime Precomputation
 =========================================================================
 Demonstrates the Adrian et al. (CCS 2015) Logjam precomputation principle:
 - When many servers share a single weak DH prime `p` (here scaled to 24-bit

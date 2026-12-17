@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C323: Hastad Broadcast Attack with Known Scaling (m_i = a_i * m, e = 3).
+C453: Hastad Broadcast Attack with Known Scaling (m_i = a_i * m, e = 3).
 Recovers plaintext m from 3 RSA moduli when each recipient encrypts a known
 linear multiple a_i * m mod N_i via CRT after dividing out a_i^3 mod N_i,
 paired with an RSA-OAEP negative control.

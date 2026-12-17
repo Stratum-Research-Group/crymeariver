@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C367: MOV / Low-Embedding-Degree Supersingular ECDLP Reduction
+C517: MOV / Low-Embedding-Degree Supersingular ECDLP Reduction
 ==============================================================
 Demonstrates the Menezes-Okamoto-Vanstone (MOV) attack on supersingular
 elliptic curves with embedding degree `k = 1` or `k = 2`:

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C991: Kerberos AS-REP Roasting (`DONT_REQUIRE_PREAUTH`) Offline Cracking
+C1301: Kerberos AS-REP Roasting (`DONT_REQUIRE_PREAUTH`) Offline Cracking
 ========================================================================
 Vulnerable behavior:
   When a Kerberos principal has `DONT_REQUIRE_PREAUTH` enabled, the KDC

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C139: Pedersen Commitment Binding Break via Known Discrete-Log Trapdoor
+C208: Pedersen Commitment Binding Break via Known Discrete-Log Trapdoor
 =======================================================================
 Demonstrates why Pedersen commitment generators `(g, h)` MUST be chosen via
 nothing-up-my-sleeve (NUMS) hash-to-curve so `log_g(h)` is unknown:

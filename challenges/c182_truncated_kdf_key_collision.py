@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C113: Truncated KDF Output Multi-User Key Collision vs. Full 256-Bit HKDF
+C182: Truncated KDF Output Multi-User Key Collision vs. Full 256-Bit HKDF
 =========================================================================
 Demonstrates why KDF outputs MUST NOT be truncated to narrow key sizes:
 - Truncating derived user keys to 16 bits (`SHA256(seed)[:2]`) causes birthday

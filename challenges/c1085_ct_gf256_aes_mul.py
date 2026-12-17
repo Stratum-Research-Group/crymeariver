@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C782: Constant-Time C++20 Table-Free AES GF(2^8) Multiplication
+C1085: Constant-Time C++20 Table-Free AES GF(2^8) Multiplication
 ===============================================================
 Exhaustively verifies the branchless, table-free C++20 `c_ct_gf256_mul(a, b)`
 kernel over all 65,536 `(a, b)` pairs in `[0, 255]^2` against reference

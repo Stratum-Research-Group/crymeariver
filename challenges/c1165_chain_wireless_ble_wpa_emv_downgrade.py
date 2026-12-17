@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C855: C301-C600 Chain — Wireless & Payment Downgrade (C548->C663->C797->C552)
+C1165: C301-C600 Chain — Wireless & Payment Downgrade (C548->C663->C797->C552)
 =============================================================================
 End-to-end 4-stage wireless/payment protocol chain:
   1. EMV smartcard PIN-verify MitM bypass (C548) spoofs 0x9000 without MAC.

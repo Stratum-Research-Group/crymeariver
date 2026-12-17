@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C992: DNSSEC `NSEC` Zone-Walking Enumeration vs. `NSEC3` Salted Hashing
+C1302: DNSSEC `NSEC` Zone-Walking Enumeration vs. `NSEC3` Salted Hashing
 =======================================================================
 Vulnerable behavior:
   DNSSEC `NSEC` records prove non-existence by signing plaintext

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C320: Babai's Nearest Plane CVP & LLL Orthogonality Defect.
+C450: Babai's Nearest Plane CVP & LLL Orthogonality Defect.
 Implements Gram-Schmidt orthogonalization + Babai's Nearest Plane algorithm
 (PaperLib/NumberTheory/GeometryOfNumbers/BabaiBasis.lean & OrthogonalityDefect.lean)
 on LLL-reduced lattices via fpylll, with a large-noise negative control.

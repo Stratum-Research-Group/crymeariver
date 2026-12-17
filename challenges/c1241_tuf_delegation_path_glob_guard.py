@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C931 [MODEL]: TUF Delegation Path-Pattern & Threshold-Role Guard.
+C1241 [MODEL]: TUF Delegation Path-Pattern & Threshold-Role Guard.
 Verifies delegated target path matches allowed prefix and threshold >= 2.
 """
 

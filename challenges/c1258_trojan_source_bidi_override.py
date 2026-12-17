@@ -1,4 +1,4 @@
-"""C948: Trojan Source Unicode BiDi override (U+202E) attack.
+"""C1258: Trojan Source Unicode BiDi override (U+202E) attack.
 
 Detects Trojan Source bidirectional control characters (U+202A..U+202E,
 U+2066..U+2069) in source text so hidden control-flow reversals are rejected.

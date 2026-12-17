@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C914 [MODEL]: SLSA v1.0 Provenance Builder-ID & Artifact-Digest Verification Guard.
+C1224 [MODEL]: SLSA v1.0 Provenance Builder-ID & Artifact-Digest Verification Guard.
 Verifies builder.id allowlisting and exact SHA-256 subject digest match.
 """
 

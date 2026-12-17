@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C189: AES-XTS Disk-Encryption Tweak-Reuse Block-Swapping Malleability vs. AEAD
+C274: AES-XTS Disk-Encryption Tweak-Reuse Block-Swapping Malleability vs. AEAD
 ==============================================================================
 Demonstrates why AES-XTS (IEEE 1619) provides confidentiality ONLY and zero
 integrity protection:

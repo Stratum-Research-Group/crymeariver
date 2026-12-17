@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C264: Imbalanced RSA Primes (`p << q`) Fast Pollard-Rho Factoring Exposure
+C366: Imbalanced RSA Primes (`p << q`) Fast Pollard-Rho Factoring Exposure
 ==========================================================================
 Demonstrates why RSA primes MUST be balanced (`|bitlen(p) - bitlen(q)| <= 1`):
 - When an RSA modulus `N = p * q` has a small 16-bit prime `p` paired with a

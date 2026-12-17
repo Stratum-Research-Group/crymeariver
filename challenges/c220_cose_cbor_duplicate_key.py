@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C151 [MODEL]: COSE/CBOR (RFC 9052 / RFC 8949) Binary Duplicate Map-Key Differential.
+C220 [MODEL]: COSE/CBOR (RFC 9052 / RFC 8949) Binary Duplicate Map-Key Differential.
 Implements a binary RFC 8949 CBOR decoder, parses the official RFC 9052 Appendix C.2.1
 COSE_Sign1 CBOR message (Tag 18, protected header h'a10126' = {1: -7} ES256, kid '11'),
 and contrasts a permissive last-wins CBOR map parser against a strict RFC 8949 Sec 5.6

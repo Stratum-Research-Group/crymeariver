@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C253: RSA Small CRT Exponent (d_p) Factorization via Fermat-GCD Search
+C355: RSA Small CRT Exponent (d_p) Factorization via Fermat-GCD Search
 ======================================================================
 Demonstrates factoring RSA moduli when an implementation chooses a small
 CRT exponent `d_p` (while keeping `d_q` large):

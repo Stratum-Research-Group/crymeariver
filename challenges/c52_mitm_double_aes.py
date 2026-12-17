@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C42: Meet-in-the-Middle Attack on Double-AES (12-Bit Reduced Keys)
+C52: Meet-in-the-Middle Attack on Double-AES (12-Bit Reduced Keys)
 ===================================================================
 Demonstrates why double encryption `C = E_{K2}(E_{K1}(P))` provides only
 `2 * 2^b` security (not `2^(2b)`):

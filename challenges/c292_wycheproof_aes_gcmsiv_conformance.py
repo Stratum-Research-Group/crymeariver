@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C207: Wycheproof AES-256-GCM-SIV Conformance & Tag Rejection
+C292: Wycheproof AES-256-GCM-SIV Conformance & Tag Rejection
 ============================================================
 Verifies OpenSSL AES-256-GCM-SIV nonce-misuse-resistant AEAD and tag tamper rejection.
 """

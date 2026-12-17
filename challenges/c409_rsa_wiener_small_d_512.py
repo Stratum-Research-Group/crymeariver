@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C307: RSA Wiener Continued-Fraction Recovery on 512-bit Small-d Keys
+C409: RSA Wiener Continued-Fraction Recovery on 512-bit Small-d Keys
 ====================================================================
 Recovers 512-bit RSA private exponents `d < (1/3) * N^(1/4)` directly from
 `(e, N)` via continued-fraction convergents of `e / N`:

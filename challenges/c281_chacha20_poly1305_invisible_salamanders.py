@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C196: AEAD Key-Committing Failure ("Invisible Salamanders")
+C281: AEAD Key-Committing Failure ("Invisible Salamanders")
 ===========================================================
 Vulnerable behavior:
   Standard polynomial-MAC AEADs (AES-GCM / ChaCha20-Poly1305) are NOT

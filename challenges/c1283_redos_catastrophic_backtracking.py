@@ -1,4 +1,4 @@
-"""C973: ReDoS catastrophic backtracking vs linear-time regex guard.
+"""C1283: ReDoS catastrophic backtracking vs linear-time regex guard.
 
 Contrasts an exponential-backtracking pattern (a+)+$ with an unambiguous
 linear-time pattern ^a+$ on an adversarial non-matching input.

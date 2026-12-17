@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C831 [MODEL]: Hardware Laser Fault-Injection Redundant-Execution Guard.
+C1137 [MODEL]: Hardware Laser Fault-Injection Redundant-Execution Guard.
 Verifies that duplicated AES/ECC computations produce identical outputs.
 """
 

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C415: ECDSA Nonce Reuse on P-256 and P-384 (1,000 pairs per curve + 1,000 negative controls).
+C565: ECDSA Nonce Reuse on P-256 and P-384 (1,000 pairs per curve + 1,000 negative controls).
 Closed-form recovery verified against the real public key.
 """
 

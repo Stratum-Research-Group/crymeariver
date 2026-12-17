@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C899 [MODEL]: WebAuthn PRF Extension Key-Separation & RP-ID Domain Guard.
+C1209 [MODEL]: WebAuthn PRF Extension Key-Separation & RP-ID Domain Guard.
 Verifies distinct HKDF-style key derivation across distinct RP-IDs and salts.
 """
 

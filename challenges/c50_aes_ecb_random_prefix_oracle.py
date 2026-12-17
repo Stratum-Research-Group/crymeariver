@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C40: AES-ECB Byte-at-a-Time with Unknown Random Prefix (Cryptopals #14)
+C50: AES-ECB Byte-at-a-Time with Unknown Random Prefix (Cryptopals #14)
 ========================================================================
 Harder chosen-plaintext ECB oracle: `AES_ECB(key, random_prefix || A || secret)`
 where `random_prefix` has an unknown fixed length in `0..31` bytes:

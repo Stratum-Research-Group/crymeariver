@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C812: EMV Chip-and-PIN No-CVM Downgrade / PIN-Verify MitM Spoofing
+C1118: EMV Chip-and-PIN No-CVM Downgrade / PIN-Verify MitM Spoofing
 ==================================================================
 Across 5 seeds, demonstrates how an unauthenticated VERIFY 0x9000 response
 allows a MitM shim to bypass offline PIN verification (5/5), contrasted with

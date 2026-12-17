@@ -1,4 +1,4 @@
-"""C97: EIP-712 domain separator with salt and cross-chain ECDSA verification.
+"""C149: EIP-712 domain separator with salt and cross-chain ECDSA verification.
 
 Computes an EIP-712 domain separator binding name, version, chainId,
 verifyingContract, and salt, signs a typed message with secp256k1 ECDSA, and

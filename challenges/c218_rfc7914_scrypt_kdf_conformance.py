@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C149: RFC 7914 Scrypt Password KDF Official Vector Conformance
+C218: RFC 7914 Scrypt Password KDF Official Vector Conformance
 ==============================================================
 Verifies OpenSSL Scrypt against RFC 7914 Section 12 test vector 1 (N=16, r=1, p=1).
 """

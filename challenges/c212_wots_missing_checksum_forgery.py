@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C143: WOTS+ Missing Checksum-Chain Verification — Forward-Hash Forgery
+C212: WOTS+ Missing Checksum-Chain Verification — Forward-Hash Forgery
 ======================================================================
 Demonstrates why Winternitz One-Time Signatures (WOTS+ in XMSS / FIPS 205)
 MUST append checksum digits `csum = sum(w - 1 - d_i)`:

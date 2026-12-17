@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C995: Hybrid File-Encryption (`age`-Style) File-Key Reuse
+C1305: Hybrid File-Encryption (`age`-Style) File-Key Reuse
 =========================================================
 Vulnerable behavior:
   In `age`-style hybrid file encryption, each file gets a fresh 16-byte

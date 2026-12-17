@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C401: RFC 8032 / Wycheproof Ed25519 Real-Library Conformance
+C551: RFC 8032 / Wycheproof Ed25519 Real-Library Conformance
 ============================================================
 Verifies OpenSSL Ed25519 against RFC 8032 §7.1 test vector 1 and rejects 1-bit signature mutations.
 """

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C820: RSA-PSS Zero-Salt Deterministic-EM CRT Fault vs. Randomized Salt (sLen=32)
+C1126: RSA-PSS Zero-Salt Deterministic-EM CRT Fault vs. Randomized Salt (sLen=32)
 ================================================================================
 Demonstrates why RFC 8017 recommends a fresh random salt (`sLen = hLen`) in
 RSA-PSS:

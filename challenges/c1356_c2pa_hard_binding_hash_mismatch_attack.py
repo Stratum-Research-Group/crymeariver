@@ -1,4 +1,4 @@
-"""C1046: C2PA hard-binding asset hash mismatch attack.
+"""C1356: C2PA hard-binding asset hash mismatch attack.
 
 Signs a C2PA-style manifest with Ed25519 binding the SHA-256 hard-binding
 digest of an image asset, and rejects a tampered asset whose hash mismatches.

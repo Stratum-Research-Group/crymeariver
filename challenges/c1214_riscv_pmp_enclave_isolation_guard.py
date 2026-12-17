@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C904 [MODEL]: RISC-V Keystone / PMP Enclave Physical-Memory Isolation Guard.
+C1214 [MODEL]: RISC-V Keystone / PMP Enclave Physical-Memory Isolation Guard.
 Verifies non-overlapping PMP enclave physical-address ranges and locked L-bit.
 """
 

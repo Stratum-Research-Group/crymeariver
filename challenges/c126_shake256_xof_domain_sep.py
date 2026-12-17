@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C74: SHAKE256 XOF Prefix-Collision vs Domain Separation
+C126: SHAKE256 XOF Prefix-Collision vs Domain Separation
 ========================================================
 Demonstrates a key property of Extendable-Output Functions (SHAKE256):
 - Without domain separation, `SHAKE256(seed, 64)` is an exact prefix of

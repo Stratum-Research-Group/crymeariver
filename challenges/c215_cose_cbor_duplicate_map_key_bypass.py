@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C146: COSE / CBOR (RFC 9052) Duplicate Map-Key Header Smuggling
+C215: COSE / CBOR (RFC 9052) Duplicate Map-Key Header Smuggling
 ===============================================================
 Vulnerable behavior:
   COSE_Sign1 structures encode headers as CBOR maps. If the signature

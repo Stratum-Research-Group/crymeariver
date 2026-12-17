@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C219: AEAD Key-Commitment (Invisible Salamander) vs. Committing Tag Binding
+C304: AEAD Key-Commitment (Invisible Salamander) vs. Committing Tag Binding
 ===========================================================================
 Demonstrates multi-key tag-collision vulnerability in non-committing AEADs:
 - A polynomial MAC (GHASH/Poly1305-style) without key commitment allows

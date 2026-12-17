@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C784: Constant-Time C++20 X25519 Scalar Clamping (RFC 7748)
+C1087: Constant-Time C++20 X25519 Scalar Clamping (RFC 7748)
 ===========================================================
 Verifies the branchless C++20 `c_ct_x25519_clamp_scalar(uint8_t s[32])`
 kernel across 5,000 random 32-byte scalars, asserting RFC 7748 cofactor

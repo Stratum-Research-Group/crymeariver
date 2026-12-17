@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C85: Toy Merkle-Damgard Chosen-Prefix Collision Attack
+C137: Toy Merkle-Damgard Chosen-Prefix Collision Attack
 =======================================================
 Demonstrates a chosen-prefix birthday collision on a 24-bit truncated
 Merkle-Damgard hash: given two distinct prefixes P1 != P2 (e.g. "GOOD_CERT"

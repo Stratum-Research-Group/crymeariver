@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C925 [MODEL]: Intel SGX `MRSIGNER` & `ISVSVN` Minimum-Version Guard.
+C1235 [MODEL]: Intel SGX `MRSIGNER` & `ISVSVN` Minimum-Version Guard.
 Verifies exact MRSIGNER fingerprint match and monotonic ISVSVN >= min_svn.
 """
 

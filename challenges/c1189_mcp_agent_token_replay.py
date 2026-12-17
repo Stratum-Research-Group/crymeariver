@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""C879 [MODEL]: AI Agent / MCP Tool-Call Token & Attestation Replay."""
+"""C1189 [MODEL]: AI Agent / MCP Tool-Call Token & Attestation Replay."""
 
 KIND = "model"
 

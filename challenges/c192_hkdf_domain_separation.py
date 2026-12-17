@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C123: HKDF-SHA256 Domain-Separation & Key-Reuse Collision Demo.
+C192: HKDF-SHA256 Domain-Separation & Key-Reuse Collision Demo.
 Demonstrates cross-protocol key collision when HKDF `info` context is omitted
 (both encryption and MAC derive identical keys), paired with distinct `info`
 domain-separation negative control.

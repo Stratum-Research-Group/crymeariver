@@ -1,4 +1,4 @@
-"""C971: EVM tx.origin phishing attack vs msg.sender authorization guard.
+"""C1281: EVM tx.origin phishing attack vs msg.sender authorization guard.
 
 Demonstrates how tx.origin == owner allows a phishing contract to drain
 funds when invoked by owner, whereas msg.sender == owner blocks it.

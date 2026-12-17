@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C987: Export-Grade Symmetric Key-Length Truncation (12-Bit Key vs. 128-Bit AES)
+C1297: Export-Grade Symmetric Key-Length Truncation (12-Bit Key vs. 128-Bit AES)
 ===============================================================================
 Demonstrates why export-grade key truncation (e.g., FREAK / 40-bit RC4/DES,
 scaled to 12-bit keyspace `2^12 = 4096` for fast verification) collapses under

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C892 [MODEL]: Agentic MCP/A2A Capability-Token Attenuation Guard.
+C1202 [MODEL]: Agentic MCP/A2A Capability-Token Attenuation Guard.
 Verifies that delegated subagent capability tokens only attenuate (never widen)
 parent permissions and enforce monotonic expiration timestamps.
 """

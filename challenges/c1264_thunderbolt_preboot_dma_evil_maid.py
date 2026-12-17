@@ -1,4 +1,4 @@
-"""C954: Thunderbolt pre-boot DMA evil-maid attack vs IOMMU/DMAR guard.
+"""C1264: Thunderbolt pre-boot DMA evil-maid attack vs IOMMU/DMAR guard.
 
 Models pre-boot DMA access to physical memory when IOMMU/VT-d is disabled,
 and verifies that enabling DMAR + Kernel DMA Protection blocks rogue DMA.

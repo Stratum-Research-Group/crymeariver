@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C1009: Federated Learning Deep Leakage from Gradients (Single-Batch Inversion)
+C1319: Federated Learning Deep Leakage from Gradients (Single-Batch Inversion)
 =============================================================================
 Across 5 seeds, recovers a client's exact private training input x_true from
 shared linear-layer gradients dL/dW = dL/db * x_true (5/5), contrasted with

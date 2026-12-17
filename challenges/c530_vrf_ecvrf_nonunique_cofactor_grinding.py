@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C380: ECVRF Non-Unique Output Grinding via Low-Order Torsion Point
+C530: ECVRF Non-Unique Output Grinding via Low-Order Torsion Point
 ==================================================================
 Vulnerable behavior:
   A Verifiable Random Function (RFC 9381 ECVRF) guarantees *uniqueness*:

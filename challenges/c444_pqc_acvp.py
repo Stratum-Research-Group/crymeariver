@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C314: Post-Quantum Cryptography (FIPS 203 ML-KEM & FIPS 204 ML-DSA) ACVP Verification.
+C444: Post-Quantum Cryptography (FIPS 203 ML-KEM & FIPS 204 ML-DSA) ACVP Verification.
 Computes ML-KEM and ML-DSA keyGen from ACVP seeds (d, z and xi) via kyber-py & dilithium-py
 and compares ek/dk and pk/sk byte-for-byte against NIST ACVP expectedResults.
 """

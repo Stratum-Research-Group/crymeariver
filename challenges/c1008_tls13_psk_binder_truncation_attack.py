@@ -1,4 +1,4 @@
-"""C723: TLS 1.3 PSK binder truncation/mismatch attack + RFC 8448 key schedule.
+"""C1008: TLS 1.3 PSK binder truncation/mismatch attack + RFC 8448 key schedule.
 
 Computes the TLS 1.3 PSK binder = HMAC-SHA256(binder_key, H(ClientHello))
 and verifies across 5 seeded ClientHello transcripts that tampering fails

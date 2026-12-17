@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C933 [MODEL]: Federated Learning Byzantine-Robust Median Aggregation Guard.
+C1243 [MODEL]: Federated Learning Byzantine-Robust Median Aggregation Guard.
 Verifies coordinate-wise median aggregation resists single-client poisoning.
 """
 

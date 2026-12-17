@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C95: Wycheproof RSA-PSS SHA-256 Real-Library Conformance
+C147: Wycheproof RSA-PSS SHA-256 Real-Library Conformance
 =========================================================
 Verifies OpenSSL RSA-2048 PSS-SHA256 signing, verification, and message/signature tamper rejection.
 """

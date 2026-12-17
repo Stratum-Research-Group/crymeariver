@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C430: Schnorr Signature Nonce-Reuse Private Key Recovery
+C580: Schnorr Signature Nonce-Reuse Private Key Recovery
 ========================================================
 In Schnorr signatures (R = k*G, e = H(R || m), s = k + e*x mod q), reusing the
 same ephemeral nonce k across two distinct messages m1 != m2 produces identical

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C1011: X.509 Name Constraints Bypass via CN-Only / SAN Confusion
+C1321: X.509 Name Constraints Bypass via CN-Only / SAN Confusion
 ===============================================================
 If a TLS/X.509 verifier checks Name Constraints only against the legacy Subject
 Common Name (CN) and ignores Subject Alternative Name (SAN) dNSName entries, a

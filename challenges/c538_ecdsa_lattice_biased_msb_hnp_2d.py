@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C388: ECDSA Hidden Number Problem (HNP) 2D Gauss Lattice Reduction
+C538: ECDSA Hidden Number Problem (HNP) 2D Gauss Lattice Reduction
 ==================================================================
 Vulnerable behavior:
   When an ECDSA signer's nonce `k` has its top `b` MSBs leaked/zeroed

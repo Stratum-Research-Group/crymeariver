@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C122: JWT alg:none & RS256-to-HS256 Key-Confusion Forgery.
+C191: JWT alg:none & RS256-to-HS256 Key-Confusion Forgery.
 Demonstrates forging an admin JWT via (1) alg:none and (2) signing HS256 using
 the server's public RSA PEM key, paired with a strict RS256 allowlist control.
 """

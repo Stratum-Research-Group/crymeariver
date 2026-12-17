@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C827: Combined Masked AES Mask-Latch Glitch + 1st-Order CPA Key Recovery.
+C1133: Combined Masked AES Mask-Latch Glitch + 1st-Order CPA Key Recovery.
 Demonstrates how a fault glitch that forces the Boolean mask register to zero
 renders a 1st-order masked AES SubBytes implementation vulnerable to standard
 Pearson-correlation CPA (recovering the exact subkey byte across 5/5 seeds),

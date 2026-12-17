@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C197: Ascon / Duplex-Sponge AEAD Nonce-Reuse Keystream Leak
+C282: Ascon / Duplex-Sponge AEAD Nonce-Reuse Keystream Leak
 ===========================================================
 Vulnerable behavior:
   In a duplex-sponge AEAD (modeled on NIST-standardized Ascon-128),

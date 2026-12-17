@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C308: RSA e=3 Bleichenbacher'06 Cube-Root Signature Forgery with Trailing Garbage
+C410: RSA e=3 Bleichenbacher'06 Cube-Root Signature Forgery with Trailing Garbage
 =================================================================================
 Demonstrates Bleichenbacher's (2006) RSA `e = 3` PKCS#1 v1.5 signature forgery
 when a verifier fails to check that the ASN.1 DigestInfo is right-aligned:

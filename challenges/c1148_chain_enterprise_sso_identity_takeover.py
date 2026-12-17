@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C838: Multi-Stage Chain — Enterprise SSO & Identity Takeover (C630->C711->C999->C628)
+C1148: Multi-Stage Chain — Enterprise SSO & Identity Takeover (C630->C711->C999->C628)
 =====================================================================================
 End-to-end 4-stage identity takeover chain:
   1. OPAQUE error oracle (C630) enumerates valid admin account `admin@corp`.

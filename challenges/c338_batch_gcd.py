@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C236: Shared-Prime Key Corpus (Batch GCD via Product Tree & Remainder Tree).
+C338: Shared-Prime Key Corpus (Batch GCD via Product Tree & Remainder Tree).
 Reference: Heninger et al., "Mining your Ps and Qs", USENIX Security 2012.
 """
 

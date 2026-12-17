@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C271: Rabin Cryptosystem Chosen-Ciphertext Square-Root Factoring
+C373: Rabin Cryptosystem Chosen-Ciphertext Square-Root Factoring
 ================================================================
 Vulnerable behavior:
   In textbook Rabin encryption (`c = m^2 mod N`), every quadratic residue

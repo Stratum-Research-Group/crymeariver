@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C315: Merkle-Hellman Superincreasing Knapsack Trapdoor Break
+C445: Merkle-Hellman Superincreasing Knapsack Trapdoor Break
 ============================================================
 Vulnerable behavior:
   The Merkle-Hellman knapsack cryptosystem hides a superincreasing

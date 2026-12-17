@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C794: KyberSlash Division-Timing Oracle vs Constant-Time Barrett Reduction
+C1097: KyberSlash Division-Timing Oracle vs Constant-Time Barrett Reduction
 ==========================================================================
 Across 5 seeds, contrasts secret-dependent integer division `/` timing/branch
 exposure on ML-KEM q=3329 coefficients (5/5) against constant-time C++20

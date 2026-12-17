@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C793: TPM-Fail (CVE-2019-16863) Leading-Zero Nonce Timing Side-Channel
+C1096: TPM-Fail (CVE-2019-16863) Leading-Zero Nonce Timing Side-Channel
 ======================================================================
 Vulnerable behavior:
   Hardware TPM ECDSA implementations that iterate only up to `k.bit_length()`

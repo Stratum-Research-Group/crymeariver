@@ -1,4 +1,4 @@
-"""C158: HKDF-Extract salt omission vs RFC 5869 Test Case 1.
+"""C227: HKDF-Extract salt omission vs RFC 5869 Test Case 1.
 
 Verifies RFC 5869 Appendix A.1 (HKDF-SHA256) and shows that omitting salt
 (salt=None) diverges from salted domain-separated derivation.

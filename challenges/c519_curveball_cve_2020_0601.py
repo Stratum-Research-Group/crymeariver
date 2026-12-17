@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C369: Curveball (CVE-2020-0601) — ECC Custom Generator Spoofing
+C519: Curveball (CVE-2020-0601) — ECC Custom Generator Spoofing
 ===============================================================
 Demonstrates the NSA/Windows CryptoAPI "Curveball" vulnerability:
 - When a certificate chain verifier trusts an explicit generator `G'` supplied

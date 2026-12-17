@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C861: Bicentennial Milestone Integrity & Coverage Gate (C1-C200)
+C1171: Bicentennial Milestone Integrity & Coverage Gate (C1-C200)
 ================================================================
 Meta-verification gate confirming the 200-challenge milestone:
 - At least 200 challenge files exist in `challenges/` (`c*.py` + `c*.sage`).

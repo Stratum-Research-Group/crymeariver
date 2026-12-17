@@ -1,4 +1,4 @@
-"""C1038: RAG indirect prompt injection trust-boundary HMAC guard.
+"""C1348: RAG indirect prompt injection trust-boundary HMAC guard.
 
 Demonstrates that untrusted retrieved documents cannot forge a trusted
 system-instruction HMAC-SHA256 tag, enforcing strict data/instruction

@@ -1,4 +1,4 @@
-"""C716: Noise Protocol prologue bypass MITM attack.
+"""C1001: Noise Protocol prologue bypass MITM attack.
 
 Demonstrates that omitting MixHash(prologue) in a Noise handshake leaves the
 handshake hash h invariant under prologue tampering, whereas MixHash(prologue)

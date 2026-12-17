@@ -1,6 +1,6 @@
 #!/usr/bin/env sage
 """
-C332: Boneh-Durfee Small-d Attack (d < N^0.292) in SageMath.
+C462: Boneh-Durfee Small-d Attack (d < N^0.292) in SageMath.
 Uses Herrmann-May bivariate Coppersmith lattice (LLL + resultant) to recover d
 from (N, e) without knowing p, q at delta = 0.27 (where Wiener C237 gets 0/20),
 plus a full-size d (delta = 0.45) negative control.

@@ -1,4 +1,4 @@
-"""C459: KZG polynomial commitment degree-bound forge attack over BLS12-381.
+"""C641: KZG polynomial commitment degree-bound forge attack over BLS12-381.
 
 Demonstrates a KZG degree-bound forgery using real BLS12-381 curve arithmetic
 and pairings (`py_ecc.bls12_381`): for max_degree d = 2 in an SRS of degree

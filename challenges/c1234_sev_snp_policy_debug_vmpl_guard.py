@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C924 [MODEL]: AMD SEV-SNP `SNP_REPORT` `POLICY.DEBUG == 0` & `VMPL == 0` Guard.
+C1234 [MODEL]: AMD SEV-SNP `SNP_REPORT` `POLICY.DEBUG == 0` & `VMPL == 0` Guard.
 Verifies that production SEV-SNP attestation rejects debuggable guests and
 non-zero VMPL privilege levels.
 """

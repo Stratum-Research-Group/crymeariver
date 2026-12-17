@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C766: Constant-Time Conditional Byte-Buffer Swap (c_ct_cswap_bytes)
+C1069: Constant-Time Conditional Byte-Buffer Swap (c_ct_cswap_bytes)
 ===================================================================
 Verifies the branchless C++20 `c_ct_cswap_bytes(a, b, n, cond)` kernel in
 `crypto_kernels.cpp`:

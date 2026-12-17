@@ -1,4 +1,4 @@
-"""C950: Page-table entry (PTE) U/S & NX bitflip SMEP/SMAP bypass attack.
+"""C1260: Page-table entry (PTE) U/S & NX bitflip SMEP/SMAP bypass attack.
 
 Models how flipping the User/Supervisor (U/S) or No-Execute (NX) bit in a PTE
 bypasses kernel isolation, and enforces SMEP/SMAP + immutable PTE invariants.

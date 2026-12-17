@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C91: ZK-Friendly Sponge (Poseidon-Style) Capacity-Lane Overwrite Collision
+C143: ZK-Friendly Sponge (Poseidon-Style) Capacity-Lane Overwrite Collision
 ===========================================================================
 Vulnerable behavior:
   A cryptographic sponge permutation operates on a state of width `t = r + c`

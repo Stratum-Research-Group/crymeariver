@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C870 [MODEL]: Octingentennial Milestone Integrity & Coverage Gate (C1-C800)
+C1180 [MODEL]: Octingentennial Milestone Integrity & Coverage Gate (C1-C800)
 ===========================================================================
 Meta-verification gate confirming the 800-challenge milestone:
 - At least 800 challenge files exist in `challenges/` (`c*.py` + `c*.sage`).

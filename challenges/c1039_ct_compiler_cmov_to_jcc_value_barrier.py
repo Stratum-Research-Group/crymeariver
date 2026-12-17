@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C736: Compiler-Introduced Branching (`cmov` -> `jcc`) vs. Value-Barrier CT Gate
+C1039: Compiler-Introduced Branching (`cmov` -> `jcc`) vs. Value-Barrier CT Gate
 ===============================================================================
 Optimizing C/C++ compilers (`-O3`) can transform seemingly branchless ternary
 expressions into secret-dependent conditional jumps (`jcc`) unless guarded by

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C147: Pedersen Commitment Known-Trapdoor (log_g h) Binding Break
+C216: Pedersen Commitment Known-Trapdoor (log_g h) Binding Break
 ================================================================
 Vulnerable behavior:
   A Pedersen commitment `C = g^m * h^r mod P` is computationally binding

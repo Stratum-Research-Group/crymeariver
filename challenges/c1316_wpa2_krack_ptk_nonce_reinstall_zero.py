@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C1006: WPA2 KRACK Key Reinstallation Attack (PTK Nonce Reset PN=0)
+C1316: WPA2 KRACK Key Reinstallation Attack (PTK Nonce Reset PN=0)
 =================================================================
 Across 5 seeds, demonstrates how replaying EAPOL Message 3 resets the
 CCMP packet number (PN) to 0 under the same PTK, causing AES-CCM nonce

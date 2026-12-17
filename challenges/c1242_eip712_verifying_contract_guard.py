@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C932 [MODEL]: EIP-712 `verifyingContract` Domain-Separator Binding Guard.
+C1242 [MODEL]: EIP-712 `verifyingContract` Domain-Separator Binding Guard.
 Verifies exact verifyingContract address match to prevent cross-contract replay.
 """
 

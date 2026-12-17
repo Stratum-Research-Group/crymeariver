@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C126: Weak 16-Bit HMAC Key Exhaustive Search vs 256-Bit Key Control
+C195: Weak 16-Bit HMAC Key Exhaustive Search vs 256-Bit Key Control
 ===================================================================
 Demonstrates why HMAC-SHA256 security depends on key entropy:
 - A 16-bit key (65,536 possibilities) is recovered deterministically by offline

@@ -1,4 +1,4 @@
-"""C281: RSA-PSS zero-salt deterministic signature vs random-salt PSS guard.
+"""C383: RSA-PSS zero-salt deterministic signature vs random-salt PSS guard.
 
 Signs the same message twice with cryptography's RSA-PSS using salt_length=0
 (deterministic, identical signatures) vs salt_length=32 (randomized).

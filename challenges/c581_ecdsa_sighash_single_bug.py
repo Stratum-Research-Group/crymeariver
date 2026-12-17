@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C431: Bitcoin SIGHASH_SINGLE Constant-Hash (0x01...00) Replay Forgery
+C581: Bitcoin SIGHASH_SINGLE Constant-Hash (0x01...00) Replay Forgery
 =====================================================================
 Demonstrates the classic Bitcoin SIGHASH_SINGLE bug: when an input index
 exceeds the output count, the sighash function returns the constant digest

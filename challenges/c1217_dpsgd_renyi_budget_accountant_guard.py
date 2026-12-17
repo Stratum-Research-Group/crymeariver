@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C907 [MODEL]: DP-SGD Renyi Differential Privacy (RDP) Budget Accountant Guard.
+C1217 [MODEL]: DP-SGD Renyi Differential Privacy (RDP) Budget Accountant Guard.
 Verifies that cumulative privacy-loss epsilon stays within the configured cap.
 """
 

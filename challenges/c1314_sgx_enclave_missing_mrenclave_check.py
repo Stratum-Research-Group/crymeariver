@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C1004: TEE / SGX Remote Attestation Missing MRENCLAVE Pinning
+C1314: TEE / SGX Remote Attestation Missing MRENCLAVE Pinning
 ============================================================
 End-to-end signed-envelope simulation demonstrating acceptance of an
 unvalidated claim (`MRENCLAVE=attacker_enclave_hash`) when only the outer cryptographic

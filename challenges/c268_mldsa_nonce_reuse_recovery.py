@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C183: Dilithium / ML-DSA Masking-Nonce Reuse Secret-Key Recovery
+C268: Dilithium / ML-DSA Masking-Nonce Reuse Secret-Key Recovery
 ================================================================
 Demonstrates why Fiat-Shamir-with-Aborts lattice signatures (ML-DSA / Dilithium)
 catastrophically leak the secret key `s_1` if the masking vector `y` is reused:

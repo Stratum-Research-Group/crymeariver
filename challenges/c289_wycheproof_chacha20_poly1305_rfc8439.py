@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C204: Project Wycheproof Real-Library Conformance — ChaCha20-Poly1305 RFC 8439
+C289: Project Wycheproof Real-Library Conformance — ChaCha20-Poly1305 RFC 8439
 ==============================================================================
 Verifies Python `cryptography` (OpenSSL) ChaCha20-Poly1305 against RFC 8439
 Section 2.8.2 test vector and Wycheproof tag-tamper / AAD-tamper rejections.

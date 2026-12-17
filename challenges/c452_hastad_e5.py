@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C322: Hastad Broadcast Attack (e = 5, 1024-bit RSA).
+C452: Hastad Broadcast Attack (e = 5, 1024-bit RSA).
 Recovers unpadded plaintext m from 5 pairwise-coprime RSA moduli via CRT +
 exact integer 5th root, paired with an RSA-OAEP negative control.
 """

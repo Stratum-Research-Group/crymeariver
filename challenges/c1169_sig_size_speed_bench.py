@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C859: Signature Size & Verification Benchmark (RSA-PSS vs Ed25519 vs ECDSA P-256)
+C1169: Signature Size & Verification Benchmark (RSA-PSS vs Ed25519 vs ECDSA P-256)
 ================================================================================
 Compares signature byte length and verification correctness across three
 standard digital signature schemes:

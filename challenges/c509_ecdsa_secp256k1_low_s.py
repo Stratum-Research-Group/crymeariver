@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C359: secp256k1 ECDSA Sign/Verify & BIP-62 Low-S Canonicalization
+C509: secp256k1 ECDSA Sign/Verify & BIP-62 Low-S Canonicalization
 =================================================================
 Verifies ECDSA over `secp256k1`:
 - `20/20` signatures verify cleanly.

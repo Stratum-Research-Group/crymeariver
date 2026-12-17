@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C402: RFC 7748 X448 Key Exchange Conformance & Low-Order Rejection
+C552: RFC 7748 X448 Key Exchange Conformance & Low-Order Rejection
 ==================================================================
 Verifies OpenSSL X448 Diffie-Hellman agreement and rejection of all-zero low-order public key.
 """

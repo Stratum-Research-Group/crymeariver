@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C1057: TUF Software-Update Freeze Attack via Ignored Timestamp Expiry
+C1367: TUF Software-Update Freeze Attack via Ignored Timestamp Expiry
 ====================================================================
 Across 5 seeds, signs TUF timestamp metadata with Ed25519 (via cryptography)
 whose `expires` timestamp is in the past, demonstrating that a client omitting

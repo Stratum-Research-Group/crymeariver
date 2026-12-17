@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C305: Unpadded RSA Chosen-Ciphertext Multiplicative Blinding Attack
+C407: Unpadded RSA Chosen-Ciphertext Multiplicative Blinding Attack
 ===================================================================
 Against a decryption oracle that refuses to decrypt target ciphertext `c`
 directly, textbook RSA's multiplicative homomorphism lets an attacker submit

@@ -1,4 +1,4 @@
-"""C1039: OIDC id_token nonce omission replay attack.
+"""C1349: OIDC id_token nonce omission replay attack.
 
 Signs an OIDC id_token with Ed25519 and shows that omitting nonce verification
 allows cross-session token replay, whereas hmac.compare_digest on nonce blocks it.

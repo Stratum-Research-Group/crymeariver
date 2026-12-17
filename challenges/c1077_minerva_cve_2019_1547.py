@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C774: Minerva (CVE-2019-1547) — ECDSA Nonce Bit-Length Timing Side-Channel
+C1077: Minerva (CVE-2019-1547) — ECDSA Nonce Bit-Length Timing Side-Channel
 ==========================================================================
 Demonstrates the Jancar-Sedlacek-Svenda-Sys (CHES 2020) Minerva attack:
 - A variable-time scalar multiplication loop runs `k.bit_length()` iterations,

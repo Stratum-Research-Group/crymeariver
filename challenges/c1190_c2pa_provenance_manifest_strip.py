@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""C880 [MODEL]: C2PA Content-Credentials Manifest Stripping & Hard-Binding Check."""
+"""C1190 [MODEL]: C2PA Content-Credentials Manifest Stripping & Hard-Binding Check."""
 
 KIND = "model"
 

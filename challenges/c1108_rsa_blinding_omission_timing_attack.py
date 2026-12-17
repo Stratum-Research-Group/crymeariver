@@ -1,4 +1,4 @@
-"""C805: RSA blinding omission timing attack vs r^e blinding guard.
+"""C1108: RSA blinding omission timing attack vs r^e blinding guard.
 
 Demonstrates RSA ciphertext blinding c' = c * r^e mod n, m = m' * r^-1 mod n
 recovering the exact plaintext while masking the modular exponentiation input.

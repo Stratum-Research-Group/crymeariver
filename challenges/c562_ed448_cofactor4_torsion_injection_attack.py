@@ -1,4 +1,4 @@
-"""C412: Ed448 cofactor-4 torsion injection and signature verification.
+"""C562: Ed448 cofactor-4 torsion injection and signature verification.
 
 Uses cryptography's Ed448PrivateKey/Ed448PublicKey to sign and verify a
 message, and rejects tampered/small-order signatures.

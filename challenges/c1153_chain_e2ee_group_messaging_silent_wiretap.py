@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C843: Multi-Stage Chain — E2EE Group Messaging Silent Wiretap (C627->C710->C449)
+C1153: Multi-Stage Chain — E2EE Group Messaging Silent Wiretap (C627->C710->C449)
 ================================================================================
 End-to-end 3-stage E2EE messaging compromise chain:
   1. Non-IND-CCA2 hybrid KEM combiner (C627) collides session key on malleable ct1.

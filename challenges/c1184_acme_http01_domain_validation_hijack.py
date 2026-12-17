@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C874: ACME HTTP-01 Single-Vantage BGP Hijack vs. Multi-Perspective Validation
+C1184: ACME HTTP-01 Single-Vantage BGP Hijack vs. Multi-Perspective Validation
 =============================================================================
 A single-vantage ACME CA validating HTTP-01 over a BGP-hijacked route issues a
 rogue certificate; multi-perspective validation (RFC 8555 / Let's Encrypt MPIC)

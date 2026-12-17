@@ -1,4 +1,4 @@
-"""C283: RSA shared-prime weak RNG factoring attack.
+"""C385: RSA shared-prime weak RNG factoring attack.
 
 Demonstrates that two RSA moduli sharing a prime factor due to weak/seeded
 RNG are factored in O(log n) via math.gcd(n1, n2), whereas distinct

@@ -1,4 +1,4 @@
-"""C98: AES-GCM non-96-bit IV length policy and GHASH J0 guard.
+"""C150: AES-GCM non-96-bit IV length policy and GHASH J0 guard.
 
 Encrypts 5 seeded payloads with cryptography's AESGCM using 12-byte IVs
 and verifies that a strict 96-bit IV guard rejects non-12-byte IVs.

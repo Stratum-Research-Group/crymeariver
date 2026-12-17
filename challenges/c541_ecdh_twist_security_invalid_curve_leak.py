@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C391: Extracting an ECC Private Key Using Points NOT on the Curve (Quadratic Twist)
+C541: Extracting an ECC Private Key Using Points NOT on the Curve (Quadratic Twist)
 ===================================================================================
 Vulnerable behavior:
   In x-coordinate-only ECDH (Montgomery ladder), the scalar multiplication

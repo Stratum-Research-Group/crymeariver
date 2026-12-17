@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""C163 [MODEL]: Recursive SNARK Verifier Public-Input Limb Overflow."""
+"""C248 [MODEL]: Recursive SNARK Verifier Public-Input Limb Overflow."""
 
 KIND = "model"
 

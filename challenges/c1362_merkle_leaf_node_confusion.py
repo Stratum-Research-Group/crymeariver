@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C1052: Merkle Tree Internal-Node / Leaf Domain-Confusion Second-Preimage Forgery
+C1362: Merkle Tree Internal-Node / Leaf Domain-Confusion Second-Preimage Forgery
 ===============================================================================
 Demonstrates why RFC 6962 (Certificate Transparency) prefixes leaves with `0x00`
 and internal nodes with `0x01`:

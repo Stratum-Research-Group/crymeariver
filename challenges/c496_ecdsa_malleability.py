@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C346: ECDSA Signature Malleability (s vs n - s) & Low-s Canonicalization.
+C496: ECDSA Signature Malleability (s vs n - s) & Low-s Canonicalization.
 Demonstrates forging a distinct valid P-256 ECDSA signature (r, n - s) without
 the private key, paired with a BIP-62 / low-s canonicalization rejection control.
 """

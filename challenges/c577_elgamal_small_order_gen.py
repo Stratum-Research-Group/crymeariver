@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C427: ElGamal Small-Order Generator (q = 257) Key Recovery
+C577: ElGamal Small-Order Generator (q = 257) Key Recovery
 ==========================================================
 If an ElGamal group uses a generator `g` of small order `q = 257` inside a
 prime field `F_p` (where `257 | p - 1`), the public key `h = g^x mod p` only

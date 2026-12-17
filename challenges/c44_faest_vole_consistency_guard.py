@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C34 [MODEL]: FAEST MPC-in-the-Head AES-VOLE Consistency Check Verifier.
+C44 [MODEL]: FAEST MPC-in-the-Head AES-VOLE Consistency Check Verifier.
 Verifies VOLE correlation consistency v + u * delta == w over GF(2^128) and
 cryptography AES-128 witness block evaluation.
 """

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C428: Classic DSA (Z_p*) Nonce-Reuse Private Key Recovery
+C578: Classic DSA (Z_p*) Nonce-Reuse Private Key Recovery
 =========================================================
 Demonstrates full private key recovery in classic finite-field DSA when two
 distinct messages are signed with the same ephemeral nonce k:

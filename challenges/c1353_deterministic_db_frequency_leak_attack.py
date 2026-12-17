@@ -1,4 +1,4 @@
-"""C1043: Deterministic DB encryption frequency leakage vs randomized AES-GCM.
+"""C1353: Deterministic DB encryption frequency leakage vs randomized AES-GCM.
 
 Shows that deterministic encryption maps identical plaintexts to identical
 ciphertexts (leaking frequency), whereas randomized AESGCM with unique nonces

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C985: Multisig / Threshold Quorum Duplicate-Signer Bypass vs. Unique-Signer Set
+C1295: Multisig / Threshold Quorum Duplicate-Signer Bypass vs. Unique-Signer Set
 ===============================================================================
 Demonstrates why a `t`-of-`n` multisig verifier MUST deduplicate signer
 identities before checking `count >= t`:

@@ -1,4 +1,4 @@
-"""C1049: OAuth 2.0 DPoP (RFC 9449) ath access-token hash omission + vector.
+"""C1359: OAuth 2.0 DPoP (RFC 9449) ath access-token hash omission + vector.
 
 Verifies RFC 9449 Section 4.2 ath = base64url(SHA-256(access_token))
 and enforces ath binding across 5 seeded tokens with Ed25519 DPoP proofs.

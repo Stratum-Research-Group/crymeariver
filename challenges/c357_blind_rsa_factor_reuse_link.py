@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C255: Blind-RSA (RFC 9474) Unlinkability Break on Blinding-Factor Reuse
+C357: Blind-RSA (RFC 9474) Unlinkability Break on Blinding-Factor Reuse
 =======================================================================
 Demonstrates why Blind-RSA clients MUST sample a fresh random blinding factor
 `r` for every token:

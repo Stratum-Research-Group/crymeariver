@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C452: SQIsign Isogeny Signature Backtracking-Step Leakage
+C634: SQIsign Isogeny Signature Backtracking-Step Leakage
 ========================================================
 Across 5 seeds, detects backtracking isogeny steps (step_i == -step_{i+1})
 that leak secret quaternion/kernel-path cancellation (5/5), contrasted with

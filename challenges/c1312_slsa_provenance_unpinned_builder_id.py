@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C1002: SLSA Build Provenance Unpinned builder.id Spoofing
+C1312: SLSA Build Provenance Unpinned builder.id Spoofing
 ========================================================
 End-to-end signed-envelope simulation demonstrating acceptance of an
 unvalidated claim (`BUILDER=evil-ci|DIGEST=abc`) when only the outer cryptographic

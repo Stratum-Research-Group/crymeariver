@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C303: RSA Small CRT Exponent (dp) Factoring Attack
+C405: RSA Small CRT Exponent (dp) Factoring Attack
 ==================================================
 When an RSA implementation chooses a small CRT exponent dp (e.g., dp < 2^14)
 to speed up signing, an attacker can brute-force dp directly via

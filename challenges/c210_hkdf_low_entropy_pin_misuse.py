@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C141: HKDF-Extract Low-Entropy PIN Misuse vs. Memory-Hard scrypt Pre-Stretching
+C210: HKDF-Extract Low-Entropy PIN Misuse vs. Memory-Hard scrypt Pre-Stretching
 ===============================================================================
 Demonstrates why RFC 5869 HKDF-Extract (`PRK = HMAC(salt, IKM)`) is NOT a
 password-based KDF:

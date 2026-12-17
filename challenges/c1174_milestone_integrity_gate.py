@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C864: 350-Challenge Milestone Integrity & Coverage Gate (C1-C350)
+C1174: 350-Challenge Milestone Integrity & Coverage Gate (C1-C350)
 =================================================================
 Meta-verification gate confirming the 350-challenge milestone:
 - At least 350 challenge files exist in `challenges/` (`c*.py` + `c*.sage`).

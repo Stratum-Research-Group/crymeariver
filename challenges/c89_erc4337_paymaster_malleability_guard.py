@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C53 [MODEL]: ERC-4337 Account-Abstraction UserOp Paymaster Signature-Malleability Guard.
+C89 [MODEL]: ERC-4337 Account-Abstraction UserOp Paymaster Signature-Malleability Guard.
 Verifies low-s ECDSA canonicalization and paymasterAndData hash binding.
 """
 

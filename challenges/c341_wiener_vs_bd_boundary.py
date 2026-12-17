@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C239: RSA Small-d Boundary Summary (Wiener 0.25 vs Boneh-Durfee 0.292).
+C341: RSA Small-d Boundary Summary (Wiener 0.25 vs Boneh-Durfee 0.292).
 Verifies Wiener's continued-fraction attack succeeds at delta=0.20 (10/10)
 and fails at delta=0.27 (0/10, where C332 Boneh-Durfee recovers 3/3) and
 delta=0.45 (0/10 full-size d negative control).

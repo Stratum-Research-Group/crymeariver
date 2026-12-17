@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C417: Invalid-Curve Attack on ECDH (Weierstrass curve without point-on-curve validation).
+C567: Invalid-Curve Attack on ECDH (Weierstrass curve without point-on-curve validation).
 Sends points on small-order invalid curves (different b' != b) to a non-validating server,
 recovers residues of the static secret d mod small primes, and recombines via CRT.
 Includes a validating-server negative control (0/10).

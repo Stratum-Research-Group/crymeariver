@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C816: Bellcore / CRT Fault Attack on 2048-bit RSA-CRT (1,000 signatures)
+C1122: Bellcore / CRT Fault Attack on 2048-bit RSA-CRT (1,000 signatures)
 with verify-before-release negative control (0/1000).
 """
 

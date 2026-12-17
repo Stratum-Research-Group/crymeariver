@@ -1,4 +1,4 @@
-"""C721: EMV Unpredictable Number (UN) replay vs CSPRNG UN guard.
+"""C1006: EMV Unpredictable Number (UN) replay vs CSPRNG UN guard.
 
 Shows that a predictable/counter-based EMV Unpredictable Number allows
 pre-recorded ARQC (HMAC-SHA256) replay, whereas os.urandom(4) CSPRNG UN

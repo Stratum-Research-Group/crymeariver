@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C28: Format-Preserving Encryption (FF1/Feistel) Small-Domain Codebook Attack
+C38: Format-Preserving Encryption (FF1/Feistel) Small-Domain Codebook Attack
 =============================================================================
 Vulnerable behavior:
   Applying Format-Preserving Encryption (FPE) to a tiny domain (e.g.,

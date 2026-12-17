@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C48: AES-CBC First-Block Arbitrary Forgery via IV Manipulation
+C58: AES-CBC First-Block Arbitrary Forgery via IV Manipulation
 ===============================================================
 In unauthenticated AES-CBC, the first plaintext block is P_0 = D_K(C_0) XOR IV.
 An attacker who knows P_0 and controls IV can replace IV with

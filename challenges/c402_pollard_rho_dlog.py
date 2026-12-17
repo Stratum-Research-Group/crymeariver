@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C300: Pollard's Rho Discrete Logarithm (Floyd Cycle Detection)
+C402: Pollard's Rho Discrete Logarithm (Floyd Cycle Detection)
 ==============================================================
 Recovers discrete logarithms x in g^x = h (mod p) for a 22-bit prime-order
 subgroup using Pollard's Rho with O(sqrt(q)) time and O(1) memory:

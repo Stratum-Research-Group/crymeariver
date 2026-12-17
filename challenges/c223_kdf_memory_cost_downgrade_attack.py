@@ -1,4 +1,4 @@
-"""C154: KDF memory/iteration cost downgrade attack.
+"""C223: KDF memory/iteration cost downgrade attack.
 
 Uses cryptography's Scrypt across 5 seeded salts/passwords and enforces
 minimum work-factor parameters (n >= 16384), rejecting downgraded n = 2.

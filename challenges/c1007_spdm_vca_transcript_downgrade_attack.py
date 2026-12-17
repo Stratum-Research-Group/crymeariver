@@ -1,4 +1,4 @@
-"""C722: SPDM VCA transcript downgrade attack vs Ed25519 transcript binding.
+"""C1007: SPDM VCA transcript downgrade attack vs Ed25519 transcript binding.
 
 Signs SPDM M1 transcript (VCA || GET_CERTIFICATES || CHALLENGE) with Ed25519
 and verifies that downgrading VCA algorithms breaks signature verification.

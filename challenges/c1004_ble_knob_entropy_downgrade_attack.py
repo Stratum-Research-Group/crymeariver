@@ -1,4 +1,4 @@
-"""C719: BLE KNOB (Key Negotiation of Bluetooth) entropy downgrade attack.
+"""C1004: BLE KNOB (Key Negotiation of Bluetooth) entropy downgrade attack.
 
 Demonstrates that negotiating a 1-byte (8-bit) encryption key allows trivial
 256-key brute force, whereas enforcing min_key_bytes >= 16 (128-bit) blocks KNOB.

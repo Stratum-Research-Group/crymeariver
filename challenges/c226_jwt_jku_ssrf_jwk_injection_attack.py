@@ -1,4 +1,4 @@
-"""C157: JWT jku SSRF and embedded jwk header injection attack.
+"""C226: JWT jku SSRF and embedded jwk header injection attack.
 
 Rejects JWT headers containing untrusted 'jku' URLs or inline 'jwk' keys,
 pinning Ed25519 verification strictly to a pre-configured local keyring.

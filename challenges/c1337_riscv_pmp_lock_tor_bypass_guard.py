@@ -1,4 +1,4 @@
-"""C1027: RISC-V PMP lock-bit and TOR/NAPOT range-matching enforcement.
+"""C1337: RISC-V PMP lock-bit and TOR/NAPOT range-matching enforcement.
 
 Models priority-ordered RISC-V Physical Memory Protection (PMP) entries with
 TOR (Top-of-Range) and NAPOT (Naturally Aligned Power-of-Two) decoding,

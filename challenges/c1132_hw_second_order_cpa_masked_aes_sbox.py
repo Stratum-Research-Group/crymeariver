@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C826: 2nd-Order Correlation Power Analysis (CPA) Against 1st-Order Masking
+C1132: 2nd-Order Correlation Power Analysis (CPA) Against 1st-Order Masking
 ==========================================================================
 1st-order Boolean masking splits secret byte z = x ^ k into two shares
 (z ^ m, m), making 1st-order correlation with HW(z) vanish. However, a 2nd-order

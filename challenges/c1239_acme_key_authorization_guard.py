@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C929 [MODEL]: ACME (RFC 8555) `keyAuthorization` Token-Binding Guard.
+C1239 [MODEL]: ACME (RFC 8555) `keyAuthorization` Token-Binding Guard.
 Verifies `keyAuthorization == token || "." || jwk_thumbprint`.
 """
 

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C712: Augmented PAKE (OPAQUE) Account-Enumeration Error Oracle
+C997: Augmented PAKE (OPAQUE) Account-Enumeration Error Oracle
 ==============================================================
 In OPAQUE (RFC 9807), if a server responds with a distinct error ("user not
 found") vs. a real OPRF evaluation + encrypted envelope for existing users, an

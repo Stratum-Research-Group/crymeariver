@@ -1,4 +1,4 @@
-"""C751: Zero-value multiplication fast-path timing leak attack.
+"""C1054: Zero-value multiplication fast-path timing leak attack.
 
 Contrasts a branchy zero-check fast-path (leaking whether a secret share
 is zero) with constant-time masked multiplication.

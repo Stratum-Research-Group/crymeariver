@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C347: X25519 / Ed25519 Small-Order Point (Cofactor-8 Torsion) Check.
+C497: X25519 / Ed25519 Small-Order Point (Cofactor-8 Torsion) Check.
 Demonstrates how a low-order point (order 1/2/4/8) on Curve25519 collapses
 ECDH shared secrets to all-zero (0x00*32), paired with RFC 7748 all-zero
 shared-secret rejection control.

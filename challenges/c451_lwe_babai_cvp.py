@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C321: LWE-to-CVP Reduction via Babai's Nearest Plane & LLL/BKZ.
+C451: LWE-to-CVP Reduction via Babai's Nearest Plane & LLL/BKZ.
 Connects C331 (LWE) and C320 (Babai CVP) using the q-ary lattice Lambda_q(A)
 (PaperLib/NumberTheory/GeometryOfNumbers/BanaszczykTransference.lean & BabaiBasis.lean)
 to recover the LWE error vector e (and secret s) directly via CVP, with a

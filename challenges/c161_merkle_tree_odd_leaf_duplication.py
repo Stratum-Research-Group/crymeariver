@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C109: Bitcoin Merkle Tree Odd-Leaf Duplication Collision (CVE-2012-2459)
+C161: Bitcoin Merkle Tree Odd-Leaf Duplication Collision (CVE-2012-2459)
 ========================================================================
 In Bitcoin-style Merkle trees, an odd number of nodes at any level is padded
 by duplicating the last node. Consequently, `[A, B, C]` and `[A, B, C, C]`

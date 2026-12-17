@@ -1,4 +1,4 @@
-"""C233: RSA small CRT exponent dp factoring attack.
+"""C335: RSA small CRT exponent dp factoring attack.
 
 Shows that a small CRT exponent dp allows factoring n via
 gcd(x^(e*dp) - x, n) == p, whereas full-size dp resists enumeration.

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C1055: JWT `jku` Untrusted JWKS SSRF & RS256 Key-Substitution Forgery
+C1365: JWT `jku` Untrusted JWKS SSRF & RS256 Key-Substitution Forgery
 =====================================================================
 Across 5 seeds, generates an attacker RSA-2048 keypair (via cryptography),
 signs an admin JWT with `jku` pointing to an untrusted URL, and verifies that a

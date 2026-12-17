@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C144: HKDF-Expand `info` Concatenation Ambiguity & Cross-Context Key Confusion
+C213: HKDF-Expand `info` Concatenation Ambiguity & Cross-Context Key Confusion
 ==============================================================================
 Vulnerable behavior:
   A key hierarchy derives context-bound keys using HKDF-Expand with

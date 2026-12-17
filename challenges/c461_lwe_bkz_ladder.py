@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C331: LWE / SIS Scaling Ladder with fpylll BKZ (n = 20, 30, 40; q = 3329).
+C461: LWE / SIS Scaling Ladder with fpylll BKZ (n = 20, 30, 40; q = 3329).
 Uses Kannan primal uSVP embedding + BKZ-20, plus a large-noise negative control (0/5).
 """
 

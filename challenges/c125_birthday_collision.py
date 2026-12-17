@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C73: Birthday Collision Attack on Truncated Hash (32-bit SHA-256 Prefix).
+C125: Birthday Collision Attack on Truncated Hash (32-bit SHA-256 Prefix).
 Demonstrates finding a genuine collision on 32-bit truncated SHA-256 in
 ~sqrt(2^32) = 2^16 evaluations via birthday paradox, contrasted with full
 256-bit SHA-256 collision resistance (0 collisions).

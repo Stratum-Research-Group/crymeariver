@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C175: RFC 5649 AES Key Wrap with Padding (Non-Aligned Key Lengths)
+C260: RFC 5649 AES Key Wrap with Padding (Non-Aligned Key Lengths)
 ==================================================================
 Verifies RFC 5649 AES-256 Key Wrap with Padding (`aes_key_wrap_with_padding` /
 `aes_key_unwrap_with_padding`) for non-8-byte-aligned key material (lengths

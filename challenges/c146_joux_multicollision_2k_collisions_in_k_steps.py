@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C94: Joux's Multicollision — 2^16 = 65,536 Colliding Messages for the Cost of 16 Collisions
+C146: Joux's Multicollision — 2^16 = 65,536 Colliding Messages for the Cost of 16 Collisions
 ============================================================================================
 Vulnerable behavior:
   In any narrow-pipe Merkle-Damgard hash, Joux (CRYPTO 2004) showed that

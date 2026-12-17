@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C217: AES-GCM Forbidden-Attack Multi-Block + Non-Empty AAD Forgery.
+C302: AES-GCM Forbidden-Attack Multi-Block + Non-Empty AAD Forgery.
 Demonstrates forging a valid AES-GCM tag on a 3-block (48-byte) ciphertext with
 non-empty AAD (b'header-v2') once GHASH key H is recovered from nonce reuse,
 paired with a unique-nonce negative control.

@@ -1,4 +1,4 @@
-"""C960: EVM CREATE2 metamorphic contract swap attack.
+"""C1270: EVM CREATE2 metamorphic contract swap attack.
 
 Computes CREATE2 address H(0xff || deployer || salt || init_code_hash) and
 shows that pinning EXTCODEHASH of the deployed runtime bytecode detects a

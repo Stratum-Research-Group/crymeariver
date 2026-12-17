@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C733: Lucky13 MAC-then-Encrypt Padding-Length Compression-Block Timing
+C1036: Lucky13 MAC-then-Encrypt Padding-Length Compression-Block Timing
 ======================================================================
 In MAC-then-Encrypt TLS 1.2, invalid vs valid padding changes the number
 of SHA-256 64-byte compression blocks executed, leaking plaintext bytes;

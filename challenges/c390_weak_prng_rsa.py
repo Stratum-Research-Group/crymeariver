@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C288: Weak-PRNG RSA Shared-Prime Keygen Attack.
+C390: Weak-PRNG RSA Shared-Prime Keygen Attack.
 Demonstrates factoring RSA moduli generated from a low-entropy / colliding PRNG
 seed via pairwise GCD, paired with an os.urandom high-entropy negative control.
 """

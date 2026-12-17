@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C342 [MODEL]: X-Wing (ML-KEM-768 + X25519) Ciphertext-Binding Combiner Guard.
+C492 [MODEL]: X-Wing (ML-KEM-768 + X25519) Ciphertext-Binding Combiner Guard.
 Verifies X-Wing label + ct_c + pk_c transcript binding in SHA3-256 combiner.
 """
 

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C458: KZG Trusted-Setup Leaked Toxic-Waste (tau) Opening Forgery vs MPC Ceremony Control.
+C640: KZG Trusted-Setup Leaked Toxic-Waste (tau) Opening Forgery vs MPC Ceremony Control.
 Demonstrates across 5 seeds how retaining the powers-of-tau trapdoor tau lets an
 attacker open a committed polynomial C = g^{f(tau)} to an arbitrary false value
 y_false != f(z) at Fiat-Shamir point z while satisfying the KZG verification check,

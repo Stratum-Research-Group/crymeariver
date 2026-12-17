@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C24: OpenPGP EFAIL (CVE-2017-17688) — CFB Malleability Without MDC Integrity
+C34: OpenPGP EFAIL (CVE-2017-17688) — CFB Malleability Without MDC Integrity
 =============================================================================
 Demonstrates the Poddebniak et al. (USENIX Security 2018) EFAIL CFB gadget
 injection attack against legacy OpenPGP without MDC/AEAD integrity:

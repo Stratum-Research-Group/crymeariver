@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C76: FIPS 202 SHA3-256 & SHAKE256 Official Empty-Input Vectors
+C128: FIPS 202 SHA3-256 & SHAKE256 Official Empty-Input Vectors
 ===============================================================
 Verifies hashlib SHA3-256 and SHAKE256 against NIST FIPS 202 empty-string reference digests.
 """

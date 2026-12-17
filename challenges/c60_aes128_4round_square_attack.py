@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C50: AES-128 4-Round Square / Integral Key-Recovery Attack
+C60: AES-128 4-Round Square / Integral Key-Recovery Attack
 ===========================================================
 Demonstrates the Daemen-Knudsen-Rijmen Square (integral) attack on 4-round AES:
 - Constructs a Lambda-set of 256 plaintexts with byte 0 taking all 256 values

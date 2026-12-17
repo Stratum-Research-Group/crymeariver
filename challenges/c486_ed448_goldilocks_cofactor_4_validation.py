@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C336: Ed448-Goldilocks Cofactor-4 Low-Order Point Rejection
+C486: Ed448-Goldilocks Cofactor-4 Low-Order Point Rejection
 ===========================================================
 Validates rejection of order-2 and order-4 torsion points in Ed448 signatures.
 """

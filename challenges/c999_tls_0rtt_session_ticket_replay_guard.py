@@ -1,4 +1,4 @@
-"""C714: TLS 1.3 0-RTT session ticket AEAD decryption and single-use replay guard.
+"""C999: TLS 1.3 0-RTT session ticket AEAD decryption and single-use replay guard.
 
 Encrypts a TLS-style session ticket with AES-256-GCM bound to ticket AAD,
 derives a 0-RTT early-data key via HKDF-SHA256, and rejects replayed tickets.

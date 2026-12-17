@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C293: Williams' p + 1 Smooth-Order RSA Factoring (Lucas Sequences).
+C395: Williams' p + 1 Smooth-Order RSA Factoring (Lucas Sequences).
 Demonstrates factoring a 512-bit RSA modulus where p + 1 is B-smooth via
 Lucas sequence V_k(P, 1) mod N, paired with a random-prime negative control.
 """

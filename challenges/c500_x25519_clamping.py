@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C350: X25519 Scalar Clamping & Bit-Masking Invariants (RFC 7748).
+C500: X25519 Scalar Clamping & Bit-Masking Invariants (RFC 7748).
 Verifies that RFC 7748 scalar clamping (sk[0] &= 248, sk[31] &= 127, sk[31] |= 64)
 guarantees (1) divisibility by cofactor 8 (killing torsion), (2) fixed bit-length
 255 (preventing variable-length ladder timing leaks), and (3) exact match with

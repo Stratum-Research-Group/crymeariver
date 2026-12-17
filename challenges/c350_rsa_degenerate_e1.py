@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C248: RSA Degenerate Exponent (e = 1) Trivial Encryption & Signature Forgery
+C350: RSA Degenerate Exponent (e = 1) Trivial Encryption & Signature Forgery
 ============================================================================
 Demonstrates why RSA implementations must enforce `e >= 65537` (or `e >= 3`
 with proper padding):

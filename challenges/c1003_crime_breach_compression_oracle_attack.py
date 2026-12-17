@@ -1,4 +1,4 @@
-"""C718: CRIME/BREACH HTTP compression-length oracle attack.
+"""C1003: CRIME/BREACH HTTP compression-length oracle attack.
 
 Demonstrates that compressing (secret + guess) with zlib leaks the secret
 byte-by-byte via ciphertext length, whereas disabling compression (AESGCM

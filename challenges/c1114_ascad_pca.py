@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C811: ASCAD Real Side-Channel Trace Evaluation (1st/2nd-order CPA + PCA Class-Mean Template).
+C1114: ASCAD Real Side-Channel Trace Evaluation (1st/2nd-order CPA + PCA Class-Mean Template).
 Evaluates across 50 seeded random 2,000-trace subsets of Attack_traces (10,000 total)
 with a shuffled-label negative control.
 """

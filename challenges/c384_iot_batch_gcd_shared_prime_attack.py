@@ -1,4 +1,4 @@
-"""C282: IoT batch-GCD shared-prime RSA factoring attack.
+"""C384: IoT batch-GCD shared-prime RSA factoring attack.
 
 Demonstrates that two RSA moduli sharing a prime factor (n1 = p*q1, n2 = p*q2)
 are factored by math.gcd(n1, n2), whereas distinct primes yield gcd == 1.

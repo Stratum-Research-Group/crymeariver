@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C176: RFC 3610 AES-256-CCM Authenticated Encryption
+C261: RFC 3610 AES-256-CCM Authenticated Encryption
 ===================================================
 Verifies AES-256-CCM (`AESCCM` with 13-byte nonce and 16-byte tag):
 - `20/20` valid encrypt/decrypt round-trips succeed.

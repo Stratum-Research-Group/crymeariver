@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C1019: ECC EM Multivariate Gaussian Template Attack & Coron Scalar Blinding Control.
+C1329: ECC EM Multivariate Gaussian Template Attack & Coron Scalar Blinding Control.
 1. Profiles a 16-class (4-bit scalar window w in 0..15) multivariate Gaussian EM
    template (mean + covariance over 5 leakage samples per window) on an
    independent profiling trace set.

@@ -1,4 +1,4 @@
-"""C963: Unicode NFKC Kelvin sign (U+212A) auth/allowlist bypass attack.
+"""C1273: Unicode NFKC Kelvin sign (U+212A) auth/allowlist bypass attack.
 
 Shows that U+212A ('K') bypasses a naive pre-normalization check against
 'Key', whereas unicodedata.normalize('NFKC', ...) canonicalizes it before

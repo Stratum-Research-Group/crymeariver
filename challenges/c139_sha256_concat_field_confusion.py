@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C87: SHA-256 Flat-Concatenation Multi-Field Hash Ambiguity
+C139: SHA-256 Flat-Concatenation Multi-Field Hash Ambiguity
 ===========================================================
 Hashing multiple variable-length fields by flat concatenation
 `SHA-256(user || role)` allows boundary-shift collisions:

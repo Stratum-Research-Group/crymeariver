@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C277: PKCS#11 HSM `C_WrapKey` Attribute-Conflict Key Extraction Oracle
+C379: PKCS#11 HSM `C_WrapKey` Attribute-Conflict Key Extraction Oracle
 ======================================================================
 In PKCS#11 HSMs, marking a sensitive target key `CKA_SENSITIVE=True` prevents
 direct `C_GetAttributeValue(CKA_VALUE)`, but if `CKA_EXTRACTABLE=True` and an

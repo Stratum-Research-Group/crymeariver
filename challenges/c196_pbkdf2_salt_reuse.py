@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C127: Password-Hash Salt Reuse Collision vs Per-User Random Salt
+C196: Password-Hash Salt Reuse Collision vs Per-User Random Salt
 ================================================================
 Demonstrates why reusing a fixed/global salt in PBKDF2-HMAC-SHA256 leaks
 duplicate passwords across users:

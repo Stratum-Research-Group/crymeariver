@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C916 [MODEL]: FIDO2 / WebAuthn Cross-Origin Iframe `crossOrigin` & Origin Guard.
+C1226 [MODEL]: FIDO2 / WebAuthn Cross-Origin Iframe `crossOrigin` & Origin Guard.
 Verifies `clientDataJSON.crossOrigin == False` and exact `origin` match.
 """
 

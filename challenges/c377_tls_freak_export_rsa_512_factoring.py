@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C275: FREAK (CVE-2015-0204) Export RSA Downgrade & Ephemeral Key Factoring
+C377: FREAK (CVE-2015-0204) Export RSA Downgrade & Ephemeral Key Factoring
 ==========================================================================
 Vulnerable behavior:
   A client accepting `RSA_EXPORT` ServerKeyExchange messages can be

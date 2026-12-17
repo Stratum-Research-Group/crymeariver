@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C251: ROCA (CVE-2017-15361) Primorial-Structured RSA Prime Factoring
+C353: ROCA (CVE-2017-15361) Primorial-Structured RSA Prime Factoring
 ====================================================================
 Demonstrates the Nemec et al. (CCS 2017) ROCA structural vulnerability:
 - Primes generated as `p = k * M + (65537^a mod M)` for a primorial `M`

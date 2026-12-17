@@ -1,4 +1,4 @@
-"""C1025: Sigstore transparency log checkpoint Ed25519 cosignature verification.
+"""C1335: Sigstore transparency log checkpoint Ed25519 cosignature verification.
 
 Verifies a Sigstore-style checkpoint note (origin, tree size, root hash)
 against a threshold of distinct Ed25519 witness cosignatures, and rejects

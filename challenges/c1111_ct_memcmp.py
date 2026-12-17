@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C808: Constant-Time C++20 `c_memcmp_ct` Kernel Verification.
+C1111: Constant-Time C++20 `c_memcmp_ct` Kernel Verification.
 Verifies the branchless byte-buffer comparison in libcrypto_kernels.so across
 matching and single-bit-flipped buffers, and checks constant-time ratio between
 byte-0 mismatch and byte-63 mismatch.

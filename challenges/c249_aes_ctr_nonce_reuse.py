@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C164: AES-CTR Nonce-Reuse Keystream Recovery (Many-Time Pad).
+C249: AES-CTR Nonce-Reuse Keystream Recovery (Many-Time Pad).
 Recovers plaintext pt2 from two AES-CTR ciphertexts sharing a nonce when pt1 is
 known (pt2 = ct1 ^ ct2 ^ pt1), paired with a unique-nonce negative control.
 """

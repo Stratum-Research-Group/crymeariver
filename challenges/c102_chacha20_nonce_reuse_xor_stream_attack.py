@@ -1,4 +1,4 @@
-"""C66: ChaCha20-Poly1305 nonce-reuse XOR keystream leak attack.
+"""C102: ChaCha20-Poly1305 nonce-reuse XOR keystream leak attack.
 
 Encrypts two plaintexts under the same key and nonce with cryptography's
 ChaCha20Poly1305, showing C1 ^ C2 == P1 ^ P2, and contrasts with unique

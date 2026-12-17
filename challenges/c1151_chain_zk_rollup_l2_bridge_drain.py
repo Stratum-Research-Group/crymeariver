@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C841: Multi-Stage Chain — ZK-Rollup / L2 Bridge Drain (C601->C202->C597->C560)
+C1151: Multi-Stage Chain — ZK-Rollup / L2 Bridge Drain (C601->C202->C597->C560)
 ==============================================================================
 End-to-end 4-stage ZK-bridge drain chain:
   1. Under-constrained Num2Bits alias `x + p` (C601) mints duplicate nullifier.

@@ -1,4 +1,4 @@
-"""C941: GitHub Actions pull_request_target untrusted checkout attack.
+"""C1251: GitHub Actions pull_request_target untrusted checkout attack.
 
 Models how checking out fork PR code inside a privileged pull_request_target
 workflow exposes write-scoped tokens/OIDC, whereas isolating fork code to

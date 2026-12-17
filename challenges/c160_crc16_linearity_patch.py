@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C108: CRC-16/CCITT Linearity Forgery (Arbitrary Payload Patching)
+C160: CRC-16/CCITT Linearity Forgery (Arbitrary Payload Patching)
 =================================================================
 Because CRC-16/CCITT is affine over GF(2), an attacker can modify any payload
 and append a 2-byte compensating patch so the forged message has the exact

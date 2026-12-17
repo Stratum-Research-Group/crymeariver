@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C295: Textbook RSA Unconstrained Blind-Signature Forgery
+C397: Textbook RSA Unconstrained Blind-Signature Forgery
 ========================================================
 An oracle refuses to sign a forbidden message `m_forbid`, but will sign any
 other integer `m'`. Because textbook RSA is multiplicatively homomorphic:

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C245: RSA-2048 OAEP IND-CPA Randomization & Ciphertext Tamper Rejection
+C347: RSA-2048 OAEP IND-CPA Randomization & Ciphertext Tamper Rejection
 =======================================================================
 Verifies RSA-2048 OAEP (SHA-256 / MGF1-SHA256):
 - Encrypting the exact same plaintext 20 times produces `20/20` distinct

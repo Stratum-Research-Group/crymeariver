@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C810: Minerva (CVE-2019-1547) ECDSA Nonce Bit-Length Timing HNP
+C1113: Minerva (CVE-2019-1547) ECDSA Nonce Bit-Length Timing HNP
 ===============================================================
 Across 5 seeds on P-256 (SECP256R1), simulates variable-time scalar multiplication
 leaking short nonces (k < 2^120, >= 136 leading zero bits) and recovers the exact

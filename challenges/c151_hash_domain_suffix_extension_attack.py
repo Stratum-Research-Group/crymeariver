@@ -1,4 +1,4 @@
-"""C99: Hash domain concatenation ambiguity (suffix-extension) attack.
+"""C151: Hash domain concatenation ambiguity (suffix-extension) attack.
 
 Shows across 5 seeded prefix/suffix pairs that H(a || b) collides when
 moving boundary characters, whereas length-prefixed H(len(a)||a||len(b)||b)

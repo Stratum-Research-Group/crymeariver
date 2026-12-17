@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C193: Multi-Message AEAD Nonce-Reuse Keystream Crib-Dragging Recovery
+C278: Multi-Message AEAD Nonce-Reuse Keystream Crib-Dragging Recovery
 =====================================================================
 Demonstrates recovering a secret payload from a 3-message nonce reuse in
 AES-GCM / ChaCha20-Poly1305:

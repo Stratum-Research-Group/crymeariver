@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C110: Frozen Heart — Fiat-Shamir Weak Transcript Forgery in Schnorr ZK Proofs
+C162: Frozen Heart — Fiat-Shamir Weak Transcript Forgery in Schnorr ZK Proofs
 =============================================================================
 Demonstrates the Trail of Bits "Frozen Heart" vulnerability in Fiat-Shamir
 non-interactive zero-knowledge proofs:

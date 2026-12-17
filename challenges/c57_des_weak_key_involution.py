@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C47: Feistel / DES Weak-Key Involution Property (E_K(E_K(P)) = P)
+C57: Feistel / DES Weak-Key Involution Property (E_K(E_K(P)) = P)
 ==================================================================
 Demonstrates how a symmetric Feistel cipher with palindromic round subkeys
 (such as DES's 4 weak keys: all-0s, all-1s, alternating 0/1 halves) becomes

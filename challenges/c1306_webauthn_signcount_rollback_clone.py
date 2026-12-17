@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C996: WebAuthn / Passkey Clone-Detector `signCount` Rollback
+C1306: WebAuthn / Passkey Clone-Detector `signCount` Rollback
 ============================================================
 Vulnerable behavior:
   WebAuthn authenticators embed a monotonically increasing 32-bit

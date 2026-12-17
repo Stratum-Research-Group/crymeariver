@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C222: AES-128 2-Round Structural Zero-Difference (Impossible-Differential) Distinguisher
+C307: AES-128 2-Round Structural Zero-Difference (Impossible-Differential) Distinguisher
 ========================================================================================
 Demonstrates structural differential cryptanalysis on reduced-round AES:
 - Two plaintexts differing only in byte 0 (`ΔP` weight 1) propagate after 1

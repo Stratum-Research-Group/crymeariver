@@ -1,4 +1,4 @@
-"""C101: CBC-MAC variable-length extension attack vs HMAC-SHA256.
+"""C153: CBC-MAC variable-length extension attack vs HMAC-SHA256.
 
 Demonstrates how raw AES-CBC-MAC allows length-extension forgery m1 || (m2 ^ t1)
 when variable-length messages are accepted, whereas HMAC-SHA256 rejects it.

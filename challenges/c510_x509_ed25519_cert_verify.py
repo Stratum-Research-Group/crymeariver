@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C360: X.509 v3 Ed25519 Self-Signed Certificate Verification & TBS Tamper Check
+C510: X.509 v3 Ed25519 Self-Signed Certificate Verification & TBS Tamper Check
 ==============================================================================
 Generates 10 self-signed X.509 v3 certificates with Ed25519 keys and verifies:
 - `10/10` certificates pass signature verification against their own public key.

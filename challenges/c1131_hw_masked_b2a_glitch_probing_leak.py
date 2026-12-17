@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C825: Masked Hardware Gadget Glitch-Extended Probing Leak
+C1131: Masked Hardware Gadget Glitch-Extended Probing Leak
 =========================================================
 In 1st-order Boolean masking (x = x0 ^ x1), combinational glitches can cause
 both shares x0 and x1 to arrive at the same gate in a single clock cycle,

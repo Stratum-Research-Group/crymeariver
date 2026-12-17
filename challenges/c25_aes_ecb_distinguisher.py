@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C15: AES-ECB IND-CPA Distinguisher (Block-Repetition Leak).
+C25: AES-ECB IND-CPA Distinguisher (Block-Repetition Leak).
 Demonstrates 100% distinguishing advantage on repeated 16-byte plaintext blocks
 under AES-ECB, paired with an AES-CBC (random IV) negative control.
 """

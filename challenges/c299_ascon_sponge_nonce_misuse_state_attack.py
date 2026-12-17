@@ -1,4 +1,4 @@
-"""C214: Ascon sponge nonce-misuse keystream XOR leak attack.
+"""C299: Ascon sponge nonce-misuse keystream XOR leak attack.
 
 Models Ascon-style sponge absorption where repeating (K, N) produces
 identical keystream Z, leaking P1 ^ P2 = C1 ^ C2, whereas unique nonces

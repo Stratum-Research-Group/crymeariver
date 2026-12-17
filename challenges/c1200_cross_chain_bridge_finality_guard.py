@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C890 [MODEL]: Cross-Chain Bridge Finality & Source-Chain-ID Domain Guard.
+C1200 [MODEL]: Cross-Chain Bridge Finality & Source-Chain-ID Domain Guard.
 Verifies minimum block-finality confirmations and source/destination chainId
 binding before releasing cross-chain bridge messages.
 """

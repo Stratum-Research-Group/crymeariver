@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C908 [MODEL]: Federated Learning Secure-Aggregation Dropout-Mask Threshold Guard.
+C1218 [MODEL]: Federated Learning Secure-Aggregation Dropout-Mask Threshold Guard.
 Verifies minimum surviving-client threshold t before unmasking aggregate updates.
 """
 

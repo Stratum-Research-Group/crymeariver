@@ -1,4 +1,4 @@
-"""C752: Classic McEliece Berlekamp-Massey syndrome-decoding timing leak.
+"""C1055: Classic McEliece Berlekamp-Massey syndrome-decoding timing leak.
 
 Contrasts an early-exit Berlekamp-Massey decoder (leaking zero-syndrome
 error weight) with a fixed-iteration (2*t) constant-time decoder.

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C272: Bleichenbacher '06 — Forging RSA-2048 Signatures with Just a Cube Root
+C374: Bleichenbacher '06 — Forging RSA-2048 Signatures with Just a Cube Root
 ============================================================================
 Vulnerable behavior:
   When RSA uses `e = 3` and a lax PKCS#1 v1.5 verifier checks that

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C49: TEA (Tiny Encryption Algorithm) Equivalent-Key Collision
+C59: TEA (Tiny Encryption Algorithm) Equivalent-Key Collision
 ==============================================================
 TEA's 128-bit key `(k0, k1, k2, k3)` has 3 equivalent keys for every key:
 flipping bit 31 of both `k0` and `k1` (or both `k2` and `k3`) cancels out

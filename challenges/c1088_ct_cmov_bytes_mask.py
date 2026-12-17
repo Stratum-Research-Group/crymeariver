@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C785: Constant-Time C++20 Conditional Byte-Array Copy (`c_ct_cmov_bytes`)
+C1088: Constant-Time C++20 Conditional Byte-Array Copy (`c_ct_cmov_bytes`)
 =========================================================================
 Verifies the masked C++20 `c_ct_cmov_bytes(dst, src, len, cond)` kernel
 used in Fujisaki-Okamoto implicit rejection to select `K_valid` vs `K_reject`

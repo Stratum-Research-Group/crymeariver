@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C876: OCSP Soft-Fail Revocation Bypass vs. TLS Must-Staple
+C1186: OCSP Soft-Fail Revocation Bypass vs. TLS Must-Staple
 ==========================================================
 When a client treats a missing/blocked OCSP response as valid (soft-fail), a
 MitM presenting a revoked certificate simply drops OCSP traffic; TLS

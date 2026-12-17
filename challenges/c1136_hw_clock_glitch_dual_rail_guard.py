@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C830 [MODEL]: Hardware Clock-Glitch Dual-Rail Counter Redundancy Guard.
+C1136 [MODEL]: Hardware Clock-Glitch Dual-Rail Counter Redundancy Guard.
 Verifies inverted dual-rail loop counter consistency (cnt + inv_cnt == 0xFF).
 """
 

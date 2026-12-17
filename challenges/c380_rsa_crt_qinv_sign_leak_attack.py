@@ -1,4 +1,4 @@
-"""C278: RSA-CRT qinv fault leak (gcd(sig^e - m, n) -> p) vs post-sign verify.
+"""C380: RSA-CRT qinv fault leak (gcd(sig^e - m, n) -> p) vs post-sign verify.
 
 Generates a real 2048-bit RSA key via cryptography, injects a fault into the
 CRT q-branch, shows gcd(sig^e - m, n) == p factors n, and verifies that

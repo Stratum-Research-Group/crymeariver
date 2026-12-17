@@ -1,4 +1,4 @@
-"""C406: Ed25519 signature malleability (S >= L) attack.
+"""C556: Ed25519 signature malleability (S >= L) attack.
 
 Shows across 5 seeded messages that adding the Ed25519 group order L to S
 produces a malleable signature mod L, whereas strict canonical S < L

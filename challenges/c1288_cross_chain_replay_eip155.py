@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C978: Cross-Chain Transaction Signature Replay vs. EIP-155 Chain-ID Domain Binding
+C1288: Cross-Chain Transaction Signature Replay vs. EIP-155 Chain-ID Domain Binding
 ==================================================================================
 Demonstrates cross-chain replay when a transaction signature omits `chain_id`
 from the signed preimage:

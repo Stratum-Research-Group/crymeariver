@@ -1,4 +1,4 @@
-"""C104: SHA-256 Merkle tree second-preimage attack + RFC 6962 MTH.
+"""C156: SHA-256 Merkle tree second-preimage attack + RFC 6962 MTH.
 
 Verifies RFC 6962 Section 2.1 Merkle Tree Hash (MTH) domain separation
 (0x00 for leaves, 0x01 for internal nodes) across 5 seeded leaf pairs,

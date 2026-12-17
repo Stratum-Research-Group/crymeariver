@@ -1,4 +1,4 @@
-"""C344: Weierstrass quadratic-twist invalid-curve point validation attack.
+"""C494: Weierstrass quadratic-twist invalid-curve point validation attack.
 
 Checks the short-Weierstrass curve equation y^2 == x^3 + a*x + b mod P
 and rejects an off-curve twist point that would otherwise leak sk mod r.

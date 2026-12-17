@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C438: Schnorr / EdDSA Batch-Verification Rogue Cancellation (Missing Random Weights)
+C588: Schnorr / EdDSA Batch-Verification Rogue Cancellation (Missing Random Weights)
 ====================================================================================
 Demonstrates why batch signature verification MUST multiply each signature by
 an independent random scalar `z_i`:

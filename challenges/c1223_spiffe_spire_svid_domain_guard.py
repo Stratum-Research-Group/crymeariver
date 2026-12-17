@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C913 [MODEL]: SPIFFE / SPIRE SVID Workload-Identity Trust-Domain Pinning Guard.
+C1223 [MODEL]: SPIFFE / SPIRE SVID Workload-Identity Trust-Domain Pinning Guard.
 Verifies exact `spiffe://<trust_domain>/<path>` SAN URI prefix pinning.
 """
 

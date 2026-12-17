@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C910 [MODEL]: Downfall / GDS AVX-Gather Stale-Register Microcode Mitigation Guard.
+C1220 [MODEL]: Downfall / GDS AVX-Gather Stale-Register Microcode Mitigation Guard.
 Verifies GDS_NO / microcode mitigation active and zeroing of vector registers
 across security-domain transitions.
 """

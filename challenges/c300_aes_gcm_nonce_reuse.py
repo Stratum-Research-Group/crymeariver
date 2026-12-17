@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C215: AES-GCM Nonce-Reuse (Joux's Forbidden Attack).
+C300: AES-GCM Nonce-Reuse (Joux's Forbidden Attack).
 Recovers the GHASH key H in GF(2^128) from two ciphertexts sharing a nonce
 and forges a valid authentication tag on a tampered ciphertext.
 """

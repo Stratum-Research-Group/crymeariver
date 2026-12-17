@@ -1,4 +1,4 @@
-"""C228: RSA sliding-window Flush+Reload side-channel attack.
+"""C330: RSA sliding-window Flush+Reload side-channel attack.
 
 Recovers secret exponent window positions from a simulated cache-hit trace
 of a non-constant-time sliding-window exponentiation, and contrasts with

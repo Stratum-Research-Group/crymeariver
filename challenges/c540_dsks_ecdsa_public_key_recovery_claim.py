@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C390: Duplicate-Signature Key Selection (DSKS) — Stealing Ownership of an ECDSA Signature
+C540: Duplicate-Signature Key Selection (DSKS) — Stealing Ownership of an ECDSA Signature
 =========================================================================================
 Vulnerable behavior:
   In standard ECDSA, the message digest `z = H(m)` does NOT include the

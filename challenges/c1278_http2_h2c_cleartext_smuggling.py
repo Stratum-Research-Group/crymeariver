@@ -1,4 +1,4 @@
-"""C968: HTTP/2 h2c cleartext upgrade smuggling attack.
+"""C1278: HTTP/2 h2c cleartext upgrade smuggling attack.
 
 Detects and strips hop-by-hop Upgrade: h2c and HTTP2-Settings headers at
 the reverse proxy to prevent cleartext HTTP/2 request smuggling.

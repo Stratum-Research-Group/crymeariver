@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C921 [MODEL]: Cross-Rollup L1-to-L2 Message-Nonce Monotonicity Guard.
+C1231 [MODEL]: Cross-Rollup L1-to-L2 Message-Nonce Monotonicity Guard.
 Verifies strict sequential L1->L2 deposit/message nonce processing.
 """
 

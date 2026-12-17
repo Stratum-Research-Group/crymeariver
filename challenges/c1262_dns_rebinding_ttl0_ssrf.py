@@ -1,4 +1,4 @@
-"""C952: DNS rebinding TTL=0 SSRF attack and IP-pinning guard.
+"""C1262: DNS rebinding TTL=0 SSRF attack and IP-pinning guard.
 
 Models TOCTOU DNS rebinding where a hostname resolves to a public IP during
 validation and 127.0.0.1 at connect time, and enforces IP pinning after

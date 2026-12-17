@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C432: ECDSA Public-Key Recovery Ambiguity (Missing Recovery ID `v`)
+C582: ECDSA Public-Key Recovery Ambiguity (Missing Recovery ID `v`)
 ===================================================================
 In ECDSA over secp256k1, a signature `(r, s)` only fixes the x-coordinate `r`
 of `R = k*G`, which corresponds to TWO valid curve points `(r, +y)` and `(r, -y)`

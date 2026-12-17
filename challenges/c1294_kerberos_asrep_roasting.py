@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C984: Kerberos AS-REP Roasting (Pre-Auth Disabled) vs. Pre-Auth + High-Entropy Key
+C1294: Kerberos AS-REP Roasting (Pre-Auth Disabled) vs. Pre-Auth + High-Entropy Key
 ==================================================================================
 Demonstrates offline AS-REP Roasting when `DONT_REQ_PREAUTH` is set:
 - Anyone can request an `AS-REP` encrypted under a weak password-derived key

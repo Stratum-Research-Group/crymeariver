@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C249: Multi-Prime RSA (N = p*q*r) Shared-Factor GCD Corpus Recovery
+C351: Multi-Prime RSA (N = p*q*r) Shared-Factor GCD Corpus Recovery
 ===================================================================
 In 3-prime RSA (N = p*q*r), sharing even a single prime factor across two
 moduli lets pairwise GCD peel off the shared prime immediately:

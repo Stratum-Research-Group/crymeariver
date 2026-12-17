@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C980: Hardware Enclave Remote-Attestation Quote Replay vs. Fresh Nonce Binding
+C1290: Hardware Enclave Remote-Attestation Quote Replay vs. Fresh Nonce Binding
 ==============================================================================
 Demonstrates why SGX / SEV-SNP / TDX remote attestation verifiers MUST bind a
 fresh verifier-generated challenge nonce into `quote.report_data`:

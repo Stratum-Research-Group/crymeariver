@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C384: EdDSA / Schnorr Batch Verification Missing Random Weights
+C534: EdDSA / Schnorr Batch Verification Missing Random Weights
 ===============================================================
 Vulnerable behavior:
   Batch verification of `n` Schnorr / EdDSA signatures `(R_i, s_i)` checks

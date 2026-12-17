@@ -1,4 +1,4 @@
-"""C961: INT_MIN abs(-2^31) signedness overflow attack.
+"""C1271: INT_MIN abs(-2^31) signedness overflow attack.
 
 Models 32-bit two's-complement abs(INT_MIN) == INT_MIN < 0 bypassing
 abs(x) < limit, and enforces explicit INT_MIN rejection.

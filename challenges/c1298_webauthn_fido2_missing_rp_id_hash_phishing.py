@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C988: WebAuthn / FIDO2 Missing `rpIdHash` Verification Phishing
+C1298: WebAuthn / FIDO2 Missing `rpIdHash` Verification Phishing
 ===============================================================
 Vulnerable behavior:
   A WebAuthn / FIDO2 authenticator signs `authData || SHA256(clientDataJSON)`

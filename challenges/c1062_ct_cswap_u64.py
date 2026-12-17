@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C759: Constant-Time C++20 `c_ct_cswap_u64` Conditional-Swap Kernel Verification.
+C1062: Constant-Time C++20 `c_ct_cswap_u64` Conditional-Swap Kernel Verification.
 Verifies branchless 64-bit constant-time swap in libcrypto_kernels.so across
 10,000 random pairs and checks constant-time ratio (cond=0 vs cond=1).
 """

@@ -1,4 +1,4 @@
-"""C102: BLAKE2s tree-hashing node_depth/node_offset confusion + RFC 7693 KAT.
+"""C154: BLAKE2s tree-hashing node_depth/node_offset confusion + RFC 7693 KAT.
 
 Verifies RFC 7693 Appendix B BLAKE2s-256("abc") test vector and shows that
 binding tree parameters (node_depth, node_offset) separates leaf and

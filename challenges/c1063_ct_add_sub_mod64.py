@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C760: Constant-Time C++20 `c_add_mod64_ct` & `c_sub_mod64_ct` Verification.
+C1063: Constant-Time C++20 `c_add_mod64_ct` & `c_sub_mod64_ct` Verification.
 Verifies branchless 64-bit constant-time modular addition and subtraction in
 libcrypto_kernels.so across 10,000 random pairs modulo a 64-bit prime.
 """

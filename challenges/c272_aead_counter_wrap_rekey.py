@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C187: AEAD Transport 16-Bit Sequence-Counter Nonce Wrap-Around vs. Rekey Limit
+C272: AEAD Transport 16-Bit Sequence-Counter Nonce Wrap-Around vs. Rekey Limit
 ==============================================================================
 Demonstrates catastrophic nonce reuse when a transport protocol derives nonces
 from a narrow counter without enforcing a rekey limit before overflow:

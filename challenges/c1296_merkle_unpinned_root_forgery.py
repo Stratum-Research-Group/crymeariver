@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C986: Merkle Inclusion Proof Unpinned Self-Signed Root Forgery vs. Pinned Root
+C1296: Merkle Inclusion Proof Unpinned Self-Signed Root Forgery vs. Pinned Root
 ==============================================================================
 Demonstrates why a Merkle inclusion verifier MUST compare the computed root
 against a pinned trusted `pk_root` rather than a root embedded in the proof:

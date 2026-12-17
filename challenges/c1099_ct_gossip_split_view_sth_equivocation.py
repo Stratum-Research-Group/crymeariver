@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C796: Certificate Transparency Split-View STH Equivocation Detection
+C1099: Certificate Transparency Split-View STH Equivocation Detection
 ====================================================================
 End-to-end signed-envelope simulation demonstrating acceptance of an
 unvalidated claim (`SIZE=1000|ROOT=BBBB`) when only the outer cryptographic

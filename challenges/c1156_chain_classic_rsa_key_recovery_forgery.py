@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C846: Classic Chain — Legacy RSA Key-Recovery & Forgery (C14->C816->C287->C18)
+C1156: Classic Chain — Legacy RSA Key-Recovery & Forgery (C14->C816->C287->C18)
 ===========================================================================
 End-to-end 4-stage classic RSA/CBC chain:
   1. RSA common-modulus (C14) recovers plaintext m from (c1, c2) with gcd(e1, e2)=1.

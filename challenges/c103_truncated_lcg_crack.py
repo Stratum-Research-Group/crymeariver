@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C67: Truncated 48-Bit LCG (java.util.Random-Style) State Recovery
+C103: Truncated 48-Bit LCG (java.util.Random-Style) State Recovery
 ==================================================================
 Demonstrates cracking a 48-bit Linear Congruential Generator
 `s_{i+1} = (a * s_i + c) mod 2^48` that outputs only the top 32 bits

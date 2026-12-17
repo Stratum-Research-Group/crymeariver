@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C276: PKCS#11 HSM CKA_WRAP + CKA_DECRYPT Key-Extraction Conflict
+C378: PKCS#11 HSM CKA_WRAP + CKA_DECRYPT Key-Extraction Conflict
 ================================================================
 End-to-end signed-envelope simulation demonstrating acceptance of an
 unvalidated claim (`USAGE=WRAP+DECRYPT`) when only the outer cryptographic

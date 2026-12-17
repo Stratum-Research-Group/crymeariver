@@ -1,4 +1,4 @@
-"""C803: Falcon Gaussian rejection-sampling timing leak attack.
+"""C1106: Falcon Gaussian rejection-sampling timing leak attack.
 
 Models how variable rejection-sampling iteration counts in lattice signatures
 correlate with the secret key norm, allowing an attacker to distinguish a

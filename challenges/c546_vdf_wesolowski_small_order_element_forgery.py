@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C396: Wesolowski VDF Low-Order Element (`x = -1`) Instant Forgery
+C546: Wesolowski VDF Low-Order Element (`x = -1`) Instant Forgery
 =================================================================
 Across 5 seeds with 128-bit RSA moduli N = p * q, demonstrates how submitting
 x = N - 1 (order 2 in Z_N^*) to an unguarded Wesolowski VDF (T = 2^20) lets a

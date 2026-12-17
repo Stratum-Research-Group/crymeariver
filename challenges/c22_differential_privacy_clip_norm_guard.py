@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C12 [MODEL]: Differential Privacy Per-Sample Gradient L2-Norm Clipping Guard.
+C22 [MODEL]: Differential Privacy Per-Sample Gradient L2-Norm Clipping Guard.
 Verifies gradient norm <= C_clip before noise addition to bound sensitivity.
 """
 

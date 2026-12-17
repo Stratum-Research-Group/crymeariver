@@ -1,4 +1,4 @@
-"""C964: AVX-512 frequency-throttling power/timing leak attack.
+"""C1274: AVX-512 frequency-throttling power/timing leak attack.
 
 Models how secret-dependent 512-bit AVX-512 execution triggers core
 frequency throttling, and contrasts with uniform constant-time execution.

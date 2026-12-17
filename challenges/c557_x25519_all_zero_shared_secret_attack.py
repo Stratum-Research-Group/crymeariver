@@ -1,4 +1,4 @@
-"""C407: X25519 all-zero shared secret (low-order point) attack.
+"""C557: X25519 all-zero shared secret (low-order point) attack.
 
 Uses cryptography's X25519PrivateKey/X25519PublicKey across 5 seeded
 private keys to verify that exchanging with the all-zero low-order public

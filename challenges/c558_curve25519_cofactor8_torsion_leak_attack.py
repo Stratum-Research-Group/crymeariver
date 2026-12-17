@@ -1,4 +1,4 @@
-"""C408: Curve25519 cofactor-8 torsion leak vs RFC 7748 clamped X25519 guard.
+"""C558: Curve25519 cofactor-8 torsion leak vs RFC 7748 clamped X25519 guard.
 
 Verifies RFC 7748 Section 6.1 X25519 key-exchange vector, shows that
 unclamped scalar multiplication by an order-8 torsion point leaks (s mod 8),

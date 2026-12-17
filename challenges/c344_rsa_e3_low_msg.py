@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C242: RSA e=3 Low-Message Cube-Root Attack (Single Ciphertext, No Broadcast).
+C344: RSA e=3 Low-Message Cube-Root Attack (Single Ciphertext, No Broadcast).
 Demonstrates trivial m = floor(c^(1/3)) recovery when m^3 < N on unpadded
 1024-bit RSA, paired with an RSA-OAEP negative control.
 """

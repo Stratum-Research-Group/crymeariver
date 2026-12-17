@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C819: RSA-CRT Fault Attack with Unknown Message (s vs. Faulty s')
+C1125: RSA-CRT Fault Attack with Unknown Message (s vs. Faulty s')
 =================================================================
 Demonstrates factoring an RSA modulus `N = p * q` via a CRT fault WITHOUT
 knowing the signed message `m`:

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C1016: C2PA Cryptographic Media Provenance Stripping & Asset-Hash Rebinding
+C1326: C2PA Cryptographic Media Provenance Stripping & Asset-Hash Rebinding
 ==========================================================================
 Content Credentials (C2PA) bind a signed manifest to media bytes via a
 cryptographic hard-binding hash (`c2pa.hash.data`). If a verifier checks only

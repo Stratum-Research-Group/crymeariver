@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""C882 [MODEL]: Cache-Bank Conflict / PortSmash SMT Port-Contention Guard."""
+"""C1192 [MODEL]: Cache-Bank Conflict / PortSmash SMT Port-Contention Guard."""
 
 KIND = "model"
 

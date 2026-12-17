@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C1020 [MODEL]: SAML 2.0 XML Comment-Truncation (CVE-2017-11427) Canonicalization Guard.
+C1330 [MODEL]: SAML 2.0 XML Comment-Truncation (CVE-2017-11427) Canonicalization Guard.
 Demonstrates the Duo/SAML NameID XML comment-splitting differential using Python's
 xml.dom.minidom (where naive firstChild.data truncates at an embedded XML comment
 node) versus xml.etree.ElementTree canonical text concatenation across comments.

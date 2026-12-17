@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C56: RC4 Mantin-Shamir Second-Byte Zero Bias Attack
+C92: RC4 Mantin-Shamir Second-Byte Zero Bias Attack
 ====================================================
 Demonstrates the classic Mantin-Shamir (2001) RC4 keystream bias:
 - The 2nd keystream byte `Z_2` equals `0x00` with probability `~2/256` instead

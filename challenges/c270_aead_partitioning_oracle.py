@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C185: AEAD Multi-Key Partitioning-Oracle Key Recovery (Len-Grubbs-Ristenpart'21)
+C270: AEAD Multi-Key Partitioning-Oracle Key Recovery (Len-Grubbs-Ristenpart'21)
 ================================================================================
 Demonstrates the USENIX Security 2021 partitioning-oracle attack against
 non-key-committing AEADs:

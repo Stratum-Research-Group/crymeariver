@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C787: Constant-Time C++20 Signed 64-bit `abs` (`c_ct_abs_i64`)
+C1090: Constant-Time C++20 Signed 64-bit `abs` (`c_ct_abs_i64`)
 ==============================================================
 Verifies the branchless C++20 `c_ct_abs_i64(int64_t x)` kernel (used in
 lattice/ML-DSA centered-norm checks) across extreme signed boundaries and

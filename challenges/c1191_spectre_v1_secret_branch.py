@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""C881 [MODEL]: Spectre-v1 Bounds-Check Bypass & Index Masking Guard."""
+"""C1191 [MODEL]: Spectre-v1 Bounds-Check Bypass & Index Masking Guard."""
 
 KIND = "model"
 

@@ -1,4 +1,4 @@
-"""C211: AES-GCM nonce-reuse XOR leak vs AES-GCM-SIV synthetic nonce guard.
+"""C296: AES-GCM nonce-reuse XOR leak vs AES-GCM-SIV synthetic nonce guard.
 
 Encrypts two plaintexts under the same key and nonce with cryptography's
 AESGCM, showing C1 ^ C2 == P1 ^ P2, and contrasts with AESGCMSIV where

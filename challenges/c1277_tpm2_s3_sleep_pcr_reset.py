@@ -1,4 +1,4 @@
-"""C967: TPM 2.0 S3 sleep PCR reset/replay attack vs PCR-sealed policy.
+"""C1277: TPM 2.0 S3 sleep PCR reset/replay attack vs PCR-sealed policy.
 
 Models TPM PCR extend (PCR_new = SHA256(PCR_old || measurement)) and
 verifies that an unmeasured S3 resume (PCR=0) fails PCR-sealed unsealing.

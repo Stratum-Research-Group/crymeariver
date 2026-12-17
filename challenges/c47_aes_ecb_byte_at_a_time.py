@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C37: AES-ECB Byte-at-a-Time Chosen-Plaintext Oracle Attack (Cryptopals #12)
+C47: AES-ECB Byte-at-a-Time Chosen-Plaintext Oracle Attack (Cryptopals #12)
 ============================================================================
 Demonstrates a full chosen-plaintext oracle attack against AES-128-ECB when
 an attacker controls a prefix `A` in `AES_ECB(key, A || secret)`:

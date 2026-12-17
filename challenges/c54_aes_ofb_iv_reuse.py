@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C44: AES-128-OFB IV-Reuse Keystream Recovery
+C54: AES-128-OFB IV-Reuse Keystream Recovery
 =============================================
 OFB mode generates a keystream independent of plaintext. Reusing `(key, iv)`
 across two messages `(P1, P2)` yields `C1 ^ C2 = P1 ^ P2`, so knowing `P1`

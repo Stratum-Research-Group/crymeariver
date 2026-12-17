@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C88: Random Nonce Birthday Collision Bound vs. Extended 192-Bit / Counter Nonces
+C140: Random Nonce Birthday Collision Bound vs. Extended 192-Bit / Counter Nonces
 =================================================================================
 Demonstrates why random short nonces hit the birthday bound (`2^{b/2}`):
 - With 24-bit random nonces (`2^{24}` space) and `16,384` messages (`4 * 2^{12}`),

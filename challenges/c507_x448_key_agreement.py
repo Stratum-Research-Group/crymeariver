@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C357: RFC 7748 X448 (Curve448) 56-Byte ECDH Key Agreement
+C507: RFC 7748 X448 (Curve448) 56-Byte ECDH Key Agreement
 =========================================================
 Verifies X448 key agreement:
 - `20/20` Alice-Bob pairs derive identical 56-byte shared secrets.

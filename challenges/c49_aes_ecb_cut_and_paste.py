@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C39: AES-ECB Cut-and-Paste Block-Splicing Attack (Cryptopals #13)
+C49: AES-ECB Cut-and-Paste Block-Splicing Attack (Cryptopals #13)
 ==================================================================
 Demonstrates ECB block-reordering privilege escalation:
 - Profile oracle encodes `email=<input>&uid=10&role=user` under AES-128-ECB.

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C762: Constant-Time C++20 `c_ct_eq_u64` & `c_ct_lt_u64` Comparison Kernels.
+C1065: Constant-Time C++20 `c_ct_eq_u64` & `c_ct_lt_u64` Comparison Kernels.
 Verifies branchless 64-bit equality and unsigned less-than comparisons in
 libcrypto_kernels.so across 10,000 random and boundary pairs (0, 1, 2^63, 2^64-1).
 """

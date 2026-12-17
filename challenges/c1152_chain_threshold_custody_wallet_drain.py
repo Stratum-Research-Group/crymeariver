@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C842: Multi-Stage Chain — Threshold Custody Wallet Drain (C621->C652->C611)
+C1152: Multi-Stage Chain — Threshold Custody Wallet Drain (C621->C652->C611)
 ===========================================================================
 End-to-end 3-stage threshold custody wallet drain chain:
   1. BitForge small-factor Paillier modulus (C621) recovers cosigner share via CRT.

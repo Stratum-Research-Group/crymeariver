@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C137: PBKDF2-HMAC-SHA256 Single-Iteration (iter=1) Low-Entropy PIN Crack
+C206: PBKDF2-HMAC-SHA256 Single-Iteration (iter=1) Low-Entropy PIN Crack
 ========================================================================
 Demonstrates how setting PBKDF2 `iterations=1` on a 3-digit PIN (000..999)
 allows instant offline exhaustive recovery even with a unique 16-byte salt:

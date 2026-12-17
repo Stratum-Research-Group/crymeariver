@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C862: Quarter-Millennium Milestone Integrity & Coverage Gate (C1-C250)
+C1172: Quarter-Millennium Milestone Integrity & Coverage Gate (C1-C250)
 ======================================================================
 Meta-verification gate confirming the 250-challenge milestone:
 - At least 250 challenge files exist in `challenges/` (`c*.py` + `c*.sage`).

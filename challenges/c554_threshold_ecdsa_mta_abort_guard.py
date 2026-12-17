@@ -1,4 +1,4 @@
-"""C404: Threshold ECDSA MtA share conversion and abort-on-fault guard.
+"""C554: Threshold ECDSA MtA share conversion and abort-on-fault guard.
 
 Models Multiplicative-to-Additive (MtA) share conversion a * b = alpha + beta mod Q
 with consistency verification against public commitments, aborting when a

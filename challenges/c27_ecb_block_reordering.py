@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C17: AES-ECB Ciphertext Block-Reordering Forgery
+C27: AES-ECB Ciphertext Block-Reordering Forgery
 =================================================
 Demonstrates how AES-ECB allows an attacker without the key to reorder 16-byte
 ciphertext blocks (e.g., swapping `from=alice;to=bob` records into `from=bob;to=alice`)

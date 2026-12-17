@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C269: Pollard's Kangaroo (Lambda) Bounded-Range Discrete Logarithm
+C371: Pollard's Kangaroo (Lambda) Bounded-Range Discrete Logarithm
 ==================================================================
 Vulnerable behavior:
   When a Diffie-Hellman / ECC private key `x` is sampled from a narrow

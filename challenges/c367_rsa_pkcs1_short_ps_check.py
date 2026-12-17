@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C265: RSA-PKCS#1 v1.5 Missing Minimum Padding-Length Check (`len(PS) >= 8`)
+C367: RSA-PKCS#1 v1.5 Missing Minimum Padding-Length Check (`len(PS) >= 8`)
 ===========================================================================
 Demonstrates why RFC 8017 Section 9.2 requires at least 8 bytes of `0xFF`
 padding (`PS`) in PKCS#1 v1.5 signatures:

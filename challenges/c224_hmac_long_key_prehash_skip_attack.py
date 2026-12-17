@@ -1,4 +1,4 @@
-"""C155: HMAC long-key (> block_size) prehash-skip attack + RFC 4231 Case 6.
+"""C224: HMAC long-key (> block_size) prehash-skip attack + RFC 4231 Case 6.
 
 Verifies RFC 4231 Test Case 6 (131-byte key > 64-byte SHA-256 block size)
 and shows that skipping the SHA-256(key) prehash produces a wrong MAC.

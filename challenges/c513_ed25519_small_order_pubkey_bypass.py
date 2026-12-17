@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C363: Ed25519 Cofactor / Identity Public-Key Verification Bypass
+C513: Ed25519 Cofactor / Identity Public-Key Verification Bypass
 ================================================================
 Demonstrates why Ed25519 verifiers must reject the identity / small-order
 torsion public keys: if a naive cofactored verifier checks `8*S*B == 8*R + 8*k*A`

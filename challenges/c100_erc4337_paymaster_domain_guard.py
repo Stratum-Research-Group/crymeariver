@@ -1,4 +1,4 @@
-"""C64: ERC-4337 Paymaster domain-separated UserOperation ECDSA verification.
+"""C100: ERC-4337 Paymaster domain-separated UserOperation ECDSA verification.
 
 Computes a domain-separated UserOperation + Paymaster hash (binding
 entryPoint, chainId, sender, nonce, and validUntil) and verifies the

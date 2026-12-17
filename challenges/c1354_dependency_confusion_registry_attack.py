@@ -1,4 +1,4 @@
-"""C1044: Dependency confusion public-registry hijack attack.
+"""C1354: Dependency confusion public-registry hijack attack.
 
 Models package resolution across 5 seeded internal packages where a higher
 semver on a public registry shadows an unpinned internal package, whereas

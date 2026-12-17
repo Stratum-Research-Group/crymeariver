@@ -1,4 +1,4 @@
-"""C947: Polyglot PNG+ZIP parser confusion attack.
+"""C1257: Polyglot PNG+ZIP parser confusion attack.
 
 Demonstrates a polyglot buffer containing a PNG IEND marker followed by
 trailing ZIP bytes, and enforces strict PNG-end-of-file (no trailing bytes)

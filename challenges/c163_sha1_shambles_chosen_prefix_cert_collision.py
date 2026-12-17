@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C111: Chosen-Prefix Certificate Collision with Predictable CA Serial Numbers
+C163: Chosen-Prefix Certificate Collision with Predictable CA Serial Numbers
 ============================================================================
 Vulnerable behavior:
   When a Certificate Authority signs certificates using a collision-prone

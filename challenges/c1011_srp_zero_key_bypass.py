@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C726: SRP-6a Zero-Client-Key (A = 0 mod N) Login Bypass (Cryptopals #37)
+C1011: SRP-6a Zero-Client-Key (A = 0 mod N) Login Bypass (Cryptopals #37)
 ========================================================================
 In SRP-6a, the server computes `S = (A * v^u)^b mod N` and derives
 `K = SHA-256(S)`.

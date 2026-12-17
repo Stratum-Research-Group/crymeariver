@@ -1,4 +1,4 @@
-"""C1026: Intel TDX TDREPORT MRTD/RTMR measurement and Ed25519 quote verification.
+"""C1336: Intel TDX TDREPORT MRTD/RTMR measurement and Ed25519 quote verification.
 
 Computes a SHA-384 TD measurement digest over MRTD and RTMR[0..3], signs the
 quote with an attestation Ed25519 key, and rejects tampered RTMR or nonce.

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C240: Pollard's Rho Discrete-Log Attack (Floyd Cycle-Finding).
+C342: Pollard's Rho Discrete-Log Attack (Floyd Cycle-Finding).
 Recovers discrete logarithm x from h = g^x mod p in O(sqrt(q)) steps on a
 small prime-order subgroup (q = 100003), paired with a large-order bounded-step
 negative control.

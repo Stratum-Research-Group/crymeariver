@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C423: ECDSA P-256 Related-Nonce Key Recovery (k2 = k1 + delta)
+C573: ECDSA P-256 Related-Nonce Key Recovery (k2 = k1 + delta)
 ==============================================================
 When two ECDSA signatures `(r1, s1)` and `(r2, s2)` on hashes `z1, z2` use
 nonces with a known additive offset `k2 = (k1 + delta) mod n`:

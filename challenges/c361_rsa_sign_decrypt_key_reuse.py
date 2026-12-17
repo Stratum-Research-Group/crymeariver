@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C259: RSA Key Reuse Across Signing & Decryption — Blinding Decryption Oracle
+C361: RSA Key Reuse Across Signing & Decryption — Blinding Decryption Oracle
 ============================================================================
 Demonstrates why the same RSA keypair `(N, e, d)` MUST NEVER be reused for
 both decryption and raw signing:

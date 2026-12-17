@@ -1,4 +1,4 @@
-"""C343: PQXDH one-time prekey (OPK) exhaustion downgrade attack.
+"""C493: PQXDH one-time prekey (OPK) exhaustion downgrade attack.
 
 Models how exhausting a peer's one-time prekeys (OPK/PQOPK) forces fallback
 to a static signed prekey, and enforces a minimum PQ-prekey presence policy.

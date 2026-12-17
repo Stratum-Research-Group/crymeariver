@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C375: Ed25519 / Schnorr Unclamped Zero/Order-Multiple Scalar Small-Subgroup Key
+C525: Ed25519 / Schnorr Unclamped Zero/Order-Multiple Scalar Small-Subgroup Key
 ===============================================================================
 Demonstrates why Ed25519/X25519 implementations MUST clamp private scalars and
 reject small-order public keys (`pk^8 == O`):

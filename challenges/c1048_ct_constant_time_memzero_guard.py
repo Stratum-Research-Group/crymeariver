@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C745 [MODEL]: Constant-Time Secret-Buffer Zeroization (`explicit_bzero` / `memzero`) Guard.
+C1048 [MODEL]: Constant-Time Secret-Buffer Zeroization (`explicit_bzero` / `memzero`) Guard.
 Verifies that ephemeral secret buffers are zeroed after use across all bytes.
 """
 

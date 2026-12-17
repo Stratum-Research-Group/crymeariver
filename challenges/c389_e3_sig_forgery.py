@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C287: Bleichenbacher e=3 Signature Forgery (Lax PKCS#1 v1.5 Verifier, 2048-bit).
+C389: Bleichenbacher e=3 Signature Forgery (Lax PKCS#1 v1.5 Verifier, 2048-bit).
 Forges a valid-looking signature for a lax verifier that ignores trailing bytes,
 while the strict cryptography verifier rejects 100% (0/20).
 """

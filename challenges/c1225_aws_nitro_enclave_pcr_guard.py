@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C915 [MODEL]: AWS Nitro Enclave PCR0 / PCR8 Attestation Pinning Guard.
+C1225 [MODEL]: AWS Nitro Enclave PCR0 / PCR8 Attestation Pinning Guard.
 Verifies Nitro Enclave COSE attestation PCR0 (image) and PCR8 (signing cert)
 against pinned golden measurements.
 """

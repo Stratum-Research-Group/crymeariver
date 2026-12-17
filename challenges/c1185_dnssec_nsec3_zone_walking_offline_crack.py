@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C875: DNSSEC NSEC3 Offline Dictionary Zone Walking vs. NSEC5
+C1185: DNSSEC NSEC3 Offline Dictionary Zone Walking vs. NSEC5
 ============================================================
 Because NSEC3 hashes owner names publicly with a known salt and iteration count,
 an attacker can crack zone names offline via dictionary hashing; NSEC5 uses a

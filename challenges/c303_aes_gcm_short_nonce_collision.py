@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C218: AES-GCM Short (20-bit) Nonce Birthday Collision & Keystream Recovery
+C303: AES-GCM Short (20-bit) Nonce Birthday Collision & Keystream Recovery
 ==========================================================================
 When an implementation truncates random AES-GCM nonces to 20 bits (padded with
 zeros to 96 bits), the birthday bound (~2^10 = 1024 messages) guarantees rapid

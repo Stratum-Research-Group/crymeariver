@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C397: Threshold ECDSA BitForge (CVE-2023-33241) Small-Factor Paillier Attack
+C547: Threshold ECDSA BitForge (CVE-2023-33241) Small-Factor Paillier Attack
 ============================================================================
 In GG18/GG20 threshold ECDSA, if a malicious party supplies a Paillier modulus
 N containing small prime factors p_i without a ZK no-small-factors proof, the

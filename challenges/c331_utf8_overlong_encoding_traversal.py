@@ -1,4 +1,4 @@
-"""C229: UTF-8 overlong encoding path-traversal attack.
+"""C331: UTF-8 overlong encoding path-traversal attack.
 
 Shows that overlong UTF-8 sequences (\\xc0\\xae for '.') are rejected by
 strict RFC 3629 UTF-8 decoding (UnicodeDecodeError), preventing '../' bypasses.

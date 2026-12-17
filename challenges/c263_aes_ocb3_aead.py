@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C178: RFC 7253 AES-256-OCB3 Authenticated Encryption
+C263: RFC 7253 AES-256-OCB3 Authenticated Encryption
 ====================================================
 Verifies AES-256-OCB3 (`AESOCB3` with 12-byte nonce):
 - `20/20` valid encrypt/decrypt round-trips succeed.

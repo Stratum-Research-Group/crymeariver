@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C198: Truncated AES-GCM Tag Forgery (Ferguson's Attack Principle)
+C283: Truncated AES-GCM Tag Forgery (Ferguson's Attack Principle)
 =================================================================
 Vulnerable behavior:
   Truncating an AES-GCM authentication tag to a tiny width (e.g., 12 bits)

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C393: BIP-340 / Taproot Odd-Y Point Negation Key-Tweak Mismatch
+C543: BIP-340 / Taproot Odd-Y Point Negation Key-Tweak Mismatch
 ===============================================================
 BIP-340 x-only public keys implicitly require even Y; forgetting to negate `d` when `P.y` is odd produces invalid signatures; fix: always normalize `d = n - d` when `P.y % 2 == 1`.
 """

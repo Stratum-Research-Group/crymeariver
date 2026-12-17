@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C379: Schnorr / EdDSA Missing Identity-Point Rejection (`R = O`, `pk = O`, `s = 0`)
+C529: Schnorr / EdDSA Missing Identity-Point Rejection (`R = O`, `pk = O`, `s = 0`)
 ===================================================================================
 Demonstrates why signature verifiers MUST explicitly reject the identity point
 `O` (encoded as `1` in multiplicative notation) for `R` and `pk`, and `s == 0`:

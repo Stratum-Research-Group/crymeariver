@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C433: Diffie-Hellman Composite-Modulus CRT Discrete Log Reduction
+C583: Diffie-Hellman Composite-Modulus CRT Discrete Log Reduction
 =================================================================
 When Diffie-Hellman is mistakenly parameterized with a composite modulus
 N = p * q (two small 14-bit primes) instead of a safe prime, an attacker

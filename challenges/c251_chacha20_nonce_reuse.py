@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C166: ChaCha20 Stream-Cipher Nonce-Reuse Keystream Recovery (Two-Time Pad).
+C251: ChaCha20 Stream-Cipher Nonce-Reuse Keystream Recovery (Two-Time Pad).
 Demonstrates recovering plaintext pt2 from two raw ChaCha20 ciphertexts sharing
 a 128-bit counter/nonce when pt1 is known (pt2 = ct1 ^ ct2 ^ pt1), paired with
 a unique-nonce negative control.

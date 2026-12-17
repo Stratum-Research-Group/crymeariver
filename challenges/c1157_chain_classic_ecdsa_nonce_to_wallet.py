@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C847: Classic Chain — ECDSA Nonce-Leak to Wallet Compromise (C21->C418->C415->C36)
+C1157: Classic Chain — ECDSA Nonce-Leak to Wallet Compromise (C21->C418->C415->C36)
 ===============================================================================
 End-to-end 4-stage classic ECDSA chain:
   1. Non-cryptographic PRNG (MT19937/LCG, C55/C28) predicts/correlates nonces.

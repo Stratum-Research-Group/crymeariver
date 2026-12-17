@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C822: Flipping ONE Single Bit in RAM Factors a Full RSA Key (Bellcore CRT Fault)
+C1128: Flipping ONE Single Bit in RAM Factors a Full RSA Key (Bellcore CRT Fault)
 ================================================================================
 Vulnerable behavior:
   In RSA-CRT signing, the signer computes `sp = m^{dp} mod p` and

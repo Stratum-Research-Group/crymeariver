@@ -1,4 +1,4 @@
-"""C212: AES-XTS sector tweak reuse attack.
+"""C297: AES-XTS sector tweak reuse attack.
 
 Encrypts two 32-byte sectors sharing a 16-byte prefix under the same
 AES-XTS tweak using cryptography, showing identical first-block ciphertexts,

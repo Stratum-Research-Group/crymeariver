@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C989: TPM 2.0 Remote Attestation Quote Missing Nonce Replay
+C1299: TPM 2.0 Remote Attestation Quote Missing Nonce Replay
 ===========================================================
 Vulnerable behavior:
   In TPM 2.0 Remote Attestation (`TPM2_Quote`), the TPM signs a

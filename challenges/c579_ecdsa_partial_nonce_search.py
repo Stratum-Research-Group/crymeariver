@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C429: ECDSA Single-Signature Partial-Nonce Suffix Search
+C579: ECDSA Single-Signature Partial-Nonce Suffix Search
 ========================================================
 When a side-channel leaks the upper 244 bits of an ECDSA P-256 nonce k (leaving
 only 12 unknown LSBs), a single signature (r, s) suffices to recover the full

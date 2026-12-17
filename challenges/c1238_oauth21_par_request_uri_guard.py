@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C928 [MODEL]: OAuth 2.1 PAR (RFC 9126) `request_uri` Single-Use & Client-Binding Guard.
+C1238 [MODEL]: OAuth 2.1 PAR (RFC 9126) `request_uri` Single-Use & Client-Binding Guard.
 Verifies single-use `request_uri` redemption and exact `client_id` binding.
 """
 

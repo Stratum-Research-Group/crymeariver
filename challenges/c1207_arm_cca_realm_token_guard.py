@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C897 [MODEL]: Arm CCA / Realm `COSE_Sign1` Attestation Challenge & RIM/REM Guard.
+C1207 [MODEL]: Arm CCA / Realm `COSE_Sign1` Attestation Challenge & RIM/REM Guard.
 Verifies Realm Initial Measurement (RIM) allowlisting and 64-byte challenge nonce
 binding in Arm CCA attestation tokens.
 """

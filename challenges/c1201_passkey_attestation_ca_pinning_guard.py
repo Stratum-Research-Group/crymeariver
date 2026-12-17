@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C891 [MODEL]: Passkey / FIDO2 MDS Attestation Root-CA & AAGUID Policy Guard.
+C1201 [MODEL]: Passkey / FIDO2 MDS Attestation Root-CA & AAGUID Policy Guard.
 Verifies that authenticator attestation certificates chain to an allowlisted
 FIDO MDS root CA and match an approved AAGUID.
 """

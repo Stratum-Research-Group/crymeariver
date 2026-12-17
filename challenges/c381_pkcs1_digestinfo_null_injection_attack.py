@@ -1,4 +1,4 @@
-"""C279: PKCS#1 v1.5 DigestInfo ASN.1 NULL-parameter injection attack.
+"""C381: PKCS#1 v1.5 DigestInfo ASN.1 NULL-parameter injection attack.
 
 Shows that an unguarded PKCS#1 v1.5 verifier that ignores trailing garbage
 after DigestInfo accepts forged signatures, whereas strict DER comparison

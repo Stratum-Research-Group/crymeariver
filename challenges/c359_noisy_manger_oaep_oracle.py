@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C257: RSA-OAEP Manger's Attack with Noisy (>= B) Timing Oracle
+C359: RSA-OAEP Manger's Attack with Noisy (>= B) Timing Oracle
 ==============================================================
 Upgrades Manger's (CRYPTO 2001) `>= B` oracle attack to a noisy 5%-error
 timing oracle:

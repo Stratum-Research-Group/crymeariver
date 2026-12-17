@@ -1,4 +1,4 @@
-"""C804: WPA3 Dragonblood SAE hunting-and-pecking timing leak attack.
+"""C1107: WPA3 Dragonblood SAE hunting-and-pecking timing leak attack.
 
 Models how variable-iteration quadratic-residue hunting in SAE leaks timing
 information correlated with the password, whereas constant-time SSWU mapping

@@ -776,47 +776,47 @@
 | `C19` | `c19_vic_cipher_chain.py` | `symmetric_hash` | `attack` | `self-built` | `self_check` | C19: Vic Cipher Chain (NCLS08) |
 | `C20` | `c20_nihilist_null_detection.py` | `symmetric_hash` | `attack` | `self-built` | `self_check` | C20: Nihilist Cipher Null-Symbol Detection & Key-Period Recovery |
 | `C21` | `c21_hill_gf29_matrix_solve.py` | `symmetric_hash` | `attack` | `self-built` | `self_check` | C21: Hill Gf29 Matrix Solve (NCLS10) |
-| `C22` | `c22_differential_privacy_clip_norm_guard.py` | `symmetric_hash` | `model` | `self-built` | `self_check` | C12 [MODEL]: Differential Privacy Per-Sample Gradient L2-Norm Clipping Guard. |
-| `C23` | `c23_mxss_parser_differential.py` | `symmetric_hash` | `model` | `self-built` | `self_check` | C13: mXSS parser differential vs canonical DOM + CSP hash guard. |
-| `C24` | `c24_cbc_bitflip.py` | `symmetric_hash` | `attack` | `library` | `self_check` | C14: AES-CBC Bit-Flipping / Malleability Attack. |
-| `C25` | `c25_aes_ecb_distinguisher.py` | `symmetric_hash` | `attack` | `library` | `self_check` | C15: AES-ECB IND-CPA Distinguisher (Block-Repetition Leak). |
-| `C26` | `c26_aes_ctr_bitflip_privilege.py` | `symmetric_hash` | `attack` | `library` | `self_check` | C16: AES-CTR Unauthenticated Bit-Flipping Attack (Cryptopals #26) |
-| `C27` | `c27_ecb_block_reordering.py` | `symmetric_hash` | `attack` | `library` | `self_check` | C17: AES-ECB Ciphertext Block-Reordering Forgery |
-| `C28` | `c28_cbc_tail_truncation_forgery.py` | `symmetric_hash` | `attack` | `library` | `self_check` | C18: AES-CBC Unauthenticated Tail-Truncation Forgery |
-| `C29` | `c29_xtea_reduced_round_diff.py` | `symmetric_hash` | `model` | `self-built` | `self_check` | C19: Reduced-Round (2-Round) XTEA Differential Distinguisher |
-| `C30` | `c30_feistel_slide_attack_distinguisher.py` | `symmetric_hash` | `attack` | `self-built` | `self_check` | C20: Identical-Round-Key Feistel Slide-Attack Distinguisher |
-| `C31` | `c31_speck_reduced_round_diff.py` | `symmetric_hash` | `model` | `self-built` | `self_check` | C21: Reduced-Round (1-Round) Speck32/64 Differential Distinguisher |
-| `C32` | `c32_aes_cbc_iv_reuse_prefix_leak.py` | `symmetric_hash` | `attack` | `library` | `self_check` | C22: AES-CBC Static-IV Common-Prefix Distinguisher |
-| `C33` | `c33_aes_ecb_known_block_dictionary.py` | `symmetric_hash` | `attack` | `library` | `self_check` | C23: AES-ECB Known-Block Dictionary Attack on Status Tokens |
-| `C34` | `c34_openpgp_efail_cfb_malleability.py` | `symmetric_hash` | `model` | `library` | `self_check` | C24: OpenPGP EFAIL (CVE-2017-17688) — CFB Malleability Without MDC Integrity |
-| `C35` | `c35_aes128_related_key_1r.py` | `symmetric_hash` | `model` | `library` | `self_check` | C25: AES-128 1-Round Related-Key Cancellation vs. Full 10-Round Key Schedule |
-| `C36` | `c36_aes_cbc_zero_iv_prefix_leak.py` | `symmetric_hash` | `model` | `library` | `self_check` | C26: AES-CBC Static Zero-IV Multi-Message Prefix Equality Leak |
-| `C37` | `c37_ecb_cookie_block_splicing.py` | `symmetric_hash` | `model` | `library` | `self_check` | C27: Unauthenticated AES-ECB Session-Cookie Block-Splicing Privilege Escalation |
-| `C38` | `c38_format_preserving_ff1_small_domain_cycle.py` | `symmetric_hash` | `model` | `self-built` | `self_check` | C28: Format-Preserving Encryption (FF1/Feistel) Small-Domain Codebook Attack |
-| `C39` | `c39_aes_impossible_differential_4round_distinguisher.py` | `symmetric_hash` | `model` | `library` | `self_check` | C29: 4-Round AES Impossible Differential Distinguisher |
-| `C40` | `c40_ssh_cbc_plaintext_recovery_cpni_2008.py` | `symmetric_hash` | `model` | `self-built` | `self_check` | C30: SSH-CBC Plaintext Recovery via Encrypted Packet-Length Oracle (CPNI-2008) |
-| `C41` | `c41_differential_privacy_laplace_float_snap.py` | `symmetric_hash` | `attack` | `self-built` | `self_check` | C31: Differential Privacy Naive Floating-Point Laplace LSB Leakage (Mironov) |
-| `C42` | `c42_quantum_simon_even_mansour_period_recovery.py` | `symmetric_hash` | `model` | `self-built` | `self_check` | C32: Simon's Quantum Algorithm on 1-Round Even-Mansour (Exact Period Recovery) |
-| `C43` | `c43_openpgp_efail_cfb_malleability_gadget.py` | `symmetric_hash` | `model` | `self-built` | `self_check` | C33: OpenPGP EFAIL CFB Malleability Exfiltration Gadget |
-| `C44` | `c44_faest_vole_consistency_guard.py` | `symmetric_hash` | `model` | `library` | `self_check` | C34 [MODEL]: FAEST MPC-in-the-Head AES-VOLE Consistency Check Verifier. |
-| `C45` | `c45_aes_cbc_bit_flipping_iv_attack.py` | `symmetric_hash` | `attack` | `library` | `self_check` | C35: AES-CBC IV bit-flipping attack vs authenticated AES-GCM. |
-| `C46` | `c46_cbc_padding_oracle.py` | `symmetric_hash` | `attack` | `library` | `self_check` | C36: AES-CBC PKCS#7 Padding Oracle Attack (20 seeded messages). |
-| `C47` | `c47_aes_ecb_byte_at_a_time.py` | `symmetric_hash` | `attack` | `library` | `self_check` | C37: AES-ECB Byte-at-a-Time Chosen-Plaintext Oracle Attack (Cryptopals #12) |
-| `C48` | `c48_aes_cbc_iv_equals_key.py` | `symmetric_hash` | `attack` | `library` | `self_check` | C38: AES-CBC IV == Key Key-Recovery Attack (Cryptopals #27) |
-| `C49` | `c49_aes_ecb_cut_and_paste.py` | `symmetric_hash` | `attack` | `library` | `self_check` | C39: AES-ECB Cut-and-Paste Block-Splicing Attack (Cryptopals #13) |
-| `C50` | `c50_aes_ecb_random_prefix_oracle.py` | `symmetric_hash` | `attack` | `library` | `self_check` | C40: AES-ECB Byte-at-a-Time with Unknown Random Prefix (Cryptopals #14) |
-| `C51` | `c51_ctr_many_time_pad_crack.py` | `symmetric_hash` | `attack` | `library` | `self_check` | C41: AES-CTR Fixed-Nonce Many-Time-Pad Attack (Cryptopals #20) |
-| `C52` | `c52_mitm_double_aes.py` | `symmetric_hash` | `attack` | `library` | `self_check` | C42: Meet-in-the-Middle Attack on Double-AES (12-Bit Reduced Keys) |
-| `C53` | `c53_aes_cfb_bitflip_forgery.py` | `symmetric_hash` | `attack` | `library` | `self_check` | C43: AES-128-CFB Unauthenticated Bit-Flipping Forgery |
-| `C54` | `c54_aes_ofb_iv_reuse.py` | `symmetric_hash` | `attack` | `library` | `self_check` | C44: AES-128-OFB IV-Reuse Keystream Recovery |
-| `C55` | `c55_feistel_2round_kpa_break.py` | `symmetric_hash` | `attack` | `library` | `self_check` | C45: 2-Round Feistel Cipher Chosen-Plaintext Key Recovery |
-| `C56` | `c56_aes_cbc_chosen_iv_distinguisher.py` | `symmetric_hash` | `attack` | `library` | `self_check` | C46: AES-CBC Predictable-IV IND-CPA Distinguisher (BEAST-Style) |
-| `C57` | `c57_des_weak_key_involution.py` | `symmetric_hash` | `attack` | `library` | `self_check` | C47: Feistel / DES Weak-Key Involution Property (E_K(E_K(P)) = P) |
-| `C58` | `c58_aes_cbc_iv_first_block_forge.py` | `symmetric_hash` | `attack` | `library` | `self_check` | C48: AES-CBC First-Block Arbitrary Forgery via IV Manipulation |
-| `C59` | `c59_tea_equivalent_keys_property.py` | `symmetric_hash` | `attack` | `library` | `self_check` | C49: TEA (Tiny Encryption Algorithm) Equivalent-Key Collision |
-| `C60` | `c60_aes128_4round_square_attack.py` | `symmetric_hash` | `attack` | `library` | `self_check` | C50: AES-128 4-Round Square / Integral Key-Recovery Attack |
-| `C61` | `c61_aes_ecb_penguin_structural_leak.py` | `symmetric_hash` | `attack` | `self-built` | `self_check` | C51: The "ECB Penguin" — Seeing a Secret 2D Pattern Through Unbroken AES-256 |
-| `C62` | `c62_pgp_efail_cfb_malleability_exfiltration.py` | `symmetric_hash` | `attack` | `library` | `self_check` | C52: EFAIL OpenPGP CFB Gadget Malleability Exfiltration |
+| `C22` | `c22_differential_privacy_clip_norm_guard.py` | `symmetric_hash` | `model` | `self-built` | `self_check` | C22 [MODEL]: Differential Privacy Per-Sample Gradient L2-Norm Clipping Guard. |
+| `C23` | `c23_mxss_parser_differential.py` | `symmetric_hash` | `model` | `self-built` | `self_check` | C23: mXSS parser differential vs canonical DOM + CSP hash guard. |
+| `C24` | `c24_cbc_bitflip.py` | `symmetric_hash` | `attack` | `library` | `self_check` | C24: AES-CBC Bit-Flipping / Malleability Attack. |
+| `C25` | `c25_aes_ecb_distinguisher.py` | `symmetric_hash` | `attack` | `library` | `self_check` | C25: AES-ECB IND-CPA Distinguisher (Block-Repetition Leak). |
+| `C26` | `c26_aes_ctr_bitflip_privilege.py` | `symmetric_hash` | `attack` | `library` | `self_check` | C26: AES-CTR Unauthenticated Bit-Flipping Attack (Cryptopals #26) |
+| `C27` | `c27_ecb_block_reordering.py` | `symmetric_hash` | `attack` | `library` | `self_check` | C27: AES-ECB Ciphertext Block-Reordering Forgery |
+| `C28` | `c28_cbc_tail_truncation_forgery.py` | `symmetric_hash` | `attack` | `library` | `self_check` | C28: AES-CBC Unauthenticated Tail-Truncation Forgery |
+| `C29` | `c29_xtea_reduced_round_diff.py` | `symmetric_hash` | `model` | `self-built` | `self_check` | C29: Reduced-Round (2-Round) XTEA Differential Distinguisher |
+| `C30` | `c30_feistel_slide_attack_distinguisher.py` | `symmetric_hash` | `attack` | `self-built` | `self_check` | C30: Identical-Round-Key Feistel Slide-Attack Distinguisher |
+| `C31` | `c31_speck_reduced_round_diff.py` | `symmetric_hash` | `model` | `self-built` | `self_check` | C31: Reduced-Round (1-Round) Speck32/64 Differential Distinguisher |
+| `C32` | `c32_aes_cbc_iv_reuse_prefix_leak.py` | `symmetric_hash` | `attack` | `library` | `self_check` | C32: AES-CBC Static-IV Common-Prefix Distinguisher |
+| `C33` | `c33_aes_ecb_known_block_dictionary.py` | `symmetric_hash` | `attack` | `library` | `self_check` | C33: AES-ECB Known-Block Dictionary Attack on Status Tokens |
+| `C34` | `c34_openpgp_efail_cfb_malleability.py` | `symmetric_hash` | `model` | `library` | `self_check` | C34: OpenPGP EFAIL (CVE-2017-17688) — CFB Malleability Without MDC Integrity |
+| `C35` | `c35_aes128_related_key_1r.py` | `symmetric_hash` | `model` | `library` | `self_check` | C35: AES-128 1-Round Related-Key Cancellation vs. Full 10-Round Key Schedule |
+| `C36` | `c36_aes_cbc_zero_iv_prefix_leak.py` | `symmetric_hash` | `model` | `library` | `self_check` | C36: AES-CBC Static Zero-IV Multi-Message Prefix Equality Leak |
+| `C37` | `c37_ecb_cookie_block_splicing.py` | `symmetric_hash` | `model` | `library` | `self_check` | C37: Unauthenticated AES-ECB Session-Cookie Block-Splicing Privilege Escalation |
+| `C38` | `c38_format_preserving_ff1_small_domain_cycle.py` | `symmetric_hash` | `model` | `self-built` | `self_check` | C38: Format-Preserving Encryption (FF1/Feistel) Small-Domain Codebook Attack |
+| `C39` | `c39_aes_impossible_differential_4round_distinguisher.py` | `symmetric_hash` | `model` | `library` | `self_check` | C39: 4-Round AES Impossible Differential Distinguisher |
+| `C40` | `c40_ssh_cbc_plaintext_recovery_cpni_2008.py` | `symmetric_hash` | `model` | `self-built` | `self_check` | C40: SSH-CBC Plaintext Recovery via Encrypted Packet-Length Oracle (CPNI-2008) |
+| `C41` | `c41_differential_privacy_laplace_float_snap.py` | `symmetric_hash` | `attack` | `self-built` | `self_check` | C41: Differential Privacy Naive Floating-Point Laplace LSB Leakage (Mironov) |
+| `C42` | `c42_quantum_simon_even_mansour_period_recovery.py` | `symmetric_hash` | `model` | `self-built` | `self_check` | C42: Simon's Quantum Algorithm on 1-Round Even-Mansour (Exact Period Recovery) |
+| `C43` | `c43_openpgp_efail_cfb_malleability_gadget.py` | `symmetric_hash` | `model` | `self-built` | `self_check` | C43: OpenPGP EFAIL CFB Malleability Exfiltration Gadget |
+| `C44` | `c44_faest_vole_consistency_guard.py` | `symmetric_hash` | `model` | `library` | `self_check` | C44 [MODEL]: FAEST MPC-in-the-Head AES-VOLE Consistency Check Verifier. |
+| `C45` | `c45_aes_cbc_bit_flipping_iv_attack.py` | `symmetric_hash` | `attack` | `library` | `self_check` | C45: AES-CBC IV bit-flipping attack vs authenticated AES-GCM. |
+| `C46` | `c46_cbc_padding_oracle.py` | `symmetric_hash` | `attack` | `library` | `self_check` | C46: AES-CBC PKCS#7 Padding Oracle Attack (20 seeded messages). |
+| `C47` | `c47_aes_ecb_byte_at_a_time.py` | `symmetric_hash` | `attack` | `library` | `self_check` | C47: AES-ECB Byte-at-a-Time Chosen-Plaintext Oracle Attack (Cryptopals #12) |
+| `C48` | `c48_aes_cbc_iv_equals_key.py` | `symmetric_hash` | `attack` | `library` | `self_check` | C48: AES-CBC IV == Key Key-Recovery Attack (Cryptopals #27) |
+| `C49` | `c49_aes_ecb_cut_and_paste.py` | `symmetric_hash` | `attack` | `library` | `self_check` | C49: AES-ECB Cut-and-Paste Block-Splicing Attack (Cryptopals #13) |
+| `C50` | `c50_aes_ecb_random_prefix_oracle.py` | `symmetric_hash` | `attack` | `library` | `self_check` | C50: AES-ECB Byte-at-a-Time with Unknown Random Prefix (Cryptopals #14) |
+| `C51` | `c51_ctr_many_time_pad_crack.py` | `symmetric_hash` | `attack` | `library` | `self_check` | C51: AES-CTR Fixed-Nonce Many-Time-Pad Attack (Cryptopals #20) |
+| `C52` | `c52_mitm_double_aes.py` | `symmetric_hash` | `attack` | `library` | `self_check` | C52: Meet-in-the-Middle Attack on Double-AES (12-Bit Reduced Keys) |
+| `C53` | `c53_aes_cfb_bitflip_forgery.py` | `symmetric_hash` | `attack` | `library` | `self_check` | C53: AES-128-CFB Unauthenticated Bit-Flipping Forgery |
+| `C54` | `c54_aes_ofb_iv_reuse.py` | `symmetric_hash` | `attack` | `library` | `self_check` | C54: AES-128-OFB IV-Reuse Keystream Recovery |
+| `C55` | `c55_feistel_2round_kpa_break.py` | `symmetric_hash` | `attack` | `library` | `self_check` | C55: 2-Round Feistel Cipher Chosen-Plaintext Key Recovery |
+| `C56` | `c56_aes_cbc_chosen_iv_distinguisher.py` | `symmetric_hash` | `attack` | `library` | `self_check` | C56: AES-CBC Predictable-IV IND-CPA Distinguisher (BEAST-Style) |
+| `C57` | `c57_des_weak_key_involution.py` | `symmetric_hash` | `attack` | `library` | `self_check` | C57: Feistel / DES Weak-Key Involution Property (E_K(E_K(P)) = P) |
+| `C58` | `c58_aes_cbc_iv_first_block_forge.py` | `symmetric_hash` | `attack` | `library` | `self_check` | C58: AES-CBC First-Block Arbitrary Forgery via IV Manipulation |
+| `C59` | `c59_tea_equivalent_keys_property.py` | `symmetric_hash` | `attack` | `library` | `self_check` | C59: TEA (Tiny Encryption Algorithm) Equivalent-Key Collision |
+| `C60` | `c60_aes128_4round_square_attack.py` | `symmetric_hash` | `attack` | `library` | `self_check` | C60: AES-128 4-Round Square / Integral Key-Recovery Attack |
+| `C61` | `c61_aes_ecb_penguin_structural_leak.py` | `symmetric_hash` | `attack` | `self-built` | `self_check` | C61: The "ECB Penguin" — Seeing a Secret 2D Pattern Through Unbroken AES-256 |
+| `C62` | `c62_pgp_efail_cfb_malleability_exfiltration.py` | `symmetric_hash` | `attack` | `library` | `self_check` | C62: EFAIL OpenPGP CFB Gadget Malleability Exfiltration |
 | `C63` | `c63_aes128_4round_integral_key_recovery.py` | `symmetric_hash` | `attack` | `self-built` | `self_check` | C63: Aes128 4Round Integral Key Recovery (NBLK01) |
 | `C64` | `c64_aes128_5round_impossible_differential.py` | `symmetric_hash` | `attack` | `self-built` | `self_check` | C64: Aes128 5Round Impossible Differential (NBLK02) |
 | `C65` | `c65_aes256_biclique_related_key.py` | `symmetric_hash` | `attack` | `self-built` | `self_check` | C65: AES-256 Related-Key Differential / Biclique Distinguisher |
@@ -843,26 +843,26 @@
 | `C86` | `c86_xts_tweak_collision_key_recovery.py` | `symmetric_hash` | `attack` | `library` | `self_check` | C86: Xts Tweak Collision Key Recovery (NBLK24) |
 | `C87` | `c87_ff31_tweak_recovery_forgery.py` | `symmetric_hash` | `attack` | `self-built` | `self_check` | C87: Ff31 Tweak Recovery Forgery (NBLK25) |
 | `C88` | `c88_mmo_hash_fixed_point_collision.py` | `symmetric_hash` | `attack` | `library` | `self_check` | C88: Mmo Hash Fixed Point Collision (NBLK26) |
-| `C89` | `c89_erc4337_paymaster_malleability_guard.py` | `symmetric_hash` | `model` | `self-built` | `self_check` | C53 [MODEL]: ERC-4337 Account-Abstraction UserOp Paymaster Signature-Malleability Guard. |
-| `C90` | `c90_erc4337_valid_until_after_guard.py` | `symmetric_hash` | `model` | `self-built` | `self_check` | C54 [MODEL]: ERC-4337 EntryPoint `validAfter` / `validUntil` Time-Range Guard. |
-| `C91` | `c91_mt19937_clone.py` | `symmetric_hash` | `attack` | `self-built` | `self_check` | C55: MT19937 State Cloning (Weak Randomness, 100/100 future outputs predicted). |
-| `C92` | `c92_rc4_second_byte_bias.py` | `symmetric_hash` | `model` | `library` | `self_check` | C56: RC4 Mantin-Shamir Second-Byte Zero Bias Attack |
-| `C93` | `c93_otp_crib_drag_recovery.py` | `symmetric_hash` | `model` | `self-built` | `self_check` | C57: Two-Time-Pad (OTP Key Reuse) Automated Crib-Dragging Attack |
-| `C94` | `c94_chacha20_counter_overlap_reuse.py` | `symmetric_hash` | `attack` | `library` | `self_check` | C58: ChaCha20 Overlapping Block-Counter Keystream Reuse |
-| `C95` | `c95_chacha20_2round_diff.py` | `symmetric_hash` | `model` | `self-built` | `self_check` | C59: ChaCha20 Reduced-Round (2-Round) ARX Differential Distinguisher |
-| `C96` | `c96_salsa20_differential_bias_3round_distinguisher.py` | `symmetric_hash` | `model` | `self-built` | `self_check` | C60: Reduced-Round Salsa20/2 Differential Bias Distinguisher |
-| `C97` | `c97_berlekamp_massey_lfsr_keystream_recovery.py` | `symmetric_hash` | `model` | `self-built` | `self_check` | C61: Berlekamp-Massey Exact LFSR Synthesis & Keystream Prediction |
-| `C98` | `c98_rc4_fluhrer_mantin_shamir_key_bias.py` | `symmetric_hash` | `model` | `self-built` | `self_check` | C62: RC4 Mantin-Shamir Second-Byte Bias Distinguisher (P(Z_2=0) ~ 2/256) |
-| `C99` | `c99_dual_ec_drbg_backdoor_state_recovery.py` | `symmetric_hash` | `model` | `self-built` | `self_check` | C63: Dual_EC_DRBG Kleptographic Backdoor (`P = e * Q`) State Recovery |
-| `C100` | `c100_erc4337_paymaster_domain_guard.py` | `symmetric_hash` | `model` | `library` | `self_check` | C64: ERC-4337 Paymaster domain-separated UserOperation ECDSA verification. |
-| `C101` | `c101_csprng_fork_pid_prediction_attack.py` | `symmetric_hash` | `attack` | `self-built` | `self_check` | C65: CSPRNG fork/PID-seeded state prediction attack. |
-| `C102` | `c102_chacha20_nonce_reuse_xor_stream_attack.py` | `symmetric_hash` | `attack` | `library` | `self_check` | C66: ChaCha20-Poly1305 nonce-reuse XOR keystream leak attack. |
-| `C103` | `c103_truncated_lcg_crack.py` | `symmetric_hash` | `attack` | `self-built` | `self_check` | C67: Truncated 48-Bit LCG (java.util.Random-Style) State Recovery |
-| `C104` | `c104_repeating_key_xor_crack.py` | `symmetric_hash` | `attack` | `library` | `self_check` | C68: Repeating-Key XOR / Vigenere Cryptanalysis (Cryptopals #6) |
-| `C105` | `c105_xorshift32_state_inversion.py` | `symmetric_hash` | `attack` | `self-built` | `self_check` | C69: Xorshift32 Bijective State Inversion Attack |
-| `C106` | `c106_lfsr_berlekamp_massey.py` | `symmetric_hash` | `attack` | `library` | `self_check` | C70: LFSR Stream Cipher Break via Berlekamp-Massey Algorithm |
-| `C107` | `c107_rc4_weak_iv_fms_bias.py` | `symmetric_hash` | `attack` | `library` | `self_check` | C71: RC4 Fluhrer-Mantin-Shamir (FMS) Weak-IV Key-Byte Recovery |
-| `C108` | `c108_erc4626_first_depositor_inflation.py` | `symmetric_hash` | `model` | `self-built` | `self_check` | C72: ERC-4626 first-depositor vault share inflation attack. |
+| `C89` | `c89_erc4337_paymaster_malleability_guard.py` | `symmetric_hash` | `model` | `self-built` | `self_check` | C89 [MODEL]: ERC-4337 Account-Abstraction UserOp Paymaster Signature-Malleability Guard. |
+| `C90` | `c90_erc4337_valid_until_after_guard.py` | `symmetric_hash` | `model` | `self-built` | `self_check` | C90 [MODEL]: ERC-4337 EntryPoint `validAfter` / `validUntil` Time-Range Guard. |
+| `C91` | `c91_mt19937_clone.py` | `symmetric_hash` | `attack` | `self-built` | `self_check` | C91: MT19937 State Cloning (Weak Randomness, 100/100 future outputs predicted). |
+| `C92` | `c92_rc4_second_byte_bias.py` | `symmetric_hash` | `model` | `library` | `self_check` | C92: RC4 Mantin-Shamir Second-Byte Zero Bias Attack |
+| `C93` | `c93_otp_crib_drag_recovery.py` | `symmetric_hash` | `model` | `self-built` | `self_check` | C93: Two-Time-Pad (OTP Key Reuse) Automated Crib-Dragging Attack |
+| `C94` | `c94_chacha20_counter_overlap_reuse.py` | `symmetric_hash` | `attack` | `library` | `self_check` | C94: ChaCha20 Overlapping Block-Counter Keystream Reuse |
+| `C95` | `c95_chacha20_2round_diff.py` | `symmetric_hash` | `model` | `self-built` | `self_check` | C95: ChaCha20 Reduced-Round (2-Round) ARX Differential Distinguisher |
+| `C96` | `c96_salsa20_differential_bias_3round_distinguisher.py` | `symmetric_hash` | `model` | `self-built` | `self_check` | C96: Reduced-Round Salsa20/2 Differential Bias Distinguisher |
+| `C97` | `c97_berlekamp_massey_lfsr_keystream_recovery.py` | `symmetric_hash` | `model` | `self-built` | `self_check` | C97: Berlekamp-Massey Exact LFSR Synthesis & Keystream Prediction |
+| `C98` | `c98_rc4_fluhrer_mantin_shamir_key_bias.py` | `symmetric_hash` | `model` | `self-built` | `self_check` | C98: RC4 Mantin-Shamir Second-Byte Bias Distinguisher (P(Z_2=0) ~ 2/256) |
+| `C99` | `c99_dual_ec_drbg_backdoor_state_recovery.py` | `symmetric_hash` | `model` | `self-built` | `self_check` | C99: Dual_EC_DRBG Kleptographic Backdoor (`P = e * Q`) State Recovery |
+| `C100` | `c100_erc4337_paymaster_domain_guard.py` | `symmetric_hash` | `model` | `library` | `self_check` | C100: ERC-4337 Paymaster domain-separated UserOperation ECDSA verification. |
+| `C101` | `c101_csprng_fork_pid_prediction_attack.py` | `symmetric_hash` | `attack` | `self-built` | `self_check` | C101: CSPRNG fork/PID-seeded state prediction attack. |
+| `C102` | `c102_chacha20_nonce_reuse_xor_stream_attack.py` | `symmetric_hash` | `attack` | `library` | `self_check` | C102: ChaCha20-Poly1305 nonce-reuse XOR keystream leak attack. |
+| `C103` | `c103_truncated_lcg_crack.py` | `symmetric_hash` | `attack` | `self-built` | `self_check` | C103: Truncated 48-Bit LCG (java.util.Random-Style) State Recovery |
+| `C104` | `c104_repeating_key_xor_crack.py` | `symmetric_hash` | `attack` | `library` | `self_check` | C104: Repeating-Key XOR / Vigenere Cryptanalysis (Cryptopals #6) |
+| `C105` | `c105_xorshift32_state_inversion.py` | `symmetric_hash` | `attack` | `self-built` | `self_check` | C105: Xorshift32 Bijective State Inversion Attack |
+| `C106` | `c106_lfsr_berlekamp_massey.py` | `symmetric_hash` | `attack` | `library` | `self_check` | C106: LFSR Stream Cipher Break via Berlekamp-Massey Algorithm |
+| `C107` | `c107_rc4_weak_iv_fms_bias.py` | `symmetric_hash` | `attack` | `library` | `self_check` | C107: RC4 Fluhrer-Mantin-Shamir (FMS) Weak-IV Key-Byte Recovery |
+| `C108` | `c108_erc4626_first_depositor_inflation.py` | `symmetric_hash` | `model` | `self-built` | `self_check` | C108: ERC-4626 first-depositor vault share inflation attack. |
 | `C109` | `c109_rc4_systematic_bias_key_recovery.py` | `symmetric_hash` | `attack` | `self-built` | `self_check` | C109: Rc4 Systematic Bias Key Recovery (NSTR01) |
 | `C110` | `c110_rc4_nomore_cookie_recovery.py` | `symmetric_hash` | `attack` | `self-built` | `self_check` | C110: Rc4 Nomore Cookie Recovery (NSTR02) |
 | `C111` | `c111_chacha20_3round_pnb_key_recovery.py` | `symmetric_hash` | `attack` | `self-built` | `self_check` | C111: Chacha20 3Round Pnb Key Recovery (NSTR03) |
@@ -879,45 +879,45 @@
 | `C122` | `c122_zuc128_fsm_differential.py` | `symmetric_hash` | `attack` | `self-built` | `self_check` | C122: Zuc128 Fsm Differential (NSTR14) |
 | `C123` | `c123_shrinking_generator_state_recovery.py` | `symmetric_hash` | `attack` | `self-built` | `self_check` | C123: Shrinking Generator State Recovery (NSTR15) |
 | `C124` | `c124_dual_ec_drbg_state_recovery.py` | `symmetric_hash` | `attack` | `self-built` | `self_check` | C124: Dual Ec Drbg State Recovery (NSTR16) |
-| `C125` | `c125_birthday_collision.py` | `symmetric_hash` | `model` | `self-built` | `self_check` | C73: Birthday Collision Attack on Truncated Hash (32-bit SHA-256 Prefix). |
-| `C126` | `c126_shake256_xof_domain_sep.py` | `symmetric_hash` | `model` | `self-built` | `self_check` | C74: SHAKE256 XOF Prefix-Collision vs Domain Separation |
-| `C127` | `c127_sha512_256_distinct_iv.py` | `symmetric_hash` | `model` | `self-built` | `self_check` | C75: FIPS 180-4 SHA-512/256 Distinct IVs vs Naive Truncated SHA-512 |
-| `C128` | `c128_fips202_sha3_shake256_conformance.py` | `symmetric_hash` | `model` | `self-built` | `published_constant` | C76: FIPS 202 SHA3-256 & SHAKE256 Official Empty-Input Vectors |
-| `C129` | `c129_rfc7693_blake2b_blake2s_conformance.py` | `symmetric_hash` | `model` | `self-built` | `self_check` | C77: RFC 7693 BLAKE2b & BLAKE2s Official Vector Conformance |
-| `C130` | `c130_slhdsa_fors_tree_collision_guard.py` | `symmetric_hash` | `model` | `self-built` | `self_check` | C78 [MODEL]: SLH-DSA (FIPS 205) FORS Tree-Index Domain-Separation Guard. |
-| `C131` | `c131_sha1_space_probes.py` | `symmetric_hash` | `model` | `library` | `self_check` | C79: Three Cryptanalytic Space Probes on SHA-1 (Differential, Algebraic, Grover). |
-| `C132` | `c132_sha3_sponge_immunity.py` | `symmetric_hash` | `attack` | `self-built` | `self_check` | C80: SHA-3 (Keccak Sponge) Length-Extension Immunity vs SHA-256. |
-| `C133` | `c133_merkle_inclusion_proof.py` | `symmetric_hash` | `model` | `self-built` | `self_check` | C81: RFC 6962 Domain-Separated Merkle Inclusion Proofs |
-| `C134` | `c134_blake2b_keyed_mac.py` | `symmetric_hash` | `model` | `self-built` | `self_check` | C82: BLAKE2b Keyed MAC & Personalization Domain Separation |
-| `C135` | `c135_hmac_sha3_256_integrity.py` | `symmetric_hash` | `model` | `self-built` | `self_check` | C83: HMAC-SHA3-256 Message Authentication & Tamper Rejection |
-| `C136` | `c136_cbcmac_length_extension.py` | `symmetric_hash` | `attack` | `library` | `self_check` | C84: CBC-MAC Variable-Length Message Extension Forgery |
-| `C137` | `c137_md_chosen_prefix_collision.py` | `symmetric_hash` | `attack` | `self-built` | `self_check` | C85: Toy Merkle-Damgard Chosen-Prefix Collision Attack |
-| `C138` | `c138_sha256_xor_mac_forgery.py` | `symmetric_hash` | `attack` | `self-built` | `self_check` | C86: Naive XOR-of-Block-Hashes MAC Forgery |
-| `C139` | `c139_sha256_concat_field_confusion.py` | `symmetric_hash` | `attack` | `self-built` | `self_check` | C87: SHA-256 Flat-Concatenation Multi-Field Hash Ambiguity |
-| `C140` | `c140_nonce_birthday_collision_bound.py` | `symmetric_hash` | `model` | `self-built` | `self_check` | C88: Random Nonce Birthday Collision Bound vs. Extended 192-Bit / Counter Nonces |
-| `C141` | `c141_handshake_transcript_downgrade.py` | `symmetric_hash` | `attack` | `library` | `self_check` | C89: TLS / SSH Cipher-Suite Downgrade via Missing Handshake Transcript Hash |
-| `C142` | `c142_lattice_sis_small_modulus_collision.py` | `symmetric_hash` | `model` | `self-built` | `self_check` | C90: Post-Quantum Lattice SIS (Short Integer Solution) Collision on Small Modulus |
-| `C143` | `c143_poseidon_sponge_capacity_overwrite_collision.py` | `symmetric_hash` | `model` | `self-built` | `self_check` | C91: ZK-Friendly Sponge (Poseidon-Style) Capacity-Lane Overwrite Collision |
-| `C144` | `c144_merkle_damgard_herding_nostradamus.py` | `symmetric_hash` | `model` | `self-built` | `self_check` | C92: Kelsey-Kohno "Nostradamus / Herding" Attack — Predicting the Future with a Hash |
-| `C145` | `c145_polyglot_collision_dual_execution_branch.py` | `symmetric_hash` | `model` | `self-built` | `published_constant` | C93: Polyglot Hash Collision — Two Opposite Payloads with the EXACT Same Digest |
-| `C146` | `c146_joux_multicollision_2k_collisions_in_k_steps.py` | `symmetric_hash` | `model` | `self-built` | `self_check` | C94: Joux's Multicollision — 2^16 = 65,536 Colliding Messages for the Cost of 16 Collisions |
-| `C147` | `c147_wycheproof_rsa_pss_sha256_conformance.py` | `symmetric_hash` | `model` | `library` | `self_check` | C95: Wycheproof RSA-PSS SHA-256 Real-Library Conformance |
-| `C148` | `c148_wycheproof_rsa_oaep_sha256_conformance.py` | `symmetric_hash` | `model` | `library` | `published_constant` | C96: Wycheproof RSA-OAEP SHA-256 Real-Library Conformance |
-| `C149` | `c149_eip712_salt_domain_collision_guard.py` | `symmetric_hash` | `model` | `library` | `self_check` | C97: EIP-712 domain separator with salt and cross-chain ECDSA verification. |
-| `C150` | `c150_aes_gcm_non96_iv_collision_attack.py` | `symmetric_hash` | `attack` | `library` | `self_check` | C98: AES-GCM non-96-bit IV length policy and GHASH J0 guard. |
-| `C151` | `c151_hash_domain_suffix_extension_attack.py` | `symmetric_hash` | `attack` | `self-built` | `self_check` | C99: Hash domain concatenation ambiguity (suffix-extension) attack. |
-| `C152` | `c152_delegatecall_storage_collision_attack.py` | `symmetric_hash` | `attack` | `self-built` | `self_check` | C100: EVM delegatecall proxy storage-slot collision attack. |
-| `C153` | `c153_cbc_mac_variable_length_extension_attack.py` | `symmetric_hash` | `attack` | `library` | `self_check` | C101: CBC-MAC variable-length extension attack vs HMAC-SHA256. |
-| `C154` | `c154_blake2s_tree_node_depth_confusion_attack.py` | `symmetric_hash` | `attack` | `self-built` | `self_check` | C102: BLAKE2s tree-hashing node_depth/node_offset confusion + RFC 7693 KAT. |
-| `C155` | `c155_hashdos_bucket_collision_attack.py` | `symmetric_hash` | `attack` | `self-built` | `self_check` | C103: HashDoS bucket collision attack vs keyed HMAC-SHA256 hashing. |
-| `C156` | `c156_sha256_merkle_second_preimage_attack.py` | `symmetric_hash` | `attack` | `self-built` | `published_constant` | C104: SHA-256 Merkle tree second-preimage attack + RFC 6962 MTH. |
-| `C157` | `c157_hash_length_extension.py` | `symmetric_hash` | `attack` | `self-built` | `self_check` | C105: SHA-256 Hash Length-Extension Attack on H(key \|\| msg) (20 seeded trials). |
-| `C158` | `c158_joux_multicollision.py` | `symmetric_hash` | `attack` | `self-built` | `self_check` | C106: Joux's Merkle-Damgard 2^k Multicollision Attack |
-| `C159` | `c159_crc32_linearity_forgery.py` | `symmetric_hash` | `attack` | `self-built` | `self_check` | C107: CRC32 Linearity / Unkeyed Integrity Forgery |
-| `C160` | `c160_crc16_linearity_patch.py` | `symmetric_hash` | `attack` | `self-built` | `self_check` | C108: CRC-16/CCITT Linearity Forgery (Arbitrary Payload Patching) |
-| `C161` | `c161_merkle_tree_odd_leaf_duplication.py` | `symmetric_hash` | `attack` | `self-built` | `self_check` | C109: Bitcoin Merkle Tree Odd-Leaf Duplication Collision (CVE-2012-2459) |
-| `C162` | `c162_frozen_heart_fiat_shamir.py` | `symmetric_hash` | `attack` | `self-built` | `self_check` | C110: Frozen Heart — Fiat-Shamir Weak Transcript Forgery in Schnorr ZK Proofs |
-| `C163` | `c163_sha1_shambles_chosen_prefix_cert_collision.py` | `symmetric_hash` | `model` | `self-built` | `self_check` | C111: Chosen-Prefix Certificate Collision with Predictable CA Serial Numbers |
+| `C125` | `c125_birthday_collision.py` | `symmetric_hash` | `model` | `self-built` | `self_check` | C125: Birthday Collision Attack on Truncated Hash (32-bit SHA-256 Prefix). |
+| `C126` | `c126_shake256_xof_domain_sep.py` | `symmetric_hash` | `model` | `self-built` | `self_check` | C126: SHAKE256 XOF Prefix-Collision vs Domain Separation |
+| `C127` | `c127_sha512_256_distinct_iv.py` | `symmetric_hash` | `model` | `self-built` | `self_check` | C127: FIPS 180-4 SHA-512/256 Distinct IVs vs Naive Truncated SHA-512 |
+| `C128` | `c128_fips202_sha3_shake256_conformance.py` | `symmetric_hash` | `model` | `self-built` | `published_constant` | C128: FIPS 202 SHA3-256 & SHAKE256 Official Empty-Input Vectors |
+| `C129` | `c129_rfc7693_blake2b_blake2s_conformance.py` | `symmetric_hash` | `model` | `self-built` | `self_check` | C129: RFC 7693 BLAKE2b & BLAKE2s Official Vector Conformance |
+| `C130` | `c130_slhdsa_fors_tree_collision_guard.py` | `symmetric_hash` | `model` | `self-built` | `self_check` | C130 [MODEL]: SLH-DSA (FIPS 205) FORS Tree-Index Domain-Separation Guard. |
+| `C131` | `c131_sha1_space_probes.py` | `symmetric_hash` | `model` | `library` | `self_check` | C131: Three Cryptanalytic Space Probes on SHA-1 (Differential, Algebraic, Grover). |
+| `C132` | `c132_sha3_sponge_immunity.py` | `symmetric_hash` | `attack` | `self-built` | `self_check` | C132: SHA-3 (Keccak Sponge) Length-Extension Immunity vs SHA-256. |
+| `C133` | `c133_merkle_inclusion_proof.py` | `symmetric_hash` | `model` | `self-built` | `self_check` | C133: RFC 6962 Domain-Separated Merkle Inclusion Proofs |
+| `C134` | `c134_blake2b_keyed_mac.py` | `symmetric_hash` | `model` | `self-built` | `self_check` | C134: BLAKE2b Keyed MAC & Personalization Domain Separation |
+| `C135` | `c135_hmac_sha3_256_integrity.py` | `symmetric_hash` | `model` | `self-built` | `self_check` | C135: HMAC-SHA3-256 Message Authentication & Tamper Rejection |
+| `C136` | `c136_cbcmac_length_extension.py` | `symmetric_hash` | `attack` | `library` | `self_check` | C136: CBC-MAC Variable-Length Message Extension Forgery |
+| `C137` | `c137_md_chosen_prefix_collision.py` | `symmetric_hash` | `attack` | `self-built` | `self_check` | C137: Toy Merkle-Damgard Chosen-Prefix Collision Attack |
+| `C138` | `c138_sha256_xor_mac_forgery.py` | `symmetric_hash` | `attack` | `self-built` | `self_check` | C138: Naive XOR-of-Block-Hashes MAC Forgery |
+| `C139` | `c139_sha256_concat_field_confusion.py` | `symmetric_hash` | `attack` | `self-built` | `self_check` | C139: SHA-256 Flat-Concatenation Multi-Field Hash Ambiguity |
+| `C140` | `c140_nonce_birthday_collision_bound.py` | `symmetric_hash` | `model` | `self-built` | `self_check` | C140: Random Nonce Birthday Collision Bound vs. Extended 192-Bit / Counter Nonces |
+| `C141` | `c141_handshake_transcript_downgrade.py` | `symmetric_hash` | `attack` | `library` | `self_check` | C141: TLS / SSH Cipher-Suite Downgrade via Missing Handshake Transcript Hash |
+| `C142` | `c142_lattice_sis_small_modulus_collision.py` | `symmetric_hash` | `model` | `self-built` | `self_check` | C142: Post-Quantum Lattice SIS (Short Integer Solution) Collision on Small Modulus |
+| `C143` | `c143_poseidon_sponge_capacity_overwrite_collision.py` | `symmetric_hash` | `model` | `self-built` | `self_check` | C143: ZK-Friendly Sponge (Poseidon-Style) Capacity-Lane Overwrite Collision |
+| `C144` | `c144_merkle_damgard_herding_nostradamus.py` | `symmetric_hash` | `model` | `self-built` | `self_check` | C144: Kelsey-Kohno "Nostradamus / Herding" Attack — Predicting the Future with a Hash |
+| `C145` | `c145_polyglot_collision_dual_execution_branch.py` | `symmetric_hash` | `model` | `self-built` | `published_constant` | C145: Polyglot Hash Collision — Two Opposite Payloads with the EXACT Same Digest |
+| `C146` | `c146_joux_multicollision_2k_collisions_in_k_steps.py` | `symmetric_hash` | `model` | `self-built` | `self_check` | C146: Joux's Multicollision — 2^16 = 65,536 Colliding Messages for the Cost of 16 Collisions |
+| `C147` | `c147_wycheproof_rsa_pss_sha256_conformance.py` | `symmetric_hash` | `model` | `library` | `self_check` | C147: Wycheproof RSA-PSS SHA-256 Real-Library Conformance |
+| `C148` | `c148_wycheproof_rsa_oaep_sha256_conformance.py` | `symmetric_hash` | `model` | `library` | `published_constant` | C148: Wycheproof RSA-OAEP SHA-256 Real-Library Conformance |
+| `C149` | `c149_eip712_salt_domain_collision_guard.py` | `symmetric_hash` | `model` | `library` | `self_check` | C149: EIP-712 domain separator with salt and cross-chain ECDSA verification. |
+| `C150` | `c150_aes_gcm_non96_iv_collision_attack.py` | `symmetric_hash` | `attack` | `library` | `self_check` | C150: AES-GCM non-96-bit IV length policy and GHASH J0 guard. |
+| `C151` | `c151_hash_domain_suffix_extension_attack.py` | `symmetric_hash` | `attack` | `self-built` | `self_check` | C151: Hash domain concatenation ambiguity (suffix-extension) attack. |
+| `C152` | `c152_delegatecall_storage_collision_attack.py` | `symmetric_hash` | `attack` | `self-built` | `self_check` | C152: EVM delegatecall proxy storage-slot collision attack. |
+| `C153` | `c153_cbc_mac_variable_length_extension_attack.py` | `symmetric_hash` | `attack` | `library` | `self_check` | C153: CBC-MAC variable-length extension attack vs HMAC-SHA256. |
+| `C154` | `c154_blake2s_tree_node_depth_confusion_attack.py` | `symmetric_hash` | `attack` | `self-built` | `self_check` | C154: BLAKE2s tree-hashing node_depth/node_offset confusion + RFC 7693 KAT. |
+| `C155` | `c155_hashdos_bucket_collision_attack.py` | `symmetric_hash` | `attack` | `self-built` | `self_check` | C155: HashDoS bucket collision attack vs keyed HMAC-SHA256 hashing. |
+| `C156` | `c156_sha256_merkle_second_preimage_attack.py` | `symmetric_hash` | `attack` | `self-built` | `published_constant` | C156: SHA-256 Merkle tree second-preimage attack + RFC 6962 MTH. |
+| `C157` | `c157_hash_length_extension.py` | `symmetric_hash` | `attack` | `self-built` | `self_check` | C157: SHA-256 Hash Length-Extension Attack on H(key \|\| msg) (20 seeded trials). |
+| `C158` | `c158_joux_multicollision.py` | `symmetric_hash` | `attack` | `self-built` | `self_check` | C158: Joux's Merkle-Damgard 2^k Multicollision Attack |
+| `C159` | `c159_crc32_linearity_forgery.py` | `symmetric_hash` | `attack` | `self-built` | `self_check` | C159: CRC32 Linearity / Unkeyed Integrity Forgery |
+| `C160` | `c160_crc16_linearity_patch.py` | `symmetric_hash` | `attack` | `self-built` | `self_check` | C160: CRC-16/CCITT Linearity Forgery (Arbitrary Payload Patching) |
+| `C161` | `c161_merkle_tree_odd_leaf_duplication.py` | `symmetric_hash` | `attack` | `self-built` | `self_check` | C161: Bitcoin Merkle Tree Odd-Leaf Duplication Collision (CVE-2012-2459) |
+| `C162` | `c162_frozen_heart_fiat_shamir.py` | `symmetric_hash` | `attack` | `self-built` | `self_check` | C162: Frozen Heart — Fiat-Shamir Weak Transcript Forgery in Schnorr ZK Proofs |
+| `C163` | `c163_sha1_shambles_chosen_prefix_cert_collision.py` | `symmetric_hash` | `model` | `self-built` | `self_check` | C163: Chosen-Prefix Certificate Collision with Predictable CA Serial Numbers |
 | `C164` | `c164_sha1_shattered_verify_and_extend.py` | `symmetric_hash` | `attack` | `self-built` | `self_check` | C164: Sha1 Shattered Verify And Extend (NHSH01) |
 | `C165` | `c165_sha1_chosen_prefix_40round.py` | `symmetric_hash` | `attack` | `self-built` | `self_check` | C165: Sha1 Chosen Prefix 40Round (NHSH02) |
 | `C166` | `c166_md5_wang_collision_full.py` | `symmetric_hash` | `attack` | `self-built` | `self_check` | C166: Md5 Wang Collision Full (NHSH03) |
@@ -935,57 +935,57 @@
 | `C178` | `c178_crc32_linearity_signature_bypass.py` | `symmetric_hash` | `attack` | `self-built` | `self_check` | C178: Crc32 Linearity Signature Bypass (NHSH15) |
 | `C179` | `c179_hash_dos_bucket_collision.py` | `symmetric_hash` | `attack` | `self-built` | `self_check` | C179: Hash Dos Bucket Collision (NHSH16) |
 | `C180` | `c180_multicollision_concatenated_hash.py` | `symmetric_hash` | `attack` | `self-built` | `self_check` | C180: Multicollision Concatenated Hash (NHSH17) |
-| `C181` | `c181_scrypt_vs_sha256.py` | `symmetric_hash` | `model` | `self-built` | `self_check` | C112: Memory-Hard Scrypt KDF vs Unsalted SHA-256 Rainbow-Table Precomputation. |
-| `C182` | `c182_truncated_kdf_key_collision.py` | `symmetric_hash` | `model` | `self-built` | `self_check` | C113: Truncated KDF Output Multi-User Key Collision vs. Full 256-Bit HKDF |
-| `C183` | `c183_starknet_cairo_pedersen_shift_point.py` | `symmetric_hash` | `model` | `self-built` | `self_check` | C114: Cairo / StarkNet Pedersen Hash Shift-Point Non-Zero Binding |
-| `C184` | `c184_rfc6070_pbkdf2_hmac_sha1_conformance.py` | `symmetric_hash` | `model` | `self-built` | `self_check` | C115: RFC 6070 PBKDF2-HMAC-SHA1 Official Vector Conformance |
-| `C185` | `c185_rfc4231_hmac_sha256_conformance.py` | `symmetric_hash` | `model` | `self-built` | `self_check` | C116: RFC 4231 HMAC-SHA256 Official Test Case 1 Conformance |
-| `C186` | `c186_vrf_ecvrf_uniqueness_determinism_check.py` | `symmetric_hash` | `model` | `self-built` | `self_check` | C117: RFC 9381 ECVRF Output Uniqueness & Grinding Prevention |
-| `C187` | `c187_sd_jwt_vc_sd_hash_guard.py` | `symmetric_hash` | `model` | `self-built` | `self_check` | C118 [MODEL]: SD-JWT-VC (IETF) Selective-Disclosure Salt & `sd_hash` Binding Guard. |
-| `C188` | `c188_spiffe_jwt_svid_aud_exp_guard.py` | `symmetric_hash` | `model` | `self-built` | `self_check` | C119 [MODEL]: SPIFFE JWT-SVID `aud` & `exp` Validation Guard. |
-| `C189` | `c189_weak_kdf_vs_pbkdf2.py` | `symmetric_hash` | `model` | `self-built` | `self_check` | C120: Weak Unsalted SHA-256 KDF Brute-Force vs PBKDF2-HMAC-SHA256 Stretch. |
-| `C190` | `c190_merkle_second_preimage.py` | `symmetric_hash` | `model` | `self-built` | `self_check` | C121: Merkle Tree Second-Preimage / Leaf-Node Confusion Attack. |
-| `C191` | `c191_jwt_key_confusion.py` | `symmetric_hash` | `model` | `library` | `self_check` | C122: JWT alg:none & RS256-to-HS256 Key-Confusion Forgery. |
-| `C192` | `c192_hkdf_domain_separation.py` | `symmetric_hash` | `model` | `library` | `self_check` | C123: HKDF-SHA256 Domain-Separation & Key-Reuse Collision Demo. |
-| `C193` | `c193_cbcmac_forgery.py` | `symmetric_hash` | `attack` | `library` | `self_check` | C124: CBC-MAC Variable-Length Message Forgery vs Length-Prefixed / HMAC Control. |
-| `C194` | `c194_hkdf_entropy_extract.py` | `symmetric_hash` | `model` | `library` | `self_check` | C125: HKDF-Extract Entropy Extraction from Biased IKM. |
-| `C195` | `c195_hmac_short_key_bruteforce.py` | `symmetric_hash` | `attack` | `self-built` | `self_check` | C126: Weak 16-Bit HMAC Key Exhaustive Search vs 256-Bit Key Control |
-| `C196` | `c196_pbkdf2_salt_reuse.py` | `symmetric_hash` | `attack` | `self-built` | `self_check` | C127: Password-Hash Salt Reuse Collision vs Per-User Random Salt |
-| `C197` | `c197_hkdf_expand_limit.py` | `symmetric_hash` | `model` | `library` | `self_check` | C128: RFC 5869 HKDF-SHA256 Output Length Limit (255 * HashLen) |
-| `C198` | `c198_hmac_truncation_forgery.py` | `symmetric_hash` | `model` | `self-built` | `self_check` | C129: 8-Bit Truncated HMAC-SHA512 Blind Forgery vs Full 512-Bit Tag |
-| `C199` | `c199_hkdf_expand_equivalence.py` | `symmetric_hash` | `model` | `library` | `self_check` | C130: RFC 5869 HKDFExpand Equivalence vs Full HKDF |
-| `C200` | `c200_scrypt_cost_scaling.py` | `symmetric_hash` | `model` | `self-built` | `self_check` | C131: RFC 7914 Scrypt Cost-Parameter Scaling (n=2^12 vs n=2^14) |
-| `C201` | `c201_hkdf_sha512_ceiling.py` | `symmetric_hash` | `model` | `library` | `self_check` | C132: RFC 5869 HKDF-SHA512 vs HKDF-SHA256 & 16,320-Byte Ceiling |
-| `C202` | `c202_hmac_equivalent_keys.py` | `symmetric_hash` | `attack` | `self-built` | `self_check` | C133: HMAC-SHA256 Equivalent-Key Collisions |
-| `C203` | `c203_pbkdf2_hmac_key_wrap_equiv.py` | `symmetric_hash` | `attack` | `self-built` | `self_check` | C134: PBKDF2-HMAC-SHA256 Long-Password Equivalence Collision |
-| `C204` | `c204_hmac_prefix_oracle_forgery.py` | `symmetric_hash` | `attack` | `self-built` | `self_check` | C135: Byte-by-Byte HMAC Forgery via Early-Exit Prefix-Length Oracle |
-| `C205` | `c205_hkdf_salt_zero_vs_empty.py` | `symmetric_hash` | `attack` | `library` | `self_check` | C136: HKDF-SHA256 RFC 5869 `salt=None` vs All-Zero Salt Equivalence |
-| `C206` | `c206_pbkdf2_iter1_pin_crack.py` | `symmetric_hash` | `attack` | `self-built` | `self_check` | C137: PBKDF2-HMAC-SHA256 Single-Iteration (iter=1) Low-Entropy PIN Crack |
-| `C207` | `c207_oprf_missing_dleq_tagging.py` | `symmetric_hash` | `model` | `self-built` | `self_check` | C138: OPRF / PrivacyPass Missing DLEQ Proof Key-Mismatch Tagging Attack |
-| `C208` | `c208_pedersen_trapdoor_equivocation.py` | `symmetric_hash` | `model` | `self-built` | `self_check` | C139: Pedersen Commitment Binding Break via Known Discrete-Log Trapdoor |
-| `C209` | `c209_rainbow_table_vs_salted_scrypt.py` | `symmetric_hash` | `model` | `self-built` | `self_check` | C140: Unsalted Fast-Hash Rainbow-Table Precomputation vs. Salted Memory-Hard scrypt |
-| `C210` | `c210_hkdf_low_entropy_pin_misuse.py` | `symmetric_hash` | `model` | `self-built` | `self_check` | C141: HKDF-Extract Low-Entropy PIN Misuse vs. Memory-Hard scrypt Pre-Stretching |
-| `C211` | `c211_hmac_long_key_equivalence.py` | `symmetric_hash` | `model` | `self-built` | `self_check` | C142: HMAC-SHA256 Long-Key (`len(K) > 64`) Equivalence to `SHA256(K)` (RFC 2104) |
-| `C212` | `c212_wots_missing_checksum_forgery.py` | `symmetric_hash` | `model` | `self-built` | `self_check` | C143: WOTS+ Missing Checksum-Chain Verification — Forward-Hash Forgery |
-| `C213` | `c213_hkdf_expand_info_ambiguity_confusion.py` | `symmetric_hash` | `model` | `self-built` | `self_check` | C144: HKDF-Expand `info` Concatenation Ambiguity & Cross-Context Key Confusion |
-| `C214` | `c214_siphash_key_recovery_short_rounds.py` | `symmetric_hash` | `model` | `self-built` | `self_check` | C145: Reduced-Round SipHash (c=1, d=0) Differential Bias & HashDoS Fix |
-| `C215` | `c215_cose_cbor_duplicate_map_key_bypass.py` | `symmetric_hash` | `model` | `self-built` | `self_check` | C146: COSE / CBOR (RFC 9052) Duplicate Map-Key Header Smuggling |
-| `C216` | `c216_pedersen_commitment_discrete_log_trapdoor_break.py` | `symmetric_hash` | `model` | `self-built` | `self_check` | C147: Pedersen Commitment Known-Trapdoor (log_g h) Binding Break |
-| `C217` | `c217_rfc5869_hkdf_sha256_test_vector.py` | `symmetric_hash` | `model` | `library` | `self_check` | C148: RFC 5869 Official Test Vector Conformance — HKDF-SHA256 |
-| `C218` | `c218_rfc7914_scrypt_kdf_conformance.py` | `symmetric_hash` | `model` | `library` | `self_check` | C149: RFC 7914 Scrypt Password KDF Official Vector Conformance |
-| `C219` | `c219_rfc4493_aes_cmac_conformance.py` | `symmetric_hash` | `model` | `library` | `self_check` | C150: RFC 4493 AES-128-CMAC Official Test Vector Conformance |
-| `C220` | `c220_cose_cbor_duplicate_key.py` | `symmetric_hash` | `model` | `self-built` | `self_check` | C151 [MODEL]: COSE/CBOR (RFC 9052 / RFC 8949) Binary Duplicate Map-Key Differential. |
-| `C221` | `c221_jwt_kid_traversal_key_confusion_guard.py` | `symmetric_hash` | `model` | `library` | `self_check` | C152: JWT kid allowlist and asymmetric EdDSA verification (no HS256 confusion). |
-| `C222` | `c222_frost_commitment_reuse_binding_guard.py` | `symmetric_hash` | `model` | `self-built` | `self_check` | C153: FROST threshold Schnorr commitment binding and nonce-reuse guard. |
-| `C223` | `c223_kdf_memory_cost_downgrade_attack.py` | `symmetric_hash` | `attack` | `library` | `self_check` | C154: KDF memory/iteration cost downgrade attack. |
-| `C224` | `c224_hmac_long_key_prehash_skip_attack.py` | `symmetric_hash` | `attack` | `self-built` | `self_check` | C155: HMAC long-key (> block_size) prehash-skip attack + RFC 4231 Case 6. |
-| `C225` | `c225_slhdsa_wots_checksum_omission_attack.py` | `symmetric_hash` | `attack` | `self-built` | `self_check` | C156: SLH-DSA (SPHINCS+) WOTS+ checksum omission forgery attack. |
-| `C226` | `c226_jwt_jku_ssrf_jwk_injection_attack.py` | `symmetric_hash` | `attack` | `library` | `self_check` | C157: JWT jku SSRF and embedded jwk header injection attack. |
-| `C227` | `c227_hkdf_extract_salt_omission_attack.py` | `symmetric_hash` | `attack` | `library` | `self_check` | C158: HKDF-Extract salt omission vs RFC 5869 Test Case 1. |
-| `C228` | `c228_cbc_mac_iv_forgery.py` | `symmetric_hash` | `attack` | `library` | `self_check` | C159: CBC-MAC Attacker-Controlled IV Forgery (Cryptopals #49) |
-| `C229` | `c229_jwt_alg_none_bypass.py` | `symmetric_hash` | `attack` | `self-built` | `self_check` | C160: JWT `alg: none` Signature-Stripping Authentication Bypass |
-| `C230` | `c230_argon2_zero_salt_lane_collision.py` | `symmetric_hash` | `attack` | `self-built` | `self_check` | C161: Memory-Hard KDF Static-Salt & Low-Cost TMTO Precomputation Attack |
-| `C231` | `c231_k8s_sa_jwt_audience_confusion_attack.py` | `symmetric_hash` | `attack` | `library` | `self_check` | C162: Kubernetes ServiceAccount JWT audience confusion attack. |
+| `C181` | `c181_scrypt_vs_sha256.py` | `symmetric_hash` | `model` | `self-built` | `self_check` | C181: Memory-Hard Scrypt KDF vs Unsalted SHA-256 Rainbow-Table Precomputation. |
+| `C182` | `c182_truncated_kdf_key_collision.py` | `symmetric_hash` | `model` | `self-built` | `self_check` | C182: Truncated KDF Output Multi-User Key Collision vs. Full 256-Bit HKDF |
+| `C183` | `c183_starknet_cairo_pedersen_shift_point.py` | `symmetric_hash` | `model` | `self-built` | `self_check` | C183: Cairo / StarkNet Pedersen Hash Shift-Point Non-Zero Binding |
+| `C184` | `c184_rfc6070_pbkdf2_hmac_sha1_conformance.py` | `symmetric_hash` | `model` | `self-built` | `self_check` | C184: RFC 6070 PBKDF2-HMAC-SHA1 Official Vector Conformance |
+| `C185` | `c185_rfc4231_hmac_sha256_conformance.py` | `symmetric_hash` | `model` | `self-built` | `self_check` | C185: RFC 4231 HMAC-SHA256 Official Test Case 1 Conformance |
+| `C186` | `c186_vrf_ecvrf_uniqueness_determinism_check.py` | `symmetric_hash` | `model` | `self-built` | `self_check` | C186: RFC 9381 ECVRF Output Uniqueness & Grinding Prevention |
+| `C187` | `c187_sd_jwt_vc_sd_hash_guard.py` | `symmetric_hash` | `model` | `self-built` | `self_check` | C187 [MODEL]: SD-JWT-VC (IETF) Selective-Disclosure Salt & `sd_hash` Binding Guard. |
+| `C188` | `c188_spiffe_jwt_svid_aud_exp_guard.py` | `symmetric_hash` | `model` | `self-built` | `self_check` | C188 [MODEL]: SPIFFE JWT-SVID `aud` & `exp` Validation Guard. |
+| `C189` | `c189_weak_kdf_vs_pbkdf2.py` | `symmetric_hash` | `model` | `self-built` | `self_check` | C189: Weak Unsalted SHA-256 KDF Brute-Force vs PBKDF2-HMAC-SHA256 Stretch. |
+| `C190` | `c190_merkle_second_preimage.py` | `symmetric_hash` | `model` | `self-built` | `self_check` | C190: Merkle Tree Second-Preimage / Leaf-Node Confusion Attack. |
+| `C191` | `c191_jwt_key_confusion.py` | `symmetric_hash` | `model` | `library` | `self_check` | C191: JWT alg:none & RS256-to-HS256 Key-Confusion Forgery. |
+| `C192` | `c192_hkdf_domain_separation.py` | `symmetric_hash` | `model` | `library` | `self_check` | C192: HKDF-SHA256 Domain-Separation & Key-Reuse Collision Demo. |
+| `C193` | `c193_cbcmac_forgery.py` | `symmetric_hash` | `attack` | `library` | `self_check` | C193: CBC-MAC Variable-Length Message Forgery vs Length-Prefixed / HMAC Control. |
+| `C194` | `c194_hkdf_entropy_extract.py` | `symmetric_hash` | `model` | `library` | `self_check` | C194: HKDF-Extract Entropy Extraction from Biased IKM. |
+| `C195` | `c195_hmac_short_key_bruteforce.py` | `symmetric_hash` | `attack` | `self-built` | `self_check` | C195: Weak 16-Bit HMAC Key Exhaustive Search vs 256-Bit Key Control |
+| `C196` | `c196_pbkdf2_salt_reuse.py` | `symmetric_hash` | `attack` | `self-built` | `self_check` | C196: Password-Hash Salt Reuse Collision vs Per-User Random Salt |
+| `C197` | `c197_hkdf_expand_limit.py` | `symmetric_hash` | `model` | `library` | `self_check` | C197: RFC 5869 HKDF-SHA256 Output Length Limit (255 * HashLen) |
+| `C198` | `c198_hmac_truncation_forgery.py` | `symmetric_hash` | `model` | `self-built` | `self_check` | C198: 8-Bit Truncated HMAC-SHA512 Blind Forgery vs Full 512-Bit Tag |
+| `C199` | `c199_hkdf_expand_equivalence.py` | `symmetric_hash` | `model` | `library` | `self_check` | C199: RFC 5869 HKDFExpand Equivalence vs Full HKDF |
+| `C200` | `c200_scrypt_cost_scaling.py` | `symmetric_hash` | `model` | `self-built` | `self_check` | C200: RFC 7914 Scrypt Cost-Parameter Scaling (n=2^12 vs n=2^14) |
+| `C201` | `c201_hkdf_sha512_ceiling.py` | `symmetric_hash` | `model` | `library` | `self_check` | C201: RFC 5869 HKDF-SHA512 vs HKDF-SHA256 & 16,320-Byte Ceiling |
+| `C202` | `c202_hmac_equivalent_keys.py` | `symmetric_hash` | `attack` | `self-built` | `self_check` | C202: HMAC-SHA256 Equivalent-Key Collisions |
+| `C203` | `c203_pbkdf2_hmac_key_wrap_equiv.py` | `symmetric_hash` | `attack` | `self-built` | `self_check` | C203: PBKDF2-HMAC-SHA256 Long-Password Equivalence Collision |
+| `C204` | `c204_hmac_prefix_oracle_forgery.py` | `symmetric_hash` | `attack` | `self-built` | `self_check` | C204: Byte-by-Byte HMAC Forgery via Early-Exit Prefix-Length Oracle |
+| `C205` | `c205_hkdf_salt_zero_vs_empty.py` | `symmetric_hash` | `attack` | `library` | `self_check` | C205: HKDF-SHA256 RFC 5869 `salt=None` vs All-Zero Salt Equivalence |
+| `C206` | `c206_pbkdf2_iter1_pin_crack.py` | `symmetric_hash` | `attack` | `self-built` | `self_check` | C206: PBKDF2-HMAC-SHA256 Single-Iteration (iter=1) Low-Entropy PIN Crack |
+| `C207` | `c207_oprf_missing_dleq_tagging.py` | `symmetric_hash` | `model` | `self-built` | `self_check` | C207: OPRF / PrivacyPass Missing DLEQ Proof Key-Mismatch Tagging Attack |
+| `C208` | `c208_pedersen_trapdoor_equivocation.py` | `symmetric_hash` | `model` | `self-built` | `self_check` | C208: Pedersen Commitment Binding Break via Known Discrete-Log Trapdoor |
+| `C209` | `c209_rainbow_table_vs_salted_scrypt.py` | `symmetric_hash` | `model` | `self-built` | `self_check` | C209: Unsalted Fast-Hash Rainbow-Table Precomputation vs. Salted Memory-Hard scrypt |
+| `C210` | `c210_hkdf_low_entropy_pin_misuse.py` | `symmetric_hash` | `model` | `self-built` | `self_check` | C210: HKDF-Extract Low-Entropy PIN Misuse vs. Memory-Hard scrypt Pre-Stretching |
+| `C211` | `c211_hmac_long_key_equivalence.py` | `symmetric_hash` | `model` | `self-built` | `self_check` | C211: HMAC-SHA256 Long-Key (`len(K) > 64`) Equivalence to `SHA256(K)` (RFC 2104) |
+| `C212` | `c212_wots_missing_checksum_forgery.py` | `symmetric_hash` | `model` | `self-built` | `self_check` | C212: WOTS+ Missing Checksum-Chain Verification — Forward-Hash Forgery |
+| `C213` | `c213_hkdf_expand_info_ambiguity_confusion.py` | `symmetric_hash` | `model` | `self-built` | `self_check` | C213: HKDF-Expand `info` Concatenation Ambiguity & Cross-Context Key Confusion |
+| `C214` | `c214_siphash_key_recovery_short_rounds.py` | `symmetric_hash` | `model` | `self-built` | `self_check` | C214: Reduced-Round SipHash (c=1, d=0) Differential Bias & HashDoS Fix |
+| `C215` | `c215_cose_cbor_duplicate_map_key_bypass.py` | `symmetric_hash` | `model` | `self-built` | `self_check` | C215: COSE / CBOR (RFC 9052) Duplicate Map-Key Header Smuggling |
+| `C216` | `c216_pedersen_commitment_discrete_log_trapdoor_break.py` | `symmetric_hash` | `model` | `self-built` | `self_check` | C216: Pedersen Commitment Known-Trapdoor (log_g h) Binding Break |
+| `C217` | `c217_rfc5869_hkdf_sha256_test_vector.py` | `symmetric_hash` | `model` | `library` | `self_check` | C217: RFC 5869 Official Test Vector Conformance — HKDF-SHA256 |
+| `C218` | `c218_rfc7914_scrypt_kdf_conformance.py` | `symmetric_hash` | `model` | `library` | `self_check` | C218: RFC 7914 Scrypt Password KDF Official Vector Conformance |
+| `C219` | `c219_rfc4493_aes_cmac_conformance.py` | `symmetric_hash` | `model` | `library` | `self_check` | C219: RFC 4493 AES-128-CMAC Official Test Vector Conformance |
+| `C220` | `c220_cose_cbor_duplicate_key.py` | `symmetric_hash` | `model` | `self-built` | `self_check` | C220 [MODEL]: COSE/CBOR (RFC 9052 / RFC 8949) Binary Duplicate Map-Key Differential. |
+| `C221` | `c221_jwt_kid_traversal_key_confusion_guard.py` | `symmetric_hash` | `model` | `library` | `self_check` | C221: JWT kid allowlist and asymmetric EdDSA verification (no HS256 confusion). |
+| `C222` | `c222_frost_commitment_reuse_binding_guard.py` | `symmetric_hash` | `model` | `self-built` | `self_check` | C222: FROST threshold Schnorr commitment binding and nonce-reuse guard. |
+| `C223` | `c223_kdf_memory_cost_downgrade_attack.py` | `symmetric_hash` | `attack` | `library` | `self_check` | C223: KDF memory/iteration cost downgrade attack. |
+| `C224` | `c224_hmac_long_key_prehash_skip_attack.py` | `symmetric_hash` | `attack` | `self-built` | `self_check` | C224: HMAC long-key (> block_size) prehash-skip attack + RFC 4231 Case 6. |
+| `C225` | `c225_slhdsa_wots_checksum_omission_attack.py` | `symmetric_hash` | `attack` | `self-built` | `self_check` | C225: SLH-DSA (SPHINCS+) WOTS+ checksum omission forgery attack. |
+| `C226` | `c226_jwt_jku_ssrf_jwk_injection_attack.py` | `symmetric_hash` | `attack` | `library` | `self_check` | C226: JWT jku SSRF and embedded jwk header injection attack. |
+| `C227` | `c227_hkdf_extract_salt_omission_attack.py` | `symmetric_hash` | `attack` | `library` | `self_check` | C227: HKDF-Extract salt omission vs RFC 5869 Test Case 1. |
+| `C228` | `c228_cbc_mac_iv_forgery.py` | `symmetric_hash` | `attack` | `library` | `self_check` | C228: CBC-MAC Attacker-Controlled IV Forgery (Cryptopals #49) |
+| `C229` | `c229_jwt_alg_none_bypass.py` | `symmetric_hash` | `attack` | `self-built` | `self_check` | C229: JWT `alg: none` Signature-Stripping Authentication Bypass |
+| `C230` | `c230_argon2_zero_salt_lane_collision.py` | `symmetric_hash` | `attack` | `self-built` | `self_check` | C230: Memory-Hard KDF Static-Salt & Low-Cost TMTO Precomputation Attack |
+| `C231` | `c231_k8s_sa_jwt_audience_confusion_attack.py` | `symmetric_hash` | `attack` | `library` | `self_check` | C231: Kubernetes ServiceAccount JWT audience confusion attack. |
 | `C232` | `c232_hmac_inner_state_leak_key_recovery.py` | `symmetric_hash` | `attack` | `self-built` | `self_check` | C232: Hmac Inner State Leak Key Recovery (NMAC01) |
 | `C233` | `c233_hmac_truncated_8bit_forgery.py` | `symmetric_hash` | `attack` | `self-built` | `self_check` | C233: Hmac Truncated 8Bit Forgery (NMAC02) |
 | `C234` | `c234_kmac_shake_domain_extension.py` | `symmetric_hash` | `attack` | `self-built` | `self_check` | C234: Kmac Shake Domain Extension (NMAC03) |
@@ -1002,67 +1002,67 @@
 | `C245` | `c245_ecvrf_cofactor_grinding_uniqueness.py` | `symmetric_hash` | `attack` | `self-built` | `self_check` | C245: Ecvrf Cofactor Grinding Uniqueness (NMAC14) |
 | `C246` | `c246_pedersen_small_order_binding_break.py` | `symmetric_hash` | `attack` | `self-built` | `self_check` | C246: Pedersen Small Order Binding Break (NMAC15) |
 | `C247` | `c247_jwt_alg_confusion_real_forgery.py` | `symmetric_hash` | `attack` | `self-built` | `self_check` | C247: Jwt Alg Confusion Real Forgery (NMAC16) |
-| `C248` | `c248_recursive_snark_limb_overflow.py` | `symmetric_hash` | `model` | `self-built` | `self_check` | C163 [MODEL]: Recursive SNARK Verifier Public-Input Limb Overflow. |
-| `C249` | `c249_aes_ctr_nonce_reuse.py` | `symmetric_hash` | `attack` | `library` | `self_check` | C164: AES-CTR Nonce-Reuse Keystream Recovery (Many-Time Pad). |
-| `C250` | `c250_aes_gcm_non96_iv.py` | `symmetric_hash` | `model` | `library` | `self_check` | C165: AES-GCM Non-96-bit IV GHASH Collision Demo. |
-| `C251` | `c251_chacha20_nonce_reuse.py` | `symmetric_hash` | `attack` | `library` | `self_check` | C166: ChaCha20 Stream-Cipher Nonce-Reuse Keystream Recovery (Two-Time Pad). |
-| `C252` | `c252_siv_nonce_misuse_resistant.py` | `symmetric_hash` | `attack` | `library` | `self_check` | C167: Nonce-Misuse-Resistant Synthetic-IV (SIV) AEAD Concept Demo. |
-| `C253` | `c253_chacha20_aad_tag_integrity.py` | `symmetric_hash` | `model` | `library` | `self_check` | C168: ChaCha20-Poly1305 AAD Tampering & Tag-Corruption Rejection. |
-| `C254` | `c254_aes_gcm_tag_truncation.py` | `symmetric_hash` | `model` | `library` | `self_check` | C169: AES-GCM Tag Truncation Blind Forgery |
-| `C255` | `c255_aead_key_commitment.py` | `symmetric_hash` | `model` | `library` | `self_check` | C170: AEAD Key Commitment (SHA-256 Key-Commitment Tag) |
-| `C256` | `c256_aes_gcm_zero_iv_leak.py` | `symmetric_hash` | `attack` | `library` | `self_check` | C171: AES-GCM Fixed/Zero-IV Deterministic Ciphertext Equality Leak |
-| `C257` | `c257_aes_gmac_aad_only.py` | `symmetric_hash` | `model` | `library` | `self_check` | C172: AES-GMAC (AAD-Only Authentication with Empty Plaintext) |
-| `C258` | `c258_aes_key_wrap_rfc3394.py` | `symmetric_hash` | `model` | `library` | `self_check` | C173: RFC 3394 AES Key Wrap Integrity & Tamper Rejection |
-| `C259` | `c259_poly1305_mac_standalone.py` | `symmetric_hash` | `model` | `library` | `self_check` | C174: Standalone Poly1305 One-Time MAC Integrity & Tamper Rejection |
-| `C260` | `c260_aes_key_wrap_with_padding.py` | `symmetric_hash` | `model` | `library` | `self_check` | C175: RFC 5649 AES Key Wrap with Padding (Non-Aligned Key Lengths) |
-| `C261` | `c261_aes_ccm_aead.py` | `symmetric_hash` | `attack` | `library` | `self_check` | C176: RFC 3610 AES-256-CCM Authenticated Encryption |
-| `C262` | `c262_aes_gcmsiv_nonce_misuse.py` | `symmetric_hash` | `model` | `library` | `self_check` | C177: RFC 8452 AES-256-GCM-SIV Nonce-Misuse Resistance |
-| `C263` | `c263_aes_ocb3_aead.py` | `symmetric_hash` | `attack` | `library` | `self_check` | C178: RFC 7253 AES-256-OCB3 Authenticated Encryption |
-| `C264` | `c264_aes_gcm_siv_vs_gcm_nonce_reuse.py` | `symmetric_hash` | `attack` | `library` | `self_check` | C179: AES-GCM Nonce-Reuse Keystream Recovery vs AES-GCM-SIV Resistance |
-| `C265` | `c265_chacha20_poly1305_poly_key_reuse.py` | `symmetric_hash` | `model` | `self-built` | `self_check` | C180: Poly1305 One-Time Key Reuse MAC Forgery |
-| `C266` | `c266_aes_ctr_counter_wrap_reuse.py` | `symmetric_hash` | `attack` | `library` | `self_check` | C181: AES-CTR Small-Counter (8-bit) Wraparound Keystream Reuse |
-| `C267` | `c267_aes_gcm_zero_ghash_key_forgery.py` | `symmetric_hash` | `attack` | `library` | `self_check` | C182: AES-GCM Zero GHASH Subkey (H = 0) Universal Tag Forgery |
-| `C268` | `c268_mldsa_nonce_reuse_recovery.py` | `symmetric_hash` | `model` | `self-built` | `self_check` | C183: Dilithium / ML-DSA Masking-Nonce Reuse Secret-Key Recovery |
-| `C269` | `c269_aes_gcm_gf2_128_root_recovery.py` | `symmetric_hash` | `model` | `self-built` | `self_check` | C184: AES-GCM Forbidden Attack — Exact GF(2^128) GHASH Key Recovery |
-| `C270` | `c270_aead_partitioning_oracle.py` | `symmetric_hash` | `model` | `self-built` | `self_check` | C185: AEAD Multi-Key Partitioning-Oracle Key Recovery (Len-Grubbs-Ristenpart'21) |
-| `C271` | `c271_aead_stream_reorder_truncation.py` | `symmetric_hash` | `model` | `library` | `self_check` | C186: Streaming AEAD Chunk Reordering & Truncation vs. STREAM AAD Binding |
-| `C272` | `c272_aead_counter_wrap_rekey.py` | `symmetric_hash` | `model` | `library` | `self_check` | C187: AEAD Transport 16-Bit Sequence-Counter Nonce Wrap-Around vs. Rekey Limit |
-| `C273` | `c273_aead_tag_truncation_amp.py` | `symmetric_hash` | `model` | `self-built` | `self_check` | C188: AEAD Tag-Truncation Forgery Amplification (12-Bit Tag vs. 128-Bit Tag) |
-| `C274` | `c274_aes_xts_sector_swap_malleability.py` | `symmetric_hash` | `model` | `library` | `self_check` | C189: AES-XTS Disk-Encryption Tweak-Reuse Block-Swapping Malleability vs. AEAD |
-| `C275` | `c275_bidirectional_aead_nonce_clash.py` | `symmetric_hash` | `model` | `library` | `self_check` | C190: Bidirectional AEAD Shared-Key Counter Nonce Clash vs. Directional HKDF |
-| `C276` | `c276_aead_aad_omission_replay.py` | `symmetric_hash` | `model` | `library` | `self_check` | C191: AEAD Unauthenticated Associated-Data (AAD) Omission Cross-Tenant Replay |
-| `C277` | `c277_aes_gcm_forged_tag_from_h.py` | `symmetric_hash` | `model` | `self-built` | `self_check` | C192: AES-GCM Arbitrary Tag Forgery After Nonce-Reuse GHASH Key (`H`) Recovery |
-| `C278` | `c278_aead_multimsg_crib_drag.py` | `symmetric_hash` | `model` | `library` | `self_check` | C193: Multi-Message AEAD Nonce-Reuse Keystream Crib-Dragging Recovery |
-| `C279` | `c279_aes_gcm_siv_polyval_key_reuse_forgery.py` | `symmetric_hash` | `model` | `self-built` | `self_check` | C194: AES-GCM-SIV / POLYVAL Auth-Key Reuse Forgery |
-| `C280` | `c280_aes_ocb2_minimal_block_forgery.py` | `symmetric_hash` | `model` | `self-built` | `self_check` | C195: AES-OCB2 Minimal-Block Forgery (Inoue-Minematsu Attack) |
-| `C281` | `c281_chacha20_poly1305_invisible_salamanders.py` | `symmetric_hash` | `model` | `self-built` | `self_check` | C196: AEAD Key-Committing Failure ("Invisible Salamanders") |
-| `C282` | `c282_acorn_ascon_nonce_misuse_state_recovery.py` | `symmetric_hash` | `model` | `self-built` | `self_check` | C197: Ascon / Duplex-Sponge AEAD Nonce-Reuse Keystream Leak |
-| `C283` | `c283_aes_gcm_short_tag_truncation_forgery.py` | `symmetric_hash` | `model` | `self-built` | `self_check` | C198: Truncated AES-GCM Tag Forgery (Ferguson's Attack Principle) |
-| `C284` | `c284_aes_xts_sector_tweak_reuse_malleability.py` | `symmetric_hash` | `model` | `self-built` | `self_check` | C199: Disk Encryption AES-XTS Snapshot-Diff Block-Splicing Malleability |
-| `C285` | `c285_chacha20_poly1305_r_clamp_verification.py` | `symmetric_hash` | `attack` | `library` | `published_constant` | C200: RFC 8439 Poly1305 Unclamped Key-Forging vs Clamped Key Control |
-| `C286` | `c286_macsec_pn_exhaustion_sak_rotation.py` | `symmetric_hash` | `model` | `self-built` | `self_check` | C201: MACsec (802.1AE) 32-Bit Packet-Number Exhaustion Without XPN/SAK Rotation |
-| `C287` | `c287_zk_recursive_snark_frozen_heart_fiat_shamir.py` | `symmetric_hash` | `model` | `self-built` | `self_check` | C202: Recursive SNARK "Frozen Heart" Fiat-Shamir Missing Public-Input Absorption |
-| `C288` | `c288_wycheproof_aes_gcm_edge_cases.py` | `symmetric_hash` | `model` | `library` | `self_check` | C203: Project Wycheproof Real-Library Conformance — AES-GCM Edge Cases |
-| `C289` | `c289_wycheproof_chacha20_poly1305_rfc8439.py` | `symmetric_hash` | `model` | `library` | `self_check` | C204: Project Wycheproof Real-Library Conformance — ChaCha20-Poly1305 RFC 8439 |
-| `C290` | `c290_wycheproof_aes_ccm_conformance.py` | `symmetric_hash` | `model` | `library` | `published_constant` | C205: Wycheproof AES-128-CCM Conformance & Tag Rejection |
-| `C291` | `c291_wycheproof_aes_ocb3_conformance.py` | `symmetric_hash` | `model` | `library` | `published_constant` | C206: Wycheproof AES-128-OCB3 Conformance & Tag Rejection |
-| `C292` | `c292_wycheproof_aes_gcmsiv_conformance.py` | `symmetric_hash` | `model` | `library` | `published_constant` | C207: Wycheproof AES-256-GCM-SIV Conformance & Tag Rejection |
-| `C293` | `c293_rfc3394_aes_keywrap_conformance.py` | `symmetric_hash` | `model` | `library` | `self_check` | C208: RFC 3394 AES-128 Key Wrap Official Vector Conformance |
-| `C294` | `c294_hpke_nonce_reuse_export.py` | `symmetric_hash` | `model` | `library` | `self_check` | C209 [MODEL]: HPKE (RFC 9180) Encryption Context, Vector Conformance & Seq Overflow Guard. |
-| `C295` | `c295_aead_invisible_salamanders_key_commit_attack.py` | `symmetric_hash` | `attack` | `library` | `self_check` | C210: AEAD Invisible Salamanders key-commitment failure attack. |
-| `C296` | `c296_aes_gcm_siv_nonce_misuse_ghash_attack.py` | `symmetric_hash` | `attack` | `library` | `self_check` | C211: AES-GCM nonce-reuse XOR leak vs AES-GCM-SIV synthetic nonce guard. |
-| `C297` | `c297_aes_xts_sector_tweak_reuse_attack.py` | `symmetric_hash` | `attack` | `library` | `self_check` | C212: AES-XTS sector tweak reuse attack. |
-| `C298` | `c298_poly1305_s_carry_wrap_attack.py` | `symmetric_hash` | `attack` | `library` | `self_check` | C213: Poly1305 final (a + s) mod 2^128 carry-wrap bug + RFC 8439 vector. |
-| `C299` | `c299_ascon_sponge_nonce_misuse_state_attack.py` | `symmetric_hash` | `attack` | `self-built` | `self_check` | C214: Ascon sponge nonce-misuse keystream XOR leak attack. |
-| `C300` | `c300_aes_gcm_nonce_reuse.py` | `symmetric_hash` | `attack` | `library` | `self_check` | C215: AES-GCM Nonce-Reuse (Joux's Forbidden Attack). |
-| `C301` | `c301_chacha20_poly1305_nonce_reuse.py` | `symmetric_hash` | `attack` | `library` | `self_check` | C216: ChaCha20-Poly1305 Nonce-Reuse Poly1305 Key Recovery & Forgery. |
-| `C302` | `c302_aes_gcm_multiblock_aad.py` | `symmetric_hash` | `attack` | `library` | `self_check` | C217: AES-GCM Forbidden-Attack Multi-Block + Non-Empty AAD Forgery. |
-| `C303` | `c303_aes_gcm_short_nonce_collision.py` | `symmetric_hash` | `attack` | `library` | `self_check` | C218: AES-GCM Short (20-bit) Nonce Birthday Collision & Keystream Recovery |
-| `C304` | `c304_aead_invisible_salamander_commitment.py` | `symmetric_hash` | `attack` | `self-built` | `self_check` | C219: AEAD Key-Commitment (Invisible Salamander) vs. Committing Tag Binding |
-| `C305` | `c305_sponge_mac_state_continuation.py` | `symmetric_hash` | `attack` | `self-built` | `self_check` | C220: Unpadded Sponge-Hash MAC State-Continuation Forgery vs. Keyed BLAKE2b |
-| `C306` | `c306_aes_cbcr_arbitrary_forgery.py` | `symmetric_hash` | `attack` | `library` | `self_check` | C221: AES-CBC-R — Arbitrary Ciphertext Forgery via Padding Oracle |
-| `C307` | `c307_aes128_2r_structural_diff.py` | `symmetric_hash` | `attack` | `library` | `self_check` | C222: AES-128 2-Round Structural Zero-Difference (Impossible-Differential) Distinguisher |
-| `C308` | `c308_frost_nonce_reuse.py` | `symmetric_hash` | `attack` | `vector` | `external_vector` | C223: 2-of-3 FROST (RFC 9591) Nonce-Reuse Key Recovery & Fresh-Nonce Control. |
+| `C248` | `c248_recursive_snark_limb_overflow.py` | `symmetric_hash` | `model` | `self-built` | `self_check` | C248 [MODEL]: Recursive SNARK Verifier Public-Input Limb Overflow. |
+| `C249` | `c249_aes_ctr_nonce_reuse.py` | `symmetric_hash` | `attack` | `library` | `self_check` | C249: AES-CTR Nonce-Reuse Keystream Recovery (Many-Time Pad). |
+| `C250` | `c250_aes_gcm_non96_iv.py` | `symmetric_hash` | `model` | `library` | `self_check` | C250: AES-GCM Non-96-bit IV GHASH Collision Demo. |
+| `C251` | `c251_chacha20_nonce_reuse.py` | `symmetric_hash` | `attack` | `library` | `self_check` | C251: ChaCha20 Stream-Cipher Nonce-Reuse Keystream Recovery (Two-Time Pad). |
+| `C252` | `c252_siv_nonce_misuse_resistant.py` | `symmetric_hash` | `attack` | `library` | `self_check` | C252: Nonce-Misuse-Resistant Synthetic-IV (SIV) AEAD Concept Demo. |
+| `C253` | `c253_chacha20_aad_tag_integrity.py` | `symmetric_hash` | `model` | `library` | `self_check` | C253: ChaCha20-Poly1305 AAD Tampering & Tag-Corruption Rejection. |
+| `C254` | `c254_aes_gcm_tag_truncation.py` | `symmetric_hash` | `model` | `library` | `self_check` | C254: AES-GCM Tag Truncation Blind Forgery |
+| `C255` | `c255_aead_key_commitment.py` | `symmetric_hash` | `model` | `library` | `self_check` | C255: AEAD Key Commitment (SHA-256 Key-Commitment Tag) |
+| `C256` | `c256_aes_gcm_zero_iv_leak.py` | `symmetric_hash` | `attack` | `library` | `self_check` | C256: AES-GCM Fixed/Zero-IV Deterministic Ciphertext Equality Leak |
+| `C257` | `c257_aes_gmac_aad_only.py` | `symmetric_hash` | `model` | `library` | `self_check` | C257: AES-GMAC (AAD-Only Authentication with Empty Plaintext) |
+| `C258` | `c258_aes_key_wrap_rfc3394.py` | `symmetric_hash` | `model` | `library` | `self_check` | C258: RFC 3394 AES Key Wrap Integrity & Tamper Rejection |
+| `C259` | `c259_poly1305_mac_standalone.py` | `symmetric_hash` | `model` | `library` | `self_check` | C259: Standalone Poly1305 One-Time MAC Integrity & Tamper Rejection |
+| `C260` | `c260_aes_key_wrap_with_padding.py` | `symmetric_hash` | `model` | `library` | `self_check` | C260: RFC 5649 AES Key Wrap with Padding (Non-Aligned Key Lengths) |
+| `C261` | `c261_aes_ccm_aead.py` | `symmetric_hash` | `attack` | `library` | `self_check` | C261: RFC 3610 AES-256-CCM Authenticated Encryption |
+| `C262` | `c262_aes_gcmsiv_nonce_misuse.py` | `symmetric_hash` | `model` | `library` | `self_check` | C262: RFC 8452 AES-256-GCM-SIV Nonce-Misuse Resistance |
+| `C263` | `c263_aes_ocb3_aead.py` | `symmetric_hash` | `attack` | `library` | `self_check` | C263: RFC 7253 AES-256-OCB3 Authenticated Encryption |
+| `C264` | `c264_aes_gcm_siv_vs_gcm_nonce_reuse.py` | `symmetric_hash` | `attack` | `library` | `self_check` | C264: AES-GCM Nonce-Reuse Keystream Recovery vs AES-GCM-SIV Resistance |
+| `C265` | `c265_chacha20_poly1305_poly_key_reuse.py` | `symmetric_hash` | `model` | `self-built` | `self_check` | C265: Poly1305 One-Time Key Reuse MAC Forgery |
+| `C266` | `c266_aes_ctr_counter_wrap_reuse.py` | `symmetric_hash` | `attack` | `library` | `self_check` | C266: AES-CTR Small-Counter (8-bit) Wraparound Keystream Reuse |
+| `C267` | `c267_aes_gcm_zero_ghash_key_forgery.py` | `symmetric_hash` | `attack` | `library` | `self_check` | C267: AES-GCM Zero GHASH Subkey (H = 0) Universal Tag Forgery |
+| `C268` | `c268_mldsa_nonce_reuse_recovery.py` | `symmetric_hash` | `model` | `self-built` | `self_check` | C268: Dilithium / ML-DSA Masking-Nonce Reuse Secret-Key Recovery |
+| `C269` | `c269_aes_gcm_gf2_128_root_recovery.py` | `symmetric_hash` | `model` | `self-built` | `self_check` | C269: AES-GCM Forbidden Attack — Exact GF(2^128) GHASH Key Recovery |
+| `C270` | `c270_aead_partitioning_oracle.py` | `symmetric_hash` | `model` | `self-built` | `self_check` | C270: AEAD Multi-Key Partitioning-Oracle Key Recovery (Len-Grubbs-Ristenpart'21) |
+| `C271` | `c271_aead_stream_reorder_truncation.py` | `symmetric_hash` | `model` | `library` | `self_check` | C271: Streaming AEAD Chunk Reordering & Truncation vs. STREAM AAD Binding |
+| `C272` | `c272_aead_counter_wrap_rekey.py` | `symmetric_hash` | `model` | `library` | `self_check` | C272: AEAD Transport 16-Bit Sequence-Counter Nonce Wrap-Around vs. Rekey Limit |
+| `C273` | `c273_aead_tag_truncation_amp.py` | `symmetric_hash` | `model` | `self-built` | `self_check` | C273: AEAD Tag-Truncation Forgery Amplification (12-Bit Tag vs. 128-Bit Tag) |
+| `C274` | `c274_aes_xts_sector_swap_malleability.py` | `symmetric_hash` | `model` | `library` | `self_check` | C274: AES-XTS Disk-Encryption Tweak-Reuse Block-Swapping Malleability vs. AEAD |
+| `C275` | `c275_bidirectional_aead_nonce_clash.py` | `symmetric_hash` | `model` | `library` | `self_check` | C275: Bidirectional AEAD Shared-Key Counter Nonce Clash vs. Directional HKDF |
+| `C276` | `c276_aead_aad_omission_replay.py` | `symmetric_hash` | `model` | `library` | `self_check` | C276: AEAD Unauthenticated Associated-Data (AAD) Omission Cross-Tenant Replay |
+| `C277` | `c277_aes_gcm_forged_tag_from_h.py` | `symmetric_hash` | `model` | `self-built` | `self_check` | C277: AES-GCM Arbitrary Tag Forgery After Nonce-Reuse GHASH Key (`H`) Recovery |
+| `C278` | `c278_aead_multimsg_crib_drag.py` | `symmetric_hash` | `model` | `library` | `self_check` | C278: Multi-Message AEAD Nonce-Reuse Keystream Crib-Dragging Recovery |
+| `C279` | `c279_aes_gcm_siv_polyval_key_reuse_forgery.py` | `symmetric_hash` | `model` | `self-built` | `self_check` | C279: AES-GCM-SIV / POLYVAL Auth-Key Reuse Forgery |
+| `C280` | `c280_aes_ocb2_minimal_block_forgery.py` | `symmetric_hash` | `model` | `self-built` | `self_check` | C280: AES-OCB2 Minimal-Block Forgery (Inoue-Minematsu Attack) |
+| `C281` | `c281_chacha20_poly1305_invisible_salamanders.py` | `symmetric_hash` | `model` | `self-built` | `self_check` | C281: AEAD Key-Committing Failure ("Invisible Salamanders") |
+| `C282` | `c282_acorn_ascon_nonce_misuse_state_recovery.py` | `symmetric_hash` | `model` | `self-built` | `self_check` | C282: Ascon / Duplex-Sponge AEAD Nonce-Reuse Keystream Leak |
+| `C283` | `c283_aes_gcm_short_tag_truncation_forgery.py` | `symmetric_hash` | `model` | `self-built` | `self_check` | C283: Truncated AES-GCM Tag Forgery (Ferguson's Attack Principle) |
+| `C284` | `c284_aes_xts_sector_tweak_reuse_malleability.py` | `symmetric_hash` | `model` | `self-built` | `self_check` | C284: Disk Encryption AES-XTS Snapshot-Diff Block-Splicing Malleability |
+| `C285` | `c285_chacha20_poly1305_r_clamp_verification.py` | `symmetric_hash` | `attack` | `library` | `published_constant` | C285: RFC 8439 Poly1305 Unclamped Key-Forging vs Clamped Key Control |
+| `C286` | `c286_macsec_pn_exhaustion_sak_rotation.py` | `symmetric_hash` | `model` | `self-built` | `self_check` | C286: MACsec (802.1AE) 32-Bit Packet-Number Exhaustion Without XPN/SAK Rotation |
+| `C287` | `c287_zk_recursive_snark_frozen_heart_fiat_shamir.py` | `symmetric_hash` | `model` | `self-built` | `self_check` | C287: Recursive SNARK "Frozen Heart" Fiat-Shamir Missing Public-Input Absorption |
+| `C288` | `c288_wycheproof_aes_gcm_edge_cases.py` | `symmetric_hash` | `model` | `library` | `self_check` | C288: Project Wycheproof Real-Library Conformance — AES-GCM Edge Cases |
+| `C289` | `c289_wycheproof_chacha20_poly1305_rfc8439.py` | `symmetric_hash` | `model` | `library` | `self_check` | C289: Project Wycheproof Real-Library Conformance — ChaCha20-Poly1305 RFC 8439 |
+| `C290` | `c290_wycheproof_aes_ccm_conformance.py` | `symmetric_hash` | `model` | `library` | `published_constant` | C290: Wycheproof AES-128-CCM Conformance & Tag Rejection |
+| `C291` | `c291_wycheproof_aes_ocb3_conformance.py` | `symmetric_hash` | `model` | `library` | `published_constant` | C291: Wycheproof AES-128-OCB3 Conformance & Tag Rejection |
+| `C292` | `c292_wycheproof_aes_gcmsiv_conformance.py` | `symmetric_hash` | `model` | `library` | `published_constant` | C292: Wycheproof AES-256-GCM-SIV Conformance & Tag Rejection |
+| `C293` | `c293_rfc3394_aes_keywrap_conformance.py` | `symmetric_hash` | `model` | `library` | `self_check` | C293: RFC 3394 AES-128 Key Wrap Official Vector Conformance |
+| `C294` | `c294_hpke_nonce_reuse_export.py` | `symmetric_hash` | `model` | `library` | `self_check` | C294 [MODEL]: HPKE (RFC 9180) Encryption Context, Vector Conformance & Seq Overflow Guard. |
+| `C295` | `c295_aead_invisible_salamanders_key_commit_attack.py` | `symmetric_hash` | `attack` | `library` | `self_check` | C295: AEAD Invisible Salamanders key-commitment failure attack. |
+| `C296` | `c296_aes_gcm_siv_nonce_misuse_ghash_attack.py` | `symmetric_hash` | `attack` | `library` | `self_check` | C296: AES-GCM nonce-reuse XOR leak vs AES-GCM-SIV synthetic nonce guard. |
+| `C297` | `c297_aes_xts_sector_tweak_reuse_attack.py` | `symmetric_hash` | `attack` | `library` | `self_check` | C297: AES-XTS sector tweak reuse attack. |
+| `C298` | `c298_poly1305_s_carry_wrap_attack.py` | `symmetric_hash` | `attack` | `library` | `self_check` | C298: Poly1305 final (a + s) mod 2^128 carry-wrap bug + RFC 8439 vector. |
+| `C299` | `c299_ascon_sponge_nonce_misuse_state_attack.py` | `symmetric_hash` | `attack` | `self-built` | `self_check` | C299: Ascon sponge nonce-misuse keystream XOR leak attack. |
+| `C300` | `c300_aes_gcm_nonce_reuse.py` | `symmetric_hash` | `attack` | `library` | `self_check` | C300: AES-GCM Nonce-Reuse (Joux's Forbidden Attack). |
+| `C301` | `c301_chacha20_poly1305_nonce_reuse.py` | `symmetric_hash` | `attack` | `library` | `self_check` | C301: ChaCha20-Poly1305 Nonce-Reuse Poly1305 Key Recovery & Forgery. |
+| `C302` | `c302_aes_gcm_multiblock_aad.py` | `symmetric_hash` | `attack` | `library` | `self_check` | C302: AES-GCM Forbidden-Attack Multi-Block + Non-Empty AAD Forgery. |
+| `C303` | `c303_aes_gcm_short_nonce_collision.py` | `symmetric_hash` | `attack` | `library` | `self_check` | C303: AES-GCM Short (20-bit) Nonce Birthday Collision & Keystream Recovery |
+| `C304` | `c304_aead_invisible_salamander_commitment.py` | `symmetric_hash` | `attack` | `self-built` | `self_check` | C304: AEAD Key-Commitment (Invisible Salamander) vs. Committing Tag Binding |
+| `C305` | `c305_sponge_mac_state_continuation.py` | `symmetric_hash` | `attack` | `self-built` | `self_check` | C305: Unpadded Sponge-Hash MAC State-Continuation Forgery vs. Keyed BLAKE2b |
+| `C306` | `c306_aes_cbcr_arbitrary_forgery.py` | `symmetric_hash` | `attack` | `library` | `self_check` | C306: AES-CBC-R — Arbitrary Ciphertext Forgery via Padding Oracle |
+| `C307` | `c307_aes128_2r_structural_diff.py` | `symmetric_hash` | `attack` | `library` | `self_check` | C307: AES-128 2-Round Structural Zero-Difference (Impossible-Differential) Distinguisher |
+| `C308` | `c308_frost_nonce_reuse.py` | `symmetric_hash` | `attack` | `vector` | `external_vector` | C308: 2-of-3 FROST (RFC 9591) Nonce-Reuse Key Recovery & Fresh-Nonce Control. |
 | `C309` | `c309_gcm_multiblock_forgery_from_h.py` | `symmetric_hash` | `attack` | `self-built` | `self_check` | C309: Gcm Multiblock Forgery From H (NAEAD01) |
 | `C310` | `c310_gcm_non96_iv_collision.py` | `symmetric_hash` | `attack` | `self-built` | `self_check` | C310: Gcm Non96 Iv Collision (NAEAD02) |
 | `C311` | `c311_gcm_siv_polyval_key_reuse.py` | `symmetric_hash` | `attack` | `self-built` | `self_check` | C311: Gcm Siv Polyval Key Reuse (NAEAD03) |
@@ -1080,94 +1080,94 @@
 | `C323` | `c323_aead_rekey_counter_wrap.py` | `symmetric_hash` | `attack` | `library` | `self_check` | C323: Aead Rekey Counter Wrap (NAEAD15) |
 | `C324` | `c324_siv_nonce_misuse_resistance_test.py` | `symmetric_hash` | `attack` | `library` | `self_check` | C324: Siv Nonce Misuse Resistance Test (NAEAD16) |
 | `C325` | `c325_poly1305_poly_key_reuse_gcm.py` | `symmetric_hash` | `attack` | `self-built` | `self_check` | C325: Poly1305 Poly Key Reuse Gcm (NAEAD17) |
-| `C326` | `c326_rsa_bleichenbacher_million_msg_interval_shrink.py` | `rsa_factoring` | `model` | `self-built` | `self_check` | C224: Bleichenbacher Million-Message Interval Shrinkage |
-| `C327` | `c327_accumulators_rsa_missing_coprime_poe.py` | `rsa_factoring` | `model` | `self-built` | `self_check` | C225: RSA Cryptographic Accumulator Missing Proof-of-Exponentiation Check |
-| `C328` | `c328_pkcs11_cka_extractable_policy_guard.py` | `rsa_factoring` | `model` | `self-built` | `self_check` | C226 [MODEL]: PKCS#11 HSM `CKA_EXTRACTABLE=False` & `CKA_SENSITIVE=True` Policy Guard. |
-| `C329` | `c329_rsa_pkcs1_padding_oracle.py` | `rsa_factoring` | `model` | `self-built` | `self_check` | C227: RSA PKCS#1 v1.5 Bleichenbacher padding oracle attack. |
-| `C330` | `c330_rsa_sliding_window_flush_reload.py` | `rsa_factoring` | `model` | `self-built` | `self_check` | C228: RSA sliding-window Flush+Reload side-channel attack. |
-| `C331` | `c331_utf8_overlong_encoding_traversal.py` | `rsa_factoring` | `model` | `self-built` | `self_check` | C229: UTF-8 overlong encoding path-traversal attack. |
-| `C332` | `c332_roca_weak_prime_fingerprint.py` | `rsa_factoring` | `model` | `self-built` | `self_check` | C230: ROCA (CVE-2017-15361) weak-prime fingerprint detection. |
-| `C333` | `c333_rsa_partial_key_exposure.py` | `rsa_factoring` | `model` | `self-built` | `self_check` | C231: RSA partial key exposure (d LSBs) attack. |
-| `C334` | `c334_manger_oaep_b_oracle.py` | `rsa_factoring` | `model` | `self-built` | `self_check` | C232: Manger's RSA-OAEP B-oracle attack vs constant-time uniform error. |
-| `C335` | `c335_rsa_small_crt_dp_exponent.py` | `rsa_factoring` | `model` | `self-built` | `self_check` | C233: RSA small CRT exponent dp factoring attack. |
-| `C336` | `c336_c2a_verify.py` | `rsa_factoring` | `model` | `self-built` | `self_check` | C234 (RSA-896) and C2A (RSA-250) Published Factorization Verification. |
-| `C337` | `c337_factoring_ladder.py` | `rsa_factoring` | `model` | `self-built` | `self_check` | C235: Scaled RSA Factoring Ladder (Pollard's rho + Brent) across 35-bit, 48-bit, and 60-bit semiprimes. |
-| `C338` | `c338_batch_gcd.py` | `rsa_factoring` | `model` | `library` | `self_check` | C236: Shared-Prime Key Corpus (Batch GCD via Product Tree & Remainder Tree). |
-| `C339` | `c339_wiener_sweep.py` | `rsa_factoring` | `model` | `self-built` | `self_check` | C237: Wiener Small-d Attack Sweep across delta in {0.20, 0.25, 0.28, 0.30, 0.33, 0.40}. |
-| `C340` | `c340_rsa_pss_vs_pkcs1v15.py` | `rsa_factoring` | `model` | `library` | `self_check` | C238: RSA-PSS Randomized Salt vs PKCS#1 v1.5 Deterministic Signature Comparison. |
-| `C341` | `c341_wiener_vs_bd_boundary.py` | `rsa_factoring` | `model` | `library` | `self_check` | C239: RSA Small-d Boundary Summary (Wiener 0.25 vs Boneh-Durfee 0.292). |
-| `C342` | `c342_pollard_rho_dlog.py` | `rsa_factoring` | `model` | `self-built` | `self_check` | C240: Pollard's Rho Discrete-Log Attack (Floyd Cycle-Finding). |
-| `C343` | `c343_rsa_cross_mode_confusion.py` | `rsa_factoring` | `model` | `library` | `self_check` | C241: RSA PKCS#1 v1.5 Cross-Mode Padding Confusion (0x00 0x02 vs 0x00 0x01). |
-| `C344` | `c344_rsa_e3_low_msg.py` | `rsa_factoring` | `attack` | `library` | `self_check` | C242: RSA e=3 Low-Message Cube-Root Attack (Single Ciphertext, No Broadcast). |
-| `C345` | `c345_rsa_pss_salt_length.py` | `rsa_factoring` | `model` | `library` | `self_check` | C243: RSA-PSS Salt Length (salt_length=0 Deterministic vs MAX_LENGTH) |
-| `C346` | `c346_rsa_oaep_label_binding.py` | `rsa_factoring` | `model` | `library` | `self_check` | C244: RSA-OAEP Label Context Binding |
-| `C347` | `c347_rsa_oaep_ind_cpa.py` | `rsa_factoring` | `model` | `library` | `self_check` | C245: RSA-2048 OAEP IND-CPA Randomization & Ciphertext Tamper Rejection |
-| `C348` | `c348_dixon_random_squares.py` | `rsa_factoring` | `model` | `self-built` | `self_check` | C246: Dixon's Random Squares Factoring Attack |
-| `C349` | `c349_rsa_common_prime_multi_target.py` | `rsa_factoring` | `attack` | `library` | `self_check` | C247: Multi-Target RSA Shared-Prime GCD Corpus Attack (50 Keys) |
-| `C350` | `c350_rsa_degenerate_e1.py` | `rsa_factoring` | `attack` | `library` | `self_check` | C248: RSA Degenerate Exponent (e = 1) Trivial Encryption & Signature Forgery |
-| `C351` | `c351_rsa_multi_prime_shared_factor.py` | `rsa_factoring` | `attack` | `library` | `self_check` | C249: Multi-Prime RSA (N = p*q*r) Shared-Factor GCD Corpus Recovery |
-| `C352` | `c352_rsa_reused_prime_different_e.py` | `rsa_factoring` | `attack` | `library` | `self_check` | C250: RSA Shared-Prime Cross-Key Private-Exponent Recovery |
-| `C353` | `c353_roca_primorial_factoring.py` | `rsa_factoring` | `model` | `self-built` | `self_check` | C251: ROCA (CVE-2017-15361) Primorial-Structured RSA Prime Factoring |
-| `C354` | `c354_noisy_robot_bleichenbacher_oracle.py` | `rsa_factoring` | `model` | `self-built` | `self_check` | C252: Noise-Resilient Bleichenbacher / ROBOT Padding Oracle Attack |
-| `C355` | `c355_rsa_small_crt_dp_gcd.py` | `rsa_factoring` | `model` | `self-built` | `self_check` | C253: RSA Small CRT Exponent (d_p) Factorization via Fermat-GCD Search |
-| `C356` | `c356_rsa_partial_key_msb_d.py` | `rsa_factoring` | `model` | `self-built` | `self_check` | C254: RSA Partial Key Exposure — Recovering Private Exponent `d` from Top Half of `d` |
-| `C357` | `c357_blind_rsa_factor_reuse_link.py` | `rsa_factoring` | `model` | `self-built` | `self_check` | C255: Blind-RSA (RFC 9474) Unlinkability Break on Blinding-Factor Reuse |
-| `C358` | `c358_drown_cross_protocol_rsa.py` | `rsa_factoring` | `model` | `self-built` | `self_check` | C256: TLS 1.2 DROWN Cross-Protocol Shared-RSA-Key Oracle Decryption |
-| `C359` | `c359_noisy_manger_oaep_oracle.py` | `rsa_factoring` | `model` | `self-built` | `self_check` | C257: RSA-OAEP Manger's Attack with Noisy (>= B) Timing Oracle |
-| `C360` | `c360_pss_zero_constant_refresh.py` | `rsa_factoring` | `model` | `self-built` | `self_check` | C258: Proactive Secret Sharing (PSS) Missing Zero-Constant Refresh Check |
-| `C361` | `c361_rsa_sign_decrypt_key_reuse.py` | `rsa_factoring` | `model` | `self-built` | `self_check` | C259: RSA Key Reuse Across Signing & Decryption — Blinding Decryption Oracle |
-| `C362` | `c362_iot_batch_gcd_shared_prime.py` | `rsa_factoring` | `model` | `self-built` | `self_check` | C260: Embedded IoT Shared-Entropy RSA Multi-Target Batch-GCD Recovery |
-| `C363` | `c363_bleichenbacher_si_narrowing.py` | `rsa_factoring` | `model` | `self-built` | `self_check` | C261: RSA-PKCS#1 v1.5 Bleichenbacher Adaptive `s_i` Interval-Narrowing Step |
-| `C364` | `c364_rsa_d_to_pq_miller_rabin.py` | `rsa_factoring` | `model` | `self-built` | `self_check` | C262: RSA Factoring `(N, e, d) -> (p, q)` via Miller-Rabin Square-Root Extraction |
-| `C365` | `c365_rsa_oaep_label_confusion.py` | `rsa_factoring` | `model` | `self-built` | `self_check` | C263: RSA-OAEP Ignored Label (`lHash`) Cross-Context Ciphertext Confusion |
-| `C366` | `c366_rsa_imbalanced_prime_rho.py` | `rsa_factoring` | `model` | `self-built` | `self_check` | C264: Imbalanced RSA Primes (`p << q`) Fast Pollard-Rho Factoring Exposure |
-| `C367` | `c367_rsa_pkcs1_short_ps_check.py` | `rsa_factoring` | `attack` | `self-built` | `self_check` | C265: RSA-PKCS#1 v1.5 Missing Minimum Padding-Length Check (`len(PS) >= 8`) |
-| `C368` | `c368_rsa_common_modulus_bezout.py` | `rsa_factoring` | `model` | `self-built` | `self_check` | C266: RSA Multi-Recipient Common-Modulus Bezout Recovery (`gcd(e_1, e_2) = 1`) |
-| `C369` | `c369_blind_rsa_unblinded_factor_oracle_forgery.py` | `rsa_factoring` | `model` | `self-built` | `self_check` | C267: Blind RSA Homomorphic Multiplicative Forgery vs. RFC 9474 RSABSSA |
-| `C370` | `c370_rsa_wiener_large_e_continued_fractions.py` | `rsa_factoring` | `model` | `self-built` | `self_check` | C268: RSA 2048-bit Small-d Continued-Fraction Factoring (Wiener) |
-| `C371` | `c371_pollard_kangaroo_bounded_dlog.py` | `rsa_factoring` | `model` | `self-built` | `self_check` | C269: Pollard's Kangaroo (Lambda) Bounded-Range Discrete Logarithm |
-| `C372` | `c372_williams_p_plus_1_lucas_factoring.py` | `rsa_factoring` | `model` | `self-built` | `self_check` | C270: Williams' p+1 Factoring via Lucas Sequences |
-| `C373` | `c373_rsa_rabin_chosen_ciphertext_root_factoring.py` | `rsa_factoring` | `model` | `self-built` | `self_check` | C271: Rabin Cryptosystem Chosen-Ciphertext Square-Root Factoring |
-| `C374` | `c374_rsa_bleichenbacher_06_cube_root_forge.py` | `rsa_factoring` | `model` | `self-built` | `self_check` | C272: Bleichenbacher '06 — Forging RSA-2048 Signatures with Just a Cube Root |
-| `C375` | `c375_rsa_parity_lsb_binary_search_decrypt.py` | `rsa_factoring` | `model` | `self-built` | `self_check` | C273: Decrypting RSA Using ONLY a 1-Bit "Is Plaintext Even or Odd?" Oracle |
-| `C376` | `c376_tls_drown_sslv2_bleichenbacher_cross_protocol.py` | `rsa_factoring` | `model` | `self-built` | `self_check` | C274: DROWN Cross-Protocol SSLv2 Bleichenbacher Key Reuse Attack |
-| `C377` | `c377_tls_freak_export_rsa_512_factoring.py` | `rsa_factoring` | `model` | `self-built` | `self_check` | C275: FREAK (CVE-2015-0204) Export RSA Downgrade & Ephemeral Key Factoring |
-| `C378` | `c378_hsm_pkcs11_cka_extractable_wrap_leak.py` | `rsa_factoring` | `model` | `self-built` | `self_check` | C276: PKCS#11 HSM CKA_WRAP + CKA_DECRYPT Key-Extraction Conflict |
-| `C379` | `c379_pkcs11_hsm_wrap_key_attribute_oracle.py` | `rsa_factoring` | `model` | `self-built` | `self_check` | C277: PKCS#11 HSM `C_WrapKey` Attribute-Conflict Key Extraction Oracle |
-| `C380` | `c380_rsa_crt_qinv_sign_leak_attack.py` | `rsa_factoring` | `attack` | `library` | `self_check` | C278: RSA-CRT qinv fault leak (gcd(sig^e - m, n) -> p) vs post-sign verify. |
-| `C381` | `c381_pkcs1_digestinfo_null_injection_attack.py` | `rsa_factoring` | `attack` | `self-built` | `self_check` | C279: PKCS#1 v1.5 DigestInfo ASN.1 NULL-parameter injection attack. |
-| `C382` | `c382_rsa_multiprime_unbalanced_factor_attack.py` | `rsa_factoring` | `attack` | `self-built` | `self_check` | C280: RSA multi-prime unbalanced factor attack. |
-| `C383` | `c383_rsa_pss_zero_salt_deterministic_attack.py` | `rsa_factoring` | `attack` | `library` | `self_check` | C281: RSA-PSS zero-salt deterministic signature vs random-salt PSS guard. |
-| `C384` | `c384_iot_batch_gcd_shared_prime_attack.py` | `rsa_factoring` | `attack` | `self-built` | `self_check` | C282: IoT batch-GCD shared-prime RSA factoring attack. |
-| `C385` | `c385_rsa_shared_prime_weak_rng_attack.py` | `rsa_factoring` | `attack` | `self-built` | `self_check` | C283: RSA shared-prime weak RNG factoring attack. |
-| `C386` | `c386_rsa_e3_cube_root_unpadded_attack.py` | `rsa_factoring` | `attack` | `library` | `self_check` | C284: RSA e=3 unpadded cube-root attack vs RSA-OAEP padding. |
-| `C387` | `c387_common_modulus.py` | `rsa_factoring` | `attack` | `library` | `self_check` | C285: RSA Common Modulus Attack (2048-bit, 200 seeded trials). |
-| `C388` | `c388_fermat_close_primes.py` | `rsa_factoring` | `attack` | `self-built` | `self_check` | C286: Fermat's Close-Prime RSA Factorization (2048-bit, \|p - q\| < 2^520, 20 seeded trials). |
-| `C389` | `c389_e3_sig_forgery.py` | `rsa_factoring` | `attack` | `library` | `self_check` | C287: Bleichenbacher e=3 Signature Forgery (Lax PKCS#1 v1.5 Verifier, 2048-bit). |
-| `C390` | `c390_weak_prng_rsa.py` | `rsa_factoring` | `attack` | `library` | `self_check` | C288: Weak-PRNG RSA Shared-Prime Keygen Attack. |
-| `C391` | `c391_textbook_rsa_homomorphism.py` | `rsa_factoring` | `attack` | `library` | `self_check` | C289: Textbook RSA Multiplicative Homomorphism & Existential Signature Forgery. |
-| `C392` | `c392_manger_oracle.py` | `rsa_factoring` | `attack` | `library` | `self_check` | C290: RSA-OAEP Manger's Attack (1-Bit >= B Oracle) vs Uniform-Error Control. |
-| `C393` | `c393_rsa_leaked_dp.py` | `rsa_factoring` | `attack` | `library` | `self_check` | C291: RSA-CRT Prime Recovery from Leaked d_p Only. |
-| `C394` | `c394_pollard_p_minus_1.py` | `rsa_factoring` | `attack` | `library` | `self_check` | C292: Pollard's p - 1 Smooth-Prime RSA Factoring. |
-| `C395` | `c395_williams_p_plus_1.py` | `rsa_factoring` | `attack` | `library` | `self_check` | C293: Williams' p + 1 Smooth-Order RSA Factoring (Lucas Sequences). |
-| `C396` | `c396_lenstra_ecm.py` | `rsa_factoring` | `attack` | `library` | `self_check` | C294: Lenstra Elliptic-Curve Method (ECM) Small-Factor Extraction. |
-| `C397` | `c397_rsa_blind_sig_forgery.py` | `rsa_factoring` | `attack` | `library` | `self_check` | C295: Textbook RSA Unconstrained Blind-Signature Forgery |
-| `C398` | `c398_rsa_leaked_d_factoring.py` | `rsa_factoring` | `attack` | `library` | `self_check` | C296: RSA Factoring from Leaked (N, e, d) via Square-Root of Unity |
-| `C399` | `c399_rabin_cca_factoring.py` | `rsa_factoring` | `attack` | `library` | `self_check` | C297: Rabin (e = 2) Chosen-Ciphertext Factoring Attack |
-| `C400` | `c400_rsa_leaked_phi_factoring.py` | `rsa_factoring` | `attack` | `library` | `self_check` | C298: RSA-2048 Closed-Form Factoring from Leaked phi(N) |
-| `C401` | `c401_pollard_pm1_factoring.py` | `rsa_factoring` | `attack` | `library` | `self_check` | C299: Pollard's p-1 Factoring on B-Smooth RSA Primes |
-| `C402` | `c402_pollard_rho_dlog.py` | `rsa_factoring` | `attack` | `library` | `self_check` | C300: Pollard's Rho Discrete Logarithm (Floyd Cycle Detection) |
-| `C403` | `c403_rsa_small_m_cuberoot.py` | `rsa_factoring` | `attack` | `library` | `self_check` | C301: RSA e=3 Unpadded Small-Message Cube-Root Recovery |
-| `C404` | `c404_rsa_crt_dp_dq_mismatch.py` | `rsa_factoring` | `attack` | `library` | `self_check` | C302: RSA-CRT dp/dq Fault-Injection Key Recovery |
-| `C405` | `c405_rsa_small_crt_dp.py` | `rsa_factoring` | `attack` | `library` | `self_check` | C303: RSA Small CRT Exponent (dp) Factoring Attack |
-| `C406` | `c406_rsa_pkcs1v15_bleichenbacher_06_cube.py` | `rsa_factoring` | `attack` | `library` | `self_check` | C304: Bleichenbacher '06 RSA e=3 Signature Forgery (Trailing Garbage) |
-| `C407` | `c407_rsa_malleable_unpadded_multiply.py` | `rsa_factoring` | `attack` | `library` | `self_check` | C305: Unpadded RSA Chosen-Ciphertext Multiplicative Blinding Attack |
-| `C408` | `c408_rsa_fermat_imbalanced_shift.py` | `rsa_factoring` | `attack` | `library` | `self_check` | C306: Generalized Fermat Factoring on Small-Ratio Primes (p ~ k*q) |
-| `C409` | `c409_rsa_wiener_small_d_512.py` | `rsa_factoring` | `attack` | `library` | `self_check` | C307: RSA Wiener Continued-Fraction Recovery on 512-bit Small-d Keys |
-| `C410` | `c410_rsa_e3_bleichenbacher_suffix.py` | `rsa_factoring` | `attack` | `self-built` | `self_check` | C308: RSA e=3 Bleichenbacher'06 Cube-Root Signature Forgery with Trailing Garbage |
-| `C411` | `c411_rsa_oaep_mgf1_truncation_attack.py` | `rsa_factoring` | `attack` | `library` | `self_check` | C309: RSA-OAEP MGF1 label/truncation mismatch attack. |
-| `C412` | `c412_bleichenbacher.py` | `rsa_factoring` | `model` | `library` | `self_check` | C310: Bleichenbacher (1998) PKCS#1 v1.5 Padding-Oracle Attack (1024-bit RSA). |
-| `C413` | `c413_rsa_lsb_oracle.py` | `rsa_factoring` | `model` | `library` | `self_check` | C311: RSA LSB / Parity Oracle Attack (1024-bit RSA). |
+| `C326` | `c326_rsa_bleichenbacher_million_msg_interval_shrink.py` | `rsa_factoring` | `model` | `self-built` | `self_check` | C326: Bleichenbacher Million-Message Interval Shrinkage |
+| `C327` | `c327_accumulators_rsa_missing_coprime_poe.py` | `rsa_factoring` | `model` | `self-built` | `self_check` | C327: RSA Cryptographic Accumulator Missing Proof-of-Exponentiation Check |
+| `C328` | `c328_pkcs11_cka_extractable_policy_guard.py` | `rsa_factoring` | `model` | `self-built` | `self_check` | C328 [MODEL]: PKCS#11 HSM `CKA_EXTRACTABLE=False` & `CKA_SENSITIVE=True` Policy Guard. |
+| `C329` | `c329_rsa_pkcs1_padding_oracle.py` | `rsa_factoring` | `model` | `self-built` | `self_check` | C329: RSA PKCS#1 v1.5 Bleichenbacher padding oracle attack. |
+| `C330` | `c330_rsa_sliding_window_flush_reload.py` | `rsa_factoring` | `model` | `self-built` | `self_check` | C330: RSA sliding-window Flush+Reload side-channel attack. |
+| `C331` | `c331_utf8_overlong_encoding_traversal.py` | `rsa_factoring` | `model` | `self-built` | `self_check` | C331: UTF-8 overlong encoding path-traversal attack. |
+| `C332` | `c332_roca_weak_prime_fingerprint.py` | `rsa_factoring` | `model` | `self-built` | `self_check` | C332: ROCA (CVE-2017-15361) weak-prime fingerprint detection. |
+| `C333` | `c333_rsa_partial_key_exposure.py` | `rsa_factoring` | `model` | `self-built` | `self_check` | C333: RSA partial key exposure (d LSBs) attack. |
+| `C334` | `c334_manger_oaep_b_oracle.py` | `rsa_factoring` | `model` | `self-built` | `self_check` | C334: Manger's RSA-OAEP B-oracle attack vs constant-time uniform error. |
+| `C335` | `c335_rsa_small_crt_dp_exponent.py` | `rsa_factoring` | `model` | `self-built` | `self_check` | C335: RSA small CRT exponent dp factoring attack. |
+| `C336` | `c336_c2a_verify.py` | `rsa_factoring` | `model` | `self-built` | `self_check` | C336 (RSA-896) and C2A (RSA-250) Published Factorization Verification. |
+| `C337` | `c337_factoring_ladder.py` | `rsa_factoring` | `model` | `self-built` | `self_check` | C337: Scaled RSA Factoring Ladder (Pollard's rho + Brent) across 35-bit, 48-bit, and 60-bit semiprimes. |
+| `C338` | `c338_batch_gcd.py` | `rsa_factoring` | `model` | `library` | `self_check` | C338: Shared-Prime Key Corpus (Batch GCD via Product Tree & Remainder Tree). |
+| `C339` | `c339_wiener_sweep.py` | `rsa_factoring` | `model` | `self-built` | `self_check` | C339: Wiener Small-d Attack Sweep across delta in {0.20, 0.25, 0.28, 0.30, 0.33, 0.40}. |
+| `C340` | `c340_rsa_pss_vs_pkcs1v15.py` | `rsa_factoring` | `model` | `library` | `self_check` | C340: RSA-PSS Randomized Salt vs PKCS#1 v1.5 Deterministic Signature Comparison. |
+| `C341` | `c341_wiener_vs_bd_boundary.py` | `rsa_factoring` | `model` | `library` | `self_check` | C341: RSA Small-d Boundary Summary (Wiener 0.25 vs Boneh-Durfee 0.292). |
+| `C342` | `c342_pollard_rho_dlog.py` | `rsa_factoring` | `model` | `self-built` | `self_check` | C342: Pollard's Rho Discrete-Log Attack (Floyd Cycle-Finding). |
+| `C343` | `c343_rsa_cross_mode_confusion.py` | `rsa_factoring` | `model` | `library` | `self_check` | C343: RSA PKCS#1 v1.5 Cross-Mode Padding Confusion (0x00 0x02 vs 0x00 0x01). |
+| `C344` | `c344_rsa_e3_low_msg.py` | `rsa_factoring` | `attack` | `library` | `self_check` | C344: RSA e=3 Low-Message Cube-Root Attack (Single Ciphertext, No Broadcast). |
+| `C345` | `c345_rsa_pss_salt_length.py` | `rsa_factoring` | `model` | `library` | `self_check` | C345: RSA-PSS Salt Length (salt_length=0 Deterministic vs MAX_LENGTH) |
+| `C346` | `c346_rsa_oaep_label_binding.py` | `rsa_factoring` | `model` | `library` | `self_check` | C346: RSA-OAEP Label Context Binding |
+| `C347` | `c347_rsa_oaep_ind_cpa.py` | `rsa_factoring` | `model` | `library` | `self_check` | C347: RSA-2048 OAEP IND-CPA Randomization & Ciphertext Tamper Rejection |
+| `C348` | `c348_dixon_random_squares.py` | `rsa_factoring` | `model` | `self-built` | `self_check` | C348: Dixon's Random Squares Factoring Attack |
+| `C349` | `c349_rsa_common_prime_multi_target.py` | `rsa_factoring` | `attack` | `library` | `self_check` | C349: Multi-Target RSA Shared-Prime GCD Corpus Attack (50 Keys) |
+| `C350` | `c350_rsa_degenerate_e1.py` | `rsa_factoring` | `attack` | `library` | `self_check` | C350: RSA Degenerate Exponent (e = 1) Trivial Encryption & Signature Forgery |
+| `C351` | `c351_rsa_multi_prime_shared_factor.py` | `rsa_factoring` | `attack` | `library` | `self_check` | C351: Multi-Prime RSA (N = p*q*r) Shared-Factor GCD Corpus Recovery |
+| `C352` | `c352_rsa_reused_prime_different_e.py` | `rsa_factoring` | `attack` | `library` | `self_check` | C352: RSA Shared-Prime Cross-Key Private-Exponent Recovery |
+| `C353` | `c353_roca_primorial_factoring.py` | `rsa_factoring` | `model` | `self-built` | `self_check` | C353: ROCA (CVE-2017-15361) Primorial-Structured RSA Prime Factoring |
+| `C354` | `c354_noisy_robot_bleichenbacher_oracle.py` | `rsa_factoring` | `model` | `self-built` | `self_check` | C354: Noise-Resilient Bleichenbacher / ROBOT Padding Oracle Attack |
+| `C355` | `c355_rsa_small_crt_dp_gcd.py` | `rsa_factoring` | `model` | `self-built` | `self_check` | C355: RSA Small CRT Exponent (d_p) Factorization via Fermat-GCD Search |
+| `C356` | `c356_rsa_partial_key_msb_d.py` | `rsa_factoring` | `model` | `self-built` | `self_check` | C356: RSA Partial Key Exposure — Recovering Private Exponent `d` from Top Half of `d` |
+| `C357` | `c357_blind_rsa_factor_reuse_link.py` | `rsa_factoring` | `model` | `self-built` | `self_check` | C357: Blind-RSA (RFC 9474) Unlinkability Break on Blinding-Factor Reuse |
+| `C358` | `c358_drown_cross_protocol_rsa.py` | `rsa_factoring` | `model` | `self-built` | `self_check` | C358: TLS 1.2 DROWN Cross-Protocol Shared-RSA-Key Oracle Decryption |
+| `C359` | `c359_noisy_manger_oaep_oracle.py` | `rsa_factoring` | `model` | `self-built` | `self_check` | C359: RSA-OAEP Manger's Attack with Noisy (>= B) Timing Oracle |
+| `C360` | `c360_pss_zero_constant_refresh.py` | `rsa_factoring` | `model` | `self-built` | `self_check` | C360: Proactive Secret Sharing (PSS) Missing Zero-Constant Refresh Check |
+| `C361` | `c361_rsa_sign_decrypt_key_reuse.py` | `rsa_factoring` | `model` | `self-built` | `self_check` | C361: RSA Key Reuse Across Signing & Decryption — Blinding Decryption Oracle |
+| `C362` | `c362_iot_batch_gcd_shared_prime.py` | `rsa_factoring` | `model` | `self-built` | `self_check` | C362: Embedded IoT Shared-Entropy RSA Multi-Target Batch-GCD Recovery |
+| `C363` | `c363_bleichenbacher_si_narrowing.py` | `rsa_factoring` | `model` | `self-built` | `self_check` | C363: RSA-PKCS#1 v1.5 Bleichenbacher Adaptive `s_i` Interval-Narrowing Step |
+| `C364` | `c364_rsa_d_to_pq_miller_rabin.py` | `rsa_factoring` | `model` | `self-built` | `self_check` | C364: RSA Factoring `(N, e, d) -> (p, q)` via Miller-Rabin Square-Root Extraction |
+| `C365` | `c365_rsa_oaep_label_confusion.py` | `rsa_factoring` | `model` | `self-built` | `self_check` | C365: RSA-OAEP Ignored Label (`lHash`) Cross-Context Ciphertext Confusion |
+| `C366` | `c366_rsa_imbalanced_prime_rho.py` | `rsa_factoring` | `model` | `self-built` | `self_check` | C366: Imbalanced RSA Primes (`p << q`) Fast Pollard-Rho Factoring Exposure |
+| `C367` | `c367_rsa_pkcs1_short_ps_check.py` | `rsa_factoring` | `attack` | `self-built` | `self_check` | C367: RSA-PKCS#1 v1.5 Missing Minimum Padding-Length Check (`len(PS) >= 8`) |
+| `C368` | `c368_rsa_common_modulus_bezout.py` | `rsa_factoring` | `model` | `self-built` | `self_check` | C368: RSA Multi-Recipient Common-Modulus Bezout Recovery (`gcd(e_1, e_2) = 1`) |
+| `C369` | `c369_blind_rsa_unblinded_factor_oracle_forgery.py` | `rsa_factoring` | `model` | `self-built` | `self_check` | C369: Blind RSA Homomorphic Multiplicative Forgery vs. RFC 9474 RSABSSA |
+| `C370` | `c370_rsa_wiener_large_e_continued_fractions.py` | `rsa_factoring` | `model` | `self-built` | `self_check` | C370: RSA 2048-bit Small-d Continued-Fraction Factoring (Wiener) |
+| `C371` | `c371_pollard_kangaroo_bounded_dlog.py` | `rsa_factoring` | `model` | `self-built` | `self_check` | C371: Pollard's Kangaroo (Lambda) Bounded-Range Discrete Logarithm |
+| `C372` | `c372_williams_p_plus_1_lucas_factoring.py` | `rsa_factoring` | `model` | `self-built` | `self_check` | C372: Williams' p+1 Factoring via Lucas Sequences |
+| `C373` | `c373_rsa_rabin_chosen_ciphertext_root_factoring.py` | `rsa_factoring` | `model` | `self-built` | `self_check` | C373: Rabin Cryptosystem Chosen-Ciphertext Square-Root Factoring |
+| `C374` | `c374_rsa_bleichenbacher_06_cube_root_forge.py` | `rsa_factoring` | `model` | `self-built` | `self_check` | C374: Bleichenbacher '06 — Forging RSA-2048 Signatures with Just a Cube Root |
+| `C375` | `c375_rsa_parity_lsb_binary_search_decrypt.py` | `rsa_factoring` | `model` | `self-built` | `self_check` | C375: Decrypting RSA Using ONLY a 1-Bit "Is Plaintext Even or Odd?" Oracle |
+| `C376` | `c376_tls_drown_sslv2_bleichenbacher_cross_protocol.py` | `rsa_factoring` | `model` | `self-built` | `self_check` | C376: DROWN Cross-Protocol SSLv2 Bleichenbacher Key Reuse Attack |
+| `C377` | `c377_tls_freak_export_rsa_512_factoring.py` | `rsa_factoring` | `model` | `self-built` | `self_check` | C377: FREAK (CVE-2015-0204) Export RSA Downgrade & Ephemeral Key Factoring |
+| `C378` | `c378_hsm_pkcs11_cka_extractable_wrap_leak.py` | `rsa_factoring` | `model` | `self-built` | `self_check` | C378: PKCS#11 HSM CKA_WRAP + CKA_DECRYPT Key-Extraction Conflict |
+| `C379` | `c379_pkcs11_hsm_wrap_key_attribute_oracle.py` | `rsa_factoring` | `model` | `self-built` | `self_check` | C379: PKCS#11 HSM `C_WrapKey` Attribute-Conflict Key Extraction Oracle |
+| `C380` | `c380_rsa_crt_qinv_sign_leak_attack.py` | `rsa_factoring` | `attack` | `library` | `self_check` | C380: RSA-CRT qinv fault leak (gcd(sig^e - m, n) -> p) vs post-sign verify. |
+| `C381` | `c381_pkcs1_digestinfo_null_injection_attack.py` | `rsa_factoring` | `attack` | `self-built` | `self_check` | C381: PKCS#1 v1.5 DigestInfo ASN.1 NULL-parameter injection attack. |
+| `C382` | `c382_rsa_multiprime_unbalanced_factor_attack.py` | `rsa_factoring` | `attack` | `self-built` | `self_check` | C382: RSA multi-prime unbalanced factor attack. |
+| `C383` | `c383_rsa_pss_zero_salt_deterministic_attack.py` | `rsa_factoring` | `attack` | `library` | `self_check` | C383: RSA-PSS zero-salt deterministic signature vs random-salt PSS guard. |
+| `C384` | `c384_iot_batch_gcd_shared_prime_attack.py` | `rsa_factoring` | `attack` | `self-built` | `self_check` | C384: IoT batch-GCD shared-prime RSA factoring attack. |
+| `C385` | `c385_rsa_shared_prime_weak_rng_attack.py` | `rsa_factoring` | `attack` | `self-built` | `self_check` | C385: RSA shared-prime weak RNG factoring attack. |
+| `C386` | `c386_rsa_e3_cube_root_unpadded_attack.py` | `rsa_factoring` | `attack` | `library` | `self_check` | C386: RSA e=3 unpadded cube-root attack vs RSA-OAEP padding. |
+| `C387` | `c387_common_modulus.py` | `rsa_factoring` | `attack` | `library` | `self_check` | C387: RSA Common Modulus Attack (2048-bit, 200 seeded trials). |
+| `C388` | `c388_fermat_close_primes.py` | `rsa_factoring` | `attack` | `self-built` | `self_check` | C388: Fermat's Close-Prime RSA Factorization (2048-bit, \|p - q\| < 2^520, 20 seeded trials). |
+| `C389` | `c389_e3_sig_forgery.py` | `rsa_factoring` | `attack` | `library` | `self_check` | C389: Bleichenbacher e=3 Signature Forgery (Lax PKCS#1 v1.5 Verifier, 2048-bit). |
+| `C390` | `c390_weak_prng_rsa.py` | `rsa_factoring` | `attack` | `library` | `self_check` | C390: Weak-PRNG RSA Shared-Prime Keygen Attack. |
+| `C391` | `c391_textbook_rsa_homomorphism.py` | `rsa_factoring` | `attack` | `library` | `self_check` | C391: Textbook RSA Multiplicative Homomorphism & Existential Signature Forgery. |
+| `C392` | `c392_manger_oracle.py` | `rsa_factoring` | `attack` | `library` | `self_check` | C392: RSA-OAEP Manger's Attack (1-Bit >= B Oracle) vs Uniform-Error Control. |
+| `C393` | `c393_rsa_leaked_dp.py` | `rsa_factoring` | `attack` | `library` | `self_check` | C393: RSA-CRT Prime Recovery from Leaked d_p Only. |
+| `C394` | `c394_pollard_p_minus_1.py` | `rsa_factoring` | `attack` | `library` | `self_check` | C394: Pollard's p - 1 Smooth-Prime RSA Factoring. |
+| `C395` | `c395_williams_p_plus_1.py` | `rsa_factoring` | `attack` | `library` | `self_check` | C395: Williams' p + 1 Smooth-Order RSA Factoring (Lucas Sequences). |
+| `C396` | `c396_lenstra_ecm.py` | `rsa_factoring` | `attack` | `library` | `self_check` | C396: Lenstra Elliptic-Curve Method (ECM) Small-Factor Extraction. |
+| `C397` | `c397_rsa_blind_sig_forgery.py` | `rsa_factoring` | `attack` | `library` | `self_check` | C397: Textbook RSA Unconstrained Blind-Signature Forgery |
+| `C398` | `c398_rsa_leaked_d_factoring.py` | `rsa_factoring` | `attack` | `library` | `self_check` | C398: RSA Factoring from Leaked (N, e, d) via Square-Root of Unity |
+| `C399` | `c399_rabin_cca_factoring.py` | `rsa_factoring` | `attack` | `library` | `self_check` | C399: Rabin (e = 2) Chosen-Ciphertext Factoring Attack |
+| `C400` | `c400_rsa_leaked_phi_factoring.py` | `rsa_factoring` | `attack` | `library` | `self_check` | C400: RSA-2048 Closed-Form Factoring from Leaked phi(N) |
+| `C401` | `c401_pollard_pm1_factoring.py` | `rsa_factoring` | `attack` | `library` | `self_check` | C401: Pollard's p-1 Factoring on B-Smooth RSA Primes |
+| `C402` | `c402_pollard_rho_dlog.py` | `rsa_factoring` | `attack` | `library` | `self_check` | C402: Pollard's Rho Discrete Logarithm (Floyd Cycle Detection) |
+| `C403` | `c403_rsa_small_m_cuberoot.py` | `rsa_factoring` | `attack` | `library` | `self_check` | C403: RSA e=3 Unpadded Small-Message Cube-Root Recovery |
+| `C404` | `c404_rsa_crt_dp_dq_mismatch.py` | `rsa_factoring` | `attack` | `library` | `self_check` | C404: RSA-CRT dp/dq Fault-Injection Key Recovery |
+| `C405` | `c405_rsa_small_crt_dp.py` | `rsa_factoring` | `attack` | `library` | `self_check` | C405: RSA Small CRT Exponent (dp) Factoring Attack |
+| `C406` | `c406_rsa_pkcs1v15_bleichenbacher_06_cube.py` | `rsa_factoring` | `attack` | `library` | `self_check` | C406: Bleichenbacher '06 RSA e=3 Signature Forgery (Trailing Garbage) |
+| `C407` | `c407_rsa_malleable_unpadded_multiply.py` | `rsa_factoring` | `attack` | `library` | `self_check` | C407: Unpadded RSA Chosen-Ciphertext Multiplicative Blinding Attack |
+| `C408` | `c408_rsa_fermat_imbalanced_shift.py` | `rsa_factoring` | `attack` | `library` | `self_check` | C408: Generalized Fermat Factoring on Small-Ratio Primes (p ~ k*q) |
+| `C409` | `c409_rsa_wiener_small_d_512.py` | `rsa_factoring` | `attack` | `library` | `self_check` | C409: RSA Wiener Continued-Fraction Recovery on 512-bit Small-d Keys |
+| `C410` | `c410_rsa_e3_bleichenbacher_suffix.py` | `rsa_factoring` | `attack` | `self-built` | `self_check` | C410: RSA e=3 Bleichenbacher'06 Cube-Root Signature Forgery with Trailing Garbage |
+| `C411` | `c411_rsa_oaep_mgf1_truncation_attack.py` | `rsa_factoring` | `attack` | `library` | `self_check` | C411: RSA-OAEP MGF1 label/truncation mismatch attack. |
+| `C412` | `c412_bleichenbacher.py` | `rsa_factoring` | `model` | `library` | `self_check` | C412: Bleichenbacher (1998) PKCS#1 v1.5 Padding-Oracle Attack (1024-bit RSA). |
+| `C413` | `c413_rsa_lsb_oracle.py` | `rsa_factoring` | `model` | `library` | `self_check` | C413: RSA LSB / Parity Oracle Attack (1024-bit RSA). |
 | `C414` | `c414_fermat_imbalance_2pow20.py` | `rsa_factoring` | `attack` | `self-built` | `self_check` | C414: Fermat Imbalance 2Pow20 (NRSA01) |
 | `C415` | `c415_lehman_40digit.py` | `rsa_factoring` | `attack` | `self-built` | `self_check` | C415: Lehman 40Digit (NRSA02) |
 | `C416` | `c416_squfof_50digit.py` | `rsa_factoring` | `attack` | `self-built` | `self_check` | C416: Squfof 50Digit (NRSA03) |
@@ -1196,26 +1196,26 @@
 | `C439` | `c439_rsa_crt_glitch_unknown_message.py` | `rsa_factoring` | `attack` | `self-built` | `self_check` | C439: Rsa Crt Glitch Unknown Message (NRSA26) |
 | `C440` | `c440_bleichenbacher_06_nonzero_prefix.py` | `rsa_factoring` | `attack` | `self-built` | `self_check` | C440: Bleichenbacher 06 Nonzero Prefix (NRSA27) |
 | `C441` | `c441_roca_fingerprint_bloom_1e5.py` | `rsa_factoring` | `attack` | `self-built` | `self_check` | C441: Roca Fingerprint Bloom 1E5 (NRSA28) |
-| `C442` | `c442_boneh_durfee_lattice_bound.py` | `rsa_factoring` | `model` | `self-built` | `self_check` | C312: Boneh-Durfee small private exponent (d < N^0.292) attack. |
-| `C443` | `c443_franklin_reiter_linear_pad.py` | `rsa_factoring` | `model` | `self-built` | `self_check` | C313: Franklin-Reiter related-message attack (e=3, m2 = m1 + 1). |
-| `C444` | `c444_pqc_acvp.py` | `rsa_factoring` | `model` | `vector` | `external_vector` | C314: Post-Quantum Cryptography (FIPS 203 ML-KEM & FIPS 204 ML-DSA) ACVP Verification. |
-| `C445` | `c445_merkle_hellman_knapsack_lll_recovery.py` | `rsa_factoring` | `model` | `self-built` | `self_check` | C315: Merkle-Hellman Superincreasing Knapsack Trapdoor Break |
-| `C446` | `c446_rsa_boneh_glenn_partial_key_exposure_lsb.py` | `rsa_factoring` | `model` | `self-built` | `self_check` | C316: RSA Partial Key Exposure (Known LSBs of `d` Recover `p, q`) |
-| `C447` | `c447_rsa_coppersmith_franklin_reiter_affine_gcd.py` | `rsa_factoring` | `model` | `self-built` | `self_check` | C317: Franklin-Reiter Related-Message RSA Recovery via Polynomial GCD |
-| `C448` | `c448_dilithium_acvp_keygen_conformance.py` | `rsa_factoring` | `model` | `vector` | `external_vector` | C318 [MODEL]: ML-DSA (FIPS 204) ACVP KeyGen & Sign/Verify Conformance via dilithium_py. |
-| `C449` | `c449_franklin_reiter.py` | `rsa_factoring` | `attack` | `library` | `self_check` | C319: Franklin-Reiter Related-Message RSA Attack (e=3, 2048-bit, 50 seeded trials). |
-| `C450` | `c450_babai_cvp.py` | `rsa_factoring` | `attack` | `library` | `self_check` | C320: Babai's Nearest Plane CVP & LLL Orthogonality Defect. |
-| `C451` | `c451_lwe_babai_cvp.py` | `rsa_factoring` | `attack` | `library` | `self_check` | C321: LWE-to-CVP Reduction via Babai's Nearest Plane & LLL/BKZ. |
-| `C452` | `c452_hastad_e5.py` | `rsa_factoring` | `attack` | `library` | `self_check` | C322: Hastad Broadcast Attack (e = 5, 1024-bit RSA). |
-| `C453` | `c453_hastad_linear_scale.py` | `rsa_factoring` | `attack` | `library` | `self_check` | C323: Hastad Broadcast Attack with Known Scaling (m_i = a_i * m, e = 3). |
-| `C454` | `c454_knapsack_lll_break.py` | `rsa_factoring` | `attack` | `library` | `self_check` | C324: Merkle-Hellman Knapsack Cryptosystem Break via fpylll LLL |
-| `C455` | `c455_rsa_small_e_coppersmith_pad.py` | `rsa_factoring` | `attack` | `library` | `self_check` | C325: RSA e=3 Known-Prefix Short-Suffix Recovery |
-| `C456` | `c456_rsa_roca_coppersmith_primorial_fingerprint.py` | `rsa_factoring` | `attack` | `library` | `self_check` | C326: ROCA (CVE-2017-15361) Infineon Primorial Prime Fingerprinting |
-| `C457` | `c457_hastad_broadcast.py` | `rsa_factoring` | `attack` | `library` | `self_check` | C327: Hastad Broadcast Attack (e=3, k=3 recipients, 2048-bit moduli, 200 seeds) |
+| `C442` | `c442_boneh_durfee_lattice_bound.py` | `rsa_factoring` | `model` | `self-built` | `self_check` | C442: Boneh-Durfee small private exponent (d < N^0.292) attack. |
+| `C443` | `c443_franklin_reiter_linear_pad.py` | `rsa_factoring` | `model` | `self-built` | `self_check` | C443: Franklin-Reiter related-message attack (e=3, m2 = m1 + 1). |
+| `C444` | `c444_pqc_acvp.py` | `rsa_factoring` | `model` | `vector` | `external_vector` | C444: Post-Quantum Cryptography (FIPS 203 ML-KEM & FIPS 204 ML-DSA) ACVP Verification. |
+| `C445` | `c445_merkle_hellman_knapsack_lll_recovery.py` | `rsa_factoring` | `model` | `self-built` | `self_check` | C445: Merkle-Hellman Superincreasing Knapsack Trapdoor Break |
+| `C446` | `c446_rsa_boneh_glenn_partial_key_exposure_lsb.py` | `rsa_factoring` | `model` | `self-built` | `self_check` | C446: RSA Partial Key Exposure (Known LSBs of `d` Recover `p, q`) |
+| `C447` | `c447_rsa_coppersmith_franklin_reiter_affine_gcd.py` | `rsa_factoring` | `model` | `self-built` | `self_check` | C447: Franklin-Reiter Related-Message RSA Recovery via Polynomial GCD |
+| `C448` | `c448_dilithium_acvp_keygen_conformance.py` | `rsa_factoring` | `model` | `vector` | `external_vector` | C448 [MODEL]: ML-DSA (FIPS 204) ACVP KeyGen & Sign/Verify Conformance via dilithium_py. |
+| `C449` | `c449_franklin_reiter.py` | `rsa_factoring` | `attack` | `library` | `self_check` | C449: Franklin-Reiter Related-Message RSA Attack (e=3, 2048-bit, 50 seeded trials). |
+| `C450` | `c450_babai_cvp.py` | `rsa_factoring` | `attack` | `library` | `self_check` | C450: Babai's Nearest Plane CVP & LLL Orthogonality Defect. |
+| `C451` | `c451_lwe_babai_cvp.py` | `rsa_factoring` | `attack` | `library` | `self_check` | C451: LWE-to-CVP Reduction via Babai's Nearest Plane & LLL/BKZ. |
+| `C452` | `c452_hastad_e5.py` | `rsa_factoring` | `attack` | `library` | `self_check` | C452: Hastad Broadcast Attack (e = 5, 1024-bit RSA). |
+| `C453` | `c453_hastad_linear_scale.py` | `rsa_factoring` | `attack` | `library` | `self_check` | C453: Hastad Broadcast Attack with Known Scaling (m_i = a_i * m, e = 3). |
+| `C454` | `c454_knapsack_lll_break.py` | `rsa_factoring` | `attack` | `library` | `self_check` | C454: Merkle-Hellman Knapsack Cryptosystem Break via fpylll LLL |
+| `C455` | `c455_rsa_small_e_coppersmith_pad.py` | `rsa_factoring` | `attack` | `library` | `self_check` | C455: RSA e=3 Known-Prefix Short-Suffix Recovery |
+| `C456` | `c456_rsa_roca_coppersmith_primorial_fingerprint.py` | `rsa_factoring` | `attack` | `library` | `self_check` | C456: ROCA (CVE-2017-15361) Infineon Primorial Prime Fingerprinting |
+| `C457` | `c457_hastad_broadcast.py` | `rsa_factoring` | `attack` | `library` | `self_check` | C457: Hastad Broadcast Attack (e=3, k=3 recipients, 2048-bit moduli, 200 seeds) |
 | `C458` | `c458_coppersmith_stereotyped.sage` | `rsa_factoring` | `attack` | `library` | `self_check` | """ |
-| `C459` | `c459_hnp_fpylll_grid.py` | `rsa_factoring` | `model` | `library` | `self_check` | C329: ECDSA Biased-Nonce HNP Grid (P-256 & P-384) using fpylll LLL. |
+| `C459` | `c459_hnp_fpylll_grid.py` | `rsa_factoring` | `model` | `library` | `self_check` | C459: ECDSA Biased-Nonce HNP Grid (P-256 & P-384) using fpylll LLL. |
 | `C460` | `c460_coppersmith.sage` | `rsa_factoring` | `attack` | `library` | `self_check` | """ |
-| `C461` | `c461_lwe_bkz_ladder.py` | `rsa_factoring` | `attack` | `library` | `self_check` | C331: LWE / SIS Scaling Ladder with fpylll BKZ (n = 20, 30, 40; q = 3329). |
+| `C461` | `c461_lwe_bkz_ladder.py` | `rsa_factoring` | `attack` | `library` | `self_check` | C461: LWE / SIS Scaling Ladder with fpylll BKZ (n = 20, 30, 40; q = 3329). |
 | `C462` | `c462_boneh_durfee.sage` | `rsa_factoring` | `attack` | `library` | `self_check` | """ |
 | `C463` | `c463_howgrave_graham_approximate_divisor_sweep.py` | `rsa_factoring` | `attack` | `self-built` | `self_check` | C463: Howgrave Graham Approximate Divisor Sweep (NCOP01) |
 | `C464` | `c464_coppersmith_bivariate_resultant_vs_groebner.py` | `rsa_factoring` | `attack` | `self-built` | `self_check` | C464: Coppersmith Bivariate Resultant Vs Groebner (NCOP02) |
@@ -1237,115 +1237,115 @@
 | `C480` | `c480_coppersmith_composite_gcd_obstruction.py` | `rsa_factoring` | `attack` | `self-built` | `self_check` | C480: Coppersmith Composite Gcd Obstruction (NCOP18) |
 | `C481` | `c481_schnorr_partial_nonce_coppersmith.py` | `rsa_factoring` | `attack` | `self-built` | `self_check` | C481: Schnorr Partial Nonce Coppersmith (NCOP19) |
 | `C482` | `c482_lll_basis_quality_metric_benchmark.py` | `rsa_factoring` | `attack` | `self-built` | `self_check` | C482: Lll Basis Quality Metric Benchmark (NCOP20) |
-| `C483` | `c483_ecdsa_sighash_single_bug_bitcoin_zero_hash.py` | `ecc_dlog` | `model` | `self-built` | `self_check` | C333: Bitcoin SIGHASH_SINGLE Out-of-Range Index Hash=1 Bug |
-| `C484` | `c484_ecdsa_secp256k1_endomorphism_glv_check.py` | `ecc_dlog` | `model` | `self-built` | `self_check` | C334: secp256k1 GLV Endomorphism Cube-Root-of-Unity Verification |
-| `C485` | `c485_ed25519_zip215_cofactor_ambiguity_split.py` | `ecc_dlog` | `model` | `self-built` | `self_check` | C335: Ed25519 ZIP-215 vs. Strict Consensus Chain-Split Edge Case |
-| `C486` | `c486_ed448_goldilocks_cofactor_4_validation.py` | `ecc_dlog` | `model` | `self-built` | `self_check` | C336: Ed448-Goldilocks Cofactor-4 Low-Order Point Rejection |
-| `C487` | `c487_secp256r1_invalid_point_infinity_bypass.py` | `ecc_dlog` | `model` | `self-built` | `self_check` | C337: NIST P-256 Point-at-Infinity Public Key Verification Bypass |
-| `C488` | `c488_circom_eddsa_babyjubjub_cofactor_8.py` | `ecc_dlog` | `model` | `self-built` | `self_check` | C338: BabyJubjub Cofactor-8 Subgroup Check in Circom EdDSA |
-| `C489` | `c489_blind_ecdsa_ros_concurrent_sessions.py` | `ecc_dlog` | `model` | `self-built` | `self_check` | C339: Blind Schnorr / Okamoto-Schnorr ROS Attack (Concurrent Sessions) |
-| `C490` | `c490_signal_pqxdh_pqopk_guard.py` | `ecc_dlog` | `model` | `self-built` | `self_check` | C340 [MODEL]: Signal PQXDH One-Time Post-Quantum Prekey (`PQOPK`) Consumption Guard. |
-| `C491` | `c491_mpc_ecdsa_presignature_single_use_guard.py` | `ecc_dlog` | `model` | `self-built` | `self_check` | C341 [MODEL]: Threshold ECDSA Presignature Single-Use Consumption Guard. |
-| `C492` | `c492_xwing_mlkem_x25519_combiner_guard.py` | `ecc_dlog` | `model` | `self-built` | `self_check` | C342 [MODEL]: X-Wing (ML-KEM-768 + X25519) Ciphertext-Binding Combiner Guard. |
-| `C493` | `c493_pqxdh_opk_exhaustion_downgrade.py` | `ecc_dlog` | `model` | `self-built` | `self_check` | C343: PQXDH one-time prekey (OPK) exhaustion downgrade attack. |
-| `C494` | `c494_weierstrass_quadratic_twist_dlog.py` | `ecc_dlog` | `model` | `self-built` | `self_check` | C344: Weierstrass quadratic-twist invalid-curve point validation attack. |
-| `C495` | `c495_ecdsa_lcg_nonce_prediction.py` | `ecc_dlog` | `model` | `self-built` | `self_check` | C345: ECDSA LCG nonce prediction key-recovery attack vs RFC 6979. |
-| `C496` | `c496_ecdsa_malleability.py` | `ecc_dlog` | `attack` | `library` | `self_check` | C346: ECDSA Signature Malleability (s vs n - s) & Low-s Canonicalization. |
-| `C497` | `c497_x25519_small_order.py` | `ecc_dlog` | `model` | `library` | `self_check` | C347: X25519 / Ed25519 Small-Order Point (Cofactor-8 Torsion) Check. |
-| `C498` | `c498_dh_mitm_vs_signed_ecdhe.py` | `ecc_dlog` | `model` | `library` | `self_check` | C348: Unauthenticated Diffie-Hellman MitM vs Signed-Ephemeral ECDHE. |
-| `C499` | `c499_ed25519_context_sep.py` | `ecc_dlog` | `model` | `library` | `self_check` | C349: Ed25519 Deterministic Signing & Domain-Separation Context Check. |
-| `C500` | `c500_x25519_clamping.py` | `ecc_dlog` | `model` | `self-built` | `self_check` | C350: X25519 Scalar Clamping & Bit-Masking Invariants (RFC 7748). |
-| `C501` | `c501_forward_secrecy_ecdhe.py` | `ecc_dlog` | `attack` | `library` | `self_check` | C351: Static-Static DH Forward-Secrecy Failure vs Ephemeral ECDHE. |
-| `C502` | `c502_ed25519_batch_verify.py` | `ecc_dlog` | `model` | `library` | `self_check` | C352: Ed25519 Batch Verification & Single-Invalid-Signature Detection. |
-| `C503` | `c503_dh_generator_validation.py` | `ecc_dlog` | `model` | `self-built` | `self_check` | C353: Diffie-Hellman Malicious Peer Public Key (pub=1 / pub=p-1) Collapse |
-| `C504` | `c504_ecdsa_rfc6979_determinism.py` | `ecc_dlog` | `model` | `self-built` | `self_check` | C354: RFC 6979 Deterministic ECDSA Nonce Derivation (HMAC-DRBG) |
-| `C505` | `c505_ed25519_canonical_s_check.py` | `ecc_dlog` | `model` | `library` | `self_check` | C355: Ed25519 RFC 8032 Canonical S < L Malleability Rejection |
-| `C506` | `c506_p256_offcurve_point_rejection.py` | `ecc_dlog` | `model` | `library` | `self_check` | C356: NIST P-256 ECDH Off-Curve Public Key Point Rejection |
-| `C507` | `c507_x448_key_agreement.py` | `ecc_dlog` | `model` | `library` | `self_check` | C357: RFC 7748 X448 (Curve448) 56-Byte ECDH Key Agreement |
-| `C508` | `c508_ed448_sign_verify.py` | `ecc_dlog` | `model` | `library` | `self_check` | C358: RFC 8032 Ed448 (114-Byte Signature) Sign/Verify & Tamper Rejection |
-| `C509` | `c509_ecdsa_secp256k1_low_s.py` | `ecc_dlog` | `model` | `library` | `self_check` | C359: secp256k1 ECDSA Sign/Verify & BIP-62 Low-S Canonicalization |
-| `C510` | `c510_x509_ed25519_cert_verify.py` | `ecc_dlog` | `model` | `library` | `self_check` | C360: X.509 v3 Ed25519 Self-Signed Certificate Verification & TBS Tamper Check |
-| `C511` | `c511_ecdsa_zero_sig_bypass.py` | `ecc_dlog` | `model` | `self-built` | `self_check` | C361: ECDSA r=0 / s=0 Signature Verification Bypass (Psychic Signatures) |
-| `C512` | `c512_ecdh_twist_security_leak.py` | `ecc_dlog` | `model` | `self-built` | `self_check` | C362: Elliptic Curve Quadratic-Twist ECDH Small-Subgroup Key-Bit Leak |
-| `C513` | `c513_ed25519_small_order_pubkey_bypass.py` | `ecc_dlog` | `model` | `self-built` | `self_check` | C363: Ed25519 Cofactor / Identity Public-Key Verification Bypass |
-| `C514` | `c514_ecdsa_hash_truncation_confusion.py` | `ecc_dlog` | `attack` | `library` | `self_check` | C364: ECDSA Raw-Message Truncation Confusion Forgery |
-| `C515` | `c515_ecdsa_low_r_grinding_distinguisher.py` | `ecc_dlog` | `attack` | `library` | `self_check` | C365: ECDSA Low-r Signature Grinding Bias Distinguisher |
-| `C516` | `c516_smart_anomalous_ecdlp.py` | `ecc_dlog` | `model` | `self-built` | `self_check` | C366: Smart's Attack on Anomalous Elliptic Curves (#E(F_p) = p) |
-| `C517` | `c517_mov_supersingular_ecdlp.py` | `ecc_dlog` | `model` | `self-built` | `self_check` | C367: MOV / Low-Embedding-Degree Supersingular ECDLP Reduction |
-| `C518` | `c518_dh_subgroup_pohlig_crt.py` | `ecc_dlog` | `model` | `self-built` | `self_check` | C368: Diffie-Hellman Small-Subgroup Confinement + Pohlig-Hellman CRT Recovery |
-| `C519` | `c519_curveball_cve_2020_0601.py` | `ecc_dlog` | `model` | `self-built` | `self_check` | C369: Curveball (CVE-2020-0601) — ECC Custom Generator Spoofing |
-| `C520` | `c520_ecvrf_cofactor_uniqueness.py` | `ecc_dlog` | `model` | `self-built` | `self_check` | C370: ECVRF Non-Unique Output Grinding via Cofactor Torsion vs. RFC 9381 |
-| `C521` | `c521_sidh_torsion_aux.py` | `ecc_dlog` | `model` | `self-built` | `self_check` | C371: SIDH / Isogeny Torsion-Point Auxiliary-Information Attack (Castryck-Decru Model) |
-| `C522` | `c522_jwe_invalid_curve_cve_2017_11424.py` | `ecc_dlog` | `model` | `self-built` | `self_check` | C372: JWE ECDH-ES Invalid-Curve Key Recovery (CVE-2017-11424) |
-| `C523` | `c523_dh_logjam_precomputation.py` | `ecc_dlog` | `model` | `self-built` | `self_check` | C373: Diffie-Hellman Logjam (CVE-2015-4000) — Shared-Prime Precomputation |
-| `C524` | `c524_ecdh_twist_confinement.py` | `ecc_dlog` | `model` | `self-built` | `self_check` | C374: x-Only ECDH Quadratic-Twist Confinement Attack vs. Twist-Secure Curve25519 |
-| `C525` | `c525_ed25519_unclamped_identity_key.py` | `ecc_dlog` | `attack` | `self-built` | `self_check` | C375: Ed25519 / Schnorr Unclamped Zero/Order-Multiple Scalar Small-Subgroup Key |
-| `C526` | `c526_ecdsa_public_only_nonce.py` | `ecc_dlog` | `model` | `self-built` | `self_check` | C376: ECDSA Public-Input-Only Nonce (`k = H(msg)`) Total Key Recovery vs. RFC 6979 |
-| `C527` | `c527_vm_fork_prng_ecdsa_reuse.py` | `ecc_dlog` | `model` | `self-built` | `self_check` | C377: Forked-VM PRNG State Reuse — Cross-Process ECDSA Nonce Collision |
-| `C528` | `c528_ed25519_noncanonical_r_encoding.py` | `ecc_dlog` | `attack` | `self-built` | `self_check` | C378: Ed25519 / Schnorr Non-Canonical Field Encoding (`x + p`) Malleability |
-| `C529` | `c529_schnorr_identity_point_bypass.py` | `ecc_dlog` | `attack` | `self-built` | `self_check` | C379: Schnorr / EdDSA Missing Identity-Point Rejection (`R = O`, `pk = O`, `s = 0`) |
-| `C530` | `c530_vrf_ecvrf_nonunique_cofactor_grinding.py` | `ecc_dlog` | `model` | `self-built` | `self_check` | C380: ECVRF Non-Unique Output Grinding via Low-Order Torsion Point |
-| `C531` | `c531_threshold_ecdsa_gg18_missing_paillier_range_proof.py` | `ecc_dlog` | `model` | `self-built` | `self_check` | C381: Threshold ECDSA (GG18 / BitForge-Style) Missing Paillier MtA Range Proof |
-| `C532` | `c532_signal_x3dh_missing_opk_replay.py` | `ecc_dlog` | `model` | `self-built` | `self_check` | C382: Signal X3DH Missing One-Time Prekey (OPK) Handshake Replay |
-| `C533` | `c533_frost_threshold_schnorr_drijvers_parallel.py` | `ecc_dlog` | `model` | `self-built` | `self_check` | C383: FROST / MuSig1 Parallel-Session Nonce-Linearity Forgery |
-| `C534` | `c534_eddsa_batch_verify_small_weight_cancellation.py` | `ecc_dlog` | `model` | `self-built` | `self_check` | C384: EdDSA / Schnorr Batch Verification Missing Random Weights |
-| `C535` | `c535_smart_anomalous_curve_padic_dlog.py` | `ecc_dlog` | `model` | `self-built` | `self_check` | C385: Smart's Attack on Anomalous Elliptic Curves (#E(F_p) = p) |
-| `C536` | `c536_ecdsa_polynonce_quadratic_relation_recovery.py` | `ecc_dlog` | `model` | `self-built` | `self_check` | C386: ECDSA Polynonce / Affine Nonce Recurrence Key Recovery |
-| `C537` | `c537_babystep_giantstep_ecdlp_small_subgroup.py` | `ecc_dlog` | `model` | `self-built` | `self_check` | C387: Shanks Baby-Step Giant-Step (BSGS) Exact ECDLP Solver |
-| `C538` | `c538_ecdsa_lattice_biased_msb_hnp_2d.py` | `ecc_dlog` | `model` | `self-built` | `self_check` | C388: ECDSA Hidden Number Problem (HNP) 2D Gauss Lattice Reduction |
-| `C539` | `c539_ecdsa_psychic_signature_zero_r_cve_2022_21449.py` | `ecc_dlog` | `model` | `self-built` | `self_check` | C389: Java "Psychic Signatures" (CVE-2022-21449) — Forging ANY ECDSA Signature with (0, 0) |
-| `C540` | `c540_dsks_ecdsa_public_key_recovery_claim.py` | `ecc_dlog` | `model` | `self-built` | `self_check` | C390: Duplicate-Signature Key Selection (DSKS) — Stealing Ownership of an ECDSA Signature |
-| `C541` | `c541_ecdh_twist_security_invalid_curve_leak.py` | `ecc_dlog` | `model` | `self-built` | `self_check` | C391: Extracting an ECC Private Key Using Points NOT on the Curve (Quadratic Twist) |
-| `C542` | `c542_tls_logjam_512bit_export_dh_downgrade.py` | `ecc_dlog` | `model` | `self-built` | `self_check` | C392: Logjam (CVE-2015-4000) Export DH Downgrade & Small-Prime DLOG Recovery |
-| `C543` | `c543_schnorr_taproot_tweak_missing_even_y.py` | `ecc_dlog` | `model` | `library` | `self_check` | C393: BIP-340 / Taproot Odd-Y Point Negation Key-Tweak Mismatch |
+| `C483` | `c483_ecdsa_sighash_single_bug_bitcoin_zero_hash.py` | `ecc_dlog` | `model` | `self-built` | `self_check` | C483: Bitcoin SIGHASH_SINGLE Out-of-Range Index Hash=1 Bug |
+| `C484` | `c484_ecdsa_secp256k1_endomorphism_glv_check.py` | `ecc_dlog` | `model` | `self-built` | `self_check` | C484: secp256k1 GLV Endomorphism Cube-Root-of-Unity Verification |
+| `C485` | `c485_ed25519_zip215_cofactor_ambiguity_split.py` | `ecc_dlog` | `model` | `self-built` | `self_check` | C485: Ed25519 ZIP-215 vs. Strict Consensus Chain-Split Edge Case |
+| `C486` | `c486_ed448_goldilocks_cofactor_4_validation.py` | `ecc_dlog` | `model` | `self-built` | `self_check` | C486: Ed448-Goldilocks Cofactor-4 Low-Order Point Rejection |
+| `C487` | `c487_secp256r1_invalid_point_infinity_bypass.py` | `ecc_dlog` | `model` | `self-built` | `self_check` | C487: NIST P-256 Point-at-Infinity Public Key Verification Bypass |
+| `C488` | `c488_circom_eddsa_babyjubjub_cofactor_8.py` | `ecc_dlog` | `model` | `self-built` | `self_check` | C488: BabyJubjub Cofactor-8 Subgroup Check in Circom EdDSA |
+| `C489` | `c489_blind_ecdsa_ros_concurrent_sessions.py` | `ecc_dlog` | `model` | `self-built` | `self_check` | C489: Blind Schnorr / Okamoto-Schnorr ROS Attack (Concurrent Sessions) |
+| `C490` | `c490_signal_pqxdh_pqopk_guard.py` | `ecc_dlog` | `model` | `self-built` | `self_check` | C490 [MODEL]: Signal PQXDH One-Time Post-Quantum Prekey (`PQOPK`) Consumption Guard. |
+| `C491` | `c491_mpc_ecdsa_presignature_single_use_guard.py` | `ecc_dlog` | `model` | `self-built` | `self_check` | C491 [MODEL]: Threshold ECDSA Presignature Single-Use Consumption Guard. |
+| `C492` | `c492_xwing_mlkem_x25519_combiner_guard.py` | `ecc_dlog` | `model` | `self-built` | `self_check` | C492 [MODEL]: X-Wing (ML-KEM-768 + X25519) Ciphertext-Binding Combiner Guard. |
+| `C493` | `c493_pqxdh_opk_exhaustion_downgrade.py` | `ecc_dlog` | `model` | `self-built` | `self_check` | C493: PQXDH one-time prekey (OPK) exhaustion downgrade attack. |
+| `C494` | `c494_weierstrass_quadratic_twist_dlog.py` | `ecc_dlog` | `model` | `self-built` | `self_check` | C494: Weierstrass quadratic-twist invalid-curve point validation attack. |
+| `C495` | `c495_ecdsa_lcg_nonce_prediction.py` | `ecc_dlog` | `model` | `self-built` | `self_check` | C495: ECDSA LCG nonce prediction key-recovery attack vs RFC 6979. |
+| `C496` | `c496_ecdsa_malleability.py` | `ecc_dlog` | `attack` | `library` | `self_check` | C496: ECDSA Signature Malleability (s vs n - s) & Low-s Canonicalization. |
+| `C497` | `c497_x25519_small_order.py` | `ecc_dlog` | `model` | `library` | `self_check` | C497: X25519 / Ed25519 Small-Order Point (Cofactor-8 Torsion) Check. |
+| `C498` | `c498_dh_mitm_vs_signed_ecdhe.py` | `ecc_dlog` | `model` | `library` | `self_check` | C498: Unauthenticated Diffie-Hellman MitM vs Signed-Ephemeral ECDHE. |
+| `C499` | `c499_ed25519_context_sep.py` | `ecc_dlog` | `model` | `library` | `self_check` | C499: Ed25519 Deterministic Signing & Domain-Separation Context Check. |
+| `C500` | `c500_x25519_clamping.py` | `ecc_dlog` | `model` | `self-built` | `self_check` | C500: X25519 Scalar Clamping & Bit-Masking Invariants (RFC 7748). |
+| `C501` | `c501_forward_secrecy_ecdhe.py` | `ecc_dlog` | `attack` | `library` | `self_check` | C501: Static-Static DH Forward-Secrecy Failure vs Ephemeral ECDHE. |
+| `C502` | `c502_ed25519_batch_verify.py` | `ecc_dlog` | `model` | `library` | `self_check` | C502: Ed25519 Batch Verification & Single-Invalid-Signature Detection. |
+| `C503` | `c503_dh_generator_validation.py` | `ecc_dlog` | `model` | `self-built` | `self_check` | C503: Diffie-Hellman Malicious Peer Public Key (pub=1 / pub=p-1) Collapse |
+| `C504` | `c504_ecdsa_rfc6979_determinism.py` | `ecc_dlog` | `model` | `self-built` | `self_check` | C504: RFC 6979 Deterministic ECDSA Nonce Derivation (HMAC-DRBG) |
+| `C505` | `c505_ed25519_canonical_s_check.py` | `ecc_dlog` | `model` | `library` | `self_check` | C505: Ed25519 RFC 8032 Canonical S < L Malleability Rejection |
+| `C506` | `c506_p256_offcurve_point_rejection.py` | `ecc_dlog` | `model` | `library` | `self_check` | C506: NIST P-256 ECDH Off-Curve Public Key Point Rejection |
+| `C507` | `c507_x448_key_agreement.py` | `ecc_dlog` | `model` | `library` | `self_check` | C507: RFC 7748 X448 (Curve448) 56-Byte ECDH Key Agreement |
+| `C508` | `c508_ed448_sign_verify.py` | `ecc_dlog` | `model` | `library` | `self_check` | C508: RFC 8032 Ed448 (114-Byte Signature) Sign/Verify & Tamper Rejection |
+| `C509` | `c509_ecdsa_secp256k1_low_s.py` | `ecc_dlog` | `model` | `library` | `self_check` | C509: secp256k1 ECDSA Sign/Verify & BIP-62 Low-S Canonicalization |
+| `C510` | `c510_x509_ed25519_cert_verify.py` | `ecc_dlog` | `model` | `library` | `self_check` | C510: X.509 v3 Ed25519 Self-Signed Certificate Verification & TBS Tamper Check |
+| `C511` | `c511_ecdsa_zero_sig_bypass.py` | `ecc_dlog` | `model` | `self-built` | `self_check` | C511: ECDSA r=0 / s=0 Signature Verification Bypass (Psychic Signatures) |
+| `C512` | `c512_ecdh_twist_security_leak.py` | `ecc_dlog` | `model` | `self-built` | `self_check` | C512: Elliptic Curve Quadratic-Twist ECDH Small-Subgroup Key-Bit Leak |
+| `C513` | `c513_ed25519_small_order_pubkey_bypass.py` | `ecc_dlog` | `model` | `self-built` | `self_check` | C513: Ed25519 Cofactor / Identity Public-Key Verification Bypass |
+| `C514` | `c514_ecdsa_hash_truncation_confusion.py` | `ecc_dlog` | `attack` | `library` | `self_check` | C514: ECDSA Raw-Message Truncation Confusion Forgery |
+| `C515` | `c515_ecdsa_low_r_grinding_distinguisher.py` | `ecc_dlog` | `attack` | `library` | `self_check` | C515: ECDSA Low-r Signature Grinding Bias Distinguisher |
+| `C516` | `c516_smart_anomalous_ecdlp.py` | `ecc_dlog` | `model` | `self-built` | `self_check` | C516: Smart's Attack on Anomalous Elliptic Curves (#E(F_p) = p) |
+| `C517` | `c517_mov_supersingular_ecdlp.py` | `ecc_dlog` | `model` | `self-built` | `self_check` | C517: MOV / Low-Embedding-Degree Supersingular ECDLP Reduction |
+| `C518` | `c518_dh_subgroup_pohlig_crt.py` | `ecc_dlog` | `model` | `self-built` | `self_check` | C518: Diffie-Hellman Small-Subgroup Confinement + Pohlig-Hellman CRT Recovery |
+| `C519` | `c519_curveball_cve_2020_0601.py` | `ecc_dlog` | `model` | `self-built` | `self_check` | C519: Curveball (CVE-2020-0601) — ECC Custom Generator Spoofing |
+| `C520` | `c520_ecvrf_cofactor_uniqueness.py` | `ecc_dlog` | `model` | `self-built` | `self_check` | C520: ECVRF Non-Unique Output Grinding via Cofactor Torsion vs. RFC 9381 |
+| `C521` | `c521_sidh_torsion_aux.py` | `ecc_dlog` | `model` | `self-built` | `self_check` | C521: SIDH / Isogeny Torsion-Point Auxiliary-Information Attack (Castryck-Decru Model) |
+| `C522` | `c522_jwe_invalid_curve_cve_2017_11424.py` | `ecc_dlog` | `model` | `self-built` | `self_check` | C522: JWE ECDH-ES Invalid-Curve Key Recovery (CVE-2017-11424) |
+| `C523` | `c523_dh_logjam_precomputation.py` | `ecc_dlog` | `model` | `self-built` | `self_check` | C523: Diffie-Hellman Logjam (CVE-2015-4000) — Shared-Prime Precomputation |
+| `C524` | `c524_ecdh_twist_confinement.py` | `ecc_dlog` | `model` | `self-built` | `self_check` | C524: x-Only ECDH Quadratic-Twist Confinement Attack vs. Twist-Secure Curve25519 |
+| `C525` | `c525_ed25519_unclamped_identity_key.py` | `ecc_dlog` | `attack` | `self-built` | `self_check` | C525: Ed25519 / Schnorr Unclamped Zero/Order-Multiple Scalar Small-Subgroup Key |
+| `C526` | `c526_ecdsa_public_only_nonce.py` | `ecc_dlog` | `model` | `self-built` | `self_check` | C526: ECDSA Public-Input-Only Nonce (`k = H(msg)`) Total Key Recovery vs. RFC 6979 |
+| `C527` | `c527_vm_fork_prng_ecdsa_reuse.py` | `ecc_dlog` | `model` | `self-built` | `self_check` | C527: Forked-VM PRNG State Reuse — Cross-Process ECDSA Nonce Collision |
+| `C528` | `c528_ed25519_noncanonical_r_encoding.py` | `ecc_dlog` | `attack` | `self-built` | `self_check` | C528: Ed25519 / Schnorr Non-Canonical Field Encoding (`x + p`) Malleability |
+| `C529` | `c529_schnorr_identity_point_bypass.py` | `ecc_dlog` | `attack` | `self-built` | `self_check` | C529: Schnorr / EdDSA Missing Identity-Point Rejection (`R = O`, `pk = O`, `s = 0`) |
+| `C530` | `c530_vrf_ecvrf_nonunique_cofactor_grinding.py` | `ecc_dlog` | `model` | `self-built` | `self_check` | C530: ECVRF Non-Unique Output Grinding via Low-Order Torsion Point |
+| `C531` | `c531_threshold_ecdsa_gg18_missing_paillier_range_proof.py` | `ecc_dlog` | `model` | `self-built` | `self_check` | C531: Threshold ECDSA (GG18 / BitForge-Style) Missing Paillier MtA Range Proof |
+| `C532` | `c532_signal_x3dh_missing_opk_replay.py` | `ecc_dlog` | `model` | `self-built` | `self_check` | C532: Signal X3DH Missing One-Time Prekey (OPK) Handshake Replay |
+| `C533` | `c533_frost_threshold_schnorr_drijvers_parallel.py` | `ecc_dlog` | `model` | `self-built` | `self_check` | C533: FROST / MuSig1 Parallel-Session Nonce-Linearity Forgery |
+| `C534` | `c534_eddsa_batch_verify_small_weight_cancellation.py` | `ecc_dlog` | `model` | `self-built` | `self_check` | C534: EdDSA / Schnorr Batch Verification Missing Random Weights |
+| `C535` | `c535_smart_anomalous_curve_padic_dlog.py` | `ecc_dlog` | `model` | `self-built` | `self_check` | C535: Smart's Attack on Anomalous Elliptic Curves (#E(F_p) = p) |
+| `C536` | `c536_ecdsa_polynonce_quadratic_relation_recovery.py` | `ecc_dlog` | `model` | `self-built` | `self_check` | C536: ECDSA Polynonce / Affine Nonce Recurrence Key Recovery |
+| `C537` | `c537_babystep_giantstep_ecdlp_small_subgroup.py` | `ecc_dlog` | `model` | `self-built` | `self_check` | C537: Shanks Baby-Step Giant-Step (BSGS) Exact ECDLP Solver |
+| `C538` | `c538_ecdsa_lattice_biased_msb_hnp_2d.py` | `ecc_dlog` | `model` | `self-built` | `self_check` | C538: ECDSA Hidden Number Problem (HNP) 2D Gauss Lattice Reduction |
+| `C539` | `c539_ecdsa_psychic_signature_zero_r_cve_2022_21449.py` | `ecc_dlog` | `model` | `self-built` | `self_check` | C539: Java "Psychic Signatures" (CVE-2022-21449) — Forging ANY ECDSA Signature with (0, 0) |
+| `C540` | `c540_dsks_ecdsa_public_key_recovery_claim.py` | `ecc_dlog` | `model` | `self-built` | `self_check` | C540: Duplicate-Signature Key Selection (DSKS) — Stealing Ownership of an ECDSA Signature |
+| `C541` | `c541_ecdh_twist_security_invalid_curve_leak.py` | `ecc_dlog` | `model` | `self-built` | `self_check` | C541: Extracting an ECC Private Key Using Points NOT on the Curve (Quadratic Twist) |
+| `C542` | `c542_tls_logjam_512bit_export_dh_downgrade.py` | `ecc_dlog` | `model` | `self-built` | `self_check` | C542: Logjam (CVE-2015-4000) Export DH Downgrade & Small-Prime DLOG Recovery |
+| `C543` | `c543_schnorr_taproot_tweak_missing_even_y.py` | `ecc_dlog` | `model` | `library` | `self_check` | C543: BIP-340 / Taproot Odd-Y Point Negation Key-Tweak Mismatch |
 | `C544` | `c544_x25519_all_zero_shared_secret_check.py` | `ecc_dlog` | `attack` | `self-built` | `self_check` | C544: X25519 All-Zero Shared Secret Low-Order Point Check |
-| `C545` | `c545_solana_ed25519_sysvar_missing_program_id.py` | `ecc_dlog` | `model` | `self-built` | `self_check` | C395: Solana Ed25519 Precompile Missing Instruction Program-ID Check |
-| `C546` | `c546_vdf_wesolowski_small_order_element_forgery.py` | `ecc_dlog` | `attack` | `library` | `self_check` | C396: Wesolowski VDF Low-Order Element (`x = -1`) Instant Forgery |
-| `C547` | `c547_mpc_threshold_ecdsa_bitforge_paillier_range_omission.py` | `ecc_dlog` | `model` | `self-built` | `self_check` | C397: Threshold ECDSA BitForge (CVE-2023-33241) Small-Factor Paillier Attack |
-| `C548` | `c548_e2ee_pqxdh_hybrid_kem_combiner_cca2_flaw.py` | `ecc_dlog` | `model` | `self-built` | `self_check` | C398: PQXDH / Hybrid KEM Combiner Non-IND-CCA2 Ciphertext-Swap Flaw |
-| `C549` | `c549_wycheproof_ecdsa_p256_strict_der.py` | `ecc_dlog` | `model` | `library` | `self_check` | C399: Project Wycheproof Real-Library Conformance — ECDSA P-256 Strict DER |
-| `C550` | `c550_wycheproof_x25519_low_order_points.py` | `ecc_dlog` | `model` | `library` | `self_check` | C400: Project Wycheproof Real-Library Conformance — X25519 Low-Order Points |
-| `C551` | `c551_wycheproof_ed25519_rfc8032_conformance.py` | `ecc_dlog` | `model` | `library` | `self_check` | C401: RFC 8032 / Wycheproof Ed25519 Real-Library Conformance |
-| `C552` | `c552_rfc7748_x448_conformance.py` | `ecc_dlog` | `model` | `library` | `self_check` | C402: RFC 7748 X448 Key Exchange Conformance & Low-Order Rejection |
-| `C553` | `c553_rfc8032_ed448_conformance.py` | `ecc_dlog` | `model` | `library` | `self_check` | C403: RFC 8032 Ed448 Signature Conformance & Tamper Rejection |
-| `C554` | `c554_threshold_ecdsa_mta_abort_guard.py` | `ecc_dlog` | `model` | `self-built` | `self_check` | C404: Threshold ECDSA MtA share conversion and abort-on-fault guard. |
-| `C555` | `c555_branchy_montgomery_ladder_leak_attack.py` | `ecc_dlog` | `attack` | `self-built` | `self_check` | C405: Branchy square-and-multiply exponentiation timing/power leak attack. |
-| `C556` | `c556_ed25519_small_order_malleability_attack.py` | `ecc_dlog` | `attack` | `library` | `self_check` | C406: Ed25519 signature malleability (S >= L) attack. |
-| `C557` | `c557_x25519_all_zero_shared_secret_attack.py` | `ecc_dlog` | `attack` | `library` | `self_check` | C407: X25519 all-zero shared secret (low-order point) attack. |
-| `C558` | `c558_curve25519_cofactor8_torsion_leak_attack.py` | `ecc_dlog` | `attack` | `library` | `self_check` | C408: Curve25519 cofactor-8 torsion leak vs RFC 7748 clamped X25519 guard. |
-| `C559` | `c559_sm2_ecdsa_cross_curve_key_reuse.py` | `ecc_dlog` | `model` | `library` | `self_check` | C409: SM2 / ECDSA cross-curve key reuse guard. |
-| `C560` | `c560_ed25519ph_pure_domain_confusion_attack.py` | `ecc_dlog` | `attack` | `library` | `self_check` | C410: Ed25519ph vs pure Ed25519 domain separation attack. |
-| `C561` | `c561_ecdsa_zero_r_s_check_omission_attack.py` | `ecc_dlog` | `attack` | `library` | `self_check` | C411: ECDSA r=0 / s=0 range-check omission attack. |
-| `C562` | `c562_ed448_cofactor4_torsion_injection_attack.py` | `ecc_dlog` | `attack` | `library` | `self_check` | C412: Ed448 cofactor-4 torsion injection and signature verification. |
-| `C563` | `c563_ecdh_point_at_infinity_zero_attack.py` | `ecc_dlog` | `attack` | `library` | `self_check` | C413: ECDH point-at-infinity / all-zero public key rejection + RFC 7748 vector. |
-| `C564` | `c564_schnorr_rogue_key_musig_attack.py` | `ecc_dlog` | `attack` | `self-built` | `self_check` | C414: Schnorr MuSig rogue-key attack vs MuSig2 key-aggregation coefficients. |
-| `C565` | `c565_ecdsa_nonce_reuse.py` | `ecc_dlog` | `attack` | `library` | `self_check` | C415: ECDSA Nonce Reuse on P-256 and P-384 (1,000 pairs per curve + 1,000 negative controls). |
-| `C566` | `c566_pohlig_hellman.py` | `ecc_dlog` | `attack` | `self-built` | `self_check` | C416: Pohlig-Hellman Discrete Log on Smooth-Order Multiplicative Group (50 seeded trials). |
-| `C567` | `c567_invalid_curve_ecdh.py` | `ecc_dlog` | `attack` | `self-built` | `self_check` | C417: Invalid-Curve Attack on ECDH (Weierstrass curve without point-on-curve validation). |
-| `C568` | `c568_ecdsa_lcg_nonces.py` | `ecc_dlog` | `attack` | `library` | `self_check` | C418: ECDSA with Linear-Congruential (LCG) Nonces k_i = (a*k_{i-1} + c) mod n. |
-| `C569` | `c569_dh_small_subgroup.py` | `ecc_dlog` | `attack` | `self-built` | `self_check` | C419: Diffie-Hellman Small-Subgroup Confinement Attack. |
-| `C570` | `c570_schnorr_rogue_key.py` | `ecc_dlog` | `attack` | `self-built` | `self_check` | C420: Schnorr Nonce-Reuse Key Recovery & Naive Multi-Sig Rogue-Key Attack. |
-| `C571` | `c571_hybrid_x25519_mlkem.py` | `ecc_dlog` | `attack` | `library` | `self_check` | C421: Post-Quantum Hybrid KEM (X25519 + ML-KEM-768 via HKDF-SHA256). |
-| `C572` | `c572_hybrid_ed25519_mldsa.py` | `ecc_dlog` | `attack` | `library` | `self_check` | C422: Post-Quantum Hybrid Signature (Ed25519 + ML-DSA-65). |
-| `C573` | `c573_ecdsa_related_nonce_offset.py` | `ecc_dlog` | `attack` | `self-built` | `self_check` | C423: ECDSA P-256 Related-Nonce Key Recovery (k2 = k1 + delta) |
-| `C574` | `c574_ecdsa_small_k_bruteforce.py` | `ecc_dlog` | `attack` | `self-built` | `self_check` | C424: ECDSA P-256 16-Bit Nonce (k < 65536) Single-Signature Key Recovery |
-| `C575` | `c575_bsgs_dlog_32bit.py` | `ecc_dlog` | `attack` | `self-built` | `self_check` | C425: Baby-Step Giant-Step (BSGS) O(sqrt(q)) Discrete-Log Attack |
-| `C576` | `c576_ecdsa_cross_user_nonce_reuse.py` | `ecc_dlog` | `attack` | `self-built` | `self_check` | C426: ECDSA Cross-User Nonce Reuse Attack |
-| `C577` | `c577_elgamal_small_order_gen.py` | `ecc_dlog` | `attack` | `self-built` | `self_check` | C427: ElGamal Small-Order Generator (q = 257) Key Recovery |
-| `C578` | `c578_dsa_nonce_reuse_recovery.py` | `ecc_dlog` | `attack` | `library` | `self_check` | C428: Classic DSA (Z_p*) Nonce-Reuse Private Key Recovery |
-| `C579` | `c579_ecdsa_partial_nonce_search.py` | `ecc_dlog` | `attack` | `library` | `self_check` | C429: ECDSA Single-Signature Partial-Nonce Suffix Search |
-| `C580` | `c580_schnorr_nonce_reuse_recovery.py` | `ecc_dlog` | `attack` | `library` | `self_check` | C430: Schnorr Signature Nonce-Reuse Private Key Recovery |
-| `C581` | `c581_ecdsa_sighash_single_bug.py` | `ecc_dlog` | `attack` | `library` | `self_check` | C431: Bitcoin SIGHASH_SINGLE Constant-Hash (0x01...00) Replay Forgery |
-| `C582` | `c582_ecdsa_pubkey_recovery_ambiguity.py` | `ecc_dlog` | `attack` | `self-built` | `self_check` | C432: ECDSA Public-Key Recovery Ambiguity (Missing Recovery ID `v`) |
-| `C583` | `c583_dh_composite_modulus_crt.py` | `ecc_dlog` | `attack` | `library` | `self_check` | C433: Diffie-Hellman Composite-Modulus CRT Discrete Log Reduction |
-| `C584` | `c584_ecdsa_cross_domain_k_reuse.py` | `ecc_dlog` | `attack` | `library` | `self_check` | C434: ECDSA Cross-Domain Deterministic-Nonce Reuse Key Recovery |
-| `C585` | `c585_ed25519ph_domain_confusion.py` | `ecc_dlog` | `attack` | `library` | `self_check` | C435: Ed25519 vs. Ed25519ph Domain-Separation Confusion |
-| `C586` | `c586_ed25519_cofactor_malleability.py` | `ecc_dlog` | `attack` | `self-built` | `self_check` | C436: Ed25519 Cofactor (h = 8) Torsion-Component Signature Malleability |
-| `C587` | `c587_psychic_signatures_cve_2022_21449.py` | `ecc_dlog` | `attack` | `self-built` | `self_check` | C437: Psychic Signatures (CVE-2022-21449) — ECDSA (r=0, s=0) Bypass |
-| `C588` | `c588_batch_verify_rogue_cancellation.py` | `ecc_dlog` | `attack` | `self-built` | `self_check` | C438: Schnorr / EdDSA Batch-Verification Rogue Cancellation (Missing Random Weights) |
-| `C589` | `c589_bleichenbacher_fft_ecdsa.py` | `ecc_dlog` | `attack` | `library` | `self_check` | C439: Bleichenbacher-Style Fourier / Bias Attack on ECDSA Nonces. |
-| `C590` | `c590_secp256k1_glv_endomorphism_fault.py` | `ecc_dlog` | `model` | `self-built` | `self_check` | C440: secp256k1 GLV endomorphism parameter verification. |
-| `C591` | `c591_pqc_sidh_castryck_decru_torsion_hint_leak.py` | `ecc_dlog` | `model` | `self-built` | `self_check` | C441: SIDH Auxiliary Torsion-Point Hint Leakage (Castryck-Decru Model) |
+| `C545` | `c545_solana_ed25519_sysvar_missing_program_id.py` | `ecc_dlog` | `model` | `self-built` | `self_check` | C545: Solana Ed25519 Precompile Missing Instruction Program-ID Check |
+| `C546` | `c546_vdf_wesolowski_small_order_element_forgery.py` | `ecc_dlog` | `attack` | `library` | `self_check` | C546: Wesolowski VDF Low-Order Element (`x = -1`) Instant Forgery |
+| `C547` | `c547_mpc_threshold_ecdsa_bitforge_paillier_range_omission.py` | `ecc_dlog` | `model` | `self-built` | `self_check` | C547: Threshold ECDSA BitForge (CVE-2023-33241) Small-Factor Paillier Attack |
+| `C548` | `c548_e2ee_pqxdh_hybrid_kem_combiner_cca2_flaw.py` | `ecc_dlog` | `model` | `self-built` | `self_check` | C548: PQXDH / Hybrid KEM Combiner Non-IND-CCA2 Ciphertext-Swap Flaw |
+| `C549` | `c549_wycheproof_ecdsa_p256_strict_der.py` | `ecc_dlog` | `model` | `library` | `self_check` | C549: Project Wycheproof Real-Library Conformance — ECDSA P-256 Strict DER |
+| `C550` | `c550_wycheproof_x25519_low_order_points.py` | `ecc_dlog` | `model` | `library` | `self_check` | C550: Project Wycheproof Real-Library Conformance — X25519 Low-Order Points |
+| `C551` | `c551_wycheproof_ed25519_rfc8032_conformance.py` | `ecc_dlog` | `model` | `library` | `self_check` | C551: RFC 8032 / Wycheproof Ed25519 Real-Library Conformance |
+| `C552` | `c552_rfc7748_x448_conformance.py` | `ecc_dlog` | `model` | `library` | `self_check` | C552: RFC 7748 X448 Key Exchange Conformance & Low-Order Rejection |
+| `C553` | `c553_rfc8032_ed448_conformance.py` | `ecc_dlog` | `model` | `library` | `self_check` | C553: RFC 8032 Ed448 Signature Conformance & Tamper Rejection |
+| `C554` | `c554_threshold_ecdsa_mta_abort_guard.py` | `ecc_dlog` | `model` | `self-built` | `self_check` | C554: Threshold ECDSA MtA share conversion and abort-on-fault guard. |
+| `C555` | `c555_branchy_montgomery_ladder_leak_attack.py` | `ecc_dlog` | `attack` | `self-built` | `self_check` | C555: Branchy square-and-multiply exponentiation timing/power leak attack. |
+| `C556` | `c556_ed25519_small_order_malleability_attack.py` | `ecc_dlog` | `attack` | `library` | `self_check` | C556: Ed25519 signature malleability (S >= L) attack. |
+| `C557` | `c557_x25519_all_zero_shared_secret_attack.py` | `ecc_dlog` | `attack` | `library` | `self_check` | C557: X25519 all-zero shared secret (low-order point) attack. |
+| `C558` | `c558_curve25519_cofactor8_torsion_leak_attack.py` | `ecc_dlog` | `attack` | `library` | `self_check` | C558: Curve25519 cofactor-8 torsion leak vs RFC 7748 clamped X25519 guard. |
+| `C559` | `c559_sm2_ecdsa_cross_curve_key_reuse.py` | `ecc_dlog` | `model` | `library` | `self_check` | C559: SM2 / ECDSA cross-curve key reuse guard. |
+| `C560` | `c560_ed25519ph_pure_domain_confusion_attack.py` | `ecc_dlog` | `attack` | `library` | `self_check` | C560: Ed25519ph vs pure Ed25519 domain separation attack. |
+| `C561` | `c561_ecdsa_zero_r_s_check_omission_attack.py` | `ecc_dlog` | `attack` | `library` | `self_check` | C561: ECDSA r=0 / s=0 range-check omission attack. |
+| `C562` | `c562_ed448_cofactor4_torsion_injection_attack.py` | `ecc_dlog` | `attack` | `library` | `self_check` | C562: Ed448 cofactor-4 torsion injection and signature verification. |
+| `C563` | `c563_ecdh_point_at_infinity_zero_attack.py` | `ecc_dlog` | `attack` | `library` | `self_check` | C563: ECDH point-at-infinity / all-zero public key rejection + RFC 7748 vector. |
+| `C564` | `c564_schnorr_rogue_key_musig_attack.py` | `ecc_dlog` | `attack` | `self-built` | `self_check` | C564: Schnorr MuSig rogue-key attack vs MuSig2 key-aggregation coefficients. |
+| `C565` | `c565_ecdsa_nonce_reuse.py` | `ecc_dlog` | `attack` | `library` | `self_check` | C565: ECDSA Nonce Reuse on P-256 and P-384 (1,000 pairs per curve + 1,000 negative controls). |
+| `C566` | `c566_pohlig_hellman.py` | `ecc_dlog` | `attack` | `self-built` | `self_check` | C566: Pohlig-Hellman Discrete Log on Smooth-Order Multiplicative Group (50 seeded trials). |
+| `C567` | `c567_invalid_curve_ecdh.py` | `ecc_dlog` | `attack` | `self-built` | `self_check` | C567: Invalid-Curve Attack on ECDH (Weierstrass curve without point-on-curve validation). |
+| `C568` | `c568_ecdsa_lcg_nonces.py` | `ecc_dlog` | `attack` | `library` | `self_check` | C568: ECDSA with Linear-Congruential (LCG) Nonces k_i = (a*k_{i-1} + c) mod n. |
+| `C569` | `c569_dh_small_subgroup.py` | `ecc_dlog` | `attack` | `self-built` | `self_check` | C569: Diffie-Hellman Small-Subgroup Confinement Attack. |
+| `C570` | `c570_schnorr_rogue_key.py` | `ecc_dlog` | `attack` | `self-built` | `self_check` | C570: Schnorr Nonce-Reuse Key Recovery & Naive Multi-Sig Rogue-Key Attack. |
+| `C571` | `c571_hybrid_x25519_mlkem.py` | `ecc_dlog` | `attack` | `library` | `self_check` | C571: Post-Quantum Hybrid KEM (X25519 + ML-KEM-768 via HKDF-SHA256). |
+| `C572` | `c572_hybrid_ed25519_mldsa.py` | `ecc_dlog` | `attack` | `library` | `self_check` | C572: Post-Quantum Hybrid Signature (Ed25519 + ML-DSA-65). |
+| `C573` | `c573_ecdsa_related_nonce_offset.py` | `ecc_dlog` | `attack` | `self-built` | `self_check` | C573: ECDSA P-256 Related-Nonce Key Recovery (k2 = k1 + delta) |
+| `C574` | `c574_ecdsa_small_k_bruteforce.py` | `ecc_dlog` | `attack` | `self-built` | `self_check` | C574: ECDSA P-256 16-Bit Nonce (k < 65536) Single-Signature Key Recovery |
+| `C575` | `c575_bsgs_dlog_32bit.py` | `ecc_dlog` | `attack` | `self-built` | `self_check` | C575: Baby-Step Giant-Step (BSGS) O(sqrt(q)) Discrete-Log Attack |
+| `C576` | `c576_ecdsa_cross_user_nonce_reuse.py` | `ecc_dlog` | `attack` | `self-built` | `self_check` | C576: ECDSA Cross-User Nonce Reuse Attack |
+| `C577` | `c577_elgamal_small_order_gen.py` | `ecc_dlog` | `attack` | `self-built` | `self_check` | C577: ElGamal Small-Order Generator (q = 257) Key Recovery |
+| `C578` | `c578_dsa_nonce_reuse_recovery.py` | `ecc_dlog` | `attack` | `library` | `self_check` | C578: Classic DSA (Z_p*) Nonce-Reuse Private Key Recovery |
+| `C579` | `c579_ecdsa_partial_nonce_search.py` | `ecc_dlog` | `attack` | `library` | `self_check` | C579: ECDSA Single-Signature Partial-Nonce Suffix Search |
+| `C580` | `c580_schnorr_nonce_reuse_recovery.py` | `ecc_dlog` | `attack` | `library` | `self_check` | C580: Schnorr Signature Nonce-Reuse Private Key Recovery |
+| `C581` | `c581_ecdsa_sighash_single_bug.py` | `ecc_dlog` | `attack` | `library` | `self_check` | C581: Bitcoin SIGHASH_SINGLE Constant-Hash (0x01...00) Replay Forgery |
+| `C582` | `c582_ecdsa_pubkey_recovery_ambiguity.py` | `ecc_dlog` | `attack` | `self-built` | `self_check` | C582: ECDSA Public-Key Recovery Ambiguity (Missing Recovery ID `v`) |
+| `C583` | `c583_dh_composite_modulus_crt.py` | `ecc_dlog` | `attack` | `library` | `self_check` | C583: Diffie-Hellman Composite-Modulus CRT Discrete Log Reduction |
+| `C584` | `c584_ecdsa_cross_domain_k_reuse.py` | `ecc_dlog` | `attack` | `library` | `self_check` | C584: ECDSA Cross-Domain Deterministic-Nonce Reuse Key Recovery |
+| `C585` | `c585_ed25519ph_domain_confusion.py` | `ecc_dlog` | `attack` | `library` | `self_check` | C585: Ed25519 vs. Ed25519ph Domain-Separation Confusion |
+| `C586` | `c586_ed25519_cofactor_malleability.py` | `ecc_dlog` | `attack` | `self-built` | `self_check` | C586: Ed25519 Cofactor (h = 8) Torsion-Component Signature Malleability |
+| `C587` | `c587_psychic_signatures_cve_2022_21449.py` | `ecc_dlog` | `attack` | `self-built` | `self_check` | C587: Psychic Signatures (CVE-2022-21449) — ECDSA (r=0, s=0) Bypass |
+| `C588` | `c588_batch_verify_rogue_cancellation.py` | `ecc_dlog` | `attack` | `self-built` | `self_check` | C588: Schnorr / EdDSA Batch-Verification Rogue Cancellation (Missing Random Weights) |
+| `C589` | `c589_bleichenbacher_fft_ecdsa.py` | `ecc_dlog` | `attack` | `library` | `self_check` | C589: Bleichenbacher-Style Fourier / Bias Attack on ECDSA Nonces. |
+| `C590` | `c590_secp256k1_glv_endomorphism_fault.py` | `ecc_dlog` | `model` | `self-built` | `self_check` | C590: secp256k1 GLV endomorphism parameter verification. |
+| `C591` | `c591_pqc_sidh_castryck_decru_torsion_hint_leak.py` | `ecc_dlog` | `model` | `self-built` | `self_check` | C591: SIDH Auxiliary Torsion-Point Hint Leakage (Castryck-Decru Model) |
 | `C592` | `c592_pollard_rho_dp_parallel_60bit.py` | `ecc_dlog` | `attack` | `self-built` | `self_check` | C592: Pollard Rho Dp Parallel 60Bit (NECC01) |
 | `C593` | `c593_kangaroo_interval_dlp.py` | `ecc_dlog` | `attack` | `self-built` | `self_check` | C593: Kangaroo Interval Dlp (NECC02) |
 | `C594` | `c594_bsgs_rho_crossover_48bit.py` | `ecc_dlog` | `attack` | `self-built` | `self_check` | C594: Bsgs Rho Crossover 48Bit (NECC03) |
@@ -1384,19 +1384,19 @@
 | `C627` | `c627_bls12381_sync_committee_subgroup_guard.py` | `ecc_dlog` | `attack` | `self-built` | `self_check` | C627: BLS12-381 Sync-Committee Aggregate Pubkey Subgroup & Infinity Guard |
 | `C628` | `c628_verkle_ipa_update_binding_guard.py` | `ecc_dlog` | `attack` | `self-built` | `self_check` | C628: Verkle-Tree IPA Commitment-Update Binding Guard |
 | `C629` | `c629_eip4844_blob_kzg_versioned_hash.py` | `ecc_dlog` | `attack` | `self-built` | `self_check` | C629: EIP-4844 Blob KZG Versioned Hash Binding Attack |
-| `C630` | `c630_kzg_toxic_waste_forgery.py` | `ecc_dlog` | `model` | `self-built` | `self_check` | C448: KZG Polynomial Commitment Trusted-Setup Toxic-Waste (tau) Forgery |
-| `C631` | `c631_bls_rogue_key_pop_missing.py` | `ecc_dlog` | `model` | `self-built` | `self_check` | C449: BLS Aggregate / Multi-Signature Rogue-Key Attack |
-| `C632` | `c632_kzg_missing_trusted_setup_tau_leak.py` | `ecc_dlog` | `model` | `self-built` | `self_check` | C450: KZG Polynomial Commitment Toxic-Waste Tau Trapdoor Forgery |
-| `C633` | `c633_verkle_tree_ipa_missing_domain_sep.py` | `ecc_dlog` | `model` | `self-built` | `self_check` | C451: Verkle Tree / IPA Inner-Product Argument Missing Domain Separation |
-| `C634` | `c634_sqisign_isogeny_backtracking_leak.py` | `ecc_dlog` | `attack` | `self-built` | `self_check` | C452: SQIsign Isogeny Signature Backtracking-Step Leakage |
-| `C635` | `c635_threshold_bls_dkg_missing_complaint_phase.py` | `ecc_dlog` | `model` | `self-built` | `self_check` | C453: Threshold BLS DKG Missing Complaint / Qualification Phase |
-| `C636` | `c636_zk_kzg_trusted_setup_toxic_waste_tau_forgery.py` | `ecc_dlog` | `model` | `self-built` | `self_check` | C454: KZG Polynomial Commitment Trusted-Setup Toxic-Waste (`tau`) Forgery |
+| `C630` | `c630_kzg_toxic_waste_forgery.py` | `ecc_dlog` | `model` | `self-built` | `self_check` | C630: KZG Polynomial Commitment Trusted-Setup Toxic-Waste (tau) Forgery |
+| `C631` | `c631_bls_rogue_key_pop_missing.py` | `ecc_dlog` | `model` | `self-built` | `self_check` | C631: BLS Aggregate / Multi-Signature Rogue-Key Attack |
+| `C632` | `c632_kzg_missing_trusted_setup_tau_leak.py` | `ecc_dlog` | `model` | `self-built` | `self_check` | C632: KZG Polynomial Commitment Toxic-Waste Tau Trapdoor Forgery |
+| `C633` | `c633_verkle_tree_ipa_missing_domain_sep.py` | `ecc_dlog` | `model` | `self-built` | `self_check` | C633: Verkle Tree / IPA Inner-Product Argument Missing Domain Separation |
+| `C634` | `c634_sqisign_isogeny_backtracking_leak.py` | `ecc_dlog` | `attack` | `self-built` | `self_check` | C634: SQIsign Isogeny Signature Backtracking-Step Leakage |
+| `C635` | `c635_threshold_bls_dkg_missing_complaint_phase.py` | `ecc_dlog` | `model` | `self-built` | `self_check` | C635: Threshold BLS DKG Missing Complaint / Qualification Phase |
+| `C636` | `c636_zk_kzg_trusted_setup_toxic_waste_tau_forgery.py` | `ecc_dlog` | `model` | `self-built` | `self_check` | C636: KZG Polynomial Commitment Trusted-Setup Toxic-Waste (`tau`) Forgery |
 | `C637` | `c637_bls12_381_naive_rogue_key_attack.py` | `ecc_dlog` | `attack` | `self-built` | `self_check` | C637: BLS12-381 Naive Rogue-Key Aggregation vs Hash-Coefficient Weighting |
 | `C638` | `c638_brainpool_a_minus3_jacobian_mismatch_attack.py` | `ecc_dlog` | `attack` | `self-built` | `self_check` | C638: Brainpool a != -3 Jacobian Doubling Formula Mismatch Attack |
-| `C639` | `c639_bls_rogue_key_aggregate_forgery.py` | `ecc_dlog` | `attack` | `self-built` | `self_check` | C457: BLS Aggregate Signature Rogue-Key Forgery vs. Proof-of-Possession (PoP) |
-| `C640` | `c640_kzg_trusted_setup_tau_leak.py` | `ecc_dlog` | `attack` | `self-built` | `self_check` | C458: KZG Trusted-Setup Leaked Toxic-Waste (tau) Opening Forgery vs MPC Ceremony Control. |
-| `C641` | `c641_kzg_degree_bound_forge_attack.py` | `ecc_dlog` | `attack` | `library` | `self_check` | C459: KZG polynomial commitment degree-bound forge attack over BLS12-381. |
-| `C642` | `c642_bls12_381_dst_collision_attack.py` | `ecc_dlog` | `attack` | `library` | `self_check` | C460: BLS12-381 domain separation tag (DST) collision attack. |
+| `C639` | `c639_bls_rogue_key_aggregate_forgery.py` | `ecc_dlog` | `attack` | `self-built` | `self_check` | C639: BLS Aggregate Signature Rogue-Key Forgery vs. Proof-of-Possession (PoP) |
+| `C640` | `c640_kzg_trusted_setup_tau_leak.py` | `ecc_dlog` | `attack` | `self-built` | `self_check` | C640: KZG Trusted-Setup Leaked Toxic-Waste (tau) Opening Forgery vs MPC Ceremony Control. |
+| `C641` | `c641_kzg_degree_bound_forge_attack.py` | `ecc_dlog` | `attack` | `library` | `self_check` | C641: KZG polynomial commitment degree-bound forge attack over BLS12-381. |
+| `C642` | `c642_bls12_381_dst_collision_attack.py` | `ecc_dlog` | `attack` | `library` | `self_check` | C642: BLS12-381 domain separation tag (DST) collision attack. |
 | `C643` | `c643_sidh_castryck_decru_full.py` | `ecc_dlog` | `attack` | `self-built` | `self_check` | C643: SIDH / SIKE Castryck-Decru Full Key Recovery (NPAIR01) |
 | `C644` | `c644_sidh_aux_point_validation.py` | `ecc_dlog` | `attack` | `self-built` | `self_check` | C644: SIDH Auxiliary Torsion-Point Validation Bypass (GPST Attack) |
 | `C645` | `c645_csidh_class_group_action_recovery.py` | `ecc_dlog` | `attack` | `self-built` | `self_check` | C645: CSIDH Class-Group Action Timing / Dummy-Free Key Recovery |
@@ -1750,27 +1750,27 @@
 | `C993` | `c993_bgpsec_rpki_roa_missing_maxlength.py` | `protocols_mpc` | `attack` | `self-built` | `self_check` | C993: BGPsec / RPKI ROA Loose maxLength Sub-Prefix Hijack |
 | `C994` | `c994_asn1_ber_vs_der_signature_malleability.py` | `protocols_mpc` | `attack` | `self-built` | `self_check` | C994: ASN.1 BER vs Strict DER Signature Malleability |
 | `C995` | `c995_e2ee_mls_treekem_blank_node_epoch_fork.py` | `protocols_mpc` | `attack` | `self-built` | `self_check` | C995: E2EE MLS TreeKEM Blank-Node Epoch Fork |
-| `C996` | `c996_auth_oauth2_pkce_downgrade_plain_bypass.py` | `protocols_mpc` | `model` | `self-built` | `self_check` | C711: OAuth 2.0 PKCE Downgrade (`plain` / Omitted `code_verifier`) Bypass |
-| `C997` | `c997_auth_opaque_pake_error_oracle_enumeration.py` | `protocols_mpc` | `model` | `self-built` | `self_check` | C712: Augmented PAKE (OPAQUE) Account-Enumeration Error Oracle |
-| `C998` | `c998_oauth_pkce_downgrade_replay_guard.py` | `protocols_mpc` | `model` | `self-built` | `self_check` | C713: OAuth 2.0 PKCE S256 code_challenge verification and replay guard. |
-| `C999` | `c999_tls_0rtt_session_ticket_replay_guard.py` | `protocols_mpc` | `model` | `library` | `self_check` | C714: TLS 1.3 0-RTT session ticket AEAD decryption and single-use replay guard. |
-| `C1000` | `c1000_mls_treekem_unmerged_leaf_desync_attack.py` | `protocols_mpc` | `attack` | `self-built` | `self_check` | C715: MLS TreeKEM unmerged-leaf epoch transcript desync attack. |
-| `C1001` | `c1001_noise_prologue_bypass_mitm_attack.py` | `protocols_mpc` | `attack` | `self-built` | `self_check` | C716: Noise Protocol prologue bypass MITM attack. |
-| `C1002` | `c1002_fiat_shamir_transcript_grinding_attack.py` | `protocols_mpc` | `attack` | `self-built` | `self_check` | C717: Fiat-Shamir weak transcript grinding attack. |
-| `C1003` | `c1003_crime_breach_compression_oracle_attack.py` | `protocols_mpc` | `attack` | `library` | `self_check` | C718: CRIME/BREACH HTTP compression-length oracle attack. |
-| `C1004` | `c1004_ble_knob_entropy_downgrade_attack.py` | `protocols_mpc` | `attack` | `self-built` | `self_check` | C719: BLE KNOB (Key Negotiation of Bluetooth) entropy downgrade attack. |
-| `C1005` | `c1005_5g_suci_null_scheme_downgrade_attack.py` | `protocols_mpc` | `attack` | `library` | `self_check` | C720: 5G SUCI null-scheme downgrade attack vs ECIES Profile A guard. |
-| `C1006` | `c1006_emv_unpredictable_number_replay_attack.py` | `protocols_mpc` | `attack` | `self-built` | `self_check` | C721: EMV Unpredictable Number (UN) replay vs CSPRNG UN guard. |
-| `C1007` | `c1007_spdm_vca_transcript_downgrade_attack.py` | `protocols_mpc` | `attack` | `library` | `self_check` | C722: SPDM VCA transcript downgrade attack vs Ed25519 transcript binding. |
-| `C1008` | `c1008_tls13_psk_binder_truncation_attack.py` | `protocols_mpc` | `attack` | `self-built` | `published_constant` | C723: TLS 1.3 PSK binder truncation/mismatch attack + RFC 8448 key schedule. |
-| `C1009` | `c1009_noise_ik_kci_static_compromise_attack.py` | `protocols_mpc` | `attack` | `library` | `self_check` | C724: Noise IK Key Compromise Impersonation (KCI) vs X25519 ss-binding. |
-| `C1010` | `c1010_hpke_context_binding.py` | `protocols_mpc` | `attack` | `library` | `self_check` | C725: HPKE (X25519 + HKDF-SHA256 + AES-256-GCM) Context Binding |
-| `C1011` | `c1011_srp_zero_key_bypass.py` | `protocols_mpc` | `attack` | `self-built` | `self_check` | C726: SRP-6a Zero-Client-Key (A = 0 mod N) Login Bypass (Cryptopals #37) |
-| `C1012` | `c1012_dh_unauthenticated_mitm.py` | `protocols_mpc` | `attack` | `library` | `self_check` | C727: Unauthenticated Diffie-Hellman Active MITM Attack |
-| `C1013` | `c1013_double_ratchet_skip_replay.py` | `protocols_mpc` | `attack` | `self-built` | `self_check` | C728: Signal Double Ratchet — Skipped-Message Key Exhaustion & Replay Desync |
-| `C1014` | `c1014_noise_kci_impersonation.py` | `protocols_mpc` | `attack` | `self-built` | `self_check` | C729: Static-Static DH Key-Compromise Impersonation (KCI) vs. Noise IK / WireGuard |
-| `C1015` | `c1015_tls13_0rtt_early_data_replay.py` | `protocols_mpc` | `attack` | `self-built` | `self_check` | C730: TLS 1.3 0-RTT Early-Data Replay Attack vs. Anti-Replay Strike Register |
-| `C1016` | `c1016_wireguard_cookie_reply_mac1_dos_bypass.py` | `protocols_mpc` | `attack` | `self-built` | `self_check` | C731: WireGuard-Style DoS Cookie Reply Missing `mac1` / Stateless Cookie |
+| `C996` | `c996_auth_oauth2_pkce_downgrade_plain_bypass.py` | `protocols_mpc` | `model` | `self-built` | `self_check` | C996: OAuth 2.0 PKCE Downgrade (`plain` / Omitted `code_verifier`) Bypass |
+| `C997` | `c997_auth_opaque_pake_error_oracle_enumeration.py` | `protocols_mpc` | `model` | `self-built` | `self_check` | C997: Augmented PAKE (OPAQUE) Account-Enumeration Error Oracle |
+| `C998` | `c998_oauth_pkce_downgrade_replay_guard.py` | `protocols_mpc` | `model` | `self-built` | `self_check` | C998: OAuth 2.0 PKCE S256 code_challenge verification and replay guard. |
+| `C999` | `c999_tls_0rtt_session_ticket_replay_guard.py` | `protocols_mpc` | `model` | `library` | `self_check` | C999: TLS 1.3 0-RTT session ticket AEAD decryption and single-use replay guard. |
+| `C1000` | `c1000_mls_treekem_unmerged_leaf_desync_attack.py` | `protocols_mpc` | `attack` | `self-built` | `self_check` | C1000: MLS TreeKEM unmerged-leaf epoch transcript desync attack. |
+| `C1001` | `c1001_noise_prologue_bypass_mitm_attack.py` | `protocols_mpc` | `attack` | `self-built` | `self_check` | C1001: Noise Protocol prologue bypass MITM attack. |
+| `C1002` | `c1002_fiat_shamir_transcript_grinding_attack.py` | `protocols_mpc` | `attack` | `self-built` | `self_check` | C1002: Fiat-Shamir weak transcript grinding attack. |
+| `C1003` | `c1003_crime_breach_compression_oracle_attack.py` | `protocols_mpc` | `attack` | `library` | `self_check` | C1003: CRIME/BREACH HTTP compression-length oracle attack. |
+| `C1004` | `c1004_ble_knob_entropy_downgrade_attack.py` | `protocols_mpc` | `attack` | `self-built` | `self_check` | C1004: BLE KNOB (Key Negotiation of Bluetooth) entropy downgrade attack. |
+| `C1005` | `c1005_5g_suci_null_scheme_downgrade_attack.py` | `protocols_mpc` | `attack` | `library` | `self_check` | C1005: 5G SUCI null-scheme downgrade attack vs ECIES Profile A guard. |
+| `C1006` | `c1006_emv_unpredictable_number_replay_attack.py` | `protocols_mpc` | `attack` | `self-built` | `self_check` | C1006: EMV Unpredictable Number (UN) replay vs CSPRNG UN guard. |
+| `C1007` | `c1007_spdm_vca_transcript_downgrade_attack.py` | `protocols_mpc` | `attack` | `library` | `self_check` | C1007: SPDM VCA transcript downgrade attack vs Ed25519 transcript binding. |
+| `C1008` | `c1008_tls13_psk_binder_truncation_attack.py` | `protocols_mpc` | `attack` | `self-built` | `published_constant` | C1008: TLS 1.3 PSK binder truncation/mismatch attack + RFC 8448 key schedule. |
+| `C1009` | `c1009_noise_ik_kci_static_compromise_attack.py` | `protocols_mpc` | `attack` | `library` | `self_check` | C1009: Noise IK Key Compromise Impersonation (KCI) vs X25519 ss-binding. |
+| `C1010` | `c1010_hpke_context_binding.py` | `protocols_mpc` | `attack` | `library` | `self_check` | C1010: HPKE (X25519 + HKDF-SHA256 + AES-256-GCM) Context Binding |
+| `C1011` | `c1011_srp_zero_key_bypass.py` | `protocols_mpc` | `attack` | `self-built` | `self_check` | C1011: SRP-6a Zero-Client-Key (A = 0 mod N) Login Bypass (Cryptopals #37) |
+| `C1012` | `c1012_dh_unauthenticated_mitm.py` | `protocols_mpc` | `attack` | `library` | `self_check` | C1012: Unauthenticated Diffie-Hellman Active MITM Attack |
+| `C1013` | `c1013_double_ratchet_skip_replay.py` | `protocols_mpc` | `attack` | `self-built` | `self_check` | C1013: Signal Double Ratchet — Skipped-Message Key Exhaustion & Replay Desync |
+| `C1014` | `c1014_noise_kci_impersonation.py` | `protocols_mpc` | `attack` | `self-built` | `self_check` | C1014: Static-Static DH Key-Compromise Impersonation (KCI) vs. Noise IK / WireGuard |
+| `C1015` | `c1015_tls13_0rtt_early_data_replay.py` | `protocols_mpc` | `attack` | `self-built` | `self_check` | C1015: TLS 1.3 0-RTT Early-Data Replay Attack vs. Anti-Replay Strike Register |
+| `C1016` | `c1016_wireguard_cookie_reply_mac1_dos_bypass.py` | `protocols_mpc` | `attack` | `self-built` | `self_check` | C1016: WireGuard-Style DoS Cookie Reply Missing `mac1` / Stateless Cookie |
 | `C1017` | `c1017_tls13_psk_binder_truncation.py` | `protocols_mpc` | `attack` | `self-built` | `self_check` | C1017: TLS 1.3 PSK Binder Truncation / Modification Attack |
 | `C1018` | `c1018_tls13_early_data_replay.py` | `protocols_mpc` | `attack` | `self-built` | `self_check` | C1018: TLS 1.3 0-RTT Early Data Replay Attack |
 | `C1019` | `c1019_ssh_prefix_truncation_terrapin.py` | `protocols_mpc` | `attack` | `self-built` | `self_check` | C1019: SSH Prefix Truncation (Terrapin / CVE-2023-48795) Attack |
@@ -1789,340 +1789,340 @@
 | `C1032` | `c1032_ipsec_ikev2_null_auth_downgrade.py` | `protocols_mpc` | `attack` | `self-built` | `self_check` | C1032: IPsec IKEv2 AUTH_NULL Downgrade Attack |
 | `C1033` | `c1033_macsec_pn_exhaustion_rotation.py` | `protocols_mpc` | `attack` | `self-built` | `self_check` | C1033: MACsec Packet Number (PN) Exhaustion / Wraparound Nonce Reuse Attack |
 | `C1034` | `c1034_pgp_cfb_malleability_exfil.py` | `protocols_mpc` | `attack` | `self-built` | `self_check` | C1034: OpenPGP CFB Malleability / Missing MDC (Efail) Attack |
-| `C1035` | `c1035_ct_asm_expanded_symbol_gate.py` | `ct_sidechannel` | `model` | `self-built` | `self_check` | C732: Expanded C++20 Constant-Time Assembly Gate (21 Scalar Symbols, 0 jcc) |
-| `C1036` | `c1036_aes_cbc_lucky13_mac_then_encrypt_timing.py` | `ct_sidechannel` | `model` | `self-built` | `self_check` | C733: Lucky13 MAC-then-Encrypt Padding-Length Compression-Block Timing |
-| `C1037` | `c1037_ecdsa_ladderleak_1bit_nonce_fourier.py` | `ct_sidechannel` | `model` | `self-built` | `self_check` | C734: ECDSA LadderLeak Sub-1-Bit Nonce Bias Fourier Recovery |
-| `C1038` | `c1038_tor_onion_v3_key_blinding_unlinkability.py` | `ct_sidechannel` | `model` | `self-built` | `self_check` | C735: Tor v3 Onion Service Periodic Key Blinding Unlinkability |
-| `C1039` | `c1039_ct_compiler_cmov_to_jcc_value_barrier.py` | `ct_sidechannel` | `model` | `self-built` | `self_check` | C736: Compiler-Introduced Branching (`cmov` -> `jcc`) vs. Value-Barrier CT Gate |
-| `C1040` | `c1040_ct_log_missing_sct_split_view.py` | `ct_sidechannel` | `model` | `self-built` | `self_check` | C737: Certificate Transparency Missing SCT Split-View Defense |
-| `C1041` | `c1041_bft_consensus_equivocation_slashing_proof.py` | `ct_sidechannel` | `model` | `self-built` | `self_check` | C738: BFT Consensus Double-Sign Equivocation Slashing Proof |
-| `C1042` | `c1042_gofetch_dmp_pointer_blinding_guard.py` | `ct_sidechannel` | `model` | `self-built` | `self_check` | C739 [MODEL]: GoFetch / DMP Data-Memory-Dependent Prefetcher Guard. |
-| `C1043` | `c1043_kyberslash_ct_div_guard.py` | `ct_sidechannel` | `model` | `self-built` | `self_check` | C740 [MODEL]: KyberSlash Constant-Time Barrett Division-Free Compression Guard. |
-| `C1044` | `c1044_mldsa_rejection_bound_ct_guard.py` | `ct_sidechannel` | `model` | `self-built` | `self_check` | C741 [MODEL]: ML-DSA (FIPS 204) Constant-Time \|\|z\|\|_inf Norm-Bound Check Guard. |
-| `C1045` | `c1045_bike_qc_mdpc_ct_decoder_guard.py` | `ct_sidechannel` | `model` | `self-built` | `self_check` | C742 [MODEL]: BIKE QC-MDPC Constant-Time Fixed-Iteration Decoder Guard. |
-| `C1046` | `c1046_hqc_fo_reencrypt_ct_guard.py` | `ct_sidechannel` | `model` | `self-built` | `self_check` | C743 [MODEL]: HQC Fujisaki-Okamoto Constant-Time Re-Encryption & Implicit Rejection Guard. |
-| `C1047` | `c1047_ntru_ct_poly_mul_guard.py` | `ct_sidechannel` | `model` | `self-built` | `self_check` | C744 [MODEL]: NTRU Constant-Time Polynomial Multiplication Guard. |
-| `C1048` | `c1048_ct_constant_time_memzero_guard.py` | `ct_sidechannel` | `model` | `self-built` | `self_check` | C745 [MODEL]: Constant-Time Secret-Buffer Zeroization (`explicit_bzero` / `memzero`) Guard. |
-| `C1049` | `c1049_compiler_o2_ct_branch_elimination.py` | `ct_sidechannel` | `model` | `self-built` | `self_check` | C746: Compiler -O2 constant-time branch elimination vs bitwise mask select. |
-| `C1050` | `c1050_ieee754_subnormal_timing_leak.py` | `ct_sidechannel` | `model` | `self-built` | `self_check` | C747: IEEE-754 subnormal floating-point timing leak vs fixed-point guard. |
-| `C1051` | `c1051_ecdsa_minerva_k_bitlength_bias.py` | `ct_sidechannel` | `model` | `self-built` | `self_check` | C748: ECDSA Minerva nonce k bitlength timing bias attack. |
-| `C1052` | `c1052_ecdsa_ladderleak_fourier_bias.py` | `ct_sidechannel` | `model` | `self-built` | `self_check` | C749: ECDSA LadderLeak sub-bit Fourier bias attack. |
-| `C1053` | `c1053_div_early_exit_timing_leak.py` | `ct_sidechannel` | `model` | `self-built` | `self_check` | C750: Hardware div early-exit timing leak vs Barrett constant-time reduction. |
-| `C1054` | `c1054_zero_value_mul_fastpath.py` | `ct_sidechannel` | `model` | `self-built` | `self_check` | C751: Zero-value multiplication fast-path timing leak attack. |
-| `C1055` | `c1055_mceliece_berlekamp_massey_timing.py` | `ct_sidechannel` | `model` | `self-built` | `self_check` | C752: Classic McEliece Berlekamp-Massey syndrome-decoding timing leak. |
-| `C1056` | `c1056_bike_mdpc_decoder_iter_timing.py` | `ct_sidechannel` | `model` | `self-built` | `self_check` | C753: BIKE QC-MDPC Bit-Flipping decoder iteration-count timing leak. |
-| `C1057` | `c1057_nan_boxing_type_confusion_timing.py` | `ct_sidechannel` | `model` | `self-built` | `self_check` | C754: NaN-boxing type-confusion attack vs strict 16-bit tag check. |
-| `C1058` | `c1058_cache_bank_4k_conflict_timing.py` | `ct_sidechannel` | `model` | `self-built` | `self_check` | C755: L1D cache-bank conflict timing leak vs bank-uniform access. |
-| `C1059` | `c1059_rsa_blinding.py` | `ct_sidechannel` | `model` | `library` | `self_check` | C756: RSA Blinding Side-Channel Mitigation Demo. |
-| `C1060` | `c1060_ct_sbox_lookup.py` | `ct_sidechannel` | `model` | `library` | `self_check` | C757: Constant-Time C++20 AES S-Box Lookup (`c_sbox_ct_lookup`) Verification. |
-| `C1061` | `c1061_ct_select_u64.py` | `ct_sidechannel` | `model` | `library` | `self_check` | C758: Constant-Time C++20 `c_select_u64_ct` Conditional-Select Kernel. |
-| `C1062` | `c1062_ct_cswap_u64.py` | `ct_sidechannel` | `model` | `library` | `self_check` | C759: Constant-Time C++20 `c_ct_cswap_u64` Conditional-Swap Kernel Verification. |
-| `C1063` | `c1063_ct_add_sub_mod64.py` | `ct_sidechannel` | `model` | `library` | `self_check` | C760: Constant-Time C++20 `c_add_mod64_ct` & `c_sub_mod64_ct` Verification. |
-| `C1064` | `c1064_ct_mul_inv_mod64.py` | `ct_sidechannel` | `model` | `library` | `self_check` | C761: Constant-Time C++20 `c_mul_mod64_ct` & `c_inv_mod64_ct` (Fermat Inversion). |
-| `C1065` | `c1065_ct_eq_lt_u64.py` | `ct_sidechannel` | `model` | `library` | `self_check` | C762: Constant-Time C++20 `c_ct_eq_u64` & `c_ct_lt_u64` Comparison Kernels. |
-| `C1066` | `c1066_ct_zero_nonzero.py` | `ct_sidechannel` | `model` | `library` | `self_check` | C763: Constant-Time C++20 `c_ct_zero_u64` & `c_ct_nonzero_u64` Predicates. |
-| `C1067` | `c1067_ct_memzero.py` | `ct_sidechannel` | `model` | `library` | `self_check` | C764: Volatile Secure Memory Zeroization (c_ct_memzero) |
-| `C1068` | `c1068_ct_memcpy_if.py` | `ct_sidechannel` | `model` | `library` | `self_check` | C765: Constant-Time Conditional Buffer Copy (c_ct_memcpy_if) |
-| `C1069` | `c1069_ct_cswap_bytes.py` | `ct_sidechannel` | `model` | `library` | `self_check` | C766: Constant-Time Conditional Byte-Buffer Swap (c_ct_cswap_bytes) |
-| `C1070` | `c1070_ct_minmax_u64.py` | `ct_sidechannel` | `model` | `library` | `self_check` | C767: Constant-Time C++20 min/max on uint64_t (c_ct_min_u64 / c_ct_max_u64) |
-| `C1071` | `c1071_ct_rotate_u64.py` | `ct_sidechannel` | `model` | `library` | `self_check` | C768: Constant-Time UB-Free 64-Bit Bit Rotations (c_ct_rotl64 / c_ct_rotr64) |
-| `C1072` | `c1072_ct_bswap_popcount64.py` | `ct_sidechannel` | `model` | `library` | `self_check` | C769: Constant-Time SWAR 64-Bit Byte-Swap & Popcount (c_ct_bswap64 / popcount64) |
-| `C1073` | `c1073_ct_clz_ctz64.py` | `ct_sidechannel` | `model` | `library` | `self_check` | C770: Constant-Time UB-Free 64-Bit CLZ & CTZ (c_ct_clz64 / c_ct_ctz64) |
-| `C1074` | `c1074_ct_absdiff_satsub_u64.py` | `ct_sidechannel` | `model` | `library` | `self_check` | C771: Constant-Time 64-Bit abs_diff & sat_sub (c_ct_abs_diff_u64 / sat_sub_u64) |
-| `C1075` | `c1075_ecdsa_ladderleak_hnp_lll.py` | `ct_sidechannel` | `model` | `self-built` | `self_check` | C772: ECDSA LadderLeak — Sub-Byte (3-Bit MSB) Biased Nonce HNP Recovery |
-| `C1076` | `c1076_lucky13_mte_block_oracle.py` | `ct_sidechannel` | `model` | `self-built` | `self_check` | C773: TLS 1.2 Lucky13 MAC-then-Encrypt Block-Boundary Oracle vs. Encrypt-then-MAC |
-| `C1077` | `c1077_minerva_cve_2019_1547.py` | `ct_sidechannel` | `model` | `self-built` | `self_check` | C774: Minerva (CVE-2019-1547) — ECDSA Nonce Bit-Length Timing Side-Channel |
-| `C1078` | `c1078_hqc_syndrome_timing_oracle.py` | `ct_sidechannel` | `model` | `self-built` | `self_check` | C775: Code-Based (HQC / McEliece) Early-Exit Syndrome-Weight Timing Oracle |
-| `C1079` | `c1079_ct_sct_unpinned_log_forgery.py` | `ct_sidechannel` | `model` | `library` | `self_check` | C776: Certificate Transparency (CT) Missing Pinned Log-Key SCT Forgery |
-| `C1080` | `c1080_ct_barrett_kyber_mod_reduce.py` | `ct_sidechannel` | `model` | `library` | `self_check` | C777: Constant-Time C++20 Kyber/ML-KEM Barrett Reduction (q=3329) |
-| `C1081` | `c1081_ct_secure_zeroize_dead_store.py` | `ct_sidechannel` | `model` | `library` | `self_check` | C778: Compiler-Safe C++20 Secure Zeroization Kernel (Anti-DSE) |
-| `C1082` | `c1082_ct_select_u64_cmov_mask.py` | `ct_sidechannel` | `model` | `library` | `self_check` | C779: Branchless C++20 Constant-Time 64-bit Comparators & Clamping |
-| `C1083` | `c1083_ct_poly_ntt_butterfly_kyber.py` | `ct_sidechannel` | `model` | `library` | `self_check` | C780: Constant-Time C++20 Kyber/ML-KEM NTT Butterfly Kernel |
-| `C1084` | `c1084_ct_dilithium_mod_reduce.py` | `ct_sidechannel` | `model` | `library` | `self_check` | C781: Constant-Time C++20 Dilithium/ML-DSA Modular Reduction (q=8380417) |
-| `C1085` | `c1085_ct_gf256_aes_mul.py` | `ct_sidechannel` | `model` | `library` | `self_check` | C782: Constant-Time C++20 Table-Free AES GF(2^8) Multiplication |
-| `C1086` | `c1086_ct_chacha20_quarter_round.py` | `ct_sidechannel` | `model` | `library` | `self_check` | C783: Constant-Time C++20 ChaCha20 ARX Quarter-Round (RFC 8439) |
-| `C1087` | `c1087_ct_x25519_scalar_clamp.py` | `ct_sidechannel` | `model` | `library` | `self_check` | C784: Constant-Time C++20 X25519 Scalar Clamping (RFC 7748) |
-| `C1088` | `c1088_ct_cmov_bytes_mask.py` | `ct_sidechannel` | `model` | `library` | `self_check` | C785: Constant-Time C++20 Conditional Byte-Array Copy (`c_ct_cmov_bytes`) |
-| `C1089` | `c1089_ct_parity_u64_branchless.py` | `ct_sidechannel` | `model` | `library` | `self_check` | C786: Constant-Time C++20 64-bit Parity (`c_ct_parity_u64`) |
-| `C1090` | `c1090_ct_abs_i64_branchless.py` | `ct_sidechannel` | `model` | `library` | `self_check` | C787: Constant-Time C++20 Signed 64-bit `abs` (`c_ct_abs_i64`) |
-| `C1091` | `c1091_ct_sha256_round_step.py` | `ct_sidechannel` | `model` | `library` | `self_check` | C788: Constant-Time C++20 FIPS 180-4 SHA-256 Round Step |
-| `C1092` | `c1092_ct_keccak_chi_row.py` | `ct_sidechannel` | `model` | `library` | `self_check` | C789: Constant-Time C++20 Keccak-f[1600] Chi Nonlinear Row Step |
-| `C1093` | `c1093_ct_bitrev_bswap64.py` | `ct_sidechannel` | `model` | `library` | `self_check` | C790: Constant-Time C++20 64-bit Bit-Reversal (`c_ct_bitrev64`) |
-| `C1094` | `c1094_ct_cneg_mod64.py` | `ct_sidechannel` | `model` | `library` | `self_check` | C791: Constant-Time C++20 Conditional Modular Negation (`c_ct_cneg_mod64`) |
-| `C1095` | `c1095_hmac_truncated_1byte_timing_oracle.py` | `ct_sidechannel` | `attack` | `self-built` | `self_check` | C792: 8-Bit Truncated MAC Online Forgery (1/256 Success) |
-| `C1096` | `c1096_tpm_fail_ecdsa_timing_leak.py` | `ct_sidechannel` | `model` | `self-built` | `self_check` | C793: TPM-Fail (CVE-2019-16863) Leading-Zero Nonce Timing Side-Channel |
-| `C1097` | `c1097_kyber_slash_division_timing_oracle.py` | `ct_sidechannel` | `attack` | `library` | `self_check` | C794: KyberSlash Division-Timing Oracle vs Constant-Time Barrett Reduction |
-| `C1098` | `c1098_rsa_marvin_pkcs1_v15_timing_oracle.py` | `ct_sidechannel` | `model` | `library` | `self_check` | C795: Marvin Attack (CVE-2023-46218) Constant-Time PKCS#1 v1.5 Bleichenbacher Regression |
-| `C1099` | `c1099_ct_gossip_split_view_sth_equivocation.py` | `ct_sidechannel` | `model` | `self-built` | `self_check` | C796: Certificate Transparency Split-View STH Equivocation Detection |
-| `C1100` | `c1100_wpa3_dragonblood_timing_sidechannel.py` | `ct_sidechannel` | `attack` | `self-built` | `self_check` | C797: WPA3 Dragonblood Hunt-and-Peck Iteration Timing Side-Channel |
-| `C1101` | `c1101_hw_aes_cache_evict_reload_t_table.py` | `ct_sidechannel` | `attack` | `library` | `self_check` | C798: AES T-Table Cache-Timing Side-Channel vs Constant-Time SIMD Lookup |
-| `C1102` | `c1102_hw_hertzbleed_dvfs_frequency_throttling_leak.py` | `ct_sidechannel` | `model` | `self-built` | `self_check` | C799: Hertzbleed DVFS Frequency-Throttling Side Channel |
-| `C1103` | `c1103_ct_aes_ni_vs_table_timing_invariant.py` | `ct_sidechannel` | `model` | `library` | `self_check` | C800: Constant-Time AES-NI / Bit-Sliced vs. Table-Lookup Invariant |
-| `C1104` | `c1104_falcon_gaussian_sampler_timing.py` | `ct_sidechannel` | `model` | `self-built` | `self_check` | C801 [MODEL]: Falcon Half-Gaussian Sampler Timing & Constant-Time 72-Bit RCDT Scan. |
-| `C1105` | `c1105_aes_t_table_cache_leak_attack.py` | `ct_sidechannel` | `attack` | `self-built` | `self_check` | C802: AES T-table cache-line timing leak attack. |
-| `C1106` | `c1106_falcon_rejection_timing_leak_attack.py` | `ct_sidechannel` | `attack` | `self-built` | `self_check` | C803: Falcon Gaussian rejection-sampling timing leak attack. |
-| `C1107` | `c1107_wpa3_dragonblood_timing_leak_attack.py` | `ct_sidechannel` | `attack` | `self-built` | `self_check` | C804: WPA3 Dragonblood SAE hunting-and-pecking timing leak attack. |
-| `C1108` | `c1108_rsa_blinding_omission_timing_attack.py` | `ct_sidechannel` | `attack` | `self-built` | `self_check` | C805: RSA blinding omission timing attack vs r^e blinding guard. |
-| `C1109` | `c1109_kocher_timing.py` | `ct_sidechannel` | `attack` | `library` | `self_check` | C806: Kocher-Style Differential Timing Attack on Variable-Time ModExp. |
-| `C1110` | `c1110_hmac_timing.py` | `ct_sidechannel` | `attack` | `self-built` | `self_check` | C807: HMAC Early-Exit Timing Side-Channel vs hmac.compare_digest. |
-| `C1111` | `c1111_ct_memcmp.py` | `ct_sidechannel` | `attack` | `library` | `self_check` | C808: Constant-Time C++20 `c_memcmp_ct` Kernel Verification. |
-| `C1112` | `c1112_elgamal_cca_blinding_oracle.py` | `ct_sidechannel` | `attack` | `self-built` | `self_check` | C809: ElGamal Multiplicative Homomorphism — IND-CCA2 Chosen-Ciphertext Oracle |
-| `C1113` | `c1113_ecdsa_minerva_bitlength_timing_hnp.py` | `ct_sidechannel` | `attack` | `library` | `self_check` | C810: Minerva (CVE-2019-1547) ECDSA Nonce Bit-Length Timing HNP |
-| `C1114` | `c1114_ascad_pca.py` | `ct_sidechannel` | `attack` | `vector` | `external_vector` | C811: ASCAD Real Side-Channel Trace Evaluation (1st/2nd-order CPA + PCA Class-Mean Template). |
+| `C1035` | `c1035_ct_asm_expanded_symbol_gate.py` | `ct_sidechannel` | `model` | `self-built` | `self_check` | C1035: Expanded C++20 Constant-Time Assembly Gate (21 Scalar Symbols, 0 jcc) |
+| `C1036` | `c1036_aes_cbc_lucky13_mac_then_encrypt_timing.py` | `ct_sidechannel` | `model` | `self-built` | `self_check` | C1036: Lucky13 MAC-then-Encrypt Padding-Length Compression-Block Timing |
+| `C1037` | `c1037_ecdsa_ladderleak_1bit_nonce_fourier.py` | `ct_sidechannel` | `model` | `self-built` | `self_check` | C1037: ECDSA LadderLeak Sub-1-Bit Nonce Bias Fourier Recovery |
+| `C1038` | `c1038_tor_onion_v3_key_blinding_unlinkability.py` | `ct_sidechannel` | `model` | `self-built` | `self_check` | C1038: Tor v3 Onion Service Periodic Key Blinding Unlinkability |
+| `C1039` | `c1039_ct_compiler_cmov_to_jcc_value_barrier.py` | `ct_sidechannel` | `model` | `self-built` | `self_check` | C1039: Compiler-Introduced Branching (`cmov` -> `jcc`) vs. Value-Barrier CT Gate |
+| `C1040` | `c1040_ct_log_missing_sct_split_view.py` | `ct_sidechannel` | `model` | `self-built` | `self_check` | C1040: Certificate Transparency Missing SCT Split-View Defense |
+| `C1041` | `c1041_bft_consensus_equivocation_slashing_proof.py` | `ct_sidechannel` | `model` | `self-built` | `self_check` | C1041: BFT Consensus Double-Sign Equivocation Slashing Proof |
+| `C1042` | `c1042_gofetch_dmp_pointer_blinding_guard.py` | `ct_sidechannel` | `model` | `self-built` | `self_check` | C1042 [MODEL]: GoFetch / DMP Data-Memory-Dependent Prefetcher Guard. |
+| `C1043` | `c1043_kyberslash_ct_div_guard.py` | `ct_sidechannel` | `model` | `self-built` | `self_check` | C1043 [MODEL]: KyberSlash Constant-Time Barrett Division-Free Compression Guard. |
+| `C1044` | `c1044_mldsa_rejection_bound_ct_guard.py` | `ct_sidechannel` | `model` | `self-built` | `self_check` | C1044 [MODEL]: ML-DSA (FIPS 204) Constant-Time \|\|z\|\|_inf Norm-Bound Check Guard. |
+| `C1045` | `c1045_bike_qc_mdpc_ct_decoder_guard.py` | `ct_sidechannel` | `model` | `self-built` | `self_check` | C1045 [MODEL]: BIKE QC-MDPC Constant-Time Fixed-Iteration Decoder Guard. |
+| `C1046` | `c1046_hqc_fo_reencrypt_ct_guard.py` | `ct_sidechannel` | `model` | `self-built` | `self_check` | C1046 [MODEL]: HQC Fujisaki-Okamoto Constant-Time Re-Encryption & Implicit Rejection Guard. |
+| `C1047` | `c1047_ntru_ct_poly_mul_guard.py` | `ct_sidechannel` | `model` | `self-built` | `self_check` | C1047 [MODEL]: NTRU Constant-Time Polynomial Multiplication Guard. |
+| `C1048` | `c1048_ct_constant_time_memzero_guard.py` | `ct_sidechannel` | `model` | `self-built` | `self_check` | C1048 [MODEL]: Constant-Time Secret-Buffer Zeroization (`explicit_bzero` / `memzero`) Guard. |
+| `C1049` | `c1049_compiler_o2_ct_branch_elimination.py` | `ct_sidechannel` | `model` | `self-built` | `self_check` | C1049: Compiler -O2 constant-time branch elimination vs bitwise mask select. |
+| `C1050` | `c1050_ieee754_subnormal_timing_leak.py` | `ct_sidechannel` | `model` | `self-built` | `self_check` | C1050: IEEE-754 subnormal floating-point timing leak vs fixed-point guard. |
+| `C1051` | `c1051_ecdsa_minerva_k_bitlength_bias.py` | `ct_sidechannel` | `model` | `self-built` | `self_check` | C1051: ECDSA Minerva nonce k bitlength timing bias attack. |
+| `C1052` | `c1052_ecdsa_ladderleak_fourier_bias.py` | `ct_sidechannel` | `model` | `self-built` | `self_check` | C1052: ECDSA LadderLeak sub-bit Fourier bias attack. |
+| `C1053` | `c1053_div_early_exit_timing_leak.py` | `ct_sidechannel` | `model` | `self-built` | `self_check` | C1053: Hardware div early-exit timing leak vs Barrett constant-time reduction. |
+| `C1054` | `c1054_zero_value_mul_fastpath.py` | `ct_sidechannel` | `model` | `self-built` | `self_check` | C1054: Zero-value multiplication fast-path timing leak attack. |
+| `C1055` | `c1055_mceliece_berlekamp_massey_timing.py` | `ct_sidechannel` | `model` | `self-built` | `self_check` | C1055: Classic McEliece Berlekamp-Massey syndrome-decoding timing leak. |
+| `C1056` | `c1056_bike_mdpc_decoder_iter_timing.py` | `ct_sidechannel` | `model` | `self-built` | `self_check` | C1056: BIKE QC-MDPC Bit-Flipping decoder iteration-count timing leak. |
+| `C1057` | `c1057_nan_boxing_type_confusion_timing.py` | `ct_sidechannel` | `model` | `self-built` | `self_check` | C1057: NaN-boxing type-confusion attack vs strict 16-bit tag check. |
+| `C1058` | `c1058_cache_bank_4k_conflict_timing.py` | `ct_sidechannel` | `model` | `self-built` | `self_check` | C1058: L1D cache-bank conflict timing leak vs bank-uniform access. |
+| `C1059` | `c1059_rsa_blinding.py` | `ct_sidechannel` | `model` | `library` | `self_check` | C1059: RSA Blinding Side-Channel Mitigation Demo. |
+| `C1060` | `c1060_ct_sbox_lookup.py` | `ct_sidechannel` | `model` | `library` | `self_check` | C1060: Constant-Time C++20 AES S-Box Lookup (`c_sbox_ct_lookup`) Verification. |
+| `C1061` | `c1061_ct_select_u64.py` | `ct_sidechannel` | `model` | `library` | `self_check` | C1061: Constant-Time C++20 `c_select_u64_ct` Conditional-Select Kernel. |
+| `C1062` | `c1062_ct_cswap_u64.py` | `ct_sidechannel` | `model` | `library` | `self_check` | C1062: Constant-Time C++20 `c_ct_cswap_u64` Conditional-Swap Kernel Verification. |
+| `C1063` | `c1063_ct_add_sub_mod64.py` | `ct_sidechannel` | `model` | `library` | `self_check` | C1063: Constant-Time C++20 `c_add_mod64_ct` & `c_sub_mod64_ct` Verification. |
+| `C1064` | `c1064_ct_mul_inv_mod64.py` | `ct_sidechannel` | `model` | `library` | `self_check` | C1064: Constant-Time C++20 `c_mul_mod64_ct` & `c_inv_mod64_ct` (Fermat Inversion). |
+| `C1065` | `c1065_ct_eq_lt_u64.py` | `ct_sidechannel` | `model` | `library` | `self_check` | C1065: Constant-Time C++20 `c_ct_eq_u64` & `c_ct_lt_u64` Comparison Kernels. |
+| `C1066` | `c1066_ct_zero_nonzero.py` | `ct_sidechannel` | `model` | `library` | `self_check` | C1066: Constant-Time C++20 `c_ct_zero_u64` & `c_ct_nonzero_u64` Predicates. |
+| `C1067` | `c1067_ct_memzero.py` | `ct_sidechannel` | `model` | `library` | `self_check` | C1067: Volatile Secure Memory Zeroization (c_ct_memzero) |
+| `C1068` | `c1068_ct_memcpy_if.py` | `ct_sidechannel` | `model` | `library` | `self_check` | C1068: Constant-Time Conditional Buffer Copy (c_ct_memcpy_if) |
+| `C1069` | `c1069_ct_cswap_bytes.py` | `ct_sidechannel` | `model` | `library` | `self_check` | C1069: Constant-Time Conditional Byte-Buffer Swap (c_ct_cswap_bytes) |
+| `C1070` | `c1070_ct_minmax_u64.py` | `ct_sidechannel` | `model` | `library` | `self_check` | C1070: Constant-Time C++20 min/max on uint64_t (c_ct_min_u64 / c_ct_max_u64) |
+| `C1071` | `c1071_ct_rotate_u64.py` | `ct_sidechannel` | `model` | `library` | `self_check` | C1071: Constant-Time UB-Free 64-Bit Bit Rotations (c_ct_rotl64 / c_ct_rotr64) |
+| `C1072` | `c1072_ct_bswap_popcount64.py` | `ct_sidechannel` | `model` | `library` | `self_check` | C1072: Constant-Time SWAR 64-Bit Byte-Swap & Popcount (c_ct_bswap64 / popcount64) |
+| `C1073` | `c1073_ct_clz_ctz64.py` | `ct_sidechannel` | `model` | `library` | `self_check` | C1073: Constant-Time UB-Free 64-Bit CLZ & CTZ (c_ct_clz64 / c_ct_ctz64) |
+| `C1074` | `c1074_ct_absdiff_satsub_u64.py` | `ct_sidechannel` | `model` | `library` | `self_check` | C1074: Constant-Time 64-Bit abs_diff & sat_sub (c_ct_abs_diff_u64 / sat_sub_u64) |
+| `C1075` | `c1075_ecdsa_ladderleak_hnp_lll.py` | `ct_sidechannel` | `model` | `self-built` | `self_check` | C1075: ECDSA LadderLeak — Sub-Byte (3-Bit MSB) Biased Nonce HNP Recovery |
+| `C1076` | `c1076_lucky13_mte_block_oracle.py` | `ct_sidechannel` | `model` | `self-built` | `self_check` | C1076: TLS 1.2 Lucky13 MAC-then-Encrypt Block-Boundary Oracle vs. Encrypt-then-MAC |
+| `C1077` | `c1077_minerva_cve_2019_1547.py` | `ct_sidechannel` | `model` | `self-built` | `self_check` | C1077: Minerva (CVE-2019-1547) — ECDSA Nonce Bit-Length Timing Side-Channel |
+| `C1078` | `c1078_hqc_syndrome_timing_oracle.py` | `ct_sidechannel` | `model` | `self-built` | `self_check` | C1078: Code-Based (HQC / McEliece) Early-Exit Syndrome-Weight Timing Oracle |
+| `C1079` | `c1079_ct_sct_unpinned_log_forgery.py` | `ct_sidechannel` | `model` | `library` | `self_check` | C1079: Certificate Transparency (CT) Missing Pinned Log-Key SCT Forgery |
+| `C1080` | `c1080_ct_barrett_kyber_mod_reduce.py` | `ct_sidechannel` | `model` | `library` | `self_check` | C1080: Constant-Time C++20 Kyber/ML-KEM Barrett Reduction (q=3329) |
+| `C1081` | `c1081_ct_secure_zeroize_dead_store.py` | `ct_sidechannel` | `model` | `library` | `self_check` | C1081: Compiler-Safe C++20 Secure Zeroization Kernel (Anti-DSE) |
+| `C1082` | `c1082_ct_select_u64_cmov_mask.py` | `ct_sidechannel` | `model` | `library` | `self_check` | C1082: Branchless C++20 Constant-Time 64-bit Comparators & Clamping |
+| `C1083` | `c1083_ct_poly_ntt_butterfly_kyber.py` | `ct_sidechannel` | `model` | `library` | `self_check` | C1083: Constant-Time C++20 Kyber/ML-KEM NTT Butterfly Kernel |
+| `C1084` | `c1084_ct_dilithium_mod_reduce.py` | `ct_sidechannel` | `model` | `library` | `self_check` | C1084: Constant-Time C++20 Dilithium/ML-DSA Modular Reduction (q=8380417) |
+| `C1085` | `c1085_ct_gf256_aes_mul.py` | `ct_sidechannel` | `model` | `library` | `self_check` | C1085: Constant-Time C++20 Table-Free AES GF(2^8) Multiplication |
+| `C1086` | `c1086_ct_chacha20_quarter_round.py` | `ct_sidechannel` | `model` | `library` | `self_check` | C1086: Constant-Time C++20 ChaCha20 ARX Quarter-Round (RFC 8439) |
+| `C1087` | `c1087_ct_x25519_scalar_clamp.py` | `ct_sidechannel` | `model` | `library` | `self_check` | C1087: Constant-Time C++20 X25519 Scalar Clamping (RFC 7748) |
+| `C1088` | `c1088_ct_cmov_bytes_mask.py` | `ct_sidechannel` | `model` | `library` | `self_check` | C1088: Constant-Time C++20 Conditional Byte-Array Copy (`c_ct_cmov_bytes`) |
+| `C1089` | `c1089_ct_parity_u64_branchless.py` | `ct_sidechannel` | `model` | `library` | `self_check` | C1089: Constant-Time C++20 64-bit Parity (`c_ct_parity_u64`) |
+| `C1090` | `c1090_ct_abs_i64_branchless.py` | `ct_sidechannel` | `model` | `library` | `self_check` | C1090: Constant-Time C++20 Signed 64-bit `abs` (`c_ct_abs_i64`) |
+| `C1091` | `c1091_ct_sha256_round_step.py` | `ct_sidechannel` | `model` | `library` | `self_check` | C1091: Constant-Time C++20 FIPS 180-4 SHA-256 Round Step |
+| `C1092` | `c1092_ct_keccak_chi_row.py` | `ct_sidechannel` | `model` | `library` | `self_check` | C1092: Constant-Time C++20 Keccak-f[1600] Chi Nonlinear Row Step |
+| `C1093` | `c1093_ct_bitrev_bswap64.py` | `ct_sidechannel` | `model` | `library` | `self_check` | C1093: Constant-Time C++20 64-bit Bit-Reversal (`c_ct_bitrev64`) |
+| `C1094` | `c1094_ct_cneg_mod64.py` | `ct_sidechannel` | `model` | `library` | `self_check` | C1094: Constant-Time C++20 Conditional Modular Negation (`c_ct_cneg_mod64`) |
+| `C1095` | `c1095_hmac_truncated_1byte_timing_oracle.py` | `ct_sidechannel` | `attack` | `self-built` | `self_check` | C1095: 8-Bit Truncated MAC Online Forgery (1/256 Success) |
+| `C1096` | `c1096_tpm_fail_ecdsa_timing_leak.py` | `ct_sidechannel` | `model` | `self-built` | `self_check` | C1096: TPM-Fail (CVE-2019-16863) Leading-Zero Nonce Timing Side-Channel |
+| `C1097` | `c1097_kyber_slash_division_timing_oracle.py` | `ct_sidechannel` | `attack` | `library` | `self_check` | C1097: KyberSlash Division-Timing Oracle vs Constant-Time Barrett Reduction |
+| `C1098` | `c1098_rsa_marvin_pkcs1_v15_timing_oracle.py` | `ct_sidechannel` | `model` | `library` | `self_check` | C1098: Marvin Attack (CVE-2023-46218) Constant-Time PKCS#1 v1.5 Bleichenbacher Regression |
+| `C1099` | `c1099_ct_gossip_split_view_sth_equivocation.py` | `ct_sidechannel` | `model` | `self-built` | `self_check` | C1099: Certificate Transparency Split-View STH Equivocation Detection |
+| `C1100` | `c1100_wpa3_dragonblood_timing_sidechannel.py` | `ct_sidechannel` | `attack` | `self-built` | `self_check` | C1100: WPA3 Dragonblood Hunt-and-Peck Iteration Timing Side-Channel |
+| `C1101` | `c1101_hw_aes_cache_evict_reload_t_table.py` | `ct_sidechannel` | `attack` | `library` | `self_check` | C1101: AES T-Table Cache-Timing Side-Channel vs Constant-Time SIMD Lookup |
+| `C1102` | `c1102_hw_hertzbleed_dvfs_frequency_throttling_leak.py` | `ct_sidechannel` | `model` | `self-built` | `self_check` | C1102: Hertzbleed DVFS Frequency-Throttling Side Channel |
+| `C1103` | `c1103_ct_aes_ni_vs_table_timing_invariant.py` | `ct_sidechannel` | `model` | `library` | `self_check` | C1103: Constant-Time AES-NI / Bit-Sliced vs. Table-Lookup Invariant |
+| `C1104` | `c1104_falcon_gaussian_sampler_timing.py` | `ct_sidechannel` | `model` | `self-built` | `self_check` | C1104 [MODEL]: Falcon Half-Gaussian Sampler Timing & Constant-Time 72-Bit RCDT Scan. |
+| `C1105` | `c1105_aes_t_table_cache_leak_attack.py` | `ct_sidechannel` | `attack` | `self-built` | `self_check` | C1105: AES T-table cache-line timing leak attack. |
+| `C1106` | `c1106_falcon_rejection_timing_leak_attack.py` | `ct_sidechannel` | `attack` | `self-built` | `self_check` | C1106: Falcon Gaussian rejection-sampling timing leak attack. |
+| `C1107` | `c1107_wpa3_dragonblood_timing_leak_attack.py` | `ct_sidechannel` | `attack` | `self-built` | `self_check` | C1107: WPA3 Dragonblood SAE hunting-and-pecking timing leak attack. |
+| `C1108` | `c1108_rsa_blinding_omission_timing_attack.py` | `ct_sidechannel` | `attack` | `self-built` | `self_check` | C1108: RSA blinding omission timing attack vs r^e blinding guard. |
+| `C1109` | `c1109_kocher_timing.py` | `ct_sidechannel` | `attack` | `library` | `self_check` | C1109: Kocher-Style Differential Timing Attack on Variable-Time ModExp. |
+| `C1110` | `c1110_hmac_timing.py` | `ct_sidechannel` | `attack` | `self-built` | `self_check` | C1110: HMAC Early-Exit Timing Side-Channel vs hmac.compare_digest. |
+| `C1111` | `c1111_ct_memcmp.py` | `ct_sidechannel` | `attack` | `library` | `self_check` | C1111: Constant-Time C++20 `c_memcmp_ct` Kernel Verification. |
+| `C1112` | `c1112_elgamal_cca_blinding_oracle.py` | `ct_sidechannel` | `attack` | `self-built` | `self_check` | C1112: ElGamal Multiplicative Homomorphism — IND-CCA2 Chosen-Ciphertext Oracle |
+| `C1113` | `c1113_ecdsa_minerva_bitlength_timing_hnp.py` | `ct_sidechannel` | `attack` | `library` | `self_check` | C1113: Minerva (CVE-2019-1547) ECDSA Nonce Bit-Length Timing HNP |
+| `C1114` | `c1114_ascad_pca.py` | `ct_sidechannel` | `attack` | `vector` | `external_vector` | C1114: ASCAD Real Side-Channel Trace Evaluation (1st/2nd-order CPA + PCA Class-Mean Template). |
 | `C1115` | `c1115_sma_single_trace_template.py` | `ct_sidechannel` | `attack` | `self-built` | `self_check` | C1115: Single-Trace Simple Power / EM Template Attack (SMA) |
 | `C1116` | `c1116_prime_probe_sbox.py` | `ct_sidechannel` | `attack` | `self-built` | `self_check` | C1116: Cache Prime+Probe AES T-Table / S-Box Key Recovery Attack |
 | `C1117` | `c1117_sampler_rejection_timing.py` | `ct_sidechannel` | `attack` | `self-built` | `self_check` | C1117: Rejection-Sampling Timing Side-Channel Attack |
-| `C1118` | `c1118_smartcard_emv_pin_verify_mitm_bypass.py` | `hardware_faults` | `attack` | `self-built` | `self_check` | C812: EMV Chip-and-PIN No-CVM Downgrade / PIN-Verify MitM Spoofing |
-| `C1119` | `c1119_hw_tee_cipherleaks_deterministic_aes_xts_leak.py` | `hardware_faults` | `model` | `self-built` | `self_check` | C813: AMD SEV-SNP Cipherleaks Deterministic Ciphertext Equality Side-Channel |
-| `C1120` | `c1120_hsm_zeroize_tamper_mesh_key_destruction.py` | `hardware_faults` | `model` | `library` | `self_check` | C814: FIPS 140-3 HSM Physical Tamper Zeroization Invariant |
-| `C1121` | `c1121_opaque_pake_unmasked_oprf_offline_dict.py` | `hardware_faults` | `attack` | `self-built` | `self_check` | C815: OPAQUE / OPRF Unblinded Client Offline Dictionary & Linkability |
-| `C1122` | `c1122_crt_fault.py` | `hardware_faults` | `attack` | `library` | `self_check` | C816: Bellcore / CRT Fault Attack on 2048-bit RSA-CRT (1,000 signatures) |
-| `C1123` | `c1123_crt_fault_native_guard.py` | `hardware_faults` | `attack` | `library` | `self_check` | C817: Native C++20 RSA-CRT Fault Guard & OpenMP Batched ModExp Verification. |
-| `C1124` | `c1124_crt_fault_vs_native.py` | `hardware_faults` | `attack` | `library` | `self_check` | C818: RSA-CRT Unguarded Fault Recovery vs Native C++20 Guarded Verification. |
-| `C1125` | `c1125_rsa_crt_fault_unknown_msg.py` | `hardware_faults` | `model` | `self-built` | `self_check` | C819: RSA-CRT Fault Attack with Unknown Message (s vs. Faulty s') |
-| `C1126` | `c1126_rsa_pss_zero_salt_fault.py` | `hardware_faults` | `model` | `self-built` | `self_check` | C820: RSA-PSS Zero-Salt Deterministic-EM CRT Fault vs. Randomized Salt (sLen=32) |
-| `C1127` | `c1127_psi_ecdh_malicious_client_set_probing.py` | `hardware_faults` | `model` | `self-built` | `self_check` | C821: ECDH-PSI Static-Key Membership Probing Attack |
-| `C1128` | `c1128_bellcore_single_bit_fault_factors_rsa.py` | `hardware_faults` | `model` | `self-built` | `self_check` | C822: Flipping ONE Single Bit in RAM Factors a Full RSA Key (Bellcore CRT Fault) |
-| `C1129` | `c1129_hw_aes_dfa_piret_quisquater_last_round_fault.py` | `hardware_faults` | `model` | `self-built` | `self_check` | C823: AES Differential Fault Analysis (Piret-Quisquater Last-Round Fault) |
-| `C1130` | `c1130_hw_ed25519_deterministic_nonce_fault_recovery.py` | `hardware_faults` | `model` | `self-built` | `self_check` | C824: Ed25519 Deterministic-Nonce Fault Attack (Romailler-Pelissier) |
-| `C1131` | `c1131_hw_masked_b2a_glitch_probing_leak.py` | `hardware_faults` | `model` | `self-built` | `self_check` | C825: Masked Hardware Gadget Glitch-Extended Probing Leak |
-| `C1132` | `c1132_hw_second_order_cpa_masked_aes_sbox.py` | `hardware_faults` | `model` | `self-built` | `self_check` | C826: 2nd-Order Correlation Power Analysis (CPA) Against 1st-Order Masking |
-| `C1133` | `c1133_aes_masked_glitch_cpa.py` | `hardware_faults` | `attack` | `library` | `self_check` | C827: Combined Masked AES Mask-Latch Glitch + 1st-Order CPA Key Recovery. |
-| `C1134` | `c1134_slh_dsa_wots_fault.py` | `hardware_faults` | `attack` | `self-built` | `self_check` | C828: SLH-DSA / SPHINCS+ Faulted WOTS+ Chain Grafting Forgery vs Self-Verify Control. |
-| `C1135` | `c1135_dpa_second_order_mask_leak.py` | `hardware_faults` | `attack` | `library` | `self_check` | C829: 2nd-Order DPA (Centered-Product 2O-CPA) on 1st-Order Masked AES vs 3-Share Control. |
-| `C1136` | `c1136_hw_clock_glitch_dual_rail_guard.py` | `hardware_faults` | `model` | `self-built` | `self_check` | C830 [MODEL]: Hardware Clock-Glitch Dual-Rail Counter Redundancy Guard. |
-| `C1137` | `c1137_hw_laser_fi_redundant_verify_guard.py` | `hardware_faults` | `model` | `self-built` | `self_check` | C831 [MODEL]: Hardware Laser Fault-Injection Redundant-Execution Guard. |
-| `C1138` | `c1138_rowhammer_rsa_crt_fault_guard.py` | `hardware_faults` | `model` | `library` | `self_check` | C832: RSA-CRT signing with Bellcore fault-attack verification. |
-| `C1139` | `c1139_voltage_glitch_gcm_tag_attack.py` | `hardware_faults` | `attack` | `library` | `self_check` | C833: Voltage-glitch AES-GCM tag comparison bypass attack. |
-| `C1140` | `c1140_emfi_aes_rcon_round9_key_recovery_attack.py` | `hardware_faults` | `attack` | `library` | `self_check` | C834: EMFI AES Round-9 Differential Fault Analysis (DFA) attack. |
-| `C1141` | `c1141_jtag_swd_fuse_glitch_unlock.py` | `hardware_faults` | `model` | `self-built` | `self_check` | C835: JTAG/SWD debug-fuse glitch unlock vs redundant-read voting guard. |
-| `C1142` | `c1142_rfc6979_glitch_fault.py` | `hardware_faults` | `attack` | `self-built` | `self_check` | C836: RFC 6979 Deterministic Nonce Glitch Fault Injection vs. Hedged Signing |
-| `C1143` | `c1143_rsa_crt_laser_fault_verify.py` | `hardware_faults` | `attack` | `vector` | `external_vector` | C837: RSA-2048 CRT Bellcore Laser Fault Attack & Verify-After-Sign Countermeasure. |
+| `C1118` | `c1118_smartcard_emv_pin_verify_mitm_bypass.py` | `hardware_faults` | `attack` | `self-built` | `self_check` | C1118: EMV Chip-and-PIN No-CVM Downgrade / PIN-Verify MitM Spoofing |
+| `C1119` | `c1119_hw_tee_cipherleaks_deterministic_aes_xts_leak.py` | `hardware_faults` | `model` | `self-built` | `self_check` | C1119: AMD SEV-SNP Cipherleaks Deterministic Ciphertext Equality Side-Channel |
+| `C1120` | `c1120_hsm_zeroize_tamper_mesh_key_destruction.py` | `hardware_faults` | `model` | `library` | `self_check` | C1120: FIPS 140-3 HSM Physical Tamper Zeroization Invariant |
+| `C1121` | `c1121_opaque_pake_unmasked_oprf_offline_dict.py` | `hardware_faults` | `attack` | `self-built` | `self_check` | C1121: OPAQUE / OPRF Unblinded Client Offline Dictionary & Linkability |
+| `C1122` | `c1122_crt_fault.py` | `hardware_faults` | `attack` | `library` | `self_check` | C1122: Bellcore / CRT Fault Attack on 2048-bit RSA-CRT (1,000 signatures) |
+| `C1123` | `c1123_crt_fault_native_guard.py` | `hardware_faults` | `attack` | `library` | `self_check` | C1123: Native C++20 RSA-CRT Fault Guard & OpenMP Batched ModExp Verification. |
+| `C1124` | `c1124_crt_fault_vs_native.py` | `hardware_faults` | `attack` | `library` | `self_check` | C1124: RSA-CRT Unguarded Fault Recovery vs Native C++20 Guarded Verification. |
+| `C1125` | `c1125_rsa_crt_fault_unknown_msg.py` | `hardware_faults` | `model` | `self-built` | `self_check` | C1125: RSA-CRT Fault Attack with Unknown Message (s vs. Faulty s') |
+| `C1126` | `c1126_rsa_pss_zero_salt_fault.py` | `hardware_faults` | `model` | `self-built` | `self_check` | C1126: RSA-PSS Zero-Salt Deterministic-EM CRT Fault vs. Randomized Salt (sLen=32) |
+| `C1127` | `c1127_psi_ecdh_malicious_client_set_probing.py` | `hardware_faults` | `model` | `self-built` | `self_check` | C1127: ECDH-PSI Static-Key Membership Probing Attack |
+| `C1128` | `c1128_bellcore_single_bit_fault_factors_rsa.py` | `hardware_faults` | `model` | `self-built` | `self_check` | C1128: Flipping ONE Single Bit in RAM Factors a Full RSA Key (Bellcore CRT Fault) |
+| `C1129` | `c1129_hw_aes_dfa_piret_quisquater_last_round_fault.py` | `hardware_faults` | `model` | `self-built` | `self_check` | C1129: AES Differential Fault Analysis (Piret-Quisquater Last-Round Fault) |
+| `C1130` | `c1130_hw_ed25519_deterministic_nonce_fault_recovery.py` | `hardware_faults` | `model` | `self-built` | `self_check` | C1130: Ed25519 Deterministic-Nonce Fault Attack (Romailler-Pelissier) |
+| `C1131` | `c1131_hw_masked_b2a_glitch_probing_leak.py` | `hardware_faults` | `model` | `self-built` | `self_check` | C1131: Masked Hardware Gadget Glitch-Extended Probing Leak |
+| `C1132` | `c1132_hw_second_order_cpa_masked_aes_sbox.py` | `hardware_faults` | `model` | `self-built` | `self_check` | C1132: 2nd-Order Correlation Power Analysis (CPA) Against 1st-Order Masking |
+| `C1133` | `c1133_aes_masked_glitch_cpa.py` | `hardware_faults` | `attack` | `library` | `self_check` | C1133: Combined Masked AES Mask-Latch Glitch + 1st-Order CPA Key Recovery. |
+| `C1134` | `c1134_slh_dsa_wots_fault.py` | `hardware_faults` | `attack` | `self-built` | `self_check` | C1134: SLH-DSA / SPHINCS+ Faulted WOTS+ Chain Grafting Forgery vs Self-Verify Control. |
+| `C1135` | `c1135_dpa_second_order_mask_leak.py` | `hardware_faults` | `attack` | `library` | `self_check` | C1135: 2nd-Order DPA (Centered-Product 2O-CPA) on 1st-Order Masked AES vs 3-Share Control. |
+| `C1136` | `c1136_hw_clock_glitch_dual_rail_guard.py` | `hardware_faults` | `model` | `self-built` | `self_check` | C1136 [MODEL]: Hardware Clock-Glitch Dual-Rail Counter Redundancy Guard. |
+| `C1137` | `c1137_hw_laser_fi_redundant_verify_guard.py` | `hardware_faults` | `model` | `self-built` | `self_check` | C1137 [MODEL]: Hardware Laser Fault-Injection Redundant-Execution Guard. |
+| `C1138` | `c1138_rowhammer_rsa_crt_fault_guard.py` | `hardware_faults` | `model` | `library` | `self_check` | C1138: RSA-CRT signing with Bellcore fault-attack verification. |
+| `C1139` | `c1139_voltage_glitch_gcm_tag_attack.py` | `hardware_faults` | `attack` | `library` | `self_check` | C1139: Voltage-glitch AES-GCM tag comparison bypass attack. |
+| `C1140` | `c1140_emfi_aes_rcon_round9_key_recovery_attack.py` | `hardware_faults` | `attack` | `library` | `self_check` | C1140: EMFI AES Round-9 Differential Fault Analysis (DFA) attack. |
+| `C1141` | `c1141_jtag_swd_fuse_glitch_unlock.py` | `hardware_faults` | `model` | `self-built` | `self_check` | C1141: JTAG/SWD debug-fuse glitch unlock vs redundant-read voting guard. |
+| `C1142` | `c1142_rfc6979_glitch_fault.py` | `hardware_faults` | `attack` | `self-built` | `self_check` | C1142: RFC 6979 Deterministic Nonce Glitch Fault Injection vs. Hedged Signing |
+| `C1143` | `c1143_rsa_crt_laser_fault_verify.py` | `hardware_faults` | `attack` | `vector` | `external_vector` | C1143: RSA-2048 CRT Bellcore Laser Fault Attack & Verify-After-Sign Countermeasure. |
 | `C1144` | `c1144_aes128_dfa_round8_single_fault.py` | `hardware_faults` | `attack` | `self-built` | `self_check` | C1144: AES-128 Round-8 Differential Fault Analysis (DFA) Key Recovery |
 | `C1145` | `c1145_rsa_crt_voltage_glitch_recovery.py` | `hardware_faults` | `attack` | `self-built` | `self_check` | C1145: RSA-CRT Bellcore Voltage-Glitch Fault Recovery Attack |
 | `C1146` | `c1146_masked_aes_second_order_cpa.py` | `hardware_faults` | `attack` | `self-built` | `self_check` | C1146: Second-Order CPA on First-Order Boolean-Masked AES |
 | `C1147` | `c1147_emfi_aes_rcon_round9_recovery.py` | `hardware_faults` | `attack` | `self-built` | `self_check` | C1147: EMFI AES Key-Schedule Rcon Round-9 Fault Recovery Attack |
-| `C1148` | `c1148_chain_enterprise_sso_identity_takeover.py` | `exploit_chains` | `model` | `self-built` | `self_check` | C838: Multi-Stage Chain — Enterprise SSO & Identity Takeover (C630->C711->C999->C628) |
-| `C1149` | `c1149_chain_pki_tls_downgrade_replay.py` | `exploit_chains` | `model` | `self-built` | `self_check` | C839: Multi-Stage Chain — PKI/TLS Downgrade & Replay (C612->C224->C532) |
-| `C1150` | `c1150_chain_silicon_to_hsm_key_extraction.py` | `exploit_chains` | `model` | `self-built` | `self_check` | C840: Multi-Stage Chain — Silicon-to-HSM Key Extraction (C618->C824->C615) |
-| `C1151` | `c1151_chain_zk_rollup_l2_bridge_drain.py` | `exploit_chains` | `model` | `self-built` | `self_check` | C841: Multi-Stage Chain — ZK-Rollup / L2 Bridge Drain (C601->C202->C597->C560) |
-| `C1152` | `c1152_chain_threshold_custody_wallet_drain.py` | `exploit_chains` | `model` | `self-built` | `self_check` | C842: Multi-Stage Chain — Threshold Custody Wallet Drain (C621->C652->C611) |
-| `C1153` | `c1153_chain_e2ee_group_messaging_silent_wiretap.py` | `exploit_chains` | `model` | `self-built` | `self_check` | C843: Multi-Stage Chain — E2EE Group Messaging Silent Wiretap (C627->C710->C449) |
-| `C1154` | `c1154_chain_kleptographic_rng_pqc_compromise.py` | `exploit_chains` | `model` | `self-built` | `self_check` | C844: Multi-Stage Chain — Kleptographic RNG to PQC Key Compromise (C614->C516->C606) |
-| `C1155` | `c1155_chain_encrypted_mail_storage_exfiltration.py` | `exploit_chains` | `model` | `self-built` | `self_check` | C845: Multi-Stage Chain — Encrypted Mail & Storage Exfiltration (C613->C189->C515) |
-| `C1156` | `c1156_chain_classic_rsa_key_recovery_forgery.py` | `exploit_chains` | `model` | `self-built` | `self_check` | C846: Classic Chain — Legacy RSA Key-Recovery & Forgery (C14->C816->C287->C18) |
-| `C1157` | `c1157_chain_classic_ecdsa_nonce_to_wallet.py` | `exploit_chains` | `model` | `self-built` | `self_check` | C847: Classic Chain — ECDSA Nonce-Leak to Wallet Compromise (C21->C418->C415->C36) |
-| `C1158` | `c1158_chain_classic_aead_mac_collapse.py` | `exploit_chains` | `model` | `self-built` | `self_check` | C848: Classic Chain — AEAD & MAC Collapse (C22->C215->C14->C43) |
-| `C1159` | `c1159_chain_classic_dh_subgroup_ssh_hijack.py` | `exploit_chains` | `model` | `self-built` | `self_check` | C849: Classic Chain — DH/ECDH Subgroup-to-SSH Hijack (C15->C417->C419->C280) |
-| `C1160` | `c1160_chain_classic_lattice_coppersmith_exposure.py` | `exploit_chains` | `model` | `self-built` | `self_check` | C850: Classic Chain — Lattice / Coppersmith Partial-Exposure (C4->C319->C30) |
-| `C1161` | `c1161_chain_classic_sidechannel_to_ecdsa_key.py` | `exploit_chains` | `model` | `self-built` | `self_check` | C851: Classic Chain — Side-Channel to Full ECDSA Key Recovery (C27->C811->C284) |
-| `C1162` | `c1162_chain_web_jwt_cose_kerberos_escalation.py` | `exploit_chains` | `model` | `self-built` | `self_check` | C852: C301-C600 Chain — COSE/Kerberos/Cookie/JWT Auth Escalation (C440->C991->C27->C511) |
-| `C1163` | `c1163_chain_aead_stream_compression_oracle.py` | `exploit_chains` | `model` | `self-built` | `self_check` | C853: C301-C600 Chain — Transport Stream, POLYVAL & QPACK Oracle (C319->C194->C704->C533) |
-| `C1164` | `c1164_chain_supply_chain_sigstore_tuf_takeover.py` | `exploit_chains` | `model` | `self-built` | `self_check` | C854: C301-C600 Chain — Software Supply-Chain Sigstore/TUF Takeover (C540->C1057->C542) |
-| `C1165` | `c1165_chain_wireless_ble_wpa_emv_downgrade.py` | `exploit_chains` | `model` | `self-built` | `self_check` | C855: C301-C600 Chain — Wireless & Payment Downgrade (C548->C663->C797->C552) |
-| `C1166` | `c1166_chain_web3_ecrecover_permit_groth16_exploit.py` | `exploit_chains` | `model` | `self-built` | `self_check` | C856: C301-C600 Chain — Web3 ecrecover/Permit/Groth16 Exploit (C559->C873->C545->C570) |
-| `C1167` | `c1167_chain_ai_dp_mpc_beacon_manipulation.py` | `exploit_chains` | `model` | `self-built` | `self_check` | C857: C301-C600 Chain — AI/DP/MPC/Beacon Manipulation (C579->C31->C1009->C594) |
-| `C1168` | `c1168_suite_pca_telemetry.py` | `general` | `model` | `vector` | `external_vector` | C858: Suite-Wide PCA Telemetry over RESULTS.json (C1-C130). |
-| `C1169` | `c1169_sig_size_speed_bench.py` | `general` | `model` | `library` | `self_check` | C859: Signature Size & Verification Benchmark (RSA-PSS vs Ed25519 vs ECDSA P-256) |
+| `C1148` | `c1148_chain_enterprise_sso_identity_takeover.py` | `exploit_chains` | `model` | `self-built` | `self_check` | C1148: Multi-Stage Chain — Enterprise SSO & Identity Takeover (C630->C711->C999->C628) |
+| `C1149` | `c1149_chain_pki_tls_downgrade_replay.py` | `exploit_chains` | `model` | `self-built` | `self_check` | C1149: Multi-Stage Chain — PKI/TLS Downgrade & Replay (C612->C224->C532) |
+| `C1150` | `c1150_chain_silicon_to_hsm_key_extraction.py` | `exploit_chains` | `model` | `self-built` | `self_check` | C1150: Multi-Stage Chain — Silicon-to-HSM Key Extraction (C618->C824->C615) |
+| `C1151` | `c1151_chain_zk_rollup_l2_bridge_drain.py` | `exploit_chains` | `model` | `self-built` | `self_check` | C1151: Multi-Stage Chain — ZK-Rollup / L2 Bridge Drain (C601->C202->C597->C560) |
+| `C1152` | `c1152_chain_threshold_custody_wallet_drain.py` | `exploit_chains` | `model` | `self-built` | `self_check` | C1152: Multi-Stage Chain — Threshold Custody Wallet Drain (C621->C652->C611) |
+| `C1153` | `c1153_chain_e2ee_group_messaging_silent_wiretap.py` | `exploit_chains` | `model` | `self-built` | `self_check` | C1153: Multi-Stage Chain — E2EE Group Messaging Silent Wiretap (C627->C710->C449) |
+| `C1154` | `c1154_chain_kleptographic_rng_pqc_compromise.py` | `exploit_chains` | `model` | `self-built` | `self_check` | C1154: Multi-Stage Chain — Kleptographic RNG to PQC Key Compromise (C614->C516->C606) |
+| `C1155` | `c1155_chain_encrypted_mail_storage_exfiltration.py` | `exploit_chains` | `model` | `self-built` | `self_check` | C1155: Multi-Stage Chain — Encrypted Mail & Storage Exfiltration (C613->C189->C515) |
+| `C1156` | `c1156_chain_classic_rsa_key_recovery_forgery.py` | `exploit_chains` | `model` | `self-built` | `self_check` | C1156: Classic Chain — Legacy RSA Key-Recovery & Forgery (C14->C816->C287->C18) |
+| `C1157` | `c1157_chain_classic_ecdsa_nonce_to_wallet.py` | `exploit_chains` | `model` | `self-built` | `self_check` | C1157: Classic Chain — ECDSA Nonce-Leak to Wallet Compromise (C21->C418->C415->C36) |
+| `C1158` | `c1158_chain_classic_aead_mac_collapse.py` | `exploit_chains` | `model` | `self-built` | `self_check` | C1158: Classic Chain — AEAD & MAC Collapse (C22->C215->C14->C43) |
+| `C1159` | `c1159_chain_classic_dh_subgroup_ssh_hijack.py` | `exploit_chains` | `model` | `self-built` | `self_check` | C1159: Classic Chain — DH/ECDH Subgroup-to-SSH Hijack (C15->C417->C419->C280) |
+| `C1160` | `c1160_chain_classic_lattice_coppersmith_exposure.py` | `exploit_chains` | `model` | `self-built` | `self_check` | C1160: Classic Chain — Lattice / Coppersmith Partial-Exposure (C4->C319->C30) |
+| `C1161` | `c1161_chain_classic_sidechannel_to_ecdsa_key.py` | `exploit_chains` | `model` | `self-built` | `self_check` | C1161: Classic Chain — Side-Channel to Full ECDSA Key Recovery (C27->C811->C284) |
+| `C1162` | `c1162_chain_web_jwt_cose_kerberos_escalation.py` | `exploit_chains` | `model` | `self-built` | `self_check` | C1162: C301-C600 Chain — COSE/Kerberos/Cookie/JWT Auth Escalation (C440->C991->C27->C511) |
+| `C1163` | `c1163_chain_aead_stream_compression_oracle.py` | `exploit_chains` | `model` | `self-built` | `self_check` | C1163: C301-C600 Chain — Transport Stream, POLYVAL & QPACK Oracle (C319->C194->C704->C533) |
+| `C1164` | `c1164_chain_supply_chain_sigstore_tuf_takeover.py` | `exploit_chains` | `model` | `self-built` | `self_check` | C1164: C301-C600 Chain — Software Supply-Chain Sigstore/TUF Takeover (C540->C1057->C542) |
+| `C1165` | `c1165_chain_wireless_ble_wpa_emv_downgrade.py` | `exploit_chains` | `model` | `self-built` | `self_check` | C1165: C301-C600 Chain — Wireless & Payment Downgrade (C548->C663->C797->C552) |
+| `C1166` | `c1166_chain_web3_ecrecover_permit_groth16_exploit.py` | `exploit_chains` | `model` | `self-built` | `self_check` | C1166: C301-C600 Chain — Web3 ecrecover/Permit/Groth16 Exploit (C559->C873->C545->C570) |
+| `C1167` | `c1167_chain_ai_dp_mpc_beacon_manipulation.py` | `exploit_chains` | `model` | `self-built` | `self_check` | C1167: C301-C600 Chain — AI/DP/MPC/Beacon Manipulation (C579->C31->C1009->C594) |
+| `C1168` | `c1168_suite_pca_telemetry.py` | `general` | `model` | `vector` | `external_vector` | C1168: Suite-Wide PCA Telemetry over RESULTS.json (C1-C130). |
+| `C1169` | `c1169_sig_size_speed_bench.py` | `general` | `model` | `library` | `self_check` | C1169: Signature Size & Verification Benchmark (RSA-PSS vs Ed25519 vs ECDSA P-256) |
 | `C1170` | `c1170_milestone_integrity.py` | `general` | `model` | `vector` | `external_vector` | C1170: Suite-Wide Milestone Integrity Gate (C1-C1370) |
-| `C1171` | `c1171_bicentennial_milestone_gate.py` | `general` | `model` | `vector` | `external_vector` | C861: Bicentennial Milestone Integrity & Coverage Gate (C1-C200) |
-| `C1172` | `c1172_quarter_millennium_milestone_gate.py` | `general` | `model` | `vector` | `external_vector` | C862: Quarter-Millennium Milestone Integrity & Coverage Gate (C1-C250) |
-| `C1173` | `c1173_tricentennial_milestone_gate.py` | `general` | `model` | `vector` | `external_vector` | C863: Tricentennial Milestone Integrity & Coverage Gate (C1-C300) |
-| `C1174` | `c1174_milestone_integrity_gate.py` | `general` | `model` | `vector` | `external_vector` | C864: 350-Challenge Milestone Integrity & Coverage Gate (C1-C350) |
-| `C1175` | `c1175_quadricentennial_milestone_gate.py` | `general` | `model` | `vector` | `external_vector` | C865: Quadricentennial Milestone Integrity & Coverage Gate (C1-C400) |
-| `C1176` | `c1176_quincentennial_milestone_gate.py` | `general` | `model` | `vector` | `external_vector` | C866: Quincentennial Milestone Integrity & Coverage Gate (C1-C500) |
-| `C1177` | `c1177_milestone_integrity_gate.py` | `general` | `model` | `vector` | `external_vector` | C867: 550-Challenge Milestone Integrity & Coverage Gate (C1-C550) |
-| `C1178` | `c1178_sexcentennial_milestone_gate.py` | `general` | `model` | `vector` | `external_vector` | C868: Sexcentennial Milestone Integrity & Coverage Gate (C1-C600) |
-| `C1179` | `c1179_septingentennial_milestone_gate.py` | `general` | `model` | `vector` | `external_vector` | C869: Septingentennial Milestone Integrity & Coverage Gate (C1-C700) |
-| `C1180` | `c1180_octingentennial_milestone_gate.py` | `general` | `model` | `vector` | `external_vector` | C870 [MODEL]: Octingentennial Milestone Integrity & Coverage Gate (C1-C800) |
-| `C1181` | `c1181_x509_null_byte_cn_spoofing_moxie.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C871: X.509 Null-Byte CommonName Spoofing (`bank.com\x00.evil.com`) |
-| `C1182` | `c1182_ethereum_ecrecover_zero_address_bypass.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C872: Ethereum `ecrecover` Returning `0x0` Address Bypass |
-| `C1183` | `c1183_erc2612_permit_missing_nonce_replay.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C873: ERC-2612 `permit()` Missing Nonce Increment Replay |
-| `C1184` | `c1184_acme_http01_domain_validation_hijack.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C874: ACME HTTP-01 Single-Vantage BGP Hijack vs. Multi-Perspective Validation |
-| `C1185` | `c1185_dnssec_nsec3_zone_walking_offline_crack.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C875: DNSSEC NSEC3 Offline Dictionary Zone Walking vs. NSEC5 |
-| `C1186` | `c1186_ocsp_stapling_must_staple_soft_fail.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C876: OCSP Soft-Fail Revocation Bypass vs. TLS Must-Staple |
-| `C1187` | `c1187_tpm2_pcr_extend_order_sensitivity.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C877: TPM 2.0 PCR Extend Non-Commutativity & Boot-Order Binding |
-| `C1188` | `c1188_fido2_signcount_cloned_authenticator_detect.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C878: FIDO2 / WebAuthn Monotonic `signCount` Clone Detection |
-| `C1189` | `c1189_mcp_agent_token_replay.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C879 [MODEL]: AI Agent / MCP Tool-Call Token & Attestation Replay. |
-| `C1190` | `c1190_c2pa_provenance_manifest_strip.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C880 [MODEL]: C2PA Content-Credentials Manifest Stripping & Hard-Binding Check. |
-| `C1191` | `c1191_spectre_v1_secret_branch.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C881 [MODEL]: Spectre-v1 Bounds-Check Bypass & Index Masking Guard. |
-| `C1192` | `c1192_portsmash_cache_bank_conflict.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C882 [MODEL]: Cache-Bank Conflict / PortSmash SMT Port-Contention Guard. |
-| `C1193` | `c1193_oidc_at_hash_omission.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C883 [MODEL]: OpenID Connect Core 1.0 Sec 3.1.3.6 at_hash Access-Token Binding Guard. |
-| `C1194` | `c1194_sigstore_rekor_timestamp_bypass.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C884 [MODEL]: Sigstore/Rekor Inclusion-Proof IntegratedTime Window Check. |
-| `C1195` | `c1195_tuf_freeze_mix_and_match.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C885 [MODEL]: TUF Freeze & Mix-and-Match Metadata Version Guard. |
-| `C1196` | `c1196_mcp_a2a_capability_escalation.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C886 [MODEL]: MCP/A2A Cross-Agent Capability Escalation Guard (750th Milestone). |
-| `C1197` | `c1197_privacypass_unlinkability_guard.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C887 [MODEL]: Privacy Pass (RFC 9578) Key-Rotation & Unlinkability Guard. |
-| `C1198` | `c1198_ohttp_encap_replay_guard.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C888 [MODEL]: Oblivious HTTP (RFC 9458) Gateway HPKE Encapsulated-Key Replay Guard. |
-| `C1199` | `c1199_zkml_quantization_wraparound_guard.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C889 [MODEL]: zkML Fixed-Point Quantization Wraparound & Range-Check Guard. |
-| `C1200` | `c1200_cross_chain_bridge_finality_guard.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C890 [MODEL]: Cross-Chain Bridge Finality & Source-Chain-ID Domain Guard. |
-| `C1201` | `c1201_passkey_attestation_ca_pinning_guard.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C891 [MODEL]: Passkey / FIDO2 MDS Attestation Root-CA & AAGUID Policy Guard. |
-| `C1202` | `c1202_agentic_tool_delegation_attenuation_guard.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C892 [MODEL]: Agentic MCP/A2A Capability-Token Attenuation Guard. |
-| `C1203` | `c1203_sev_snp_tdx_attestation_nonce_guard.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C893 [MODEL]: SEV-SNP / TDX Attestation Report-Data Nonce Freshness Guard. |
-| `C1204` | `c1204_tpm2_quote_replay_nonce_guard.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C894 [MODEL]: TPM 2.0 Quote Replay & PCR Digest Binding Guard. |
-| `C1205` | `c1205_tee_model_weight_integrity_guard.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C895 [MODEL]: Confidential AI TEE-Bound Model-Weight Integrity Guard. |
-| `C1206` | `c1206_openid4vp_nonce_aud_guard.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C896 [MODEL]: OpenID4VP Verifiable Presentation `nonce` & `aud` Replay Guard. |
-| `C1207` | `c1207_arm_cca_realm_token_guard.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C897 [MODEL]: Arm CCA / Realm `COSE_Sign1` Attestation Challenge & RIM/REM Guard. |
-| `C1208` | `c1208_cxl3_ide_iv_monotonic_guard.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C898 [MODEL]: CXL 3.0 IDE Link-Encryption Key-Refresh & IV-Monotonicity Guard. |
-| `C1209` | `c1209_webauthn_prf_extension_domain_guard.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C899 [MODEL]: WebAuthn PRF Extension Key-Separation & RP-ID Domain Guard. |
-| `C1210` | `c1210_oidc_backchannel_logout_jti_guard.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C900 [MODEL]: OIDC Back-Channel Logout Token `events` & `jti` Replay Guard. |
-| `C1211` | `c1211_cosign_bundle_rekor_set_guard.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C901 [MODEL]: Sigstore Cosign Bundle Rekor SET & Inclusion-Proof Guard. |
-| `C1212` | `c1212_kms_envelope_key_version_pin_guard.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C902 [MODEL]: Cloud KMS Envelope DEK Key-Version Pinning & Context Guard. |
-| `C1213` | `c1213_intel_tdx_mrtd_rtmr_guard.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C903 [MODEL]: Intel TDX MRTD / RTMR Quote-Measurement Pinning Guard. |
-| `C1214` | `c1214_riscv_pmp_enclave_isolation_guard.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C904 [MODEL]: RISC-V Keystone / PMP Enclave Physical-Memory Isolation Guard. |
-| `C1215` | `c1215_pcie6_flit_ide_replay_guard.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C905 [MODEL]: PCIe 6.0 Flit-Mode IDE Link-Stream Anti-Replay Guard. |
-| `C1216` | `c1216_zkml_onnx_op_completeness_guard.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C906 [MODEL]: zkML ONNX Operator-Constraint Completeness Guard. |
-| `C1217` | `c1217_dpsgd_renyi_budget_accountant_guard.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C907 [MODEL]: DP-SGD Renyi Differential Privacy (RDP) Budget Accountant Guard. |
-| `C1218` | `c1218_fl_secagg_dropout_mask_guard.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C908 [MODEL]: Federated Learning Secure-Aggregation Dropout-Mask Threshold Guard. |
-| `C1219` | `c1219_intent_fill_proof_replay_guard.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C909 [MODEL]: Cross-Chain Intent/Solver Fill-Proof Replay Guard. |
-| `C1220` | `c1220_downfall_gds_avx_gather_guard.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C910 [MODEL]: Downfall / GDS AVX-Gather Stale-Register Microcode Mitigation Guard. |
-| `C1221` | `c1221_spectre_v2_retbleed_ibpb_guard.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C911 [MODEL]: Spectre-v2 / Retbleed IBPB & eIBRS Branch-Target Isolation Guard. |
-| `C1222` | `c1222_zenbleed_inception_ret_guard.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C912 [MODEL]: Zenbleed / Inception Speculative Return-Stack Buffer (RSB) Guard. |
-| `C1223` | `c1223_spiffe_spire_svid_domain_guard.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C913 [MODEL]: SPIFFE / SPIRE SVID Workload-Identity Trust-Domain Pinning Guard. |
-| `C1224` | `c1224_slsa_v1_provenance_builder_guard.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C914 [MODEL]: SLSA v1.0 Provenance Builder-ID & Artifact-Digest Verification Guard. |
-| `C1225` | `c1225_aws_nitro_enclave_pcr_guard.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C915 [MODEL]: AWS Nitro Enclave PCR0 / PCR8 Attestation Pinning Guard. |
-| `C1226` | `c1226_fido2_cross_origin_iframe_guard.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C916 [MODEL]: FIDO2 / WebAuthn Cross-Origin Iframe `crossOrigin` & Origin Guard. |
-| `C1227` | `c1227_sealed_sender_cert_expiry_guard.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C917 [MODEL]: Signal Sealed-Sender Certificate Expiry & Trust-Root Guard. |
-| `C1228` | `c1228_confidential_space_oidc_hwmodel_guard.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C918 [MODEL]: Confidential Space OIDC `hwmodel` & `swname` Attestation Guard. |
-| `C1229` | `c1229_tpm2_nv_monotonic_counter_guard.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C919 [MODEL]: TPM 2.0 `NV_WriteLock` Monotonic Rollback-Counter Guard. |
-| `C1230` | `c1230_agentic_mcp_tool_schema_pin_guard.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C920 [MODEL]: Agentic MCP Tool-Schema Integrity & Rug-Pull Pinning Guard. |
-| `C1231` | `c1231_l1_to_l2_message_nonce_guard.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C921 [MODEL]: Cross-Rollup L1-to-L2 Message-Nonce Monotonicity Guard. |
-| `C1232` | `c1232_fulcio_oidc_issuer_subject_guard.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C922 [MODEL]: Sigstore Fulcio OIDC `issuer` & `subject` SAN Pinning Guard. |
-| `C1233` | `c1233_cosign_keyless_rekor_bundle_guard.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C923 [MODEL]: Cosign Keyless Bundle Verification (OIDC + Rekor + Artifact Digest). |
-| `C1234` | `c1234_sev_snp_policy_debug_vmpl_guard.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C924 [MODEL]: AMD SEV-SNP `SNP_REPORT` `POLICY.DEBUG == 0` & `VMPL == 0` Guard. |
-| `C1235` | `c1235_sgx_mrsigner_isvsvn_guard.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C925 [MODEL]: Intel SGX `MRSIGNER` & `ISVSVN` Minimum-Version Guard. |
-| `C1236` | `c1236_puf_helper_data_mac_guard.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C926 [MODEL]: Hardware PUF Helper-Data Fuzzy-Extractor MAC Integrity Guard. |
-| `C1237` | `c1237_http_msg_sig_rfc9421_guard.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C927 [MODEL]: HTTP Message Signatures (RFC 9421) Covered-Component Guard. |
-| `C1238` | `c1238_oauth21_par_request_uri_guard.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C928 [MODEL]: OAuth 2.1 PAR (RFC 9126) `request_uri` Single-Use & Client-Binding Guard. |
-| `C1239` | `c1239_acme_key_authorization_guard.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C929 [MODEL]: ACME (RFC 8555) `keyAuthorization` Token-Binding Guard. |
-| `C1240` | `c1240_sigstore_sbom_digest_pin_guard.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C930 [MODEL]: Sigstore SBOM Attestation Digest-Pinning Guard. |
-| `C1241` | `c1241_tuf_delegation_path_glob_guard.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C931 [MODEL]: TUF Delegation Path-Pattern & Threshold-Role Guard. |
-| `C1242` | `c1242_eip712_verifying_contract_guard.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C932 [MODEL]: EIP-712 `verifyingContract` Domain-Separator Binding Guard. |
-| `C1243` | `c1243_federated_learning_krum_byzantine_guard.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C933 [MODEL]: Federated Learning Byzantine-Robust Median Aggregation Guard. |
-| `C1244` | `c1244_sgx_epid_dcap_tcb_status_guard.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C934 [MODEL]: Intel SGX DCAP Quote `TCB_STATUS` Up-to-Date Policy Guard. |
-| `C1245` | `c1245_sev_snp_guest_vmsa_digest_guard.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C935 [MODEL]: AMD SEV-SNP Guest `MEASUREMENT` & `VMSA` Launch-Digest Guard. |
-| `C1246` | `c1246_evm_precompile_oog_silent_fail.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C936: EVM precompile out-of-gas (OOG) silent failure attack. |
-| `C1247` | `c1247_mcp_tool_poisoning_rug_pull.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C937: MCP tool-poisoning rug-pull manifest hash mismatch attack. |
-| `C1248` | `c1248_model_weight_pickle_rce.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C938: Model weight pickle RCE vs HMAC-verified SafeTensors header. |
-| `C1249` | `c1249_spectre_rsb_underflow.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C939: Spectre-RSB underflow speculative return-target hijacking attack. |
-| `C1250` | `c1250_cors_null_origin_credentials_leak.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C940: CORS Origin: null with Allow-Credentials leak attack. |
-| `C1251` | `c1251_gha_pull_request_target_artifact.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C941: GitHub Actions pull_request_target untrusted checkout attack. |
-| `C1252` | `c1252_x509_name_constraints_sct_bypass.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C942: X.509 NameConstraints SAN bypass attack. |
-| `C1253` | `c1253_postmessage_origin_wildcard.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C943: postMessage wildcard targetOrigin leak vs exact origin pinning. |
-| `C1254` | `c1254_seccomp_toctou_pointer_race.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C944: Seccomp TOCTOU user-pointer race vs kernel-copied buffer guard. |
-| `C1255` | `c1255_container_cgroup_release_agent_escape.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C945: Container cgroup release_agent escape vs CAP_SYS_ADMIN drop guard. |
-| `C1256` | `c1256_hls_ext_x_key_ssrf.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C946: HLS #EXT-X-KEY URI SSRF attack and scheme/host guard. |
-| `C1257` | `c1257_polyglot_png_zip_confusion.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C947: Polyglot PNG+ZIP parser confusion attack. |
-| `C1258` | `c1258_trojan_source_bidi_override.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C948: Trojan Source Unicode BiDi override (U+202E) attack. |
-| `C1259` | `c1259_http2_continuation_flood.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C949: HTTP/2 CONTINUATION flood DoS attack and frame-limit guard. |
-| `C1260` | `c1260_pte_bitflip_smep_smap.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C950: Page-table entry (PTE) U/S & NX bitflip SMEP/SMAP bypass attack. |
-| `C1261` | `c1261_zip_slip_symlink_escape.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C951: Zip-Slip path traversal and symlink escape attack. |
-| `C1262` | `c1262_dns_rebinding_ttl0_ssrf.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C952: DNS rebinding TTL=0 SSRF attack and IP-pinning guard. |
-| `C1263` | `c1263_tcp_offpath_blind_rst_injection.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C953: TCP off-path blind RST injection vs RFC 5961 exact-SEQ + PRF ISN guard. |
-| `C1264` | `c1264_thunderbolt_preboot_dma_evil_maid.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C954: Thunderbolt pre-boot DMA evil-maid attack vs IOMMU/DMAR guard. |
-| `C1265` | `c1265_stlf_4k_aliasing_stall.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C955: Store-to-load forwarding (STLF) 4K-aliasing timing stall attack. |
-| `C1266` | `c1266_riscv_mstatus_mprv_privilege_escalation.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C956: RISC-V mstatus.MPRV privilege-escalation guard. |
-| `C1267` | `c1267_pcie_acs_p2p_iommu_bypass.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C957: PCIe ACS P2P IOMMU bypass attack and ACS enforcement guard. |
-| `C1268` | `c1268_http_cl_te_request_smuggling.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C958: HTTP CL.TE request smuggling attack and RFC 9112 rejection guard. |
-| `C1269` | `c1269_ssrf_ipv6_mapped_loopback_bypass.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C959: SSRF IPv6-mapped IPv4 loopback (::ffff:127.0.0.1) bypass attack. |
-| `C1270` | `c1270_evm_create2_metamorphic_swap.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C960: EVM CREATE2 metamorphic contract swap attack. |
-| `C1271` | `c1271_int_min_abs_signedness_overflow.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C961: INT_MIN abs(-2^31) signedness overflow attack. |
-| `C1272` | `c1272_yaml_python_object_deser_rce.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C962: YAML !!python/object/apply deserialization RCE attack. |
-| `C1273` | `c1273_unicode_nfkc_kelvin_auth_bypass.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C963: Unicode NFKC Kelvin sign (U+212A) auth/allowlist bypass attack. |
-| `C1274` | `c1274_avx512_frequency_throttling_leak.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C964: AVX-512 frequency-throttling power/timing leak attack. |
-| `C1275` | `c1275_portsmash_btb_smt_contention.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C965: PortSmash SMT execution-port contention side-channel attack. |
-| `C1276` | `c1276_stride_prefetcher_secret_leak.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C966: Stride prefetcher secret-dependent memory-access leak attack. |
-| `C1277` | `c1277_tpm2_s3_sleep_pcr_reset.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C967: TPM 2.0 S3 sleep PCR reset/replay attack vs PCR-sealed policy. |
-| `C1278` | `c1278_http2_h2c_cleartext_smuggling.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C968: HTTP/2 h2c cleartext upgrade smuggling attack. |
-| `C1279` | `c1279_websocket_cswsh_origin_bypass.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C969: WebSocket Cross-Site WebSocket Hijacking (CSWSH) origin guard. |
-| `C1280` | `c1280_tomcat_semicolon_path_norm_bypass.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C970: Tomcat semicolon (;) path-normalization bypass attack. |
-| `C1281` | `c1281_evm_tx_origin_phishing.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C971: EVM tx.origin phishing attack vs msg.sender authorization guard. |
-| `C1282` | `c1282_npm_postinstall_build_hook_rce.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C972: npm postinstall build-hook RCE vs --ignore-scripts + SHA-256 guard. |
-| `C1283` | `c1283_redos_catastrophic_backtracking.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C973: ReDoS catastrophic backtracking vs linear-time regex guard. |
-| `C1284` | `c1284_tmp_symlink_o_creat_race.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C974: /tmp symlink O_CREAT race vs O_CREAT \| O_EXCL \| O_NOFOLLOW guard. |
-| `C1285` | `c1285_spectre_bti_btb_history.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C975: Spectre-BTI (v2) Branch Target Buffer (BTB) poisoning attack. |
-| `C1286` | `c1286_x509_ca_chain_verify.py` | `web3_supply_ai` | `model` | `library` | `self_check` | C976: 2-Level X.509 v3 Root CA -> Leaf Ed25519 Certificate Chain Verification |
-| `C1287` | `c1287_bip32_nonhardened_key_escalation.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C977: BIP-32 HD Wallet Non-Hardened Child Private-Key Escalation to Master Key |
-| `C1288` | `c1288_cross_chain_replay_eip155.py` | `web3_supply_ai` | `model` | `library` | `self_check` | C978: Cross-Chain Transaction Signature Replay vs. EIP-155 Chain-ID Domain Binding |
-| `C1289` | `c1289_oauth2_pkce_code_interception.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C979: OAuth 2.0 / OIDC Missing PKCE `code_verifier` Code-Interception Attack |
-| `C1290` | `c1290_enclave_attestation_replay.py` | `web3_supply_ai` | `model` | `library` | `self_check` | C980: Hardware Enclave Remote-Attestation Quote Replay vs. Fresh Nonce Binding |
-| `C1291` | `c1291_jwt_kid_path_traversal.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C981: JWT `kid` Path-Traversal Empty-Key (`/dev/null`) HMAC Forgery |
-| `C1292` | `c1292_dnssec_nsec_zone_walking.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C982: DNSSEC NSEC Cleartext Zone-Walking Enumeration vs. NSEC3 Salted Hashes |
-| `C1293` | `c1293_jwt_jwk_header_injection.py` | `web3_supply_ai` | `model` | `library` | `self_check` | C983: JWT Embedded `jwk` Header Self-Signed Key Injection (CVE-2018-0114) |
-| `C1294` | `c1294_kerberos_asrep_roasting.py` | `web3_supply_ai` | `attack` | `self-built` | `self_check` | C984: Kerberos AS-REP Roasting (Pre-Auth Disabled) vs. Pre-Auth + High-Entropy Key |
-| `C1295` | `c1295_multisig_duplicate_signer_quorum.py` | `web3_supply_ai` | `model` | `library` | `self_check` | C985: Multisig / Threshold Quorum Duplicate-Signer Bypass vs. Unique-Signer Set |
-| `C1296` | `c1296_merkle_unpinned_root_forgery.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C986: Merkle Inclusion Proof Unpinned Self-Signed Root Forgery vs. Pinned Root |
-| `C1297` | `c1297_export_key_truncation_bruteforce.py` | `web3_supply_ai` | `model` | `library` | `self_check` | C987: Export-Grade Symmetric Key-Length Truncation (12-Bit Key vs. 128-Bit AES) |
-| `C1298` | `c1298_webauthn_fido2_missing_rp_id_hash_phishing.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C988: WebAuthn / FIDO2 Missing `rpIdHash` Verification Phishing |
-| `C1299` | `c1299_tpm_ek_ak_missing_aik_quote_nonce_replay.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C989: TPM 2.0 Remote Attestation Quote Missing Nonce Replay |
-| `C1300` | `c1300_saml_xml_signature_wrapping_xsw.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C990: SAML / XML-DSig Signature Wrapping (XSW) Reference-ID Confusion |
-| `C1301` | `c1301_kerberos_asrep_roasting_preauth_disabled.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C991: Kerberos AS-REP Roasting (`DONT_REQUIRE_PREAUTH`) Offline Cracking |
-| `C1302` | `c1302_dnssec_nsec_zone_walking.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C992: DNSSEC `NSEC` Zone-Walking Enumeration vs. `NSEC3` Salted Hashing |
-| `C1303` | `c1303_bip32_nonhardened_parent_key_recovery.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C993: BIP-32 HD Wallet Non-Hardened Child-to-Parent Key Recovery |
-| `C1304` | `c1304_acme_http01_missing_key_auth_thumbprint.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C994: ACME (RFC 8555) HTTP-01 Missing JWK Thumbprint Binding |
-| `C1305` | `c1305_age_stanza_file_key_reuse_cross_file.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C995: Hybrid File-Encryption (`age`-Style) File-Key Reuse |
-| `C1306` | `c1306_webauthn_signcount_rollback_clone.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C996: WebAuthn / Passkey Clone-Detector `signCount` Rollback |
-| `C1307` | `c1307_ntlm_relay_missing_mic_channel_binding.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C997: NTLM Relay Without TLS Channel-Binding Token (CBT) / MIC |
-| `C1308` | `c1308_zip_crc32_known_plaintext_key_recovery.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C998: Legacy PKZIP Known-Plaintext 96-bit Key-State Inversion |
-| `C1309` | `c1309_jwt_kid_sql_injection_key_confusion.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C999: JWT `kid` Header Path-Traversal / SQLi Key Confusion |
-| `C1310` | `c1310_ocsp_stapling_expired_response_replay.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C1000: OCSP Stapling Expired nextUpdate Revoked-Cert Replay |
-| `C1311` | `c1311_tuf_mix_and_match_snapshot_mismatch.py` | `web3_supply_ai` | `attack` | `self-built` | `self_check` | C1001: TUF Mix-and-Match Attack Without Snapshot Metadata Binding |
-| `C1312` | `c1312_slsa_provenance_unpinned_builder_id.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C1002: SLSA Build Provenance Unpinned builder.id Spoofing |
-| `C1313` | `c1313_cosign_keyless_missing_oidc_issuer_pin.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C1003: Keyless Cosign Missing OIDC Issuer & Subject Pinning |
-| `C1314` | `c1314_sgx_enclave_missing_mrenclave_check.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C1004: TEE / SGX Remote Attestation Missing MRENCLAVE Pinning |
-| `C1315` | `c1315_amd_sev_snp_missing_tcb_version_check.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C1005: AMD SEV-SNP Attestation Missing Minimum TCB_VERSION Check |
-| `C1316` | `c1316_wpa2_krack_ptk_nonce_reinstall_zero.py` | `web3_supply_ai` | `attack` | `self-built` | `self_check` | C1006: WPA2 KRACK Key Reinstallation Attack (PTK Nonce Reset PN=0) |
-| `C1317` | `c1317_zcash_sapling_diversified_base_check.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C1007: Zcash Sapling Diversified Generator Non-Identity Check |
-| `C1318` | `c1318_eip712_missing_chainid_cross_chain_replay.py` | `web3_supply_ai` | `attack` | `library` | `self_check` | C1008: EIP-712 Typed-Data Signature Missing `chainId` Cross-Chain Replay |
-| `C1319` | `c1319_federated_learning_gradient_inversion_dlg.py` | `web3_supply_ai` | `attack` | `self-built` | `self_check` | C1009: Federated Learning Deep Leakage from Gradients (Single-Batch Inversion) |
-| `C1320` | `c1320_spectre_v1_bounds_check_bypass_mask.py` | `web3_supply_ai` | `model` | `library` | `self_check` | C1010: Spectre-v1 Speculative Bounds-Check Bypass vs. Constant-Time Index Masking |
-| `C1321` | `c1321_x509_name_constraints_san_cn_bypass.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C1011: X.509 Name Constraints Bypass via CN-Only / SAN Confusion |
-| `C1322` | `c1322_auth_webauthn_fido2_rpid_origin_confusion.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C1012: WebAuthn / FIDO2 Missing `rpIdHash` & `origin` Verification Bypass |
-| `C1323` | `c1323_hw_tee_sgx_sev_attestation_quote_replay.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C1013: TEE (SGX/TDX/SEV-SNP) Attestation Quote Replay Without Fresh Nonce |
-| `C1324` | `c1324_cloud_kms_envelope_confused_deputy_aad.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C1014: Cloud KMS Envelope Encryption Confused-Deputy Without `EncryptionContext` |
-| `C1325` | `c1325_auth_saml_xml_signature_wrapping_xsw.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C1015: SAML 2.0 XML Signature Wrapping (XSW) Assertion-Identity Confusion |
-| `C1326` | `c1326_provenance_c2pa_metadata_stripping_rebinding.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C1016: C2PA Cryptographic Media Provenance Stripping & Asset-Hash Rebinding |
-| `C1327` | `c1327_webauthn_uv_rpid.py` | `web3_supply_ai` | `model` | `library` | `self_check` | C1017 [MODEL]: WebAuthn Level 2 Sec 6.1 Binary authenticatorData UV Flag & RP-ID Guard. |
-| `C1328` | `c1328_oauth2_dpop_token_binding.py` | `web3_supply_ai` | `model` | `library` | `self_check` | C1018 [MODEL]: OAuth2 DPoP (RFC 9449) Sender-Constrained Proof Verification & Binding. |
-| `C1329` | `c1329_ecc_em_template.py` | `web3_supply_ai` | `model` | `library` | `self_check` | C1019: ECC EM Multivariate Gaussian Template Attack & Coron Scalar Blinding Control. |
-| `C1330` | `c1330_saml_xsw_comment_splitting.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C1020 [MODEL]: SAML 2.0 XML Comment-Truncation (CVE-2017-11427) Canonicalization Guard. |
-| `C1331` | `c1331_confidential_gpu_pcie_dma_guard.py` | `web3_supply_ai` | `model` | `library` | `published_constant` | C1021 [MODEL]: Confidential GPU (CC-On PCIe) Bounce-Buffer DMA Anti-Replay Guard. |
-| `C1332` | `c1332_confidential_ai_kv_cache_isolation.py` | `web3_supply_ai` | `model` | `library` | `published_constant` | C1022 [MODEL]: Confidential AI KV-Cache Multi-Tenant Enclave Isolation Guard. |
-| `C1333` | `c1333_ethereum_ecrecover_nonzero_guard.py` | `web3_supply_ai` | `model` | `library` | `self_check` | C1023: Ethereum ecrecover secp256k1 ECDSA verification and zero-address guard. |
-| `C1334` | `c1334_erc2612_permit_deadline_nonce_guard.py` | `web3_supply_ai` | `model` | `library` | `self_check` | C1024: ERC-2612 EIP-712 Permit digest, ECDSA verification, nonce, and deadline. |
-| `C1335` | `c1335_sigstore_tlog_checkpoint_cosig_guard.py` | `web3_supply_ai` | `model` | `library` | `self_check` | C1025: Sigstore transparency log checkpoint Ed25519 cosignature verification. |
-| `C1336` | `c1336_intel_tdx_tdreport_mrtd_rtmr_guard.py` | `web3_supply_ai` | `model` | `library` | `self_check` | C1026: Intel TDX TDREPORT MRTD/RTMR measurement and Ed25519 quote verification. |
-| `C1337` | `c1337_riscv_pmp_lock_tor_bypass_guard.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C1027: RISC-V PMP lock-bit and TOR/NAPOT range-matching enforcement. |
-| `C1338` | `c1338_optimistic_bridge_challenge_window_guard.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C1028: Optimistic bridge Merkle inclusion proof and challenge-window guard. |
-| `C1339` | `c1339_ai_agent_capability_token_guard.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C1029: AI agent capability token with HMAC-SHA256 caveat attenuation. |
-| `C1340` | `c1340_webauthn_backup_signcount_guard.py` | `web3_supply_ai` | `model` | `library` | `self_check` | C1030: WebAuthn P-256 assertion verification and signCount monotonicity guard. |
-| `C1341` | `c1341_spectre_v1_bounds_bypass_attack.py` | `web3_supply_ai` | `attack` | `self-built` | `self_check` | C1031: Spectre-v1 bounds-bypass speculative cache side-channel attack. |
+| `C1171` | `c1171_bicentennial_milestone_gate.py` | `general` | `model` | `vector` | `external_vector` | C1171: Bicentennial Milestone Integrity & Coverage Gate (C1-C200) |
+| `C1172` | `c1172_quarter_millennium_milestone_gate.py` | `general` | `model` | `vector` | `external_vector` | C1172: Quarter-Millennium Milestone Integrity & Coverage Gate (C1-C250) |
+| `C1173` | `c1173_tricentennial_milestone_gate.py` | `general` | `model` | `vector` | `external_vector` | C1173: Tricentennial Milestone Integrity & Coverage Gate (C1-C300) |
+| `C1174` | `c1174_milestone_integrity_gate.py` | `general` | `model` | `vector` | `external_vector` | C1174: 350-Challenge Milestone Integrity & Coverage Gate (C1-C350) |
+| `C1175` | `c1175_quadricentennial_milestone_gate.py` | `general` | `model` | `vector` | `external_vector` | C1175: Quadricentennial Milestone Integrity & Coverage Gate (C1-C400) |
+| `C1176` | `c1176_quincentennial_milestone_gate.py` | `general` | `model` | `vector` | `external_vector` | C1176: Quincentennial Milestone Integrity & Coverage Gate (C1-C500) |
+| `C1177` | `c1177_milestone_integrity_gate.py` | `general` | `model` | `vector` | `external_vector` | C1177: 550-Challenge Milestone Integrity & Coverage Gate (C1-C550) |
+| `C1178` | `c1178_sexcentennial_milestone_gate.py` | `general` | `model` | `vector` | `external_vector` | C1178: Sexcentennial Milestone Integrity & Coverage Gate (C1-C600) |
+| `C1179` | `c1179_septingentennial_milestone_gate.py` | `general` | `model` | `vector` | `external_vector` | C1179: Septingentennial Milestone Integrity & Coverage Gate (C1-C700) |
+| `C1180` | `c1180_octingentennial_milestone_gate.py` | `general` | `model` | `vector` | `external_vector` | C1180 [MODEL]: Octingentennial Milestone Integrity & Coverage Gate (C1-C800) |
+| `C1181` | `c1181_x509_null_byte_cn_spoofing_moxie.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C1181: X.509 Null-Byte CommonName Spoofing (`bank.com\x00.evil.com`) |
+| `C1182` | `c1182_ethereum_ecrecover_zero_address_bypass.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C1182: Ethereum `ecrecover` Returning `0x0` Address Bypass |
+| `C1183` | `c1183_erc2612_permit_missing_nonce_replay.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C1183: ERC-2612 `permit()` Missing Nonce Increment Replay |
+| `C1184` | `c1184_acme_http01_domain_validation_hijack.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C1184: ACME HTTP-01 Single-Vantage BGP Hijack vs. Multi-Perspective Validation |
+| `C1185` | `c1185_dnssec_nsec3_zone_walking_offline_crack.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C1185: DNSSEC NSEC3 Offline Dictionary Zone Walking vs. NSEC5 |
+| `C1186` | `c1186_ocsp_stapling_must_staple_soft_fail.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C1186: OCSP Soft-Fail Revocation Bypass vs. TLS Must-Staple |
+| `C1187` | `c1187_tpm2_pcr_extend_order_sensitivity.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C1187: TPM 2.0 PCR Extend Non-Commutativity & Boot-Order Binding |
+| `C1188` | `c1188_fido2_signcount_cloned_authenticator_detect.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C1188: FIDO2 / WebAuthn Monotonic `signCount` Clone Detection |
+| `C1189` | `c1189_mcp_agent_token_replay.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C1189 [MODEL]: AI Agent / MCP Tool-Call Token & Attestation Replay. |
+| `C1190` | `c1190_c2pa_provenance_manifest_strip.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C1190 [MODEL]: C2PA Content-Credentials Manifest Stripping & Hard-Binding Check. |
+| `C1191` | `c1191_spectre_v1_secret_branch.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C1191 [MODEL]: Spectre-v1 Bounds-Check Bypass & Index Masking Guard. |
+| `C1192` | `c1192_portsmash_cache_bank_conflict.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C1192 [MODEL]: Cache-Bank Conflict / PortSmash SMT Port-Contention Guard. |
+| `C1193` | `c1193_oidc_at_hash_omission.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C1193 [MODEL]: OpenID Connect Core 1.0 Sec 3.1.3.6 at_hash Access-Token Binding Guard. |
+| `C1194` | `c1194_sigstore_rekor_timestamp_bypass.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C1194 [MODEL]: Sigstore/Rekor Inclusion-Proof IntegratedTime Window Check. |
+| `C1195` | `c1195_tuf_freeze_mix_and_match.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C1195 [MODEL]: TUF Freeze & Mix-and-Match Metadata Version Guard. |
+| `C1196` | `c1196_mcp_a2a_capability_escalation.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C1196 [MODEL]: MCP/A2A Cross-Agent Capability Escalation Guard (750th Milestone). |
+| `C1197` | `c1197_privacypass_unlinkability_guard.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C1197 [MODEL]: Privacy Pass (RFC 9578) Key-Rotation & Unlinkability Guard. |
+| `C1198` | `c1198_ohttp_encap_replay_guard.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C1198 [MODEL]: Oblivious HTTP (RFC 9458) Gateway HPKE Encapsulated-Key Replay Guard. |
+| `C1199` | `c1199_zkml_quantization_wraparound_guard.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C1199 [MODEL]: zkML Fixed-Point Quantization Wraparound & Range-Check Guard. |
+| `C1200` | `c1200_cross_chain_bridge_finality_guard.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C1200 [MODEL]: Cross-Chain Bridge Finality & Source-Chain-ID Domain Guard. |
+| `C1201` | `c1201_passkey_attestation_ca_pinning_guard.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C1201 [MODEL]: Passkey / FIDO2 MDS Attestation Root-CA & AAGUID Policy Guard. |
+| `C1202` | `c1202_agentic_tool_delegation_attenuation_guard.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C1202 [MODEL]: Agentic MCP/A2A Capability-Token Attenuation Guard. |
+| `C1203` | `c1203_sev_snp_tdx_attestation_nonce_guard.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C1203 [MODEL]: SEV-SNP / TDX Attestation Report-Data Nonce Freshness Guard. |
+| `C1204` | `c1204_tpm2_quote_replay_nonce_guard.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C1204 [MODEL]: TPM 2.0 Quote Replay & PCR Digest Binding Guard. |
+| `C1205` | `c1205_tee_model_weight_integrity_guard.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C1205 [MODEL]: Confidential AI TEE-Bound Model-Weight Integrity Guard. |
+| `C1206` | `c1206_openid4vp_nonce_aud_guard.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C1206 [MODEL]: OpenID4VP Verifiable Presentation `nonce` & `aud` Replay Guard. |
+| `C1207` | `c1207_arm_cca_realm_token_guard.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C1207 [MODEL]: Arm CCA / Realm `COSE_Sign1` Attestation Challenge & RIM/REM Guard. |
+| `C1208` | `c1208_cxl3_ide_iv_monotonic_guard.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C1208 [MODEL]: CXL 3.0 IDE Link-Encryption Key-Refresh & IV-Monotonicity Guard. |
+| `C1209` | `c1209_webauthn_prf_extension_domain_guard.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C1209 [MODEL]: WebAuthn PRF Extension Key-Separation & RP-ID Domain Guard. |
+| `C1210` | `c1210_oidc_backchannel_logout_jti_guard.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C1210 [MODEL]: OIDC Back-Channel Logout Token `events` & `jti` Replay Guard. |
+| `C1211` | `c1211_cosign_bundle_rekor_set_guard.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C1211 [MODEL]: Sigstore Cosign Bundle Rekor SET & Inclusion-Proof Guard. |
+| `C1212` | `c1212_kms_envelope_key_version_pin_guard.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C1212 [MODEL]: Cloud KMS Envelope DEK Key-Version Pinning & Context Guard. |
+| `C1213` | `c1213_intel_tdx_mrtd_rtmr_guard.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C1213 [MODEL]: Intel TDX MRTD / RTMR Quote-Measurement Pinning Guard. |
+| `C1214` | `c1214_riscv_pmp_enclave_isolation_guard.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C1214 [MODEL]: RISC-V Keystone / PMP Enclave Physical-Memory Isolation Guard. |
+| `C1215` | `c1215_pcie6_flit_ide_replay_guard.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C1215 [MODEL]: PCIe 6.0 Flit-Mode IDE Link-Stream Anti-Replay Guard. |
+| `C1216` | `c1216_zkml_onnx_op_completeness_guard.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C1216 [MODEL]: zkML ONNX Operator-Constraint Completeness Guard. |
+| `C1217` | `c1217_dpsgd_renyi_budget_accountant_guard.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C1217 [MODEL]: DP-SGD Renyi Differential Privacy (RDP) Budget Accountant Guard. |
+| `C1218` | `c1218_fl_secagg_dropout_mask_guard.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C1218 [MODEL]: Federated Learning Secure-Aggregation Dropout-Mask Threshold Guard. |
+| `C1219` | `c1219_intent_fill_proof_replay_guard.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C1219 [MODEL]: Cross-Chain Intent/Solver Fill-Proof Replay Guard. |
+| `C1220` | `c1220_downfall_gds_avx_gather_guard.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C1220 [MODEL]: Downfall / GDS AVX-Gather Stale-Register Microcode Mitigation Guard. |
+| `C1221` | `c1221_spectre_v2_retbleed_ibpb_guard.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C1221 [MODEL]: Spectre-v2 / Retbleed IBPB & eIBRS Branch-Target Isolation Guard. |
+| `C1222` | `c1222_zenbleed_inception_ret_guard.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C1222 [MODEL]: Zenbleed / Inception Speculative Return-Stack Buffer (RSB) Guard. |
+| `C1223` | `c1223_spiffe_spire_svid_domain_guard.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C1223 [MODEL]: SPIFFE / SPIRE SVID Workload-Identity Trust-Domain Pinning Guard. |
+| `C1224` | `c1224_slsa_v1_provenance_builder_guard.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C1224 [MODEL]: SLSA v1.0 Provenance Builder-ID & Artifact-Digest Verification Guard. |
+| `C1225` | `c1225_aws_nitro_enclave_pcr_guard.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C1225 [MODEL]: AWS Nitro Enclave PCR0 / PCR8 Attestation Pinning Guard. |
+| `C1226` | `c1226_fido2_cross_origin_iframe_guard.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C1226 [MODEL]: FIDO2 / WebAuthn Cross-Origin Iframe `crossOrigin` & Origin Guard. |
+| `C1227` | `c1227_sealed_sender_cert_expiry_guard.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C1227 [MODEL]: Signal Sealed-Sender Certificate Expiry & Trust-Root Guard. |
+| `C1228` | `c1228_confidential_space_oidc_hwmodel_guard.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C1228 [MODEL]: Confidential Space OIDC `hwmodel` & `swname` Attestation Guard. |
+| `C1229` | `c1229_tpm2_nv_monotonic_counter_guard.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C1229 [MODEL]: TPM 2.0 `NV_WriteLock` Monotonic Rollback-Counter Guard. |
+| `C1230` | `c1230_agentic_mcp_tool_schema_pin_guard.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C1230 [MODEL]: Agentic MCP Tool-Schema Integrity & Rug-Pull Pinning Guard. |
+| `C1231` | `c1231_l1_to_l2_message_nonce_guard.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C1231 [MODEL]: Cross-Rollup L1-to-L2 Message-Nonce Monotonicity Guard. |
+| `C1232` | `c1232_fulcio_oidc_issuer_subject_guard.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C1232 [MODEL]: Sigstore Fulcio OIDC `issuer` & `subject` SAN Pinning Guard. |
+| `C1233` | `c1233_cosign_keyless_rekor_bundle_guard.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C1233 [MODEL]: Cosign Keyless Bundle Verification (OIDC + Rekor + Artifact Digest). |
+| `C1234` | `c1234_sev_snp_policy_debug_vmpl_guard.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C1234 [MODEL]: AMD SEV-SNP `SNP_REPORT` `POLICY.DEBUG == 0` & `VMPL == 0` Guard. |
+| `C1235` | `c1235_sgx_mrsigner_isvsvn_guard.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C1235 [MODEL]: Intel SGX `MRSIGNER` & `ISVSVN` Minimum-Version Guard. |
+| `C1236` | `c1236_puf_helper_data_mac_guard.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C1236 [MODEL]: Hardware PUF Helper-Data Fuzzy-Extractor MAC Integrity Guard. |
+| `C1237` | `c1237_http_msg_sig_rfc9421_guard.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C1237 [MODEL]: HTTP Message Signatures (RFC 9421) Covered-Component Guard. |
+| `C1238` | `c1238_oauth21_par_request_uri_guard.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C1238 [MODEL]: OAuth 2.1 PAR (RFC 9126) `request_uri` Single-Use & Client-Binding Guard. |
+| `C1239` | `c1239_acme_key_authorization_guard.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C1239 [MODEL]: ACME (RFC 8555) `keyAuthorization` Token-Binding Guard. |
+| `C1240` | `c1240_sigstore_sbom_digest_pin_guard.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C1240 [MODEL]: Sigstore SBOM Attestation Digest-Pinning Guard. |
+| `C1241` | `c1241_tuf_delegation_path_glob_guard.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C1241 [MODEL]: TUF Delegation Path-Pattern & Threshold-Role Guard. |
+| `C1242` | `c1242_eip712_verifying_contract_guard.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C1242 [MODEL]: EIP-712 `verifyingContract` Domain-Separator Binding Guard. |
+| `C1243` | `c1243_federated_learning_krum_byzantine_guard.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C1243 [MODEL]: Federated Learning Byzantine-Robust Median Aggregation Guard. |
+| `C1244` | `c1244_sgx_epid_dcap_tcb_status_guard.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C1244 [MODEL]: Intel SGX DCAP Quote `TCB_STATUS` Up-to-Date Policy Guard. |
+| `C1245` | `c1245_sev_snp_guest_vmsa_digest_guard.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C1245 [MODEL]: AMD SEV-SNP Guest `MEASUREMENT` & `VMSA` Launch-Digest Guard. |
+| `C1246` | `c1246_evm_precompile_oog_silent_fail.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C1246: EVM precompile out-of-gas (OOG) silent failure attack. |
+| `C1247` | `c1247_mcp_tool_poisoning_rug_pull.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C1247: MCP tool-poisoning rug-pull manifest hash mismatch attack. |
+| `C1248` | `c1248_model_weight_pickle_rce.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C1248: Model weight pickle RCE vs HMAC-verified SafeTensors header. |
+| `C1249` | `c1249_spectre_rsb_underflow.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C1249: Spectre-RSB underflow speculative return-target hijacking attack. |
+| `C1250` | `c1250_cors_null_origin_credentials_leak.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C1250: CORS Origin: null with Allow-Credentials leak attack. |
+| `C1251` | `c1251_gha_pull_request_target_artifact.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C1251: GitHub Actions pull_request_target untrusted checkout attack. |
+| `C1252` | `c1252_x509_name_constraints_sct_bypass.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C1252: X.509 NameConstraints SAN bypass attack. |
+| `C1253` | `c1253_postmessage_origin_wildcard.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C1253: postMessage wildcard targetOrigin leak vs exact origin pinning. |
+| `C1254` | `c1254_seccomp_toctou_pointer_race.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C1254: Seccomp TOCTOU user-pointer race vs kernel-copied buffer guard. |
+| `C1255` | `c1255_container_cgroup_release_agent_escape.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C1255: Container cgroup release_agent escape vs CAP_SYS_ADMIN drop guard. |
+| `C1256` | `c1256_hls_ext_x_key_ssrf.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C1256: HLS #EXT-X-KEY URI SSRF attack and scheme/host guard. |
+| `C1257` | `c1257_polyglot_png_zip_confusion.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C1257: Polyglot PNG+ZIP parser confusion attack. |
+| `C1258` | `c1258_trojan_source_bidi_override.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C1258: Trojan Source Unicode BiDi override (U+202E) attack. |
+| `C1259` | `c1259_http2_continuation_flood.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C1259: HTTP/2 CONTINUATION flood DoS attack and frame-limit guard. |
+| `C1260` | `c1260_pte_bitflip_smep_smap.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C1260: Page-table entry (PTE) U/S & NX bitflip SMEP/SMAP bypass attack. |
+| `C1261` | `c1261_zip_slip_symlink_escape.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C1261: Zip-Slip path traversal and symlink escape attack. |
+| `C1262` | `c1262_dns_rebinding_ttl0_ssrf.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C1262: DNS rebinding TTL=0 SSRF attack and IP-pinning guard. |
+| `C1263` | `c1263_tcp_offpath_blind_rst_injection.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C1263: TCP off-path blind RST injection vs RFC 5961 exact-SEQ + PRF ISN guard. |
+| `C1264` | `c1264_thunderbolt_preboot_dma_evil_maid.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C1264: Thunderbolt pre-boot DMA evil-maid attack vs IOMMU/DMAR guard. |
+| `C1265` | `c1265_stlf_4k_aliasing_stall.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C1265: Store-to-load forwarding (STLF) 4K-aliasing timing stall attack. |
+| `C1266` | `c1266_riscv_mstatus_mprv_privilege_escalation.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C1266: RISC-V mstatus.MPRV privilege-escalation guard. |
+| `C1267` | `c1267_pcie_acs_p2p_iommu_bypass.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C1267: PCIe ACS P2P IOMMU bypass attack and ACS enforcement guard. |
+| `C1268` | `c1268_http_cl_te_request_smuggling.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C1268: HTTP CL.TE request smuggling attack and RFC 9112 rejection guard. |
+| `C1269` | `c1269_ssrf_ipv6_mapped_loopback_bypass.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C1269: SSRF IPv6-mapped IPv4 loopback (::ffff:127.0.0.1) bypass attack. |
+| `C1270` | `c1270_evm_create2_metamorphic_swap.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C1270: EVM CREATE2 metamorphic contract swap attack. |
+| `C1271` | `c1271_int_min_abs_signedness_overflow.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C1271: INT_MIN abs(-2^31) signedness overflow attack. |
+| `C1272` | `c1272_yaml_python_object_deser_rce.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C1272: YAML !!python/object/apply deserialization RCE attack. |
+| `C1273` | `c1273_unicode_nfkc_kelvin_auth_bypass.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C1273: Unicode NFKC Kelvin sign (U+212A) auth/allowlist bypass attack. |
+| `C1274` | `c1274_avx512_frequency_throttling_leak.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C1274: AVX-512 frequency-throttling power/timing leak attack. |
+| `C1275` | `c1275_portsmash_btb_smt_contention.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C1275: PortSmash SMT execution-port contention side-channel attack. |
+| `C1276` | `c1276_stride_prefetcher_secret_leak.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C1276: Stride prefetcher secret-dependent memory-access leak attack. |
+| `C1277` | `c1277_tpm2_s3_sleep_pcr_reset.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C1277: TPM 2.0 S3 sleep PCR reset/replay attack vs PCR-sealed policy. |
+| `C1278` | `c1278_http2_h2c_cleartext_smuggling.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C1278: HTTP/2 h2c cleartext upgrade smuggling attack. |
+| `C1279` | `c1279_websocket_cswsh_origin_bypass.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C1279: WebSocket Cross-Site WebSocket Hijacking (CSWSH) origin guard. |
+| `C1280` | `c1280_tomcat_semicolon_path_norm_bypass.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C1280: Tomcat semicolon (;) path-normalization bypass attack. |
+| `C1281` | `c1281_evm_tx_origin_phishing.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C1281: EVM tx.origin phishing attack vs msg.sender authorization guard. |
+| `C1282` | `c1282_npm_postinstall_build_hook_rce.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C1282: npm postinstall build-hook RCE vs --ignore-scripts + SHA-256 guard. |
+| `C1283` | `c1283_redos_catastrophic_backtracking.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C1283: ReDoS catastrophic backtracking vs linear-time regex guard. |
+| `C1284` | `c1284_tmp_symlink_o_creat_race.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C1284: /tmp symlink O_CREAT race vs O_CREAT \| O_EXCL \| O_NOFOLLOW guard. |
+| `C1285` | `c1285_spectre_bti_btb_history.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C1285: Spectre-BTI (v2) Branch Target Buffer (BTB) poisoning attack. |
+| `C1286` | `c1286_x509_ca_chain_verify.py` | `web3_supply_ai` | `model` | `library` | `self_check` | C1286: 2-Level X.509 v3 Root CA -> Leaf Ed25519 Certificate Chain Verification |
+| `C1287` | `c1287_bip32_nonhardened_key_escalation.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C1287: BIP-32 HD Wallet Non-Hardened Child Private-Key Escalation to Master Key |
+| `C1288` | `c1288_cross_chain_replay_eip155.py` | `web3_supply_ai` | `model` | `library` | `self_check` | C1288: Cross-Chain Transaction Signature Replay vs. EIP-155 Chain-ID Domain Binding |
+| `C1289` | `c1289_oauth2_pkce_code_interception.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C1289: OAuth 2.0 / OIDC Missing PKCE `code_verifier` Code-Interception Attack |
+| `C1290` | `c1290_enclave_attestation_replay.py` | `web3_supply_ai` | `model` | `library` | `self_check` | C1290: Hardware Enclave Remote-Attestation Quote Replay vs. Fresh Nonce Binding |
+| `C1291` | `c1291_jwt_kid_path_traversal.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C1291: JWT `kid` Path-Traversal Empty-Key (`/dev/null`) HMAC Forgery |
+| `C1292` | `c1292_dnssec_nsec_zone_walking.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C1292: DNSSEC NSEC Cleartext Zone-Walking Enumeration vs. NSEC3 Salted Hashes |
+| `C1293` | `c1293_jwt_jwk_header_injection.py` | `web3_supply_ai` | `model` | `library` | `self_check` | C1293: JWT Embedded `jwk` Header Self-Signed Key Injection (CVE-2018-0114) |
+| `C1294` | `c1294_kerberos_asrep_roasting.py` | `web3_supply_ai` | `attack` | `self-built` | `self_check` | C1294: Kerberos AS-REP Roasting (Pre-Auth Disabled) vs. Pre-Auth + High-Entropy Key |
+| `C1295` | `c1295_multisig_duplicate_signer_quorum.py` | `web3_supply_ai` | `model` | `library` | `self_check` | C1295: Multisig / Threshold Quorum Duplicate-Signer Bypass vs. Unique-Signer Set |
+| `C1296` | `c1296_merkle_unpinned_root_forgery.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C1296: Merkle Inclusion Proof Unpinned Self-Signed Root Forgery vs. Pinned Root |
+| `C1297` | `c1297_export_key_truncation_bruteforce.py` | `web3_supply_ai` | `model` | `library` | `self_check` | C1297: Export-Grade Symmetric Key-Length Truncation (12-Bit Key vs. 128-Bit AES) |
+| `C1298` | `c1298_webauthn_fido2_missing_rp_id_hash_phishing.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C1298: WebAuthn / FIDO2 Missing `rpIdHash` Verification Phishing |
+| `C1299` | `c1299_tpm_ek_ak_missing_aik_quote_nonce_replay.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C1299: TPM 2.0 Remote Attestation Quote Missing Nonce Replay |
+| `C1300` | `c1300_saml_xml_signature_wrapping_xsw.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C1300: SAML / XML-DSig Signature Wrapping (XSW) Reference-ID Confusion |
+| `C1301` | `c1301_kerberos_asrep_roasting_preauth_disabled.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C1301: Kerberos AS-REP Roasting (`DONT_REQUIRE_PREAUTH`) Offline Cracking |
+| `C1302` | `c1302_dnssec_nsec_zone_walking.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C1302: DNSSEC `NSEC` Zone-Walking Enumeration vs. `NSEC3` Salted Hashing |
+| `C1303` | `c1303_bip32_nonhardened_parent_key_recovery.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C1303: BIP-32 HD Wallet Non-Hardened Child-to-Parent Key Recovery |
+| `C1304` | `c1304_acme_http01_missing_key_auth_thumbprint.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C1304: ACME (RFC 8555) HTTP-01 Missing JWK Thumbprint Binding |
+| `C1305` | `c1305_age_stanza_file_key_reuse_cross_file.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C1305: Hybrid File-Encryption (`age`-Style) File-Key Reuse |
+| `C1306` | `c1306_webauthn_signcount_rollback_clone.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C1306: WebAuthn / Passkey Clone-Detector `signCount` Rollback |
+| `C1307` | `c1307_ntlm_relay_missing_mic_channel_binding.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C1307: NTLM Relay Without TLS Channel-Binding Token (CBT) / MIC |
+| `C1308` | `c1308_zip_crc32_known_plaintext_key_recovery.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C1308: Legacy PKZIP Known-Plaintext 96-bit Key-State Inversion |
+| `C1309` | `c1309_jwt_kid_sql_injection_key_confusion.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C1309: JWT `kid` Header Path-Traversal / SQLi Key Confusion |
+| `C1310` | `c1310_ocsp_stapling_expired_response_replay.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C1310: OCSP Stapling Expired nextUpdate Revoked-Cert Replay |
+| `C1311` | `c1311_tuf_mix_and_match_snapshot_mismatch.py` | `web3_supply_ai` | `attack` | `self-built` | `self_check` | C1311: TUF Mix-and-Match Attack Without Snapshot Metadata Binding |
+| `C1312` | `c1312_slsa_provenance_unpinned_builder_id.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C1312: SLSA Build Provenance Unpinned builder.id Spoofing |
+| `C1313` | `c1313_cosign_keyless_missing_oidc_issuer_pin.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C1313: Keyless Cosign Missing OIDC Issuer & Subject Pinning |
+| `C1314` | `c1314_sgx_enclave_missing_mrenclave_check.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C1314: TEE / SGX Remote Attestation Missing MRENCLAVE Pinning |
+| `C1315` | `c1315_amd_sev_snp_missing_tcb_version_check.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C1315: AMD SEV-SNP Attestation Missing Minimum TCB_VERSION Check |
+| `C1316` | `c1316_wpa2_krack_ptk_nonce_reinstall_zero.py` | `web3_supply_ai` | `attack` | `self-built` | `self_check` | C1316: WPA2 KRACK Key Reinstallation Attack (PTK Nonce Reset PN=0) |
+| `C1317` | `c1317_zcash_sapling_diversified_base_check.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C1317: Zcash Sapling Diversified Generator Non-Identity Check |
+| `C1318` | `c1318_eip712_missing_chainid_cross_chain_replay.py` | `web3_supply_ai` | `attack` | `library` | `self_check` | C1318: EIP-712 Typed-Data Signature Missing `chainId` Cross-Chain Replay |
+| `C1319` | `c1319_federated_learning_gradient_inversion_dlg.py` | `web3_supply_ai` | `attack` | `self-built` | `self_check` | C1319: Federated Learning Deep Leakage from Gradients (Single-Batch Inversion) |
+| `C1320` | `c1320_spectre_v1_bounds_check_bypass_mask.py` | `web3_supply_ai` | `model` | `library` | `self_check` | C1320: Spectre-v1 Speculative Bounds-Check Bypass vs. Constant-Time Index Masking |
+| `C1321` | `c1321_x509_name_constraints_san_cn_bypass.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C1321: X.509 Name Constraints Bypass via CN-Only / SAN Confusion |
+| `C1322` | `c1322_auth_webauthn_fido2_rpid_origin_confusion.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C1322: WebAuthn / FIDO2 Missing `rpIdHash` & `origin` Verification Bypass |
+| `C1323` | `c1323_hw_tee_sgx_sev_attestation_quote_replay.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C1323: TEE (SGX/TDX/SEV-SNP) Attestation Quote Replay Without Fresh Nonce |
+| `C1324` | `c1324_cloud_kms_envelope_confused_deputy_aad.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C1324: Cloud KMS Envelope Encryption Confused-Deputy Without `EncryptionContext` |
+| `C1325` | `c1325_auth_saml_xml_signature_wrapping_xsw.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C1325: SAML 2.0 XML Signature Wrapping (XSW) Assertion-Identity Confusion |
+| `C1326` | `c1326_provenance_c2pa_metadata_stripping_rebinding.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C1326: C2PA Cryptographic Media Provenance Stripping & Asset-Hash Rebinding |
+| `C1327` | `c1327_webauthn_uv_rpid.py` | `web3_supply_ai` | `model` | `library` | `self_check` | C1327 [MODEL]: WebAuthn Level 2 Sec 6.1 Binary authenticatorData UV Flag & RP-ID Guard. |
+| `C1328` | `c1328_oauth2_dpop_token_binding.py` | `web3_supply_ai` | `model` | `library` | `self_check` | C1328 [MODEL]: OAuth2 DPoP (RFC 9449) Sender-Constrained Proof Verification & Binding. |
+| `C1329` | `c1329_ecc_em_template.py` | `web3_supply_ai` | `model` | `library` | `self_check` | C1329: ECC EM Multivariate Gaussian Template Attack & Coron Scalar Blinding Control. |
+| `C1330` | `c1330_saml_xsw_comment_splitting.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C1330 [MODEL]: SAML 2.0 XML Comment-Truncation (CVE-2017-11427) Canonicalization Guard. |
+| `C1331` | `c1331_confidential_gpu_pcie_dma_guard.py` | `web3_supply_ai` | `model` | `library` | `published_constant` | C1331 [MODEL]: Confidential GPU (CC-On PCIe) Bounce-Buffer DMA Anti-Replay Guard. |
+| `C1332` | `c1332_confidential_ai_kv_cache_isolation.py` | `web3_supply_ai` | `model` | `library` | `published_constant` | C1332 [MODEL]: Confidential AI KV-Cache Multi-Tenant Enclave Isolation Guard. |
+| `C1333` | `c1333_ethereum_ecrecover_nonzero_guard.py` | `web3_supply_ai` | `model` | `library` | `self_check` | C1333: Ethereum ecrecover secp256k1 ECDSA verification and zero-address guard. |
+| `C1334` | `c1334_erc2612_permit_deadline_nonce_guard.py` | `web3_supply_ai` | `model` | `library` | `self_check` | C1334: ERC-2612 EIP-712 Permit digest, ECDSA verification, nonce, and deadline. |
+| `C1335` | `c1335_sigstore_tlog_checkpoint_cosig_guard.py` | `web3_supply_ai` | `model` | `library` | `self_check` | C1335: Sigstore transparency log checkpoint Ed25519 cosignature verification. |
+| `C1336` | `c1336_intel_tdx_tdreport_mrtd_rtmr_guard.py` | `web3_supply_ai` | `model` | `library` | `self_check` | C1336: Intel TDX TDREPORT MRTD/RTMR measurement and Ed25519 quote verification. |
+| `C1337` | `c1337_riscv_pmp_lock_tor_bypass_guard.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C1337: RISC-V PMP lock-bit and TOR/NAPOT range-matching enforcement. |
+| `C1338` | `c1338_optimistic_bridge_challenge_window_guard.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C1338: Optimistic bridge Merkle inclusion proof and challenge-window guard. |
+| `C1339` | `c1339_ai_agent_capability_token_guard.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C1339: AI agent capability token with HMAC-SHA256 caveat attenuation. |
+| `C1340` | `c1340_webauthn_backup_signcount_guard.py` | `web3_supply_ai` | `model` | `library` | `self_check` | C1340: WebAuthn P-256 assertion verification and signCount monotonicity guard. |
+| `C1341` | `c1341_spectre_v1_bounds_bypass_attack.py` | `web3_supply_ai` | `attack` | `self-built` | `self_check` | C1341: Spectre-v1 bounds-bypass speculative cache side-channel attack. |
 | `C1342` | `c1342_slsa_materials_substitution_attack.py` | `web3_supply_ai` | `attack` | `self-built` | `self_check` | C1342: SLSA Provenance Materials / Subject Digest Substitution Attack |
-| `C1343` | `c1343_saml_xsw_wrapping_attack.py` | `web3_supply_ai` | `attack` | `library` | `self_check` | C1033: SAML XML Signature Wrapping (XSW) assertion-binding attack. |
-| `C1344` | `c1344_oauth_redirect_open_redirect_attack.py` | `web3_supply_ai` | `attack` | `self-built` | `self_check` | C1034: OAuth redirect_uri prefix-match open-redirect attack. |
-| `C1345` | `c1345_pcie_ide_replay_rollback_attack.py` | `web3_supply_ai` | `attack` | `library` | `self_check` | C1035: PCIe IDE TLP replay/rollback attack with AES-GCM counter guard. |
-| `C1346` | `c1346_sev_tdx_host_rollback_attack.py` | `web3_supply_ai` | `attack` | `library` | `published_constant` | C1036: SEV-SNP / TDX host rollback attack with AES-GCM and monotonic counter. |
-| `C1347` | `c1347_arm_cca_realm_token_substitution_attack.py` | `web3_supply_ai` | `attack` | `library` | `self_check` | C1037: ARM CCA Realm attestation token substitution attack. |
-| `C1348` | `c1348_rag_indirect_prompt_injection_attack.py` | `web3_supply_ai` | `attack` | `self-built` | `self_check` | C1038: RAG indirect prompt injection trust-boundary HMAC guard. |
-| `C1349` | `c1349_oidc_id_token_nonce_omission_attack.py` | `web3_supply_ai` | `attack` | `library` | `self_check` | C1039: OIDC id_token nonce omission replay attack. |
-| `C1350` | `c1350_webauthn_rpid_hash_subdomain_attack.py` | `web3_supply_ai` | `attack` | `self-built` | `self_check` | C1040: WebAuthn rpIdHash subdomain mismatch attack. |
-| `C1351` | `c1351_imdsv1_ssrf_token_exfil_attack.py` | `web3_supply_ai` | `attack` | `self-built` | `self_check` | C1041: AWS IMDSv1 SSRF credential exfiltration vs IMDSv2 session-token guard. |
-| `C1352` | `c1352_dnssec_ds_chain_stripping_attack.py` | `web3_supply_ai` | `attack` | `library` | `self_check` | C1042: DNSSEC DS delegation-chain stripping attack. |
-| `C1353` | `c1353_deterministic_db_frequency_leak_attack.py` | `web3_supply_ai` | `attack` | `library` | `self_check` | C1043: Deterministic DB encryption frequency leakage vs randomized AES-GCM. |
-| `C1354` | `c1354_dependency_confusion_registry_attack.py` | `web3_supply_ai` | `attack` | `self-built` | `self_check` | C1044: Dependency confusion public-registry hijack attack. |
-| `C1355` | `c1355_mutable_git_tag_hijack_attack.py` | `web3_supply_ai` | `attack` | `self-built` | `self_check` | C1045: Mutable Git tag hijack vs immutable commit OID pinning. |
-| `C1356` | `c1356_c2pa_hard_binding_hash_mismatch_attack.py` | `web3_supply_ai` | `attack` | `library` | `self_check` | C1046: C2PA hard-binding asset hash mismatch attack. |
-| `C1357` | `c1357_ntp_clock_stepback_replay_attack.py` | `web3_supply_ai` | `attack` | `library` | `published_constant` | C1047: NTP clock step-back replay attack vs NTS AEAD + monotonicity guard. |
+| `C1343` | `c1343_saml_xsw_wrapping_attack.py` | `web3_supply_ai` | `attack` | `library` | `self_check` | C1343: SAML XML Signature Wrapping (XSW) assertion-binding attack. |
+| `C1344` | `c1344_oauth_redirect_open_redirect_attack.py` | `web3_supply_ai` | `attack` | `self-built` | `self_check` | C1344: OAuth redirect_uri prefix-match open-redirect attack. |
+| `C1345` | `c1345_pcie_ide_replay_rollback_attack.py` | `web3_supply_ai` | `attack` | `library` | `self_check` | C1345: PCIe IDE TLP replay/rollback attack with AES-GCM counter guard. |
+| `C1346` | `c1346_sev_tdx_host_rollback_attack.py` | `web3_supply_ai` | `attack` | `library` | `published_constant` | C1346: SEV-SNP / TDX host rollback attack with AES-GCM and monotonic counter. |
+| `C1347` | `c1347_arm_cca_realm_token_substitution_attack.py` | `web3_supply_ai` | `attack` | `library` | `self_check` | C1347: ARM CCA Realm attestation token substitution attack. |
+| `C1348` | `c1348_rag_indirect_prompt_injection_attack.py` | `web3_supply_ai` | `attack` | `self-built` | `self_check` | C1348: RAG indirect prompt injection trust-boundary HMAC guard. |
+| `C1349` | `c1349_oidc_id_token_nonce_omission_attack.py` | `web3_supply_ai` | `attack` | `library` | `self_check` | C1349: OIDC id_token nonce omission replay attack. |
+| `C1350` | `c1350_webauthn_rpid_hash_subdomain_attack.py` | `web3_supply_ai` | `attack` | `self-built` | `self_check` | C1350: WebAuthn rpIdHash subdomain mismatch attack. |
+| `C1351` | `c1351_imdsv1_ssrf_token_exfil_attack.py` | `web3_supply_ai` | `attack` | `self-built` | `self_check` | C1351: AWS IMDSv1 SSRF credential exfiltration vs IMDSv2 session-token guard. |
+| `C1352` | `c1352_dnssec_ds_chain_stripping_attack.py` | `web3_supply_ai` | `attack` | `library` | `self_check` | C1352: DNSSEC DS delegation-chain stripping attack. |
+| `C1353` | `c1353_deterministic_db_frequency_leak_attack.py` | `web3_supply_ai` | `attack` | `library` | `self_check` | C1353: Deterministic DB encryption frequency leakage vs randomized AES-GCM. |
+| `C1354` | `c1354_dependency_confusion_registry_attack.py` | `web3_supply_ai` | `attack` | `self-built` | `self_check` | C1354: Dependency confusion public-registry hijack attack. |
+| `C1355` | `c1355_mutable_git_tag_hijack_attack.py` | `web3_supply_ai` | `attack` | `self-built` | `self_check` | C1355: Mutable Git tag hijack vs immutable commit OID pinning. |
+| `C1356` | `c1356_c2pa_hard_binding_hash_mismatch_attack.py` | `web3_supply_ai` | `attack` | `library` | `self_check` | C1356: C2PA hard-binding asset hash mismatch attack. |
+| `C1357` | `c1357_ntp_clock_stepback_replay_attack.py` | `web3_supply_ai` | `attack` | `library` | `published_constant` | C1357: NTP clock step-back replay attack vs NTS AEAD + monotonicity guard. |
 | `C1358` | `c1358_cold_boot_dram_remanence_attack.py` | `web3_supply_ai` | `attack` | `self-built` | `self_check` | C1358: Cold-Boot DRAM Remanence Key-Schedule Recovery Attack |
-| `C1359` | `c1359_oauth2_dpop_ath_omission_attack.py` | `web3_supply_ai` | `attack` | `library` | `self_check` | C1049: OAuth 2.0 DPoP (RFC 9449) ath access-token hash omission + vector. |
-| `C1360` | `c1360_spi_flash_xip_toctou_swap_attack.py` | `web3_supply_ai` | `attack` | `library` | `self_check` | C1050: SPI flash XIP TOCTOU swap attack vs SRAM copy-then-verify guard. |
-| `C1361` | `c1361_webauthn_rpid_relay.py` | `web3_supply_ai` | `attack` | `library` | `self_check` | C1051: WebAuthn / Passkey Missing `rpIdHash` & `origin` Phishing Relay Attack |
-| `C1362` | `c1362_merkle_leaf_node_confusion.py` | `web3_supply_ai` | `attack` | `self-built` | `self_check` | C1052: Merkle Tree Internal-Node / Leaf Domain-Confusion Second-Preimage Forgery |
-| `C1363` | `c1363_saml_xsw_signature_wrapping.py` | `web3_supply_ai` | `attack` | `library` | `self_check` | C1053: SAML XML Signature Wrapping (XSW) — Signed-Element Detachment Bypass |
-| `C1364` | `c1364_x509_basic_constraints_ca_false.py` | `web3_supply_ai` | `attack` | `library` | `self_check` | C1054: X.509 Certificate Chain `BasicConstraints(CA:FALSE)` Leaf-as-CA Bypass |
-| `C1365` | `c1365_jwt_jku_untrusted_jwks_ssrf_forgery.py` | `web3_supply_ai` | `attack` | `library` | `self_check` | C1055: JWT `jku` Untrusted JWKS SSRF & RS256 Key-Substitution Forgery |
-| `C1366` | `c1366_sigstore_fulcio_rekor_missing_inclusion.py` | `web3_supply_ai` | `attack` | `library` | `self_check` | C1056: Sigstore Fulcio/Rekor Missing Transparency-Log Inclusion Proof |
-| `C1367` | `c1367_tuf_freeze_attack_missing_timestamp_exp.py` | `web3_supply_ai` | `attack` | `library` | `self_check` | C1057: TUF Software-Update Freeze Attack via Ignored Timestamp Expiry |
-| `C1368` | `c1368_lora_adapter_sleeper_backdoor_attack.py` | `web3_supply_ai` | `attack` | `library` | `self_check` | C1058: LoRA adapter sleeper backdoor vs Ed25519 weight-hash + norm guard. |
-| `C1369` | `c1369_rowhammer_bitflip_key_fault.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C1059 [MODEL]: Rowhammer Bit-Flip Fault on Key Schedule (CRC/MAC Integrity). |
-| `C1370` | `c1370_mcp_sampling_elicitation_exfil.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C1060: MCP sampling/elicitation prompt exfiltration guard. |
+| `C1359` | `c1359_oauth2_dpop_ath_omission_attack.py` | `web3_supply_ai` | `attack` | `library` | `self_check` | C1359: OAuth 2.0 DPoP (RFC 9449) ath access-token hash omission + vector. |
+| `C1360` | `c1360_spi_flash_xip_toctou_swap_attack.py` | `web3_supply_ai` | `attack` | `library` | `self_check` | C1360: SPI flash XIP TOCTOU swap attack vs SRAM copy-then-verify guard. |
+| `C1361` | `c1361_webauthn_rpid_relay.py` | `web3_supply_ai` | `attack` | `library` | `self_check` | C1361: WebAuthn / Passkey Missing `rpIdHash` & `origin` Phishing Relay Attack |
+| `C1362` | `c1362_merkle_leaf_node_confusion.py` | `web3_supply_ai` | `attack` | `self-built` | `self_check` | C1362: Merkle Tree Internal-Node / Leaf Domain-Confusion Second-Preimage Forgery |
+| `C1363` | `c1363_saml_xsw_signature_wrapping.py` | `web3_supply_ai` | `attack` | `library` | `self_check` | C1363: SAML XML Signature Wrapping (XSW) — Signed-Element Detachment Bypass |
+| `C1364` | `c1364_x509_basic_constraints_ca_false.py` | `web3_supply_ai` | `attack` | `library` | `self_check` | C1364: X.509 Certificate Chain `BasicConstraints(CA:FALSE)` Leaf-as-CA Bypass |
+| `C1365` | `c1365_jwt_jku_untrusted_jwks_ssrf_forgery.py` | `web3_supply_ai` | `attack` | `library` | `self_check` | C1365: JWT `jku` Untrusted JWKS SSRF & RS256 Key-Substitution Forgery |
+| `C1366` | `c1366_sigstore_fulcio_rekor_missing_inclusion.py` | `web3_supply_ai` | `attack` | `library` | `self_check` | C1366: Sigstore Fulcio/Rekor Missing Transparency-Log Inclusion Proof |
+| `C1367` | `c1367_tuf_freeze_attack_missing_timestamp_exp.py` | `web3_supply_ai` | `attack` | `library` | `self_check` | C1367: TUF Software-Update Freeze Attack via Ignored Timestamp Expiry |
+| `C1368` | `c1368_lora_adapter_sleeper_backdoor_attack.py` | `web3_supply_ai` | `attack` | `library` | `self_check` | C1368: LoRA adapter sleeper backdoor vs Ed25519 weight-hash + norm guard. |
+| `C1369` | `c1369_rowhammer_bitflip_key_fault.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C1369 [MODEL]: Rowhammer Bit-Flip Fault on Key Schedule (CRC/MAC Integrity). |
+| `C1370` | `c1370_mcp_sampling_elicitation_exfil.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C1370: MCP sampling/elicitation prompt exfiltration guard. |
 <!-- END GENERATED REGISTRY INDEX -->

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C333: Bitcoin SIGHASH_SINGLE Out-of-Range Index Hash=1 Bug
+C483: Bitcoin SIGHASH_SINGLE Out-of-Range Index Hash=1 Bug
 ==========================================================
 When a transaction input index exceeds output count under SIGHASH_SINGLE,
 legacy Bitcoin signs the constant hash `0x00...01`, letting anyone reuse

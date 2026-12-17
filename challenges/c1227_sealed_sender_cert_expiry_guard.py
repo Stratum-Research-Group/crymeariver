@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C917 [MODEL]: Signal Sealed-Sender Certificate Expiry & Trust-Root Guard.
+C1227 [MODEL]: Signal Sealed-Sender Certificate Expiry & Trust-Root Guard.
 Verifies sender-certificate expiration timestamp and trust-root key-ID pinning.
 """
 

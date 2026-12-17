@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""C885 [MODEL]: TUF Freeze & Mix-and-Match Metadata Version Guard."""
+"""C1195 [MODEL]: TUF Freeze & Mix-and-Match Metadata Version Guard."""
 
 KIND = "model"
 

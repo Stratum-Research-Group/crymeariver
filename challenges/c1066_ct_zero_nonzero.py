@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C763: Constant-Time C++20 `c_ct_zero_u64` & `c_ct_nonzero_u64` Predicates.
+C1066: Constant-Time C++20 `c_ct_zero_u64` & `c_ct_nonzero_u64` Predicates.
 Verifies branchless 64-bit zero/nonzero checks in libcrypto_kernels.so across
 10,000 random and boundary inputs (0, 1, 2^63, 2^64-1).
 """

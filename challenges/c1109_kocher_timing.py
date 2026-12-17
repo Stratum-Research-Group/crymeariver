@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C806: Kocher-Style Differential Timing Attack on Variable-Time ModExp.
+C1109: Kocher-Style Differential Timing Attack on Variable-Time ModExp.
 Demonstrates distinguishing bit=1 vs bit=0 in variable-time square-and-multiply
 via perf_counter_ns, contrasted with constant-time Montgomery ladder.
 """

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C901 [MODEL]: Sigstore Cosign Bundle Rekor SET & Inclusion-Proof Guard.
+C1211 [MODEL]: Sigstore Cosign Bundle Rekor SET & Inclusion-Proof Guard.
 Verifies that offline Cosign bundle verification requires both a Signed Entry
 Timestamp (SET) and a Merkle inclusion proof.
 """

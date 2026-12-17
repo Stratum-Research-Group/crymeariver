@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C866: Quincentennial Milestone Integrity & Coverage Gate (C1-C500)
+C1176: Quincentennial Milestone Integrity & Coverage Gate (C1-C500)
 ==================================================================
 Meta-verification gate confirming the 500-challenge milestone:
 - At least 500 challenge files exist in `challenges/` (`c*.py` + `c*.sage`).

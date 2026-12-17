@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C998: Legacy PKZIP Known-Plaintext 96-bit Key-State Inversion
+C1308: Legacy PKZIP Known-Plaintext 96-bit Key-State Inversion
 =============================================================
 Vulnerable behavior:
   Legacy PKZIP (ZipCrypto) uses three 32-bit state words `(k0, k1, k2)`

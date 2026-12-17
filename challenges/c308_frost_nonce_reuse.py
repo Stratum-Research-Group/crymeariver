@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C223: 2-of-3 FROST (RFC 9591) Nonce-Reuse Key Recovery & Fresh-Nonce Control.
+C308: 2-of-3 FROST (RFC 9591) Nonce-Reuse Key Recovery & Fresh-Nonce Control.
 1. Loads official RFC 9591 Appendix E.5 FROST(secp256k1, SHA-256) test vectors,
    computes binding factors via RFC 9591 Section 4.4 / 6.5 (expand_message_xmd
    SHA-256), reproduces sig_share and aggregated signature byte-for-byte, and

@@ -1,4 +1,4 @@
-"""C720: 5G SUCI null-scheme downgrade attack vs ECIES Profile A guard.
+"""C1005: 5G SUCI null-scheme downgrade attack vs ECIES Profile A guard.
 
 Demonstrates that 5G SUCI Protection Scheme 0x0 (null) exposes the SUPI in
 plaintext, whereas enforcing Profile A (X25519 + AES-CTR + HMAC-SHA256)

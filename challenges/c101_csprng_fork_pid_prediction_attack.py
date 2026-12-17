@@ -1,4 +1,4 @@
-"""C65: CSPRNG fork/PID-seeded state prediction attack.
+"""C101: CSPRNG fork/PID-seeded state prediction attack.
 
 Shows that seeding a PRNG with a predictable PID after fork() yields
 identical/predictable outputs, whereas os.urandom(32) per-process reseeding

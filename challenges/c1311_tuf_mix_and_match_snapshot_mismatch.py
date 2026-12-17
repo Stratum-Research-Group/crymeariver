@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C1001: TUF Mix-and-Match Attack Without Snapshot Metadata Binding
+C1311: TUF Mix-and-Match Attack Without Snapshot Metadata Binding
 ================================================================
 Across 5 seeds, pairs a stale `targets.json` (v1) with a newer `snapshot.json`
 (expecting v2 hash), showing that a client skipping snapshot-hash verification

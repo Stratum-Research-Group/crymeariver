@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C16: AES-CTR Unauthenticated Bit-Flipping Attack (Cryptopals #26)
+C26: AES-CTR Unauthenticated Bit-Flipping Attack (Cryptopals #26)
 ==================================================================
 Demonstrates in-place ciphertext malleability on unauthenticated AES-128-CTR:
 - Flips `user=0;admin=0` to `user=0;admin=1` by XORing the ciphertext byte at

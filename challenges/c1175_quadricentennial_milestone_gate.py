@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C865: Quadricentennial Milestone Integrity & Coverage Gate (C1-C400)
+C1175: Quadricentennial Milestone Integrity & Coverage Gate (C1-C400)
 ====================================================================
 Meta-verification gate confirming the 400-challenge milestone:
 - At least 400 challenge files exist in `challenges/` (`c*.py` + `c*.sage`).

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C791: Constant-Time C++20 Conditional Modular Negation (`c_ct_cneg_mod64`)
+C1094: Constant-Time C++20 Conditional Modular Negation (`c_ct_cneg_mod64`)
 ==========================================================================
 Verifies the branchless C++20 `c_ct_cneg_mod64(a, mod, cond)` kernel (used
 in ECC point negation and Montgomery ladders) across `a = 0`, `a = 1`,

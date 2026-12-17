@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C362: Elliptic Curve Quadratic-Twist ECDH Small-Subgroup Key-Bit Leak
+C512: Elliptic Curve Quadratic-Twist ECDH Small-Subgroup Key-Bit Leak
 =====================================================================
 Demonstrates a twist-security attack on a short-Weierstrass curve E(F_p):
 y^2 = x^3 + a*x + b where the server uses x-only / non-validating scalar

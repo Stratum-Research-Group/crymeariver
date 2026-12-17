@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C96: Wycheproof RSA-OAEP SHA-256 Real-Library Conformance
+C148: Wycheproof RSA-OAEP SHA-256 Real-Library Conformance
 ==========================================================
 Verifies OpenSSL RSA-2048 OAEP-SHA256 round-trip encryption and ciphertext-bit-flip rejection.
 """

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C983: JWT Embedded `jwk` Header Self-Signed Key Injection (CVE-2018-0114)
+C1293: JWT Embedded `jwk` Header Self-Signed Key Injection (CVE-2018-0114)
 =========================================================================
 Demonstrates the Cisco node-jose / JWT embedded-`jwk` vulnerability:
 - When a JWT verifier blindly trusts a public key embedded in the untrusted

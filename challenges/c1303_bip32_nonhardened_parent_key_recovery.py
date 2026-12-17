@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C993: BIP-32 HD Wallet Non-Hardened Child-to-Parent Key Recovery
+C1303: BIP-32 HD Wallet Non-Hardened Child-to-Parent Key Recovery
 ================================================================
 Vulnerable behavior:
   In BIP-32 Hierarchical Deterministic (HD) wallets, non-hardened child

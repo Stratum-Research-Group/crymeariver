@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C208: RFC 3394 AES-128 Key Wrap Official Vector Conformance
+C293: RFC 3394 AES-128 Key Wrap Official Vector Conformance
 ===========================================================
 Verifies OpenSSL AES-128 Key Wrap against RFC 3394 Section 4.1 official test vector.
 """

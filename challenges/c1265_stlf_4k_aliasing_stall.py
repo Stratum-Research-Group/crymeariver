@@ -1,4 +1,4 @@
-"""C955: Store-to-load forwarding (STLF) 4K-aliasing timing stall attack.
+"""C1265: Store-to-load forwarding (STLF) 4K-aliasing timing stall attack.
 
 Detects 4K-aliasing ((store_addr & 0xFFF) == (load_addr & 0xFFF)) that
 causes microarchitectural STLF stalls leaking secret-dependent address bits.

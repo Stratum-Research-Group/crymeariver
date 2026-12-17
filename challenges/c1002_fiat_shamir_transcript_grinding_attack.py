@@ -1,4 +1,4 @@
-"""C717: Fiat-Shamir weak transcript grinding attack.
+"""C1002: Fiat-Shamir weak transcript grinding attack.
 
 Shows how omitting the public commitment R from a Fiat-Shamir challenge
 c = H(msg) lets an attacker grind a favorable challenge, whereas binding

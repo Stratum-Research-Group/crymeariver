@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C815: OPAQUE / OPRF Unblinded Client Offline Dictionary & Linkability
+C1121: OPAQUE / OPRF Unblinded Client Offline Dictionary & Linkability
 =====================================================================
 Vulnerable behavior:
   In an Oblivious PRF (OPRF) used inside OPAQUE PAKE, the client must

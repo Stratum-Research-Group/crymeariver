@@ -1,4 +1,4 @@
-"""C937: MCP tool-poisoning rug-pull manifest hash mismatch attack.
+"""C1247: MCP tool-poisoning rug-pull manifest hash mismatch attack.
 
 Pins the SHA-256 digest of an MCP tool's JSON schema/description at approval
 time and detects post-approval rug-pull mutations.

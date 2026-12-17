@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C25: AES-128 1-Round Related-Key Cancellation vs. Full 10-Round Key Schedule
+C35: AES-128 1-Round Related-Key Cancellation vs. Full 10-Round Key Schedule
 =============================================================================
 Demonstrates related-key differential cancellation on 1-round AES (without
 subsequent key-schedule rounds):

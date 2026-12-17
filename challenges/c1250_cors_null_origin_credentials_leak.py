@@ -1,4 +1,4 @@
-"""C940: CORS Origin: null with Allow-Credentials leak attack.
+"""C1250: CORS Origin: null with Allow-Credentials leak attack.
 
 Demonstrates that allowing Origin: null alongside Access-Control-Allow-Credentials
 permits sandboxed iframes to read authenticated responses, whereas rejecting

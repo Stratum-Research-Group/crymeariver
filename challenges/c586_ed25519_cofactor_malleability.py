@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C436: Ed25519 Cofactor (h = 8) Torsion-Component Signature Malleability
+C586: Ed25519 Cofactor (h = 8) Torsion-Component Signature Malleability
 =======================================================================
 Demonstrates SUF-CMA malleability under cofactored verification on curves
 with cofactor `h = 8`:

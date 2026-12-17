@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C90: Post-Quantum Lattice SIS (Short Integer Solution) Collision on Small Modulus
+C142: Post-Quantum Lattice SIS (Short Integer Solution) Collision on Small Modulus
 ==================================================================================
 Demonstrates an Ajtai / SIS hash collision `A * x_1 == A * x_2 (mod q)` with
 short difference `||x_1 - x_2||_inf <= 1` on an under-parameterized SIS instance:

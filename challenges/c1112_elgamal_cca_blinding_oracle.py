@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C809: ElGamal Multiplicative Homomorphism — IND-CCA2 Chosen-Ciphertext Oracle
+C1112: ElGamal Multiplicative Homomorphism — IND-CCA2 Chosen-Ciphertext Oracle
 =============================================================================
 Demonstrates why textbook ElGamal is NOT IND-CCA2 secure:
 - Given a challenge ciphertext `(c1, c2) = (g^k, m * pk^k)` and a decryption

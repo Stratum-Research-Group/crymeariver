@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C851: Classic Chain — Side-Channel to Full ECDSA Key Recovery (C27->C811->C284)
+C1161: Classic Chain — Side-Channel to Full ECDSA Key Recovery (C27->C811->C284)
 ==============================================================================
 End-to-end 3-stage classic side-channel chain:
   1. Kocher timing side-channel (C27) leaks variable-time scalar-mul bit length.

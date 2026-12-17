@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C756: RSA Blinding Side-Channel Mitigation Demo.
+C1059: RSA Blinding Side-Channel Mitigation Demo.
 Demonstrates exact multiplicative blinding c' = c * r^e mod N, m' = (c')^d mod N,
 m = m' * r^-1 mod N: identical plaintext recovery across 50 trials with randomized
 internal inputs (0/50 deterministic input collisions vs 50/50 unblinded).

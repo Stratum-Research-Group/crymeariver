@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C403: RFC 8032 Ed448 Signature Conformance & Tamper Rejection
+C553: RFC 8032 Ed448 Signature Conformance & Tamper Rejection
 =============================================================
 Verifies OpenSSL Ed448 signing, verification, and 1-bit signature tamper rejection.
 """

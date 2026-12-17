@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C1022 [MODEL]: Confidential AI KV-Cache Multi-Tenant Enclave Isolation Guard.
+C1332 [MODEL]: Confidential AI KV-Cache Multi-Tenant Enclave Isolation Guard.
 Verifies per-tenant AEAD AAD binding on encrypted KV-cache pages.
 """
 

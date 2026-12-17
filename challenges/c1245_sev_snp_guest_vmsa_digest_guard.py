@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C935 [MODEL]: AMD SEV-SNP Guest `MEASUREMENT` & `VMSA` Launch-Digest Guard.
+C1245 [MODEL]: AMD SEV-SNP Guest `MEASUREMENT` & `VMSA` Launch-Digest Guard.
 Verifies exact 48-byte SHA-384 launch-measurement digest match.
 """
 

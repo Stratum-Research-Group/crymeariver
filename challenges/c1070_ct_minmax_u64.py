@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C767: Constant-Time C++20 min/max on uint64_t (c_ct_min_u64 / c_ct_max_u64)
+C1070: Constant-Time C++20 min/max on uint64_t (c_ct_min_u64 / c_ct_max_u64)
 ===========================================================================
 Verifies the branchless C++20 `c_ct_min_u64` and `c_ct_max_u64` kernels in
 `crypto_kernels.cpp` across:

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C180: Poly1305 One-Time Key Reuse MAC Forgery
+C265: Poly1305 One-Time Key Reuse MAC Forgery
 =============================================
 In Poly1305, the tag is T = ((m_1*r^q + ... + m_q*r) mod (2^130 - 5)) + s mod 2^128.
 Reusing the same one-time (r, s) key across two single-block messages m1, m2

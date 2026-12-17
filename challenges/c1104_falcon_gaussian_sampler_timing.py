@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C801 [MODEL]: Falcon Half-Gaussian Sampler Timing & Constant-Time 72-Bit RCDT Scan.
+C1104 [MODEL]: Falcon Half-Gaussian Sampler Timing & Constant-Time 72-Bit RCDT Scan.
 Uses the exact 18-entry 72-bit Reverse Cumulative Distribution Table (dist[54]
 of three 24-bit limbs per entry) from the Falcon reference implementation
 (gaussian0_sampler in sign.c, sigma_0 = 1.8205).

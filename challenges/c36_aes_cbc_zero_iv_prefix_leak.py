@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C26: AES-CBC Static Zero-IV Multi-Message Prefix Equality Leak
+C36: AES-CBC Static Zero-IV Multi-Message Prefix Equality Leak
 ===============================================================
 Demonstrates why AES-CBC MUST use a fresh unpredictable IV per message:
 - Hardcoding `IV = 0^128` across messages under the same key causes any two

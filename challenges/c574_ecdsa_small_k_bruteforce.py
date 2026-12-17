@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C424: ECDSA P-256 16-Bit Nonce (k < 65536) Single-Signature Key Recovery
+C574: ECDSA P-256 16-Bit Nonce (k < 65536) Single-Signature Key Recovery
 ========================================================================
 When a buggy signer draws the ECDSA nonce `k` from a 16-bit space `[1, 65535]`,
 an attacker with a single signature `(r, s)` on hash `z` and public key

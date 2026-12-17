@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C335: Ed25519 ZIP-215 vs. Strict Consensus Chain-Split Edge Case
+C485: Ed25519 ZIP-215 vs. Strict Consensus Chain-Split Edge Case
 ================================================================
 Non-canonical low-order points cause consensus splits when one node checks `8*s*B == 8*R + 8*k*A` (cofactored) and another checks `s*B == R + k*A` (cofactorless); fix: uniform ZIP-215 / RFC 8032 validation across all nodes.
 """

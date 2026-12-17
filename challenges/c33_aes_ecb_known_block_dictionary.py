@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C23: AES-ECB Known-Block Dictionary Attack on Status Tokens
+C33: AES-ECB Known-Block Dictionary Attack on Status Tokens
 ============================================================
 When AES-ECB encrypts low-entropy fixed-vocabulary 16-byte status blocks
 (`STATUS=APPROVED!`, `STATUS=DENIED___`, `STATUS=PENDING__`, `STATUS=LOCKED___`),

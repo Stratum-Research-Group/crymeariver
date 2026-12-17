@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C1051: WebAuthn / Passkey Missing `rpIdHash` & `origin` Phishing Relay Attack
+C1361: WebAuthn / Passkey Missing `rpIdHash` & `origin` Phishing Relay Attack
 ============================================================================
 Demonstrates why FIDO2/WebAuthn Relying Parties MUST validate `rpIdHash` and
 `clientData.origin` in addition to the authenticator signature:

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C339: Blind Schnorr / Okamoto-Schnorr ROS Attack (Concurrent Sessions)
+C489: Blind Schnorr / Okamoto-Schnorr ROS Attack (Concurrent Sessions)
 ======================================================================
 Opening `l + 1` concurrent blind Schnorr sessions allows solving a linear ROS system to forge an `l+1`-th signature; fix: enforce sequential sessions or Abe's blind signature.
 """

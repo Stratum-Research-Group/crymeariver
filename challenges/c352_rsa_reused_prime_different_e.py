@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C250: RSA Shared-Prime Cross-Key Private-Exponent Recovery
+C352: RSA Shared-Prime Cross-Key Private-Exponent Recovery
 ==========================================================
 When two RSA keys `(N1, e1)` and `(N2, e2)` with distinct public exponents
 `e1 != e2` accidentally share a prime factor `p`, `gcd(N1, N2) = p` immediately

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C33: OpenPGP EFAIL CFB Malleability Exfiltration Gadget
+C43: OpenPGP EFAIL CFB Malleability Exfiltration Gadget
 ========================================================
 In legacy OpenPGP CFB mode without a mandatory Modification Detection Code (MDC)
 or AEAD tag, an attacker who knows a plaintext block P_1 (e.g., `Content-Type: `)

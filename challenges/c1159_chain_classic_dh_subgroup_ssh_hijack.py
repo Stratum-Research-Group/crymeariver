@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C849: Classic Chain — DH/ECDH Subgroup-to-SSH Hijack (C15->C417->C419->C280)
+C1159: Classic Chain — DH/ECDH Subgroup-to-SSH Hijack (C15->C417->C419->C280)
 ==========================================================================
 End-to-end 4-stage DH/SSH chain:
   1. Pohlig-Hellman smooth-prime DLog (C15) recovers private exponent mod small factors.

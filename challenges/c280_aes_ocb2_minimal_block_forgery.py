@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C195: AES-OCB2 Minimal-Block Forgery (Inoue-Minematsu Attack)
+C280: AES-OCB2 Minimal-Block Forgery (Inoue-Minematsu Attack)
 =============================================================
 Vulnerable behavior:
   ISO-standardized OCB2 uses a vulnerable final-block XEX/XE masking

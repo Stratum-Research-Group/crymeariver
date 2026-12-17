@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C889 [MODEL]: zkML Fixed-Point Quantization Wraparound & Range-Check Guard.
+C1199 [MODEL]: zkML Fixed-Point Quantization Wraparound & Range-Check Guard.
 Verifies that quantized int8/int16 activations and weights are range-checked
 before modular field arithmetic to prevent wraparound divergence.
 """

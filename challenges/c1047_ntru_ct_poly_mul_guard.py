@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C744 [MODEL]: NTRU Constant-Time Polynomial Multiplication Guard.
+C1047 [MODEL]: NTRU Constant-Time Polynomial Multiplication Guard.
 Verifies fixed-iteration schoolbook convolution mod q without zero-skipping.
 """
 

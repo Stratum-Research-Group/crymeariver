@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C905 [MODEL]: PCIe 6.0 Flit-Mode IDE Link-Stream Anti-Replay Guard.
+C1215 [MODEL]: PCIe 6.0 Flit-Mode IDE Link-Stream Anti-Replay Guard.
 Verifies monotonic Flit-mode IDE sequence numbers and stream-ID binding.
 """
 

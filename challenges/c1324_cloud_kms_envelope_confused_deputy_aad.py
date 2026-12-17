@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C1014: Cloud KMS Envelope Encryption Confused-Deputy Without `EncryptionContext`
+C1324: Cloud KMS Envelope Encryption Confused-Deputy Without `EncryptionContext`
 ===============================================================================
 In multi-tenant cloud KMS envelope encryption, encrypting data keys under a
 shared KMS key without binding `tenant_id` in `EncryptionContext` (AAD) allows

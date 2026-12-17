@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C341 [MODEL]: Threshold ECDSA Presignature Single-Use Consumption Guard.
+C491 [MODEL]: Threshold ECDSA Presignature Single-Use Consumption Guard.
 Verifies that CGGMP21/GG20 presignature tuples (R, k_share) are consumed once
 and never reused across messages.
 """

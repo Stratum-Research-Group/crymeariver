@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C22: AES-CBC Static-IV Common-Prefix Distinguisher
+C32: AES-CBC Static-IV Common-Prefix Distinguisher
 ===================================================
 When AES-CBC reuses a static IV across messages, any two messages sharing the
 same 16-byte prefix produce identical first ciphertext blocks `C234[0] == C2[0]`,

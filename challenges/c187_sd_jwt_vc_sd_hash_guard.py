@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C118 [MODEL]: SD-JWT-VC (IETF) Selective-Disclosure Salt & `sd_hash` Binding Guard.
+C187 [MODEL]: SD-JWT-VC (IETF) Selective-Disclosure Salt & `sd_hash` Binding Guard.
 Verifies minimum 128-bit disclosure salt length and Key-Binding JWT `sd_hash`
 SHA-256 digest binding.
 """

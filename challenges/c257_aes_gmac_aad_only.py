@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C172: AES-GMAC (AAD-Only Authentication with Empty Plaintext)
+C257: AES-GMAC (AAD-Only Authentication with Empty Plaintext)
 =============================================================
 Demonstrates AES-GMAC using AES-256-GCM with empty plaintext (`b""`):
 - `20/20` valid GMAC tags authenticate cleanly.

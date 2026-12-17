@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C366: Smart's Attack on Anomalous Elliptic Curves (#E(F_p) = p)
+C516: Smart's Attack on Anomalous Elliptic Curves (#E(F_p) = p)
 ===============================================================
 Demonstrates Smart's (1999) linear-time O(log p) p-adic lifting attack on
 anomalous elliptic curves where `#E(F_p) = p`:

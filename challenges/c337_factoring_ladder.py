@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C235: Scaled RSA Factoring Ladder (Pollard's rho + Brent) across 35-bit, 48-bit, and 60-bit semiprimes.
+C337: Scaled RSA Factoring Ladder (Pollard's rho + Brent) across 35-bit, 48-bit, and 60-bit semiprimes.
 Records bit length, decimal digits, and wall time.
 """
 

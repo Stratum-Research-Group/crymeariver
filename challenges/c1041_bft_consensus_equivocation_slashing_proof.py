@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C738: BFT Consensus Double-Sign Equivocation Slashing Proof
+C1041: BFT Consensus Double-Sign Equivocation Slashing Proof
 ===========================================================
 In BFT consensus (Tendermint/HotStuff), a validator signing two conflicting
 block hashes at the same (height, round) produces an unforgeable cryptographic

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C800: Constant-Time AES-NI / Bit-Sliced vs. Table-Lookup Invariant
+C1103: Constant-Time AES-NI / Bit-Sliced vs. Table-Lookup Invariant
 ==================================================================
 Verifies that bit-sliced/CT GF(2^8) multiplication (`c_ct_gf256_mul`) in
 `libcrypto_kernels.so` matches FIPS-197 (`0x57 * 0x83 == 0xC1`) with zero

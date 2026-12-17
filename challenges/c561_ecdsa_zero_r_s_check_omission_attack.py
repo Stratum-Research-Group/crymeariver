@@ -1,4 +1,4 @@
-"""C411: ECDSA r=0 / s=0 range-check omission attack.
+"""C561: ECDSA r=0 / s=0 range-check omission attack.
 
 Verifies ECDSA signatures with cryptography and enforces 1 <= r < N and
 1 <= s < N so (r=0, s=0) or out-of-range signatures are rejected.

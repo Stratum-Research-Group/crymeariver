@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C285: RSA Common Modulus Attack (2048-bit, 200 seeded trials).
+C387: RSA Common Modulus Attack (2048-bit, 200 seeded trials).
 If the same message m is encrypted under (N, e1) and (N, e2) with gcd(e1, e2) == 1,
 m is recovered without factoring N via Extended GCD: a*e1 + b*e2 = 1.
 """

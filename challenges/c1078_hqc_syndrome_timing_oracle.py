@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C775: Code-Based (HQC / McEliece) Early-Exit Syndrome-Weight Timing Oracle
+C1078: Code-Based (HQC / McEliece) Early-Exit Syndrome-Weight Timing Oracle
 ==========================================================================
 Demonstrates why code-based PQC decoders (HQC / Classic McEliece) MUST NOT
 short-circuit when the syndrome is zero (`wt(e) == 0`):

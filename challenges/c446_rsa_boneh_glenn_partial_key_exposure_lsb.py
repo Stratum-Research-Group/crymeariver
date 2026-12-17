@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C316: RSA Partial Key Exposure (Known LSBs of `d` Recover `p, q`)
+C446: RSA Partial Key Exposure (Known LSBs of `d` Recover `p, q`)
 =================================================================
 Vulnerable behavior:
   Boneh, Durfee & Frankel (CRYPTO 1998) showed that for RSA with small

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C252: Noise-Resilient Bleichenbacher / ROBOT Padding Oracle Attack
+C354: Noise-Resilient Bleichenbacher / ROBOT Padding Oracle Attack
 ==================================================================
 Upgrades textbook padding-oracle attacks to a noisy real-world timing oracle
 (5% false-positive / false-negative bit-flip noise):

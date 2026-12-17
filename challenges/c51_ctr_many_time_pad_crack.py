@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C41: AES-CTR Fixed-Nonce Many-Time-Pad Attack (Cryptopals #20)
+C51: AES-CTR Fixed-Nonce Many-Time-Pad Attack (Cryptopals #20)
 ===============================================================
 When 40 English plaintexts are encrypted under the same AES-128-CTR key and
 nonce, every column `j` is XORed with the same keystream byte `K[j]`.

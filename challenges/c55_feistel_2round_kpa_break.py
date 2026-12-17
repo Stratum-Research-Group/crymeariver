@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C45: 2-Round Feistel Cipher Chosen-Plaintext Key Recovery
+C55: 2-Round Feistel Cipher Chosen-Plaintext Key Recovery
 ==========================================================
 A 2-round Feistel cipher with round function `F(R, K) = (R ^ K) * 0x9E37 mod 2^16`:
   Round 1: L1 = R0, R1 = L0 ^ F(R0, K1)

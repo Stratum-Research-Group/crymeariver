@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C372: JWE ECDH-ES Invalid-Curve Key Recovery (CVE-2017-11424)
+C522: JWE ECDH-ES Invalid-Curve Key Recovery (CVE-2017-11424)
 =============================================================
 Demonstrates the Quan (2017) JWE `ECDH-ES` invalid-curve attack:
 - A JWE receiver that skips checking `y^2 == x^3 + a*x + b (mod p)` on the

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C200: RFC 8439 Poly1305 Unclamped Key-Forging vs Clamped Key Control
+C285: RFC 8439 Poly1305 Unclamped Key-Forging vs Clamped Key Control
 ====================================================================
 Across 5 seeds, demonstrates how omitting the RFC 8439 `r &= 0x0ffffffc0ffffffc0ffffffc0fffffff`
 clamping mask allows top-bit carry-induced tag collisions/forgeries in a 130-bit

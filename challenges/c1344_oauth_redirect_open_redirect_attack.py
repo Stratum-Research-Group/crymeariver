@@ -1,4 +1,4 @@
-"""C1034: OAuth redirect_uri prefix-match open-redirect attack.
+"""C1344: OAuth redirect_uri prefix-match open-redirect attack.
 
 Demonstrates across 5 seeded callback URLs that prefix matching accepts
 attacker-controlled lookalike domains, whereas exact SHA-256 matching

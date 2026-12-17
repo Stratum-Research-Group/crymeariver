@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C105: SHA-256 Hash Length-Extension Attack on H(key || msg) (20 seeded trials).
+C157: SHA-256 Hash Length-Extension Attack on H(key || msg) (20 seeded trials).
 Includes a from-scratch SHA-256 compression function resumable from a 256-bit state,
 plus an HMAC-SHA256 negative control (0/20).
 """

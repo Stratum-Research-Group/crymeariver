@@ -1,4 +1,4 @@
-"""C946: HLS #EXT-X-KEY URI SSRF attack and scheme/host guard.
+"""C1256: HLS #EXT-X-KEY URI SSRF attack and scheme/host guard.
 
 Models an HLS playlist #EXT-X-KEY URI pointing to link-local metadata
 (169.254.169.254), and verifies that an HTTPS + non-link-local guard rejects it.

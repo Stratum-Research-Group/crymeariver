@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C737: Certificate Transparency Missing SCT Split-View Defense
+C1040: Certificate Transparency Missing SCT Split-View Defense
 =============================================================
 Accepting a certificate with < 2 independent Signed Certificate Timestamps
 (SCTs) from distinct CT log operators allows a rogue CA to perform a targeted

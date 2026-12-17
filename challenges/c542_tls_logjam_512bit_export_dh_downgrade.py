@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C392: Logjam (CVE-2015-4000) Export DH Downgrade & Small-Prime DLOG Recovery
+C542: Logjam (CVE-2015-4000) Export DH Downgrade & Small-Prime DLOG Recovery
 ============================================================================
 Vulnerable behavior:
   Supporting DHE_EXPORT lets a MitM rewrite ClientHello to `DHE_EXPORT`,

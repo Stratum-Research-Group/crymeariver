@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C758: Constant-Time C++20 `c_select_u64_ct` Conditional-Select Kernel.
+C1061: Constant-Time C++20 `c_select_u64_ct` Conditional-Select Kernel.
 Verifies branchless 64-bit constant-time select (cond=0 -> a, cond=1 -> b)
 across 10,000 random pairs in libcrypto_kernels.so.
 """

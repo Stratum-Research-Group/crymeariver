@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C192: AES-GCM Arbitrary Tag Forgery After Nonce-Reuse GHASH Key (`H`) Recovery
+C277: AES-GCM Arbitrary Tag Forgery After Nonce-Reuse GHASH Key (`H`) Recovery
 ==============================================================================
 Demonstrates the second half of Joux's Forbidden Attack on AES-GCM:
 - Once the GHASH key `H` and nonce pad `S = AES_K(J_0)` are recovered from a

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C302: RSA-CRT dp/dq Fault-Injection Key Recovery
+C404: RSA-CRT dp/dq Fault-Injection Key Recovery
 ================================================
 Demonstrates how a single-bit fault in the CRT exponent dq (or dp) during
 RSA-CRT signing produces a faulty signature s' such that gcd(s - s', N)

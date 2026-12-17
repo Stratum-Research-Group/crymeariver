@@ -1,4 +1,4 @@
-"""C833: Voltage-glitch AES-GCM tag comparison bypass attack.
+"""C1139: Voltage-glitch AES-GCM tag comparison bypass attack.
 
 Encrypts 5 seeded messages with cryptography's AESGCM, shows that forged
 tags fail InvalidTag verification, and models constant-time

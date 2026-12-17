@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C418: ECDSA with Linear-Congruential (LCG) Nonces k_i = (a*k_{i-1} + c) mod n.
+C568: ECDSA with Linear-Congruential (LCG) Nonces k_i = (a*k_{i-1} + c) mod n.
 Demonstrates recovering P-256 private key d from consecutive LCG-correlated signatures
 via fpylll LLL, plus an HMAC-DRBG / CSPRNG negative control (0/5).
 """

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C258: Proactive Secret Sharing (PSS) Missing Zero-Constant Refresh Check
+C360: Proactive Secret Sharing (PSS) Missing Zero-Constant Refresh Check
 ========================================================================
 Demonstrates why Proactive Secret Sharing (refreshing Shamir shares without
 changing the secret `S`) MUST verify `C_0 == 1` (zero constant term) in the

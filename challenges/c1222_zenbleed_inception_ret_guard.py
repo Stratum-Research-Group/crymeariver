@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C912 [MODEL]: Zenbleed / Inception Speculative Return-Stack Buffer (RSB) Guard.
+C1222 [MODEL]: Zenbleed / Inception Speculative Return-Stack Buffer (RSB) Guard.
 Verifies RSB stuffing / SRSO mitigation on VMEXIT and kernel-entry boundaries.
 """
 

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C374: x-Only ECDH Quadratic-Twist Confinement Attack vs. Twist-Secure Curve25519
+C524: x-Only ECDH Quadratic-Twist Confinement Attack vs. Twist-Secure Curve25519
 ================================================================================
 Demonstrates why x-only Montgomery ladders require twist-secure curves:
 - On a non-twist-secure curve `E` over `F_p`, sending an x-coordinate whose

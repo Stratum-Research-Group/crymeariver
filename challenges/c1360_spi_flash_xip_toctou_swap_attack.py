@@ -1,4 +1,4 @@
-"""C1050: SPI flash XIP TOCTOU swap attack vs SRAM copy-then-verify guard.
+"""C1360: SPI flash XIP TOCTOU swap attack vs SRAM copy-then-verify guard.
 
 Signs firmware with Ed25519 and shows that executing directly from mutable
 external SPI flash (XIP) is vulnerable to TOCTOU swap, whereas copying to

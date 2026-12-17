@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C291: RSA-CRT Prime Recovery from Leaked d_p Only.
+C393: RSA-CRT Prime Recovery from Leaked d_p Only.
 Demonstrates factoring N = p*q when only d_p = d mod (p-1) is leaked via
 gcd(a^(e*d_p - 1) - 1, N) = p, paired with a random-d_p negative control.
 """

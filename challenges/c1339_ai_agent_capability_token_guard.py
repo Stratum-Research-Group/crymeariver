@@ -1,4 +1,4 @@
-"""C1029: AI agent capability token with HMAC-SHA256 caveat attenuation.
+"""C1339: AI agent capability token with HMAC-SHA256 caveat attenuation.
 
 Implements a macaroon-style chained HMAC-SHA256 capability token where
 delegated sub-agents can only narrow (attenuate) scopes, never widen them.

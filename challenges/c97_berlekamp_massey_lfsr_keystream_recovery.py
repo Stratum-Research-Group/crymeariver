@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C61: Berlekamp-Massey Exact LFSR Synthesis & Keystream Prediction
+C97: Berlekamp-Massey Exact LFSR Synthesis & Keystream Prediction
 ==================================================================
 Vulnerable behavior:
   A linear feedback shift register (LFSR) of degree `L` over GF(2) has

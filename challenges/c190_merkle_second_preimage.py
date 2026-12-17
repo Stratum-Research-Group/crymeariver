@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C121: Merkle Tree Second-Preimage / Leaf-Node Confusion Attack.
+C190: Merkle Tree Second-Preimage / Leaf-Node Confusion Attack.
 Demonstrates forging a valid inclusion proof for an internal node (concatenation
 of two child hashes) in a naive Merkle tree without domain separation, paired
 with an RFC 6962 (0x00 leaf / 0x01 internal) domain-separation negative control.

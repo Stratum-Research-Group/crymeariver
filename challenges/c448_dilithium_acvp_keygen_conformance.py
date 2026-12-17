@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C318 [MODEL]: ML-DSA (FIPS 204) ACVP KeyGen & Sign/Verify Conformance via dilithium_py.
+C448 [MODEL]: ML-DSA (FIPS 204) ACVP KeyGen & Sign/Verify Conformance via dilithium_py.
 Verifies official NIST ACVP FIPS 204 ML-DSA-44/65/87 internal keygen vectors
 and 5 round-trip sign/verify + tampered-message rejection checks.
 """

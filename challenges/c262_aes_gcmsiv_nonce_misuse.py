@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C177: RFC 8452 AES-256-GCM-SIV Nonce-Misuse Resistance
+C262: RFC 8452 AES-256-GCM-SIV Nonce-Misuse Resistance
 ======================================================
 Verifies RFC 8452 AES-256-GCM-SIV (`AESGCMSIV`):
 - Reusing the exact same 96-bit nonce across 20 distinct plaintexts produces

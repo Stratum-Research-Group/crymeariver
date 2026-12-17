@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C84: CBC-MAC Variable-Length Message Extension Forgery
+C136: CBC-MAC Variable-Length Message Extension Forgery
 =======================================================
 Demonstrates the classic variable-length CBC-MAC forgery: given valid tags
 T1 = CBC-MAC(K, M1) and T2 = CBC-MAC(K, M2), the forged message

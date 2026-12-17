@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C140: Unsalted Fast-Hash Rainbow-Table Precomputation vs. Salted Memory-Hard scrypt
+C209: Unsalted Fast-Hash Rainbow-Table Precomputation vs. Salted Memory-Hard scrypt
 ===================================================================================
 Demonstrates why unsalted fast password hashes (SHA-256) collapse under
 precomputed lookup/rainbow tables:

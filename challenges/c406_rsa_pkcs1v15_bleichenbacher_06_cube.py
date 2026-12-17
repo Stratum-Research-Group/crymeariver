@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C304: Bleichenbacher '06 RSA e=3 Signature Forgery (Trailing Garbage)
+C406: Bleichenbacher '06 RSA e=3 Signature Forgery (Trailing Garbage)
 =====================================================================
 Demonstrates Bleichenbacher's 2006 e=3 PKCS#1 v1.5 signature forgery against
 a naive verifier that checks the prefix `00 01 FF ... FF 00 || DigestInfo`

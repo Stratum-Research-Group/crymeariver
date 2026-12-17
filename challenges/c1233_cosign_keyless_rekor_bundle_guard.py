@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C923 [MODEL]: Cosign Keyless Bundle Verification (OIDC + Rekor + Artifact Digest).
+C1233 [MODEL]: Cosign Keyless Bundle Verification (OIDC + Rekor + Artifact Digest).
 Verifies combined Fulcio OIDC identity, Rekor inclusion, and artifact SHA-256.
 """
 

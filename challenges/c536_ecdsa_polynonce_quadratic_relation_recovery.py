@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C386: ECDSA Polynonce / Affine Nonce Recurrence Key Recovery
+C536: ECDSA Polynonce / Affine Nonce Recurrence Key Recovery
 ============================================================
 Vulnerable behavior:
   If an ECDSA signer generates consecutive nonces via an affine/LCG

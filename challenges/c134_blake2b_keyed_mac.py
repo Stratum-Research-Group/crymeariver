@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C82: BLAKE2b Keyed MAC & Personalization Domain Separation
+C134: BLAKE2b Keyed MAC & Personalization Domain Separation
 ===========================================================
 Verifies RFC 7693 BLAKE2b keyed MAC with `person` domain separation:
 - `20/20` valid MACs verify cleanly.

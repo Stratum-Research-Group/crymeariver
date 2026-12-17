@@ -1,4 +1,4 @@
-"""C35: AES-CBC IV bit-flipping attack vs authenticated AES-GCM.
+"""C45: AES-CBC IV bit-flipping attack vs authenticated AES-GCM.
 
 Encrypts a structured plaintext with cryptography's AES-128-CBC, flips IV
 bytes to alter the decrypted first block without the key, and contrasts with

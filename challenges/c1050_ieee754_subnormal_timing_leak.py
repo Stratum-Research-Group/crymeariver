@@ -1,4 +1,4 @@
-"""C747: IEEE-754 subnormal floating-point timing leak vs fixed-point guard.
+"""C1050: IEEE-754 subnormal floating-point timing leak vs fixed-point guard.
 
 Demonstrates detection of IEEE-754 binary64 subnormal values (< 2^-1022)
 that cause microcode-assist timing leaks, and enforces integer/fixed-point

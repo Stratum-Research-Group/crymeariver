@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C893 [MODEL]: SEV-SNP / TDX Attestation Report-Data Nonce Freshness Guard.
+C1203 [MODEL]: SEV-SNP / TDX Attestation Report-Data Nonce Freshness Guard.
 Verifies single-use challenge nonce binding in TEE attestation `report_data`
 to prevent stale quote replay across sessions.
 """

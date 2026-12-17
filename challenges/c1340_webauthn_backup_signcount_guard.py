@@ -1,4 +1,4 @@
-"""C1030: WebAuthn P-256 assertion verification and signCount monotonicity guard.
+"""C1340: WebAuthn P-256 assertion verification and signCount monotonicity guard.
 
 Verifies a WebAuthn assertion over authData || sha256(clientDataJSON) using
 P-256 ECDSA (cryptography), checks RP ID hash and UP/UV flags, and rejects

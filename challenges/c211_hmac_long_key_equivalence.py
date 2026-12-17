@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C142: HMAC-SHA256 Long-Key (`len(K) > 64`) Equivalence to `SHA256(K)` (RFC 2104)
+C211: HMAC-SHA256 Long-Key (`len(K) > 64`) Equivalence to `SHA256(K)` (RFC 2104)
 ================================================================================
 Demonstrates RFC 2104 key-hashing equivalence in HMAC-SHA256:
 - Any key `K` longer than the 64-byte SHA-256 block size is hashed to

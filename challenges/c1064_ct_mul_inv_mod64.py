@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C761: Constant-Time C++20 `c_mul_mod64_ct` & `c_inv_mod64_ct` (Fermat Inversion).
+C1064: Constant-Time C++20 `c_mul_mod64_ct` & `c_inv_mod64_ct` (Fermat Inversion).
 Verifies 64-bit modular multiplication and constant-time prime-modulus Fermat
 inversion a^(p-2) mod p in libcrypto_kernels.so across 5,000 random inputs.
 """

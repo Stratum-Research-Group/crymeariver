@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C1010: Spectre-v1 Speculative Bounds-Check Bypass vs. Constant-Time Index Masking
+C1320: Spectre-v1 Speculative Bounds-Check Bypass vs. Constant-Time Index Masking
 ================================================================================
 Demonstrates array-index clamping via branchless `c_ct_clamp_u64` to prevent speculative out-of-bounds gadget reads.
 """

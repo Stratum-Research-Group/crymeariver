@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C734: ECDSA LadderLeak Sub-1-Bit Nonce Bias Fourier Recovery
+C1037: ECDSA LadderLeak Sub-1-Bit Nonce Bias Fourier Recovery
 ============================================================
 Even <1 bit of nonce leakage per signature recovers P-256 keys via FFT; fix: constant-time Montgomery ladder.
 """

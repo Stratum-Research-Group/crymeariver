@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C765: Constant-Time Conditional Buffer Copy (c_ct_memcpy_if)
+C1068: Constant-Time Conditional Buffer Copy (c_ct_memcpy_if)
 ============================================================
 Verifies the branchless C++20 `c_ct_memcpy_if(dst, src, n, cond)` kernel in
 `crypto_kernels.cpp`:

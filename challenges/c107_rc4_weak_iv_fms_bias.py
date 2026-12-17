@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C71: RC4 Fluhrer-Mantin-Shamir (FMS) Weak-IV Key-Byte Recovery
+C107: RC4 Fluhrer-Mantin-Shamir (FMS) Weak-IV Key-Byte Recovery
 ===============================================================
 Demonstrates the classic WEP/RC4 FMS (2001) attack on the first secret key byte
 `K[0]` using weak IVs of the form `(3, 255, X)`: when `S[1] = 0` and `S[0] + S[1] = 3`

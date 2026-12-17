@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C426: ECDSA Cross-User Nonce Reuse Attack
+C576: ECDSA Cross-User Nonce Reuse Attack
 =========================================
 When two different users Alice (`d_A`) and Bob (`d_B`) accidentally sign with
 the exact same ECDSA nonce `k` (e.g., identical broken RNG seed or VM snapshot

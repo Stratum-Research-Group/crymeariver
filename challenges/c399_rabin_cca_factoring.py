@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C297: Rabin (e = 2) Chosen-Ciphertext Factoring Attack
+C399: Rabin (e = 2) Chosen-Ciphertext Factoring Attack
 ======================================================
 In the Rabin cryptosystem (`c = m^2 mod N` with `p, q ≡ 3 mod 4`), every
 quadratic residue has 4 square roots `{±a, ±b}` mod `N`.

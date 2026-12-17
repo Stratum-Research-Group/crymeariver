@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C378: Ed25519 / Schnorr Non-Canonical Field Encoding (`x + p`) Malleability
+C528: Ed25519 / Schnorr Non-Canonical Field Encoding (`x + p`) Malleability
 ===========================================================================
 Demonstrates why RFC 8032 / ZIP-215 verifiers MUST reject non-canonical field
 encodings `x >= p`:

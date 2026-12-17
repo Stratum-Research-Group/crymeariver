@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C355: Ed25519 RFC 8032 Canonical S < L Malleability Rejection
+C505: Ed25519 RFC 8032 Canonical S < L Malleability Rejection
 =============================================================
 Demonstrates Ed25519 signature malleability (`S' = S + L`, where `L` is the
 Ed25519 base-point order) and verifies RFC 8032 canonical rejection:

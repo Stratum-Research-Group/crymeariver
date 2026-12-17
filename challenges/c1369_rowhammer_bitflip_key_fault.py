@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""C1059 [MODEL]: Rowhammer Bit-Flip Fault on Key Schedule (CRC/MAC Integrity)."""
+"""C1369 [MODEL]: Rowhammer Bit-Flip Fault on Key Schedule (CRC/MAC Integrity)."""
 
 KIND = "model"
 

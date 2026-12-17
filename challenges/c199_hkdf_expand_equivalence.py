@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C130: RFC 5869 HKDFExpand Equivalence vs Full HKDF
+C199: RFC 5869 HKDFExpand Equivalence vs Full HKDF
 ==================================================
 Verifies RFC 5869 two-stage Extract-then-Expand equivalence:
 - Computing `PRK = HMAC-SHA256(salt, IKM)` followed by `HKDFExpand(PRK, info)`

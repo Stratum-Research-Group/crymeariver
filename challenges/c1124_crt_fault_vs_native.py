@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C818: RSA-CRT Unguarded Fault Recovery vs Native C++20 Guarded Verification.
+C1124: RSA-CRT Unguarded Fault Recovery vs Native C++20 Guarded Verification.
 Demonstrates factoring N = p*q in 100/100 trials via gcd(m_fault - m, N) when
 CRT decrypt lacks m^e == c verification, contrasted with 0/100 leaks under
 libcrypto_kernels.so c_rsa_crt_decrypt_verified.

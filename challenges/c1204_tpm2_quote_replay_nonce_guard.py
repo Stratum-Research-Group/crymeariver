@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C894 [MODEL]: TPM 2.0 Quote Replay & PCR Digest Binding Guard.
+C1204 [MODEL]: TPM 2.0 Quote Replay & PCR Digest Binding Guard.
 Verifies that TPM2_Quote qualifyingData matches the verifier's fresh nonce
 and PCR composite digest matches the expected measured-boot baseline.
 """

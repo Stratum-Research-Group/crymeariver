@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C439: Bleichenbacher-Style Fourier / Bias Attack on ECDSA Nonces.
+C589: Bleichenbacher-Style Fourier / Bias Attack on ECDSA Nonces.
 Demonstrates detecting and exploiting a 2-bit MSB nonce bias (k < n/4) on
 ECDSA P-256 via Fourier bias magnitude |E[exp(2*pi*i * (h + r*d_guess)*s^-1 / n)]|,
 recovering the secret key bits / distinguishing biased nonces vs a CSPRNG control.

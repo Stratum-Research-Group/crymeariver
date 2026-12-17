@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C869: Septingentennial Milestone Integrity & Coverage Gate (C1-C700)
+C1179: Septingentennial Milestone Integrity & Coverage Gate (C1-C700)
 ====================================================================
 Meta-verification gate confirming the 700-challenge milestone:
 - At least 700 challenge files exist in `challenges/` (`c*.py` + `c*.sage`).

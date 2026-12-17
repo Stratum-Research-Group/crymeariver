@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C788: Constant-Time C++20 FIPS 180-4 SHA-256 Round Step
+C1091: Constant-Time C++20 FIPS 180-4 SHA-256 Round Step
 =======================================================
 Verifies the branchless C++20 `c_ct_sha256_round_step(st[8], k_i, w_i)`
 kernel across 5,000 random working states, round constants, and message

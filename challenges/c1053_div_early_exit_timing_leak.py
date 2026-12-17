@@ -1,4 +1,4 @@
-"""C750: Hardware div early-exit timing leak vs Barrett constant-time reduction.
+"""C1053: Hardware div early-exit timing leak vs Barrett constant-time reduction.
 
 Models how variable-cycle division leaks operand bitlength, whereas
 Barrett reduction (q = (a * mu) >> k) computes a % m in fixed operations.

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C976: 2-Level X.509 v3 Root CA -> Leaf Ed25519 Certificate Chain Verification
+C1286: 2-Level X.509 v3 Root CA -> Leaf Ed25519 Certificate Chain Verification
 =============================================================================
 Builds a Root CA (with `BasicConstraints(ca=True)`) and signs 10 leaf Ed25519
 certificates:

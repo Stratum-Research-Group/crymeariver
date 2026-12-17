@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C739 [MODEL]: GoFetch / DMP Data-Memory-Dependent Prefetcher Guard.
+C1042 [MODEL]: GoFetch / DMP Data-Memory-Dependent Prefetcher Guard.
 Verifies Data Independent Timing (DIT) enforcement and pointer-tag blinding
 so secret scalars cannot be coerced into dereferenceable pointer patterns.
 """

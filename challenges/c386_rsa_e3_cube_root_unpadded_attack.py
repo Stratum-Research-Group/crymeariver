@@ -1,4 +1,4 @@
-"""C284: RSA e=3 unpadded cube-root attack vs RSA-OAEP padding.
+"""C386: RSA e=3 unpadded cube-root attack vs RSA-OAEP padding.
 
 Shows that encrypting a small integer m with e=3 and no padding (m^3 < n)
 allows exact integer cube-root recovery, whereas cryptography's RSA-OAEP

@@ -1,4 +1,4 @@
-"""C162: Kubernetes ServiceAccount JWT audience confusion attack.
+"""C231: Kubernetes ServiceAccount JWT audience confusion attack.
 
 Signs 5 seeded Kubernetes ServiceAccount JWTs (`alg=EdDSA`) scoped to
 `aud="vault"` with Ed25519 and demonstrates that an unguarded service

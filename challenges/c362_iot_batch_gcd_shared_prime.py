@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C260: Embedded IoT Shared-Entropy RSA Multi-Target Batch-GCD Recovery
+C362: Embedded IoT Shared-Entropy RSA Multi-Target Batch-GCD Recovery
 =====================================================================
 Demonstrates Heninger et al. (USENIX Security 2012) "Mining Your Ps and Qs":
 - In a fleet of 32 embedded IoT devices where 2 devices sampled from a

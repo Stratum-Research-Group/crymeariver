@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""C886 [MODEL]: MCP/A2A Cross-Agent Capability Escalation Guard (750th Milestone)."""
+"""C1196 [MODEL]: MCP/A2A Cross-Agent Capability Escalation Guard (750th Milestone)."""
 
 KIND = "model"
 

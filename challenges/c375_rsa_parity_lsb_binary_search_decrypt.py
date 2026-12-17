@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C273: Decrypting RSA Using ONLY a 1-Bit "Is Plaintext Even or Odd?" Oracle
+C375: Decrypting RSA Using ONLY a 1-Bit "Is Plaintext Even or Odd?" Oracle
 ==========================================================================
 Vulnerable behavior:
   In textbook RSA, multiplying a ciphertext `c = m^e mod N` by `2^e mod N`

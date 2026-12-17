@@ -1,4 +1,4 @@
-"""C440: secp256k1 GLV endomorphism parameter verification.
+"""C590: secp256k1 GLV endomorphism parameter verification.
 
 Verifies the secp256k1 GLV endomorphism constants (lambda^2 + lambda + 1 == 0 mod N
 and beta^3 == 1 mod P) and rejects tampered GLV parameters.

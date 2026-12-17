@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C376: ECDSA Public-Input-Only Nonce (`k = H(msg)`) Total Key Recovery vs. RFC 6979
+C526: ECDSA Public-Input-Only Nonce (`k = H(msg)`) Total Key Recovery vs. RFC 6979
 ==================================================================================
 Demonstrates why deterministic ECDSA nonce derivation MUST mix the secret key
 `d` into the PRF (`HMAC(d, msg)`):

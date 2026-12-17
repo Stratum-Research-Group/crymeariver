@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C54 [MODEL]: ERC-4337 EntryPoint `validAfter` / `validUntil` Time-Range Guard.
+C90 [MODEL]: ERC-4337 EntryPoint `validAfter` / `validUntil` Time-Range Guard.
 Verifies block.timestamp falls within [validAfter, validUntil] (0 = unbounded).
 """
 

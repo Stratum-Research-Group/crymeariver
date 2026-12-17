@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C848: Classic Chain — AEAD & MAC Collapse (C22->C215->C14->C43)
+C1158: Classic Chain — AEAD & MAC Collapse (C22->C215->C14->C43)
 ==============================================================
 End-to-end 4-stage symmetric/MAC collapse chain:
   1. SHA-256 length-extension (C22) forges unkeyed-prefix MAC H(key || msg || pad || ext).

@@ -1,4 +1,4 @@
-"""C232: Manger's RSA-OAEP B-oracle attack vs constant-time uniform error.
+"""C334: Manger's RSA-OAEP B-oracle attack vs constant-time uniform error.
 
 Models Manger's adaptive chosen-ciphertext interval narrowing using
 c' = c * f^e mod n and an oracle distinguishing m' >= B from m' < B.

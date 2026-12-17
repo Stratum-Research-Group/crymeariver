@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C441: SIDH Auxiliary Torsion-Point Hint Leakage (Castryck-Decru Model)
+C591: SIDH Auxiliary Torsion-Point Hint Leakage (Castryck-Decru Model)
 ======================================================================
 SIDH/SIKE published not only the codomain curve E_A = E / <K_A>, but also the
 images of Bob's torsion basis phi_A(P_B), phi_A(Q_B). Castryck-Decru showed

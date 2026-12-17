@@ -1,4 +1,4 @@
-"""C1040: WebAuthn rpIdHash subdomain mismatch attack.
+"""C1350: WebAuthn rpIdHash subdomain mismatch attack.
 
 Builds 37-byte WebAuthn authenticatorData (SHA-256(rpId) || flags || signCount)
 across 5 seeded subdomains and verifies that subdomain rpIdHash values are

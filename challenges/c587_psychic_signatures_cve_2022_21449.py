@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C437: Psychic Signatures (CVE-2022-21449) — ECDSA (r=0, s=0) Bypass
+C587: Psychic Signatures (CVE-2022-21449) — ECDSA (r=0, s=0) Bypass
 ===================================================================
 Demonstrates the Java 15–18 "Psychic Signatures" ECDSA verification bypass:
 - When a verifier omits the mandatory `1 <= r < n` and `1 <= s < n` range

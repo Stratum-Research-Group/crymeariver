@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C385: Smart's Attack on Anomalous Elliptic Curves (#E(F_p) = p)
+C535: Smart's Attack on Anomalous Elliptic Curves (#E(F_p) = p)
 ===============================================================
 Vulnerable behavior:
   An elliptic curve `E / F_p` is *anomalous* if its group order equals

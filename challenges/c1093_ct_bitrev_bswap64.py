@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C790: Constant-Time C++20 64-bit Bit-Reversal (`c_ct_bitrev64`)
+C1093: Constant-Time C++20 64-bit Bit-Reversal (`c_ct_bitrev64`)
 ===============================================================
 Verifies the branchless C++20 `c_ct_bitrev64(uint64_t x)` kernel (used in
 NTT Cooley-Tukey / Gentleman-Sande bit-reversal permutations) across edge

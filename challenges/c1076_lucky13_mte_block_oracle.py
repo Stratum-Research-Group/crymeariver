@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C773: TLS 1.2 Lucky13 MAC-then-Encrypt Block-Boundary Oracle vs. Encrypt-then-MAC
+C1076: TLS 1.2 Lucky13 MAC-then-Encrypt Block-Boundary Oracle vs. Encrypt-then-MAC
 =================================================================================
 Demonstrates the AlFardan-Paterson (IEEE S&P 2013) Lucky13 compression-block
 boundary oracle in MAC-then-Encrypt:

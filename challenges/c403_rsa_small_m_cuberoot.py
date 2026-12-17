@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C301: RSA e=3 Unpadded Small-Message Cube-Root Recovery
+C403: RSA e=3 Unpadded Small-Message Cube-Root Recovery
 =======================================================
 When textbook RSA uses e=3 without randomized padding and m^3 < N, encryption
 never wraps modulo N, so the integer cube root recovers m directly:

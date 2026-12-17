@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C268: RSA 2048-bit Small-d Continued-Fraction Factoring (Wiener)
+C370: RSA 2048-bit Small-d Continued-Fraction Factoring (Wiener)
 ================================================================
 Vulnerable behavior:
   When an RSA key uses a tiny private exponent `d < (1/3) * N^{1/4}`

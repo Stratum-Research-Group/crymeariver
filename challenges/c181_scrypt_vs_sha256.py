@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C112: Memory-Hard Scrypt KDF vs Unsalted SHA-256 Rainbow-Table Precomputation.
+C181: Memory-Hard Scrypt KDF vs Unsalted SHA-256 Rainbow-Table Precomputation.
 Demonstrates identical digests for identical passwords under unsalted SHA-256
 (100% rainbow-table match), contrasted with salted memory-hard hashlib.scrypt
 (0/20 collisions across fresh salts).

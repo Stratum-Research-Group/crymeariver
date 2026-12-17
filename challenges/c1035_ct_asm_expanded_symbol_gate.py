@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C732: Expanded C++20 Constant-Time Assembly Gate (21 Scalar Symbols, 0 jcc)
+C1035: Expanded C++20 Constant-Time Assembly Gate (21 Scalar Symbols, 0 jcc)
 ===========================================================================
 Runs `crymeariver_cli.py verify-ct-asm` over `libcrypto_kernels.so` to
 assert that all 21 scalar `c_ct_*` symbols (including Kyber Barrett/NTT,

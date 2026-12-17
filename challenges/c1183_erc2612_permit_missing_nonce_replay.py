@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C873: ERC-2612 `permit()` Missing Nonce Increment Replay
+C1183: ERC-2612 `permit()` Missing Nonce Increment Replay
 ========================================================
 Forgetting `nonces[owner]++` lets a spender replay a single off-chain permit infinitely; fix: increment nonce atomically.
 """

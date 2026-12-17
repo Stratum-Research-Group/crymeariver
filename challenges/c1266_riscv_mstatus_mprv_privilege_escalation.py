@@ -1,4 +1,4 @@
-"""C956: RISC-V mstatus.MPRV privilege-escalation guard.
+"""C1266: RISC-V mstatus.MPRV privilege-escalation guard.
 
 Models RISC-V M-mode memory access when mstatus.MPRV=1 and MPP=U, and
 enforces clearing MPRV before dereferencing untrusted pointers.

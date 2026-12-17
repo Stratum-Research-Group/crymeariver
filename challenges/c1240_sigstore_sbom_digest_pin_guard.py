@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C930 [MODEL]: Sigstore SBOM Attestation Digest-Pinning Guard.
+C1240 [MODEL]: Sigstore SBOM Attestation Digest-Pinning Guard.
 Verifies SPDX/CycloneDX SBOM subject SHA-256 matches the deployed artifact.
 """
 

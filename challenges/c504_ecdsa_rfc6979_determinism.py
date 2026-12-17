@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-C354: RFC 6979 Deterministic ECDSA Nonce Derivation (HMAC-DRBG)
+C504: RFC 6979 Deterministic ECDSA Nonce Derivation (HMAC-DRBG)
 ===============================================================
 Implements RFC 6979 Section 3.2 deterministic nonce `k` generation for P-256:
 - Signing the same `(priv, msg)` 20 times produces the exact same `k` (`20/20`),
