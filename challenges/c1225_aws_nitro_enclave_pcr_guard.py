@@ -20,7 +20,7 @@ def main() -> None:
     assert verify_nitro_pcrs(p0, p0, p8, p8)
     assert not verify_nitro_pcrs(b"\x00" * 48, p0, p8, p8)
     assert not verify_nitro_pcrs(p0, p0, b"\x00" * 48, p8)
-    print("C915 AWS Nitro Enclave PCR0/PCR8 Guard: verified PASS")
+    print("C1225 AWS Nitro Enclave PCR0/PCR8 Guard: verified PASS")
 
 
 if __name__ == "__main__":

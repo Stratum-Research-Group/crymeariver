@@ -20,7 +20,7 @@ if str(_ROOT) not in sys.path:
 
 def main():
     if not (_ROOT / "libcrypto_kernels.so").exists():
-        print("C817 Native CRT Fault Guard: skipped (libcrypto_kernels.so not built)")
+        print("C1123 Native CRT Fault Guard: skipped (libcrypto_kernels.so not built)")
         return {"skipped": True}
     from kernels_ctypes import batch_pow_mod64_omp, pow_mod64_ct, rsa_crt_decrypt_verified
 
@@ -49,7 +49,7 @@ def main():
 
     assert valid_ok == trials and fault_leaks == 0
     ms = (time.perf_counter() - t0) * 1000
-    print(f"C817 Native C++20 CRT Fault Guard + OMP Batch: valid={valid_ok}/{trials}, fault_leaks={fault_leaks}/{trials}, omp_1k=PASS ({ms:.1f} ms)")
+    print(f"C1123 Native C++20 CRT Fault Guard + OMP Batch: valid={valid_ok}/{trials}, fault_leaks={fault_leaks}/{trials}, omp_1k=PASS ({ms:.1f} ms)")
     return {"valid": valid_ok, "fault_leaks": fault_leaks}
 
 

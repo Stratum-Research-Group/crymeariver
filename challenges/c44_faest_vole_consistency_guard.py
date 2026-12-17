@@ -40,7 +40,7 @@ def main() -> None:
     w = v ^ gf128_mul(u, delta)
     assert verify_vole_correlation(u, v, w, delta)
     assert not verify_vole_correlation(u ^ 1, v, w, delta)
-    print("C34 FAEST AES-VOLE Consistency Verifier (FIPS 197 + GF(2^128) VOLE): PASS")
+    print("C44 FAEST AES-VOLE Consistency Verifier (FIPS 197 + GF(2^128) VOLE): PASS")
 
 
 if __name__ == "__main__":

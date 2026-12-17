@@ -24,7 +24,7 @@ def main() -> None:
     assert g.settle("intent-0x1", 42161)
     assert not g.settle("intent-0x1", 42161)
     assert not g.settle("intent-0x2", 10)
-    print("C909 Cross-Chain Intent Fill-Proof Replay Guard: verified PASS")
+    print("C1219 Cross-Chain Intent Fill-Proof Replay Guard: verified PASS")
 
 
 if __name__ == "__main__":

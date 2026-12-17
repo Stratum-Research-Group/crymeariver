@@ -15,7 +15,7 @@ def main() -> None:
     assert verify_srso_rsb_guard(True, True)
     assert not verify_srso_rsb_guard(False, True)
     assert not verify_srso_rsb_guard(True, False)
-    print("C912 Zenbleed/Inception RSB & SRSO Guard: verified PASS")
+    print("C1222 Zenbleed/Inception RSB & SRSO Guard: verified PASS")
 
 
 if __name__ == "__main__":

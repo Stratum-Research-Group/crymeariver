@@ -28,7 +28,7 @@ def main() -> None:
     assert verify_logout_token(good, seen)
     assert not verify_logout_token(good, seen)
     assert not verify_logout_token({"events": {LOGOUT_EVENT: {}}, "jti": "logout-2", "nonce": "n"}, seen)
-    print("C900 OIDC Back-Channel Logout Guard: verified PASS")
+    print("C1210 OIDC Back-Channel Logout Guard: verified PASS")
 
 
 if __name__ == "__main__":

@@ -16,7 +16,7 @@ def main() -> None:
     agg = median_aggregate([1.0, 1.1, 0.9, 1.05, 1e9])
     assert 0.9 <= agg <= 1.1
     assert agg < 10.0
-    print("C933 Federated Learning Byzantine Median Guard: verified PASS")
+    print("C1243 Federated Learning Byzantine Median Guard: verified PASS")
 
 
 if __name__ == "__main__":

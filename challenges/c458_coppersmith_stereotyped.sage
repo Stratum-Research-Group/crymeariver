@@ -38,4 +38,4 @@ ok_small = stereotyped_test(bits=1024, unknown_bits=64, trials=5)
 ok_ctrl = stereotyped_test(bits=1024, unknown_bits=512, trials=5)
 assert ok_small == 5 and ok_ctrl == 0, f"C328 failed: {ok_small}/5, ctrl={ok_ctrl}/5"
 ms = (time.time() - t0) * 1000
-print(f"C328 Coppersmith Stereotyped (1024-bit, e=3): 64-bit={ok_small}/5 recovered, 512-bit_ctrl={ok_ctrl}/5 ({ms:.1f} ms)")
+print(f"C458 Coppersmith Stereotyped (1024-bit, e=3): 64-bit={ok_small}/5 recovered, 512-bit_ctrl={ok_ctrl}/5 ({ms:.1f} ms)")

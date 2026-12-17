@@ -24,7 +24,7 @@ def main() -> None:
     assert v.accept("https://rp.example.com", "nonce-1")
     assert not v.accept("https://rp.example.com", "nonce-1")
     assert not v.accept("https://evil.example.com", "nonce-2")
-    print("C896 OpenID4VP Nonce & Audience Replay Guard: verified PASS")
+    print("C1206 OpenID4VP Nonce & Audience Replay Guard: verified PASS")
 
 
 if __name__ == "__main__":

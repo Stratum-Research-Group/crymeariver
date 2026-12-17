@@ -26,7 +26,7 @@ def main() -> None:
     assert verify_tpm_quote(nonce, nonce, pcr, pcr)
     assert not verify_tpm_quote(b"\x00" * 32, nonce, pcr, pcr)
     assert not verify_tpm_quote(nonce, nonce, b"\xff" * 32, pcr)
-    print("C894 TPM 2.0 Quote Nonce & PCR Binding Guard: verified PASS")
+    print("C1204 TPM 2.0 Quote Nonce & PCR Binding Guard: verified PASS")
 
 
 if __name__ == "__main__":

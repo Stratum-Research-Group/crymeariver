@@ -23,7 +23,7 @@ def main() -> None:
     assert q.process(0)
     assert not q.process(0)
     assert not q.process(2)
-    print("C921 L1-to-L2 Message-Nonce Monotonicity Guard: verified PASS")
+    print("C1231 L1-to-L2 Message-Nonce Monotonicity Guard: verified PASS")
 
 
 if __name__ == "__main__":

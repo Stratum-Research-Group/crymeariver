@@ -25,7 +25,7 @@ def main() -> None:
     assert gw.accept_encapsulated_request(enc1)
     assert not gw.accept_encapsulated_request(enc1)
     assert not gw.accept_encapsulated_request(b"\x22" * 16)
-    print("C888 OHTTP Encapsulated-Key Replay Guard: verified PASS")
+    print("C1198 OHTTP Encapsulated-Key Replay Guard: verified PASS")
 
 
 if __name__ == "__main__":

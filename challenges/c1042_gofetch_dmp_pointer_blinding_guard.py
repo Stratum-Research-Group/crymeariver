@@ -20,7 +20,7 @@ def main() -> None:
     assert is_dmp_safe(True, True, 0xCAFE_0000_0000_1234)
     assert not is_dmp_safe(False, True, 0xCAFE_0000_0000_1234)
     assert not is_dmp_safe(True, False, 0x0000_7FFF_1234_5678)
-    print("C739 GoFetch/DMP Pointer Blinding & DIT Guard: verified PASS")
+    print("C1042 GoFetch/DMP Pointer Blinding & DIT Guard: verified PASS")
 
 
 if __name__ == "__main__":

@@ -23,7 +23,7 @@ _DSA_MAP = {"ML-DSA-44": ML_DSA_44, "ML-DSA-65": ML_DSA_65, "ML-DSA-87": ML_DSA_
 
 def main():
     if not _HAS_DSA:
-        print("C318 ML-DSA ACVP Conformance: skipped (dilithium-py not installed)")
+        print("C448 ML-DSA ACVP Conformance: skipped (dilithium-py not installed)")
         return {'skipped': True}
 
     assert _PROMPT.exists() and _EXPECTED.exists(), f"Missing ACVP fixtures: {_PROMPT}"
@@ -48,7 +48,7 @@ def main():
         assert ML_DSA_44.verify(pk, msg, sig)
         assert not ML_DSA_44.verify(pk, msg + b"-tampered", sig)
 
-    print(f"C318 ML-DSA ACVP+Sign/Verify: {checked}/{checked} ACVP vectors + 5/5 sign/verify PASS")
+    print(f"C448 ML-DSA ACVP+Sign/Verify: {checked}/{checked} ACVP vectors + 5/5 sign/verify PASS")
 
 
 if __name__ == "__main__":

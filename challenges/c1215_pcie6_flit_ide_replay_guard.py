@@ -24,7 +24,7 @@ def main() -> None:
     assert s.accept(1, 0)
     assert not s.accept(1, 0)
     assert not s.accept(2, 1)
-    print("C905 PCIe 6.0 Flit-Mode IDE Anti-Replay Guard: verified PASS")
+    print("C1215 PCIe 6.0 Flit-Mode IDE Anti-Replay Guard: verified PASS")
 
 
 if __name__ == "__main__":

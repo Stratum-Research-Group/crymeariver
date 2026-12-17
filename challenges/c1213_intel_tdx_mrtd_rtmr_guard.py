@@ -19,7 +19,7 @@ def main() -> None:
     assert verify_tdx_measurements(m, m, r, r)
     assert not verify_tdx_measurements(b"\x00" * 48, m, r, r)
     assert not verify_tdx_measurements(m, m, b"\x00" * 48, r)
-    print("C903 Intel TDX MRTD/RTMR Measurement Pinning Guard: verified PASS")
+    print("C1213 Intel TDX MRTD/RTMR Measurement Pinning Guard: verified PASS")
 
 
 if __name__ == "__main__":

@@ -19,7 +19,7 @@ def main() -> None:
     k2 = xwing_combiner(b"\x01" * 32, b"\x02" * 32, b"\x99" * 32, b"\x04" * 32)
     assert k1 != k2
     assert len(k1) == 32
-    print("C342 X-Wing ML-KEM+X25519 Combiner Guard: verified PASS")
+    print("C492 X-Wing ML-KEM+X25519 Combiner Guard: verified PASS")
 
 
 if __name__ == "__main__":

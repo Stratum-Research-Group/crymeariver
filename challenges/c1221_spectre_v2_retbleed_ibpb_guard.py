@@ -15,7 +15,7 @@ def main() -> None:
     assert verify_btb_isolation(True, False)
     assert verify_btb_isolation(False, True)
     assert not verify_btb_isolation(False, False)
-    print("C911 Spectre-v2/Retbleed IBPB & eIBRS Guard: verified PASS")
+    print("C1221 Spectre-v2/Retbleed IBPB & eIBRS Guard: verified PASS")
 
 
 if __name__ == "__main__":

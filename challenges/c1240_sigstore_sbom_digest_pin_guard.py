@@ -17,7 +17,7 @@ def main() -> None:
     d = "a" * 64
     assert verify_sbom_digest(d, d)
     assert not verify_sbom_digest("b" * 64, d)
-    print("C930 Sigstore SBOM Digest-Pinning Guard: verified PASS")
+    print("C1240 Sigstore SBOM Digest-Pinning Guard: verified PASS")
 
 
 if __name__ == "__main__":

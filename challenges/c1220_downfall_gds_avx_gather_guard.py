@@ -16,7 +16,7 @@ def main() -> None:
     assert verify_gds_mitigated(True, True)
     assert not verify_gds_mitigated(False, True)
     assert not verify_gds_mitigated(True, False)
-    print("C910 Downfall/GDS AVX-Gather Mitigation Guard: verified PASS")
+    print("C1220 Downfall/GDS AVX-Gather Mitigation Guard: verified PASS")
 
 
 if __name__ == "__main__":

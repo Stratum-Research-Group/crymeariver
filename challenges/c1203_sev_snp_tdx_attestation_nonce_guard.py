@@ -27,7 +27,7 @@ def main() -> None:
     assert v.verify_report_data(n1, n1)
     assert not v.verify_report_data(n1, n1)
     assert not v.verify_report_data(b"\xbb" * 32, b"\xcc" * 32)
-    print("C893 SEV-SNP/TDX Attestation Nonce Freshness Guard: verified PASS")
+    print("C1203 SEV-SNP/TDX Attestation Nonce Freshness Guard: verified PASS")
 
 
 if __name__ == "__main__":

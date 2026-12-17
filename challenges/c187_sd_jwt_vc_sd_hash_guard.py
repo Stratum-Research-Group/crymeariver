@@ -25,7 +25,7 @@ def main() -> None:
     assert verify_sd_jwt_kb(pres, sd_h, salt_bytes=16)
     assert not verify_sd_jwt_kb(pres, sd_h, salt_bytes=4)
     assert not verify_sd_jwt_kb(pres, "wrong-hash", salt_bytes=16)
-    print("C118 SD-JWT-VC Salt & sd_hash Binding Guard: verified PASS")
+    print("C187 SD-JWT-VC Salt & sd_hash Binding Guard: verified PASS")
 
 
 if __name__ == "__main__":

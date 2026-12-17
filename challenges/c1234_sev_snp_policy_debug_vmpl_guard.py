@@ -16,7 +16,7 @@ def main() -> None:
     assert verify_snp_policy(debug_enabled=False, vmpl=0, smt_allowed=False)
     assert not verify_snp_policy(debug_enabled=True, vmpl=0, smt_allowed=False)
     assert not verify_snp_policy(debug_enabled=False, vmpl=1, smt_allowed=False)
-    print("C924 AMD SEV-SNP POLICY.DEBUG & VMPL Guard: verified PASS")
+    print("C1234 AMD SEV-SNP POLICY.DEBUG & VMPL Guard: verified PASS")
 
 
 if __name__ == "__main__":

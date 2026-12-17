@@ -23,7 +23,7 @@ P256_N = 0xFFFFFFFF00000000FFFFFFFFFFFFFFFFBCE6FAADA7179E84F3B9CAC2FC632551
 
 def main():
     if not _HAS_FPYLLL:
-        print("C418 ECDSA LCG Nonces: skipped (fpylll not installed)")
+        print("C568 ECDSA LCG Nonces: skipped (fpylll not installed)")
         return {'skipped': True}
 
     rng = random.Random(2026)
@@ -92,7 +92,7 @@ def main():
     ms = (time.perf_counter() - t0) * 1000
     assert ok == trials
     assert ctrl_ok == 0
-    print(f"C418 ECDSA LCG Nonces (P-256, 3 sigs): {ok}/{trials} recovered, csprng_ctrl={ctrl_ok}/{trials} ({ms:.1f} ms)")
+    print(f"C568 ECDSA LCG Nonces (P-256, 3 sigs): {ok}/{trials} recovered, csprng_ctrl={ctrl_ok}/{trials} ({ms:.1f} ms)")
 
 
 if __name__ == "__main__":

@@ -42,7 +42,7 @@ def main() -> None:
     assert vuln_id == "admin@corp.example", "Vulnerable firstChild DOM read truncates at comment"
     assert canon_id == "admin@corp.example.attacker.invalid", "Canonical parser preserves full domain"
     assert vuln_id != canon_id
-    print("C1020 SAML CVE-2017-11427 XML Comment-Splitting (minidom firstChild vs ElementTree): PASS")
+    print("C1330 SAML CVE-2017-11427 XML Comment-Splitting (minidom firstChild vs ElementTree): PASS")
 
 
 if __name__ == "__main__":

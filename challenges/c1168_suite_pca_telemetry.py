@@ -45,7 +45,7 @@ def pca_evr(X: np.ndarray) -> np.ndarray:
 def main():
     res_path = _ROOT / "RESULTS.json"
     if not res_path.exists():
-        print("C858 Suite-Wide PCA Telemetry: skipped (RESULTS.json not found)")
+        print("C1168 Suite-Wide PCA Telemetry: skipped (RESULTS.json not found)")
         return {"skipped": True}
     t0 = time.perf_counter()
     rows = json.loads(res_path.read_text())
@@ -69,7 +69,7 @@ def main():
     )
     ms = (time.perf_counter() - t0) * 1000
     print(
-        f"C858 Suite-Wide PCA ({len(rows)} rows): PC1={evr[0]:.3f}, PC1+PC2={evr[0]+evr[1]:.3f}, "
+        f"C1168 Suite-Wide PCA ({len(rows)} rows): PC1={evr[0]:.3f}, PC1+PC2={evr[0]+evr[1]:.3f}, "
         f"shuf_ctrl_PC1={ctrl_mean:.3f}+/-{ctrl_std:.3f} PASS ({ms:.1f} ms)"
     )
 

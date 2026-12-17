@@ -17,7 +17,7 @@ def main() -> None:
     assert verify_fulcio_san(iss, iss, san, san)
     assert not verify_fulcio_san("https://evil.example", iss, san, san)
     assert not verify_fulcio_san(iss, iss, "https://github.com/evil/repo", san)
-    print("C922 Fulcio OIDC Issuer & SAN Pinning Guard: verified PASS")
+    print("C1232 Fulcio OIDC Issuer & SAN Pinning Guard: verified PASS")
 
 
 if __name__ == "__main__":

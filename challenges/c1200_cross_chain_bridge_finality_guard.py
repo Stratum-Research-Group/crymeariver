@@ -24,7 +24,7 @@ def main() -> None:
     assert verify_bridge_message(1, 42161, 42161, confirmations=64, min_finality=32)
     assert not verify_bridge_message(1, 10, 42161, confirmations=64, min_finality=32)
     assert not verify_bridge_message(1, 42161, 42161, confirmations=2, min_finality=32)
-    print("C890 Cross-Chain Bridge Finality & Domain Guard: verified PASS")
+    print("C1200 Cross-Chain Bridge Finality & Domain Guard: verified PASS")
 
 
 if __name__ == "__main__":

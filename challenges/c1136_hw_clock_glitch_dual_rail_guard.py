@@ -14,7 +14,7 @@ def verify_dual_rail_counter(cnt: int, inv_cnt: int) -> bool:
 def main() -> None:
     assert verify_dual_rail_counter(10, 10 ^ 0xFF)
     assert not verify_dual_rail_counter(9, 10 ^ 0xFF)
-    print("C830 Hardware Clock-Glitch Dual-Rail Counter Guard: verified PASS")
+    print("C1136 Hardware Clock-Glitch Dual-Rail Counter Guard: verified PASS")
 
 
 if __name__ == "__main__":

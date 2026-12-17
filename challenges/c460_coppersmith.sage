@@ -29,7 +29,7 @@ def test_fraction(frac, trials=10):
         if roots and N % (p_high + ZZ(roots[0])) == 0:
             ok += 1
     ms = (time.time() - t0) * 1000
-    print(f"C330 Coppersmith (1024-bit, known={int(frac*100)}% of p): {ok}/{trials} factored ({ms:.1f} ms)")
+    print(f"C460 Coppersmith (1024-bit, known={int(frac*100)}% of p): {ok}/{trials} factored ({ms:.1f} ms)")
     if frac <= 0.45:
         assert ok == 0, f"Expected 0 factored below Coppersmith bound (frac={frac}), got {ok}/{trials}"
     elif frac >= 0.55:

@@ -21,7 +21,7 @@ def ct_qc_mdpc_decode_steps(syndrome_weight: int, fixed_iters: int = 5) -> int:
 def main() -> None:
     assert ct_qc_mdpc_decode_steps(0) == 5
     assert ct_qc_mdpc_decode_steps(128) == 5
-    print("C742 BIKE QC-MDPC Fixed-Iteration CT Decoder Guard: verified PASS")
+    print("C1045 BIKE QC-MDPC Fixed-Iteration CT Decoder Guard: verified PASS")
 
 
 if __name__ == "__main__":

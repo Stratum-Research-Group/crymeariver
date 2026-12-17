@@ -17,7 +17,7 @@ def main():
     flipped[0] ^= 0x01
     assert verify_key_integrity(key, tag)
     assert not verify_key_integrity(bytes(flipped), tag)
-    print("C1059 Rowhammer Bit-Flip: key-schedule integrity tag rejects flip PASS")
+    print("C1369 Rowhammer Bit-Flip: key-schedule integrity tag rejects flip PASS")
 
 
 if __name__ == "__main__":

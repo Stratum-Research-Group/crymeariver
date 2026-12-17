@@ -21,7 +21,7 @@ def main() -> None:
     tag = hmac.new(k, b"PUF-HELPER|" + hd, hashlib.sha256).digest()
     assert verify_puf_helper_data(k, hd, tag)
     assert not verify_puf_helper_data(k, b"tampered-helper-01", tag)
-    print("C926 Hardware PUF Helper-Data MAC Guard: verified PASS")
+    print("C1236 Hardware PUF Helper-Data MAC Guard: verified PASS")
 
 
 if __name__ == "__main__":

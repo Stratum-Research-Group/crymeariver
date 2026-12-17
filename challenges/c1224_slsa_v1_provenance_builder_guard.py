@@ -24,7 +24,7 @@ def main() -> None:
     assert verify_slsa_provenance(b_ok, builders, "abcd" * 16, "abcd" * 16)
     assert not verify_slsa_provenance("https://evil.example/builder", builders, "abcd" * 16, "abcd" * 16)
     assert not verify_slsa_provenance(b_ok, builders, "abcd" * 16, "0000" * 16)
-    print("C914 SLSA v1.0 Provenance Builder & Digest Guard: verified PASS")
+    print("C1224 SLSA v1.0 Provenance Builder & Digest Guard: verified PASS")
 
 
 if __name__ == "__main__":

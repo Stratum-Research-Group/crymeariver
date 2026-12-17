@@ -23,7 +23,7 @@ def main() -> None:
             mismatches += 1
     assert mismatches == 0, f"Expected 0 mismatches across 0..3328, got {mismatches}"
     assert ct_compress_d4(0) == 0 and ct_compress_d4(Q // 2) == 8
-    print("C740 KyberSlash Division-Free CT Compression: 3329/3329 exact PASS")
+    print("C1043 KyberSlash Division-Free CT Compression: 3329/3329 exact PASS")
 
 
 if __name__ == "__main__":

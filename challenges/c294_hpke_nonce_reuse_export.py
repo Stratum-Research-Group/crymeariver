@@ -88,7 +88,7 @@ def main() -> None:
     except OverflowError:
         exhausted = True
     assert exhausted, "Expected OverflowError on HPKE sequence exhaustion"
-    print("C209 HPKE (RFC 9180 A.1.1 5/5 AEAD vectors + sequence wraparound guard): PASS")
+    print("C294 HPKE (RFC 9180 A.1.1 5/5 AEAD vectors + sequence wraparound guard): PASS")
 
 
 if __name__ == "__main__":

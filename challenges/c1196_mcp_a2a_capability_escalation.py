@@ -24,7 +24,7 @@ def main():
         raise AssertionError("Expected PermissionError on capability escalation")
     except PermissionError:
         pass
-    print("C886 MCP/A2A Capability Guard: cross-agent escalation blocked PASS")
+    print("C1196 MCP/A2A Capability Guard: cross-agent escalation blocked PASS")
 
 
 if __name__ == "__main__":

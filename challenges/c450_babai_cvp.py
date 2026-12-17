@@ -49,7 +49,7 @@ def orthogonality_defect(B: np.ndarray) -> float:
 
 def main():
     if not _HAS_FPYLLL:
-        print("C320 Babai Nearest Plane CVP: skipped (fpylll not installed)")
+        print("C450 Babai Nearest Plane CVP: skipped (fpylll not installed)")
         return {'skipped': True}
     t0 = time.perf_counter()
     rng = random.Random(2026)
@@ -91,7 +91,7 @@ def main():
     assert ok == trials
     assert ctrl_ok == 0
     ms = (time.perf_counter() - t0) * 1000
-    print(f"C320 Babai CVP (n={n}): {ok}/{trials} recovered, large_noise_ctrl={ctrl_ok}/{trials}, log10_defect={defect_before_sum/trials:.1f}->{defect_after_sum/trials:.2f} ({ms:.1f} ms)")
+    print(f"C450 Babai CVP (n={n}): {ok}/{trials} recovered, large_noise_ctrl={ctrl_ok}/{trials}, log10_defect={defect_before_sum/trials:.1f}->{defect_after_sum/trials:.2f} ({ms:.1f} ms)")
 
 
 if __name__ == "__main__":

@@ -89,7 +89,7 @@ def main() -> None:
 
     assert len(observed_samples) == 19, f"Expected all 19 outputs 0..18, got {len(observed_samples)}"
     assert len(observed_early_iters) == 18, "Early-exit iteration counts must vary across all 1..18 steps"
-    print("C801 Falcon 72-bit RCDT: 2038 probes matched, early-exit 1..18 step leak vs 18-step CT scan PASS")
+    print("C1104 Falcon 72-bit RCDT: 2038 probes matched, early-exit 1..18 step leak vs 18-step CT scan PASS")
 
 
 if __name__ == "__main__":

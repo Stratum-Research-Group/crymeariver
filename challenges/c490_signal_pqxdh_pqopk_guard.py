@@ -22,7 +22,7 @@ def main() -> None:
     store = PQXDHPrekeyStore({101, 102})
     assert store.consume_pqopk(101)
     assert not store.consume_pqopk(101)
-    print("C340 Signal PQXDH One-Time PQOPK Guard: verified PASS")
+    print("C490 Signal PQXDH One-Time PQOPK Guard: verified PASS")
 
 
 if __name__ == "__main__":

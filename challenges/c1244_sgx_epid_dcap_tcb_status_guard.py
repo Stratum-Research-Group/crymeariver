@@ -16,7 +16,7 @@ def main() -> None:
     assert accept_sgx_tcb("UpToDate")
     assert not accept_sgx_tcb("OutOfDate")
     assert not accept_sgx_tcb("Revoked")
-    print("C934 Intel SGX DCAP TCB_STATUS Guard: verified PASS")
+    print("C1244 Intel SGX DCAP TCB_STATUS Guard: verified PASS")
 
 
 if __name__ == "__main__":

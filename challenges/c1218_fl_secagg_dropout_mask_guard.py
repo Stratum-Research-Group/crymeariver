@@ -14,7 +14,7 @@ def can_unmask_aggregate(surviving_clients: int, threshold_t: int, total_clients
 def main() -> None:
     assert can_unmask_aggregate(surviving_clients=7, threshold_t=5, total_clients=10)
     assert not can_unmask_aggregate(surviving_clients=3, threshold_t=5, total_clients=10)
-    print("C908 FL Secure-Aggregation Dropout Threshold Guard: verified PASS")
+    print("C1218 FL Secure-Aggregation Dropout Threshold Guard: verified PASS")
 
 
 if __name__ == "__main__":

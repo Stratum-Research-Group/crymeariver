@@ -62,14 +62,14 @@ def main():
         f = pollard_rho_brent(N, seed=42)
         ms = (time.perf_counter() - t0) * 1000
         assert f is not None and N % f == 0 and 1 < f < N
-        print(f"C235 {label} ({len(str(N))} digits): {N} -> {f} x {N // f} ({ms:.2f} ms)")
+        print(f"C337 {label} ({len(str(N))} digits): {N} -> {f} x {N // f} ({ms:.2f} ms)")
 
     # Negative control: 128-bit RSA semiprime resists bounded Pollard-rho budget
     p_ctrl = 18446744073709551557
     q_ctrl = 18446744073709551533
     ctrl_f = pollard_rho_brent(p_ctrl * q_ctrl, seed=42, max_iters=2000)
     assert ctrl_f is None, f"Unexpectedly factored 128-bit control: {ctrl_f}"
-    print("C235 128-bit control (bounded budget=2000): factored=0/1 PASS")
+    print("C337 128-bit control (bounded budget=2000): factored=0/1 PASS")
 
 
 if __name__ == "__main__":

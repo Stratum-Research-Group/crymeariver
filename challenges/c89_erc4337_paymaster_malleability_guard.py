@@ -17,7 +17,7 @@ def main() -> None:
     s_high = SECP256K1_N - s_low
     assert verify_userop_low_s(s_low)
     assert not verify_userop_low_s(s_high)
-    print("C53 ERC-4337 Paymaster Low-S Malleability Guard: verified PASS")
+    print("C89 ERC-4337 Paymaster Low-S Malleability Guard: verified PASS")
 
 
 if __name__ == "__main__":

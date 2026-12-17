@@ -94,7 +94,7 @@ def main():
     assert ok >= 4, f"C294 failed: ok={ok}/{trials}, ctrl={prime_ctrl}/{trials}"
     assert prime_ctrl == 0, f"C294 failed: ok={ok}/{trials}, ctrl={prime_ctrl}/{trials}"
     ms = (time.perf_counter() - t0) * 1000
-    print(f"C294 Lenstra ECM (20-bit factor in 120-bit N): {ok}/{trials} factored, prime_ctrl={prime_ctrl}/{trials} ({ms:.1f} ms)")
+    print(f"C396 Lenstra ECM (20-bit factor in 120-bit N): {ok}/{trials} factored, prime_ctrl={prime_ctrl}/{trials} ({ms:.1f} ms)")
 
 
 if __name__ == "__main__":

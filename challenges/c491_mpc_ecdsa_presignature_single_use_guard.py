@@ -24,7 +24,7 @@ def main() -> None:
     pool = PresignaturePool(2)
     assert pool.take(0)
     assert not pool.take(0)
-    print("C341 Threshold ECDSA Presignature Single-Use Guard: verified PASS")
+    print("C491 Threshold ECDSA Presignature Single-Use Guard: verified PASS")
 
 
 if __name__ == "__main__":

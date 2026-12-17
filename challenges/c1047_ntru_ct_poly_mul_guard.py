@@ -23,7 +23,7 @@ def main() -> None:
     r2, ops2 = ct_poly_mul_mod_q([1, 2, 3, 4], [1, 2, 3, 4], q=2048)
     assert ops1 == 16 and ops2 == 16
     assert r1 == [0] * 7 and r2 != r1
-    print("C744 NTRU Constant-Time Polynomial Multiplication Guard: verified PASS")
+    print("C1047 NTRU Constant-Time Polynomial Multiplication Guard: verified PASS")
 
 
 if __name__ == "__main__":

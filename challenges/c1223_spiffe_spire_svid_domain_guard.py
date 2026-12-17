@@ -16,7 +16,7 @@ def main() -> None:
     assert verify_spiffe_svid("spiffe://prod.corp/ns/payments/sa/api", "prod.corp")
     assert not verify_spiffe_svid("spiffe://evil.corp/ns/payments/sa/api", "prod.corp")
     assert not verify_spiffe_svid("spiffe://prod.corp.evil/sa/api", "prod.corp")
-    print("C913 SPIFFE/SPIRE SVID Trust-Domain Pinning Guard: verified PASS")
+    print("C1223 SPIFFE/SPIRE SVID Trust-Domain Pinning Guard: verified PASS")
 
 
 if __name__ == "__main__":

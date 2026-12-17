@@ -23,7 +23,7 @@ def main() -> None:
     assert nv.increment(11)
     assert not nv.increment(11)
     assert not nv.increment(9)
-    print("C919 TPM 2.0 NV Monotonic Counter Guard: verified PASS")
+    print("C1229 TPM 2.0 NV Monotonic Counter Guard: verified PASS")
 
 
 if __name__ == "__main__":

@@ -36,7 +36,7 @@ def main() -> None:
     assert validate_id_token_with_access_token(valid_claims, OIDC_SPEC_ACCESS_TOKEN)
     assert not validate_id_token_with_access_token(valid_claims, "attacker-substituted-access-token")
     assert not validate_id_token_with_access_token({"sub": "248289761001"}, OIDC_SPEC_ACCESS_TOKEN)
-    print("C883 OIDC at_hash (OIDC Core A.1 KAT + substitution/omission rejection): PASS")
+    print("C1193 OIDC at_hash (OIDC Core A.1 KAT + substitution/omission rejection): PASS")
 
 
 if __name__ == "__main__":

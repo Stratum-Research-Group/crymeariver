@@ -97,7 +97,7 @@ def main() -> None:
     assert not verify_dpop_jwt(RFC9449_FIG2_DPOP_JWT, "POST", htu, "wrong-jkt", set())
     tampered = RFC9449_FIG2_DPOP_JWT[:-2] + ("AA" if not RFC9449_FIG2_DPOP_JWT.endswith("AA") else "BB")
     assert not verify_dpop_jwt(tampered, "POST", htu, RFC9449_SEC61_JKT, set())
-    print("C1018 OAuth2 DPoP (RFC 9449 Fig.2 ES256 + Sec.6.1 jkt): verified & replay/binding guards PASS")
+    print("C1328 OAuth2 DPoP (RFC 9449 Fig.2 ES256 + Sec.6.1 jkt): verified & replay/binding guards PASS")
 
 
 if __name__ == "__main__":

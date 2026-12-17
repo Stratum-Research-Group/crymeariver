@@ -15,7 +15,7 @@ def main() -> None:
     assert verify_webauthn_origin("https://app.example", "https://app.example", cross_origin=False)
     assert not verify_webauthn_origin("https://app.example", "https://app.example", cross_origin=True)
     assert not verify_webauthn_origin("https://evil.example", "https://app.example", cross_origin=False)
-    print("C916 FIDO2 Cross-Origin Iframe & Origin Guard: verified PASS")
+    print("C1226 FIDO2 Cross-Origin Iframe & Origin Guard: verified PASS")
 
 
 if __name__ == "__main__":

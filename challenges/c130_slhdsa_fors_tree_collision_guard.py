@@ -17,7 +17,7 @@ def main() -> None:
     s = b"\xaa" * 16
     assert fors_leaf_digest(s, 0, 5) != fors_leaf_digest(s, 1, 5)
     assert fors_leaf_digest(s, 0, 5) != fors_leaf_digest(s, 0, 6)
-    print("C78 SLH-DSA FORS Tree-Index Domain Guard: verified PASS")
+    print("C130 SLH-DSA FORS Tree-Index Domain Guard: verified PASS")
 
 
 if __name__ == "__main__":

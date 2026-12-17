@@ -17,7 +17,7 @@ def main() -> None:
     ct_memzero(secret_buf)
     assert all(b == 0 for b in secret_buf)
     assert len(secret_buf) == 32
-    print("C745 Constant-Time Secret-Buffer Zeroization Guard: verified PASS")
+    print("C1048 Constant-Time Secret-Buffer Zeroization Guard: verified PASS")
 
 
 if __name__ == "__main__":

@@ -17,7 +17,7 @@ def verify_acme_key_auth(presented: str, token: str, jwk_thumbprint: str) -> boo
 def main() -> None:
     assert verify_acme_key_auth("tok-123.jkt-xyz", "tok-123", "jkt-xyz")
     assert not verify_acme_key_auth("tok-123.jkt-evil", "tok-123", "jkt-xyz")
-    print("C929 ACME keyAuthorization Binding Guard: verified PASS")
+    print("C1239 ACME keyAuthorization Binding Guard: verified PASS")
 
 
 if __name__ == "__main__":

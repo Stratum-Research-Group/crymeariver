@@ -115,7 +115,7 @@ def boneh_durfee_test(bits: int = 512, delta: float = 0.27, trials: int | None =
 
     ms = (time.time() - t0) * 1000
     assert ok == trials and ctrl_ok == 0, f"ok={ok}/{trials}, ctrl_ok={ctrl_ok}/{trials}"
-    print(f"C332 Boneh-Durfee ({bits}-bit, delta={delta:.2f}, seed=2026): {ok}/{trials} recovered (bounds_contain={bounds_ok}/{trials}), full_d_ctrl={ctrl_ok}/{trials} PASS ({ms:.1f} ms)")
+    print(f"C462 Boneh-Durfee ({bits}-bit, delta={delta:.2f}, seed=2026): {ok}/{trials} recovered (bounds_contain={bounds_ok}/{trials}), full_d_ctrl={ctrl_ok}/{trials} PASS ({ms:.1f} ms)")
 
 
 import os

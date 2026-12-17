@@ -43,7 +43,7 @@ def main() -> None:
     except ValueError:
         replayed = True
     assert replayed, "Replayed DMA bounce-buffer packet must be rejected"
-    print("C1021 Confidential GPU PCIe DMA Anti-Replay (AES-256-GCM): PASS")
+    print("C1331 Confidential GPU PCIe DMA Anti-Replay (AES-256-GCM): PASS")
 
 
 if __name__ == "__main__":

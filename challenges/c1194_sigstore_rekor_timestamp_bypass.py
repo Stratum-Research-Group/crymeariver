@@ -11,7 +11,7 @@ def verify_rekor_time(integrated_time: int, not_before: int, not_after: int) -> 
 def main():
     assert verify_rekor_time(150, 100, 200)
     assert not verify_rekor_time(250, 100, 200)
-    print("C884 Sigstore Rekor Time: expired cert signing time rejected PASS")
+    print("C1194 Sigstore Rekor Time: expired cert signing time rejected PASS")
 
 
 if __name__ == "__main__":

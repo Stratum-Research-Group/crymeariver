@@ -19,7 +19,7 @@ if str(_ROOT) not in sys.path:
 
 def main():
     if not (_ROOT / "libcrypto_kernels.so").exists():
-        print("C762 Constant-Time C++20 eq/lt_u64: skipped (libcrypto_kernels.so not built)")
+        print("C1065 Constant-Time C++20 eq/lt_u64: skipped (libcrypto_kernels.so not built)")
         return {"skipped": True}
     from kernels_ctypes import ct_eq_u64, ct_lt_u64
 
@@ -39,7 +39,7 @@ def main():
         assert ct_lt_u64(a, b) == int(a < b)
 
     ms = (time.perf_counter() - t0) * 1000
-    print(f"C762 Constant-Time C++20 eq/lt_u64: {trials}/{trials} + 36 edges exact PASS ({ms:.1f} ms)")
+    print(f"C1065 Constant-Time C++20 eq/lt_u64: {trials}/{trials} + 36 edges exact PASS ({ms:.1f} ms)")
     return {"trials": trials}
 
 

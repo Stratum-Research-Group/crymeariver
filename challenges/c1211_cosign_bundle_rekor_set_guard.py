@@ -16,7 +16,7 @@ def main() -> None:
     assert verify_cosign_bundle(True, True, True)
     assert not verify_cosign_bundle(True, False, True)
     assert not verify_cosign_bundle(False, True, True)
-    print("C901 Cosign Bundle Rekor SET & Inclusion Guard: verified PASS")
+    print("C1211 Cosign Bundle Rekor SET & Inclusion Guard: verified PASS")
 
 
 if __name__ == "__main__":

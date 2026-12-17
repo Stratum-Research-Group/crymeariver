@@ -24,7 +24,7 @@ except ImportError:
 
 def main():
     if not (_ROOT / "libcrypto_kernels.so").exists():
-        print("C757 Constant-Time S-Box: skipped (libcrypto_kernels.so not built)")
+        print("C1060 Constant-Time S-Box: skipped (libcrypto_kernels.so not built)")
         return {'skipped': True}
     from kernels_ctypes import bench_sbox_ct, dudect_sbox_t, sbox_ct_lookup
 

@@ -27,7 +27,7 @@ def main() -> None:
     assert verify_cca_realm_token(chal, chal, rim_ok, {rim_ok})
     assert not verify_cca_realm_token(b"\x00" * 64, chal, rim_ok, {rim_ok})
     assert not verify_cca_realm_token(chal, chal, b"\x99" * 32, {rim_ok})
-    print("C897 Arm CCA Realm Attestation Guard: verified PASS")
+    print("C1207 Arm CCA Realm Attestation Guard: verified PASS")
 
 
 if __name__ == "__main__":

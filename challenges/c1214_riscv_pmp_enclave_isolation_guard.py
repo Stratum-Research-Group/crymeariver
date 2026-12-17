@@ -17,7 +17,7 @@ def main() -> None:
     assert verify_pmp_region(0x8000_0000, 0x8100_0000, 0x9000_0000, locked=True)
     assert not verify_pmp_region(0x8000_0000, 0x8100_0000, 0x8050_0000, locked=True)
     assert not verify_pmp_region(0x8000_0000, 0x8100_0000, 0x9000_0000, locked=False)
-    print("C904 RISC-V PMP Enclave Memory Isolation Guard: verified PASS")
+    print("C1214 RISC-V PMP Enclave Memory Isolation Guard: verified PASS")
 
 
 if __name__ == "__main__":

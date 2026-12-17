@@ -19,7 +19,7 @@ def main() -> None:
     k2 = derive_webauthn_prf(sec, "app2.example", b"salt1")
     assert k1 != k2
     assert len(k1) == 32
-    print("C899 WebAuthn PRF Extension Domain-Separation Guard: verified PASS")
+    print("C1209 WebAuthn PRF Extension Domain-Separation Guard: verified PASS")
 
 
 if __name__ == "__main__":

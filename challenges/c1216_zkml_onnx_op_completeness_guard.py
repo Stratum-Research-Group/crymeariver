@@ -16,7 +16,7 @@ def verify_onnx_zk_coverage(graph_ops: list[str]) -> bool:
 def main() -> None:
     assert verify_onnx_zk_coverage(["Conv", "Relu", "MatMul", "Add"])
     assert not verify_onnx_zk_coverage(["Conv", "UnconstrainedCustomOp"])
-    print("C906 zkML ONNX Operator Completeness Guard: verified PASS")
+    print("C1216 zkML ONNX Operator Completeness Guard: verified PASS")
 
 
 if __name__ == "__main__":

@@ -18,7 +18,7 @@ def main():
     assert ct_table_scan(tbl, 2) == 0xCC
     assert ct_table_scan(tbl, 99) == 0
     assert ct_table_scan(tbl, 99) != 0xCC
-    print("C882 PortSmash/Cache-Bank: full-table CT scan PASS")
+    print("C1192 PortSmash/Cache-Bank: full-table CT scan PASS")
 
 
 if __name__ == "__main__":

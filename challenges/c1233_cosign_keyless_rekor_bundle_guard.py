@@ -15,7 +15,7 @@ def main() -> None:
     assert verify_cosign_keyless(True, True, True)
     assert not verify_cosign_keyless(False, True, True)
     assert not verify_cosign_keyless(True, False, True)
-    print("C923 Cosign Keyless Bundle Verification Guard: verified PASS")
+    print("C1233 Cosign Keyless Bundle Verification Guard: verified PASS")
 
 
 if __name__ == "__main__":

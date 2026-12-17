@@ -70,7 +70,7 @@ def main():
 
     assert ok >= 8 and ctrl_ok == 0, f"C240 failed: ok={ok}/{trials}, ctrl={ctrl_ok}/3"
     ms = (time.perf_counter() - t0) * 1000
-    print(f"C240 Pollard Rho DLog (q={q}): {ok}/{trials} recovered, 256-bit_ctrl={ctrl_ok}/3 ({ms:.1f} ms)")
+    print(f"C342 Pollard Rho DLog (q={q}): {ok}/{trials} recovered, 256-bit_ctrl={ctrl_ok}/3 ({ms:.1f} ms)")
 
 
 if __name__ == "__main__":

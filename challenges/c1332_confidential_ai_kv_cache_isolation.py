@@ -22,7 +22,7 @@ def main() -> None:
     except InvalidTag:
         cross_tenant_blocked = True
     assert cross_tenant_blocked
-    print("C1022 Confidential AI KV-Cache Tenant Isolation Guard: verified PASS")
+    print("C1332 Confidential AI KV-Cache Tenant Isolation Guard: verified PASS")
 
 
 if __name__ == "__main__":

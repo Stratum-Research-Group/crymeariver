@@ -23,7 +23,7 @@ def main() -> None:
     ss = b"\x11" * 32
     assert hqc_fo_decaps(z, ct, ct, ss) == ss
     assert hqc_fo_decaps(z, b"\xab" + ct[1:], ct, ss) != ss
-    print("C743 HQC FO Constant-Time Implicit Rejection Guard: verified PASS")
+    print("C1046 HQC FO Constant-Time Implicit Rejection Guard: verified PASS")
 
 
 if __name__ == "__main__":

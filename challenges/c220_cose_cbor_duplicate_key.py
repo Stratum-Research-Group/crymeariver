@@ -93,7 +93,7 @@ def main() -> None:
     except ValueError:
         rejected = True
     assert rejected, "Strict RFC 8949/9052 CBOR parser must reject duplicate map keys"
-    print("C151 COSE/CBOR (RFC 9052 C.2.1 binary vector + RFC 8949 duplicate-key rejection): PASS")
+    print("C220 COSE/CBOR (RFC 9052 C.2.1 binary vector + RFC 8949 duplicate-key rejection): PASS")
 
 
 if __name__ == "__main__":

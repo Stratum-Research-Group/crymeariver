@@ -24,7 +24,7 @@ def main() -> None:
     assert verify_delegated_capability(parent, {"read:repo"}, parent_exp=2000, child_exp=1500)
     assert not verify_delegated_capability(parent, {"read:repo", "write:prod"}, parent_exp=2000, child_exp=1500)
     assert not verify_delegated_capability(parent, {"read:repo"}, parent_exp=2000, child_exp=2500)
-    print("C892 Agentic MCP/A2A Capability Attenuation Guard: verified PASS")
+    print("C1202 Agentic MCP/A2A Capability Attenuation Guard: verified PASS")
 
 
 if __name__ == "__main__":

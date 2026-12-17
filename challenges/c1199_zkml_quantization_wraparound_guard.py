@@ -21,7 +21,7 @@ def main() -> None:
     assert verify_quantized_mac(-128, -128, acc_bits=16) is True
     assert verify_quantized_mac(200, 200, acc_bits=16) is False
     assert verify_quantized_mac(-128, -128, acc_bits=14) is False
-    print("C889 zkML Quantization Wraparound Guard: verified PASS")
+    print("C1199 zkML Quantization Wraparound Guard: verified PASS")
 
 
 if __name__ == "__main__":

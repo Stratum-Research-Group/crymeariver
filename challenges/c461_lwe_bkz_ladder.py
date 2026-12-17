@@ -51,7 +51,7 @@ def solve_lwe_bkz(n: int, m: int, q: int, sigma_bound: int, seed: int) -> bool:
 
 def main():
     if not _HAS_FPYLLL:
-        print("C331 LWE BKZ Ladder: skipped (fpylll not installed)")
+        print("C461 LWE BKZ Ladder: skipped (fpylll not installed)")
         return {'skipped': True}
     import sys
     q = 3329
@@ -60,14 +60,14 @@ def main():
         t0 = time.perf_counter()
         ok = sum(1 for t in range(5) if solve_lwe_bkz(n, m, q, 1, 2026 + t))
         ms = (time.perf_counter() - t0) * 1000
-        print(f"C331 LWE BKZ-20 (n={n}, q={q}, sigma=1): {ok}/5 recovered ({ms:.1f} ms)")
+        print(f"C461 LWE BKZ-20 (n={n}, q={q}, sigma=1): {ok}/5 recovered ({ms:.1f} ms)")
 
     # Negative control: large noise (sigma=200)
     t0 = time.perf_counter()
     ctrl_ok = sum(1 for t in range(5) if solve_lwe_bkz(20, 40, q, 200, 3000 + t))
     ms = (time.perf_counter() - t0) * 1000
     assert ctrl_ok == 0
-    print(f"C331 LWE Large-Noise Control (n=20, sigma=200): {ctrl_ok}/5 recovered ({ms:.1f} ms)")
+    print(f"C461 LWE Large-Noise Control (n=20, sigma=200): {ctrl_ok}/5 recovered ({ms:.1f} ms)")
 
     # Dual Attack (Paper 3: formal-math/lattices/PaperDefs/P03.lean)
     # Find short dual vector v with v^T A = 0 (mod q), then test |<v, b> mod q| < q/4
@@ -109,7 +109,7 @@ def main():
                 dual_unif_hits += 1
     ms = (time.perf_counter() - t0) * 1000
     assert dual_lwe_hits >= 40 and dual_unif_hits <= 10, f"Dual attack separation weak: {dual_lwe_hits}/{dual_trials} vs {dual_unif_hits}/{dual_trials}"
-    print(f"C331 LWE Dual Attack (n={n_d}, m={m_d}, q={q}): lwe_dist={dual_lwe_hits}/{dual_trials}, unif_ctrl={dual_unif_hits}/{dual_trials} ({ms:.1f} ms)")
+    print(f"C461 LWE Dual Attack (n={n_d}, m={m_d}, q={q}): lwe_dist={dual_lwe_hits}/{dual_trials}, unif_ctrl={dual_unif_hits}/{dual_trials} ({ms:.1f} ms)")
 
 
 if __name__ == "__main__":

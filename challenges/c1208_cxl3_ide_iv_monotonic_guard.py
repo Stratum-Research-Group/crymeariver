@@ -24,7 +24,7 @@ def main() -> None:
     assert link.accept_iv(0)
     assert not link.accept_iv(0)
     assert not link.accept_iv(11)
-    print("C898 CXL 3.0 IDE IV-Monotonicity Guard: verified PASS")
+    print("C1208 CXL 3.0 IDE IV-Monotonicity Guard: verified PASS")
 
 
 if __name__ == "__main__":

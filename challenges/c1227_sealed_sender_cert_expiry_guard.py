@@ -16,7 +16,7 @@ def main() -> None:
     assert verify_sealed_sender_cert(1700000000, 1700086400, "signal-root-2026", roots)
     assert not verify_sealed_sender_cert(1700100000, 1700086400, "signal-root-2026", roots)
     assert not verify_sealed_sender_cert(1700000000, 1700086400, "rogue-root", roots)
-    print("C917 Signal Sealed-Sender Cert Expiry Guard: verified PASS")
+    print("C1227 Signal Sealed-Sender Cert Expiry Guard: verified PASS")
 
 
 if __name__ == "__main__":

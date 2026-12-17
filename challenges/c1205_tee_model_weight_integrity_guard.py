@@ -20,7 +20,7 @@ def main() -> None:
     manifest_digest = hashlib.sha256(weights).digest()
     assert verify_model_shard(weights, manifest_digest)
     assert not verify_model_shard(b"tampered-weights-shard-0", manifest_digest)
-    print("C895 Confidential AI TEE Model-Weight Integrity Guard: verified PASS")
+    print("C1205 Confidential AI TEE Model-Weight Integrity Guard: verified PASS")
 
 
 if __name__ == "__main__":

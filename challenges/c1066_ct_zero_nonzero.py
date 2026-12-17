@@ -19,7 +19,7 @@ if str(_ROOT) not in sys.path:
 
 def main():
     if not (_ROOT / "libcrypto_kernels.so").exists():
-        print("C763 Constant-Time C++20 zero/nonzero: skipped (libcrypto_kernels.so not built)")
+        print("C1066 Constant-Time C++20 zero/nonzero: skipped (libcrypto_kernels.so not built)")
         return {"skipped": True}
     from kernels_ctypes import ct_nonzero_u64, ct_zero_u64
 
@@ -36,7 +36,7 @@ def main():
         assert ct_nonzero_u64(x) == int(x != 0)
 
     ms = (time.perf_counter() - t0) * 1000
-    print(f"C763 Constant-Time C++20 zero/nonzero: {trials}/{trials} + 6 edges exact PASS ({ms:.1f} ms)")
+    print(f"C1066 Constant-Time C++20 zero/nonzero: {trials}/{trials} + 6 edges exact PASS ({ms:.1f} ms)")
     return {"trials": trials}
 
 

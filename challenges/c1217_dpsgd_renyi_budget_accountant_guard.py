@@ -23,7 +23,7 @@ def main() -> None:
     acc = RDPAccountantGuard(max_eps=3.0)
     assert acc.step(1.5)
     assert not acc.step(2.0)
-    print("C907 DP-SGD RDP Privacy-Budget Accountant Guard: verified PASS")
+    print("C1217 DP-SGD RDP Privacy-Budget Accountant Guard: verified PASS")
 
 
 if __name__ == "__main__":

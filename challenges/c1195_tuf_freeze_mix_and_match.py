@@ -12,7 +12,7 @@ def main():
     assert verify_tuf_meta(5, 4, 2000, 1500)
     assert not verify_tuf_meta(3, 4, 2000, 1500)  # Rollback
     assert not verify_tuf_meta(5, 4, 1000, 1500)  # Freeze / expired
-    print("C885 TUF Freeze/Rollback: stale & rolled-back metadata rejected PASS")
+    print("C1195 TUF Freeze/Rollback: stale & rolled-back metadata rejected PASS")
 
 
 if __name__ == "__main__":

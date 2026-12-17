@@ -17,7 +17,7 @@ def main() -> None:
     c_ok = "0x1111111111111111111111111111111111111111"
     assert verify_eip712_contract(c_ok, c_ok)
     assert not verify_eip712_contract("0x2222222222222222222222222222222222222222", c_ok)
-    print("C932 EIP-712 verifyingContract Binding Guard: verified PASS")
+    print("C1242 EIP-712 verifyingContract Binding Guard: verified PASS")
 
 
 if __name__ == "__main__":

@@ -28,7 +28,7 @@ def main() -> None:
     assert not par.redeem("urn:ietf:params:oauth:request_uri:abc", "evil-client")
     assert par.redeem("urn:ietf:params:oauth:request_uri:abc", "client-1")
     assert not par.redeem("urn:ietf:params:oauth:request_uri:abc", "client-1")
-    print("C928 OAuth 2.1 PAR request_uri Single-Use Guard: verified PASS")
+    print("C1238 OAuth 2.1 PAR request_uri Single-Use Guard: verified PASS")
 
 
 if __name__ == "__main__":

@@ -59,7 +59,7 @@ def solve_lwe_babai(n: int, m: int, q: int, sigma: int, seed: int) -> bool:
 
 def main():
     if not _HAS_FPYLLL:
-        print("C321 LWE-to-CVP Babai: skipped (fpylll not installed)")
+        print("C451 LWE-to-CVP Babai: skipped (fpylll not installed)")
         return {'skipped': True}
     t0 = time.perf_counter()
     n, m, q = 10, 20, 3329
@@ -69,7 +69,7 @@ def main():
     assert ok >= 8, f"C321 failed: ok={ok}/{trials}, ctrl={ctrl_ok}/{trials}"
     assert ctrl_ok == 0, f"C321 failed: ok={ok}/{trials}, ctrl={ctrl_ok}/{trials}"
     ms = (time.perf_counter() - t0) * 1000
-    print(f"C321 LWE-to-CVP Babai (n={n}, m={m}, q={q}): {ok}/{trials} recovered, large_noise_ctrl={ctrl_ok}/{trials} ({ms:.1f} ms)")
+    print(f"C451 LWE-to-CVP Babai (n={n}, m={m}, q={q}): {ok}/{trials} recovered, large_noise_ctrl={ctrl_ok}/{trials} ({ms:.1f} ms)")
 
 
 if __name__ == "__main__":

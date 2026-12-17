@@ -23,7 +23,7 @@ def main() -> None:
     assert verify_fido_attestation_policy("f8a011f3-8c0a-4d15-8006-17111f9edc7d", "sha256:trusted-fido-mds-root", aaguids, roots)
     assert not verify_fido_attestation_policy("00000000-0000-0000-0000-000000000000", "sha256:trusted-fido-mds-root", aaguids, roots)
     assert not verify_fido_attestation_policy("f8a011f3-8c0a-4d15-8006-17111f9edc7d", "sha256:rogue-ca", aaguids, roots)
-    print("C891 Passkey FIDO2 MDS Attestation Policy Guard: verified PASS")
+    print("C1201 Passkey FIDO2 MDS Attestation Policy Guard: verified PASS")
 
 
 if __name__ == "__main__":

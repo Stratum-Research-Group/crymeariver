@@ -22,7 +22,7 @@ def main():
     assert verify_tool_token(tok, "mcp://tool/fs-read", seen)
     assert not verify_tool_token(tok, "mcp://tool/fs-read", seen)
     assert not verify_tool_token(wrong_aud, "mcp://tool/fs-read", seen)
-    print("C879 MCP Agent Token Replay: cross-audience & replayed jti rejected PASS")
+    print("C1189 MCP Agent Token Replay: cross-audience & replayed jti rejected PASS")
 
 
 if __name__ == "__main__":

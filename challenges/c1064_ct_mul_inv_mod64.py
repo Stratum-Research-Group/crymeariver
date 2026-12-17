@@ -19,7 +19,7 @@ if str(_ROOT) not in sys.path:
 
 def main():
     if not (_ROOT / "libcrypto_kernels.so").exists():
-        print("C761 Constant-Time C++20 mul/inv_mod64: skipped (libcrypto_kernels.so not built)")
+        print("C1064 Constant-Time C++20 mul/inv_mod64: skipped (libcrypto_kernels.so not built)")
         return {"skipped": True}
     from kernels_ctypes import inv_mod64_ct, mul_mod64_ct
 
@@ -35,7 +35,7 @@ def main():
         assert mul_mod64_ct(a, inv_a, p) == 1
 
     ms = (time.perf_counter() - t0) * 1000
-    print(f"C761 Constant-Time C++20 mul/inv_mod64: {trials}/{trials} exact PASS ({ms:.1f} ms)")
+    print(f"C1064 Constant-Time C++20 mul/inv_mod64: {trials}/{trials} exact PASS ({ms:.1f} ms)")
     return {"trials": trials}
 
 

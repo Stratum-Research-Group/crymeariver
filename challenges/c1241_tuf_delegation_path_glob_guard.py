@@ -15,7 +15,7 @@ def main() -> None:
     assert verify_tuf_delegation("wheels/pkg-1.0.whl", "wheels/", sigs=2, threshold=2)
     assert not verify_tuf_delegation("../etc/passwd", "wheels/", sigs=2, threshold=2)
     assert not verify_tuf_delegation("wheels/pkg-1.0.whl", "wheels/", sigs=1, threshold=2)
-    print("C931 TUF Delegation Path & Threshold Guard: verified PASS")
+    print("C1241 TUF Delegation Path & Threshold Guard: verified PASS")
 
 
 if __name__ == "__main__":

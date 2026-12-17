@@ -17,7 +17,7 @@ def main() -> None:
     m = b"\x44" * 48
     assert verify_snp_launch_digest(m, m)
     assert not verify_snp_launch_digest(b"\x00" * 48, m)
-    print("C935 AMD SEV-SNP Launch-Digest Guard: verified PASS")
+    print("C1245 AMD SEV-SNP Launch-Digest Guard: verified PASS")
 
 
 if __name__ == "__main__":

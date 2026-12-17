@@ -16,7 +16,7 @@ def main() -> None:
     assert verify_kms_envelope(5, 3, ctx, {"service": "billing", "env": "prod"})
     assert not verify_kms_envelope(2, 3, ctx, {"service": "billing", "env": "prod"})
     assert not verify_kms_envelope(5, 3, ctx, {"service": "admin", "env": "prod"})
-    print("C902 Cloud KMS Envelope Key-Version & Context Guard: verified PASS")
+    print("C1212 Cloud KMS Envelope Key-Version & Context Guard: verified PASS")
 
 
 if __name__ == "__main__":

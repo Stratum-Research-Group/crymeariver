@@ -79,7 +79,7 @@ def main():
     import os
     so_path = os.path.join(os.path.dirname(os.path.dirname(__file__)), "libcrypto_kernels.so")
     if not os.path.exists(so_path):
-        print("C806 Kocher Timing: skipped (libcrypto_kernels.so not built)")
+        print("C1109 Kocher Timing: skipped (libcrypto_kernels.so not built)")
         return {"skipped": True}
     from kernels_ctypes import dudect_pow_mod64_t
 
@@ -89,7 +89,7 @@ def main():
     ct_msg = f"ct_kernel_|t|={ct_ctrl_t:.2f}"
 
     print(
-        f"C806 Kocher Timing (521-bit modexp): hw=1={ns_low:.0f} ns vs hw=16={ns_high:.0f} ns "
+        f"C1109 Kocher Timing (521-bit modexp): hw=1={ns_low:.0f} ns vs hw=16={ns_high:.0f} ns "
         f"(|t_vuln|={abs(vuln_t):.2f}, ratio={ratio:.2f}x), {bits_matched}/16 bits recovered, {ct_msg}"
     )
 

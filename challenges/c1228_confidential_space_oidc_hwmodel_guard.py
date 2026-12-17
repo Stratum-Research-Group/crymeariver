@@ -19,7 +19,7 @@ def main() -> None:
     assert verify_confidential_space_claims({"hwmodel": "GCP_AMD_SEV_SNP", "swname": "CONFIDENTIAL_SPACE", "secboot": True})
     assert not verify_confidential_space_claims({"hwmodel": "QEMU_EMULATED", "swname": "CONFIDENTIAL_SPACE", "secboot": True})
     assert not verify_confidential_space_claims({"hwmodel": "GCP_INTEL_TDX", "swname": "CONFIDENTIAL_SPACE", "secboot": False})
-    print("C918 Confidential Space OIDC hwmodel/swname Guard: verified PASS")
+    print("C1228 Confidential Space OIDC hwmodel/swname Guard: verified PASS")
 
 
 if __name__ == "__main__":

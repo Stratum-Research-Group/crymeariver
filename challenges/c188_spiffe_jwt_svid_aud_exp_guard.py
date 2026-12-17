@@ -15,7 +15,7 @@ def main() -> None:
     assert verify_jwt_svid("api.prod.corp", "api.prod.corp", exp=2000, now_ts=1500)
     assert not verify_jwt_svid("other.prod.corp", "api.prod.corp", exp=2000, now_ts=1500)
     assert not verify_jwt_svid("api.prod.corp", "api.prod.corp", exp=1000, now_ts=1500)
-    print("C119 SPIFFE JWT-SVID aud & exp Guard: verified PASS")
+    print("C188 SPIFFE JWT-SVID aud & exp Guard: verified PASS")
 
 
 if __name__ == "__main__":

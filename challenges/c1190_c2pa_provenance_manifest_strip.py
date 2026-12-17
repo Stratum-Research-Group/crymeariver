@@ -18,7 +18,7 @@ def main():
     assert verify_c2pa_hard_binding(asset, manifest)
     assert not verify_c2pa_hard_binding(asset, None)
     assert not verify_c2pa_hard_binding(b"tampered-media-frame", manifest)
-    print("C880 C2PA Hard-Binding: stripped manifest & tampered asset rejected PASS")
+    print("C1190 C2PA Hard-Binding: stripped manifest & tampered asset rejected PASS")
 
 
 if __name__ == "__main__":

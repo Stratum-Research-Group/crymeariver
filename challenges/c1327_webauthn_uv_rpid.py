@@ -67,7 +67,7 @@ def main() -> None:
     parent_ad = build_authenticator_data("example.com", flags=0x05, sign_count=3)
     parent_sig = sk.sign(parent_ad + c_hash, ec.ECDSA(hashes.SHA256()))
     assert not verify_webauthn_assertion(parent_ad, client_json, parent_sig, pk, rp, require_uv=True)
-    print("C1017 WebAuthn (W3C 37B authenticatorData + P-256 ECDSA + UV/rpIdHash guard): PASS")
+    print("C1327 WebAuthn (W3C 37B authenticatorData + P-256 ECDSA + UV/rpIdHash guard): PASS")
 
 
 if __name__ == "__main__":

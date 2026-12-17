@@ -17,7 +17,7 @@ def main() -> None:
     assert not allow_hsm_key_export(cka_sensitive=True, cka_extractable=False, trusted_wrap=True)
     assert not allow_hsm_key_export(cka_sensitive=False, cka_extractable=True, trusted_wrap=False)
     assert allow_hsm_key_export(cka_sensitive=False, cka_extractable=True, trusted_wrap=True)
-    print("C226 PKCS#11 HSM CKA_EXTRACTABLE Policy Guard: verified PASS")
+    print("C328 PKCS#11 HSM CKA_EXTRACTABLE Policy Guard: verified PASS")
 
 
 if __name__ == "__main__":

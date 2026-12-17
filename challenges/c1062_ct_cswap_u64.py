@@ -19,7 +19,7 @@ if str(_ROOT) not in sys.path:
 
 def main():
     if not (_ROOT / "libcrypto_kernels.so").exists():
-        print("C759 Constant-Time C++20 cswap: skipped (libcrypto_kernels.so not built)")
+        print("C1062 Constant-Time C++20 cswap: skipped (libcrypto_kernels.so not built)")
         return {"skipped": True}
     from challenges._common import interleaved_timing
     from kernels_ctypes import ct_cswap_u64
@@ -45,7 +45,7 @@ def main():
     assert abs(ct_t) < 6.0, f"CT cswap Welch |t| out of bounds: {abs(ct_t):.2f}"
     ms = (time.perf_counter() - t0) * 1000
     print(
-        f"C759 Constant-Time C++20 cswap: {trials}/{trials} exact, "
+        f"C1062 Constant-Time C++20 cswap: {trials}/{trials} exact, "
         f"welch_|t|={abs(ct_t):.2f} (ratio={ratio:.2f}x) PASS ({ms:.1f} ms)"
     )
 

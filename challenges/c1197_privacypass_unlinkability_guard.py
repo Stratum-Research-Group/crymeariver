@@ -19,7 +19,7 @@ def main() -> None:
     assert verify_privacypass_key_policy("kid-2026-w50", keys, min_cohort_size=1000, cohort_size=5000)
     assert not verify_privacypass_key_policy("kid-user-42", keys, min_cohort_size=1000, cohort_size=5000)
     assert not verify_privacypass_key_policy("kid-2026-w50", keys, min_cohort_size=1000, cohort_size=1)
-    print("C887 Privacy Pass Unlinkability Guard: verified PASS")
+    print("C1197 Privacy Pass Unlinkability Guard: verified PASS")
 
 
 if __name__ == "__main__":

@@ -17,7 +17,7 @@ def main() -> None:
     ok = b"\x11" * 16
     assert verify_redundant_exec(ok, ok)
     assert not verify_redundant_exec(ok, b"\x12" + ok[1:])
-    print("C831 Hardware Laser FI Redundant-Execution Guard: verified PASS")
+    print("C1137 Hardware Laser FI Redundant-Execution Guard: verified PASS")
 
 
 if __name__ == "__main__":

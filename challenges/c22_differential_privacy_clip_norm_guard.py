@@ -20,7 +20,7 @@ def main() -> None:
     norm_after = sum(g * g for g in clipped) ** 0.5
     assert abs(norm_after - 1.0) < 1e-9
     assert clip_gradient_l2([0.3, 0.4], max_norm=1.0) == [0.3, 0.4]
-    print("C12 Differential Privacy Gradient L2-Clipping Guard: verified PASS")
+    print("C22 Differential Privacy Gradient L2-Clipping Guard: verified PASS")
 
 
 if __name__ == "__main__":

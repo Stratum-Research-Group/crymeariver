@@ -17,7 +17,7 @@ def main():
     assert safe_masked_lookup(table, 2) == 30
     assert safe_masked_lookup(table, 999) == 0
     assert safe_masked_lookup(table, 999) != 30
-    print("C881 Spectre-v1 Guard: branchless index masking PASS")
+    print("C1191 Spectre-v1 Guard: branchless index masking PASS")
 
 
 if __name__ == "__main__":

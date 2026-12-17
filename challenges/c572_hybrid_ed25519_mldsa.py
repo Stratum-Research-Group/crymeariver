@@ -28,7 +28,7 @@ def verify_hybrid(ed_pub, ml_pk, msg: bytes, sig_ed: bytes, sig_ml: bytes) -> bo
 
 def main():
     if not _HAS_DILITHIUM:
-        print("C422 Hybrid Ed25519+ML-DSA-65: skipped (dilithium-py not installed)")
+        print("C572 Hybrid Ed25519+ML-DSA-65: skipped (dilithium-py not installed)")
         return {'skipped': True}
     t0 = time.perf_counter()
     ed_priv = ed25519.Ed25519PrivateKey.generate()
@@ -53,7 +53,7 @@ def main():
     assert ok == trials
     assert tamper_ctrl == 0
     ms = (time.perf_counter() - t0) * 1000
-    print(f"C422 Hybrid Ed25519+ML-DSA-65 Sig: {ok}/{trials} verified PASS, tamper_bypass={tamper_ctrl}/{trials} ({ms:.1f} ms)")
+    print(f"C572 Hybrid Ed25519+ML-DSA-65 Sig: {ok}/{trials} verified PASS, tamper_bypass={tamper_ctrl}/{trials} ({ms:.1f} ms)")
 
 
 if __name__ == "__main__":

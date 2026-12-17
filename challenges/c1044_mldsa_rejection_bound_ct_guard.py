@@ -24,7 +24,7 @@ def main() -> None:
     ok2, s2 = ct_check_z_norm([100, -20, 30, -40], bound=100)
     assert ok1 is True and ok2 is False
     assert s1 == 4 and s2 == 4, "Norm check must scan all coefficients without early exit"
-    print("C741 ML-DSA Constant-Time ||z||_inf Norm Check: verified PASS")
+    print("C1044 ML-DSA Constant-Time ||z||_inf Norm Check: verified PASS")
 
 
 if __name__ == "__main__":

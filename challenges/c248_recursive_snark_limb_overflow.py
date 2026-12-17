@@ -12,7 +12,7 @@ def verify_nonnative_limb_range(limbs: list[int], limb_bits: int = 88) -> bool:
 def main():
     assert verify_nonnative_limb_range([1, (1 << 88) - 1, 0])
     assert not verify_nonnative_limb_range([1, 1 << 88, 0])
-    print("C163 Recursive SNARK Limbs: out-of-range 88-bit limb rejected PASS")
+    print("C248 Recursive SNARK Limbs: out-of-range 88-bit limb rejected PASS")
 
 
 if __name__ == "__main__":
