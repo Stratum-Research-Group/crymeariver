@@ -29,16 +29,30 @@ jobs:
           python3 crymeariver_cli.py audit-repo
           python3 crymeariver_cli.py check-docs
           python3 crymeariver_cli.py audit-depth
-      - name: Build and run C++20 kernels, CT asm gate, sanitizers & unit tests
-        run: |
-          make clean && make all && make verify-ct-asm && make test-sanitizers && make fuzz-smoke && make test-corpora
-          python3 crymeariver_cli.py audit-depth --exec
-          python3 crymeariver_cli.py audit-mutation --jobs 4
-          python3 tests/test_differential.py
-          python3 challenges/run_all.py --fast --json --summary --jobs 4 --seed 1337
-          make check-results
-          make test
-          python3 crymeariver_cli.py profile --top 10
+      - name: Build C++20 kernels
+        run: make clean && make all
+      - name: CT asm gate
+        run: make verify-ct-asm
+      - name: Sanitizers
+        run: make test-sanitizers
+      - name: Fuzz smoke
+        run: make fuzz-smoke
+      - name: Corpora
+        run: make test-corpora
+      - name: AST depth gate (executes every attack script)
+        run: python3 crymeariver_cli.py audit-depth --exec
+      - name: Mutation gate
+        run: python3 crymeariver_cli.py audit-mutation --jobs 4
+      - name: Differential and TVLA
+        run: python3 tests/test_differential.py
+      - name: Full suite run
+        run: python3 challenges/run_all.py --fast --json --summary --jobs 4 --seed 1337
+      - name: Results freshness
+        run: make check-results
+      - name: Unit and smoke tests
+        run: make test
+      - name: Profile
+        run: python3 crymeariver_cli.py profile --top 10
       - name: Run P-384 HNP tests
         timeout-minutes: 15
         run: pytest tests/test_all.py -k hnp -v
