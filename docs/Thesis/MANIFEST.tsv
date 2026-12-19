@@ -1,0 +1,46 @@
+path	kind	element	items	source
+README.md	index	the single ordered index	1370	all of the below
+Volume-I-Classical-and-Symmetric/chapters/01-CLS-classic-ciphers.md	chapter	Volume I chapter 1	21	renumber-map.csv (block, tier) + CHALLENGE_WEAKNESSES.md (title, kind)
+Volume-I-Classical-and-Symmetric/chapters/02-BLK-block-ciphers-modes-and-fpe.md	chapter	Volume I chapter 2	67	renumber-map.csv (block, tier) + CHALLENGE_WEAKNESSES.md (title, kind)
+Volume-I-Classical-and-Symmetric/chapters/03-STR-stream-ciphers-and-prng-state.md	chapter	Volume I chapter 3	36	renumber-map.csv (block, tier) + CHALLENGE_WEAKNESSES.md (title, kind)
+Volume-I-Classical-and-Symmetric/chapters/04-HSH-hash-functions.md	chapter	Volume I chapter 4	56	renumber-map.csv (block, tier) + CHALLENGE_WEAKNESSES.md (title, kind)
+Volume-I-Classical-and-Symmetric/chapters/05-MAC-macs-kdfs-and-commitments.md	chapter	Volume I chapter 5	67	renumber-map.csv (block, tier) + CHALLENGE_WEAKNESSES.md (title, kind)
+Volume-I-Classical-and-Symmetric/chapters/06-AEAD-authenticated-encryption-and-nonce-misuse.md	chapter	Volume I chapter 6	78	renumber-map.csv (block, tier) + CHALLENGE_WEAKNESSES.md (title, kind)
+Volume-I-Classical-and-Symmetric/README.md	volume	Volume I	325	PLAN.md cut + renumber-map.csv counts
+Volume-II-Public-Key/chapters/01-RSA-rsa-and-integer-factorisation.md	chapter	Volume II chapter 1	116	renumber-map.csv (block, tier) + CHALLENGE_WEAKNESSES.md (title, kind)
+Volume-II-Public-Key/chapters/02-COP-coppersmith-lattices-and-hnp.md	chapter	Volume II chapter 2	41	renumber-map.csv (block, tier) + CHALLENGE_WEAKNESSES.md (title, kind)
+Volume-II-Public-Key/chapters/03-ECC-elliptic-curves-and-ecdlp.md	chapter	Volume II chapter 3	141	renumber-map.csv (block, tier) + CHALLENGE_WEAKNESSES.md (title, kind)
+Volume-II-Public-Key/chapters/04-PAIR-pairings-isogenies-and-finite-field-dlog.md	chapter	Volume II chapter 4	33	renumber-map.csv (block, tier) + CHALLENGE_WEAKNESSES.md (title, kind)
+Volume-II-Public-Key/README.md	volume	Volume II	331	PLAN.md cut + renumber-map.csv counts
+Volume-III-Post-Quantum-and-Proof-Systems/chapters/01-LAT-lattices-lwe-and-kems.md	chapter	Volume III chapter 1	103	renumber-map.csv (block, tier) + CHALLENGE_WEAKNESSES.md (title, kind)
+Volume-III-Post-Quantum-and-Proof-Systems/chapters/02-CODE-code-based-and-multivariate.md	chapter	Volume III chapter 2	12	renumber-map.csv (block, tier) + CHALLENGE_WEAKNESSES.md (title, kind)
+Volume-III-Post-Quantum-and-Proof-Systems/chapters/03-HBS-hash-based-and-stateful-signatures.md	chapter	Volume III chapter 3	16	renumber-map.csv (block, tier) + CHALLENGE_WEAKNESSES.md (title, kind)
+Volume-III-Post-Quantum-and-Proof-Systems/chapters/04-ZK-zero-knowledge-and-verifiable-computation.md	chapter	Volume III chapter 4	92	renumber-map.csv (block, tier) + CHALLENGE_WEAKNESSES.md (title, kind)
+Volume-III-Post-Quantum-and-Proof-Systems/README.md	volume	Volume III	223	PLAN.md cut + renumber-map.csv counts
+Volume-IV-Systems-and-Multiparty/chapters/01-MPC-mpc-and-threshold-signing.md	chapter	Volume IV chapter 1	67	renumber-map.csv (block, tier) + CHALLENGE_WEAKNESSES.md (title, kind)
+Volume-IV-Systems-and-Multiparty/chapters/02-PROT-protocol-cryptanalysis.md	chapter	Volume IV chapter 2	88	renumber-map.csv (block, tier) + CHALLENGE_WEAKNESSES.md (title, kind)
+Volume-IV-Systems-and-Multiparty/chapters/03-SC-side-channel-and-constant-time.md	chapter	Volume IV chapter 3	83	renumber-map.csv (block, tier) + CHALLENGE_WEAKNESSES.md (title, kind)
+Volume-IV-Systems-and-Multiparty/chapters/04-HW-faults-glitching-and-probing.md	chapter	Volume IV chapter 4	30	renumber-map.csv (block, tier) + CHALLENGE_WEAKNESSES.md (title, kind)
+Volume-IV-Systems-and-Multiparty/chapters/05-CHN-multi-stage-exploit-chains.md	chapter	Volume IV chapter 5	20	renumber-map.csv (block, tier) + CHALLENGE_WEAKNESSES.md (title, kind)
+Volume-IV-Systems-and-Multiparty/chapters/06-META-suite-meta-gates-and-benchmarks.md	chapter	Volume IV chapter 6	13	renumber-map.csv (block, tier) + CHALLENGE_WEAKNESSES.md (title, kind)
+Volume-IV-Systems-and-Multiparty/README.md	volume	Volume IV	301	PLAN.md cut + renumber-map.csv counts
+Companion-Retained-Platform-Items/chapters/01-RET-retained-platform-and-identity-items.md	chapter	Companion chapter 1	190	renumber-map.csv (block, tier) + CHALLENGE_WEAKNESSES.md (title, kind)
+Companion-Retained-Platform-Items/README.md	companion	Companion volume	190	PLAN.md cut + renumber-map.csv counts
+front-matter/00-half-title.md	front matter	half title	0	plan
+front-matter/01-title-page.md	front matter	title page	0	series title + plan
+front-matter/02-copyright-and-licence.md	front matter	copyright and licence	0	LICENSE, CITATION.cff
+front-matter/03-series-page.md	front matter	series page	0	plan + repo counts
+front-matter/04-preface.md	front matter	preface (stub, not written)	0	none
+front-matter/05-how-to-read-this-book.md	front matter	how to read	0	README, registry
+front-matter/06-abbreviations-and-notation.md	front matter	abbreviations and block codes	0	README, GLOSSARY
+plates/README.md	plates	interior plates index	0	memory + delivery records
+covers/README.md	covers	covers index	0	assets/ + delivery records
+back-matter/01-references.md	back matter	references	0	paper/references.bib, docs/
+back-matter/02-glossary.md	back matter	glossary	0	docs/GLOSSARY.md
+back-matter/03-claims-and-evidence.md	back matter	claims and evidence	0	RESULTS.md, PCA_REPORT.md
+back-matter/04-item-index.md	back matter	item index	1370	CHALLENGE_WEAKNESSES.md
+back-matter/05-cve-index.md	back matter	CVE index	13	docs/CVE_INDEX.md, cves.json
+back-matter/06-reproducibility.md	back matter	reproducibility	0	REPRODUCIBILITY.md
+PLAN.md	index	the four-volume plan, recorded	1370	memory decision 2026-12-11 + 2026-12-17 rebuild
+PROVENANCE.md	index	provenance of every element	0	repo + work log
+DECISIONS.md	index	decisions and open calls	0	this build
