@@ -522,7 +522,7 @@ def test_c156_to_c162_smoke():
         import pytest
 
         pytest.skip("fpylll not installed")
-    assert r161["recovered"] >= 8 and r161["high_density_ctrl"] == 0
+    assert r161["recovered"] == 10 and r161["high_density_ctrl"] == 0
     r162 = c162.main()
     assert r162["factored"] == 20 and r162["wrong_phi_ctrl"] == 0
 

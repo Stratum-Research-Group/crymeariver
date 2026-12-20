@@ -13,7 +13,13 @@ Lagarias-Odlyzko lattice:
 
 KIND = "attack"
 import math
-import secrets
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+from challenges._common import seeded_rng
 try:
     from fpylll import IntegerMatrix, LLL
 except ImportError:
@@ -21,17 +27,19 @@ except ImportError:
     LLL = None
 
 
-def gen_merkle_hellman(n: int = 24):
+def gen_merkle_hellman(n: int = 24, rng=None):
+    if rng is None:
+        rng = seeded_rng(10454)
     w = []
     total = 0
     for _ in range(n):
-        nxt = total + secrets.randbelow(16) + 1
+        nxt = total + rng.randrange(16) + 1
         w.append(nxt)
         total += nxt
-    q = total + secrets.randbelow(1 << 40) + (1 << 38)
-    r = secrets.randbelow(q - 2) + 2
+    q = total + rng.randrange(1 << 40) + (1 << 38)
+    r = rng.randrange(q - 2) + 2
     while math.gcd(r, q) != 1:
-        r = secrets.randbelow(q - 2) + 2
+        r = rng.randrange(q - 2) + 2
     pub = [(r * wi) % q for wi in w]
     return pub
 
@@ -70,15 +78,16 @@ def main():
     recovered = 0
     high_density_ctrl = 0
 
+    rng = seeded_rng(10454)
     for _ in range(trials):
-        pub = gen_merkle_hellman(n)
-        msg = [secrets.randbits(1) for _ in range(n)]
+        pub = gen_merkle_hellman(n, rng=rng)
+        msg = [rng.getrandbits(1) for _ in range(n)]
         target = sum(m * a for m, a in zip(msg, pub))
         if lll_knapsack_solve(pub, target) == msg:
             recovered += 1
 
         # Control: high-density random weights (density d = n / log2(max) = 24 / 12 = 2.0 >> 0.94)
-        hd_pub = [secrets.randbelow(1 << 12) + 1 for _ in range(n)]
+        hd_pub = [rng.randrange(1 << 12) + 1 for _ in range(n)]
         hd_target = sum(m * a for m, a in zip(msg, hd_pub))
         if lll_knapsack_solve(hd_pub, hd_target) == msg:
             high_density_ctrl += 1
