@@ -12,6 +12,12 @@ CHALLENGE_RE = re.compile(r"^c(\d+)([a-z]?)_(.+)\.(py|sage)$")
 FAST_SKIP_PREFIXES = ()
 FAST_FLAG_PREFIXES = ("c338_", "c459_", "c412_", "c388_", "c461_", "c413_", "c1075_", "c1077_", "c723_")
 TIMING_SENSITIVE_PREFIXES = ("c1109_", "c1110_", "c1060_", "c1111_", "c1062_", "c723_")
+
+# Skip reasons run_all.py writes into RESULTS.json. The integrity gate matches on
+# these strings, so they live here rather than being repeated in both places.
+TIMING_SKIP_REASON = "timing-sensitive: run by `make test-timing`, not the blocking path"
+FAST_SKIP_REASON = "skipped in --fast mode"
+SAGE_SKIP_REASON = "sage not installed"
 META_GATE_PREFIXES = ("c1168_", "c1170_", "c1171_", "c1172_", "c1173_", "c1174_", "c1175_", "c1176_", "c1177_", "c1178_", "c1179_", "c1180_")
 KIND_RE = re.compile(r'^KIND\s*=\s*["\'](attack|model)["\']\s*$', re.MULTILINE)
 

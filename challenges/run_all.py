@@ -24,7 +24,14 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from challenges._common import seed_global_rng
-from challenges.registry import ChallengeEntry, as_runner_tuples, discover_challenges
+from challenges.registry import (
+    FAST_SKIP_REASON,
+    SAGE_SKIP_REASON,
+    TIMING_SKIP_REASON,
+    ChallengeEntry,
+    as_runner_tuples,
+    discover_challenges,
+)
 
 # Backward-compatible export for tests/tools that inspect run_all.CHALLENGES
 CHALLENGES = as_runner_tuples(ROOT / "challenges")
@@ -198,11 +205,11 @@ def main(argv: list[str] | None = None) -> int:
         t0 = time.perf_counter()
         if args.fast and entry.skip_in_fast:
             elapsed = round(time.perf_counter() - t0, 4)
-            line = f"[SKIP] {entry.script}: skipped in --fast mode"
+            line = f"[SKIP] {entry.script}: {FAST_SKIP_REASON}"
             return [(entry, "SKIP", 0, elapsed, line)], False, True
         if entry.runner == "sage" and shutil.which("sage") is None:
             elapsed = round(time.perf_counter() - t0, 4)
-            line = f"[SKIP] {entry.script}: sage not installed"
+            line = f"[SKIP] {entry.script}: {SAGE_SKIP_REASON}"
             return [(entry, "SKIP", 0, elapsed, line)], False, True
 
         cmd = [sys.executable if entry.runner == "python3" else entry.runner, entry.script]
@@ -306,7 +313,7 @@ def main(argv: list[str] | None = None) -> int:
             if args.skip_timing:
                 _record(
                     entry.script,
-                    [(entry, "SKIP", 77, 0.0, "[SKIP] timing-sensitive: run by `make test-timing`, not the blocking path")],
+                    [(entry, "SKIP", 77, 0.0, f"[SKIP] {TIMING_SKIP_REASON}")],
                     False,
                     True,
                 )
@@ -341,10 +348,31 @@ def main(argv: list[str] | None = None) -> int:
         ]
         (ROOT / "RESULTS.json").write_text(json.dumps(json_rows, indent=2) + "\n")
 
+    def _write_md(cur_rows):
+        stamp = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+        md = [
+            "# Proper Challenges Results",
+            "",
+            f"Generated automatically by `challenges/run_all.py` at `{commit}` ({stamp}).",
+            "",
+            f"- skip_timing: {'true' if args.skip_timing else 'false'}",
+            f"- seed: {args.seed if args.seed is not None else 'unset'}",
+            "",
+            "| Script | Observed Output |",
+            "| :--- | :--- |",
+        ]
+        for entry, _status, _rc, _el, line in cur_rows:
+            md.append(f"| `{entry.script}` | `{line}` |")
+        (ROOT / "RESULTS.md").write_text("\n".join(md) + "\n")
+
     # Write interim RESULTS.json before running meta-gates (C100/C861/C250) so they
     # validate the current run instead of stale disk state.
     if meta_entries and should_write and args.json and not (args.fail_fast and failed):
-        _write_json(_collect_rows())
+        interim_rows = _collect_rows()
+        _write_json(interim_rows)
+        # The meta gates read RESULTS.md for the run's mode, so it has to exist
+        # before they run; the final write below replaces it with the full table.
+        _write_md(interim_rows)
 
     if not (args.fail_fast and failed):
         for entry in meta_entries:
@@ -357,19 +385,7 @@ def main(argv: list[str] | None = None) -> int:
     wall_elapsed = round(time.perf_counter() - wall_t0, 2)
 
     if should_write:
-        stamp = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
-        md = [
-            "# Proper Challenges Results",
-            "",
-            f"Generated automatically by `challenges/run_all.py` at `{commit}` ({stamp}).",
-            "",
-            "| Script | Observed Output |",
-            "| :--- | :--- |",
-        ]
-        for entry, _status, _rc, _el, line in rows:
-            md.append(f"| `{entry.script}` | `{line}` |")
-
-        (ROOT / "RESULTS.md").write_text("\n".join(md) + "\n")
+        _write_md(rows)
         print("\nWrote RESULTS.md")
 
     if args.summary:

@@ -7,9 +7,11 @@ Verifies the structural integrity of the Crymeariver C1-C1370 suite:
    cover the full suite count (>= 1060 challenge files).
 2. Every Python challenge script has a non-empty module docstring.
 3. `RESULTS.json` exists, parses cleanly, matches the latest challenge/CLI commit,
-   and has zero `[FAIL]` entries (and at most `EXPECTED_SKIPS` `[SKIP]`
-   entries: missing optional dependencies, a non-SageMath environment, and the
-   timing-sensitive challenges the blocking run defers to `make test-timing`).
+   and has zero `[FAIL]` entries, and whose `[SKIP]` rows are exactly the ones
+   this tree can produce: sage challenges while sage is absent, `skip_in_fast`
+   challenges, and the timing-sensitive challenges the blocking run defers to
+   `make test-timing`. The set is compared, not counted, so an unexpected skip
+   and a skip that should have happened are both reported.
 """
 
 KIND = "model"
@@ -23,37 +25,87 @@ if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 from challenges._common import verify_results_freshness
 
-import importlib.util
 import shutil
 
-def _timing_skips() -> int:
-    """Timing-sensitive challenges are recorded as [SKIP] by the blocking suite run
-    (`run_all.py --skip-timing`); `make test-timing` measures them separately."""
+def _run_deferred_timing() -> bool:
+    """Read the mode the run recorded in RESULTS.md ("- skip_timing: true|false").
+
+    RESULTS.json is a plain list of rows, so the mode cannot ride along there
+    without changing the shape every consumer expects; RESULTS.md is written by
+    the same run and is read only here.
+    """
+    md = os.path.join(ROOT, "RESULTS.md")
+    try:
+        with open(md, "r", encoding="utf-8") as fh:
+            for line in fh:
+                if line.strip().startswith("- skip_timing:"):
+                    return line.split(":", 1)[1].strip().lower() == "true"
+    except OSError:
+        pass
+    return False
+
+
+def _registry_entries():
     from pathlib import Path
 
     from challenges.registry import discover_challenges
 
-    return sum(1 for e in discover_challenges(Path(ROOT) / "challenges") if e.timing_sensitive)
+    return discover_challenges(Path(ROOT) / "challenges")
 
 
-def _expected_skips() -> int:
-    skips = 0
-    if importlib.util.find_spec("fpylll") is None:
-        skips += 6
-    if importlib.util.find_spec("kyber_py") is None:
-        skips += 6
-    if importlib.util.find_spec("dilithium_py") is None:
-        skips += 4
-    if importlib.util.find_spec("h5py") is None:
-        skips += 2
-    if importlib.util.find_spec("py_ecc") is None:
-        skips += 2
-    if shutil.which("sage") is None:
-        skips += 3
-    return skips
+def _skip_problems(rows) -> list[str]:
+    """Compare the actual [SKIP] rows with the skips this tree can legitimately produce.
+
+    A skip is legitimate only when its reason matches the script it names:
+      - "sage not installed" for a sage-runner challenge, and only while sage is absent;
+      - "skipped in --fast mode" for a challenge marked skip_in_fast;
+      - the timing deferral for a timing_sensitive challenge.
+    Anything else is reported, as is a sage challenge that did not skip while sage is
+    absent. That catches an unexpected skip and a missing one without a count bound,
+    and it keeps working as challenges are added.
+    """
+    from challenges.registry import FAST_SKIP_REASON, SAGE_SKIP_REASON, TIMING_SKIP_REASON
+
+    entries = _registry_entries()
+    by_script = {e.script: e for e in entries}
+    sage_absent = shutil.which("sage") is None
+    sage_scripts = {e.script for e in entries if e.runner == "sage"}
+
+    deferred_by_run = _run_deferred_timing()
+    timing_scripts = {e.script for e in entries if e.timing_sensitive}
+
+    actual: dict[str, str] = {}
+    for row in rows:
+        out = str(row.get("output", ""))
+        if out.lstrip().startswith("[SKIP]"):
+            actual[str(row.get("script", ""))] = out
+
+    problems: list[str] = []
+    for script, out in sorted(actual.items()):
+        entry = by_script.get(script)
+        if entry is None:
+            problems.append(f"{script}: skipped but not in the registry")
+        elif TIMING_SKIP_REASON in out and not entry.timing_sensitive:
+            problems.append(f"{script}: recorded as a deferred timing challenge but is not timing_sensitive")
+        elif SAGE_SKIP_REASON in out and (not sage_absent or script not in sage_scripts):
+            problems.append(f"{script}: skipped for a missing sage that is not missing, or is not a sage challenge")
+        elif FAST_SKIP_REASON in out and not entry.skip_in_fast:
+            problems.append(f"{script}: skipped in --fast mode but is not marked skip_in_fast")
+        elif not any(reason in out for reason in (TIMING_SKIP_REASON, SAGE_SKIP_REASON, FAST_SKIP_REASON)):
+            problems.append(f"{script}: skipped for an unrecognised reason: {out[:120]}")
+
+    if sage_absent:
+        for script in sorted(sage_scripts - set(actual)):
+            problems.append(f"{script}: expected to skip while sage is absent but did not")
+    if deferred_by_run:
+        for script in sorted(timing_scripts - set(actual)):
+            problems.append(f"{script}: the run passed --skip-timing but this timing challenge did not skip")
+    else:
+        for script in sorted(set(actual) & timing_scripts):
+            problems.append(f"{script}: timing challenge skipped by a run that did not pass --skip-timing")
+    return problems
 
 
-EXPECTED_SKIPS = _expected_skips() + _timing_skips()
 
 
 def main():
@@ -119,7 +171,9 @@ def main():
     assert len(missing_docs) == 0, f"missing docstrings: {missing_docs}"
     assert len(missing_runner) == 0, f"missing runner scripts: {missing_runner}"
     assert version_ok, f"version drift: cff={cff_ver}, pyproject={pyproj_ver}, changelog={latest_cl_ver}"
-    assert fails == 0 and skips <= EXPECTED_SKIPS, f"unexpected fails={fails} or skips={skips}"
+    skip_problems = _skip_problems(rows)
+    assert fails == 0, f"unexpected fails={fails}"
+    assert not skip_problems, "unexpected skip set: " + "; ".join(skip_problems[:5])
 
 
 if __name__ == "__main__":
