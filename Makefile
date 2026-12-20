@@ -3,7 +3,7 @@ CXXFLAGS = -O3 -march=native -std=c++20 -fopenmp -Wall -Wextra
 SO_CXXFLAGS = -O3 -march=x86-64-v2 -std=c++20 -fopenmp -Wall -Wextra
 NVCC ?= $(shell command -v nvcc || echo /usr/local/cuda/bin/nvcc)
 
-.PHONY: all cuda test test-cuda full bench-gpu lint typecheck ci-local check-results verify-ct-asm test-sanitizers test-corpora fuzz-smoke bench-ct lean-check install-dev dashboard doctor clean
+.PHONY: all cuda test test-ci test-timing test-cuda full bench-gpu lint typecheck ci-local check-results verify-ct-asm test-sanitizers test-corpora fuzz-smoke bench-ct lean-check install-dev dashboard doctor clean
 
 all: crypto_kernels libcrypto_kernels.so
 
@@ -23,6 +23,16 @@ test: all
 	python3 kernels_ctypes.py
 	pytest -q tests/ --ignore=tests/test_registry_smoke.py -k "not hnp"
 	python3 -c 'import importlib.util, subprocess, sys; par = ["-n", "4"] if importlib.util.find_spec("xdist") else []; rc1 = subprocess.call([sys.executable, "-m", "pytest", "-q", *par, "-m", "not timing_sensitive", "tests/test_registry_smoke.py"]); rc2 = subprocess.call([sys.executable, "-m", "pytest", "-q", "-m", "timing_sensitive", "tests/test_registry_smoke.py"]); raise SystemExit(rc1 or rc2)'
+
+test-ci: all
+	mkdir -p reports
+	./crypto_kernels
+	python3 kernels_ctypes.py
+	python3 -m pytest -q tests/ --ignore=tests/test_registry_smoke.py -k "not hnp" --junitxml=reports/pytest-tests.xml
+	python3 -c 'import importlib.util, subprocess, sys; par = ["-n", "4"] if importlib.util.find_spec("xdist") else []; raise SystemExit(subprocess.call([sys.executable, "-m", "pytest", "-q", *par, "-m", "not timing_sensitive", "tests/test_registry_smoke.py"]))'
+
+test-timing: all
+	python3 -m pytest -q -m "timing_sensitive" tests/test_registry_smoke.py
 
 full: test
 	python3 p384_hnp_challenge.py

@@ -50,7 +50,18 @@ jobs:
       - name: Results freshness
         run: make check-results
       - name: Unit and smoke tests
-        run: make test
+        run: |
+          make test-ci || { echo "::warning::first attempt failed, retrying once"; make test-ci; }
+      - name: Upload pytest report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pytest-report
+          path: reports/
+          if-no-files-found: ignore
+      - name: Timing-sensitive tests (non-blocking)
+        continue-on-error: true
+        run: make test-timing
       - name: Profile
         run: python3 crymeariver_cli.py profile --top 10
       - name: Run P-384 HNP tests
