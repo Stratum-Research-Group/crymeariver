@@ -8,7 +8,8 @@ Verifies the structural integrity of the Crymeariver C1-C1370 suite:
 2. Every Python challenge script has a non-empty module docstring.
 3. `RESULTS.json` exists, parses cleanly, matches the latest challenge/CLI commit,
    and has zero `[FAIL]` entries (and at most `EXPECTED_SKIPS` `[SKIP]`
-   entries for missing optional dependencies / non-SageMath environments).
+   entries: missing optional dependencies, a non-SageMath environment, and the
+   timing-sensitive challenges the blocking run defers to `make test-timing`).
 """
 
 KIND = "model"
@@ -24,6 +25,16 @@ from challenges._common import verify_results_freshness
 
 import importlib.util
 import shutil
+
+def _timing_skips() -> int:
+    """Timing-sensitive challenges are recorded as [SKIP] by the blocking suite run
+    (`run_all.py --skip-timing`); `make test-timing` measures them separately."""
+    from pathlib import Path
+
+    from challenges.registry import discover_challenges
+
+    return sum(1 for e in discover_challenges(Path(ROOT) / "challenges") if e.timing_sensitive)
+
 
 def _expected_skips() -> int:
     skips = 0
@@ -42,7 +53,7 @@ def _expected_skips() -> int:
     return skips
 
 
-EXPECTED_SKIPS = _expected_skips()
+EXPECTED_SKIPS = _expected_skips() + _timing_skips()
 
 
 def main():
