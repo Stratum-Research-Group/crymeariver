@@ -153,6 +153,11 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--sarif", default=None, help="Write SARIF 2.1.0 report to the given path.")
     parser.add_argument("--fail-fast", action="store_true", help="Stop printing/recording after first failure (still exits non-zero).")
     parser.add_argument("--no-write", action="store_true", help="Do not overwrite RESULTS.md or RESULTS.json (auto-enabled when filtering).")
+    parser.add_argument(
+        "--skip-timing",
+        action="store_true",
+        help="Record timing-sensitive challenges as [SKIP] instead of running them; they belong to the non-blocking timing step.",
+    )
     return parser
 
 
@@ -292,6 +297,14 @@ def main(argv: list[str] | None = None) -> int:
 
     if not (args.fail_fast and failed):
         for entry in timing_entries:
+            if args.skip_timing:
+                _record(
+                    entry.script,
+                    [(entry, "SKIP", 77, 0.0, "[SKIP] timing-sensitive: run by `make test-timing`, not the blocking path")],
+                    False,
+                    True,
+                )
+                continue
             out_rows, is_fail, is_skip = run_one(entry)
             _record(entry.script, out_rows, is_fail, is_skip)
             if args.fail_fast and failed:

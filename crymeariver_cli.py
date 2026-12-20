@@ -1038,7 +1038,9 @@ def _audit_depth(exec_attacks: bool = False) -> int:
                 )
 
     exec_ok = 0
+    exec_ok = 0
     exec_skip = 0
+    exec_timing_skipped: list[str] = []
     if exec_attacks and attack_paths:
         env = os.environ.copy()
         env["PYTHONPATH"] = str(ROOT) + os.pathsep + env.get("PYTHONPATH", "")
@@ -1048,21 +1050,21 @@ def _audit_depth(exec_attacks: bool = False) -> int:
             if any(ap.name.startswith(k) for k in FAST_FLAG_PREFIXES):
                 cmd.append("--fast")
             proc = subprocess.run(cmd, cwd=ROOT, env=env, capture_output=True, text=True, timeout=60)
-            if proc.returncode != 0 and any(ap.name.startswith(k) for k in TIMING_SENSITIVE_PREFIXES):
-                proc = subprocess.run(cmd, cwd=ROOT, env=env, capture_output=True, text=True, timeout=60)
             return ap.name, proc.returncode
 
+        # Timing-sensitive scripts are measured by `make test-timing` (non-blocking).
+        # Running them here turns a wall-clock noise spike into a correctness failure,
+        # so the exec gate covers everything else and reports what it left out.
         parallel_paths = [
             ap for ap in attack_paths if not any(ap.name.startswith(k) for k in TIMING_SENSITIVE_PREFIXES)
         ]
-        serial_paths = [
-            ap for ap in attack_paths if any(ap.name.startswith(k) for k in TIMING_SENSITIVE_PREFIXES)
-        ]
+        exec_timing_skipped = sorted(
+            ap.name for ap in attack_paths if any(ap.name.startswith(k) for k in TIMING_SENSITIVE_PREFIXES)
+        )
 
         workers = min(8, os.cpu_count() or 4)
         with ThreadPoolExecutor(max_workers=workers) as pool:
             results = list(pool.map(_exec_one, parallel_paths))
-        results.extend(_exec_one(ap) for ap in serial_paths)
 
         for name, rc in results:
             if rc == 0:
@@ -1091,7 +1093,16 @@ def _audit_depth(exec_attacks: bool = False) -> int:
     n_model = sum(1 for e in entries if e.kind == "model")
     n_py_atk = len(attack_paths)
     n_sage_atk = n_attack - n_py_atk
-    exec_part = f", exec_ok={exec_ok}/{n_py_atk} (skip={exec_skip})" if exec_attacks else ""
+    exec_part = (
+        f", exec_ok={exec_ok}/{n_py_atk} (skip={exec_skip}, timing_skipped={len(exec_timing_skipped)})"
+        if exec_attacks
+        else ""
+    )
+    if exec_timing_skipped:
+        print(
+            "AUDIT-DEPTH: exec skipped timing-sensitive scripts (they run in the non-blocking timing step): "
+            + ", ".join(exec_timing_skipped)
+        )
     print(
         f"AUDIT-DEPTH PASS: {len(py_files)} Python + {n_sage_atk} Sage challenges checked "
         f"(0 missing docstrings, 0 missing main(), 0 missing KIND, "

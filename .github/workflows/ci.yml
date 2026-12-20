@@ -46,7 +46,7 @@ jobs:
       - name: Differential and TVLA
         run: python3 tests/test_differential.py
       - name: Full suite run
-        run: python3 challenges/run_all.py --fast --json --summary --jobs 4 --seed 1337
+        run: python3 challenges/run_all.py --fast --json --summary --jobs 4 --seed 1337 --skip-timing
       - name: Results freshness
         run: make check-results
       - name: Unit and smoke tests

@@ -21,7 +21,7 @@ import sys
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-MAX_MESSAGE = 300
+MAX_MESSAGE = 1000
 FAIL_TAGS = ("failure", "error")
 
 
@@ -36,7 +36,21 @@ def _escape_prop(text: str) -> str:
 
 
 def _collapse(text: str) -> str:
-    return " ".join(text.split())[:MAX_MESSAGE]
+    """One line, keeping the tail when it is too long.
+
+    The first line says which test failed; the last line of a traceback carries
+    the assertion message, which is the value the run actually read. Both are
+    kept when the message has to be shortened.
+    """
+    flat = " ".join(text.split())
+    if len(flat) <= MAX_MESSAGE:
+        return flat
+    lines = [ln.strip() for ln in text.splitlines() if ln.strip()]
+    tail = lines[-1] if lines else ""
+    if not tail or tail in flat[: MAX_MESSAGE // 2]:
+        return flat[:MAX_MESSAGE]
+    room = MAX_MESSAGE - len(tail) - 5
+    return f"{flat[:room]} ... {tail}"
 
 
 def _candidates(classname: str) -> list[str]:
