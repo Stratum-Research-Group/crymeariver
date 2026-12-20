@@ -33,6 +33,14 @@ def _run_deferred_timing() -> bool:
     RESULTS.json is a plain list of rows, so the mode cannot ride along there
     without changing the shape every consumer expects; RESULTS.md is written by
     the same run and is read only here.
+
+    The ordering matters: run_all must write RESULTS.md *before* the meta gates
+    run (see its interim write), otherwise this gate reads the previous run's
+    file. When that happened during development the gate failed with all six
+    timing challenges reported as skipped by a run that did not pass
+    --skip-timing, while RESULTS.md on disk said skip_timing: true - a stale
+    read that looks exactly like a real finding. Do not move that write back
+    after the gates.
     """
     md = os.path.join(ROOT, "RESULTS.md")
     try:
