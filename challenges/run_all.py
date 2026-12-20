@@ -23,6 +23,7 @@ ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
+from challenges._common import seed_global_rng
 from challenges.registry import ChallengeEntry, as_runner_tuples, discover_challenges
 
 # Backward-compatible export for tests/tools that inspect run_all.CHALLENGES
@@ -34,6 +35,9 @@ def _run_in_process_worker(args_tuple: tuple[str, str, bool, int | None]):
     script_rel, entry_id, fast_flag, seed = args_tuple
     if seed is not None:
         os.environ["CRYMEARIVER_SEED"] = str(seed)
+    # Challenges that use the global `random` module rather than seeded_rng() were
+    # never seeded, so --seed had no effect on them. Seed it in every worker.
+    seed_global_rng(seed if seed is not None else 1337)
     t0 = time.perf_counter()
     buf = io.StringIO()
     old_argv = sys.argv[:]
