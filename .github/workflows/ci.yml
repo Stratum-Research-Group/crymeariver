@@ -58,6 +58,9 @@ jobs:
           name: pytest-report
           path: reports/
           if-no-files-found: ignore
+      - name: Annotate failing tests
+        if: always()
+        run: python3 scripts/annotate_junit.py reports
       - name: Timing-sensitive tests (non-blocking)
         if: always()
         continue-on-error: true
