@@ -50,6 +50,10 @@ def _collapse(text: str) -> str:
     if not tail or tail in flat[: MAX_MESSAGE // 2]:
         return flat[:MAX_MESSAGE]
     room = MAX_MESSAGE - len(tail) - 5
+    if room < MAX_MESSAGE // 2:
+        # The "last line" is not a short assertion but most of the message, so
+        # keeping it would blow the cap. Hard truncate instead.
+        return flat[:MAX_MESSAGE]
     return f"{flat[:room]} ... {tail}"
 
 
