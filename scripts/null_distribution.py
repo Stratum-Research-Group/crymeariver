@@ -10,6 +10,14 @@ the spread, so a bound can be set from measurement rather than chosen.
 Each instrument is reported twice: as a GitHub Actions ::notice annotation, which
 is readable without a signed-in account (job logs and artifacts are not), and as a
 plain line for the local console.
+
+Calibrate against the worst reading across runs, not the maximum of one run. The
+run-to-run variation in that maximum is larger than the spread inside a run: on the
+same runner, a 20-repeat measurement maxed at 2.91, a 50-repeat measurement maxed
+at 1.76, and the live test in the 20-repeat run read 4.61 - so a bound taken from
+either measurement alone would have been wrong in one direction or the other. That
+is why this runs on every build and why its numbers, not a single sample, are what
+a bound is set from.
 """
 
 from __future__ import annotations
