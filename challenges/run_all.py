@@ -87,7 +87,9 @@ def _write_junit(path: Path, rows: list[tuple[ChallengeEntry, str, int, float, s
         time=f"{wall_s:.3f}",
     )
     for entry, status, _rc, el, lines in by_script.values():
-        tc = ET.SubElement(suite, "testcase", classname=entry.category, name=entry.id, time=f"{el:.4f}")
+        tc = ET.SubElement(
+            suite, "testcase", classname=entry.category, name=entry.id, file=entry.script, line="1", time=f"{el:.4f}"
+        )
         if status == "FAIL":
             f = ET.SubElement(tc, "failure", message=lines[0])
             f.text = "\n".join(lines)
