@@ -520,24 +520,24 @@ double c_dudect_pow_mod64_t(uint32_t samples) {
     t_lo.reserve(samples);
     t_hi.reserve(samples);
 
+    // Each timed sample runs a batch of exponentiations, so the interval is tens of
+    // microseconds rather than a few hundred nanoseconds, and the class is drawn per
+    // sample rather than the two arms being measured in fixed positions of a pair.
+    // Same treatment as c_dudect_memcmp_t: the single-call version put the null
+    // t-distribution far outside N(0,1) on shared runners.
+    constexpr uint32_t kInner = 100;
+    std::mt19937 rng(0x5EEDu);
     for (uint32_t i = 0; i < samples; ++i) {
-        if ((i & 1U) == 0U) {
-            auto a0 = std::chrono::steady_clock::now();
-            sink ^= pow_mod64_ct_noinline(base, exp_lo, mod);
-            auto a1 = std::chrono::steady_clock::now();
-            sink ^= pow_mod64_ct_noinline(base, exp_hi, mod);
-            auto a2 = std::chrono::steady_clock::now();
-            t_lo.push_back(static_cast<double>(std::chrono::duration_cast<std::chrono::nanoseconds>(a1 - a0).count()));
-            t_hi.push_back(static_cast<double>(std::chrono::duration_cast<std::chrono::nanoseconds>(a2 - a1).count()));
-        } else {
-            auto a0 = std::chrono::steady_clock::now();
-            sink ^= pow_mod64_ct_noinline(base, exp_hi, mod);
-            auto a1 = std::chrono::steady_clock::now();
-            sink ^= pow_mod64_ct_noinline(base, exp_lo, mod);
-            auto a2 = std::chrono::steady_clock::now();
-            t_hi.push_back(static_cast<double>(std::chrono::duration_cast<std::chrono::nanoseconds>(a1 - a0).count()));
-            t_lo.push_back(static_cast<double>(std::chrono::duration_cast<std::chrono::nanoseconds>(a2 - a1).count()));
+        const bool low_weight = (rng() & 1U) != 0U;
+        const uint64_t exponent = low_weight ? exp_lo : exp_hi;
+        auto a0 = std::chrono::steady_clock::now();
+        for (uint32_t k = 0; k < kInner; ++k) {
+            sink ^= pow_mod64_ct_noinline(base, exponent, mod);
         }
+        auto a1 = std::chrono::steady_clock::now();
+        const double ns =
+            static_cast<double>(std::chrono::duration_cast<std::chrono::nanoseconds>(a1 - a0).count());
+        (low_weight ? t_lo : t_hi).push_back(ns);
     }
     (void)sink;
 
