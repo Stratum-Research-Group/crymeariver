@@ -5,6 +5,7 @@
 #include <cmath>
 #include <cstdint>
 #include <iostream>
+#include <random>
 #include <vector>
 #if defined(__AVX2__)
 #include <immintrin.h>
@@ -590,27 +591,28 @@ double c_dudect_memcmp_t(uint32_t samples) {
         sink ^= ct_memcmp_noinline(ref.data(), mismatch_first.data(), 64);
         sink ^= ct_memcmp_noinline(ref.data(), mismatch_last.data(), 64);
     }
+    // Each timed sample runs a batch of compares, so the interval is about a
+    // microsecond instead of the ~15 ns a single 64-byte compare takes. At that
+    // length the clock's own resolution dominates every sample and the null
+    // t-distribution is far wider than N(0,1): an identical-data control trips a
+    // 4.5 bound in roughly 40% of runs. The class is drawn per sample rather than
+    // alternated, so neither arm is always measured in the same position.
+    constexpr uint32_t kInner = 100;
+    std::mt19937 rng(0x5EEDu);
     std::vector<double> t_a, t_b;
     t_a.reserve(samples);
     t_b.reserve(samples);
     for (uint32_t i = 0; i < samples; ++i) {
-        if ((i & 1U) == 0U) {
-            auto a0 = std::chrono::steady_clock::now();
-            sink ^= ct_memcmp_noinline(ref.data(), mismatch_first.data(), 64);
-            auto a1 = std::chrono::steady_clock::now();
-            sink ^= ct_memcmp_noinline(ref.data(), mismatch_last.data(), 64);
-            auto a2 = std::chrono::steady_clock::now();
-            t_a.push_back(static_cast<double>(std::chrono::duration_cast<std::chrono::nanoseconds>(a1 - a0).count()));
-            t_b.push_back(static_cast<double>(std::chrono::duration_cast<std::chrono::nanoseconds>(a2 - a1).count()));
-        } else {
-            auto a0 = std::chrono::steady_clock::now();
-            sink ^= ct_memcmp_noinline(ref.data(), mismatch_last.data(), 64);
-            auto a1 = std::chrono::steady_clock::now();
-            sink ^= ct_memcmp_noinline(ref.data(), mismatch_first.data(), 64);
-            auto a2 = std::chrono::steady_clock::now();
-            t_b.push_back(static_cast<double>(std::chrono::duration_cast<std::chrono::nanoseconds>(a1 - a0).count()));
-            t_a.push_back(static_cast<double>(std::chrono::duration_cast<std::chrono::nanoseconds>(a2 - a1).count()));
+        const bool class_a = (rng() & 1U) != 0U;
+        const uint8_t* other = class_a ? mismatch_first.data() : mismatch_last.data();
+        auto a0 = std::chrono::steady_clock::now();
+        for (uint32_t k = 0; k < kInner; ++k) {
+            sink ^= ct_memcmp_noinline(ref.data(), other, 64);
         }
+        auto a1 = std::chrono::steady_clock::now();
+        const double ns =
+            static_cast<double>(std::chrono::duration_cast<std::chrono::nanoseconds>(a1 - a0).count());
+        (class_a ? t_a : t_b).push_back(ns);
     }
     (void)sink;
     auto trimmed = [](std::vector<double>& v, double& mean, double& var, size_t& n) {
