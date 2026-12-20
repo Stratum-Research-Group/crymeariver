@@ -57,7 +57,7 @@ jobs:
         run: make test-timing
       - name: Null distribution of the timing statistic
         if: always()
-        run: python3 scripts/null_distribution.py --repeats 20
+        run: python3 scripts/null_distribution.py --repeats 50
       - name: Annotate failing tests
         if: always()
         run: python3 scripts/annotate_junit.py reports
