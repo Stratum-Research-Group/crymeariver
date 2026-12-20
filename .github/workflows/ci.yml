@@ -59,6 +59,7 @@ jobs:
           path: reports/
           if-no-files-found: ignore
       - name: Timing-sensitive tests (non-blocking)
+        if: always()
         continue-on-error: true
         run: make test-timing
       - name: Profile

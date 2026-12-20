@@ -29,7 +29,7 @@ test-ci: all
 	./crypto_kernels
 	python3 kernels_ctypes.py
 	python3 -m pytest -q tests/ --ignore=tests/test_registry_smoke.py -k "not hnp" --junitxml=reports/pytest-tests.xml
-	python3 -c 'import importlib.util, subprocess, sys; par = ["-n", "4"] if importlib.util.find_spec("xdist") else []; raise SystemExit(subprocess.call([sys.executable, "-m", "pytest", "-q", *par, "-m", "not timing_sensitive", "tests/test_registry_smoke.py"]))'
+	python3 -c 'import importlib.util, subprocess, sys; par = ["-n", "4"] if importlib.util.find_spec("xdist") else []; raise SystemExit(subprocess.call([sys.executable, "-m", "pytest", "-q", *par, "-m", "not timing_sensitive", "tests/test_registry_smoke.py", "--junitxml=reports/pytest-smoke.xml"]))'
 
 test-timing: all
 	python3 -m pytest -q -m "timing_sensitive" tests/test_registry_smoke.py
