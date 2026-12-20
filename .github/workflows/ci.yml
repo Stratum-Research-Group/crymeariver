@@ -51,6 +51,13 @@ jobs:
         run: make check-results
       - name: Unit and smoke tests
         run: make test-ci
+      - name: Timing-sensitive tests (non-blocking)
+        if: always()
+        continue-on-error: true
+        run: make test-timing
+      - name: Annotate failing tests
+        if: always()
+        run: python3 scripts/annotate_junit.py reports
       - name: Upload pytest report
         if: always()
         uses: actions/upload-artifact@v4
@@ -58,13 +65,6 @@ jobs:
           name: pytest-report
           path: reports/
           if-no-files-found: ignore
-      - name: Annotate failing tests
-        if: always()
-        run: python3 scripts/annotate_junit.py reports
-      - name: Timing-sensitive tests (non-blocking)
-        if: always()
-        continue-on-error: true
-        run: make test-timing
       - name: Profile
         run: python3 crymeariver_cli.py profile --top 10
       - name: Run P-384 HNP tests

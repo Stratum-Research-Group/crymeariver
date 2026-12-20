@@ -32,7 +32,8 @@ test-ci: all
 	python3 -c 'import importlib.util, subprocess, sys; par = ["-n", "4"] if importlib.util.find_spec("xdist") else []; raise SystemExit(subprocess.call([sys.executable, "-m", "pytest", "-q", *par, "-m", "not timing_sensitive", "tests/test_registry_smoke.py", "--junitxml=reports/pytest-smoke.xml"]))'
 
 test-timing: all
-	python3 -m pytest -q -m "timing_sensitive" tests/test_registry_smoke.py
+	mkdir -p reports
+	python3 -m pytest -q -m "timing_sensitive" tests/test_registry_smoke.py --junitxml=reports/pytest-timing.xml
 
 full: test
 	python3 p384_hnp_challenge.py
