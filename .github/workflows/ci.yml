@@ -120,6 +120,7 @@ jobs:
               lean "$f"
             fi
           done
+          python3 scripts/lean_mutation_gate.py
 
   arm64-ct-asm:
     runs-on: ubuntu-24.04-arm

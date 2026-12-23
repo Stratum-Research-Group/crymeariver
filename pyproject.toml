@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "crymeariver"
 version = "13.0.0"
-description = "Cryptographic attack, mitigation, and constant-time verification suite (C1-C1370)."
+description = "Cryptographic attack, mitigation, and constant-time verification suite (C1-C1376)."
 requires-python = ">=3.10"
 dependencies = [
     "cryptography>=41.0.0",
