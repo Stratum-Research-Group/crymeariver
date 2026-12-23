@@ -20,7 +20,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 from challenges._common import seeded_rng
 
-KIND = "attack"
+KIND = "model"
 
 
 def nullifier(nk: bytes, rho: bytes, pool_id: bytes | None) -> bytes:

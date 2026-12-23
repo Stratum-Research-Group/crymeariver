@@ -21,7 +21,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 from challenges._common import seeded_rng
 
-KIND = "attack"
+KIND = "model"
 
 
 def verify_vrf(sk: bytes, alpha: bytes, y: bytes, pi: bytes, check_proof: bool) -> bool:

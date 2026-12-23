@@ -19,7 +19,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 from challenges._common import seeded_rng, welch_t_statistic
 
-KIND = "attack"
+KIND = "model"
 P384 = (1 << 384) - (1 << 128) - (1 << 96) + (1 << 32) - 1
 
 

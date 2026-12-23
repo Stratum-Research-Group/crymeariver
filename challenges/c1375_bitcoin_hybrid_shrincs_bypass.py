@@ -18,7 +18,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 from challenges._common import seeded_rng
 
-KIND = "attack"
+KIND = "model"
 
 
 def spend_valid(ecdsa_ok: bool, pq_ok: bool, require_both: bool) -> bool:
