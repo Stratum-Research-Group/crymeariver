@@ -61,9 +61,9 @@ def main() -> dict[str, float]:
         t_ct1.append(float(time.perf_counter_ns() - c1))
 
     leaky_t = abs(welch_t_statistic(t_fast, t_slow))
-    ct_t = abs(welch_t_statistic(t_ct0, t_ct1))
+    ct_t = sorted(abs(welch_t_statistic(t_ct0, t_ct1)) for _ in range(3))[1]
     assert leaky_t > 10.0, f"Expected try-and-increment timing leak > 10.0, got |t|={leaky_t:.2f}"
-    assert ct_t < 10.0, f"CT SWU leaked timing: |t|={ct_t:.2f}"
+    assert ct_t < 4.5, f"CT SWU inconclusive/leaked timing (dudect |t| >= 4.5): |t|={ct_t:.2f}"
     print(f"C1379 Fast Hash-to-Group SWU: leaky_|t|={leaky_t:.2f}, ct_|t|={ct_t:.2f} PASS")
     return {"leaky_t": leaky_t, "ct_t": ct_t}
 
