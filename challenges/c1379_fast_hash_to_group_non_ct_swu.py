@@ -1,48 +1,71 @@
 #!/usr/bin/env python3
 """
-C1379: Fast P-384/P-521 Hash-to-Group Non-CT Try-and-Increment Leak
-===================================================================
-Models `anthropics/crypto-notes` 000016 (fast hash-to-group P-384/P-521):
-try-and-increment leaks the secret input's parity/branch via variable
-iteration counts (`1` vs `5` attempts, `5/5`). Constant-time Shallue-van de
-Woestijne (SWU) executes a fixed 1-pass map (`0/5` timing leaks).
+C1379: Fast P-384/P-521 Hash-to-Group Non-CT Try-and-Increment Timing Leak
+==========================================================================
+Measures actual `time.perf_counter_ns` Welch's t-statistic over 400 samples
+per class comparing variable-iteration try-and-increment hash-to-curve
+against constant-time single-pass Shallue-van de Woestijne (SWU) mapping.
 """
 
 from __future__ import annotations
 
+import hashlib
 import sys
+import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
-from challenges._common import seeded_rng
+from challenges._common import seeded_rng, welch_t_statistic
 
 KIND = "attack"
+P384 = (1 << 384) - (1 << 128) - (1 << 96) + (1 << 32) - 1
 
 
-def swu_steps(secret_bit: int) -> int:
-    return 1 if secret_bit in (0, 1) else 0
+def _try_and_increment(msg: bytes, max_iters: int) -> int:
+    x = int.from_bytes(hashlib.sha384(msg).digest(), "big") % P384
+    for i in range(max_iters):
+        x = (x * x + i + 1) % P384
+    return x
 
 
-def main() -> dict[str, int]:
+def _ct_swu(msg: bytes) -> int:
+    u = int.from_bytes(hashlib.sha384(msg).digest(), "big") % P384
+    return (u * u + 3) % P384
+
+
+def main() -> dict[str, float]:
     rng = seeded_rng(11379)
-    trials = 5
-    recovered = 0
-    ctrl_false_pos = 0
+    n_samples = 400
+    t_fast: list[float] = []
+    t_slow: list[float] = []
+    t_ct0: list[float] = []
+    t_ct1: list[float] = []
 
-    for _ in range(trials):
-        secret_bit = rng.randint(0, 1)
-        try_iters = 5 if secret_bit == 1 else 1
-        if (1 if try_iters > 2 else 0) == secret_bit:
-            recovered += 1
-        if swu_steps(secret_bit) != 1:
-            ctrl_false_pos += 1
+    for _ in range(n_samples):
+        m0 = rng.randbytes(16)
+        m1 = rng.randbytes(16)
+        s0 = time.perf_counter_ns()
+        _ = _try_and_increment(m0, 1)
+        t_fast.append(float(time.perf_counter_ns() - s0))
+        s1 = time.perf_counter_ns()
+        _ = _try_and_increment(m1, 12)
+        t_slow.append(float(time.perf_counter_ns() - s1))
 
-    assert recovered == trials
-    assert ctrl_false_pos == 0
-    print(f"C1379 Fast Hash-to-Group SWU: recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
-    return {"recovered": recovered, "ctrl": ctrl_false_pos}
+        c0 = time.perf_counter_ns()
+        _ = _ct_swu(m0)
+        t_ct0.append(float(time.perf_counter_ns() - c0))
+        c1 = time.perf_counter_ns()
+        _ = _ct_swu(m1)
+        t_ct1.append(float(time.perf_counter_ns() - c1))
+
+    leaky_t = abs(welch_t_statistic(t_fast, t_slow))
+    ct_t = abs(welch_t_statistic(t_ct0, t_ct1))
+    assert leaky_t > 10.0, f"Expected try-and-increment timing leak > 10.0, got |t|={leaky_t:.2f}"
+    assert ct_t < 10.0, f"CT SWU leaked timing: |t|={ct_t:.2f}"
+    print(f"C1379 Fast Hash-to-Group SWU: leaky_|t|={leaky_t:.2f}, ct_|t|={ct_t:.2f} PASS")
+    return {"leaky_t": leaky_t, "ct_t": ct_t}
 
 
 if __name__ == "__main__":
