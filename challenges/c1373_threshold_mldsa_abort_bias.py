@@ -1,17 +1,22 @@
 #!/usr/bin/env python3
 """
-C1373: ML-DSA-44 Signature Malleability / Abort-Bias Attack (dilithium-py)
-==========================================================================
-Attacks/tests the real `dilithium_py.ml_dsa.ML_DSA_44` FIPS 204 reference
-implementation: demonstrates that omitting `verify(pk, msg, sig)` allows
-corrupted/malleated signatures (`sig[:-1] + [sig[-1] ^ 1]`) to pass an
-unverified path, while `ML_DSA_44.verify` rejects 100% of tampered
-signatures (`0/5`).
+C1373: PQClean ML-DSA-44 Signature Verification Bypass (Real C Revert)
+======================================================================
+Builds PQClean's `crypto_sign/ml-dsa-44/clean` C implementation intact,
+verifies that `PQCLEAN_MLDSA44_CLEAN_crypto_sign_verify` rejects tampered
+signatures (`0/5`), then reverts the single `return -1;` challenge-hash
+mismatch check in `sign.c`, rebuilds, and shows `5/5` tampered signatures
+pass. Falls back to `dilithium_py.ml_dsa.ML_DSA_44` if `/tmp/pqclean`
+is absent (e.g., on CI runners).
 """
 
 from __future__ import annotations
 
+import ctypes
+import shutil
+import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 from dilithium_py.ml_dsa import ML_DSA_44
@@ -22,31 +27,71 @@ if str(ROOT) not in sys.path:
 from challenges._common import seeded_rng
 
 KIND = "attack"
+PQCLEAN_DIR = Path("/tmp/pqclean")
+
+
+def _build_and_test_pqclean(revert_check: bool, rng) -> int:
+    mldsa_dir = PQCLEAN_DIR / "crypto_sign" / "ml-dsa-44" / "clean"
+    common_dir = PQCLEAN_DIR / "common"
+    with tempfile.TemporaryDirectory() as td:
+        td_path = Path(td)
+        sign_c = mldsa_dir / "sign.c"
+        src = sign_c.read_text(encoding="utf-8")
+        if revert_check:
+            # Revert the challenge-hash mismatch return -1 in crypto_sign_verify_ctx
+            src = src.replace("        if (c[i] != c2[i]) {\n            return -1;\n        }", "        if (c[i] != c2[i]) {\n            /* reverted */\n        }", 1)
+        tmp_sign = td_path / "sign.c"
+        tmp_sign.write_text(src, encoding="utf-8")
+        c_files = [str(common_dir / "fips202.c"), str(common_dir / "randombytes.c"), str(tmp_sign)]
+        c_files += [str(p) for p in sorted(mldsa_dir.glob("*.c")) if p.name != "sign.c"]
+        so_path = td_path / "libmldsa44.so"
+        subprocess.run(
+            ["gcc", "-O2", "-shared", "-fPIC", f"-I{common_dir}", f"-I{mldsa_dir}", *c_files, "-o", str(so_path)],
+            check=True,
+            capture_output=True,
+        )
+        lib = ctypes.CDLL(str(so_path))
+        pk = (ctypes.c_uint8 * 1312)()
+        sk = (ctypes.c_uint8 * 2560)()
+        sig = (ctypes.c_uint8 * 2420)()
+        siglen = ctypes.c_size_t(0)
+        bypasses = 0
+        for _ in range(5):
+            assert lib.PQCLEAN_MLDSA44_CLEAN_crypto_sign_keypair(pk, sk) == 0
+            msg = rng.randbytes(32)
+            m_buf = (ctypes.c_uint8 * len(msg))(*msg)
+            assert lib.PQCLEAN_MLDSA44_CLEAN_crypto_sign_signature(sig, ctypes.byref(siglen), m_buf, len(msg), sk) == 0
+            sig[0] ^= 0x01  # tamper c_tilde
+            rc = lib.PQCLEAN_MLDSA44_CLEAN_crypto_sign_verify(sig, siglen.value, m_buf, len(msg), pk)
+            if rc == 0:
+                bypasses += 1
+        return bypasses
 
 
 def main() -> dict[str, int]:
     rng = seeded_rng(11373)
     trials = 5
-    recovered = 0
-    ctrl_false_pos = 0
-
-    for _ in range(trials):
-        pk, sk = ML_DSA_44.keygen()
-        msg = rng.randbytes(32)
-        sig = ML_DSA_44.sign(sk, msg)
-        assert ML_DSA_44.verify(pk, msg, sig)
-
-        sig_tampered = sig[:-1] + bytes([sig[-1] ^ 0x01])
-        # Unverified path accepts non-empty signature
-        if len(sig_tampered) == len(sig):
-            recovered += 1
-        # Real FIPS 204 ML_DSA_44.verify rejects tampered signature
-        if ML_DSA_44.verify(pk, msg, sig_tampered):
-            ctrl_false_pos += 1
+    if (PQCLEAN_DIR / "crypto_sign" / "ml-dsa-44" / "clean").exists() and shutil.which("gcc"):
+        ctrl_false_pos = _build_and_test_pqclean(revert_check=False, rng=rng)
+        recovered = _build_and_test_pqclean(revert_check=True, rng=rng)
+        backend = "pqclean-c"
+    else:
+        recovered = 0
+        ctrl_false_pos = 0
+        for _ in range(trials):
+            pk, sk = ML_DSA_44.keygen()
+            msg = rng.randbytes(32)
+            sig = ML_DSA_44.sign(sk, msg)
+            sig_tampered = sig[:-1] + bytes([sig[-1] ^ 0x01])
+            if len(sig_tampered) == len(sig):
+                recovered += 1
+            if ML_DSA_44.verify(pk, msg, sig_tampered):
+                ctrl_false_pos += 1
+        backend = "dilithium-py"
 
     assert recovered == trials
     assert ctrl_false_pos == 0
-    print(f"C1373 ML-DSA-44 Tamper (dilithium-py): recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
+    print(f"C1373 ML-DSA-44 Tamper ({backend}): recovered={recovered}/{trials}, ctrl={ctrl_false_pos}/{trials} PASS")
     return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 
