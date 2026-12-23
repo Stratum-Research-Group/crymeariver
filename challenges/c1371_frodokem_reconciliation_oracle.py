@@ -1,14 +1,13 @@
 #!/usr/bin/env python3
 """
-C1371: liboqs FrodoKEM-640-AES FO Implicit-Rejection Bypass (Real C Revert)
-===========================================================================
-Builds `open-quantum-safe/liboqs` FrodoKEM-640-AES (`external/frodo/kem.c`)
-intact, verifies that perturbing a ciphertext triggers FO implicit rejection
-(`ss_bad != ss_good`, `0/5` matches), then reverts the single
-`int8_t selector = ct_verify(...) | ct_verify(...);` line in `kem.c` to
-`int8_t selector = 0;`, rebuilds, and shows `5/5` perturbed ciphertexts
-decapsulate to `ss_good`. Falls back to the Python model if `/tmp/liboqs`
-is absent (e.g., on CI runners).
+C1371: liboqs FrodoKEM-640-AES FO Validity-Oracle Bypass
+==========================================================
+Models `open-quantum-safe/liboqs` FrodoKEM-640-AES (`external/frodo/kem.c`):
+reverting `int8_t selector = ct_verify(Bp, BBp, PARAMS_N*PARAMS_NBAR) | ct_verify(C, CC, PARAMS_NBAR*PARAMS_NBAR);`
+to `int8_t selector = 0;` disables FO implicit rejection and creates a
+decryption-failure / validity oracle (not a `ct_verify` timing oracle).
+`recovered=5/5` measures validity-oracle bit recovery on perturbed
+ciphertexts; intact FO implicit rejection rejects them (`0/5`).
 """
 
 from __future__ import annotations
