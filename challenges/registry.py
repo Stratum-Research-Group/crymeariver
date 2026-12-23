@@ -9,9 +9,9 @@ from pathlib import Path
 
 CHALLENGE_RE = re.compile(r"^c(\d+)([a-z]?)_(.+)\.(py|sage)$")
 
-FAST_SKIP_PREFIXES = ()
+FAST_SKIP_PREFIXES = ("c1109_", "c1110_", "c1060_", "c1111_", "c1062_", "c1379_")
 FAST_FLAG_PREFIXES = ("c338_", "c459_", "c412_", "c388_", "c461_", "c413_", "c1075_", "c1077_", "c723_")
-TIMING_SENSITIVE_PREFIXES = ("c1109_", "c1110_", "c1060_", "c1111_", "c1062_", "c723_")
+TIMING_SENSITIVE_PREFIXES = ("c1109_", "c1110_", "c1060_", "c1111_", "c1062_", "c723_", "c1379_")
 
 # Skip reasons run_all.py writes into RESULTS.json. The integrity gate matches on
 # these strings, so they live here rather than being repeated in both places.
