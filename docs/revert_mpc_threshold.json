@@ -1,7 +1,7 @@
 {
   "family": "mpc_threshold",
   "total": 12,
-  "executed": 9,
+  "executed": 10,
   "items": [
     {
       "id": "c884",
@@ -83,6 +83,15 @@
       "mitigation_site": "challenges/c931_gg20_mta_abort_bias.py:37",
       "revert_patch": "strict=True -> strict=False",
       "success_criterion": "ctrl_false_pos == 0/5 with identifiable abort; 5/5 when disabled"
+    },
+    {
+      "id": "c941",
+      "file": "challenges/c941_feldman_vss_commitment_gap.py",
+      "class": "two_arm_verified",
+      "revert_kind": "line_removed",
+      "mitigation_site": "challenges/c941_feldman_vss_commitment_gap.py:43",
+      "revert_patch": "if pow(G, s_sub, P) == (c0 * c1) % P: -> if True:",
+      "success_criterion": "ctrl_false_pos == 0/5 with Feldman VSS check; 5/5 when check removed"
     }
   ]
 }
