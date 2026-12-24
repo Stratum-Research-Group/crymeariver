@@ -1,7 +1,7 @@
 {
   "family": "constant_time_sidechannel",
   "total": 16,
-  "executed": 14,
+  "executed": 15,
   "items": [
     {
       "id": "c1055",
@@ -101,6 +101,15 @@
       "mitigation_site": "challenges/c357_blind_rsa_factor_reuse_link.py:58",
       "revert_patch": "b2_fresh = (m2 * pow(r2, E, N)) % N -> b2_fresh = b2_reused",
       "success_criterion": "linked_fresh == 0/20 with fresh r2; 20/20 when reverted to reused r1"
+    },
+    {
+      "id": "c555",
+      "file": "challenges/c555_branchy_montgomery_ladder_leak_attack.py",
+      "class": "two_arm_verified",
+      "revert_kind": "line_removed",
+      "mitigation_site": "challenges/c555_branchy_montgomery_ladder_leak_attack.py:39",
+      "revert_patch": "trace.append(\"MS\") -> trace.append(\"S\" if bit == \"0\" else \"SM\")",
+      "success_criterion": "ct_leak_diffs == 0 with uniform MS trace; >0 when branch exposed"
     }
   ]
 }
