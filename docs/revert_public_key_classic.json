@@ -1,7 +1,7 @@
 {
   "family": "public_key_classic",
   "total": 28,
-  "executed": 14,
+  "executed": 15,
   "items": [
     {
       "id": "c327",
@@ -122,6 +122,15 @@
       "mitigation_site": "challenges/c528_ed25519_noncanonical_r_encoding.py:48",
       "revert_patch": "if x_noncanon < P_25519 and (x_noncanon % P_25519) == x: -> if (x_noncanon % P_25519) == x:",
       "success_criterion": "malleated_canonical == 0/20 with canonical range check; 20/20 when check removed"
+    },
+    {
+      "id": "c540",
+      "file": "challenges/c540_dsks_ecdsa_public_key_recovery_claim.py",
+      "class": "two_arm_verified",
+      "revert_kind": "line_removed",
+      "mitigation_site": "challenges/c540_dsks_ecdsa_public_key_recovery_claim.py:50",
+      "revert_patch": "z = H_bound(pk, msg) -> z = H_msg(msg)",
+      "success_criterion": "verify_fixed rejects DSKS pk_bob when pk-bound; accepts when H_bound removed"
     }
   ]
 }
