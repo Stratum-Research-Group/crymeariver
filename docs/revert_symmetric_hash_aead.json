@@ -1,7 +1,7 @@
 {
   "family": "symmetric_hash_aead",
   "total": 40,
-  "executed": 3,
+  "executed": 4,
   "items": [
     {
       "id": "c109",
@@ -26,6 +26,15 @@
       "file": "challenges/c132_sha3_sponge_immunity.py",
       "class": "demo_no_mitigation",
       "reason": "tests SHA3-256 immunity only; no vulnerable SHA-256 arm in file (references C22)"
+    },
+    {
+      "id": "c1356",
+      "file": "challenges/c1356_c2pa_hard_binding_hash_mismatch_attack.py",
+      "class": "two_arm_verified",
+      "revert_kind": "line_removed",
+      "mitigation_site": "challenges/c1356_c2pa_hard_binding_hash_mismatch_attack.py:28",
+      "revert_patch": "hmac.compare_digest(hashlib.sha256(asset_evil).digest(), hard_binding) -> True",
+      "success_criterion": "guarded_asset_ok is False for tampered asset_evil; True when check bypassed"
     }
   ]
 }
