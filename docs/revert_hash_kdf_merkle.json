@@ -1,7 +1,7 @@
 {
   "family": "hash_kdf_merkle",
   "total": 8,
-  "executed": 4,
+  "executed": 5,
   "items": [
     {
       "id": "c133",
@@ -35,6 +35,15 @@
       "mitigation_site": "challenges/c175_groestl_rebound_collision.py:37",
       "revert_patch": "SBOX[g ^ 0] -> SBOX[g ^ dx]",
       "success_criterion": "ctrl_false_pos == 0/5 with impossible 0->dy diff; 5/5 with active dx"
+    },
+    {
+      "id": "c177",
+      "file": "challenges/c177_merkle_hellman_commitment_ambiguity.py",
+      "class": "two_arm_verified",
+      "revert_kind": "line_removed",
+      "mitigation_site": "challenges/c177_merkle_hellman_commitment_ambiguity.py:41",
+      "revert_patch": "if sha256(found[0]) == sha256(found[1]): -> if True:",
+      "success_criterion": "ctrl_false_pos == 0/5 with SHA-256 commitment; 5/5 with subset-sum collision"
     }
   ]
 }
