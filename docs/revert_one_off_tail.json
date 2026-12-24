@@ -1,7 +1,7 @@
 {
   "family": "one_off_tail",
   "total": 54,
-  "executed": 11,
+  "executed": 12,
   "items": [
     {
       "id": "c1297",
@@ -92,6 +92,15 @@
       "file": "challenges/c372_williams_p_plus_1_lucas_factoring.py",
       "class": "demo_no_mitigation",
       "reason": "single-arm Williams p+1 factoring on smooth p+1; no strong-prime control arm"
+    },
+    {
+      "id": "c388",
+      "file": "challenges/c388_fermat_close_primes.py",
+      "class": "two_arm_verified",
+      "revert_kind": "line_removed",
+      "mitigation_site": "challenges/c388_fermat_close_primes.py:52",
+      "revert_patch": "p_rand, q_rand = random 1024-bit -> p, q (close primes)",
+      "success_criterion": "ctrl_ok == 0/trials with random primes; factored with close primes"
     }
   ]
 }
