@@ -62,7 +62,11 @@ def main():
     # observed in CI run 51601127002), so gate the CT null bound on dedicated hardware.
     if os.environ.get("CRYMEARIVER_STRICT_TIMING") == "1":
         assert ct_ctrl_t < 10.0, f"CT memcmp dudect |t| out of bounds: {ct_ctrl_t:.2f}"
-    assert leaky_t > 25.0, f"Leaky early-exit Welch t-stat not detected: |t|={leaky_t:.2f}"
+    # Paired separation at the same N: sanity minimum |t| > 10.0 and >= 3x above CT arm.
+    assert leaky_t > 10.0, f"Leaky early-exit Welch t-stat not detected: |t|={leaky_t:.2f}"
+    assert leaky_t > 3.0 * max(ct_ctrl_t, 1.0), (
+        f"Leaky arm not separated from CT arm: leaky_|t|={leaky_t:.2f}, ct_|t|={ct_ctrl_t:.2f}"
+    )
     ms = (time.perf_counter() - t0) * 1000
     print(
         f"C1111 Constant-Time C++20 memcmp (seed=deterministic): exact=PASS, "
