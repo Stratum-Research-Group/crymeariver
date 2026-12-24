@@ -1,7 +1,7 @@
 {
   "family": "one_off_tail",
   "total": 54,
-  "executed": 52,
+  "executed": 53,
   "items": [
     {
       "id": "c1297",
@@ -455,6 +455,12 @@
       "file": "challenges/c954_mls_epoch_fork_race.py",
       "class": "demo_no_mitigation",
       "reason": "trivial integer check cur_epoch >= 1 vs cur_epoch == cur_epoch + 1; no MLS state machine"
+    },
+    {
+      "id": "c971",
+      "file": "challenges/c971_mls_treekem_confirmation_fork.py",
+      "class": "demo_no_mitigation",
+      "reason": "checks only not compare_digest(tag_a, tag_b) vs compare_digest(tag_a, tag_b); no TreeKEM verifier"
     }
   ]
 }
