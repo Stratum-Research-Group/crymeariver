@@ -31,17 +31,20 @@ def export_strict(exp_secret: bytes, ctx: bytes) -> bytes:
 
 
 def main() -> dict[str, int]:
-    rng = seeded_rng(10980)
-    trials = 5
+    seeds = (10949, 10980)
+    trials_per_seed = 5
+    trials = trials_per_seed * len(seeds)
     recovered = 0
     ctrl_false_pos = 0
 
-    for _ in range(trials):
-        exp_secret = rng.randbytes(32)
-        if hmac.compare_digest(export_vuln(exp_secret), export_vuln(exp_secret)):
-            recovered += 1
-        if hmac.compare_digest(export_strict(exp_secret, b"ctx-A"), export_strict(exp_secret, b"ctx-B")):
-            ctrl_false_pos += 1
+    for seed in seeds:
+        rng = seeded_rng(seed)
+        for _ in range(trials_per_seed):
+            exp_secret = rng.randbytes(32)
+            if hmac.compare_digest(export_vuln(exp_secret), export_vuln(exp_secret)):
+                recovered += 1
+            if hmac.compare_digest(export_strict(exp_secret, b"ctx-A"), export_strict(exp_secret, b"ctx-B")):
+                ctrl_false_pos += 1
 
     assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
     assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"
