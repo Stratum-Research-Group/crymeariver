@@ -1,7 +1,7 @@
 {
   "family": "zk_proofs",
   "total": 20,
-  "executed": 14,
+  "executed": 15,
   "items": [
     {
       "id": "c629",
@@ -125,6 +125,15 @@
       "mitigation_site": "challenges/c844_zk_hypernova_folding_missing_slack_error_term.py:47",
       "revert_patch": "h_challenge(u1 + u2 + t_adaptive.to_bytes(8, \"big\")) -> h_challenge(u1 + u2)",
       "success_criterion": "ctrl_false_pos == 0/5 with T bound into challenge; 5/5 when T dropped"
+    },
+    {
+      "id": "c858",
+      "file": "challenges/c858_groth16_rerandomisation_malleability.py",
+      "class": "two_arm_verified",
+      "revert_kind": "line_removed",
+      "mitigation_site": "challenges/c858_groth16_rerandomisation_malleability.py:40",
+      "revert_patch": "if (a_prime, b_prime) == (a, b): -> if (a_prime * b_prime) % Q == (a * b) % Q:",
+      "success_criterion": "ctrl_false_pos == 0/5 with tuple pinning; 5/5 when checking product only"
     }
   ]
 }
