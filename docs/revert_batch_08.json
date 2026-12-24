@@ -1,0 +1,186 @@
+{
+  "batch": 8,
+  "range": "211..240 of 286",
+  "items": [
+    {
+      "id": "c704",
+      "file": "challenges/c704_cosmos_ibc_light_client_untrusted_header.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "twin_call"
+    },
+    {
+      "id": "c707",
+      "file": "challenges/c707_hqc_decryption_failure_amplification.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c712",
+      "file": "challenges/c712_pqc_rlwe_non_spherical_error_bias_distinguisher.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c716",
+      "file": "challenges/c716_ckks_approx_decryption_key_recovery_attack.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c720",
+      "file": "challenges/c720_kyber_ek_coeff_overflow_ntt.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c726",
+      "file": "challenges/c726_lwe_dual_attack_advantage.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c729",
+      "file": "challenges/c729_rlwe_subfield_attack.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "twin_call"
+    },
+    {
+      "id": "c732",
+      "file": "challenges/c732_kyber_compression_rounding_chosen_ct.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c738",
+      "file": "challenges/c738_falcon_ggh_parallelepiped_leak.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c741",
+      "file": "challenges/c741_lms_hss_index_exhaustion.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c746",
+      "file": "challenges/c746_frodokem_seeda_reuse_precomp.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c751",
+      "file": "challenges/c751_lattice_sieving_cost_model.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c753",
+      "file": "challenges/c753_mldsa_ctilde_omission_forgery.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "twin_call"
+    },
+    {
+      "id": "c754",
+      "file": "challenges/c754_pqc_hybrid_combiner_downgrade.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "twin_call"
+    },
+    {
+      "id": "c756",
+      "file": "challenges/c756_ntru_hybrid_mitm_lattice.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c758",
+      "file": "challenges/c758_ring_lwe_error_distribution_skew.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c759",
+      "file": "challenges/c759_mlwe_module_rank_reduction.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "twin_call"
+    },
+    {
+      "id": "c763",
+      "file": "challenges/c763_mceliece_prange_isd.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c765",
+      "file": "challenges/c765_rainbow_oil_subspace_reduced.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "twin_call"
+    },
+    {
+      "id": "c774",
+      "file": "challenges/c774_lamport_ots_reuse.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c777",
+      "file": "challenges/c777_xmss_stateful_ots_index_rollback_vm.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c780",
+      "file": "challenges/c780_lamport_ots_complement_extraction.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c782",
+      "file": "challenges/c782_wots_checksum_omission_forgery.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c796",
+      "file": "challenges/c796_plonk_permutation_boundary.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c797",
+      "file": "challenges/c797_stark_fri_grinding.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c799",
+      "file": "challenges/c799_zkvm_memory_alignment.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "twin_call"
+    },
+    {
+      "id": "c816",
+      "file": "challenges/c816_zkvm_memory_timestamp_forge.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c817",
+      "file": "challenges/c817_r1cs_booleanity_omission.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c822",
+      "file": "challenges/c822_plonk_custom_gate_selector_overlap.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c827",
+      "file": "challenges/c827_poseidon_mimc_interpolation.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    }
+  ]
+}
