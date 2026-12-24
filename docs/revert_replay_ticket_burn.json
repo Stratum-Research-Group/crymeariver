@@ -1,7 +1,7 @@
 {
   "family": "replay_ticket_burn",
   "total": 5,
-  "executed": 1,
+  "executed": 2,
   "items": [
     {
       "id": "c1318",
@@ -11,6 +11,15 @@
       "mitigation_site": "challenges/c1318_eip712_missing_chainid_cross_chain_replay.py:37",
       "revert_patch": "chainId=11155111/chainId=1 -> no-chain",
       "success_criterion": "chainid_ctrl_replayed == 0/5 with chainId binding; 5/5 when omitted"
+    },
+    {
+      "id": "c1323",
+      "file": "challenges/c1323_hw_tee_sgx_sev_attestation_quote_replay.py",
+      "class": "two_arm_verified",
+      "revert_kind": "line_removed",
+      "mitigation_site": "challenges/c1323_hw_tee_sgx_sev_attestation_quote_replay.py:30",
+      "revert_patch": "return hmac.compare_digest(quote[\"report_data\"], expected_rd) -> return True",
+      "success_criterion": "replayed quote rejected with nonce binding; accepted when removed"
     }
   ]
 }
