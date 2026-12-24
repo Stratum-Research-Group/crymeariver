@@ -24,24 +24,27 @@ from challenges._common import seeded_rng
 
 
 def main() -> dict[str, int]:
-    rng = seeded_rng(10971)
-    trials = 5
+    seeds = (10971, 10995)
+    trials_per_seed = 5
+    trials = trials_per_seed * len(seeds)
     recovered = 0
     ctrl_false_pos = 0
 
-    for _ in range(trials):
-        conf_key = rng.randbytes(32)
-        tx_a = rng.randbytes(32)
-        tx_b = rng.randbytes(32)
-        while tx_b == tx_a:
+    for seed in seeds:
+        rng = seeded_rng(seed)
+        for _ in range(trials_per_seed):
+            conf_key = rng.randbytes(32)
+            tx_a = rng.randbytes(32)
             tx_b = rng.randbytes(32)
+            while tx_b == tx_a:
+                tx_b = rng.randbytes(32)
 
-        tag_a = hmac.new(conf_key, tx_a, hashlib.sha256).digest()
-        tag_b = hmac.new(conf_key, tx_b, hashlib.sha256).digest()
-        if not hmac.compare_digest(tag_a, tag_b):
-            recovered += 1
-        if hmac.compare_digest(tag_a, tag_b):
-            ctrl_false_pos += 1
+            tag_a = hmac.new(conf_key, tx_a, hashlib.sha256).digest()
+            tag_b = hmac.new(conf_key, tx_b, hashlib.sha256).digest()
+            if not hmac.compare_digest(tag_a, tag_b):
+                recovered += 1
+            if hmac.compare_digest(tag_a, tag_b):
+                ctrl_false_pos += 1
 
     assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
     assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"

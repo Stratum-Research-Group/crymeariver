@@ -23,25 +23,28 @@ Q = 65537
 
 
 def main() -> dict[str, int]:
-    rng = seeded_rng(10716)
-    trials = 5
+    seeds = (10713, 10716)
+    trials_per_seed = 5
+    trials = trials_per_seed * len(seeds)
     recovered = 0
     ctrl_false_pos = 0
 
-    for _ in range(trials):
-        s = rng.randrange(2, Q)
-        a = rng.randrange(2, Q)
-        m = rng.randrange(1, 1000)
-        b = (a * s + m) % Q
+    for seed in seeds:
+        rng = seeded_rng(seed)
+        for _ in range(trials_per_seed):
+            s = rng.randrange(2, Q)
+            a = rng.randrange(2, Q)
+            m = rng.randrange(1, 1000)
+            b = (a * s + m) % Q
 
-        e_leaked = (b - m) % Q
-        if (e_leaked * pow(a, -1, Q)) % Q == s:
-            recovered += 1
+            e_leaked = (b - m) % Q
+            if (e_leaked * pow(a, -1, Q)) % Q == s:
+                recovered += 1
 
-        e_flood = rng.randrange(1, Q)
-        e_masked = (e_leaked + e_flood) % Q
-        if (e_masked * pow(a, -1, Q)) % Q == s:
-            ctrl_false_pos += 1
+            e_flood = rng.randrange(1, Q)
+            e_masked = (e_leaked + e_flood) % Q
+            if (e_masked * pow(a, -1, Q)) % Q == s:
+                ctrl_false_pos += 1
 
     assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
     assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"
