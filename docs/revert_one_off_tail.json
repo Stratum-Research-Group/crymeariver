@@ -1,7 +1,7 @@
 {
   "family": "one_off_tail",
   "total": 54,
-  "executed": 23,
+  "executed": 24,
   "items": [
     {
       "id": "c1297",
@@ -200,6 +200,15 @@
       "mitigation_site": "challenges/c464_coppersmith_bivariate_resultant_vs_groebner.py:46",
       "revert_patch": "(x0 + 1) -> x0",
       "success_criterion": "ctrl_false_pos == 0/5 on perturbed x0+1; 5/5 on exact root x0"
+    },
+    {
+      "id": "c472",
+      "file": "challenges/c472_hidden_subset_sum_nguyen_stern.py",
+      "class": "two_arm_verified",
+      "revert_kind": "line_removed",
+      "mitigation_site": "challenges/c472_hidden_subset_sum_nguyen_stern.py:45",
+      "revert_patch": "w_hd = [rng.randint(1, 20) ...] -> w_hd = w",
+      "success_criterion": "ctrl_false_pos == 0/5 with high-density weights; 5/5 with superincreasing w"
     }
   ]
 }
