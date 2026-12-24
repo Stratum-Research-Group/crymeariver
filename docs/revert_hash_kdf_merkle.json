@@ -1,0 +1,13 @@
+{
+  "family": "hash_kdf_merkle",
+  "total": 8,
+  "executed": 1,
+  "items": [
+    {
+      "id": "c133",
+      "file": "challenges/c133_merkle_inclusion_proof.py",
+      "class": "not_applicable_kat",
+      "reason": "RFC 6962 Merkle inclusion proof conformance/tamper check; not a two-arm attack"
+    }
+  ]
+}
