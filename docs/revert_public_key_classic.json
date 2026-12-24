@@ -1,7 +1,7 @@
 {
   "family": "public_key_classic",
   "total": 28,
-  "executed": 27,
+  "executed": 28,
   "items": [
     {
       "id": "c327",
@@ -230,6 +230,15 @@
       "mitigation_site": "challenges/c618_x25519_clamp_omission_key_recovery.py:35",
       "revert_patch": "k_clamped = (k_unclamped & ~7) | 8 -> k_clamped = k_unclamped",
       "success_criterion": "ctrl_false_pos == 0/5 with RFC 7748 clamping; 5/5 when clamping removed"
+    },
+    {
+      "id": "c643",
+      "file": "challenges/c643_sidh_castryck_decru_full.py",
+      "class": "two_arm_verified",
+      "revert_kind": "line_removed",
+      "mitigation_site": "challenges/c643_sidh_castryck_decru_full.py:65",
+      "revert_patch": "kani_bound_satisfied=False -> kani_bound_satisfied=True",
+      "success_criterion": "ctrl_false_pos == 0/5 with immune parameter set; 5/5 when Kani bound satisfied"
     }
   ]
 }
