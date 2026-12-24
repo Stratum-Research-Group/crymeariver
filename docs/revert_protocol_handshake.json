@@ -1,13 +1,19 @@
 {
   "family": "protocol_handshake",
   "total": 10,
-  "executed": 1,
+  "executed": 2,
   "items": [
     {
       "id": "c241",
       "file": "challenges/c241_scrypt_tmto_downgrade.py",
       "class": "demo_no_mitigation",
       "reason": "control uses random 16-byte target instead of stronger scrypt N; no toggleable KDF cost parameter"
+    },
+    {
+      "id": "c377",
+      "file": "challenges/c377_tls_freak_export_rsa_512_factoring.py",
+      "class": "demo_no_mitigation",
+      "reason": "single-arm Pollard-rho factoring + assert N_export.bit_length() < 2048; no 2048-bit control arm"
     }
   ]
 }
