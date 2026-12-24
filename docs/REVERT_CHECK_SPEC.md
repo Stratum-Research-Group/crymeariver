@@ -10,7 +10,7 @@ Each participating challenge declares three fields:
 
 ## Corpus Classes (4-class schema)
 Precedence order (first match wins, reproducible across runs):
-1. **`integrity_gate`:** repo milestone/meta gate (`c1170`–`c1179`), outside the two-arm standard.
+1. **`integrity_gate`:** repo milestone/meta gate (`c1170`–`c1180`), outside the two-arm standard.
 2. **`policy_guard`:** verifier/policy `*_guard.py` check (own registry `KIND`, outside the two-arm standard). *(Note: `c1123_crt_fault_native_guard.py` matches `policy_guard` before `upstream_only`.)*
 3. **`upstream_only`:** calls an external native library (`libcrypto_kernels.so`, `liboqs`, `mldsa-native`, `pqov`).
 4. **`attack_with_mitigation`:** the only class in scope for the two-arm revert denominator.
