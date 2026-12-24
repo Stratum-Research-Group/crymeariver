@@ -1,7 +1,7 @@
 {
   "family": "symmetric_hash_aead",
   "total": 40,
-  "executed": 35,
+  "executed": 36,
   "items": [
     {
       "id": "c109",
@@ -308,6 +308,15 @@
       "mitigation_site": "challenges/c67_aes_yoyo_distinguisher.py:39",
       "revert_patch": "rand1, rand2 = random 16B -> rand1, rand2 = r1_1, r1_2",
       "success_criterion": "ctrl_false_pos == 0/5 with random 128-bit outputs; 5/5 when reverted to 1-round AES outputs"
+    },
+    {
+      "id": "c69",
+      "file": "challenges/c69_aes128_dfa_piret_quisquater.py",
+      "class": "two_arm_verified",
+      "revert_kind": "line_removed",
+      "mitigation_site": "challenges/c69_aes128_dfa_piret_quisquater.py:55",
+      "revert_patch": "c_ctrl = [c_good[0] ^ f, c_good[1], c_good[2], c_good[3]] -> c_ctrl = c_fault",
+      "success_criterion": "ctrl_false_pos == 0/5 with post-SubBytes fault; 5/5 when reverted to pre-MixColumns c_fault"
     }
   ]
 }
