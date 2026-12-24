@@ -113,12 +113,13 @@ jobs:
       - name: Check & compile Lean 4 formal files
         run: |
           ! grep -rnE '\b(sorry|admit)\b|^\s*axiom\s' pqc_and_formal/*.lean
+          lean -o pqc_and_formal/Common.olean pqc_and_formal/Common.lean
           for f in pqc_and_formal/*.lean; do
             if grep -qE '^import Mathlib' "$f"; then
-              echo "Skipping standalone lean compile for Mathlib-dependent $f (verified in 0.LeanMathlibs_proofed)"
+              echo "Skipping standalone lean compile for Mathlib-dependent $f (verified via lake env lean)"
             else
               echo "Checking $f..."
-              lean "$f"
+              LEAN_PATH=pqc_and_formal lean "$f"
             fi
           done
           python3 scripts/lean_mutation_gate.py

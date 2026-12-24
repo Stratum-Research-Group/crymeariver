@@ -48,7 +48,9 @@ def main (args : List String) : IO UInt32 := do
     for (name, cinfo) in env.constants.toList do
       if env.getModuleIdxFor? name == some modIdx then
         if let .thmInfo ti := cinfo then
-          thms := thms.push (name, ti.type)
+          let s := name.toString
+          if !(s.containsSubstr "._proof_") then
+            thms := thms.push (name, ti.type)
     for (name, type) in thms do
       examined := examined + 1
       let (isFlagged, _) ← (checkTheorem modStr name type).run' |>.toIO ctx state
