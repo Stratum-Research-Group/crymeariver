@@ -1,7 +1,7 @@
 {
   "family": "one_off_tail",
   "total": 54,
-  "executed": 27,
+  "executed": 28,
   "items": [
     {
       "id": "c1297",
@@ -233,6 +233,15 @@
       "mitigation_site": "challenges/c51_ctr_many_time_pad_crack.py:67",
       "revert_patch": "os.urandom(16) -> fixed_nonce",
       "success_criterion": "unique_ctrl == 0/10 with unique nonces; 10/10 with fixed_nonce"
+    },
+    {
+      "id": "c566",
+      "file": "challenges/c566_pohlig_hellman.py",
+      "class": "two_arm_verified",
+      "revert_kind": "line_removed",
+      "mitigation_site": "challenges/c566_pohlig_hellman.py:91",
+      "revert_patch": "pohlig_hellman(2, h_s, p_safe, ...) -> pohlig_hellman(g, h, p, factors)",
+      "success_criterion": "ctrl_ok == 0/50 on safe prime; 50/50 on smooth prime"
     }
   ]
 }
