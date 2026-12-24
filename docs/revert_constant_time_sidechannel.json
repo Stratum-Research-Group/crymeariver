@@ -1,7 +1,7 @@
 {
   "family": "constant_time_sidechannel",
   "total": 16,
-  "executed": 7,
+  "executed": 8,
   "items": [
     {
       "id": "c1055",
@@ -44,6 +44,12 @@
       "file": "challenges/c1093_ct_bitrev_bswap64.py",
       "class": "not_applicable_kat",
       "reason": "differential conformance check of C++20 ct_bitrev64 kernel vs Python ref; not an attack"
+    },
+    {
+      "id": "c1094",
+      "file": "challenges/c1094_ct_cneg_mod64.py",
+      "class": "not_applicable_kat",
+      "reason": "differential conformance check of C++20 ct_cneg_mod64 kernel vs Python ref; not an attack"
     }
   ]
 }
