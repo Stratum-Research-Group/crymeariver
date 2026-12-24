@@ -8,6 +8,12 @@ Each participating challenge declares three fields:
 2. **`revert_patch`**: minimal single-line revert (or toggle) that removes the mitigation.
 3. **`success_criterion`**: predicate proving the attack actually recovered the secret/value (not merely returning without raising).
 
+## Corpus Classes (4-class schema)
+1. **`attack_with_mitigation`:** the only class in scope for the two-arm revert denominator.
+2. **`attack_demo` (`demo_no_mitigation`):** attack demonstration with no mitigation arm in the file; counted separately.
+3. **`policy_guard`:** verifier/policy `*_guard.py` check (own registry `KIND`, outside the two-arm standard).
+4. **`integrity_gate`:** repo milestone/meta gate (`c1170`–`c1179`), outside the two-arm standard.
+
 ## Classification & Pass Condition
 - **`two_arm_verified` (PASS):**
   - *Mitigation present:* attack fails for the stated reason.
