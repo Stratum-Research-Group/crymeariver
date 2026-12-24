@@ -19,3 +19,7 @@ data/
 build/
 dist/
 RESULTS.json
+
+# Lean build artifacts
+pqc_and_formal/.lake/
+pqc_and_formal/*.olean
