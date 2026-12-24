@@ -1,7 +1,7 @@
 {
   "family": "zk_proofs",
   "total": 20,
-  "executed": 19,
+  "executed": 20,
   "items": [
     {
       "id": "c629",
@@ -164,6 +164,15 @@
       "file": "challenges/c869_circom_underconstrained_signal_double_spend.py",
       "class": "demo_no_mitigation",
       "reason": "checks only forged_out != expected_out vs == expected_out; tautology with no circuit verifier or toggleable defence"
+    },
+    {
+      "id": "c876",
+      "file": "challenges/c876_fiat_shamir_weak_hash_grinding.py",
+      "class": "two_arm_verified",
+      "revert_kind": "line_removed",
+      "mitigation_site": "challenges/c876_fiat_shamir_weak_hash_grinding.py:43",
+      "revert_patch": "pow_bits=20 -> pow_bits=4",
+      "success_criterion": "ctrl_false_pos == 0/5 with 20-bit PoW; 5/5 with 4-bit PoW"
     }
   ]
 }
