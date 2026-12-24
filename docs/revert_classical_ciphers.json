@@ -1,0 +1,16 @@
+{
+  "family": "classical_ciphers",
+  "total": 6,
+  "executed": 1,
+  "items": [
+    {
+      "id": "c104",
+      "file": "challenges/c104_repeating_key_xor_crack.py",
+      "class": "two_arm_verified",
+      "revert_kind": "line_removed",
+      "mitigation_site": "challenges/c104_repeating_key_xor_crack.py:65",
+      "revert_patch": "c_ct = ChaCha20(...) -> c_ct = ct",
+      "success_criterion": "chacha_ctrl == 0/10 with ChaCha20; 10/10 when reverted to repeating-key XOR"
+    }
+  ]
+}
