@@ -1,7 +1,7 @@
 {
   "family": "symmetric_hash_aead",
   "total": 40,
-  "executed": 38,
+  "executed": 39,
   "items": [
     {
       "id": "c109",
@@ -335,6 +335,15 @@
       "mitigation_site": "challenges/c88_mmo_hash_fixed_point_collision.py:48",
       "revert_patch": "m_rand = bytes(rng.randrange(256) for _ in range(16)) -> m_rand = m",
       "success_criterion": "ctrl_false_pos == 0/5 with random m_rand; 5/5 when reverted to m"
+    },
+    {
+      "id": "c95",
+      "file": "challenges/c95_chacha20_2round_diff.py",
+      "class": "two_arm_verified",
+      "revert_kind": "line_removed",
+      "mitigation_site": "challenges/c95_chacha20_2round_diff.py:70",
+      "revert_patch": "chacha_block(st1/st2, 10) -> chacha_block(st1/st2, 1)",
+      "success_criterion": "dist_20r_ctrl == 0/5 with 20-round ChaCha20; 5/5 when reverted to 2-round ChaCha20"
     }
   ]
 }
