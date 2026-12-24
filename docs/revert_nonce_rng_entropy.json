@@ -1,7 +1,7 @@
 {
   "family": "nonce_rng_entropy",
   "total": 21,
-  "executed": 4,
+  "executed": 5,
   "items": [
     {
       "id": "c103",
@@ -38,6 +38,12 @@
       "mitigation_site": "challenges/c1130_hw_ed25519_deterministic_nonce_fault_recovery.py:46",
       "revert_patch": "h_fault = h_good ^ 1 -> h_fault = h_good (removes fault; verify-after-sign passes)",
       "success_criterion": "verify-after-sign rejects faulted S_fault when h_fault != h_good"
+    },
+    {
+      "id": "c1157",
+      "file": "challenges/c1157_chain_classic_ecdsa_nonce_to_wallet.py",
+      "class": "demo_no_mitigation",
+      "reason": "3-stage chain file modeling fix_stage=0..3 with synthetic booleans; not a single-mitigation two-arm revert"
     }
   ]
 }
