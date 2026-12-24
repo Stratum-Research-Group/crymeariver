@@ -1,7 +1,7 @@
 {
   "family": "zk_proofs",
   "total": 20,
-  "executed": 10,
+  "executed": 11,
   "items": [
     {
       "id": "c629",
@@ -89,6 +89,15 @@
       "mitigation_site": "challenges/c822_plonk_custom_gate_selector_overlap.py:39",
       "revert_patch": "if (q_add * q_mul) == 0: -> if True:",
       "success_criterion": "ctrl_false_pos == 0/5 with mutual-exclusion check; 5/5 when check removed"
+    },
+    {
+      "id": "c834",
+      "file": "challenges/c834_plonk_fiat_shamir_missing_public_inputs.py",
+      "class": "two_arm_verified",
+      "revert_kind": "line_removed",
+      "mitigation_site": "challenges/c834_plonk_fiat_shamir_missing_public_inputs.py:30",
+      "revert_patch": "hashlib.sha256(pi + comms).digest() -> hashlib.sha256(comms).digest()",
+      "success_criterion": "ctrl_false_pos == 0/5 with pi bound into FS transcript; 5/5 when pi dropped"
     }
   ]
 }
