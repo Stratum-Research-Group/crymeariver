@@ -4,6 +4,7 @@ Source corpus cited read-only: `anthropics/crypto-notes` at `a9d52cd52f439085d5b
 
 ## Proved from Concrete Definitions (Mathlib `v4.33.1`)
 - `CommonMathlib.lean`: `matrix_unscramble_iff`, `geom_sum_eq_zero_of_pow_eq_one`.
+- `CN000001_ThresholdMldsa.lean`: `t_shares_reconstruct_lagrange` over `ZMod 8380417` (`Lagrange.eq_interpolate_of_eval_eq`).
 - `CN000003_FastNttIdentity.lean`: `omega17_isPrimitiveRoot`, `orthogonality_sum_17`, `intt256_ntt256_identity` over `ZMod 3329`.
 - `CN000028_EkemMatrixIdentity.lean`: `receiver_unscramble_iff` over `Matrix (Fin m) (Fin m) (ZMod 37)`.
 - `CN000016_FastHashToGroup.lean`: `swu_gx2_eq`, `swu_exceptional_x1_mul`, `swu_either_isSquare` over any odd-characteristic finite field.
@@ -29,7 +30,6 @@ Source corpus cited read-only: `anthropics/crypto-notes` at `a9d52cd52f439085d5b
 ## Conditional Reductions / Open Obligations
 | File | Theorem | Queue | Missing Obligation |
 |---|---|---|---|
-| `CN000001_ThresholdMldsa.lean` | `t_shares_reconstruct` | Proof | Concrete Lagrange interpolation over `ZMod q` |
 | `CN000004_FastFrodoSeedExpansion.lean` | `fast_expand_eq_ref` | Modelling | Concrete AES/SHAKE row-expansion model |
 | `CN000005_PqVoprf.lean` | `voprf_verified_unblind_if_sound` | Proof/Model | `h_comm` and `h_sound` from concrete `000005` scheme |
 | `CN000007_VerifiedMldsaNonInterference.lean` | `non_interference_if_factored` | Modelling | ML-DSA state & trace semantics (`h_factor`) |
