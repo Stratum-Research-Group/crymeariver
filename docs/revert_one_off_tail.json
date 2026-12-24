@@ -1,7 +1,7 @@
 {
   "family": "one_off_tail",
   "total": 54,
-  "executed": 34,
+  "executed": 35,
   "items": [
     {
       "id": "c1297",
@@ -296,6 +296,15 @@
       "mitigation_site": "challenges/c729_rlwe_subfield_attack.py:39",
       "revert_patch": "q_std -> q_over",
       "success_criterion": "ctrl_false_pos == 0/5 with standard q; 5/5 with overstretched q"
+    },
+    {
+      "id": "c751",
+      "file": "challenges/c751_lattice_sieving_cost_model.py",
+      "class": "two_arm_verified",
+      "revert_kind": "line_removed",
+      "mitigation_site": "challenges/c751_lattice_sieving_cost_model.py:38",
+      "revert_patch": "strong_beta -> weak_beta",
+      "success_criterion": "ctrl_false_pos == 0/5 with beta>=380; 5/5 with beta<=50"
     }
   ]
 }
