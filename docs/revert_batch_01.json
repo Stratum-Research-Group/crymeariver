@@ -42,6 +42,14 @@
       "mitigation_site": "challenges/c1019_ssh_prefix_truncation_terrapin.py:28",
       "revert_patch": "strict_kex=True -> strict_kex=False",
       "success_criterion": "ctrl_false_pos == 0/5 with strict_kex=True; 5/5 when reverted to False"
+    },
+    {
+      "id": "c1020",
+      "file": "challenges/c1020_quic_retry_token_forgery.py",
+      "class": "two_arm_verified",
+      "mitigation_site": "challenges/c1020_quic_retry_token_forgery.py:34",
+      "revert_patch": "verify_retry_strict(...) -> verify_retry_vuln(stolen_token)",
+      "success_criterion": "ctrl_false_pos == 0/5 with IP+ODCID MAC check; 5/5 when reverted to length-only check"
     }
   ]
 }
