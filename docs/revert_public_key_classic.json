@@ -1,7 +1,7 @@
 {
   "family": "public_key_classic",
   "total": 28,
-  "executed": 19,
+  "executed": 20,
   "items": [
     {
       "id": "c327",
@@ -161,6 +161,15 @@
       "file": "challenges/c560_ed25519ph_pure_domain_confusion_attack.py",
       "class": "demo_no_mitigation",
       "reason": "single-arm check that cryptography Ed25519PublicKey.verify rejects pure sig on Ed25519ph prehash; no toggleable defence"
+    },
+    {
+      "id": "c561",
+      "file": "challenges/c561_ecdsa_zero_r_s_check_omission_attack.py",
+      "class": "two_arm_verified",
+      "revert_kind": "line_removed",
+      "mitigation_site": "challenges/c561_ecdsa_zero_r_s_check_omission_attack.py:20",
+      "revert_patch": "return 1 <= r < SECP256K1_N and 1 <= s < SECP256K1_N -> return True",
+      "success_criterion": "guarded_zero is False with range check; True when check removed"
     }
   ]
 }
