@@ -134,4 +134,29 @@ theorem intt256_ntt256_identity (a : Fin 256 → ZMod 3329) (i : Fin 256) :
 #print axioms orthogonality_sum_17
 #print axioms intt256_ntt256_identity
 
+/-- Radix-2 Cooley-Tukey butterfly step: `a_e + twiddle * a_o` and `a_e - twiddle * a_o`
+invert via `2⁻¹ * (b₀ + b₁)` and `(2 * twiddle)⁻¹ * (b₀ - b₁)` over `ZMod 3329`. -/
+theorem ct_butterfly_roundtrip (twiddle a_e a_o : ZMod 3329) (ht : twiddle ≠ 0) :
+    let b0 := a_e + twiddle * a_o
+    let b1 := a_e - twiddle * a_o
+    (2 : ZMod 3329)⁻¹ * (b0 + b1) = a_e ∧
+    (2 : ZMod 3329)⁻¹ * twiddle⁻¹ * (b0 - b1) = a_o := by
+  have h2ne : (2 : ZMod 3329) ≠ 0 := by
+    intro h
+    have hv := congrArg ZMod.val h
+    rw [ZMod.val_zero] at hv
+    have hv' : (2 : Nat) % 3329 = 0 := by rw [← ZMod.val_natCast]; exact hv
+    norm_num at hv'
+  dsimp only
+  refine ⟨?_, ?_⟩
+  · have hs : (a_e + twiddle * a_o) + (a_e - twiddle * a_o) = 2 * a_e := by ring
+    rw [hs, ← mul_assoc, inv_mul_cancel₀ h2ne, one_mul]
+  · have hd : (a_e + twiddle * a_o) - (a_e - twiddle * a_o) = 2 * twiddle * a_o := by ring
+    rw [hd, ← mul_assoc, mul_assoc (2 : ZMod 3329)⁻¹ twiddle⁻¹ (2 * twiddle)]
+    have hc : twiddle⁻¹ * (2 * twiddle) = 2 := by
+      rw [mul_comm (2 : ZMod 3329) twiddle, ← mul_assoc, inv_mul_cancel₀ ht, one_mul]
+    rw [hc, inv_mul_cancel₀ h2ne, one_mul]
+
+#print axioms ct_butterfly_roundtrip
+
 end CN000003
