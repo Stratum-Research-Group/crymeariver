@@ -1,7 +1,7 @@
 {
   "family": "one_off_tail",
   "total": 54,
-  "executed": 20,
+  "executed": 21,
   "items": [
     {
       "id": "c1297",
@@ -173,6 +173,15 @@
       "mitigation_site": "challenges/c43_openpgp_efail_cfb_malleability_gadget.py:63",
       "revert_patch": "assert not hmac.compare_digest(mdc, mdc_check) -> drop MDC check",
       "success_criterion": "MDC rejects malleated CFB plaintext; accepted when check removed"
+    },
+    {
+      "id": "c441",
+      "file": "challenges/c441_roca_fingerprint_bloom_1e5.py",
+      "class": "two_arm_verified",
+      "revert_kind": "line_removed",
+      "mitigation_site": "challenges/c441_roca_fingerprint_bloom_1e5.py:50",
+      "revert_patch": "p_r, q_r = random primes -> p, q",
+      "success_criterion": "ctrl_false_pos == 0/5 on random moduli; 5/5 on ROCA moduli"
     }
   ]
 }
