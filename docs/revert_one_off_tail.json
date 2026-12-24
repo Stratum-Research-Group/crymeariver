@@ -1,7 +1,7 @@
 {
   "family": "one_off_tail",
   "total": 54,
-  "executed": 29,
+  "executed": 30,
   "items": [
     {
       "id": "c1297",
@@ -251,6 +251,15 @@
       "mitigation_site": "challenges/c588_batch_verify_rogue_cancellation.py:64",
       "revert_patch": "z1, z2 = rng.randrange(...) -> z1 = z2 = 1",
       "success_criterion": "weighted_ctrl == 0/20 with random weights; 20/20 with unit weights"
+    },
+    {
+      "id": "c59",
+      "file": "challenges/c59_tea_equivalent_keys_property.py",
+      "class": "two_arm_verified",
+      "revert_kind": "line_removed",
+      "mitigation_site": "challenges/c59_tea_equivalent_keys_property.py:52",
+      "revert_patch": "if c1 == c2: -> if tea_encrypt(..., k_equiv) == tea_encrypt(..., orig):",
+      "success_criterion": "aes_ctrl == 0/20 with AES-128; 20/20 with TEA equivalent keys"
     }
   ]
 }
