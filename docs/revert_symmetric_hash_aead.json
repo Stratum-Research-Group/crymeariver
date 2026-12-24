@@ -1,7 +1,7 @@
 {
   "family": "symmetric_hash_aead",
   "total": 40,
-  "executed": 15,
+  "executed": 16,
   "items": [
     {
       "id": "c109",
@@ -131,6 +131,15 @@
       "mitigation_site": "challenges/c254_aes_gcm_tag_truncation.py:45",
       "revert_patch": "aesgcm.decrypt(nonce, forged_ct + guess_tag, aad) -> compare [:1] only",
       "success_criterion": "full_forgeries == 0/256 with full 128-bit tag; forged in <=256 guesses when truncated to 8 bits"
+    },
+    {
+      "id": "c255",
+      "file": "challenges/c255_aead_key_commitment.py",
+      "class": "two_arm_verified",
+      "revert_kind": "line_removed",
+      "mitigation_site": "challenges/c255_aead_key_commitment.py:30",
+      "revert_patch": "if not hmac.compare_digest(key_commit(key, nonce), commit): raise ValueError(...) -> pass",
+      "success_criterion": "open_committed(k2, ...) raises ValueError on key-commitment mismatch"
     }
   ]
 }
