@@ -1,7 +1,7 @@
 {
   "family": "symmetric_hash_aead",
   "total": 40,
-  "executed": 13,
+  "executed": 14,
   "items": [
     {
       "id": "c109",
@@ -113,6 +113,15 @@
       "mitigation_site": "challenges/c238_cbc_mac_variable_length_extension.py:45",
       "revert_patch": "drop len(...).to_bytes(16, \"big\") + prefixes in t2_lp and forged check",
       "success_criterion": "ctrl_false_pos == 0/5 with length-prefixed CBC-MAC; 5/5 when removed"
+    },
+    {
+      "id": "c250",
+      "file": "challenges/c250_aes_gcm_non96_iv.py",
+      "class": "two_arm_verified",
+      "revert_kind": "line_removed",
+      "mitigation_site": "challenges/c250_aes_gcm_non96_iv.py:45",
+      "revert_patch": "if len(iv) == 12 -> if True",
+      "success_criterion": "strict_accepted == 0/3 with strict 96-bit IV check; 3/3 when removed"
     }
   ]
 }
