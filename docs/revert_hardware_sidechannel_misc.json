@@ -1,7 +1,7 @@
 {
   "family": "hardware_sidechannel_misc",
   "total": 10,
-  "executed": 9,
+  "executed": 10,
   "items": [
     {
       "id": "c1115",
@@ -71,6 +71,15 @@
       "mitigation_site": "challenges/c638_brainpool_a_minus3_jacobian_mismatch_attack.py:51",
       "revert_patch": "m = (3 * x * x + A * z4) % P -> m = (3 * (x - z2) * (x + z2)) % P",
       "success_criterion": "ctrl == 0/5 with general doubling formula; 5/5 with a=-3 shortcut"
+    },
+    {
+      "id": "c946",
+      "file": "challenges/c946_vdf_wesolowski_small_order.py",
+      "class": "two_arm_verified",
+      "revert_kind": "line_removed",
+      "mitigation_site": "challenges/c946_vdf_wesolowski_small_order.py:31",
+      "revert_patch": "if x % N in (0, 1, N - 1): return False -> pass",
+      "success_criterion": "ctrl_false_pos == 0/5 with small-order check; 5/5 when check removed"
     }
   ]
 }
