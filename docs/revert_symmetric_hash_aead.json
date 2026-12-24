@@ -1,7 +1,7 @@
 {
   "family": "symmetric_hash_aead",
   "total": 40,
-  "executed": 17,
+  "executed": 18,
   "items": [
     {
       "id": "c109",
@@ -149,6 +149,15 @@
       "mitigation_site": "challenges/c265_chacha20_poly1305_poly_key_reuse.py:57",
       "revert_patch": "r2 = clamp_r(os.urandom(16)); s2 = ... -> r2 = r1; s2 = s1",
       "success_criterion": "unique_ctrl == 0/20 with distinct (r, s); 20/20 forged when reused"
+    },
+    {
+      "id": "c273",
+      "file": "challenges/c273_aead_tag_truncation_amp.py",
+      "class": "two_arm_verified",
+      "revert_kind": "line_removed",
+      "mitigation_site": "challenges/c273_aead_tag_truncation_amp.py:42",
+      "revert_patch": "compare full 16-byte tag -> truncate to 12-bit tag",
+      "success_criterion": "forged_128bit == 0/5 with full 128-bit tag; 5/5 forged when truncated to 12 bits"
     }
   ]
 }
