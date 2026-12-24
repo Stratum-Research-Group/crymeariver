@@ -27,20 +27,23 @@ def gate_satisfied(q_enable: int, a: int, b: int, c: int) -> bool:
 
 
 def main() -> dict[str, int]:
-    rng = seeded_rng(10819)
-    trials = 5
+    seeds = (10819, 10861)
+    trials_per_seed = 5
+    trials = trials_per_seed * len(seeds)
     recovered = 0
     ctrl_false_pos = 0
 
-    for _ in range(trials):
-        a = rng.randrange(1, P)
-        b = rng.randrange(1, P)
-        c_forged = (a + b + 1) % P
+    for seed in seeds:
+        rng = seeded_rng(seed)
+        for _ in range(trials_per_seed):
+            a = rng.randrange(1, P)
+            b = rng.randrange(1, P)
+            c_forged = (a + b + 1) % P
 
-        if gate_satisfied(0, a, b, c_forged):
-            recovered += 1
-        if gate_satisfied(1, a, b, c_forged):
-            ctrl_false_pos += 1
+            if gate_satisfied(0, a, b, c_forged):
+                recovered += 1
+            if gate_satisfied(1, a, b, c_forged):
+                ctrl_false_pos += 1
 
     assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
     assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"

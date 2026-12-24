@@ -24,24 +24,27 @@ Q = 1000000289
 
 
 def main() -> dict[str, int]:
-    rng = seeded_rng(10910)
-    trials = 5
+    seeds = (10910, 10936)
+    trials_per_seed = 5
+    trials = trials_per_seed * len(seeds)
     recovered = 0
     ctrl_false_pos = 0
 
-    for _ in range(trials):
-        alpha = rng.randrange(2, Q)
-        x = rng.randrange(1, Q)
-        mac_x = (alpha * x) % Q
-        delta = rng.randrange(1, 1000)
-        x_tampered = (x + delta) % Q
+    for seed in seeds:
+        rng = seeded_rng(seed)
+        for _ in range(trials_per_seed):
+            alpha = rng.randrange(2, Q)
+            x = rng.randrange(1, Q)
+            mac_x = (alpha * x) % Q
+            delta = rng.randrange(1, 1000)
+            x_tampered = (x + delta) % Q
 
-        # Vulnerable: skips MAC check -> accepts x_tampered
-        if x_tampered != x:
-            recovered += 1
-        # Strict: SPDZ MAC check mac_x == alpha * x_tampered (mod Q)
-        if mac_x == (alpha * x_tampered) % Q:
-            ctrl_false_pos += 1
+            # Vulnerable: skips MAC check -> accepts x_tampered
+            if x_tampered != x:
+                recovered += 1
+            # Strict: SPDZ MAC check mac_x == alpha * x_tampered (mod Q)
+            if mac_x == (alpha * x_tampered) % Q:
+                ctrl_false_pos += 1
 
     assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
     assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"
