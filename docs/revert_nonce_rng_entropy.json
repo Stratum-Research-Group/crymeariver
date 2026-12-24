@@ -1,7 +1,7 @@
 {
   "family": "nonce_rng_entropy",
   "total": 21,
-  "executed": 7,
+  "executed": 8,
   "items": [
     {
       "id": "c103",
@@ -62,6 +62,15 @@
       "mitigation_site": "challenges/c1316_wpa2_krack_ptk_nonce_reinstall_zero.py:30",
       "revert_patch": "ptk_installed = True -> ptk_installed = False",
       "success_criterion": "guarded_ctrl_resets == 0/5 with PTK re-install guard; 5/5 when guard disabled"
+    },
+    {
+      "id": "c237",
+      "file": "challenges/c237_gmac_h_recovery_nonce_reuse.py",
+      "class": "two_arm_verified",
+      "revert_kind": "line_removed",
+      "mitigation_site": "challenges/c237_gmac_h_recovery_nonce_reuse.py:63",
+      "revert_patch": "ej0_2 = rng.randrange(1 << 128) -> ej0_2 = ej0",
+      "success_criterion": "ctrl_false_pos == 0/5 with distinct ej0_2; 5/5 when reverted to ej0"
     }
   ]
 }
