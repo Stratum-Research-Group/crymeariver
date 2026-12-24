@@ -1,7 +1,7 @@
 {
   "family": "symmetric_hash_aead",
   "total": 40,
-  "executed": 24,
+  "executed": 25,
   "items": [
     {
       "id": "c109",
@@ -209,6 +209,15 @@
       "mitigation_site": "challenges/c314_aes_xts_sector_tweak_reuse.py:45",
       "revert_patch": "tweak2 = bytes(rng.randrange(256) for _ in range(16)) -> tweak2 = tweak",
       "success_criterion": "ctrl_false_pos == 0/5 with distinct sector tweaks; 5/5 when reverted to tweak"
+    },
+    {
+      "id": "c321",
+      "file": "challenges/c321_aead_stream_reorder_truncation.py",
+      "class": "two_arm_verified",
+      "revert_kind": "line_removed",
+      "mitigation_site": "challenges/c321_aead_stream_reorder_truncation.py:41",
+      "revert_patch": "c1_bound = aead.encrypt(n1, b\"chunk1\", b\"seq=1;final=1\") -> b\"seq=0;final=0\"",
+      "success_criterion": "ctrl_false_pos == 0/5 with (seq, is_final)-bound AAD; 5/5 when binding removed"
     }
   ]
 }
