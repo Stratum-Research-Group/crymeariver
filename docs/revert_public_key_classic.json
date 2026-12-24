@@ -48,11 +48,8 @@
     {
       "id": "c356",
       "file": "challenges/c356_rsa_partial_key_msb_d.py",
-      "class": "two_arm_verified",
-      "revert_kind": "line_removed",
-      "mitigation_site": "challenges/c356_rsa_partial_key_msb_d.py:98",
-      "revert_patch": "if k65 == 1: -> if recover_from_msb_d(n, 65537, d65 >> shift, shift) == k65:",
-      "success_criterion": "ctrl_recovered == 0/10 with zero leaked MSB bits; 10/10 when reverted to leaked MSB d"
+      "class": "demo_no_mitigation",
+      "reason": "control arm checks only k65 == 1 for e=65537 instead of invoking recover_from_msb_d with no leak; prior revert put recover_from_msb_d inside the branch condition (circular)"
     },
     {
       "id": "c380",
