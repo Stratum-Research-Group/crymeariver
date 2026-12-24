@@ -1,7 +1,7 @@
 {
   "family": "hardware_sidechannel_misc",
   "total": 10,
-  "executed": 2,
+  "executed": 3,
   "items": [
     {
       "id": "c1115",
@@ -17,6 +17,12 @@
       "file": "challenges/c1168_suite_pca_telemetry.py",
       "class": "not_applicable_kat",
       "reason": "suite-wide PCA telemetry script over RESULTS.json; not an attack or mitigation"
+    },
+    {
+      "id": "c1265",
+      "file": "challenges/c1265_stlf_4k_aliasing_stall.py",
+      "class": "demo_no_mitigation",
+      "reason": "single-arm 4K-aliasing check; no attack arm or toggleable guard"
     }
   ]
 }
