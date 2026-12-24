@@ -1,7 +1,7 @@
 {
   "family": "public_key_classic",
   "total": 28,
-  "executed": 24,
+  "executed": 25,
   "items": [
     {
       "id": "c327",
@@ -203,6 +203,15 @@
       "mitigation_site": "challenges/c596_ecdsa_hnp_4bit_leakage_sweep.py:47",
       "revert_patch": "k1_full = rng.randrange(1, n) -> k1_full = rng.randint(1, 255)",
       "success_criterion": "ctrl_false_pos == 0/5 with full 48-bit nonce; 5/5 when reverted to short nonce"
+    },
+    {
+      "id": "c609",
+      "file": "challenges/c609_invalid_curve_param_recovery.py",
+      "class": "two_arm_verified",
+      "revert_kind": "line_removed",
+      "mitigation_site": "challenges/c609_invalid_curve_param_recovery.py:82",
+      "revert_patch": "if on_real_curve(q_bad): -> if True:",
+      "success_criterion": "ctrl_false_pos == 0/5 with on-curve check; 5/5 when check removed"
     }
   ]
 }
