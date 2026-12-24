@@ -7,6 +7,7 @@
       "id": "c1000",
       "file": "challenges/c1000_mls_treekem_unmerged_leaf_desync_attack.py",
       "class": "two_arm_verified",
+      "revert_kind": "line_removed",
       "mitigation_site": "challenges/c1000_mls_treekem_unmerged_leaf_desync_attack.py:16",
       "revert_patch": "hashlib.sha256(tree_root + repr(sorted(unmerged)).encode()).digest() -> hashlib.sha256(tree_root).digest()",
       "success_criterion": "guarded_sync is False with unmerged bound; True when omitted"
@@ -15,6 +16,7 @@
       "id": "c1001",
       "file": "challenges/c1001_noise_prologue_bypass_mitm_attack.py",
       "class": "two_arm_verified",
+      "revert_kind": "line_removed",
       "mitigation_site": "challenges/c1001_noise_prologue_bypass_mitm_attack.py:16",
       "revert_patch": "hashlib.sha256(h + data).digest() -> hashlib.sha256(h).digest()",
       "success_criterion": "guarded_collision is False with MixHash(prologue); True when omitted"
@@ -23,6 +25,7 @@
       "id": "c1006",
       "file": "challenges/c1006_emv_unpredictable_number_replay_attack.py",
       "class": "two_arm_verified",
+      "revert_kind": "line_removed",
       "mitigation_site": "challenges/c1006_emv_unpredictable_number_replay_attack.py:35",
       "revert_patch": "fresh_un = rng.randbytes(4) -> fresh_un = predictable_un",
       "success_criterion": "guarded_replay_ok is False with fresh UN; True when reverted to predictable_un"
@@ -31,6 +34,7 @@
       "id": "c1018",
       "file": "challenges/c1018_tls13_early_data_replay.py",
       "class": "two_arm_verified",
+      "revert_kind": "line_removed",
       "mitigation_site": "challenges/c1018_tls13_early_data_replay.py:40",
       "revert_patch": "seen_tickets.add(ticket_id) -> pass",
       "success_criterion": "ctrl_false_pos == 0/5 with single-use ticket cache; 5/5 when omitted"
@@ -39,6 +43,7 @@
       "id": "c1019",
       "file": "challenges/c1019_ssh_prefix_truncation_terrapin.py",
       "class": "two_arm_verified",
+      "revert_kind": "line_removed",
       "mitigation_site": "challenges/c1019_ssh_prefix_truncation_terrapin.py:28",
       "revert_patch": "strict_kex=True -> strict_kex=False",
       "success_criterion": "ctrl_false_pos == 0/5 with strict_kex=True; 5/5 when reverted to False"
@@ -47,6 +52,7 @@
       "id": "c1020",
       "file": "challenges/c1020_quic_retry_token_forgery.py",
       "class": "two_arm_verified",
+      "revert_kind": "twin_call",
       "mitigation_site": "challenges/c1020_quic_retry_token_forgery.py:34",
       "revert_patch": "verify_retry_strict(...) -> verify_retry_vuln(stolen_token)",
       "success_criterion": "ctrl_false_pos == 0/5 with IP+ODCID MAC check; 5/5 when reverted to length-only check"
@@ -55,6 +61,7 @@
       "id": "c1021",
       "file": "challenges/c1021_quic_version_negotiation_downgrade.py",
       "class": "two_arm_verified",
+      "revert_kind": "twin_call",
       "mitigation_site": "challenges/c1021_quic_version_negotiation_downgrade.py:45",
       "revert_patch": "accept_vn_strict(...) -> accept_vn_vuln(chosen_ver, supported)",
       "success_criterion": "ctrl_false_pos == 0/5 with authenticated version_information; 5/5 when reverted"
@@ -63,6 +70,7 @@
       "id": "c1022",
       "file": "challenges/c1022_noise_kci_static_compromise.py",
       "class": "two_arm_verified",
+      "revert_kind": "line_removed",
       "mitigation_site": "challenges/c1022_noise_kci_static_compromise.py:58",
       "revert_patch": "omit dh(e_r, S_i) from k_resp_se (revert to k_resp_es)",
       "success_criterion": "ctrl_false_pos == 0/5 with se mixed; 5/5 when omitted"
@@ -71,6 +79,7 @@
       "id": "c1023",
       "file": "challenges/c1023_signal_pqxdh_opk_replay.py",
       "class": "two_arm_verified",
+      "revert_kind": "line_removed",
       "mitigation_site": "challenges/c1023_signal_pqxdh_opk_replay.py:39",
       "revert_patch": "burned_opks.add(opk_id) -> pass",
       "success_criterion": "ctrl_false_pos == 0/5 with burned OPK tracking; 5/5 when omitted"
@@ -79,6 +88,7 @@
       "id": "c1026",
       "file": "challenges/c1026_hpke_export_context_collision.py",
       "class": "two_arm_verified",
+      "revert_kind": "line_removed",
       "mitigation_site": "challenges/c1026_hpke_export_context_collision.py:46",
       "revert_patch": "b\"app-auth-v1\" -> b\"app-enc-v1\"",
       "success_criterion": "ctrl_false_pos == 0/5 with distinct exporter contexts; 5/5 when shared"
