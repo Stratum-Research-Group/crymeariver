@@ -1,7 +1,7 @@
 {
   "family": "hash_kdf_merkle",
   "total": 8,
-  "executed": 2,
+  "executed": 3,
   "items": [
     {
       "id": "c133",
@@ -17,6 +17,15 @@
       "mitigation_site": "challenges/c137_md_chosen_prefix_collision.py:47",
       "revert_patch": "lambda m: hashlib.sha256(m).digest() -> toy_md24",
       "success_criterion": "sha256_ctrl == 0/10 with full SHA-256; collisions found with 24-bit toy_md24"
+    },
+    {
+      "id": "c172",
+      "file": "challenges/c172_blake2b_boomerang_collision.py",
+      "class": "two_arm_verified",
+      "revert_kind": "line_removed",
+      "mitigation_site": "challenges/c172_blake2b_boomerang_collision.py:44",
+      "revert_patch": "if d1 == d2: -> if d1[:3] == d2[:3]:",
+      "success_criterion": "ctrl_false_pos == 0/5 with full 512-bit digest; 5/5 when truncated to 24 bits"
     }
   ]
 }
