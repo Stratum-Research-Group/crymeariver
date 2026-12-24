@@ -1,7 +1,7 @@
 {
   "family": "auth_identity",
   "total": 8,
-  "executed": 4,
+  "executed": 5,
   "items": [
     {
       "id": "c1148",
@@ -35,6 +35,15 @@
       "mitigation_site": "challenges/c1309_jwt_kid_sql_injection_key_confusion.py:45",
       "revert_patch": "if not isinstance(kid, str) or kid not in allowlist: return None -> pass",
       "success_criterion": "forged ../../dev/null kid rejected with allowlist; accepted when removed"
+    },
+    {
+      "id": "c1361",
+      "file": "challenges/c1361_webauthn_rpid_relay.py",
+      "class": "two_arm_verified",
+      "revert_kind": "line_removed",
+      "mitigation_site": "challenges/c1361_webauthn_rpid_relay.py:60",
+      "revert_patch": "check_rp=True -> check_rp=False",
+      "success_criterion": "relayed_strict == 0/20 with rpIdHash+origin check; 20/20 when disabled"
     }
   ]
 }
