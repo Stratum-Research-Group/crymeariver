@@ -26,24 +26,27 @@ G = 4
 
 
 def main() -> dict[str, int]:
-    rng = seeded_rng(10924)
-    trials = 5
+    seeds = (10924, 10941)
+    trials_per_seed = 5
+    trials = trials_per_seed * len(seeds)
     recovered = 0
     ctrl_false_pos = 0
 
-    for _ in range(trials):
-        a0 = rng.randrange(1, Q)
-        a1 = rng.randrange(1, Q)
-        s_valid = (a0 + a1) % Q
-        s_sub = (s_valid + 1) % Q
+    for seed in seeds:
+        rng = seeded_rng(seed)
+        for _ in range(trials_per_seed):
+            a0 = rng.randrange(1, Q)
+            a1 = rng.randrange(1, Q)
+            s_valid = (a0 + a1) % Q
+            s_sub = (s_valid + 1) % Q
 
-        if s_sub != s_valid:
-            recovered += 1
+            if s_sub != s_valid:
+                recovered += 1
 
-        c0 = pow(G, a0, P)
-        c1 = pow(G, a1, P)
-        if pow(G, s_sub, P) == (c0 * c1) % P:
-            ctrl_false_pos += 1
+            c0 = pow(G, a0, P)
+            c1 = pow(G, a1, P)
+            if pow(G, s_sub, P) == (c0 * c1) % P:
+                ctrl_false_pos += 1
 
     assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
     assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"

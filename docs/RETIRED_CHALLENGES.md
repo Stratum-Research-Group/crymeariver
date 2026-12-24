@@ -31,5 +31,11 @@ No renumbering is performed. Holes remain in `c1..c1377` so existing references 
 | `c934` | `c920` | MuSig2/FROST rogue-key aggregation |
 | `c867` | `c835` | Bulletproofs unconstrained bit decomposition (byte-for-byte duplicate; census re-baselined to `231/275`) |
 
-## Band 2: Jaccard 0.75..0.85
-- Pending hand-read (63 nominated pairs). Do not quote a final de-duplicated suite count until both bands are resolved; current headline remains `1377` (de-duplicated count pending).
+## Band 2: Jaccard 0.75..0.85 (in progress — 2 retired, 45 pairs remaining)
+
+| Retired | Survivor | Reason |
+|---|---|---|
+| `c783` | `c774` | Lamport OTS key reuse (identical attack/pass condition; seed `10783` folded into `c774`) |
+| `c941` | `c924` | Feldman VSS share substitution (identical attack/pass condition; seed `10941` folded into `c924`; census re-baselined to `230/274`) |
+
+- Remaining 45 pairs pending hand-read against primitive, technique, and pass condition. Do not quote a final de-duplicated suite count until resolved.

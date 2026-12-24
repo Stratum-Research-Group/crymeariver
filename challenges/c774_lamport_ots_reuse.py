@@ -22,23 +22,26 @@ from challenges._common import seeded_rng
 
 
 def main() -> dict[str, int]:
-    rng = seeded_rng(10774)
-    trials = 5
+    seeds = (10774, 10783)
+    trials_per_seed = 5
+    trials = trials_per_seed * len(seeds)
     recovered = 0
     ctrl_false_pos = 0
 
-    for _ in range(trials):
-        m1 = [rng.randrange(0, 2) for _ in range(8)]
-        m2 = [1 - b for b in m1]
-        revealed = [{m1[i], m2[i]} for i in range(8)]
-        m3 = [rng.randrange(0, 2) for _ in range(8)]
-        if all(m3[i] in revealed[i] for i in range(8)):
-            recovered += 1
+    for seed in seeds:
+        rng = seeded_rng(seed)
+        for _ in range(trials_per_seed):
+            m1 = [rng.randrange(0, 2) for _ in range(8)]
+            m2 = [1 - b for b in m1]
+            revealed = [{m1[i], m2[i]} for i in range(8)]
+            m3 = [rng.randrange(0, 2) for _ in range(8)]
+            if all(m3[i] in revealed[i] for i in range(8)):
+                recovered += 1
 
-        # Single-use OTS only reveals m1[i]
-        revealed_once = [{m1[i]} for i in range(8)]
-        if all(m2[i] in revealed_once[i] for i in range(8)):
-            ctrl_false_pos += 1
+            # Single-use OTS only reveals m1[i]
+            revealed_once = [{m1[i]} for i in range(8)]
+            if all(m2[i] in revealed_once[i] for i in range(8)):
+                ctrl_false_pos += 1
 
     assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
     assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"
