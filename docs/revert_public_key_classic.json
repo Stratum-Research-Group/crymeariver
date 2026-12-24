@@ -1,7 +1,7 @@
 {
   "family": "public_key_classic",
   "total": 28,
-  "executed": 4,
+  "executed": 5,
   "items": [
     {
       "id": "c327",
@@ -35,6 +35,15 @@
       "mitigation_site": "challenges/c349_rsa_common_prime_multi_target.py:45",
       "revert_patch": "ctrl_moduli = [primes[k] * primes[k + 15] for k in range(15)] -> ctrl_moduli = vuln_moduli",
       "success_criterion": "len(ctrl_factored) == 0 with independent moduli; 10 when reverted to shared-prime vuln_moduli"
+    },
+    {
+      "id": "c352",
+      "file": "challenges/c352_rsa_reused_prime_different_e.py",
+      "class": "two_arm_verified",
+      "revert_kind": "line_removed",
+      "mitigation_site": "challenges/c352_rsa_reused_prime_different_e.py:46",
+      "revert_patch": "n2_ctrl = p2 * q2 -> n2_ctrl = p * q2",
+      "success_criterion": "indep_ctrl == 0/20 with independent prime p2; 20/20 when reverted to shared prime p"
     }
   ]
 }
