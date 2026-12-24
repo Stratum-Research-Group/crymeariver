@@ -1,7 +1,7 @@
 {
   "family": "nonce_rng_entropy",
   "total": 21,
-  "executed": 15,
+  "executed": 16,
   "items": [
     {
       "id": "c103",
@@ -134,6 +134,15 @@
       "mitigation_site": "challenges/c474_truncated_lcg_cvp_state_recovery.py:40",
       "revert_patch": "rand_hi1 = rng.randrange(1 << 24) -> rand_hi1 = hi1",
       "success_criterion": "ctrl_false_pos == 0/5 with random non-LCG output; 5/5 with LCG hi1"
+    },
+    {
+      "id": "c481",
+      "file": "challenges/c481_schnorr_partial_nonce_coppersmith.py",
+      "class": "two_arm_verified",
+      "revert_kind": "line_removed",
+      "mitigation_site": "challenges/c481_schnorr_partial_nonce_coppersmith.py:47",
+      "revert_patch": "s1_rand = rng.randrange(1, q) -> s1_rand = s1",
+      "success_criterion": "ctrl_false_pos == 0/5 with random s1_rand; 5/5 with leaked-LSB s1"
     }
   ]
 }
