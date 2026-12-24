@@ -1,7 +1,7 @@
 {
   "family": "symmetric_hash_aead",
   "total": 40,
-  "executed": 19,
+  "executed": 20,
   "items": [
     {
       "id": "c109",
@@ -167,6 +167,15 @@
       "mitigation_site": "challenges/c277_aes_gcm_forged_tag_from_h.py:34",
       "revert_patch": "s_fresh = rng.getrandbits(128) -> s_fresh = s_reused",
       "success_criterion": "forged_fresh_nonce == 0/20 with fresh nonce pad; 20/20 when reverted to s_reused"
+    },
+    {
+      "id": "c279",
+      "file": "challenges/c279_aes_gcm_siv_polyval_key_reuse_forgery.py",
+      "class": "two_arm_verified",
+      "revert_kind": "line_removed",
+      "mitigation_site": "challenges/c279_aes_gcm_siv_polyval_key_reuse_forgery.py:103",
+      "revert_patch": "kdf_per_nonce(master_key, n2) -> kdf_per_nonce(master_key, n1)",
+      "success_criterion": "H_guess != H1 and H_guess != H2 with distinct nonces; equal when reverted to n1"
     }
   ]
 }
