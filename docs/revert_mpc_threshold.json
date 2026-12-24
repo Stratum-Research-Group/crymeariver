@@ -1,7 +1,7 @@
 {
   "family": "mpc_threshold",
   "total": 12,
-  "executed": 3,
+  "executed": 4,
   "items": [
     {
       "id": "c884",
@@ -29,6 +29,15 @@
       "mitigation_site": "challenges/c893_paillier_evoting_ballot_stuffing.py:33",
       "revert_patch": "if v_stuffed in (0, 1): -> if v_stuffed > 1:",
       "success_criterion": "ctrl_false_pos == 0/5 with {0,1} check; 5/5 when check removed"
+    },
+    {
+      "id": "c899",
+      "file": "challenges/c899_shamir_degenerate_zero_slope.py",
+      "class": "two_arm_verified",
+      "revert_kind": "line_removed",
+      "mitigation_site": "challenges/c899_shamir_degenerate_zero_slope.py:39",
+      "revert_patch": "a1 = rng.randrange(1, Q) -> a1 = 0",
+      "success_criterion": "ctrl_false_pos == 0/5 with non-zero a1; 5/5 with a1=0"
     }
   ]
 }
