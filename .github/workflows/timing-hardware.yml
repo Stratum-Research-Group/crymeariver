@@ -1,0 +1,28 @@
+name: Timing (Strict Hardware)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  strict-timing:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      CRYMEARIVER_STRICT_TIMING: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+      - name: Run timing-sensitive items in strict mode
+        run: |
+          for f in \
+            challenges/c1060_ct_sbox_lookup.py \
+            challenges/c1062_ct_cswap_u64.py \
+            challenges/c1109_kocher_timing.py \
+            challenges/c1110_hmac_timing.py \
+            challenges/c1111_ct_memcmp.py \
+            challenges/c1379_fast_hash_to_group_non_ct_swu.py; do
+            echo "=== $f ==="
+            python3 "$f"
+          done
