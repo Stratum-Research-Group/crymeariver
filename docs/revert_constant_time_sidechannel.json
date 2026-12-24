@@ -1,7 +1,7 @@
 {
   "family": "constant_time_sidechannel",
   "total": 16,
-  "executed": 13,
+  "executed": 14,
   "items": [
     {
       "id": "c1055",
@@ -92,6 +92,15 @@
       "mitigation_site": "challenges/c1379_fast_hash_to_group_non_ct_swu.py:35",
       "revert_patch": "_ct_swu(m) -> _try_and_increment(m, 1/12)",
       "success_criterion": "ct_t < 4.5 with single-pass SWU; leaky_t > 10.0 with variable-iter try-and-increment"
+    },
+    {
+      "id": "c357",
+      "file": "challenges/c357_blind_rsa_factor_reuse_link.py",
+      "class": "two_arm_verified",
+      "revert_kind": "line_removed",
+      "mitigation_site": "challenges/c357_blind_rsa_factor_reuse_link.py:58",
+      "revert_patch": "b2_fresh = (m2 * pow(r2, E, N)) % N -> b2_fresh = b2_reused",
+      "success_criterion": "linked_fresh == 0/20 with fresh r2; 20/20 when reverted to reused r1"
     }
   ]
 }
