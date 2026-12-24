@@ -1,7 +1,7 @@
 {
   "family": "constant_time_sidechannel",
   "total": 16,
-  "executed": 4,
+  "executed": 5,
   "items": [
     {
       "id": "c1055",
@@ -26,6 +26,12 @@
       "file": "challenges/c1086_ct_chacha20_quarter_round.py",
       "class": "not_applicable_kat",
       "reason": "RFC 8439 test vector + differential check of C++20 ct_chacha20_qr kernel; not an attack"
+    },
+    {
+      "id": "c1090",
+      "file": "challenges/c1090_ct_abs_i64_branchless.py",
+      "class": "not_applicable_kat",
+      "reason": "differential conformance check of C++20 ct_abs_i64 kernel vs Python abs(); not an attack"
     }
   ]
 }
