@@ -1,7 +1,7 @@
 {
   "family": "protocol_handshake",
   "total": 10,
-  "executed": 5,
+  "executed": 6,
   "items": [
     {
       "id": "c241",
@@ -35,6 +35,15 @@
       "file": "challenges/c953_tee_tcb_downgrade.py",
       "class": "demo_no_mitigation",
       "reason": "trivial integer comparison downgraded_svn < MIN_TCB_SVN vs >= MIN_TCB_SVN; no verifier or quote"
+    },
+    {
+      "id": "c965",
+      "file": "challenges/c965_ssh_terrapin_prefix_truncation.py",
+      "class": "two_arm_verified",
+      "revert_kind": "line_removed",
+      "mitigation_site": "challenges/c965_ssh_terrapin_prefix_truncation.py:39",
+      "revert_patch": "strict_kex=True -> strict_kex=False",
+      "success_criterion": "ctrl_false_pos == 0/5 with strict-kex; 5/5 when disabled"
     }
   ]
 }
