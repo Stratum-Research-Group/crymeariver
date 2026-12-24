@@ -34,6 +34,14 @@
       "mitigation_site": "challenges/c1018_tls13_early_data_replay.py:40",
       "revert_patch": "seen_tickets.add(ticket_id) -> pass",
       "success_criterion": "ctrl_false_pos == 0/5 with single-use ticket cache; 5/5 when omitted"
+    },
+    {
+      "id": "c1019",
+      "file": "challenges/c1019_ssh_prefix_truncation_terrapin.py",
+      "class": "two_arm_verified",
+      "mitigation_site": "challenges/c1019_ssh_prefix_truncation_terrapin.py:28",
+      "revert_patch": "strict_kex=True -> strict_kex=False",
+      "success_criterion": "ctrl_false_pos == 0/5 with strict_kex=True; 5/5 when reverted to False"
     }
   ]
 }
