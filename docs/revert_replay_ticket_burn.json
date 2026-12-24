@@ -1,7 +1,7 @@
 {
   "family": "replay_ticket_burn",
   "total": 5,
-  "executed": 4,
+  "executed": 5,
   "items": [
     {
       "id": "c1318",
@@ -35,6 +35,15 @@
       "file": "challenges/c493_pqxdh_opk_exhaustion_downgrade.py",
       "class": "demo_no_mitigation",
       "reason": "boolean check opk_available and pqopk_available on (True, True) vs (False, False); no protocol or fallback arm"
+    },
+    {
+      "id": "c777",
+      "file": "challenges/c777_xmss_stateful_ots_index_rollback_vm.py",
+      "class": "two_arm_verified",
+      "revert_kind": "line_removed",
+      "mitigation_site": "challenges/c777_xmss_stateful_ots_index_rollback_vm.py:38",
+      "revert_patch": "idx_monotonic = idx_before_snap + ... -> idx_monotonic = idx_before_snap",
+      "success_criterion": "ctrl_false_pos == 0/5 with monotonic index; 5/5 when rolled back"
     }
   ]
 }
