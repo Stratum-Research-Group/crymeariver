@@ -1,7 +1,7 @@
 {
   "family": "one_off_tail",
   "total": 54,
-  "executed": 4,
+  "executed": 5,
   "items": [
     {
       "id": "c1297",
@@ -35,6 +35,15 @@
       "mitigation_site": "challenges/c2_atbash_involution_break.py:40",
       "revert_patch": "c_ct = ChaCha20(...) -> c_ct = ct",
       "success_criterion": "chacha_ctrl == 0/20 with ChaCha20; 20/20 with Atbash"
+    },
+    {
+      "id": "c322",
+      "file": "challenges/c322_key_commitment_multi_key_confusion.py",
+      "class": "two_arm_verified",
+      "revert_kind": "line_removed",
+      "mitigation_site": "challenges/c322_key_commitment_multi_key_confusion.py:41",
+      "revert_patch": "hmac(h1, msg) == hmac(h2, msg) -> True",
+      "success_criterion": "ctrl_false_pos == 0/5 with key-committing HMAC; 5/5 with non-committing GHASH"
     }
   ]
 }
