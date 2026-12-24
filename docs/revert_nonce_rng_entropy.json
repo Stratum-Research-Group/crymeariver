@@ -1,7 +1,7 @@
 {
   "family": "nonce_rng_entropy",
   "total": 21,
-  "executed": 8,
+  "executed": 9,
   "items": [
     {
       "id": "c103",
@@ -71,6 +71,15 @@
       "mitigation_site": "challenges/c237_gmac_h_recovery_nonce_reuse.py:63",
       "revert_patch": "ej0_2 = rng.randrange(1 << 128) -> ej0_2 = ej0",
       "success_criterion": "ctrl_false_pos == 0/5 with distinct ej0_2; 5/5 when reverted to ej0"
+    },
+    {
+      "id": "c243",
+      "file": "challenges/c243_hkdf_salt_omission_cross_protocol.py",
+      "class": "two_arm_verified",
+      "revert_kind": "line_removed",
+      "mitigation_site": "challenges/c243_hkdf_salt_omission_cross_protocol.py:39",
+      "revert_patch": "salt_dom = b\"proto-v2:\" + ... -> salt_dom = bytes(32)",
+      "success_criterion": "ctrl_false_pos == 0/5 with domain-separated salt; 5/5 with zero salt"
     }
   ]
 }
