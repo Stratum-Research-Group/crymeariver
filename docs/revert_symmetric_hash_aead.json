@@ -1,7 +1,7 @@
 {
   "family": "symmetric_hash_aead",
   "total": 40,
-  "executed": 22,
+  "executed": 23,
   "items": [
     {
       "id": "c109",
@@ -191,6 +191,15 @@
       "file": "challenges/c292_wycheproof_aes_gcmsiv_conformance.py",
       "class": "not_applicable_kat",
       "reason": "Wycheproof AES-256-GCM-SIV conformance & tag rejection check; not a two-arm attack"
+    },
+    {
+      "id": "c310",
+      "file": "challenges/c310_gcm_non96_iv_collision.py",
+      "class": "two_arm_verified",
+      "revert_kind": "line_removed",
+      "mitigation_site": "challenges/c310_gcm_non96_iv_collision.py:39",
+      "revert_patch": "iv96_other = (rng.randrange(1 << 96) << 32) | 1 -> iv96_other = j0_forged",
+      "success_criterion": "ctrl_false_pos == 0/5 with distinct 96-bit IV; 5/5 when reverted to j0_forged"
     }
   ]
 }
