@@ -13,7 +13,7 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-MAX_SURVIVAL_RATE = 0.25
+MAX_SURVIVAL_RATE = 0.0
 
 MUTATIONS: list[tuple[str, str, str]] = [
     ("flip_lt_to_gt", r"(?<!<)<(?!=)", ">"),
@@ -113,19 +113,50 @@ def _lint_theorems(lean_files: list[Path]) -> tuple[int, list[str], list[str]]:
     return examined, hyp_hits, name_hits
 
 
+def _find_conclusion_span(text: str, start: int) -> tuple[int, int] | None:
+    """Find the (start, end) character span of a theorem's conclusion after its
+    top-level `:`, skipping `:` inside `(...)`, `{...}`, or `[...]` binders."""
+    depth = 0
+    i = start
+    n = len(text)
+    colon_pos = -1
+    while i < n:
+        ch = text[i]
+        if ch in "({[":
+            depth += 1
+        elif ch in ")}]":
+            depth = max(0, depth - 1)
+        elif ch == ":" and depth == 0:
+            if i + 1 < n and text[i + 1] == "=":
+                break
+            colon_pos = i + 1
+            break
+        i += 1
+    if colon_pos == -1:
+        return None
+    end = text.find(":=", colon_pos)
+    if end == -1:
+        return None
+    return colon_pos, end
+
+
 def _generate_mutants(lean_files: list[Path], limit: int = 200) -> list[tuple[str, str]]:
     mutants: list[tuple[str, str]] = []
     for f in lean_files:
         text = f.read_text(encoding="utf-8")
         if "import Mathlib" in text:
             continue
-        for tm in _THM_RE.finditer(text):
-            stmt = tm.group(4)
+        for hm in re.finditer(r"\btheorem\s+\S+", text):
+            span = _find_conclusion_span(text, hm.end())
+            if not span:
+                continue
+            cstart, cend = span
+            stmt = text[cstart:cend]
             for name, pat, repl in MUTATIONS:
                 m = re.search(pat, stmt)
                 if m and len(mutants) < limit:
                     mut_stmt = stmt[: m.start()] + repl + stmt[m.end() :]
-                    mutated = text[: tm.start(4)] + mut_stmt + text[tm.end(4) :]
+                    mutated = text[:cstart] + mut_stmt + text[cend:]
                     mutants.append((f"{f.name}:{name}", mutated))
     return mutants
 
