@@ -21,22 +21,25 @@ from challenges._common import seeded_rng
 
 
 def main() -> dict[str, int]:
-    rng = seeded_rng(10778)
-    trials = 5
+    seeds = (10778, 10779)
+    trials_per_seed = 5
+    trials = trials_per_seed * len(seeds)
     recovered = 0
     ctrl_false_pos = 0
 
-    for _ in range(trials):
-        d1 = [rng.randrange(0, 8) for _ in range(4)]
-        d2 = [15 - x for x in d1]
-        d_target = [min(d1[i], d2[i]) + 1 for i in range(4)]
-        if all(d_target[i] >= min(d1[i], d2[i]) for i in range(4)):
-            recovered += 1
+    for seed in seeds:
+        rng = seeded_rng(seed)
+        for _ in range(trials_per_seed):
+            d1 = [rng.randrange(0, 8) for _ in range(4)]
+            d2 = [15 - x for x in d1]
+            d_target = [min(d1[i], d2[i]) + 1 for i in range(4)]
+            if all(d_target[i] >= min(d1[i], d2[i]) for i in range(4)):
+                recovered += 1
 
-        idx1 = rng.randrange(0, 100)
-        idx2 = idx1 + rng.randrange(1, 100)
-        if idx1 == idx2:
-            ctrl_false_pos += 1
+            idx1 = rng.randrange(0, 100)
+            idx2 = idx1 + rng.randrange(1, 100)
+            if idx1 == idx2:
+                ctrl_false_pos += 1
 
     assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
     assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"

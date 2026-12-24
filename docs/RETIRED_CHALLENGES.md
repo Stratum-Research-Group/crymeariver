@@ -31,7 +31,7 @@ No renumbering is performed. Holes remain in `c1..c1377` so existing references 
 | `c934` | `c920` | MuSig2/FROST rogue-key aggregation |
 | `c867` | `c835` | Bulletproofs unconstrained bit decomposition (byte-for-byte duplicate; census re-baselined to `231/275`) |
 
-## Band 2: Jaccard 0.75..0.85 (in progress — 30 retired, 13 pairs remaining)
+## Band 2: Jaccard 0.75..0.85 (in progress — 32 retired, 11 pairs remaining)
 
 | Retired | Survivor | Reason |
 |---|---|---|
@@ -65,5 +65,7 @@ No renumbering is performed. Holes remain in `c1..c1377` so existing references 
 | `c920` | `c885` | DKG PoP / MuSig2 rogue-key aggregation (identical attack/pass condition; seed `10920` folded into `c885`) |
 | `c967` | `c965` | SSH Terrapin CVE-2023-48795 strict-kex guard (identical attack/pass condition; seeds `10967, 10981` folded into `c965`, now 3 seeds) |
 | `c890` | `c881` | Shamir proactive share refresh zero polynomial (identical attack/pass condition; seed `10890` folded into `c881`) |
+| `c779` | `c778` | LMS/XMSS stateful OTS index reuse (identical attack/pass condition; seed `10779` folded into `c778`) |
+| `c901` | `c892` | Shamir Tompa-Woll unverified share cheating (identical attack/pass condition; seed `10901` folded into `c892`; census re-baselined to `227/271`) |
 
-- Remaining 13 pairs pending hand-read against primitive, technique, and pass condition. Do not quote a final de-duplicated suite count until resolved.
+- Remaining 11 pairs pending hand-read against primitive, technique, and pass condition. Do not quote a final de-duplicated suite count until resolved.

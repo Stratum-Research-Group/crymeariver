@@ -1,7 +1,7 @@
 {
   "family": "mpc_threshold",
-  "total": 11,
-  "executed": 11,
+  "total": 10,
+  "executed": 10,
   "items": [
     {
       "id": "c884",
@@ -38,15 +38,6 @@
       "mitigation_site": "challenges/c899_shamir_degenerate_zero_slope.py:39",
       "revert_patch": "a1 = rng.randrange(1, Q) -> a1 = 0",
       "success_criterion": "ctrl_false_pos == 0/5 with non-zero a1; 5/5 with a1=0"
-    },
-    {
-      "id": "c901",
-      "file": "challenges/c901_shamir_unverified_share_cheating.py",
-      "class": "two_arm_verified",
-      "revert_kind": "line_removed",
-      "mitigation_site": "challenges/c901_shamir_unverified_share_cheating.py:45",
-      "revert_patch": "if pow(G, s1_cheated, P) == (c0 * c1) % P: -> if True:",
-      "success_criterion": "ctrl_false_pos == 0/5 with Feldman VSS check; 5/5 when check removed"
     },
     {
       "id": "c921",
