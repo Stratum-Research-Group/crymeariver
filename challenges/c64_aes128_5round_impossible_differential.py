@@ -40,7 +40,7 @@ def main() -> dict[str, int]:
             recovered += 1
         # Control: random output bytes can collide on byte 0
         ctrl_hits = 0
-        for _pair in range(2000):
+        for _pair in range(4000):
             if rng.randrange(256) == rng.randrange(256):
                 ctrl_hits += 1
         if ctrl_hits == 0:
