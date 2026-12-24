@@ -18,11 +18,12 @@ MAX_SURVIVAL_RATE = 0.0
 MUTATIONS: list[tuple[str, str, str]] = [
     ("flip_lt_to_gt", r"(?<!<)<(?!=)", ">"),
     ("flip_le_to_gt", r"≤", ">"),
+    ("flip_ge_to_lt", r"≥", "<"),
     ("flip_eq_to_ne", r"(?<![!<>:=])=(?![=>])", "≠"),
     ("flip_ne_to_eq", r"≠", "="),
     ("flip_true_to_false", r"\btrue\b", "false"),
     ("flip_false_to_true", r"\bfalse\b", "true"),
-    ("subst_const_0_to_1", r"(?<![0-9A-Za-z_])0(?![0-9A-Za-z_])", "1"),
+    ("subst_const_0_to_1", r"(?<![<≤]\s)(?<![0-9A-Za-z_])0(?![0-9A-Za-z_])", "1"),
     ("strengthen_exists_to_forall", r"∃", "∀"),
 ]
 
@@ -150,7 +151,7 @@ def _generate_mutants(lean_files: list[Path], limit: int = 200) -> list[tuple[st
         text = f.read_text(encoding="utf-8")
         if "import Mathlib" in text:
             continue
-        for hm in re.finditer(r"\btheorem\s+\S+", text):
+        for hm in re.finditer(r"(?m)^(?:private\s+|protected\s+)?theorem\s+\S+", text):
             span = _find_conclusion_span(text, hm.end())
             if not span:
                 continue
@@ -249,6 +250,8 @@ def main() -> int:
         pqc_dir / "CN000003_FastNttIdentity.lean",
         pqc_dir / "CN000028_EkemMatrixIdentity.lean",
         pqc_dir / "CN000016_FastHashToGroup.lean",
+        pqc_dir / "ETHUncrossingSpec.lean",
+        pqc_dir / "NestedHypercubeCell.lean",
     ]
     has_lake = (pqc_dir / ".lake" / "packages" / "mathlib").exists() and shutil.which("lake") is not None
     mathlib_active = [f for f in mathlib_cn if f.exists()] if has_lake else []
@@ -257,7 +260,7 @@ def main() -> int:
     if mathlib_active:
         for f in mathlib_active:
             text = f.read_text(encoding="utf-8")
-            for hm in re.finditer(r"\btheorem\s+\S+", text):
+            for hm in re.finditer(r"(?m)^(?:private\s+|protected\s+)?theorem\s+\S+", text):
                 span = _find_conclusion_span(text, hm.end())
                 if not span:
                     continue
