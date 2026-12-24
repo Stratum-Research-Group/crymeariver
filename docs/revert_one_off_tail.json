@@ -1,7 +1,7 @@
 {
   "family": "one_off_tail",
   "total": 54,
-  "executed": 31,
+  "executed": 32,
   "items": [
     {
       "id": "c1297",
@@ -269,6 +269,15 @@
       "mitigation_site": "challenges/c712_pqc_rlwe_non_spherical_error_bias_distinguisher.py:35",
       "revert_patch": "sym_e -> biased_e",
       "success_criterion": "ctrl_false_pos == 0/5 with spherical error; 5/5 with biased error"
+    },
+    {
+      "id": "c716",
+      "file": "challenges/c716_ckks_approx_decryption_key_recovery_attack.py",
+      "class": "two_arm_verified",
+      "revert_kind": "line_removed",
+      "mitigation_site": "challenges/c716_ckks_approx_decryption_key_recovery_attack.py:42",
+      "revert_patch": "e_masked = (e_leaked + e_flood) % Q -> e_masked = e_leaked",
+      "success_criterion": "ctrl_false_pos == 0/5 with noise flooding; 5/5 without flooding"
     }
   ]
 }
