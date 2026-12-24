@@ -46,6 +46,13 @@
       "revert_patch": "bob_eph = x25519.X25519PrivateKey.generate() -> bob_eph = bob_static",
       "success_criterion": "ecdhe_exposed == 0/10 with ephemeral X25519; 10/10 when reverted to bob_static"
     },
-    {"id": "c1185", "file": "challenges/c1185_dnssec_nsec3_zone_walking_offline_crack.py", "class": "pending"}
+    {
+      "id": "c1185",
+      "file": "challenges/c1185_dnssec_nsec3_zone_walking_offline_crack.py",
+      "class": "two_arm_verified",
+      "mitigation_site": "challenges/c1185_dnssec_nsec3_zone_walking_offline_crack.py:31",
+      "revert_patch": "vrf_out = hmac.new(zone_sk, b\"vpn.corp.example\", hashlib.sha256).digest() -> hashlib.sha256(b\"vpn.corp.example\").digest()",
+      "success_criterion": "vrf_out != unkeyed sha256 with NSEC5 zone key; equal when reverted to unkeyed hash"
+    }
   ]
 }
