@@ -1,0 +1,186 @@
+{
+  "batch": 2,
+  "range": "31..60 of 286",
+  "items": [
+    {
+      "id": "c1157",
+      "file": "challenges/c1157_chain_classic_ecdsa_nonce_to_wallet.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c115",
+      "file": "challenges/c115_trivium_cube_attack_iv_recovery.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c1168",
+      "file": "challenges/c1168_suite_pca_telemetry.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c118",
+      "file": "challenges/c118_a5_2_ciphertext_only_break.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c1191",
+      "file": "challenges/c1191_spectre_v1_secret_branch.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c1196",
+      "file": "challenges/c1196_mcp_a2a_capability_escalation.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "twin_call"
+    },
+    {
+      "id": "c119",
+      "file": "challenges/c119_mt19937_truncated_output_recovery.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c1248",
+      "file": "challenges/c1248_model_weight_pickle_rce.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c124",
+      "file": "challenges/c124_dual_ec_drbg_state_recovery.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c1251",
+      "file": "challenges/c1251_gha_pull_request_target_artifact.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c1256",
+      "file": "challenges/c1256_hls_ext_x_key_ssrf.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c1258",
+      "file": "challenges/c1258_trojan_source_bidi_override.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c1265",
+      "file": "challenges/c1265_stlf_4k_aliasing_stall.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c1267",
+      "file": "challenges/c1267_pcie_acs_p2p_iommu_bypass.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c1270",
+      "file": "challenges/c1270_evm_create2_metamorphic_swap.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c1274",
+      "file": "challenges/c1274_avx512_frequency_throttling_leak.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c1279",
+      "file": "challenges/c1279_websocket_cswsh_origin_bypass.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c1283",
+      "file": "challenges/c1283_redos_catastrophic_backtracking.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c1289",
+      "file": "challenges/c1289_oauth2_pkce_code_interception.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c1297",
+      "file": "challenges/c1297_export_key_truncation_bruteforce.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c1298",
+      "file": "challenges/c1298_webauthn_fido2_missing_rp_id_hash_phishing.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "twin_call"
+    },
+    {
+      "id": "c12",
+      "file": "challenges/c12_enigma_bombe_rotor_recovery.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c1303",
+      "file": "challenges/c1303_bip32_nonhardened_parent_key_recovery.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c1309",
+      "file": "challenges/c1309_jwt_kid_sql_injection_key_confusion.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "twin_call"
+    },
+    {
+      "id": "c1311",
+      "file": "challenges/c1311_tuf_mix_and_match_snapshot_mismatch.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c1316",
+      "file": "challenges/c1316_wpa2_krack_ptk_nonce_reinstall_zero.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "twin_call"
+    },
+    {
+      "id": "c1318",
+      "file": "challenges/c1318_eip712_missing_chainid_cross_chain_replay.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c1323",
+      "file": "challenges/c1323_hw_tee_sgx_sev_attestation_quote_replay.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "twin_call"
+    },
+    {
+      "id": "c1324",
+      "file": "challenges/c1324_cloud_kms_envelope_confused_deputy_aad.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c132",
+      "file": "challenges/c132_sha3_sponge_immunity.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    }
+  ]
+}
