@@ -1,7 +1,7 @@
 {
   "family": "symmetric_hash_aead",
   "total": 40,
-  "executed": 23,
+  "executed": 24,
   "items": [
     {
       "id": "c109",
@@ -200,6 +200,15 @@
       "mitigation_site": "challenges/c310_gcm_non96_iv_collision.py:39",
       "revert_patch": "iv96_other = (rng.randrange(1 << 96) << 32) | 1 -> iv96_other = j0_forged",
       "success_criterion": "ctrl_false_pos == 0/5 with distinct 96-bit IV; 5/5 when reverted to j0_forged"
+    },
+    {
+      "id": "c314",
+      "file": "challenges/c314_aes_xts_sector_tweak_reuse.py",
+      "class": "two_arm_verified",
+      "revert_kind": "line_removed",
+      "mitigation_site": "challenges/c314_aes_xts_sector_tweak_reuse.py:45",
+      "revert_patch": "tweak2 = bytes(rng.randrange(256) for _ in range(16)) -> tweak2 = tweak",
+      "success_criterion": "ctrl_false_pos == 0/5 with distinct sector tweaks; 5/5 when reverted to tweak"
     }
   ]
 }
