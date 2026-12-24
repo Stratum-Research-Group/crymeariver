@@ -1,7 +1,7 @@
 {
   "family": "public_key_classic",
   "total": 28,
-  "executed": 6,
+  "executed": 7,
   "items": [
     {
       "id": "c327",
@@ -53,6 +53,15 @@
       "mitigation_site": "challenges/c356_rsa_partial_key_msb_d.py:98",
       "revert_patch": "if k65 == 1: -> if recover_from_msb_d(n, 65537, d65 >> shift, shift) == k65:",
       "success_criterion": "ctrl_recovered == 0/10 with zero leaked MSB bits; 10/10 when reverted to leaked MSB d"
+    },
+    {
+      "id": "c380",
+      "file": "challenges/c380_rsa_crt_qinv_sign_leak_attack.py",
+      "class": "two_arm_verified",
+      "revert_kind": "line_removed",
+      "mitigation_site": "challenges/c380_rsa_crt_qinv_sign_leak_attack.py:33",
+      "revert_patch": "guarded_valid = pow(faulty_sig, e, n) == m -> guarded_valid = True",
+      "success_criterion": "guarded_valid is False with post-sign verify; True when check bypassed"
     }
   ]
 }
