@@ -14,7 +14,14 @@
       "revert_patch": "swap ct_cswap_u64 -> branching _leaky_swap0/_leaky_swap1",
       "success_criterion": "timing_detection (rounds=60, warmup=10): abs(leaky_t) > 6.0 and median-of-3 ct_t < 6.0"
     },
-    {"id": "c1108", "file": "challenges/c1108_rsa_blinding_omission_timing_attack.py", "class": "pending"},
+    {
+      "id": "c1108",
+      "file": "challenges/c1108_rsa_blinding_omission_timing_attack.py",
+      "class": "two_arm_verified",
+      "mitigation_site": "challenges/c1108_rsa_blinding_omission_timing_attack.py:25",
+      "revert_patch": "c_blind = (c * pow(r, e, n)) % n -> c_blind = c",
+      "success_criterion": "guarded_blind_collisions == 0 with blinding; > 0 (4/5 collisions) when blinding omitted"
+    },
     {"id": "c1109", "file": "challenges/c1109_kocher_timing.py", "class": "pending"},
     {"id": "c1110", "file": "challenges/c1110_hmac_timing.py", "class": "pending"},
     {
