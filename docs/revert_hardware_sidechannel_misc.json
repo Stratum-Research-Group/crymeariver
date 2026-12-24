@@ -1,7 +1,7 @@
 {
   "family": "hardware_sidechannel_misc",
   "total": 10,
-  "executed": 4,
+  "executed": 5,
   "items": [
     {
       "id": "c1115",
@@ -32,6 +32,12 @@
       "mitigation_site": "challenges/c1267_pcie_acs_p2p_iommu_bypass.py:16",
       "revert_patch": "return (acs_flags & ACS_REQUIRED) == ACS_REQUIRED -> return True",
       "success_criterion": "p2p_iommu_enforced(0b001) is False with ACS check; True when removed"
+    },
+    {
+      "id": "c1274",
+      "file": "challenges/c1274_avx512_frequency_throttling_leak.py",
+      "class": "demo_no_mitigation",
+      "reason": "single-arm hardcoded frequency lookup (2800 vs 3600); no attack arm"
     }
   ]
 }
