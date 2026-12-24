@@ -1,7 +1,7 @@
 {
   "family": "one_off_tail",
   "total": 54,
-  "executed": 41,
+  "executed": 42,
   "items": [
     {
       "id": "c1297",
@@ -359,6 +359,15 @@
       "mitigation_site": "challenges/c817_r1cs_booleanity_omission.py:37",
       "revert_patch": "if (b_nonbool * (b_nonbool - 1)) % P == 0: -> if b_nonbool != 0:",
       "success_criterion": "ctrl_false_pos == 0/5 with booleanity check; 5/5 when omitted"
+    },
+    {
+      "id": "c827",
+      "file": "challenges/c827_poseidon_mimc_interpolation.py",
+      "class": "two_arm_verified",
+      "revert_kind": "line_removed",
+      "mitigation_site": "challenges/c827_poseidon_mimc_interpolation.py:36",
+      "revert_patch": "r_strong -> r_weak",
+      "success_criterion": "ctrl_false_pos == 0/5 with full rounds; 5/5 with reduced rounds"
     }
   ]
 }
