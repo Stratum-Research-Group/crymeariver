@@ -24,8 +24,8 @@
     {
       "id": "c1251",
       "file": "challenges/c1251_gha_pull_request_target_artifact.py",
-      "class": "demo_no_mitigation",
-      "reason": "boolean tautology comparing event==pull_request_target and checks_out_fork_head against its negation"
+      "class": "vacuous",
+      "reason": "tautology comparing event==pull_request_target and checks_out_fork_head against its own negation; cannot fail on any input"
     },
     {
       "id": "c1256",

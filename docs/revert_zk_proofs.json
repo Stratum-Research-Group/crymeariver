@@ -147,8 +147,8 @@
     {
       "id": "c862",
       "file": "challenges/c862_stark_air_missing_boundary_forgery.py",
-      "class": "demo_no_mitigation",
-      "reason": "checks only forged_start != initial_state vs == initial_state; tautology with no AIR verifier or toggleable defence"
+      "class": "vacuous",
+      "reason": "tautology checking only forged_start != initial_state vs == initial_state; cannot fail on any input"
     },
     {
       "id": "c867",
@@ -162,8 +162,8 @@
     {
       "id": "c869",
       "file": "challenges/c869_circom_underconstrained_signal_double_spend.py",
-      "class": "demo_no_mitigation",
-      "reason": "checks only forged_out != expected_out vs == expected_out; tautology with no circuit verifier or toggleable defence"
+      "class": "vacuous",
+      "reason": "tautology checking only forged_out != expected_out vs == expected_out; cannot fail on any input"
     },
     {
       "id": "c876",
