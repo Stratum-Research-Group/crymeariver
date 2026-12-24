@@ -1,7 +1,7 @@
 {
   "family": "public_key_classic",
   "total": 28,
-  "executed": 25,
+  "executed": 26,
   "items": [
     {
       "id": "c327",
@@ -212,6 +212,15 @@
       "mitigation_site": "challenges/c609_invalid_curve_param_recovery.py:82",
       "revert_patch": "if on_real_curve(q_bad): -> if True:",
       "success_criterion": "ctrl_false_pos == 0/5 with on-curve check; 5/5 when check removed"
+    },
+    {
+      "id": "c616",
+      "file": "challenges/c616_ecdsa_batch_verify_weight_cancellation.py",
+      "class": "two_arm_verified",
+      "revert_kind": "line_removed",
+      "mitigation_site": "challenges/c616_ecdsa_batch_verify_weight_cancellation.py:35",
+      "revert_patch": "w2 = (w1 + 1) % n -> w2 = w1",
+      "success_criterion": "ctrl_false_pos == 0/5 with distinct weights; 5/5 when w2 == w1"
     }
   ]
 }
