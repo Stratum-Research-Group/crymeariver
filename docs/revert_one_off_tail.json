@@ -1,7 +1,7 @@
 {
   "family": "one_off_tail",
   "total": 54,
-  "executed": 19,
+  "executed": 20,
   "items": [
     {
       "id": "c1297",
@@ -164,6 +164,15 @@
       "mitigation_site": "challenges/c429_approximate_common_divisor_dghv.py:45",
       "revert_patch": "rx0, rx1 = random 60-bit -> x0, x1",
       "success_criterion": "ctrl_false_pos == 0/5 on uniform random ints; 5/5 on ACD instances"
+    },
+    {
+      "id": "c43",
+      "file": "challenges/c43_openpgp_efail_cfb_malleability_gadget.py",
+      "class": "two_arm_verified",
+      "revert_kind": "line_removed",
+      "mitigation_site": "challenges/c43_openpgp_efail_cfb_malleability_gadget.py:63",
+      "revert_patch": "assert not hmac.compare_digest(mdc, mdc_check) -> drop MDC check",
+      "success_criterion": "MDC rejects malleated CFB plaintext; accepted when check removed"
     }
   ]
 }
