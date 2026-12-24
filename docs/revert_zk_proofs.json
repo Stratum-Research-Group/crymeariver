@@ -1,0 +1,16 @@
+{
+  "family": "zk_proofs",
+  "total": 20,
+  "executed": 1,
+  "items": [
+    {
+      "id": "c629",
+      "file": "challenges/c629_eip4844_blob_kzg_versioned_hash.py",
+      "class": "two_arm_verified",
+      "revert_kind": "line_removed",
+      "mitigation_site": "challenges/c629_eip4844_blob_kzg_versioned_hash.py:33",
+      "revert_patch": "if not hmac.compare_digest(eip4844_versioned_hash(commitment), versioned_hash): return False -> pass",
+      "success_criterion": "ctrl == 0/5 with versioned_hash check; 5/5 when check removed"
+    }
+  ]
+}
