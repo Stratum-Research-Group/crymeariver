@@ -31,7 +31,7 @@ No renumbering is performed. Holes remain in `c1..c1377` so existing references 
 | `c934` | `c920` | MuSig2/FROST rogue-key aggregation |
 | `c867` | `c835` | Bulletproofs unconstrained bit decomposition (byte-for-byte duplicate; census re-baselined to `231/275`) |
 
-## Band 2: Jaccard 0.75..0.85 (in progress — 26 retired, 18 pairs remaining)
+## Band 2: Jaccard 0.75..0.85 (in progress — 28 retired, 16 pairs remaining)
 
 | Retired | Survivor | Reason |
 |---|---|---|
@@ -61,5 +61,7 @@ No renumbering is performed. Holes remain in `c1..c1377` so existing references 
 | `c735` | `c719` | ML-DSA/Dilithium z-norm bound omission forgery (identical attack/pass condition; seed `10735` folded into `c719`) |
 | `c938` | `c882` | MPC PSI-CA malicious receiver duplicate/size probe (identical attack/pass condition; seed `10938` folded into `c882`) |
 | `c688` | `c716` | CKKS Li-Micciancio key recovery (identical attack/pass condition; seed `10688` folded into `c716`, now 3 seeds) |
+| `c876` | `c797` | STARK FRI / Fiat-Shamir weak PoW grinding (identical attack/pass condition; seed `10876` folded into `c797`; census re-baselined to `228/272`) |
+| `c920` | `c885` | DKG PoP / MuSig2 rogue-key aggregation (identical attack/pass condition; seed `10920` folded into `c885`) |
 
-- Remaining 18 pairs pending hand-read against primitive, technique, and pass condition. Do not quote a final de-duplicated suite count until resolved.
+- Remaining 16 pairs pending hand-read against primitive, technique, and pass condition. Do not quote a final de-duplicated suite count until resolved.

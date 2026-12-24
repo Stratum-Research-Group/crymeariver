@@ -1,7 +1,7 @@
 {
   "family": "zk_proofs",
-  "total": 18,
-  "executed": 18,
+  "total": 17,
+  "executed": 17,
   "items": [
     {
       "id": "c629",
@@ -152,15 +152,6 @@
       "mitigation_site": "challenges/c869_circom_underconstrained_signal_double_spend.py:28",
       "revert_patch": "return out == (a * b) % P -> return 0 <= out < P",
       "success_criterion": "ctrl_false_pos == 0/5 with R1CS constraint check; 5/5 when constraint removed"
-    },
-    {
-      "id": "c876",
-      "file": "challenges/c876_fiat_shamir_weak_hash_grinding.py",
-      "class": "two_arm_verified",
-      "revert_kind": "line_removed",
-      "mitigation_site": "challenges/c876_fiat_shamir_weak_hash_grinding.py:43",
-      "revert_patch": "pow_bits=20 -> pow_bits=4",
-      "success_criterion": "ctrl_false_pos == 0/5 with 20-bit PoW; 5/5 with 4-bit PoW"
     }
   ]
 }

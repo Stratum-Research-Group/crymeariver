@@ -31,17 +31,20 @@ def grind_pow(seed: bytes, pow_bits: int, max_attempts: int = 128) -> int | None
 
 
 def main() -> dict[str, int]:
-    rng = seeded_rng(10797)
-    trials = 5
+    seeds = (10797, 10876)
+    trials_per_seed = 5
+    trials = trials_per_seed * len(seeds)
     recovered = 0
     ctrl_false_pos = 0
 
-    for _ in range(trials):
-        seed = rng.randbytes(16)
-        if grind_pow(seed, pow_bits=4) is not None:
-            recovered += 1
-        if grind_pow(seed, pow_bits=20) is not None:
-            ctrl_false_pos += 1
+    for seed in seeds:
+        rng = seeded_rng(seed)
+        for _ in range(trials_per_seed):
+            seed_bytes = rng.randbytes(16)
+            if grind_pow(seed_bytes, pow_bits=4) is not None:
+                recovered += 1
+            if grind_pow(seed_bytes, pow_bits=20) is not None:
+                ctrl_false_pos += 1
 
     assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
     assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"

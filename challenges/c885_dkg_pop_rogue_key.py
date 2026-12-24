@@ -32,24 +32,27 @@ def h_coeff(idx: int, pk: int, pk_set: list[int]) -> int:
 
 
 def main() -> dict[str, int]:
-    rng = seeded_rng(10885)
-    trials = 5
+    seeds = (10885, 10920)
+    trials_per_seed = 5
+    trials = trials_per_seed * len(seeds)
     recovered = 0
     ctrl_false_pos = 0
 
-    for _ in range(trials):
-        sk1 = rng.randrange(2, Q)
-        pk1 = pow(G, sk1, P)
-        r_att = rng.randrange(2, Q)
-        pk_rogue = (pow(pk1, Q - 1, P) * pow(G, r_att, P)) % P
+    for seed in seeds:
+        rng = seeded_rng(seed)
+        for _ in range(trials_per_seed):
+            sk1 = rng.randrange(2, Q)
+            pk1 = pow(G, sk1, P)
+            r_att = rng.randrange(2, Q)
+            pk_rogue = (pow(pk1, Q - 1, P) * pow(G, r_att, P)) % P
 
-        if (pk1 * pk_rogue) % P == pow(G, r_att, P):
-            recovered += 1
+            if (pk1 * pk_rogue) % P == pow(G, r_att, P):
+                recovered += 1
 
-        pks = [pk1, pk_rogue]
-        agg_weighted = (pow(pk1, h_coeff(0, pk1, pks), P) * pow(pk_rogue, h_coeff(1, pk_rogue, pks), P)) % P
-        if agg_weighted == pow(G, r_att, P):
-            ctrl_false_pos += 1
+            pks = [pk1, pk_rogue]
+            agg_weighted = (pow(pk1, h_coeff(0, pk1, pks), P) * pow(pk_rogue, h_coeff(1, pk_rogue, pks), P)) % P
+            if agg_weighted == pow(G, r_att, P):
+                ctrl_false_pos += 1
 
     assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
     assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"
