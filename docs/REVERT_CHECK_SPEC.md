@@ -15,6 +15,11 @@ Each participating challenge declares three fields:
 - **`unmeasured`:** mitigation lives in an upstream library that cannot be patched; counted and listed separately (not a failure).
 - **`fail`:** either arm fails its contract.
 
+## Timing Items (`timing_detection` criterion)
+For timing items (`c1060`, `c1062`, `c1109`, `c1110`, `c1111`), there is no secret key to recover on the reverted arm. Their `success_criterion` must instead be a **power statement**:
+- The mitigation's absence is detected at a **stated effect size** (e.g. `|t| > 25.0` or `|t| > 60.0`) with a **stated sample size `N`**.
+- The absence-of-leak (mitigated) arm remains gated behind `CRYMEARIVER_STRICT_TIMING=1` on dedicated hardware.
+
 ## Revert-Control Rule
 Every `revert_patch` needs its own control:
 - The patch must be minimal and reviewed (changing only the mitigation line/toggle).
