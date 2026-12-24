@@ -1,7 +1,7 @@
 {
   "family": "one_off_tail",
   "total": 54,
-  "executed": 40,
+  "executed": 41,
   "items": [
     {
       "id": "c1297",
@@ -350,6 +350,15 @@
       "mitigation_site": "challenges/c782_wots_checksum_omission_forgery.py:41",
       "revert_patch": "if wots_checksum(m_forged) >= wots_checksum(m): -> if True:",
       "success_criterion": "ctrl_false_pos == 0/5 with checksum check; 5/5 when omitted"
+    },
+    {
+      "id": "c817",
+      "file": "challenges/c817_r1cs_booleanity_omission.py",
+      "class": "two_arm_verified",
+      "revert_kind": "line_removed",
+      "mitigation_site": "challenges/c817_r1cs_booleanity_omission.py:37",
+      "revert_patch": "if (b_nonbool * (b_nonbool - 1)) % P == 0: -> if b_nonbool != 0:",
+      "success_criterion": "ctrl_false_pos == 0/5 with booleanity check; 5/5 when omitted"
     }
   ]
 }
