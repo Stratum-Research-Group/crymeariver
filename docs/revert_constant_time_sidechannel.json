@@ -1,0 +1,13 @@
+{
+  "family": "constant_time_sidechannel",
+  "total": 16,
+  "executed": 1,
+  "items": [
+    {
+      "id": "c1055",
+      "file": "challenges/c1055_mceliece_berlekamp_massey_timing.py",
+      "class": "demo_no_mitigation",
+      "reason": "checks only bm_constant_time_iters(16) == 32; no early-exit decoder or two-arm comparison"
+    }
+  ]
+}
