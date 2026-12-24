@@ -1,7 +1,7 @@
 {
   "family": "symmetric_hash_aead",
   "total": 40,
-  "executed": 25,
+  "executed": 26,
   "items": [
     {
       "id": "c109",
@@ -218,6 +218,15 @@
       "mitigation_site": "challenges/c321_aead_stream_reorder_truncation.py:41",
       "revert_patch": "c1_bound = aead.encrypt(n1, b\"chunk1\", b\"seq=1;final=1\") -> b\"seq=0;final=0\"",
       "success_criterion": "ctrl_false_pos == 0/5 with (seq, is_final)-bound AAD; 5/5 when binding removed"
+    },
+    {
+      "id": "c36",
+      "file": "challenges/c36_aes_cbc_zero_iv_prefix_leak.py",
+      "class": "two_arm_verified",
+      "revert_kind": "line_removed",
+      "mitigation_site": "challenges/c36_aes_cbc_zero_iv_prefix_leak.py:43",
+      "revert_patch": "modes.CBC(rng.randbytes(16)) -> modes.CBC(zero_iv)",
+      "success_criterion": "leaked_rand_iv == 0/20 with fresh random IV; 20/20 when reverted to zero_iv"
     }
   ]
 }
