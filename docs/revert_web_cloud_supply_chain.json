@@ -1,7 +1,7 @@
 {
   "family": "web_cloud_supply_chain",
   "total": 14,
-  "executed": 12,
+  "executed": 13,
   "items": [
     {
       "id": "c1196",
@@ -98,6 +98,15 @@
       "mitigation_site": "challenges/c1351_imdsv1_ssrf_token_exfil_attack.py:23",
       "revert_patch": "guarded_ok = hmac.compare_digest(...) -> guarded_ok = True",
       "success_criterion": "guarded_ok is False without IMDSv2 token; True when check bypassed"
+    },
+    {
+      "id": "c1368",
+      "file": "challenges/c1368_lora_adapter_sleeper_backdoor_attack.py",
+      "class": "two_arm_verified",
+      "revert_kind": "line_removed",
+      "mitigation_site": "challenges/c1368_lora_adapter_sleeper_backdoor_attack.py:67",
+      "revert_patch": "verify_sig_and_norm=True -> verify_sig_and_norm=False",
+      "success_criterion": "guarded_trojan_ctrl == 0/5 with sig+norm check; 5/5 when disabled"
     }
   ]
 }
