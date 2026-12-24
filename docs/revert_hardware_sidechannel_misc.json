@@ -1,7 +1,7 @@
 {
   "family": "hardware_sidechannel_misc",
   "total": 10,
-  "executed": 6,
+  "executed": 7,
   "items": [
     {
       "id": "c1115",
@@ -47,6 +47,12 @@
       "mitigation_site": "challenges/c1353_deterministic_db_frequency_leak_attack.py:24",
       "revert_patch": "hashlib.sha256(f\"n-{i}\".encode()).digest()[:12] -> b\"\\x00\" * 12",
       "success_criterion": "guarded_collisions == 0 with unique nonces; >0 when fixed nonce reused"
+    },
+    {
+      "id": "c1360",
+      "file": "challenges/c1360_spi_flash_xip_toctou_swap_attack.py",
+      "class": "not_applicable_kat",
+      "reason": "single-arm check that cryptography Ed25519 rejects modified firmware; no TOCTOU swap arm"
     }
   ]
 }
