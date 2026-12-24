@@ -1,0 +1,186 @@
+{
+  "batch": 4,
+  "range": "91..120 of 286",
+  "items": [
+    {
+      "id": "c214",
+      "file": "challenges/c214_siphash_key_recovery_short_rounds.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c217",
+      "file": "challenges/c217_rfc5869_hkdf_sha256_test_vector.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c226",
+      "file": "challenges/c226_jwt_jku_ssrf_jwk_injection_attack.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c229",
+      "file": "challenges/c229_jwt_alg_none_bypass.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c237",
+      "file": "challenges/c237_gmac_h_recovery_nonce_reuse.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c238",
+      "file": "challenges/c238_cbc_mac_variable_length_extension.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c241",
+      "file": "challenges/c241_scrypt_tmto_downgrade.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c243",
+      "file": "challenges/c243_hkdf_salt_omission_cross_protocol.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c244",
+      "file": "challenges/c244_hkdf_expand_info_collision.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c250",
+      "file": "challenges/c250_aes_gcm_non96_iv.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c251",
+      "file": "challenges/c251_chacha20_nonce_reuse.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c252",
+      "file": "challenges/c252_siv_nonce_misuse_resistant.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c254",
+      "file": "challenges/c254_aes_gcm_tag_truncation.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c255",
+      "file": "challenges/c255_aead_key_commitment.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c264",
+      "file": "challenges/c264_aes_gcm_siv_vs_gcm_nonce_reuse.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c265",
+      "file": "challenges/c265_chacha20_poly1305_poly_key_reuse.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c273",
+      "file": "challenges/c273_aead_tag_truncation_amp.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c277",
+      "file": "challenges/c277_aes_gcm_forged_tag_from_h.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c279",
+      "file": "challenges/c279_aes_gcm_siv_polyval_key_reuse_forgery.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c285",
+      "file": "challenges/c285_chacha20_poly1305_r_clamp_verification.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c292",
+      "file": "challenges/c292_wycheproof_aes_gcmsiv_conformance.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c298",
+      "file": "challenges/c298_poly1305_s_carry_wrap_attack.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c2",
+      "file": "challenges/c2_atbash_involution_break.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c301",
+      "file": "challenges/c301_chacha20_poly1305_nonce_reuse.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c310",
+      "file": "challenges/c310_gcm_non96_iv_collision.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c314",
+      "file": "challenges/c314_aes_xts_sector_tweak_reuse.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c320",
+      "file": "challenges/c320_aead_aad_omission_replay.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c321",
+      "file": "challenges/c321_aead_stream_reorder_truncation.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c322",
+      "file": "challenges/c322_key_commitment_multi_key_confusion.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c327",
+      "file": "challenges/c327_accumulators_rsa_missing_coprime_poe.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    }
+  ]
+}
