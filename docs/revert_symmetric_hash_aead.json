@@ -1,7 +1,7 @@
 {
   "family": "symmetric_hash_aead",
   "total": 40,
-  "executed": 16,
+  "executed": 17,
   "items": [
     {
       "id": "c109",
@@ -140,6 +140,15 @@
       "mitigation_site": "challenges/c255_aead_key_commitment.py:30",
       "revert_patch": "if not hmac.compare_digest(key_commit(key, nonce), commit): raise ValueError(...) -> pass",
       "success_criterion": "open_committed(k2, ...) raises ValueError on key-commitment mismatch"
+    },
+    {
+      "id": "c265",
+      "file": "challenges/c265_chacha20_poly1305_poly_key_reuse.py",
+      "class": "two_arm_verified",
+      "revert_kind": "line_removed",
+      "mitigation_site": "challenges/c265_chacha20_poly1305_poly_key_reuse.py:57",
+      "revert_patch": "r2 = clamp_r(os.urandom(16)); s2 = ... -> r2 = r1; s2 = s1",
+      "success_criterion": "unique_ctrl == 0/20 with distinct (r, s); 20/20 forged when reused"
     }
   ]
 }
