@@ -25,7 +25,7 @@ def kipnis_shamir_vulnerable(v_dim: int, o_dim: int) -> bool:
 
 
 def main() -> dict[str, int]:
-    seeds = (10710, 10749)
+    seeds = (10702, 10710, 10749)
     trials_per_seed = 5
     trials = trials_per_seed * len(seeds)
     recovered = 0

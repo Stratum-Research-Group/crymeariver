@@ -21,26 +21,29 @@ from challenges._common import seeded_rng
 
 
 def main() -> dict[str, int]:
-    rng = seeded_rng(10706)
+    seeds = (10706, 10739)
     tree_leaves = 8
     k_trees = 4
-    trials = 5
+    trials_per_seed = 5
+    trials = trials_per_seed * len(seeds)
     recovered = 0
     ctrl_false_pos = 0
 
-    for _ in range(trials):
-        revealed = [set() for _ in range(k_trees)]
-        for _ in range(40):
-            for t in range(k_trees):
-                revealed[t].add(rng.randrange(0, tree_leaves))
-        target = [rng.randrange(0, tree_leaves) for _ in range(k_trees)]
-        if all(target[t] in revealed[t] for t in range(k_trees)):
-            recovered += 1
+    for seed in seeds:
+        rng = seeded_rng(seed)
+        for _ in range(trials_per_seed):
+            revealed = [set() for _ in range(k_trees)]
+            for _ in range(40):
+                for t in range(k_trees):
+                    revealed[t].add(rng.randrange(0, tree_leaves))
+            target = [rng.randrange(0, tree_leaves) for _ in range(k_trees)]
+            if all(target[t] in revealed[t] for t in range(k_trees)):
+                recovered += 1
 
-        revealed_once = [{rng.randrange(0, tree_leaves)} for _ in range(k_trees)]
-        target_once = [(next(iter(revealed_once[t])) + 1) % tree_leaves for t in range(k_trees)]
-        if all(target_once[t] in revealed_once[t] for t in range(k_trees)):
-            ctrl_false_pos += 1
+            revealed_once = [{rng.randrange(0, tree_leaves)} for _ in range(k_trees)]
+            target_once = [(next(iter(revealed_once[t])) + 1) % tree_leaves for t in range(k_trees)]
+            if all(target_once[t] in revealed_once[t] for t in range(k_trees)):
+                ctrl_false_pos += 1
 
     assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
     assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"

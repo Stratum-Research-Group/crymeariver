@@ -31,7 +31,7 @@ No renumbering is performed. Holes remain in `c1..c1377` so existing references 
 | `c934` | `c920` | MuSig2/FROST rogue-key aggregation |
 | `c867` | `c835` | Bulletproofs unconstrained bit decomposition (byte-for-byte duplicate; census re-baselined to `231/275`) |
 
-## Band 2: Jaccard 0.75..0.85 (in progress — 36 retired, 7 pairs remaining)
+## Band 2: Jaccard 0.75..0.85 (in progress — 38 retired, 4 pairs remaining)
 
 | Retired | Survivor | Reason |
 |---|---|---|
@@ -71,5 +71,7 @@ No renumbering is performed. Holes remain in `c1..c1377` so existing references 
 | `c786` | `c679` | SLH-DSA / SPHINCS+ hypertree PK.root binding guard (identical attack/pass condition; seed `10786` folded into `c679`) |
 | `c877` | `c833` | ZK public nullifier linkability (identical attack/pass condition; seed `10877` folded into `c833`) |
 | `c939` | `c880` | Garbled Circuits Free-XOR Delta LSB == 0 leak (identical attack/pass condition; seed `10939` folded into `c880`) |
+| `c702` | `c710` | UOV oil-subspace linear leak (identical attack/pass condition; seed `10702` folded into `c710`, now 3 seeds) |
+| `c739` | `c706` | SPHINCS+ FORS few-time reuse forgery (identical attack/pass condition; seed `10739` folded into `c706`) |
 
-- Remaining 7 pairs pending hand-read against primitive, technique, and pass condition. Do not quote a final de-duplicated suite count until resolved.
+- Remaining 4 pairs pending hand-read against primitive, technique, and pass condition. Do not quote a final de-duplicated suite count until resolved.
