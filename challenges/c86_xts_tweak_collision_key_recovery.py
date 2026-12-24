@@ -10,6 +10,7 @@ Control   : distinct tweaks per block: zero identical-ciphertext leakage on 5 of
 """
 
 KIND = "attack"
+SCALE = "library"
 import hashlib
 import os
 import sys

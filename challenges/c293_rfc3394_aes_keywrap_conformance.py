@@ -6,6 +6,7 @@ Verifies OpenSSL AES-128 Key Wrap against RFC 3394 Section 4.1 official test vec
 """
 
 KIND = "model"
+SCALE = "library"
 from cryptography.hazmat.primitives.keywrap import aes_key_unwrap, aes_key_wrap
 
 

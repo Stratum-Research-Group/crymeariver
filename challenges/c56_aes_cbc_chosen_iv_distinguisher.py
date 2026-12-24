@@ -11,6 +11,7 @@ knowing the next `IV2` submits `P2 = P1_guess ^ IV1 ^ IV2`:
 """
 
 KIND = "attack"
+SCALE = "library"
 import os
 from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
 

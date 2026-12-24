@@ -10,6 +10,7 @@ without the private key recovers the suffix directly by testing pow(prefix + s, 
 """
 
 KIND = "attack"
+SCALE = "library"
 import random
 from cryptography.hazmat.primitives import hashes
 from cryptography.hazmat.primitives.asymmetric import padding, rsa

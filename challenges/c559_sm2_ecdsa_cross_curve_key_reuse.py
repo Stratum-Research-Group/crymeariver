@@ -11,6 +11,7 @@ import hashlib
 from cryptography.hazmat.primitives.asymmetric import ec
 
 KIND = "model"
+SCALE = "library"
 
 
 def main() -> None:

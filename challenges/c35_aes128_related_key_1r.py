@@ -12,6 +12,7 @@ subsequent key-schedule rounds):
 """
 
 KIND = "model"
+SCALE = "library"
 import sys
 from pathlib import Path
 from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes

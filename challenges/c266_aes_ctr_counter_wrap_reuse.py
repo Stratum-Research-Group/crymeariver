@@ -10,6 +10,7 @@ back to 0 and repeats the exact same keystream, leaking `P_0 XOR P_256`:
 """
 
 KIND = "attack"
+SCALE = "library"
 import os
 from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
 

@@ -13,6 +13,7 @@ import math
 from cryptography.hazmat.primitives.asymmetric import rsa
 
 KIND = "attack"
+SCALE = "library"
 
 
 def main() -> None:

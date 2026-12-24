@@ -10,6 +10,7 @@ Control   : length-prefixed CBC-MAC: forged message rejected on 5 of 5
 """
 
 KIND = "attack"
+SCALE = "library"
 import os
 import sys
 

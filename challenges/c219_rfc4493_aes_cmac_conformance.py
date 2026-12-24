@@ -6,6 +6,7 @@ Verifies OpenSSL AES-128-CMAC against RFC 4493 Section 4 Example 1 (empty messag
 """
 
 KIND = "model"
+SCALE = "library"
 from cryptography.hazmat.primitives import cmac
 from cryptography.hazmat.primitives.ciphers import algorithms
 

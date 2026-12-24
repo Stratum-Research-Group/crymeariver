@@ -13,6 +13,7 @@ Demonstrates why bidirectional encrypted channels MUST derive separate keys
 """
 
 KIND = "model"
+SCALE = "library"
 import hashlib
 import hmac
 import sys

@@ -16,6 +16,7 @@ import numpy as np
 from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
 
 KIND = "attack"
+SCALE = "library"
 SEEDS = (44, 88, 132, 176, 220)
 
 # Standard FIPS 197 AES S-Box derived via cryptography ECB single-byte round check + table

@@ -6,6 +6,7 @@ Verifies OpenSSL AES-128-CCM authenticated encryption, AAD binding, and tag tamp
 """
 
 KIND = "model"
+SCALE = "library"
 from cryptography.exceptions import InvalidTag
 from cryptography.hazmat.primitives.ciphers.aead import AESCCM
 

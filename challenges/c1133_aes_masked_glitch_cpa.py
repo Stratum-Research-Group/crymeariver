@@ -13,6 +13,7 @@ import numpy as np
 from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
 
 KIND = "attack"
+SCALE = "library"
 SEEDS = (10, 20, 30, 40, 50)
 
 # Derive exact FIPS 197 AES S-Box via GF(2^8) inversion + affine transform

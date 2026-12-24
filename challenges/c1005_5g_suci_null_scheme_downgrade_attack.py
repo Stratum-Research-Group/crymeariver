@@ -12,6 +12,7 @@ import hashlib
 from cryptography.hazmat.primitives.asymmetric.x25519 import X25519PrivateKey
 
 KIND = "attack"
+SCALE = "library"
 
 
 def accept_suci_scheme(scheme_id: int) -> bool:

@@ -11,6 +11,7 @@ plaintext equality (violating IND-CPA):
 """
 
 KIND = "attack"
+SCALE = "library"
 import os
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 

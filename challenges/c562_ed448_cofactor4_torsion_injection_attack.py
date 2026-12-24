@@ -12,6 +12,7 @@ from cryptography.exceptions import InvalidSignature
 from cryptography.hazmat.primitives.asymmetric.ed448 import Ed448PrivateKey
 
 KIND = "attack"
+SCALE = "library"
 
 
 def main() -> None:

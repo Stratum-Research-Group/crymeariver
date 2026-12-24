@@ -12,6 +12,7 @@ Demonstrates ECB block-reordering privilege escalation:
 """
 
 KIND = "attack"
+SCALE = "library"
 import os
 from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM

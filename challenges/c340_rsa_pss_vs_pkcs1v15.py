@@ -7,6 +7,7 @@ RSA-PSS produces distinct, unlinkable randomized signatures per signing call.
 """
 
 KIND = "model"
+SCALE = "library"
 
 import time
 from cryptography.hazmat.primitives import hashes

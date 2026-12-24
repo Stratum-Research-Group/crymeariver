@@ -6,6 +6,7 @@ Verifies OpenSSL Scrypt against RFC 7914 Section 12 test vector 1 (N=16, r=1, p=
 """
 
 KIND = "model"
+SCALE = "library"
 from cryptography.hazmat.primitives.kdf.scrypt import Scrypt
 
 

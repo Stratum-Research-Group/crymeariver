@@ -5,6 +5,7 @@ Reports oracle query count per message + implicit-rejection control (0 recoverie
 """
 
 KIND = "model"
+SCALE = "library"
 
 import random
 import sys

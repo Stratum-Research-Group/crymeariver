@@ -9,6 +9,7 @@ Ed25519 base-point order) and verifies RFC 8032 canonical rejection:
 """
 
 KIND = "model"
+SCALE = "library"
 from cryptography.hazmat.primitives.asymmetric import ed25519
 
 ED25519_L = (1 << 252) + 27742317777372353535851937790883648493

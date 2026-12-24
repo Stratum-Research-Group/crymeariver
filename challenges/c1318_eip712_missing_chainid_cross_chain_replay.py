@@ -15,6 +15,7 @@ from cryptography.hazmat.primitives import hashes
 from cryptography.hazmat.primitives.asymmetric import ec
 
 KIND = "attack"
+SCALE = "library"
 SEEDS = (560, 561, 562, 563, 564)
 
 

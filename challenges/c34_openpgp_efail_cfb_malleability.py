@@ -12,6 +12,7 @@ injection attack against legacy OpenPGP without MDC/AEAD integrity:
 """
 
 KIND = "model"
+SCALE = "library"
 import sys
 from pathlib import Path
 from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes

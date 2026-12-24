@@ -6,6 +6,7 @@ gcd(a^(e*d_p - 1) - 1, N) = p, paired with a random-d_p negative control.
 """
 
 KIND = "attack"
+SCALE = "library"
 
 import math
 import random

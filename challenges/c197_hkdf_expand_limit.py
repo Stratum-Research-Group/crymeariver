@@ -10,6 +10,7 @@ SHA-256):
 """
 
 KIND = "model"
+SCALE = "library"
 import os
 from cryptography.hazmat.primitives import hashes
 from cryptography.hazmat.primitives.kdf.hkdf import HKDF

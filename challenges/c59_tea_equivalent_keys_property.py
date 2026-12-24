@@ -11,6 +11,7 @@ round, producing byte-for-byte identical ciphertexts for all plaintexts:
 """
 
 KIND = "attack"
+SCALE = "library"
 import os
 import random
 from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes

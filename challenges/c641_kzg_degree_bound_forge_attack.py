@@ -27,6 +27,7 @@ except ImportError:
     _HAS_PY_ECC = False
 
 KIND = "attack"
+SCALE = "library"
 
 
 def main() -> dict[str, int | bool]:

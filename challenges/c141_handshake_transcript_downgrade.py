@@ -11,6 +11,7 @@ Demonstrates why TLS 1.3 and SSHv2 sign the *entire* handshake transcript
 """
 
 KIND = "attack"
+SCALE = "library"
 import hashlib
 import sys
 from pathlib import Path

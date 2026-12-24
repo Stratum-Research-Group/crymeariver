@@ -10,6 +10,7 @@ Control   : SIV (IV = HMAC(K, N || P)): C1 ^ C2 != P1 ^ P2 on 5 of 5
 """
 
 KIND = "attack"
+SCALE = "library"
 import hashlib
 import hmac
 import os

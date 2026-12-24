@@ -15,6 +15,7 @@ from cryptography.hazmat.primitives import hashes
 from cryptography.hazmat.primitives.asymmetric import ec, utils
 
 KIND = "model"
+SCALE = "library"
 
 # Official RFC 9449 Section 4.1 Figure 2 DPoP Proof JWT & Section 6.1 JWK Thumbprint
 RFC9449_FIG2_DPOP_JWT = (

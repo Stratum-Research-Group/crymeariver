@@ -9,6 +9,7 @@ Demonstrates in-place ciphertext malleability on unauthenticated AES-128-CTR:
 """
 
 KIND = "attack"
+SCALE = "library"
 import os
 from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM

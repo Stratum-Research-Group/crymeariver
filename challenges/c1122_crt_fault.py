@@ -5,6 +5,7 @@ with verify-before-release negative control (0/1000).
 """
 
 KIND = "attack"
+SCALE = "library"
 
 import math
 import random

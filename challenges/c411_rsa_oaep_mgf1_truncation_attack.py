@@ -18,6 +18,7 @@ from cryptography.hazmat.primitives.asymmetric import padding, rsa
 from challenges._common import seeded_rng
 
 KIND = "attack"
+SCALE = "library"
 
 
 def main() -> None:

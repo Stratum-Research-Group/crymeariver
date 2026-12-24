@@ -11,6 +11,7 @@ without knowing K:
 """
 
 KIND = "attack"
+SCALE = "library"
 import hashlib
 import hmac
 import os

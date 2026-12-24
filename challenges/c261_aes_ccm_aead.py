@@ -9,6 +9,7 @@ Verifies AES-256-CCM (`AESCCM` with 13-byte nonce and 16-byte tag):
 """
 
 KIND = "attack"
+SCALE = "library"
 import os
 from cryptography.hazmat.primitives.ciphers.aead import AESCCM
 

@@ -11,6 +11,7 @@ AES-GCM / ChaCha20-Poly1305:
 """
 
 KIND = "model"
+SCALE = "library"
 import sys
 from pathlib import Path
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM

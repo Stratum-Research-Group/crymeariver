@@ -11,6 +11,7 @@ from one transaction to be replayed verbatim on any other transaction:
 """
 
 KIND = "attack"
+SCALE = "library"
 import hashlib
 from cryptography.exceptions import InvalidSignature
 from cryptography.hazmat.primitives import hashes

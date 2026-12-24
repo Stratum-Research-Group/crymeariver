@@ -11,6 +11,7 @@ an attacker controls a prefix `A` in `AES_ECB(key, A || secret)`:
 """
 
 KIND = "attack"
+SCALE = "library"
 import os
 from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
 

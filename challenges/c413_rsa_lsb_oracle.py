@@ -6,6 +6,7 @@ Recovers plaintext m via binary search using only a 1-bit parity oracle
 """
 
 KIND = "model"
+SCALE = "library"
 
 import random
 import sys

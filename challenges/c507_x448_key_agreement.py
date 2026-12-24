@@ -8,6 +8,7 @@ Verifies X448 key agreement:
 """
 
 KIND = "model"
+SCALE = "library"
 from cryptography.hazmat.primitives.asymmetric import x448
 
 

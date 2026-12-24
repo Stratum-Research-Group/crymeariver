@@ -8,6 +8,7 @@ that OpenSSL rejects any exchange producing the all-zero shared secret.
 """
 
 KIND = "model"
+SCALE = "library"
 from cryptography.hazmat.primitives.asymmetric import x25519
 
 

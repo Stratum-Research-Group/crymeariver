@@ -6,6 +6,7 @@ Verifies OpenSSL RSA-2048 PSS-SHA256 signing, verification, and message/signatur
 """
 
 KIND = "model"
+SCALE = "library"
 from cryptography.exceptions import InvalidSignature
 from cryptography.hazmat.primitives import hashes
 from cryptography.hazmat.primitives.asymmetric import padding, rsa

@@ -6,6 +6,7 @@ any single signature in the batch is caught 20/20 times.
 """
 
 KIND = "model"
+SCALE = "library"
 
 import time
 from cryptography.hazmat.primitives.asymmetric import ed25519

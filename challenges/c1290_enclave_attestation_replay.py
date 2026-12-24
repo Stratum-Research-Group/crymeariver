@@ -11,6 +11,7 @@ fresh verifier-generated challenge nonce into `quote.report_data`:
 """
 
 KIND = "model"
+SCALE = "library"
 import hmac
 import sys
 from pathlib import Path

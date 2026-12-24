@@ -8,6 +8,7 @@ flip rejection, AAD mismatch rejection, and invalid 0-byte nonce rejection.
 """
 
 KIND = "model"
+SCALE = "library"
 from cryptography.exceptions import InvalidTag
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 

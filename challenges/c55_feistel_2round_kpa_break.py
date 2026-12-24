@@ -13,6 +13,7 @@ Given a single known `(L0, R0) -> (L2, R2)`:
 """
 
 KIND = "attack"
+SCALE = "library"
 import os
 import secrets
 from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes

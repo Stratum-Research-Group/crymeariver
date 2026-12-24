@@ -11,6 +11,7 @@ omits RFC 8032 `dom2(phflag=1, ctx)` domain separation:
 """
 
 KIND = "attack"
+SCALE = "library"
 import hashlib
 import sys
 from pathlib import Path

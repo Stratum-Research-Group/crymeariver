@@ -12,6 +12,7 @@ import hmac
 from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
 
 KIND = "attack"
+SCALE = "library"
 
 
 def raw_cbc_mac(key: bytes, msg: bytes) -> bytes:

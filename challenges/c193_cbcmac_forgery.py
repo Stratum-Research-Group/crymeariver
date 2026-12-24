@@ -6,6 +6,7 @@ Demonstrates forging a valid CBC-MAC tag for m1 || (m2 ^ t1) from (m1, t1) and
 """
 
 KIND = "attack"
+SCALE = "library"
 
 import hashlib
 import hmac

@@ -21,6 +21,7 @@ from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 from challenges._common import seeded_rng
 
 KIND = "attack"
+SCALE = "library"
 
 
 def main() -> None:

@@ -6,6 +6,7 @@ Verifies OpenSSL Ed448 signing, verification, and 1-bit signature tamper rejecti
 """
 
 KIND = "model"
+SCALE = "library"
 from cryptography.exceptions import InvalidSignature
 from cryptography.hazmat.primitives.asymmetric import ed448
 

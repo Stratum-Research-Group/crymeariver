@@ -8,6 +8,7 @@ rejection, redundant-0x00 BER integer rejection, and zero-r/zero-s rejection.
 """
 
 KIND = "model"
+SCALE = "library"
 from cryptography.exceptions import InvalidSignature
 from cryptography.hazmat.primitives import hashes
 from cryptography.hazmat.primitives.asymmetric import ec, utils

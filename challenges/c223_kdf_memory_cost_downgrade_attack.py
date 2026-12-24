@@ -16,6 +16,7 @@ from cryptography.hazmat.primitives.kdf.scrypt import Scrypt
 from challenges._common import seeded_rng
 
 KIND = "attack"
+SCALE = "library"
 
 
 def derive_scrypt_guarded(password: bytes, salt: bytes, n: int) -> bytes | None:

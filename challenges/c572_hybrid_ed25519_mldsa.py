@@ -7,6 +7,7 @@ hybrid verification to fail (0/10 bypasses).
 """
 
 KIND = "attack"
+SCALE = "library"
 
 import time
 from cryptography.hazmat.primitives.asymmetric import ed25519

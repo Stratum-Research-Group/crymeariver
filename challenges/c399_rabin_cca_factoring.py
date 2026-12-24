@@ -12,6 +12,7 @@ quadratic residue has 4 square roots `{±a, ±b}` mod `N`.
 """
 
 KIND = "attack"
+SCALE = "library"
 import math
 import secrets
 from cryptography.hazmat.primitives.asymmetric import rsa

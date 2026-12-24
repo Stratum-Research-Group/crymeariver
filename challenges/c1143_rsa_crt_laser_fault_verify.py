@@ -18,6 +18,7 @@ from pathlib import Path
 from cryptography.hazmat.primitives.asymmetric import rsa
 
 KIND = "attack"
+SCALE = "library"
 SEEDS = (10, 20, 30, 40, 50)
 FIXTURE = Path(__file__).resolve().parent.parent / "tests" / "fixtures" / "rfc7517_rsa2048_crt_bellcore.json"
 _SMALL_PRIMES = (

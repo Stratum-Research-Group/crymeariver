@@ -9,6 +9,7 @@ Verifies RFC 5869 two-stage Extract-then-Expand equivalence:
 """
 
 KIND = "model"
+SCALE = "library"
 import hashlib
 import hmac
 import os

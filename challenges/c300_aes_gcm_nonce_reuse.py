@@ -6,6 +6,7 @@ and forges a valid authentication tag on a tampered ciphertext.
 """
 
 KIND = "attack"
+SCALE = "library"
 
 import os
 import time

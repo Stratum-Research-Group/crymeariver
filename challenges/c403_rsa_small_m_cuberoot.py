@@ -9,6 +9,7 @@ never wraps modulo N, so the integer cube root recovers m directly:
 """
 
 KIND = "attack"
+SCALE = "library"
 import os
 from cryptography.hazmat.primitives import hashes
 from cryptography.hazmat.primitives.asymmetric import padding, rsa

@@ -15,6 +15,7 @@ from cryptography.hazmat.primitives import hashes
 from cryptography.hazmat.primitives.asymmetric import ec
 
 KIND = "model"
+SCALE = "library"
 
 
 def build_auth_data(rp_id: str, flags: int, sign_count: int) -> bytes:

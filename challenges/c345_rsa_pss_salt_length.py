@@ -9,6 +9,7 @@ Compares RSA-PSS signatures with `salt_length=0` (deterministic) vs
 """
 
 KIND = "model"
+SCALE = "library"
 from cryptography.hazmat.primitives import hashes
 from cryptography.hazmat.primitives.asymmetric import padding, rsa
 

@@ -10,6 +10,7 @@ are the exact integer roots of `x^2 - S*x + N = 0`, solved in `< 1 ms` via
 """
 
 KIND = "attack"
+SCALE = "library"
 import math
 import secrets
 from cryptography.hazmat.primitives.asymmetric import rsa

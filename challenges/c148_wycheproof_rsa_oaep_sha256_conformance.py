@@ -6,6 +6,7 @@ Verifies OpenSSL RSA-2048 OAEP-SHA256 round-trip encryption and ciphertext-bit-f
 """
 
 KIND = "model"
+SCALE = "library"
 from cryptography.hazmat.primitives import hashes
 from cryptography.hazmat.primitives.asymmetric import padding, rsa
 

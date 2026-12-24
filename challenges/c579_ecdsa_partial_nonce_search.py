@@ -10,6 +10,7 @@ only 12 unknown LSBs), a single signature (r, s) suffices to recover the full
 """
 
 KIND = "attack"
+SCALE = "library"
 import hashlib
 import random
 from cryptography.hazmat.primitives.asymmetric import ec

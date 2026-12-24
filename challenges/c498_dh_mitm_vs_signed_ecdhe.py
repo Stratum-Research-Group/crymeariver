@@ -7,6 +7,7 @@ with an ECDSA-signed ephemeral key exchange (TLS 1.3 style) negative control.
 """
 
 KIND = "model"
+SCALE = "library"
 
 import time
 from cryptography.hazmat.primitives import hashes, serialization

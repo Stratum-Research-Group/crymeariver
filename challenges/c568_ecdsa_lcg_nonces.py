@@ -6,6 +6,7 @@ via fpylll LLL, plus an HMAC-DRBG / CSPRNG negative control (0/5).
 """
 
 KIND = "attack"
+SCALE = "library"
 
 import hashlib
 import random

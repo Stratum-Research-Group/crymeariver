@@ -10,6 +10,7 @@ Control   : random message M_rand: fails target chaining value on 5 of 5
 """
 
 KIND = "attack"
+SCALE = "library"
 import hashlib
 import os
 import sys

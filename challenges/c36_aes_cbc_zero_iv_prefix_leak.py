@@ -11,6 +11,7 @@ Demonstrates why AES-CBC MUST use a fresh unpredictable IV per message:
 """
 
 KIND = "model"
+SCALE = "library"
 import sys
 from pathlib import Path
 from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes

@@ -11,6 +11,7 @@ immediately factors N:
 """
 
 KIND = "attack"
+SCALE = "library"
 import math
 import os
 from cryptography.hazmat.primitives.asymmetric import rsa

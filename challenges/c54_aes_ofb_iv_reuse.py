@@ -9,6 +9,7 @@ recovers `P2 = C1 ^ C2 ^ P1` (`20/20` recovered):
 """
 
 KIND = "attack"
+SCALE = "library"
 import os
 from cryptography.hazmat.primitives.ciphers import Cipher, algorithms
 

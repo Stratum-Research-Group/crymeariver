@@ -10,6 +10,7 @@ certificates:
 """
 
 KIND = "model"
+SCALE = "library"
 from datetime import datetime, timedelta, timezone
 from cryptography import x509
 from cryptography.hazmat.primitives.asymmetric import ed25519

@@ -11,6 +11,7 @@ Demonstrates RFC 9180-style HPKE context binding:
 """
 
 KIND = "attack"
+SCALE = "library"
 from cryptography.hazmat.primitives import hashes
 from cryptography.hazmat.primitives.asymmetric import x25519
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM

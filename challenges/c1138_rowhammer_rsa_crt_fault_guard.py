@@ -12,6 +12,7 @@ import hashlib
 from cryptography.hazmat.primitives.asymmetric import rsa
 
 KIND = "model"
+SCALE = "library"
 
 
 def rsa_crt_sign_checked(priv: rsa.RSAPrivateKey, msg: bytes, inject_fault: bool = False) -> int | None:

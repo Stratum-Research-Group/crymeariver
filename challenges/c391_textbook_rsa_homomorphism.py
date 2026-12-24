@@ -7,6 +7,7 @@ an RSA-PSS negative control.
 """
 
 KIND = "attack"
+SCALE = "library"
 
 import random
 import time

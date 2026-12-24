@@ -9,6 +9,7 @@ Verifies AES-256-OCB3 (`AESOCB3` with 12-byte nonce):
 """
 
 KIND = "attack"
+SCALE = "library"
 import os
 from cryptography.hazmat.primitives.ciphers.aead import AESOCB3
 

@@ -10,6 +10,7 @@ Control   : RFC 4493 distinct K1 != K2: collision rejected on 5 of 5
 """
 
 KIND = "attack"
+SCALE = "library"
 import os
 import sys
 

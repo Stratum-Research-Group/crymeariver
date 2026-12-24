@@ -16,6 +16,7 @@ from cryptography.hazmat.primitives.asymmetric.ed25519 import (
 )
 
 KIND = "model"
+SCALE = "library"
 
 
 def checkpoint_body(origin: str, tree_size: int, root_hash: bytes) -> bytes:

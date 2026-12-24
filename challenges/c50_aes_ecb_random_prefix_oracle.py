@@ -12,6 +12,7 @@ where `random_prefix` has an unknown fixed length in `0..31` bytes:
 """
 
 KIND = "attack"
+SCALE = "library"
 import os
 from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
 

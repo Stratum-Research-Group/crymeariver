@@ -11,6 +11,7 @@ GF(2) feedback polynomial and predicts the next 64 bits with 100% accuracy:
 """
 
 KIND = "attack"
+SCALE = "library"
 import os
 import secrets
 from cryptography.hazmat.primitives.ciphers import Cipher, algorithms

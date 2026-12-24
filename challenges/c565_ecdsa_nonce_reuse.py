@@ -5,6 +5,7 @@ Closed-form recovery verified against the real public key.
 """
 
 KIND = "attack"
+SCALE = "library"
 
 import hashlib
 import random

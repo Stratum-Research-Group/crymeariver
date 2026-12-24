@@ -7,6 +7,7 @@ domain-separation negative control.
 """
 
 KIND = "model"
+SCALE = "library"
 
 import os
 import time

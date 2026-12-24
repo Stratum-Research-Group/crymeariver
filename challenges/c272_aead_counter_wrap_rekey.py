@@ -11,6 +11,7 @@ from a narrow counter without enforcing a rekey limit before overflow:
 """
 
 KIND = "model"
+SCALE = "library"
 import sys
 from pathlib import Path
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM

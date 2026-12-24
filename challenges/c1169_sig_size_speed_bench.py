@@ -10,6 +10,7 @@ standard digital signature schemes:
 """
 
 KIND = "model"
+SCALE = "library"
 import time
 from cryptography.hazmat.primitives import hashes
 from cryptography.hazmat.primitives.asymmetric import ec, ed25519, padding, rsa

@@ -13,6 +13,7 @@ completely broken by 2 known plaintext-ciphertext bytes `(p0, c0)` and
 """
 
 KIND = "attack"
+SCALE = "library"
 import os
 import secrets
 from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes

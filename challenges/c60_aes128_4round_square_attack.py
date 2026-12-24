@@ -15,6 +15,7 @@ Demonstrates the Daemen-Knudsen-Rijmen Square (integral) attack on 4-round AES:
 """
 
 KIND = "attack"
+SCALE = "library"
 import sys
 from pathlib import Path
 from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes

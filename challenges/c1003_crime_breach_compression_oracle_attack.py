@@ -13,6 +13,7 @@ import zlib
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 
 KIND = "attack"
+SCALE = "library"
 
 
 def main() -> None:

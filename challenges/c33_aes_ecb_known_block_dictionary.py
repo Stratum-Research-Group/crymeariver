@@ -11,6 +11,7 @@ observed token without the key:
 """
 
 KIND = "attack"
+SCALE = "library"
 import os
 import random
 from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes

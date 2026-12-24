@@ -9,6 +9,7 @@ by enumerating rail depths and matching a known crib (`AUTH_APPROVED`):
 """
 
 KIND = "attack"
+SCALE = "library"
 import os
 import random
 from cryptography.hazmat.primitives.ciphers import Cipher, algorithms

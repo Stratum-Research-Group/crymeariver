@@ -14,6 +14,7 @@ from cryptography.hazmat.primitives import hashes
 from cryptography.hazmat.primitives.asymmetric import ec
 
 KIND = "model"
+SCALE = "library"
 
 
 def eip712_domain_separator(

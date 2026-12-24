@@ -11,6 +11,7 @@ single key:
 """
 
 KIND = "model"
+SCALE = "library"
 import hashlib
 import hmac
 import os

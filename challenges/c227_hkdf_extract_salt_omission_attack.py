@@ -12,6 +12,7 @@ from cryptography.hazmat.primitives import hashes
 from cryptography.hazmat.primitives.kdf.hkdf import HKDF
 
 KIND = "attack"
+SCALE = "library"
 
 
 def main() -> None:

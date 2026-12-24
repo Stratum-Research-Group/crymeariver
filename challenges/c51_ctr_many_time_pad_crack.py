@@ -11,6 +11,7 @@ nonce, every column `j` is XORed with the same keystream byte `K[j]`.
 """
 
 KIND = "attack"
+SCALE = "library"
 import os
 from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
 

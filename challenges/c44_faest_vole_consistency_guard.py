@@ -8,6 +8,7 @@ cryptography AES-128 witness block evaluation.
 from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
 
 KIND = "model"
+SCALE = "library"
 GF128_MOD = (1 << 128) | 0x87  # x^128 + x^7 + x^2 + x + 1
 
 

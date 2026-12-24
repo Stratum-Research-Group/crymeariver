@@ -15,6 +15,7 @@ from cryptography.hazmat.primitives.asymmetric.x25519 import (
 )
 
 KIND = "attack"
+SCALE = "library"
 
 
 def main() -> None:

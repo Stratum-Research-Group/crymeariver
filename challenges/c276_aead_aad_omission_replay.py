@@ -12,6 +12,7 @@ metadata (`tenant_id || record_type`) into the AAD parameter:
 """
 
 KIND = "model"
+SCALE = "library"
 import sys
 from pathlib import Path
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM

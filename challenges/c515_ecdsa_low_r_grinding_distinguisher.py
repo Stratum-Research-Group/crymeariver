@@ -11,6 +11,7 @@ signatures):
 """
 
 KIND = "attack"
+SCALE = "library"
 import random
 from cryptography.hazmat.primitives.asymmetric import ec
 

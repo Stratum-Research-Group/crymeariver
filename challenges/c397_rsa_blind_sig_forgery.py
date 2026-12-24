@@ -13,6 +13,7 @@ other integer `m'`. Because textbook RSA is multiplicatively homomorphic:
 """
 
 KIND = "attack"
+SCALE = "library"
 import math
 import secrets
 from cryptography.hazmat.primitives import hashes

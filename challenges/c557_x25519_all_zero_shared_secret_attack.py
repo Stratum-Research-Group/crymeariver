@@ -22,6 +22,7 @@ from cryptography.hazmat.primitives.asymmetric.x25519 import (
 from challenges._common import seeded_rng
 
 KIND = "attack"
+SCALE = "library"
 
 
 def main() -> None:

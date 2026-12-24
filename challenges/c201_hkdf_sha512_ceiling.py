@@ -9,6 +9,7 @@ Verifies RFC 5869 HKDF-SHA512:
 """
 
 KIND = "model"
+SCALE = "library"
 import os
 from cryptography.hazmat.primitives import hashes
 from cryptography.hazmat.primitives.kdf.hkdf import HKDF

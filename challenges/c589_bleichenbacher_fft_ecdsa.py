@@ -7,6 +7,7 @@ recovering the secret key bits / distinguishing biased nonces vs a CSPRNG contro
 """
 
 KIND = "attack"
+SCALE = "library"
 
 import hashlib
 import math

@@ -7,6 +7,7 @@ ephemeral private keys) exposes 0/10 past sessions.
 """
 
 KIND = "attack"
+SCALE = "library"
 
 import time
 from cryptography.hazmat.primitives.asymmetric import x25519

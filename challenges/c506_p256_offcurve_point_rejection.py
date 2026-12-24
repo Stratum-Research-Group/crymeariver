@@ -9,6 +9,7 @@ validates NIST P-256 curve membership (`y^2 = x^3 - 3x + b mod p`):
 """
 
 KIND = "model"
+SCALE = "library"
 from cryptography.hazmat.primitives import serialization
 from cryptography.hazmat.primitives.asymmetric import ec
 

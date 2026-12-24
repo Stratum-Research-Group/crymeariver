@@ -10,6 +10,7 @@ Control   : 64-bit non-wrapping nonce counter: distinct nonces and no XOR leak o
 """
 
 KIND = "attack"
+SCALE = "library"
 import os
 import sys
 

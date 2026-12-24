@@ -10,6 +10,7 @@ Control   : (seq, is_final)-bound AAD: reordering/truncation raises InvalidTag o
 """
 
 KIND = "attack"
+SCALE = "library"
 import os
 import sys
 

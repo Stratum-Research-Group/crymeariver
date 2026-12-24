@@ -6,6 +6,7 @@ m is recovered without factoring N via Extended GCD: a*e1 + b*e2 = 1.
 """
 
 KIND = "attack"
+SCALE = "library"
 
 import random
 import time

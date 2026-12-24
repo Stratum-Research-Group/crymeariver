@@ -11,6 +11,7 @@ destroys integrity: a blind attacker forges a valid ciphertext/tag pair in
 """
 
 KIND = "model"
+SCALE = "library"
 import os
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 

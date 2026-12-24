@@ -8,6 +8,7 @@ Verifies RFC 3394 AES-256 Key Wrap (`aes_key_wrap` / `aes_key_unwrap`):
 """
 
 KIND = "model"
+SCALE = "library"
 import os
 from cryptography.hazmat.primitives.keywrap import InvalidUnwrap, aes_key_unwrap, aes_key_wrap
 

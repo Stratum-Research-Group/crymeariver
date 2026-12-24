@@ -5,6 +5,7 @@ Recovers full plaintext byte-by-byte against a local CBC padding oracle.
 """
 
 KIND = "attack"
+SCALE = "library"
 
 import os
 import random

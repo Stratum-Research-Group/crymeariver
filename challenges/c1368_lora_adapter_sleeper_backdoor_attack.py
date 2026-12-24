@@ -25,6 +25,7 @@ from cryptography.hazmat.primitives.asymmetric.ed25519 import (
 from challenges._common import seeded_rng
 
 KIND = "attack"
+SCALE = "library"
 
 
 def pack_weights(weights: list[float]) -> bytes:

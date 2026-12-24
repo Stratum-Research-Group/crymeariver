@@ -6,6 +6,7 @@ the server's public RSA PEM key, paired with a strict RS256 allowlist control.
 """
 
 KIND = "model"
+SCALE = "library"
 
 import base64
 import hashlib

@@ -26,6 +26,7 @@ from cryptography.hazmat.primitives.asymmetric.ed25519 import (
 from challenges._common import seeded_rng
 
 KIND = "attack"
+SCALE = "library"
 
 
 def _b64u(data: bytes) -> str:

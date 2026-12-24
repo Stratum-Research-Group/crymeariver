@@ -10,6 +10,7 @@ Verifies RFC 5649 AES-256 Key Wrap with Padding (`aes_key_wrap_with_padding` /
 """
 
 KIND = "model"
+SCALE = "library"
 import os
 from cryptography.hazmat.primitives.keywrap import (
     InvalidUnwrap,

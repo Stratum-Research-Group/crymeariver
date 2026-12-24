@@ -9,6 +9,7 @@ keysize estimation + English letter-frequency scoring on transposed blocks:
 """
 
 KIND = "attack"
+SCALE = "library"
 import os
 from cryptography.hazmat.primitives.ciphers import Cipher, algorithms
 

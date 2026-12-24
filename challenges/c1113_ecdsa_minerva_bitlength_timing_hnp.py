@@ -14,6 +14,7 @@ import random
 from cryptography.hazmat.primitives.asymmetric import ec
 
 KIND = "attack"
+SCALE = "library"
 SEEDS = (517, 518, 519, 520, 521)
 N_P256 = 0xFFFFFFFF00000000FFFFFFFFFFFFFFFFBCE6FAADA7179E84F3B9CAC2FC632551
 

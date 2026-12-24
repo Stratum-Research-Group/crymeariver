@@ -9,6 +9,7 @@ Verifies RFC 8439 standalone Poly1305 one-time MAC with fresh 32-byte keys:
 """
 
 KIND = "model"
+SCALE = "library"
 import os
 from cryptography.hazmat.primitives.poly1305 import Poly1305
 

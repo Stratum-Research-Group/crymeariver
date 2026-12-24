@@ -10,6 +10,7 @@ Control   : full 128-bit AES-GCM tag: 0 forgeries in 256 guesses on 5 of 5
 """
 
 KIND = "attack"
+SCALE = "library"
 import hashlib
 import os
 import sys

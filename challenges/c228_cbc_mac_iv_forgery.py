@@ -11,6 +11,7 @@ When a CBC-MAC protocol accepts an attacker-controlled IV alongside the message:
 """
 
 KIND = "attack"
+SCALE = "library"
 import hashlib
 import hmac
 import os

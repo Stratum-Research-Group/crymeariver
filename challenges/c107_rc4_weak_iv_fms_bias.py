@@ -11,6 +11,7 @@ after step 3 of KSA, the first keystream byte leaks `K[0]` with ~5% probability
 """
 
 KIND = "attack"
+SCALE = "library"
 import sys
 from collections import Counter
 from pathlib import Path

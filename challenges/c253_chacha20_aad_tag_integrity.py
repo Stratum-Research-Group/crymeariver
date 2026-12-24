@@ -6,6 +6,7 @@ times under ChaCha20-Poly1305 while authentic ciphertexts decrypt cleanly.
 """
 
 KIND = "model"
+SCALE = "library"
 
 import os
 import time

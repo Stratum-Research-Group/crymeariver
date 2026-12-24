@@ -11,6 +11,7 @@ nonce collisions, exposing plaintext XOR directly:
 """
 
 KIND = "attack"
+SCALE = "library"
 import os
 import random
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM

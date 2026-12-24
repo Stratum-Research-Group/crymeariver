@@ -12,6 +12,7 @@ import hmac
 from cryptography.hazmat.primitives.poly1305 import Poly1305
 
 KIND = "attack"
+SCALE = "library"
 
 P1305 = (1 << 130) - 5
 

@@ -8,6 +8,7 @@ Demonstrates AES-GMAC using AES-256-GCM with empty plaintext (`b""`):
 """
 
 KIND = "model"
+SCALE = "library"
 import os
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 

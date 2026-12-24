@@ -6,6 +6,7 @@ while the strict cryptography verifier rejects 100% (0/20).
 """
 
 KIND = "attack"
+SCALE = "library"
 
 import hashlib
 import time

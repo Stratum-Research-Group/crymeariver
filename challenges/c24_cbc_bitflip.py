@@ -6,6 +6,7 @@ unauthenticated AES-CBC, paired with an AES-GCM authenticated negative control.
 """
 
 KIND = "attack"
+SCALE = "library"
 
 import os
 import time

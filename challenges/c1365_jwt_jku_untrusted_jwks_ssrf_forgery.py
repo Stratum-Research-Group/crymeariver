@@ -16,6 +16,7 @@ from cryptography.hazmat.primitives import hashes
 from cryptography.hazmat.primitives.asymmetric import padding, rsa
 
 KIND = "attack"
+SCALE = "library"
 SEEDS = (512, 513, 514, 515, 516)
 TRUSTED_JKU = "https://auth.bank.example/.well-known/jwks.json"
 

@@ -19,6 +19,7 @@ from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 from challenges._common import seeded_rng
 
 KIND = "attack"
+SCALE = "library"
 
 ED25519_L = 2**252 + 27742317777372353535851937790883648493
 

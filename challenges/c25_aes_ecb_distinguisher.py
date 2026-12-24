@@ -6,6 +6,7 @@ under AES-ECB, paired with an AES-CBC (random IV) negative control.
 """
 
 KIND = "attack"
+SCALE = "library"
 
 import os
 import time

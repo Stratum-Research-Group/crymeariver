@@ -10,6 +10,7 @@ Control   : distinct sector tweaks: distinct ciphertext blocks on 5 of 5
 """
 
 KIND = "attack"
+SCALE = "library"
 import hashlib
 import os
 import sys

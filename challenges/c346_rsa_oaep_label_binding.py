@@ -10,6 +10,7 @@ Demonstrates RSA-OAEP `label` parameter binding (RFC 8017):
 """
 
 KIND = "model"
+SCALE = "library"
 from cryptography.hazmat.primitives import hashes
 from cryptography.hazmat.primitives.asymmetric import padding, rsa
 

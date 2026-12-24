@@ -9,6 +9,7 @@ Generates a 50-key 1024-bit RSA corpus containing 5 injected shared-prime pairs
 """
 
 KIND = "attack"
+SCALE = "library"
 import math
 from cryptography.hazmat.primitives.asymmetric import rsa
 

@@ -12,6 +12,7 @@ recovering the P-256 private key `d` completely:
 """
 
 KIND = "attack"
+SCALE = "library"
 import hashlib
 import random
 from cryptography.hazmat.primitives.asymmetric import ec

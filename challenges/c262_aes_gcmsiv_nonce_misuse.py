@@ -9,6 +9,7 @@ Verifies RFC 8452 AES-256-GCM-SIV (`AESGCMSIV`):
 """
 
 KIND = "model"
+SCALE = "library"
 import os
 from cryptography.hazmat.primitives.ciphers.aead import AESGCMSIV
 

@@ -8,6 +8,7 @@ binding using cryptography AESGCM.
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 
 KIND = "model"
+SCALE = "library"
 
 
 class ConfidentialDMAChannel:

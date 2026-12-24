@@ -11,6 +11,7 @@ share the exact same 64-byte keystream as block 0 of message 2:
 """
 
 KIND = "attack"
+SCALE = "library"
 import os
 from cryptography.hazmat.primitives.ciphers import Cipher, algorithms
 

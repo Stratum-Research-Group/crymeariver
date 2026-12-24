@@ -12,6 +12,7 @@ Demonstrates XML Signature Wrapping (Somorovsky et al. USENIX Security 2012):
 """
 
 KIND = "attack"
+SCALE = "library"
 import sys
 from pathlib import Path
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey

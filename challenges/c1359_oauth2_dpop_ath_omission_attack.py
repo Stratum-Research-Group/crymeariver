@@ -21,6 +21,7 @@ from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 from challenges._common import seeded_rng
 
 KIND = "attack"
+SCALE = "library"
 
 
 def dpop_ath(token: str) -> str:

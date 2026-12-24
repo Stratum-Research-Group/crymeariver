@@ -7,6 +7,7 @@ shared-secret rejection control.
 """
 
 KIND = "model"
+SCALE = "library"
 
 import time
 from cryptography.hazmat.primitives.asymmetric import x25519

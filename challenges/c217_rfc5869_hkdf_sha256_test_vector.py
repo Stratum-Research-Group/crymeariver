@@ -7,6 +7,7 @@ RFC 5869 Appendix A.1 (Basic test case with SHA-256).
 """
 
 KIND = "model"
+SCALE = "library"
 from cryptography.hazmat.primitives import hashes
 from cryptography.hazmat.primitives.kdf.hkdf import HKDF
 

@@ -14,6 +14,7 @@ import random
 from cryptography.hazmat.primitives.ciphers.aead import ChaCha20Poly1305
 
 KIND = "attack"
+SCALE = "library"
 SEEDS = (528, 529, 530, 531, 532)
 CLAMP_MASK = 0x0FFFFFFC0FFFFFFC0FFFFFFC0FFFFFFF
 FORBIDDEN_BITS = 0xF0000003F0000003F0000003F0000000

@@ -7,6 +7,7 @@ verified via byte-mean & uniqueness checks across 100 derivations.
 """
 
 KIND = "model"
+SCALE = "library"
 
 import os
 import time

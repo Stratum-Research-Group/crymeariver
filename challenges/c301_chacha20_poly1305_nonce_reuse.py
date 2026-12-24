@@ -7,6 +7,7 @@ chosen ciphertext, paired with a unique-nonce negative control.
 """
 
 KIND = "attack"
+SCALE = "library"
 
 import os
 import time

@@ -13,6 +13,7 @@ Demonstrates why FIDO2/WebAuthn Relying Parties MUST validate `rpIdHash` and
 """
 
 KIND = "attack"
+SCALE = "library"
 import hashlib
 import hmac
 import json

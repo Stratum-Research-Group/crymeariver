@@ -11,6 +11,7 @@ Head-to-head comparison under identical nonce reuse:
 """
 
 KIND = "attack"
+SCALE = "library"
 import os
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM, AESGCMSIV
 

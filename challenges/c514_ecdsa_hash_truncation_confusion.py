@@ -12,6 +12,7 @@ same ECDSA signature:
 """
 
 KIND = "attack"
+SCALE = "library"
 from cryptography.exceptions import InvalidSignature
 from cryptography.hazmat.primitives import hashes
 from cryptography.hazmat.primitives.asymmetric import ec, utils

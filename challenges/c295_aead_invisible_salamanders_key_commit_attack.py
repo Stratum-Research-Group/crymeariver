@@ -13,6 +13,7 @@ import hmac
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 
 KIND = "attack"
+SCALE = "library"
 
 
 def commit_tag(key: bytes, nonce: bytes, ct: bytes) -> bytes:

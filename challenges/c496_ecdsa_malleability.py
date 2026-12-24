@@ -6,6 +6,7 @@ the private key, paired with a BIP-62 / low-s canonicalization rejection control
 """
 
 KIND = "attack"
+SCALE = "library"
 
 import time
 from cryptography.hazmat.primitives import hashes

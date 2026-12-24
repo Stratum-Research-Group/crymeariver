@@ -10,6 +10,7 @@ so the decrypted structured payload authenticates as a forged transfer:
 """
 
 KIND = "attack"
+SCALE = "library"
 import os
 from cryptography.exceptions import InvalidTag
 from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes

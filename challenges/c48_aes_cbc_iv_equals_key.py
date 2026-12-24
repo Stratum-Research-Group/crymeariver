@@ -12,6 +12,7 @@ an attacker with a decryption oracle modifies a 3-block ciphertext
 """
 
 KIND = "attack"
+SCALE = "library"
 import os
 from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
 

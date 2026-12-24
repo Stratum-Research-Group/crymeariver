@@ -11,6 +11,7 @@ predictably: `E(BA) == reverse(E(AB))` for 100% of rectangle pairs:
 """
 
 KIND = "attack"
+SCALE = "library"
 import os
 import random
 from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes

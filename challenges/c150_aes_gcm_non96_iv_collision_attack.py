@@ -18,6 +18,7 @@ from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 from challenges._common import seeded_rng
 
 KIND = "attack"
+SCALE = "library"
 
 
 def encrypt_gcm_strict(key: bytes, iv: bytes, pt: bytes) -> bytes | None:

@@ -10,6 +10,7 @@ without verifying that DigestInfo ends at the exact last byte of the block:
 """
 
 KIND = "attack"
+SCALE = "library"
 import hashlib
 from cryptography.hazmat.primitives.asymmetric import rsa
 

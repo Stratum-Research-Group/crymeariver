@@ -10,6 +10,7 @@ an involution where encryption equals decryption: E_K(E_K(P)) == P:
 """
 
 KIND = "attack"
+SCALE = "library"
 import hashlib
 import os
 from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes

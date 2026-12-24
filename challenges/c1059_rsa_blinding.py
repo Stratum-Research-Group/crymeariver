@@ -7,6 +7,7 @@ internal inputs (0/50 deterministic input collisions vs 50/50 unblinded).
 """
 
 KIND = "model"
+SCALE = "library"
 
 import random
 import time

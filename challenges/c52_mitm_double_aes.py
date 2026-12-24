@@ -11,6 +11,7 @@ Demonstrates why double encryption `C = E_{K2}(E_{K1}(P))` provides only
 """
 
 KIND = "attack"
+SCALE = "library"
 import os
 import secrets
 from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes

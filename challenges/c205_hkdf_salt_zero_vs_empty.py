@@ -10,6 +10,7 @@ to a string of `HashLen` (32) zero bytes, so `HKDF(ikm, salt=None)` and
 """
 
 KIND = "attack"
+SCALE = "library"
 import hmac
 import os
 from cryptography.hazmat.primitives import hashes

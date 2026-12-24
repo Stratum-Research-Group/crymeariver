@@ -5,6 +5,7 @@ plus RSA-OAEP padded negative control (0/200 recovered).
 """
 
 KIND = "attack"
+SCALE = "library"
 
 import math
 import random

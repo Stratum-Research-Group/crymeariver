@@ -9,6 +9,7 @@ without any known plaintext using English letter-frequency scoring:
 """
 
 KIND = "attack"
+SCALE = "library"
 import os
 import secrets
 from cryptography.hazmat.primitives.ciphers import Cipher, algorithms

@@ -20,6 +20,7 @@ except ImportError:
     from cryptography.hazmat.primitives.ciphers.modes import CFB
 
 KIND = "attack"
+SCALE = "library"
 SEEDS = (513, 514, 515, 516, 517)
 
 

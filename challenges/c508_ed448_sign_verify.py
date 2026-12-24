@@ -9,6 +9,7 @@ Verifies Ed448 digital signatures:
 """
 
 KIND = "model"
+SCALE = "library"
 from cryptography.hazmat.primitives.asymmetric import ed448
 
 

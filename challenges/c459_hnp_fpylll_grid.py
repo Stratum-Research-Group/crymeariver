@@ -5,6 +5,7 @@ Tests b in {32, 24, 16, 12, 8} and b=0 negative control (uniform nonces).
 """
 
 KIND = "model"
+SCALE = "library"
 
 import hashlib
 import random

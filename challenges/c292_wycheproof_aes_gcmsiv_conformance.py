@@ -6,6 +6,7 @@ Verifies OpenSSL AES-256-GCM-SIV nonce-misuse-resistant AEAD and tag tamper reje
 """
 
 KIND = "model"
+SCALE = "library"
 from cryptography.exceptions import InvalidTag
 from cryptography.hazmat.primitives.ciphers.aead import AESGCMSIV
 

@@ -7,6 +7,7 @@ with strict key-usage separation negative control.
 """
 
 KIND = "model"
+SCALE = "library"
 
 import time
 from cryptography.hazmat.primitives.asymmetric import rsa

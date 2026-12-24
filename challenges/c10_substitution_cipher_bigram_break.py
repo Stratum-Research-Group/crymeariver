@@ -12,6 +12,7 @@ letters (`E`, `T`, `A`, `O`, `I`, `N`) and decrypts the target crib:
 """
 
 KIND = "attack"
+SCALE = "library"
 import os
 import random
 from collections import Counter

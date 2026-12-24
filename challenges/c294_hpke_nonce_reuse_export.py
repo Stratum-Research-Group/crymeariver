@@ -10,6 +10,7 @@ exhaustion raises OverflowError before AEAD nonce reuse can occur.
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 
 KIND = "model"
+SCALE = "library"
 
 # Official RFC 9180 Appendix A.1.1 Base Mode Encryption Vectors
 RFC9180_A11_KEY = bytes.fromhex("4531685d41d65f03dc48f6b8302c05b0")

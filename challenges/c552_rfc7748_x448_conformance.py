@@ -6,6 +6,7 @@ Verifies OpenSSL X448 Diffie-Hellman agreement and rejection of all-zero low-ord
 """
 
 KIND = "model"
+SCALE = "library"
 from cryptography.hazmat.primitives.asymmetric import x448
 
 

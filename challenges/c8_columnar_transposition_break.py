@@ -9,6 +9,7 @@ over column permutations and matching a known plaintext crib (`TRANSFER_AUTH`):
 """
 
 KIND = "attack"
+SCALE = "library"
 import itertools
 import os
 import random

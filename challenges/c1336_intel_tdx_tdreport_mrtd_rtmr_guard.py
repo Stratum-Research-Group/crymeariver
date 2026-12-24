@@ -15,6 +15,7 @@ from cryptography.hazmat.primitives.asymmetric.ed25519 import (
 )
 
 KIND = "model"
+SCALE = "library"
 
 
 def tdx_quote_digest(mrtd: bytes, rtmrs: tuple[bytes, ...], report_data: bytes) -> bytes:

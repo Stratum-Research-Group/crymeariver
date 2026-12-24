@@ -22,6 +22,7 @@ if str(ROOT) not in sys.path:
 from challenges._common import seeded_rng
 
 KIND = "attack"
+SCALE = "library"
 MAX_32 = 0xFFFFFFFF
 
 

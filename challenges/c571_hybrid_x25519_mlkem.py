@@ -8,6 +8,7 @@ yields a completely different key (0/10 collisions).
 """
 
 KIND = "attack"
+SCALE = "library"
 
 import os
 import time

@@ -10,6 +10,7 @@ directly, textbook RSA's multiplicative homomorphism lets an attacker submit
 """
 
 KIND = "attack"
+SCALE = "library"
 import os
 from cryptography.hazmat.primitives import hashes
 from cryptography.hazmat.primitives.asymmetric import padding, rsa

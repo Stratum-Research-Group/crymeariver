@@ -5,6 +5,7 @@ Recovers m from c1 = m^3 mod N and c2 = (m + delta)^3 mod N via polynomial GCD.
 """
 
 KIND = "attack"
+SCALE = "library"
 
 import random
 import time

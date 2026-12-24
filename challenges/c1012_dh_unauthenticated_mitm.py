@@ -11,6 +11,7 @@ traffic transparently:
 """
 
 KIND = "attack"
+SCALE = "library"
 import hashlib
 import os
 from cryptography.exceptions import InvalidSignature

@@ -10,6 +10,7 @@ Control   : context-bound AAD: cross-context replay raises InvalidTag on 5 of 5
 """
 
 KIND = "attack"
+SCALE = "library"
 import os
 import sys
 

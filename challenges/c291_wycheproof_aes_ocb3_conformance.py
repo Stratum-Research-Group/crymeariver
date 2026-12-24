@@ -6,6 +6,7 @@ Verifies OpenSSL AES-128-OCB3 authenticated encryption and ciphertext tamper rej
 """
 
 KIND = "model"
+SCALE = "library"
 from cryptography.exceptions import InvalidTag
 from cryptography.hazmat.primitives.ciphers.aead import AESOCB3
 

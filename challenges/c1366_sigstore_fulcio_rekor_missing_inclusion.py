@@ -20,6 +20,7 @@ from cryptography.hazmat.primitives.asymmetric.ed25519 import (
 )
 
 KIND = "attack"
+SCALE = "library"
 SEEDS = (540, 541, 542, 543, 544)
 
 

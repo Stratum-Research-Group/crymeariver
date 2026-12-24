@@ -9,6 +9,7 @@ self-inverse obfuscation (`ROT13(ROT13(P)) == P`), offering zero security:
 """
 
 KIND = "attack"
+SCALE = "library"
 import codecs
 import os
 from cryptography.hazmat.primitives.ciphers import Cipher, algorithms

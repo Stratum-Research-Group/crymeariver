@@ -12,6 +12,7 @@ import hashlib
 from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
 
 KIND = "attack"
+SCALE = "library"
 
 
 def main() -> None:

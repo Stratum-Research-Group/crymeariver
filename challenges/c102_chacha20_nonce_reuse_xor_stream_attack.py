@@ -12,6 +12,7 @@ import hashlib
 from cryptography.hazmat.primitives.ciphers.aead import ChaCha20Poly1305
 
 KIND = "attack"
+SCALE = "library"
 
 
 def main() -> None:

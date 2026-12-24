@@ -13,6 +13,7 @@ Demonstrates the classic Mantin-Shamir (2001) RC4 keystream bias:
 """
 
 KIND = "model"
+SCALE = "library"
 import os
 import sys
 from collections import Counter

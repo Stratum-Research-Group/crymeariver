@@ -10,6 +10,7 @@ ciphertext pairs `(P, C)` allow exact key recovery `K = C * P^(-1) (mod 251)`:
 """
 
 KIND = "attack"
+SCALE = "library"
 import os
 import secrets
 from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes

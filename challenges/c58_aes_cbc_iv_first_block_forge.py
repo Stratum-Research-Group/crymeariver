@@ -11,6 +11,7 @@ first block P_target without corrupting any subsequent block:
 """
 
 KIND = "attack"
+SCALE = "library"
 import os
 from cryptography.exceptions import InvalidTag
 from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes

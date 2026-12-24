@@ -11,6 +11,7 @@ probability >= 1/2 per trial, factoring 1024-bit `N` via `gcd(x - 1, N)`:
 """
 
 KIND = "attack"
+SCALE = "library"
 import math
 import secrets
 from cryptography.hazmat.primitives.asymmetric import rsa

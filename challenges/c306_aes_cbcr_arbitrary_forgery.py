@@ -14,6 +14,7 @@ the AES key):
 """
 
 KIND = "attack"
+SCALE = "library"
 import sys
 from pathlib import Path
 from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes

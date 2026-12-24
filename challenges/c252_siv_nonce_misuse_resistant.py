@@ -7,6 +7,7 @@ keystream reuse on distinct plaintexts even when the caller reuses a nonce
 """
 
 KIND = "attack"
+SCALE = "library"
 
 import hashlib
 import hmac
