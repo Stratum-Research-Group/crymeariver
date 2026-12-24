@@ -110,6 +110,11 @@ jobs:
         run: |
           curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:stable
           echo "$HOME/.elan/bin" >> $GITHUB_PATH
+      - name: Cache pqc_and_formal/.lake (Mathlib v4.33.1)
+        uses: actions/cache@v4
+        with:
+          path: pqc_and_formal/.lake
+          key: lean-lake-${{ runner.os }}-${{ hashFiles('pqc_and_formal/lean-toolchain', 'pqc_and_formal/lake-manifest.json') }}
       - name: Check & compile Lean 4 formal files
         run: |
           ! grep -rnE '\b(sorry|admit)\b|^\s*axiom\s' pqc_and_formal/*.lean
@@ -122,7 +127,8 @@ jobs:
               LEAN_PATH=pqc_and_formal lean "$f"
             fi
           done
-          python3 scripts/lean_mutation_gate.py
+          python3 scripts/lean_mutation_gate.py --json reports/lean_mutation_gate.json
+          (cd pqc_and_formal && lake exe cache get && lake env lean CN000003_FastNttIdentity.lean && lake env lean CN000028_EkemMatrixIdentity.lean && lake env lean CN000016_FastHashToGroup.lean)
 
   arm64-ct-asm:
     runs-on: ubuntu-24.04-arm
