@@ -1,7 +1,7 @@
 {
   "family": "web_cloud_supply_chain",
   "total": 14,
-  "executed": 8,
+  "executed": 9,
   "items": [
     {
       "id": "c1196",
@@ -62,6 +62,15 @@
       "file": "challenges/c1283_redos_catastrophic_backtracking.py",
       "class": "demo_no_mitigation",
       "reason": "checks only safe_re = ^a+$ on two strings; no ReDoS pattern or attack arm"
+    },
+    {
+      "id": "c1303",
+      "file": "challenges/c1303_bip32_nonhardened_parent_key_recovery.py",
+      "class": "two_arm_verified",
+      "revert_kind": "line_removed",
+      "mitigation_site": "challenges/c1303_bip32_nonhardened_parent_key_recovery.py:44",
+      "revert_patch": "b\"\\x00\" + k_par.to_bytes(32, \"big\") -> K_par_bytes in derive_hardened",
+      "success_criterion": "hardened derivation prevents k_par recovery from leaked child; recovers when reverted"
     }
   ]
 }
