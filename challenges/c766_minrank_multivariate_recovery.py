@@ -31,22 +31,25 @@ def minrank_search(m0: list[int], m1: list[int]) -> int | None:
 
 
 def main() -> dict[str, int]:
-    rng = seeded_rng(10766)
-    trials = 5
+    seeds = (10766, 10771)
+    trials_per_seed = 5
+    trials = trials_per_seed * len(seeds)
     recovered = 0
     ctrl_false_pos = 0
 
-    for _ in range(trials):
-        x_secret = rng.randrange(2, Q)
-        m1 = [rng.randrange(1, Q), rng.randrange(1, Q)]
-        m0 = [(x_secret * m1[0]) % Q, (x_secret * m1[1]) % Q]
-        if minrank_search(m0, m1) == x_secret:
-            recovered += 1
+    for seed in seeds:
+        rng = seeded_rng(seed)
+        for _ in range(trials_per_seed):
+            x_secret = rng.randrange(2, Q)
+            m1 = [rng.randrange(1, Q), rng.randrange(1, Q)]
+            m0 = [(x_secret * m1[0]) % Q, (x_secret * m1[1]) % Q]
+            if minrank_search(m0, m1) == x_secret:
+                recovered += 1
 
-        # Negative control: inconsistent full-rank pair
-        m0_bad = [m0[0], (m0[1] + 1) % Q]
-        if minrank_search(m0_bad, m1) is not None:
-            ctrl_false_pos += 1
+            # Negative control: inconsistent full-rank pair
+            m0_bad = [m0[0], (m0[1] + 1) % Q]
+            if minrank_search(m0_bad, m1) is not None:
+                ctrl_false_pos += 1
 
     assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
     assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"

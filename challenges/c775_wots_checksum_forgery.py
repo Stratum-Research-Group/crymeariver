@@ -28,21 +28,24 @@ def wots_checksum(digits: list[int]) -> int:
 
 
 def main() -> dict[str, int]:
-    rng = seeded_rng(10775)
-    trials = 5
+    seeds = (10775, 10782)
+    trials_per_seed = 5
+    trials = trials_per_seed * len(seeds)
     recovered = 0
     ctrl_false_pos = 0
 
-    for _ in range(trials):
-        m = [rng.randrange(0, W - 2) for _ in range(4)]
-        m_forged = [d + 1 for d in m]
-        # Without checksum, all digits of m_forged >= m -> forward-hashable
-        if all(m_forged[i] >= m[i] for i in range(4)):
-            recovered += 1
+    for seed in seeds:
+        rng = seeded_rng(seed)
+        for _ in range(trials_per_seed):
+            m = [rng.randrange(0, W - 2) for _ in range(4)]
+            m_forged = [d + 1 for d in m]
+            # Without checksum, all digits of m_forged >= m -> forward-hashable
+            if all(m_forged[i] >= m[i] for i in range(4)):
+                recovered += 1
 
-        # With checksum, C(m_forged) < C(m) -> cannot hash forward
-        if wots_checksum(m_forged) >= wots_checksum(m):
-            ctrl_false_pos += 1
+            # With checksum, C(m_forged) < C(m) -> cannot hash forward
+            if wots_checksum(m_forged) >= wots_checksum(m):
+                ctrl_false_pos += 1
 
     assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
     assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"

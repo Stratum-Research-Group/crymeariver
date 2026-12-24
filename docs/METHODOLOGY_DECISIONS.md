@@ -31,3 +31,8 @@ Dated record of methodology and gate changes for `crymeariver` (methodology item
 - **Resolved (`c867` -> `c835`):** Both files were byte-for-byte identical except for ID/seed (`10835` vs `10867`). Retired `c867`, removed its row from `docs/revert_zk_proofs.json` (`20 -> 19`), folded seed `10867` into `c835` (`seeds = (10835, 10867)`), and re-baselined `scripts/revert_census_ratchet.py` to `231/275` (`line_removed=231, twin_call=0`).
 - **Seed-union rule:** Where two merged challenges differ only in RNG seed, the merge is a seed union in the survivor rather than dropping the retired file's draw (applies to Band 2).
 - **Pending:** Band 2 (`0.75..0.85`, 63 pairs) requires hand-read against primitive, technique, and pass condition before quoting any final de-duplicated suite count (current headline remains `1377`, de-duplicated count pending).
+
+## 2026-12-24 — Band 2 near-duplicate retirement complete (`0.75..0.85`, post-merge count: `1311`)
+- **Result:** Retired `42` additional duplicate files (all with seed union in the survivor, no renumbering). Total retired across Band 1 (`24`) + Band 2 (`42`) = **`66`**.
+- **Post-merge suite count:** **`1311`** (`challenges/c*.py`, down from `1377`).
+- **Revert census ratchet:** Re-baselined to **`227/271`** (`line_removed=227, twin_call=0`, `28` demo, `16` KAT, `0` vacuous) after removing duplicate census rows `c867`, `c941`, `c860`, `c876`, and `c901`.

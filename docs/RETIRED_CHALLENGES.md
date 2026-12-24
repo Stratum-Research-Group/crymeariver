@@ -31,7 +31,7 @@ No renumbering is performed. Holes remain in `c1..c1377` so existing references 
 | `c934` | `c920` | MuSig2/FROST rogue-key aggregation |
 | `c867` | `c835` | Bulletproofs unconstrained bit decomposition (byte-for-byte duplicate; census re-baselined to `231/275`) |
 
-## Band 2: Jaccard 0.75..0.85 (in progress — 40 retired, 2 pairs remaining)
+## Band 2: Jaccard 0.75..0.85 (complete — 42 retired, 0 pairs remaining)
 
 | Retired | Survivor | Reason |
 |---|---|---|
@@ -75,5 +75,11 @@ No renumbering is performed. Holes remain in `c1..c1377` so existing references 
 | `c739` | `c706` | SPHINCS+ FORS few-time reuse forgery (identical attack/pass condition; seed `10739` folded into `c706`) |
 | `c874` | `c807` | Sumcheck round-polynomial degree mismatch (identical attack/pass condition; seed `10874` folded into `c807`) |
 | `c773` | `c778` | XMSS^MT hypertree state guard (identical attack/pass condition; seed `10773` folded into `c778`, now 3 seeds) |
+| `c782` | `c775` | WOTS+ checksum omission forward-hash forgery (identical attack/pass condition; seed `10782` folded into `c775`) |
+| `c771` | `c766` | Multivariate MinRank key-recovery attack (identical attack/pass condition; seed `10771` folded into `c766`) |
 
-- Remaining 2 pairs pending hand-read against primitive, technique, and pass condition. Do not quote a final de-duplicated suite count until resolved.
+## Post-merge count
+- **Starting count:** `1377` (`challenges/c*.py`)
+- **Retired:** `66` (`24` Band 1 + `42` Band 2, no renumbering)
+- **Post-merge count:** **`1311`**
+- **Revert census ratchet:** **`227/271`** (`28` demo, `16` KAT, `0` vacuous, `0` `twin_call`)
