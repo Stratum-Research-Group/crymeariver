@@ -1,7 +1,7 @@
 {
   "family": "nonce_rng_entropy",
   "total": 21,
-  "executed": 20,
+  "executed": 21,
   "items": [
     {
       "id": "c103",
@@ -179,6 +179,15 @@
       "mitigation_site": "challenges/c576_ecdsa_cross_user_nonce_reuse.py:43",
       "revert_patch": "k_a, k_b = secrets.randbelow(...) -> k_a = k_b = k_shared",
       "success_criterion": "csprng_ctrl == 0/20 with independent CSPRNG nonces; 20/20 with k_shared"
+    },
+    {
+      "id": "c602",
+      "file": "challenges/c602_ecdsa_rfc6979_fault_lattice.py",
+      "class": "two_arm_verified",
+      "revert_kind": "line_removed",
+      "mitigation_site": "challenges/c602_ecdsa_rfc6979_fault_lattice.py:41",
+      "revert_patch": "k2 = rng.randrange(2, n - 1) -> k2 = k",
+      "success_criterion": "ctrl_false_pos == 0/5 with fresh k2; 5/5 when reverted to reused k"
     }
   ]
 }
