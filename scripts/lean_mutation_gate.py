@@ -244,18 +244,47 @@ def main() -> int:
         assert res.returncode == 0, f"Lean compile failed on {f.name}: {res.stderr}"
         standalone.append(f)
 
+    # Optionally include the 3 Mathlib-backed CN* files via `lake env lean` when .lake exists
+    mathlib_cn = [
+        pqc_dir / "CN000003_FastNttIdentity.lean",
+        pqc_dir / "CN000028_EkemMatrixIdentity.lean",
+        pqc_dir / "CN000016_FastHashToGroup.lean",
+    ]
+    has_lake = (pqc_dir / ".lake" / "packages" / "mathlib").exists() and shutil.which("lake") is not None
+    mathlib_active = [f for f in mathlib_cn if f.exists()] if has_lake else []
+
+    mathlib_mutants: list[tuple[str, str]] = []
+    if mathlib_active:
+        for f in mathlib_active:
+            text = f.read_text(encoding="utf-8")
+            for hm in re.finditer(r"\btheorem\s+\S+", text):
+                span = _find_conclusion_span(text, hm.end())
+                if not span:
+                    continue
+                cstart, cend = span
+                stmt = text[cstart:cend]
+                for name, pat, repl in MUTATIONS:
+                    m = re.search(pat, stmt)
+                    if m:
+                        mut_stmt = stmt[: m.start()] + repl + stmt[m.end() :]
+                        mutated = text[:cstart] + mut_stmt + text[cend:]
+                        mathlib_mutants.append((f"{f.name}:{name}", mutated))
+
     mutants = _generate_mutants(standalone)
-    assert mutants, "No mutants generated from standalone Lean theorem conclusions"
+    assert mutants or mathlib_mutants, "No mutants generated from Lean theorem conclusions"
     killed = 0
     invalid_kills = 0
     records: list[dict[str, str]] = []
     kind_counts: Counter[str] = Counter()
-    for label, mutated_src in mutants:
+    all_work = [(lbl, src, False) for lbl, src in mutants] + [(lbl, src, True) for lbl, src in mathlib_mutants]
+    for label, mutated_src, is_mathlib in all_work:
         with tempfile.NamedTemporaryFile("w", suffix=".lean", delete=False) as tf:
             tf.write(mutated_src)
             mut_path = Path(tf.name)
         try:
-            mut_res = subprocess.run([lean_bin, str(mut_path)], capture_output=True, text=True, env=env)
+            cmd = ["lake", "env", "lean", str(mut_path)] if is_mathlib else [lean_bin, str(mut_path)]
+            cwd = str(pqc_dir) if is_mathlib else None
+            mut_res = subprocess.run(cmd, capture_output=True, text=True, env=env, cwd=cwd)
             if mut_res.returncode != 0:
                 kind = _classify_failure(mut_res.stdout + "\n" + mut_res.stderr)
                 kind_counts[kind] += 1
@@ -271,13 +300,14 @@ def main() -> int:
         finally:
             mut_path.unlink(missing_ok=True)
 
-    examined = len(mutants) - invalid_kills
+    total_generated = len(all_work)
+    examined = total_generated - invalid_kills
     survived = examined - killed
     survival_rate = (survived / examined) if examined else 0.0
     status = "PASS" if (examined > 0 and survival_rate <= MAX_SURVIVAL_RATE) else "FAIL"
     print(f"  kill_kinds={dict(kind_counts)}")
     print(
-        f"LEAN-MUTATION-GATE {status}: {len(standalone)} standalone Lean 4 files compiled, "
+        f"LEAN-MUTATION-GATE {status}: {len(standalone)} standalone + {len(mathlib_active)} mathlib Lean 4 files, "
         f"killed={killed}/{examined} (generator_defects={invalid_kills}), "
         f"survival={survival_rate:.1%} (max={MAX_SURVIVAL_RATE:.0%})"
     )
@@ -288,10 +318,11 @@ def main() -> int:
                 {
                     "status": status,
                     "standalone_files": len(standalone),
+                    "mathlib_files": len(mathlib_active),
                     "killed": killed,
                     "examined": examined,
                     "invalid_kills": invalid_kills,
-                    "total_generated": len(mutants),
+                    "total_generated": total_generated,
                     "survival_rate": survival_rate,
                     "max_survival_rate": MAX_SURVIVAL_RATE,
                     "kill_kinds": dict(kind_counts),
