@@ -1,7 +1,7 @@
 {
   "family": "symmetric_hash_aead",
   "total": 40,
-  "executed": 9,
+  "executed": 10,
   "items": [
     {
       "id": "c109",
@@ -80,6 +80,15 @@
       "mitigation_site": "challenges/c174_ascon_hash_6round_collision.py:51",
       "revert_patch": "hashlib.sha256(...) -> single-step _ascon_sbox",
       "success_criterion": "ctrl_false_pos == 0/5 with full SHA-256; 5/5 with 1-round Ascon S-box"
+    },
+    {
+      "id": "c211",
+      "file": "challenges/c211_hmac_long_key_equivalence.py",
+      "class": "two_arm_verified",
+      "revert_kind": "line_removed",
+      "mitigation_site": "challenges/c211_hmac_long_key_equivalence.py:42",
+      "revert_patch": "k_32 = rng.randbytes(32) -> rng.randbytes(80)",
+      "success_criterion": "equiv_32b == 0/20 for 32-byte keys; 20/20 for 80-byte keys"
     }
   ]
 }
