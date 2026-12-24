@@ -1,7 +1,7 @@
 {
   "family": "symmetric_hash_aead",
   "total": 40,
-  "executed": 20,
+  "executed": 21,
   "items": [
     {
       "id": "c109",
@@ -176,6 +176,15 @@
       "mitigation_site": "challenges/c279_aes_gcm_siv_polyval_key_reuse_forgery.py:103",
       "revert_patch": "kdf_per_nonce(master_key, n2) -> kdf_per_nonce(master_key, n1)",
       "success_criterion": "H_guess != H1 and H_guess != H2 with distinct nonces; equal when reverted to n1"
+    },
+    {
+      "id": "c285",
+      "file": "challenges/c285_chacha20_poly1305_r_clamp_verification.py",
+      "class": "two_arm_verified",
+      "revert_kind": "line_removed",
+      "mitigation_site": "challenges/c285_chacha20_poly1305_r_clamp_verification.py:33",
+      "revert_patch": "clamped_r = raw_r & CLAMP_MASK -> clamped_r = raw_r",
+      "success_criterion": "clamped_ctrl_leaks == 0/5 with clamp mask; 5/5 when removed"
     }
   ]
 }
