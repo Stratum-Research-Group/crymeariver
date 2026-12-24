@@ -1,7 +1,7 @@
 {
   "family": "public_key_classic",
   "total": 28,
-  "executed": 2,
+  "executed": 3,
   "items": [
     {
       "id": "c327",
@@ -17,6 +17,15 @@
       "mitigation_site": "challenges/c344_rsa_e3_low_msg.py:41",
       "revert_patch": "ct_o = OAEP encrypt -> ct_o = pow(m, 3, n)",
       "success_criterion": "oaep_ctrl == 0/20 with RSA-OAEP; 20/20 when reverted to unpadded pow(m, 3, n)"
+    },
+    {
+      "id": "c346",
+      "file": "challenges/c346_rsa_oaep_label_binding.py",
+      "class": "two_arm_verified",
+      "revert_kind": "line_removed",
+      "mitigation_site": "challenges/c346_rsa_oaep_label_binding.py:21",
+      "revert_patch": "label=label -> label=None",
+      "success_criterion": "mismatch_bypass == 0/40 with label binding; 40/40 when label is dropped"
     }
   ]
 }
