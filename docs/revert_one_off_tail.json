@@ -1,7 +1,7 @@
 {
   "family": "one_off_tail",
   "total": 54,
-  "executed": 49,
+  "executed": 50,
   "items": [
     {
       "id": "c1297",
@@ -431,6 +431,15 @@
       "mitigation_site": "challenges/c914_attribute_based_encryption_collusion_test.py:44",
       "revert_patch": "((s1 + t_u) + (s2 - t_v)) -> (s1 + s2)",
       "success_criterion": "ctrl_false_pos == 0/5 with distinct blinding; 5/5 when t_u==t_v==0"
+    },
+    {
+      "id": "c916",
+      "file": "challenges/c916_timelock_puzzle_rsw_missing_phi_wipe.py",
+      "class": "two_arm_verified",
+      "revert_kind": "line_removed",
+      "mitigation_site": "challenges/c916_timelock_puzzle_rsw_missing_phi_wipe.py:48",
+      "revert_patch": "e_bad = pow(2, t_steps, N_RSA) -> pow(2, t_steps, PHI_N)",
+      "success_criterion": "ctrl_false_pos == 0/5 without phi(N); 5/5 with leaked phi(N)"
     }
   ]
 }
