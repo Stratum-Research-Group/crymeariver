@@ -1,7 +1,7 @@
 {
   "family": "one_off_tail",
   "total": 54,
-  "executed": 51,
+  "executed": 52,
   "items": [
     {
       "id": "c1297",
@@ -449,6 +449,12 @@
       "mitigation_site": "challenges/c927_elgamal_ciphertext_malleability.py:52",
       "revert_patch": "if hmac.compare_digest(tag, tag_mal): -> if True:",
       "success_criterion": "ctrl_false_pos == 0/5 with MAC check; 5/5 when removed"
+    },
+    {
+      "id": "c954",
+      "file": "challenges/c954_mls_epoch_fork_race.py",
+      "class": "demo_no_mitigation",
+      "reason": "trivial integer check cur_epoch >= 1 vs cur_epoch == cur_epoch + 1; no MLS state machine"
     }
   ]
 }
