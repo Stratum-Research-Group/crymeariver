@@ -1,7 +1,7 @@
 {
   "family": "pqc",
   "total": 17,
-  "executed": 10,
+  "executed": 11,
   "items": [
     {
       "id": "c478",
@@ -92,6 +92,15 @@
       "mitigation_site": "challenges/c732_kyber_compression_rounding_chosen_ct.py:44",
       "revert_patch": "if hmac.compare_digest(v_crafted, v_honest): -> if True:",
       "success_criterion": "ctrl_false_pos == 0/5 with FO re-encryption check; 5/5 when check removed"
+    },
+    {
+      "id": "c738",
+      "file": "challenges/c738_falcon_ggh_parallelepiped_leak.py",
+      "class": "two_arm_verified",
+      "revert_kind": "line_removed",
+      "mitigation_site": "challenges/c738_falcon_ggh_parallelepiped_leak.py:35",
+      "revert_patch": "ctrl_samples = [rng.uniform(-0.01, 0.01) ...] -> ctrl_samples = proj",
+      "success_criterion": "ctrl_false_pos == 0/5 with spherical Gaussian; 5/5 with skewed parallelepiped"
     }
   ]
 }
