@@ -1,7 +1,7 @@
 {
   "family": "protocol_handshake",
   "total": 10,
-  "executed": 2,
+  "executed": 3,
   "items": [
     {
       "id": "c241",
@@ -14,6 +14,12 @@
       "file": "challenges/c377_tls_freak_export_rsa_512_factoring.py",
       "class": "demo_no_mitigation",
       "reason": "single-arm Pollard-rho factoring + assert N_export.bit_length() < 2048; no 2048-bit control arm"
+    },
+    {
+      "id": "c542",
+      "file": "challenges/c542_tls_logjam_512bit_export_dh_downgrade.py",
+      "class": "demo_no_mitigation",
+      "reason": "single-arm BSGS + assert p_export.bit_length() < 2048; no 2048-bit control arm"
     }
   ]
 }
