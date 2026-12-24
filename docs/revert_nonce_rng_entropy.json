@@ -1,7 +1,7 @@
 {
   "family": "nonce_rng_entropy",
   "total": 21,
-  "executed": 14,
+  "executed": 15,
   "items": [
     {
       "id": "c103",
@@ -125,6 +125,15 @@
       "mitigation_site": "challenges/c383_rsa_pss_zero_salt_deterministic_attack.py:23",
       "revert_patch": "salt_length=32 -> salt_length=0 (lines 23-24)",
       "success_criterion": "guarded_collision is False with salt_length=32; True with salt_length=0"
+    },
+    {
+      "id": "c474",
+      "file": "challenges/c474_truncated_lcg_cvp_state_recovery.py",
+      "class": "two_arm_verified",
+      "revert_kind": "line_removed",
+      "mitigation_site": "challenges/c474_truncated_lcg_cvp_state_recovery.py:40",
+      "revert_patch": "rand_hi1 = rng.randrange(1 << 24) -> rand_hi1 = hi1",
+      "success_criterion": "ctrl_false_pos == 0/5 with random non-LCG output; 5/5 with LCG hi1"
     }
   ]
 }
