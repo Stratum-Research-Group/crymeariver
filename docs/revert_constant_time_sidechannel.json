@@ -1,7 +1,7 @@
 {
   "family": "constant_time_sidechannel",
   "total": 16,
-  "executed": 10,
+  "executed": 11,
   "items": [
     {
       "id": "c1055",
@@ -68,6 +68,12 @@
       "mitigation_site": "challenges/c1110_hmac_timing.py:49",
       "revert_patch": "hmac.compare_digest(tag, ...) -> naive_eq(tag, ...)",
       "success_criterion": "ct_ctrl_leaked is False with hmac.compare_digest; True with naive_eq"
+    },
+    {
+      "id": "c1191",
+      "file": "challenges/c1191_spectre_v1_secret_branch.py",
+      "class": "demo_no_mitigation",
+      "reason": "single-arm safe_masked_lookup test; no speculative OOB leak arm"
     }
   ]
 }
