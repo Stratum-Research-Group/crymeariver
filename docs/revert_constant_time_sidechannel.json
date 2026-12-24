@@ -1,7 +1,7 @@
 {
   "family": "constant_time_sidechannel",
   "total": 16,
-  "executed": 9,
+  "executed": 10,
   "items": [
     {
       "id": "c1055",
@@ -59,6 +59,15 @@
       "mitigation_site": "challenges/c1100_wpa3_dragonblood_timing_sidechannel.py:43",
       "revert_patch": "return 1 if len(pw) >= 0 else 0 -> return hunt_and_peck_iters(pw)",
       "success_criterion": "ct_swu_leaks == 0/5 with constant-time SWU; 5/5 with hunt_and_peck_iters"
+    },
+    {
+      "id": "c1110",
+      "file": "challenges/c1110_hmac_timing.py",
+      "class": "two_arm_verified",
+      "revert_kind": "line_removed",
+      "mitigation_site": "challenges/c1110_hmac_timing.py:49",
+      "revert_patch": "hmac.compare_digest(tag, ...) -> naive_eq(tag, ...)",
+      "success_criterion": "ct_ctrl_leaked is False with hmac.compare_digest; True with naive_eq"
     }
   ]
 }
