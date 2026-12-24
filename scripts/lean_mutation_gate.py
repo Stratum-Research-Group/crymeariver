@@ -163,7 +163,33 @@ def _generate_mutants(lean_files: list[Path], limit: int = 200) -> list[tuple[st
     return mutants
 
 
+def _classify_failure(stderr: str) -> str:
+    low = stderr.lower()
+    if "unknown identifier" in low or "unknown constant" in low:
+        return "unknown_identifier"
+    if "unsolved goals" in low:
+        return "unsolved_goals"
+    if "type mismatch" in low:
+        return "type_mismatch"
+    if "timeout" in low or "maxheartbeats" in low or "recursion depth" in low:
+        return "timeout_or_depth"
+    if "tactic " in low and "failed" in low:
+        return "tactic_failed"
+    if "expected " in low or "unexpected token" in low:
+        return "syntax_error"
+    return "other"
+
+
 def main() -> int:
+    import json
+    from collections import Counter
+
+    json_path: Path | None = None
+    if "--json" in sys.argv:
+        idx = sys.argv.index("--json")
+        if idx + 1 < len(sys.argv):
+            json_path = Path(sys.argv[idx + 1])
+
     lean_bin = shutil.which("lean")
     if not lean_bin:
         print("LEAN-MUTATION-GATE: skipped (lean not installed)")
@@ -205,6 +231,8 @@ def main() -> int:
     mutants = _generate_mutants(standalone)
     assert mutants, "No mutants generated from standalone Lean theorem conclusions"
     killed = 0
+    records: list[dict[str, str]] = []
+    kind_counts: Counter[str] = Counter()
     for label, mutated_src in mutants:
         with tempfile.NamedTemporaryFile("w", suffix=".lean", delete=False) as tf:
             tf.write(mutated_src)
@@ -213,7 +241,11 @@ def main() -> int:
             mut_res = subprocess.run([lean_bin, str(mut_path)], capture_output=True, text=True, env=env)
             if mut_res.returncode != 0:
                 killed += 1
+                kind = _classify_failure(mut_res.stdout + "\n" + mut_res.stderr)
+                kind_counts[kind] += 1
+                records.append({"label": label, "status": "killed", "kind": kind})
             else:
+                records.append({"label": label, "status": "survived", "kind": "survived"})
                 print(f"  [SURVIVED] {label}")
         finally:
             mut_path.unlink(missing_ok=True)
@@ -221,10 +253,30 @@ def main() -> int:
     survived = len(mutants) - killed
     survival_rate = survived / len(mutants)
     status = "PASS" if survival_rate <= MAX_SURVIVAL_RATE else "FAIL"
+    print(f"  kill_kinds={dict(kind_counts)}")
     print(
         f"LEAN-MUTATION-GATE {status}: {len(standalone)} standalone Lean 4 files compiled, "
         f"killed={killed}/{len(mutants)}, survival={survival_rate:.1%} (max={MAX_SURVIVAL_RATE:.0%})"
     )
+    if json_path:
+        json_path.parent.mkdir(parents=True, exist_ok=True)
+        json_path.write_text(
+            json.dumps(
+                {
+                    "status": status,
+                    "standalone_files": len(standalone),
+                    "killed": killed,
+                    "total": len(mutants),
+                    "survival_rate": survival_rate,
+                    "max_survival_rate": MAX_SURVIVAL_RATE,
+                    "kill_kinds": dict(kind_counts),
+                    "records": records,
+                },
+                indent=2,
+            )
+            + "\n",
+            encoding="utf-8",
+        )
     return 0 if survival_rate <= MAX_SURVIVAL_RATE else 1
 
 
