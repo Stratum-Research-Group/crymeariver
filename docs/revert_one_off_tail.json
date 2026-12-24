@@ -1,7 +1,7 @@
 {
   "family": "one_off_tail",
   "total": 54,
-  "executed": 48,
+  "executed": 49,
   "items": [
     {
       "id": "c1297",
@@ -422,6 +422,15 @@
       "mitigation_site": "challenges/c913_group_signature_revocation_list_bypass.py:34",
       "revert_patch": "if revoked_token not in rl: -> if len(revoked_token) == 32:",
       "success_criterion": "ctrl_false_pos == 0/5 with RL check; 5/5 when omitted"
+    },
+    {
+      "id": "c914",
+      "file": "challenges/c914_attribute_based_encryption_collusion_test.py",
+      "class": "two_arm_verified",
+      "revert_kind": "line_removed",
+      "mitigation_site": "challenges/c914_attribute_based_encryption_collusion_test.py:44",
+      "revert_patch": "((s1 + t_u) + (s2 - t_v)) -> (s1 + s2)",
+      "success_criterion": "ctrl_false_pos == 0/5 with distinct blinding; 5/5 when t_u==t_v==0"
     }
   ]
 }
