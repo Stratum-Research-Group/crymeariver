@@ -15,6 +15,12 @@ Each participating challenge declares three fields:
 - **`unmeasured`:** mitigation lives in an upstream library that cannot be patched; counted and listed separately (not a failure).
 - **`fail`:** either arm fails its contract.
 
+## Revert-Control Rule
+Every `revert_patch` needs its own control:
+- The patch must be minimal and reviewed (changing only the mitigation line/toggle).
+- The reverted tree must compile cleanly and still pass every other assertion in the file.
+- Only the arm under test is allowed to change.
+
 ## Reporting Format
 Publish: **`N` two-arm verified out of `M`** + explicit **`unmeasured`** list (never fold `unmeasured` into `N` or silently drop it).
 
