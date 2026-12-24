@@ -25,3 +25,8 @@ Dated record of methodology and gate changes for `crymeariver` (methodology item
 ## 2026-12-24 — Vacuous gate canary tests and revert census ratchet (`1ad6ee9`)
 - **Decision:** Pair `scripts/vacuous_tautology_gate.py` with known-bad canary tests (`tests/test_vacuous_tautology_gate.py`) proving the gate fails on tautologies (items `#8`/`#40`).
 - **Decision:** Add `scripts/revert_census_ratchet.py` in CI enforcing `total == 276`, `verified >= 232`, `vacuous == 0`, and `twin_call == 0` across the 17 family files (item `#12`).
+
+## 2026-12-24 — Band 1 near-duplicate retirement (`>= 0.85`, no renumbering)
+- **Decision:** Retire 23 unambiguous duplicate challenge files from the 21 clusters at Jaccard `>= 0.85`, keeping the revert-census survivor where one exists and leaving holes in `c1..c1377` (no renumbering). Map recorded in `docs/RETIRED_CHALLENGES.md`.
+- **Held:** `c835` ↔ `c867` (`0.876`) are both in `docs/revert_zk_proofs.json`; held so the `232/276` ratchet does not move silently.
+- **Pending:** Band 2 (`0.75..0.85`, 63 pairs) requires hand-read against primitive, technique, and pass condition before quoting any final de-duplicated suite count (current headline remains `1377`, de-duplicated count pending).
