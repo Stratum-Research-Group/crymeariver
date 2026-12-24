@@ -1,7 +1,7 @@
 {
   "family": "nonce_rng_entropy",
   "total": 21,
-  "executed": 6,
+  "executed": 7,
   "items": [
     {
       "id": "c103",
@@ -53,6 +53,15 @@
       "mitigation_site": "challenges/c124_dual_ec_drbg_state_recovery.py:50",
       "revert_patch": "pow(out1, d_inv, p) -> pow(out1_trap, d_inv, p)",
       "success_criterion": "ctrl_false_pos == 0/5 with independent Q; 5/5 with trapdoored q_trap"
+    },
+    {
+      "id": "c1316",
+      "file": "challenges/c1316_wpa2_krack_ptk_nonce_reinstall_zero.py",
+      "class": "two_arm_verified",
+      "revert_kind": "line_removed",
+      "mitigation_site": "challenges/c1316_wpa2_krack_ptk_nonce_reinstall_zero.py:30",
+      "revert_patch": "ptk_installed = True -> ptk_installed = False",
+      "success_criterion": "guarded_ctrl_resets == 0/5 with PTK re-install guard; 5/5 when guard disabled"
     }
   ]
 }
