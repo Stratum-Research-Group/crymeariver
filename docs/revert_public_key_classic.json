@@ -153,14 +153,14 @@
     {
       "id": "c557",
       "file": "challenges/c557_x25519_all_zero_shared_secret_attack.py",
-      "class": "demo_no_mitigation",
-      "reason": "single-arm check that cryptography X25519PrivateKey.exchange rejects all-zero pubkey; no toggleable defence in file"
+      "class": "not_applicable_kat",
+      "reason": "library conformance check that cryptography X25519PrivateKey.exchange rejects all-zero pubkey; not a two-arm attack"
     },
     {
       "id": "c560",
       "file": "challenges/c560_ed25519ph_pure_domain_confusion_attack.py",
-      "class": "demo_no_mitigation",
-      "reason": "single-arm check that cryptography Ed25519PublicKey.verify rejects pure sig on Ed25519ph prehash; no toggleable defence"
+      "class": "not_applicable_kat",
+      "reason": "library conformance check that cryptography Ed25519PublicKey.verify rejects pure sig on Ed25519ph prehash; not a two-arm attack"
     },
     {
       "id": "c561",
