@@ -1,7 +1,7 @@
 {
   "family": "symmetric_hash_aead",
   "total": 40,
-  "executed": 18,
+  "executed": 19,
   "items": [
     {
       "id": "c109",
@@ -158,6 +158,15 @@
       "mitigation_site": "challenges/c273_aead_tag_truncation_amp.py:42",
       "revert_patch": "compare full 16-byte tag -> truncate to 12-bit tag",
       "success_criterion": "forged_128bit == 0/5 with full 128-bit tag; 5/5 forged when truncated to 12 bits"
+    },
+    {
+      "id": "c277",
+      "file": "challenges/c277_aes_gcm_forged_tag_from_h.py",
+      "class": "two_arm_verified",
+      "revert_kind": "line_removed",
+      "mitigation_site": "challenges/c277_aes_gcm_forged_tag_from_h.py:34",
+      "revert_patch": "s_fresh = rng.getrandbits(128) -> s_fresh = s_reused",
+      "success_criterion": "forged_fresh_nonce == 0/20 with fresh nonce pad; 20/20 when reverted to s_reused"
     }
   ]
 }
