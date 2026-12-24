@@ -1,7 +1,7 @@
 {
   "family": "public_key_classic",
   "total": 28,
-  "executed": 22,
+  "executed": 23,
   "items": [
     {
       "id": "c327",
@@ -185,6 +185,15 @@
       "mitigation_site": "challenges/c584_ecdsa_cross_domain_k_reuse.py:60",
       "revert_patch": "derive_k(d, b\"PROTO_A:\"/\"PROTO_B:\" + msg) -> derive_k(d, msg)",
       "success_criterion": "domain_sep_ctrl == 0/20 with domain-separated k; 20/20 when domain tag removed"
+    },
+    {
+      "id": "c585",
+      "file": "challenges/c585_ed25519ph_domain_confusion.py",
+      "class": "two_arm_verified",
+      "revert_kind": "line_removed",
+      "mitigation_site": "challenges/c585_ed25519ph_domain_confusion.py:48",
+      "revert_patch": "sig_dom2 = sk.sign(DOM2_PREFIX + digest) -> sk.sign(digest)",
+      "success_criterion": "dom2_ctrl == 0/20 with DOM2_PREFIX; 20/20 when prefix removed"
     }
   ]
 }
