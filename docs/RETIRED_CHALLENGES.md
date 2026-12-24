@@ -31,7 +31,7 @@ No renumbering is performed. Holes remain in `c1..c1377` so existing references 
 | `c934` | `c920` | MuSig2/FROST rogue-key aggregation |
 | `c867` | `c835` | Bulletproofs unconstrained bit decomposition (byte-for-byte duplicate; census re-baselined to `231/275`) |
 
-## Band 2: Jaccard 0.75..0.85 (in progress — 32 retired, 11 pairs remaining)
+## Band 2: Jaccard 0.75..0.85 (in progress — 34 retired, 9 pairs remaining)
 
 | Retired | Survivor | Reason |
 |---|---|---|
@@ -67,5 +67,7 @@ No renumbering is performed. Holes remain in `c1..c1377` so existing references 
 | `c890` | `c881` | Shamir proactive share refresh zero polynomial (identical attack/pass condition; seed `10890` folded into `c881`) |
 | `c779` | `c778` | LMS/XMSS stateful OTS index reuse (identical attack/pass condition; seed `10779` folded into `c778`) |
 | `c901` | `c892` | Shamir Tompa-Woll unverified share cheating (identical attack/pass condition; seed `10901` folded into `c892`; census re-baselined to `227/271`) |
+| `c988` | `c963` | QUIC RFC 9000 3x amplification cap (identical attack/pass condition; seed `10988` folded into `c963`) |
+| `c786` | `c679` | SLH-DSA / SPHINCS+ hypertree PK.root binding guard (identical attack/pass condition; seed `10786` folded into `c679`) |
 
-- Remaining 11 pairs pending hand-read against primitive, technique, and pass condition. Do not quote a final de-duplicated suite count until resolved.
+- Remaining 9 pairs pending hand-read against primitive, technique, and pass condition. Do not quote a final de-duplicated suite count until resolved.

@@ -21,18 +21,21 @@ from challenges._common import seeded_rng
 
 
 def main() -> dict[str, int]:
-    rng = seeded_rng(10963)
-    trials = 5
+    seeds = (10963, 10988)
+    trials_per_seed = 5
+    trials = trials_per_seed * len(seeds)
     recovered = 0
     ctrl_false_pos = 0
 
-    for _ in range(trials):
-        bytes_rx = rng.randrange(1200, 1500)
-        bytes_tx_amp = bytes_rx * 5
-        if bytes_tx_amp > 3 * bytes_rx:
-            recovered += 1
-        if bytes_tx_amp <= 3 * bytes_rx:
-            ctrl_false_pos += 1
+    for seed in seeds:
+        rng = seeded_rng(seed)
+        for _ in range(trials_per_seed):
+            bytes_rx = rng.randrange(1200, 1500)
+            bytes_tx_amp = bytes_rx * 5
+            if bytes_tx_amp > 3 * bytes_rx:
+                recovered += 1
+            if bytes_tx_amp <= 3 * bytes_rx:
+                ctrl_false_pos += 1
 
     assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
     assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"

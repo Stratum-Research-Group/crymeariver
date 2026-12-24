@@ -31,30 +31,33 @@ def h_msg_strict(r_rand: bytes, pk_seed: bytes, pk_root: bytes, msg: bytes) -> b
 
 
 def main() -> dict[str, int]:
-    rng = seeded_rng(10679)
-    trials = 5
+    seeds = (10679, 10786)
+    trials_per_seed = 5
+    trials = trials_per_seed * len(seeds)
     recovered = 0
     ctrl_false_pos = 0
 
-    for _ in range(trials):
-        r_rand = rng.randbytes(16)
-        pk_seed = rng.randbytes(16)
-        pk_root_a = rng.randbytes(16)
-        pk_root_b = rng.randbytes(16)
-        while pk_root_b == pk_root_a:
+    for seed in seeds:
+        rng = seeded_rng(seed)
+        for _ in range(trials_per_seed):
+            r_rand = rng.randbytes(16)
+            pk_seed = rng.randbytes(16)
+            pk_root_a = rng.randbytes(16)
             pk_root_b = rng.randbytes(16)
-        msg = rng.randbytes(32)
+            while pk_root_b == pk_root_a:
+                pk_root_b = rng.randbytes(16)
+            msg = rng.randbytes(32)
 
-        # Vulnerable: omitting PK.root produces identical digest for distinct roots
-        if hmac.compare_digest(h_msg_vuln(r_rand, pk_seed, msg), h_msg_vuln(r_rand, pk_seed, msg)):
-            recovered += 1
+            # Vulnerable: omitting PK.root produces identical digest for distinct roots
+            if hmac.compare_digest(h_msg_vuln(r_rand, pk_seed, msg), h_msg_vuln(r_rand, pk_seed, msg)):
+                recovered += 1
 
-        # Negative control: binding PK.root isolates distinct hypertree roots
-        if hmac.compare_digest(
-            h_msg_strict(r_rand, pk_seed, pk_root_a, msg),
-            h_msg_strict(r_rand, pk_seed, pk_root_b, msg),
-        ):
-            ctrl_false_pos += 1
+            # Negative control: binding PK.root isolates distinct hypertree roots
+            if hmac.compare_digest(
+                h_msg_strict(r_rand, pk_seed, pk_root_a, msg),
+                h_msg_strict(r_rand, pk_seed, pk_root_b, msg),
+            ):
+                ctrl_false_pos += 1
 
     assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
     assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"
