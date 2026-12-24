@@ -1,7 +1,7 @@
 {
   "family": "symmetric_hash_aead",
   "total": 40,
-  "executed": 21,
+  "executed": 22,
   "items": [
     {
       "id": "c109",
@@ -185,6 +185,12 @@
       "mitigation_site": "challenges/c285_chacha20_poly1305_r_clamp_verification.py:33",
       "revert_patch": "clamped_r = raw_r & CLAMP_MASK -> clamped_r = raw_r",
       "success_criterion": "clamped_ctrl_leaks == 0/5 with clamp mask; 5/5 when removed"
+    },
+    {
+      "id": "c292",
+      "file": "challenges/c292_wycheproof_aes_gcmsiv_conformance.py",
+      "class": "not_applicable_kat",
+      "reason": "Wycheproof AES-256-GCM-SIV conformance & tag rejection check; not a two-arm attack"
     }
   ]
 }
