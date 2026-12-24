@@ -1,7 +1,7 @@
 {
   "family": "public_key_classic",
   "total": 28,
-  "executed": 12,
+  "executed": 13,
   "items": [
     {
       "id": "c327",
@@ -104,6 +104,15 @@
       "mitigation_site": "challenges/c515_ecdsa_low_r_grinding_distinguisher.py:41",
       "revert_patch": "unif_rs = [uniform nonce r] -> unif_rs = ground_rs",
       "success_criterion": "uniform_ctrl == 0/20 with uniform nonces; 20/20 when reverted to ground_rs"
+    },
+    {
+      "id": "c523",
+      "file": "challenges/c523_dh_logjam_precomputation.py",
+      "class": "two_arm_verified",
+      "revert_kind": "line_removed",
+      "mitigation_site": "challenges/c523_dh_logjam_precomputation.py:54",
+      "revert_patch": "p_strong = (1 << 255) - 19 -> p_strong = P_WEAK",
+      "success_criterion": "broken_strong_ctrl == 0/10 with 256-bit group; broken when reverted to weak 20-bit P_WEAK"
     }
   ]
 }
