@@ -7,6 +7,12 @@ first-order Boolean masking (`x_0 = x ^ m`, `x_1 = m`) defeats 1st-order CPA
 because `E[HW(x_0)]` is uniform, but combining the two shares via centered
 product `C = (HW(x_0) - mu) * (HW(x_1) - mu)` correlates with `HW(x_0 ^ x_1)
 = HW(x)`! Higher-order (2nd-order, 3-share) masking removes the 2nd-order leak.
+
+Primitive : masked aes second order cpa
+Technique : C1146: Second-Order CPA on First-Order Boolean-Masked AES
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1146_masked_aes_second_order_cpa.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

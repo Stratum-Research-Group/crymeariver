@@ -3,6 +3,12 @@
 Uses cryptography's X25519PrivateKey to model Noise_IK where responder
 static key compromise enables KCI unless initiator's static-static (ss)
 DH is bound into the session key.
+
+Primitive : noise ik kci static compromise attack
+Technique : C1009: Noise IK Key Compromise Impersonation (KCI) vs X25519 ss-binding.
+Target    : kind=attack, scale=library (local self-contained harness)
+Verifier  : main() assertions in c1009_noise_ik_kci_static_compromise_attack.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

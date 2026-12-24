@@ -7,6 +7,12 @@ KDF stretching (e.g. Argon2id / scrypt) on the OPRF output `randomized_pwd`
 before deriving `masking_key` / `auth_key`, a leaked registration record or
 low-entropy password is vulnerable to fast offline dictionary guessing.
 Applying a slow iterated KDF + per-user salt blocks fast offline guessing.
+
+Primitive : opaque pake offline dictionary
+Technique : C1028: OPAQUE PAKE Weak-KDF Offline Dictionary Attack
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1028_opaque_pake_offline_dictionary.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

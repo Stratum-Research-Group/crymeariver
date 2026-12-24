@@ -2,6 +2,12 @@
 """
 C1233 [MODEL]: Cosign Keyless Bundle Verification (OIDC + Rekor + Artifact Digest).
 Verifies combined Fulcio OIDC identity, Rekor inclusion, and artifact SHA-256.
+
+Primitive : cosign keyless rekor bundle guard
+Technique : C1233 [MODEL]: Cosign Keyless Bundle Verification (OIDC + Rekor + Artifact Digest).
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1233_cosign_keyless_rekor_bundle_guard.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

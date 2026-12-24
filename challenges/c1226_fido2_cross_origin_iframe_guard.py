@@ -2,6 +2,12 @@
 """
 C1226 [MODEL]: FIDO2 / WebAuthn Cross-Origin Iframe `crossOrigin` & Origin Guard.
 Verifies `clientDataJSON.crossOrigin == False` and exact `origin` match.
+
+Primitive : fido2 cross origin iframe guard
+Technique : C1226 [MODEL]: FIDO2 / WebAuthn Cross-Origin Iframe `crossOrigin` & Origin Guard.
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1226_fido2_cross_origin_iframe_guard.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

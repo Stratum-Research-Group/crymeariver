@@ -5,6 +5,12 @@ C808: UltraHonk Permutation Grand-Product Z(1) == 1 Guard
 Omitting L_1(X) * (Z(X) - 1) == 0 in UltraHonk lets a malicious prover
 set Z(X) = 0 everywhere, bypassing copy constraints.
 Control: enforcing Z(1) == 1 rejects Z(X) = 0 (0/5).
+
+Primitive : ultrahonk permutation guard
+Technique : C808: UltraHonk Permutation Grand-Product Z(1) == 1 Guard
+Target    : kind=attack, scale=toy (local self-contained harness)
+Verifier  : main() assertions in c808_ultrahonk_permutation_guard.py
+Control   : enforcing Z(1) == 1 rejects Z(X) = 0 (0/5).
 """
 
 from __future__ import annotations

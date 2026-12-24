@@ -3,6 +3,12 @@
 C1064: Constant-Time C++20 `c_mul_mod64_ct` & `c_inv_mod64_ct` (Fermat Inversion).
 Verifies 64-bit modular multiplication and constant-time prime-modulus Fermat
 inversion a^(p-2) mod p in libcrypto_kernels.so across 5,000 random inputs.
+
+Primitive : ct mul inv mod64
+Technique : C1064: Constant-Time C++20 `c_mul_mod64_ct` & `c_inv_mod64_ct` (Fermat Inversion).
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1064_ct_mul_inv_mod64.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

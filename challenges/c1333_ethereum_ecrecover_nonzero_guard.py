@@ -3,6 +3,12 @@
 Verifies a secp256k1 ECDSA signature using cryptography, enforces low-S
 malleability and non-zero (r, s), derives the 20-byte Ethereum-style address
 from the uncompressed public key, and rejects zero/invalid signatures.
+
+Primitive : ethereum ecrecover nonzero guard
+Technique : C1333: Ethereum ecrecover secp256k1 ECDSA verification and zero-address guard.
+Target    : kind=model, scale=library (local self-contained harness)
+Verifier  : main() assertions in c1333_ethereum_ecrecover_nonzero_guard.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

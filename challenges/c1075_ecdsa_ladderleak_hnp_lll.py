@@ -8,6 +8,12 @@ multiplication timing side-channel) over a 64-bit prime-order curve:
 - Builds Kannan's CVP-to-SVP lattice embedding from 28 biased signatures and
   runs LLL reduction to recover the exact private key `d` (`5/5` keys).
 - Control: Full-entropy unbiased nonces (`b = 0`) yield `0/5` recoveries.
+
+Primitive : ecdsa ladderleak hnp lll
+Technique : C1075: ECDSA LadderLeak — Sub-Byte (3-Bit MSB) Biased Nonce HNP Recovery
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1075_ecdsa_ladderleak_hnp_lll.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

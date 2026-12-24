@@ -5,6 +5,12 @@ C904: SSE Deterministic Trapdoor Frequency-Inference Attack
 When Searchable Symmetric Encryption uses deterministic trapdoors
 T_w = F_k(w), token frequencies directly leak keyword frequencies.
 Control: uniform/ORAM-padded tokens have flat frequency (0/5).
+
+Primitive : sse deterministic trapdoor frequency inference
+Technique : C904: SSE Deterministic Trapdoor Frequency-Inference Attack
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c904_sse_deterministic_trapdoor_frequency_inference.py
+Control   : uniform/ORAM-padded tokens have flat frequency (0/5).
 """
 
 from __future__ import annotations

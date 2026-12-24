@@ -3,6 +3,12 @@
 C1197 [MODEL]: Privacy Pass (RFC 9578) Key-Rotation & Unlinkability Guard.
 Verifies that issuer key-IDs meet minimum anonymity-set epoch thresholds and
 rejects per-client bespoke key-IDs that enable tracking.
+
+Primitive : privacypass unlinkability guard
+Technique : C1197 [MODEL]: Privacy Pass (RFC 9578) Key-Rotation & Unlinkability Guard.
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1197_privacypass_unlinkability_guard.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

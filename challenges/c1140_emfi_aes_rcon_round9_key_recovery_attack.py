@@ -3,6 +3,12 @@
 Encrypts a 16-byte block with cryptography's AES-128-ECB, models a 4-byte
 Round-9 MixColumns fault difference, and verifies redundant-computation
 fault detection.
+
+Primitive : emfi aes rcon round9 key recovery attack
+Technique : C1140: EMFI AES Round-9 Differential Fault Analysis (DFA) attack.
+Target    : kind=attack, scale=library (local self-contained harness)
+Verifier  : main() assertions in c1140_emfi_aes_rcon_round9_key_recovery_attack.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

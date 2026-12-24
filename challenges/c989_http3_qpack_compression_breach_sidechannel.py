@@ -5,6 +5,12 @@ C989: HTTP/3 QPACK Dynamic-Table Compression BREACH Side-Channel
 Compressing secret || guess in QPACK leaks matching prefixes via
 shorter compressed header length.
 Control: disabling dynamic-table compression leaks 0 length bits (0/5).
+
+Primitive : http3 qpack compression breach sidechannel
+Technique : C989: HTTP/3 QPACK Dynamic-Table Compression BREACH Side-Channel
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c989_http3_qpack_compression_breach_sidechannel.py
+Control   : disabling dynamic-table compression leaks 0 length bits (0/5).
 """
 
 from __future__ import annotations

@@ -3,6 +3,12 @@
 C1201 [MODEL]: Passkey / FIDO2 MDS Attestation Root-CA & AAGUID Policy Guard.
 Verifies that authenticator attestation certificates chain to an allowlisted
 FIDO MDS root CA and match an approved AAGUID.
+
+Primitive : passkey attestation ca pinning guard
+Technique : C1201 [MODEL]: Passkey / FIDO2 MDS Attestation Root-CA & AAGUID Policy Guard.
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1201_passkey_attestation_ca_pinning_guard.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

@@ -2,6 +2,12 @@
 """
 C1214 [MODEL]: RISC-V Keystone / PMP Enclave Physical-Memory Isolation Guard.
 Verifies non-overlapping PMP enclave physical-address ranges and locked L-bit.
+
+Primitive : riscv pmp enclave isolation guard
+Technique : C1214 [MODEL]: RISC-V Keystone / PMP Enclave Physical-Memory Isolation Guard.
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1214_riscv_pmp_enclave_isolation_guard.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

@@ -2,6 +2,12 @@
 """
 C1245 [MODEL]: AMD SEV-SNP Guest `MEASUREMENT` & `VMSA` Launch-Digest Guard.
 Verifies exact 48-byte SHA-384 launch-measurement digest match.
+
+Primitive : sev snp guest vmsa digest guard
+Technique : C1245 [MODEL]: AMD SEV-SNP Guest `MEASUREMENT` & `VMSA` Launch-Digest Guard.
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1245_sev_snp_guest_vmsa_digest_guard.py
+Control   : see negative-control assertion in main()
 """
 
 import hmac

@@ -2,6 +2,12 @@
 
 Demonstrates that negotiating a 1-byte (8-bit) encryption key allows trivial
 256-key brute force, whereas enforcing min_key_bytes >= 16 (128-bit) blocks KNOB.
+
+Primitive : ble knob entropy downgrade attack
+Technique : C1004: BLE KNOB (Key Negotiation of Bluetooth) entropy downgrade attack.
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1004_ble_knob_entropy_downgrade_attack.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

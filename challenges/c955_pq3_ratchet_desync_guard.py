@@ -7,6 +7,12 @@ derives the message key without binding `epoch_id` into the KDF context,
 an attacker can replay a message from epoch `e` into epoch `e + delta` and
 have it decrypt under the wrong epoch. Binding `epoch_id` into HKDF/HMAC
 context rejects cross-epoch replays 100%.
+
+Primitive : pq3 ratchet desync guard
+Technique : C955: PQ3 Hybrid Ratchet Epoch-Desync Key-Derivation Attack
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c955_pq3_ratchet_desync_guard.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

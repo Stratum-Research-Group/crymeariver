@@ -4,6 +4,12 @@ C1124: RSA-CRT Unguarded Fault Recovery vs Native C++20 Guarded Verification.
 Demonstrates factoring N = p*q in 100/100 trials via gcd(m_fault - m, N) when
 CRT decrypt lacks m^e == c verification, contrasted with 0/100 leaks under
 libcrypto_kernels.so c_rsa_crt_decrypt_verified.
+
+Primitive : crt fault vs native
+Technique : C1124: RSA-CRT Unguarded Fault Recovery vs Native C++20 Guarded Verification.
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1124_crt_fault_vs_native.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

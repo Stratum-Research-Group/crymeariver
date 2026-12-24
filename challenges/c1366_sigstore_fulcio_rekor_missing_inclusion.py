@@ -7,6 +7,12 @@ Across 5 seeds, signs an artifact with an ephemeral Fulcio-issued Ed25519 key
 tree, demonstrating that a verifier checking only the Ed25519 signature accepts
 unlogged rogue signatures (`5/5`), whereas requiring a valid RFC 6962 Rekor
 Merkle inclusion proof against the checkpoint root rejects them (`0/5`).
+
+Primitive : sigstore fulcio rekor missing inclusion
+Technique : C1366: Sigstore Fulcio/Rekor Missing Transparency-Log Inclusion Proof
+Target    : kind=attack, scale=library (local self-contained harness)
+Verifier  : main() assertions in c1366_sigstore_fulcio_rekor_missing_inclusion.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

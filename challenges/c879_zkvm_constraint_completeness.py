@@ -5,6 +5,12 @@ C879: zkVM Constraint Completeness (Underconstrained IsZero)
 In R1CS/zkVM, omitting in * out == 0 in IsZero(in) lets a prover
 set inv = 0, out = 1 for non-zero in != 0.
 Control: full R1CS constraints reject (in != 0, out = 1) (0/5).
+
+Primitive : zkvm constraint completeness
+Technique : C879: zkVM Constraint Completeness (Underconstrained IsZero)
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c879_zkvm_constraint_completeness.py
+Control   : full R1CS constraints reject (in != 0, out = 1) (0/5).
 """
 
 from __future__ import annotations

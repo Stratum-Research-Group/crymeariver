@@ -9,6 +9,12 @@ identities before checking `count >= t`:
   own valid signature 3 times to bypass a `3`-of-`5` quorum (`20/20` bypassed).
 - Control: Counting `len({pk for pk, sig in sigs if verify(pk, sig)}) >= 3`
   rejects `100%` of duplicated-signer submissions (`0/20`).
+
+Primitive : multisig duplicate signer quorum
+Technique : C1295: Multisig / Threshold Quorum Duplicate-Signer Bypass vs. Unique-Signer Set
+Target    : kind=model, scale=library (local self-contained harness)
+Verifier  : main() assertions in c1295_multisig_duplicate_signer_quorum.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

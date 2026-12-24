@@ -5,6 +5,12 @@ C881: Proactive Secret Sharing Refresh Non-Zero Constant Term
 In Proactive Secret Sharing, share refresh requires h(0) == 0 so that
 f(0) + h(0) == f(0). Using h(0) != 0 silently corrupts the shared secret.
 Control: enforcing h(0) == 0 preserves f(0) (0/5).
+
+Primitive : secret sharing proactive refresh zero poly
+Technique : C881: Proactive Secret Sharing Refresh Non-Zero Constant Term
+Target    : kind=attack, scale=toy (local self-contained harness)
+Verifier  : main() assertions in c881_secret_sharing_proactive_refresh_zero_poly.py
+Control   : enforcing h(0) == 0 preserves f(0) (0/5).
 """
 
 from __future__ import annotations

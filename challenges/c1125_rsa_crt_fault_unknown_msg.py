@@ -10,6 +10,12 @@ knowing the signed message `m`:
   factors `N` immediately (`10/10` factored).
 - Control: Verify-before-release (`s^e == m mod N`) detects and suppresses the
   faulty signature `s'` before output (`0/10` factored).
+
+Primitive : rsa crt fault unknown msg
+Technique : C1125: RSA-CRT Fault Attack with Unknown Message (s vs. Faulty s')
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1125_rsa_crt_fault_unknown_msg.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

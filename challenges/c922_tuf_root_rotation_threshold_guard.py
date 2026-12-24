@@ -6,6 +6,12 @@ In TUF, rotating root.json from v1 to v2 must satisfy BOTH the old v1
 threshold and the new v2 threshold. Omitting the v1 threshold check
 lets an attacker self-sign a rogue v2 root.
 Control: enforcing v1_sigs >= v1_thresh rejects self-signed v2 roots (0/5).
+
+Primitive : tuf root rotation threshold guard
+Technique : C922: TUF Root-Rotation Threshold Guard
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c922_tuf_root_rotation_threshold_guard.py
+Control   : enforcing v1_sigs >= v1_thresh rejects self-signed v2 roots (0/5).
 """
 
 from __future__ import annotations

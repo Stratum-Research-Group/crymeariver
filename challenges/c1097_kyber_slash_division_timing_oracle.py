@@ -6,6 +6,12 @@ Across 5 seeds, contrasts secret-dependent integer division `/` timing/branch
 exposure on ML-KEM q=3329 coefficients (5/5) against constant-time C++20
 Barrett reduction `ct_barrett_reduce_q3329` (0/5 mismatches/branches).
 Seeds: [519, 520, 521, 522, 523].
+
+Primitive : kyber slash division timing oracle
+Technique : C1097: KyberSlash Division-Timing Oracle vs Constant-Time Barrett Reduction
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1097_kyber_slash_division_timing_oracle.py
+Control   : see negative-control assertion in main()
 """
 
 import random

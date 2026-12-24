@@ -8,6 +8,12 @@ exhaustive key search:
 - Given a single known plaintext-ciphertext block pair, brute-forcing the
   12-bit truncated key recovers `10/10` keys in `<= 4096` encryptions.
 - Control: Full 128-bit AES key yields `0/10` recoveries under the same budget.
+
+Primitive : export key truncation bruteforce
+Technique : C1297: Export-Grade Symmetric Key-Length Truncation (12-Bit Key vs. 128-Bit AES)
+Target    : kind=model, scale=library (local self-contained harness)
+Verifier  : main() assertions in c1297_export_key_truncation_bruteforce.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

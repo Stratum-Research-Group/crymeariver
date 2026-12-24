@@ -7,6 +7,12 @@ standard digital signature schemes:
 - RSA-1024 PSS (SHA-256): 128-byte signature (legacy size/security baseline)
 - ECDSA P-256 (SHA-256): ~70-72-byte DER signature
 - Ed25519: 64-byte deterministic signature (compact, fast, no nonce reuse)
+
+Primitive : sig size speed bench
+Technique : C1169: Signature Size & Verification Benchmark (RSA-PSS vs Ed25519 vs ECDSA P-256)
+Target    : kind=model, scale=library (local self-contained harness)
+Verifier  : main() assertions in c1169_sig_size_speed_bench.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

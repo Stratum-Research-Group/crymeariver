@@ -3,6 +3,12 @@
 C1204 [MODEL]: TPM 2.0 Quote Replay & PCR Digest Binding Guard.
 Verifies that TPM2_Quote qualifyingData matches the verifier's fresh nonce
 and PCR composite digest matches the expected measured-boot baseline.
+
+Primitive : tpm2 quote replay nonce guard
+Technique : C1204 [MODEL]: TPM 2.0 Quote Replay & PCR Digest Binding Guard.
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1204_tpm2_quote_replay_nonce_guard.py
+Control   : see negative-control assertion in main()
 """
 
 import hashlib

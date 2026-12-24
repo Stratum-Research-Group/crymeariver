@@ -2,6 +2,12 @@
 """
 C1219 [MODEL]: Cross-Chain Intent/Solver Fill-Proof Replay Guard.
 Verifies single-use intent_id settlement and destination chainId binding.
+
+Primitive : intent fill proof replay guard
+Technique : C1219 [MODEL]: Cross-Chain Intent/Solver Fill-Proof Replay Guard.
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1219_intent_fill_proof_replay_guard.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

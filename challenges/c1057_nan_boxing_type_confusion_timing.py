@@ -2,6 +2,12 @@
 
 Models IEEE-754 quiet-NaN pointer boxing (0x7FF8_0000_0000_0000 | ptr)
 and enforces exact 16-bit NaN-tag validation before unboxing a pointer.
+
+Primitive : nan boxing type confusion timing
+Technique : C1057: NaN-boxing type-confusion attack vs strict 16-bit tag check.
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1057_nan_boxing_type_confusion_timing.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

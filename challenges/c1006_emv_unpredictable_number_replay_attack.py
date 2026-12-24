@@ -3,6 +3,12 @@
 Shows that a predictable/counter-based EMV Unpredictable Number allows
 pre-recorded ARQC (HMAC-SHA256) replay, whereas os.urandom(4) CSPRNG UN
 prevents pre-computation.
+
+Primitive : emv unpredictable number replay attack
+Technique : C1006: EMV Unpredictable Number (UN) replay vs CSPRNG UN guard.
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1006_emv_unpredictable_number_replay_attack.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

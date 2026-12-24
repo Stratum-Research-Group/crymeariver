@@ -8,6 +8,12 @@ fails to bind `chosen_version` and `available_versions` into the TLS
 MITM can spoof a Version Negotiation packet to force an older QUIC version.
 Verifying `version_information` in authenticated transport parameters rejects
 downgrades 100%.
+
+Primitive : quic version negotiation downgrade
+Technique : C1021: QUIC Version Negotiation Downgrade Attack
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1021_quic_version_negotiation_downgrade.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

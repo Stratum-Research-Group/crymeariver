@@ -2,6 +2,12 @@
 
 Models pre-boot DMA access to physical memory when IOMMU/VT-d is disabled,
 and verifies that enabling DMAR + Kernel DMA Protection blocks rogue DMA.
+
+Primitive : thunderbolt preboot dma evil maid
+Technique : C1264: Thunderbolt pre-boot DMA evil-maid attack vs IOMMU/DMAR guard.
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1264_thunderbolt_preboot_dma_evil_maid.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

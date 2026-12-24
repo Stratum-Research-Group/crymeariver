@@ -5,6 +5,12 @@ C927: ElGamal Ciphertext Malleability Attack
 In textbook ElGamal (c1, c2) = (g^k, m * pk^k), multiplying c2 by
 alpha mod p yields a valid ciphertext for (m * alpha) mod p.
 Control: MAC-authenticated ElGamal rejects malleated ciphertexts (0/5).
+
+Primitive : elgamal ciphertext malleability
+Technique : C927: ElGamal Ciphertext Malleability Attack
+Target    : kind=attack, scale=toy (local self-contained harness)
+Verifier  : main() assertions in c927_elgamal_ciphertext_malleability.py
+Control   : MAC-authenticated ElGamal rejects malleated ciphertexts (0/5).
 """
 
 from __future__ import annotations

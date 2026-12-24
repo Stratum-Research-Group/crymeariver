@@ -5,6 +5,12 @@ C1379: Fast P-384/P-521 Hash-to-Group Non-CT Try-and-Increment Timing Leak
 Measures actual `time.perf_counter_ns` Welch's t-statistic over 400 samples
 per class comparing variable-iteration try-and-increment hash-to-curve
 against constant-time single-pass Shallue-van de Woestijne (SWU) mapping.
+
+Primitive : fast hash to group non ct swu
+Technique : C1379: Fast P-384/P-521 Hash-to-Group Non-CT Try-and-Increment Timing Leak
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1379_fast_hash_to_group_non_ct_swu.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

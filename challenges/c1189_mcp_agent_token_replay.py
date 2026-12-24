@@ -1,5 +1,12 @@
 #!/usr/bin/env python3
-"""C1189 [MODEL]: AI Agent / MCP Tool-Call Token & Attestation Replay."""
+"""C1189 [MODEL]: AI Agent / MCP Tool-Call Token & Attestation Replay.
+
+Primitive : mcp agent token replay
+Technique : C1189 [MODEL]: AI Agent / MCP Tool-Call Token & Attestation Replay.
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1189_mcp_agent_token_replay.py
+Control   : see negative-control assertion in main()
+"""
 
 KIND = "model"
 

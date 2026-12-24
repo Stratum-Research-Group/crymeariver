@@ -8,6 +8,12 @@ Meta-verification gate confirming the 700-challenge milestone:
   `challenges/registry.py`.
 - `CITATION.cff`, `pyproject.toml`, and `CHANGELOG.md` versions are in sync.
 - `RESULTS.json` has `>= 700` rows and `0` `[FAIL]` rows.
+
+Primitive : septingentennial milestone gate
+Technique : C1179: Septingentennial Milestone Integrity & Coverage Gate (C1-C700)
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1179_septingentennial_milestone_gate.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

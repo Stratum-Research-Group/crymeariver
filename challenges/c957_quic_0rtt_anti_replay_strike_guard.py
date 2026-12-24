@@ -5,6 +5,12 @@ C957: QUIC 0-RTT Anti-Replay Strike-Register Guard
 Accepting QUIC 0-RTT tickets without checking a single-use strike
 register (ticket_id not in seen_tickets) allows 0-RTT replay attacks.
 Control: enforcing ticket_id not in seen_tickets rejects replays (0/5).
+
+Primitive : quic 0rtt anti replay strike guard
+Technique : C957: QUIC 0-RTT Anti-Replay Strike-Register Guard
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c957_quic_0rtt_anti_replay_strike_guard.py
+Control   : enforcing ticket_id not in seen_tickets rejects replays (0/5).
 """
 
 from __future__ import annotations

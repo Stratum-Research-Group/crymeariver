@@ -5,6 +5,12 @@ C972: TLS 1.3 KeyUpdate Sequence-Number Reset Nonce Reuse
 In TLS 1.3 KeyUpdate, resetting the record sequence number to 0
 without rotating the traffic secret causes immediate AEAD nonce reuse.
 Control: rotating secret' = HKDF(secret, "traffic upd") prevents key reuse (0/5).
+
+Primitive : tls13 keyupdate seq reset
+Technique : C972: TLS 1.3 KeyUpdate Sequence-Number Reset Nonce Reuse
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c972_tls13_keyupdate_seq_reset.py
+Control   : rotating secret' = HKDF(secret, "traffic upd") prevents key reuse (0/5).
 """
 
 from __future__ import annotations

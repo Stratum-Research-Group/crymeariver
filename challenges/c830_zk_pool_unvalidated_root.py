@@ -6,6 +6,12 @@ If a ZK shielded-pool withdraw verifier accepts a caller-supplied
 Merkle root without checking root in known_roots, an attacker can
 forge a valid ZK proof against a fake tree containing arbitrary notes.
 Control: enforcing root in known_roots rejects unpinned roots (0/5).
+
+Primitive : zk pool unvalidated root
+Technique : C830: ZK Shielded-Pool Unvalidated Merkle Root Forgery
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c830_zk_pool_unvalidated_root.py
+Control   : enforcing root in known_roots rejects unpinned roots (0/5).
 """
 
 from __future__ import annotations

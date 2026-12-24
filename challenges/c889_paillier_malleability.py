@@ -5,6 +5,12 @@ C889: Paillier Additive Homomorphic Malleability
 In Paillier encryption E(m) = (1 + m*N) * r^N (mod N^2), multiplying
 by (1 + delta*N) shifts the plaintext to (m + delta) mod N.
 Control: MAC-authenticated Paillier ciphertext rejects tampering (0/5).
+
+Primitive : paillier malleability
+Technique : C889: Paillier Additive Homomorphic Malleability
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c889_paillier_malleability.py
+Control   : MAC-authenticated Paillier ciphertext rejects tampering (0/5).
 """
 
 from __future__ import annotations

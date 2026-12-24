@@ -1,5 +1,12 @@
 #!/usr/bin/env python3
-"""C1194 [MODEL]: Sigstore/Rekor Inclusion-Proof IntegratedTime Window Check."""
+"""C1194 [MODEL]: Sigstore/Rekor Inclusion-Proof IntegratedTime Window Check.
+
+Primitive : sigstore rekor timestamp bypass
+Technique : C1194 [MODEL]: Sigstore/Rekor Inclusion-Proof IntegratedTime Window Check.
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1194_sigstore_rekor_timestamp_bypass.py
+Control   : see negative-control assertion in main()
+"""
 
 KIND = "model"
 

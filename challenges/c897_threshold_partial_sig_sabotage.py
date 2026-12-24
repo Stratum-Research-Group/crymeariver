@@ -6,6 +6,12 @@ If a threshold aggregator sums partial signatures z_i without
 verifying g^{z_i} == R_i * Y_i^c per share, a single malicious
 signer can submit z'_i != z_i to DoS the aggregate signature.
 Control: per-share verification rejects corrupted z'_i (0/5).
+
+Primitive : threshold partial sig sabotage
+Technique : C897: Threshold Partial-Signature Sabotage (Missing Share Verify)
+Target    : kind=attack, scale=toy (local self-contained harness)
+Verifier  : main() assertions in c897_threshold_partial_sig_sabotage.py
+Control   : per-share verification rejects corrupted z'_i (0/5).
 """
 
 from __future__ import annotations

@@ -2,6 +2,12 @@
 """
 C1238 [MODEL]: OAuth 2.1 PAR (RFC 9126) `request_uri` Single-Use & Client-Binding Guard.
 Verifies single-use `request_uri` redemption and exact `client_id` binding.
+
+Primitive : oauth21 par request uri guard
+Technique : C1238 [MODEL]: OAuth 2.1 PAR (RFC 9126) `request_uri` Single-Use & Client-Binding Guard.
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1238_oauth21_par_request_uri_guard.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

@@ -7,6 +7,12 @@ bound to the sender's IP/port (`HMAC(cookie, msg_without_mac2)`). If a
 responder skips `mac2` verification under load, an attacker can flood
 handshake initiations with spoofed source IPs, exhausting DH CPU; enforcing
 `mac2` verification rejects unauthenticated floods without expensive DH.
+
+Primitive : wireguard cookie mac2 dos
+Technique : C1031: WireGuard Under-Load Cookie (mac2) Spoofing / DoS Attack
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1031_wireguard_cookie_mac2_dos.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

@@ -9,6 +9,12 @@ from the signed preimage:
   signing preimage (`20/20` cross-chain replays accepted).
 - Control: EIP-155 / domain-separated `chain_id` binding rejects `100%` of
   cross-chain replays (`0/20`).
+
+Primitive : cross chain replay eip155
+Technique : C1288: Cross-Chain Transaction Signature Replay vs. EIP-155 Chain-ID Domain Binding
+Target    : kind=model, scale=library (local self-contained harness)
+Verifier  : main() assertions in c1288_cross_chain_replay_eip155.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

@@ -5,6 +5,12 @@ C873: KZG Opening Degree-Bound Omission
 Omitting the shifted-commitment degree check in KZG lets a prover
 commit to a degree > d_max polynomial and pass evaluation checks.
 Control: enforcing deg <= d_max rejects oversized polynomials (0/5).
+
+Primitive : kzg opening degree bound
+Technique : C873: KZG Opening Degree-Bound Omission
+Target    : kind=attack, scale=toy (local self-contained harness)
+Verifier  : main() assertions in c873_kzg_opening_degree_bound.py
+Control   : enforcing deg <= d_max rejects oversized polynomials (0/5).
 """
 
 from __future__ import annotations

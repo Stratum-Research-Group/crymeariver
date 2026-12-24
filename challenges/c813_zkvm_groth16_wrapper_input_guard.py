@@ -6,6 +6,12 @@ In a STARK-to-Groth16 wrapper, a 256-bit digest split into (hi, lo)
 must enforce 0 <= hi, lo < 2^128. Omitting the range check lets a
 malicious prover alias (hi + 1, lo - 2^128) to the same 256-bit value.
 Control: enforcing 0 <= hi, lo < 2^128 rejects aliased limbs (0/5).
+
+Primitive : zkvm groth16 wrapper input guard
+Technique : C813: zkVM Groth16 Wrapper Public-Input Range-Check Guard
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c813_zkvm_groth16_wrapper_input_guard.py
+Control   : enforcing 0 <= hi, lo < 2^128 rejects aliased limbs (0/5).
 """
 
 from __future__ import annotations

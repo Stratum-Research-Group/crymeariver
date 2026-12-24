@@ -2,6 +2,12 @@
 """
 C1229 [MODEL]: TPM 2.0 `NV_WriteLock` Monotonic Rollback-Counter Guard.
 Verifies strict monotonic NV counter increments and rejects counter rollback.
+
+Primitive : tpm2 nv monotonic counter guard
+Technique : C1229 [MODEL]: TPM 2.0 `NV_WriteLock` Monotonic Rollback-Counter Guard.
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1229_tpm2_nv_monotonic_counter_guard.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

@@ -5,6 +5,12 @@ C854: Plookup Missing Table Commitment in Fiat-Shamir
 Deriving Plookup challenge beta = H(f_comm) without binding table
 commitment T_comm lets a prover adapt T after seeing beta.
 Control: binding T_comm into beta = H(f_comm || T_comm) prevents adaptation (0/5).
+
+Primitive : lookup plookup missing table commitment
+Technique : C854: Plookup Missing Table Commitment in Fiat-Shamir
+Target    : kind=attack, scale=toy (local self-contained harness)
+Verifier  : main() assertions in c854_lookup_plookup_missing_table_commitment.py
+Control   : binding T_comm into beta = H(f_comm || T_comm) prevents adaptation (0/5).
 """
 
 from __future__ import annotations

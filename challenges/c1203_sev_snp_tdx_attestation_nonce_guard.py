@@ -3,6 +3,12 @@
 C1203 [MODEL]: SEV-SNP / TDX Attestation Report-Data Nonce Freshness Guard.
 Verifies single-use challenge nonce binding in TEE attestation `report_data`
 to prevent stale quote replay across sessions.
+
+Primitive : sev snp tdx attestation nonce guard
+Technique : C1203 [MODEL]: SEV-SNP / TDX Attestation Report-Data Nonce Freshness Guard.
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1203_sev_snp_tdx_attestation_nonce_guard.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

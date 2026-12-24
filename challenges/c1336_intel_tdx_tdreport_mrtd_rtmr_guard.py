@@ -2,6 +2,12 @@
 
 Computes a SHA-384 TD measurement digest over MRTD and RTMR[0..3], signs the
 quote with an attestation Ed25519 key, and rejects tampered RTMR or nonce.
+
+Primitive : intel tdx tdreport mrtd rtmr guard
+Technique : C1336: Intel TDX TDREPORT MRTD/RTMR measurement and Ed25519 quote verification.
+Target    : kind=model, scale=library (local self-contained harness)
+Verifier  : main() assertions in c1336_intel_tdx_tdreport_mrtd_rtmr_guard.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

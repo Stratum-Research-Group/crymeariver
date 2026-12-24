@@ -7,6 +7,12 @@ leaking short nonces (k < 2^120, >= 136 leading zero bits) and recovers the exac
 256-bit private key d via 2D Gauss lattice reduction, contrasted with a constant-time
 fixed-window Montgomery ladder negative control (0/5 bit-length leaks).
 Seeds: [517, 518, 519, 520, 521].
+
+Primitive : ecdsa minerva bitlength timing hnp
+Technique : C1113: Minerva (CVE-2019-1547) ECDSA Nonce Bit-Length Timing HNP
+Target    : kind=attack, scale=library (local self-contained harness)
+Verifier  : main() assertions in c1113_ecdsa_minerva_bitlength_timing_hnp.py
+Control   : see negative-control assertion in main()
 """
 
 import hashlib

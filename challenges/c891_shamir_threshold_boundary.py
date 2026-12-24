@@ -5,6 +5,12 @@ C891: Shamir (t, n) Threshold Boundary Reconstruction
 In (2, 3)-Shamir secret sharing, 2 shares reconstruct f(0) via Lagrange
 interpolation, whereas 1 share (t - 1) cannot reconstruct f(0).
 Control: t - 1 shares fail to recover f(0) (0/5).
+
+Primitive : shamir threshold boundary
+Technique : C891: Shamir (t, n) Threshold Boundary Reconstruction
+Target    : kind=attack, scale=toy (local self-contained harness)
+Verifier  : main() assertions in c891_shamir_threshold_boundary.py
+Control   : t - 1 shares fail to recover f(0) (0/5).
 """
 
 from __future__ import annotations

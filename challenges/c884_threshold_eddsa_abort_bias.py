@@ -5,6 +5,12 @@ C884: Threshold EdDSA / FROST Abort-Biasing Attack
 If a malicious signer can abort after seeing R_agg and retry with a
 new nonce, they can bias H(R_agg || pk || m) (e.g. LSB == 0).
 Control: committing H(R_i) before revealing R_i blocks adaptive abort (0/5).
+
+Primitive : threshold eddsa abort bias
+Technique : C884: Threshold EdDSA / FROST Abort-Biasing Attack
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c884_threshold_eddsa_abort_bias.py
+Control   : committing H(R_i) before revealing R_i blocks adaptive abort (0/5).
 """
 
 from __future__ import annotations

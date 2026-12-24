@@ -7,6 +7,12 @@ omitting `chainId` from the domain separator and replays it from Sepolia (111551
 onto Mainnet (1) (5/5), contrasted with `chainId`-bound EIP-712 domain
 separation (0/5).
 Seeds: [560, 561, 562, 563, 564].
+
+Primitive : eip712 missing chainid cross chain replay
+Technique : C1318: EIP-712 Typed-Data Signature Missing `chainId` Cross-Chain Replay
+Target    : kind=attack, scale=library (local self-contained harness)
+Verifier  : main() assertions in c1318_eip712_missing_chainid_cross_chain_replay.py
+Control   : see negative-control assertion in main()
 """
 
 import hashlib

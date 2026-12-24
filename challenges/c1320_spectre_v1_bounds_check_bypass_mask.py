@@ -3,6 +3,12 @@
 C1320: Spectre-v1 Speculative Bounds-Check Bypass vs. Constant-Time Index Masking
 ================================================================================
 Demonstrates array-index clamping via branchless `c_ct_clamp_u64` to prevent speculative out-of-bounds gadget reads.
+
+Primitive : spectre v1 bounds check bypass mask
+Technique : C1320: Spectre-v1 Speculative Bounds-Check Bypass vs. Constant-Time Index Masking
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1320_spectre_v1_bounds_check_bypass_mask.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

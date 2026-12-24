@@ -5,6 +5,12 @@ C914: Attribute-Based Encryption (ABE) Collusion Attack
 In naive ABE without per-user randomization t_u, two users with keys
 for Attr_A and Attr_B can combine their keys to satisfy (Attr_A AND Attr_B).
 Control: per-user randomization t_u != t_v prevents key combination (0/5).
+
+Primitive : attribute based encryption collusion test
+Technique : C914: Attribute-Based Encryption (ABE) Collusion Attack
+Target    : kind=attack, scale=toy (local self-contained harness)
+Verifier  : main() assertions in c914_attribute_based_encryption_collusion_test.py
+Control   : per-user randomization t_u != t_v prevents key combination (0/5).
 """
 
 from __future__ import annotations

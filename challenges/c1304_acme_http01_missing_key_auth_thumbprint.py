@@ -12,6 +12,12 @@ Vulnerable behavior:
 
 Fix:
   Strictly verify `hmac.compare_digest(served_body, token + "." + jwk_thumbprint(account_jwk))`.
+
+Primitive : acme http01 missing key auth thumbprint
+Technique : C1304: ACME (RFC 8555) HTTP-01 Missing JWK Thumbprint Binding
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1304_acme_http01_missing_key_auth_thumbprint.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

@@ -1,5 +1,12 @@
 #!/usr/bin/env python3
-"""C1192 [MODEL]: Cache-Bank Conflict / PortSmash SMT Port-Contention Guard."""
+"""C1192 [MODEL]: Cache-Bank Conflict / PortSmash SMT Port-Contention Guard.
+
+Primitive : portsmash cache bank conflict
+Technique : C1192 [MODEL]: Cache-Bank Conflict / PortSmash SMT Port-Contention Guard.
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1192_portsmash_cache_bank_conflict.py
+Control   : see negative-control assertion in main()
+"""
 
 KIND = "model"
 

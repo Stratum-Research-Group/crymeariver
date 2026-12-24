@@ -2,6 +2,12 @@
 
 Implements a macaroon-style chained HMAC-SHA256 capability token where
 delegated sub-agents can only narrow (attenuate) scopes, never widen them.
+
+Primitive : ai agent capability token guard
+Technique : C1339: AI agent capability token with HMAC-SHA256 caveat attenuation.
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1339_ai_agent_capability_token_guard.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

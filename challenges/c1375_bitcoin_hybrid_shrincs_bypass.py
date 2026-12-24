@@ -6,6 +6,12 @@ Models hybrid Bitcoin PQ-upgrade spending (`anthropics/crypto-notes` 000011):
 if a wallet/script accepts an OR-policy (`ecdsa_ok or pq_ok`), an attacker
 who breaks ECDSA alone can spend without a valid SHRINCS PQ signature (`5/5`).
 Enforcing the AND-policy (`ecdsa_ok and pq_ok`) blocks single-leg spends (`0/5`).
+
+Primitive : bitcoin hybrid shrincs bypass
+Technique : C1375: Bitcoin Hybrid P-521 + SHRINCS Single-Leg Spend Bypass
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1375_bitcoin_hybrid_shrincs_bypass.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

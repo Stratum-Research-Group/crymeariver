@@ -2,6 +2,12 @@
 """
 C1218 [MODEL]: Federated Learning Secure-Aggregation Dropout-Mask Threshold Guard.
 Verifies minimum surviving-client threshold t before unmasking aggregate updates.
+
+Primitive : fl secagg dropout mask guard
+Technique : C1218 [MODEL]: Federated Learning Secure-Aggregation Dropout-Mask Threshold Guard.
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1218_fl_secagg_dropout_mask_guard.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

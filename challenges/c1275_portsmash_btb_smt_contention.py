@@ -3,6 +3,12 @@
 Models how a co-scheduled SMT sibling thread infers secret-dependent
 port contention, and verifies that disabling SMT (nosmt) or using
 port-uniform instructions mitigates the leak.
+
+Primitive : portsmash btb smt contention
+Technique : C1275: PortSmash SMT execution-port contention side-channel attack.
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1275_portsmash_btb_smt_contention.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

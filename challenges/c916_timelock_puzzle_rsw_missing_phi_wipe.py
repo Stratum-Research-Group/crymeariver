@@ -5,6 +5,12 @@ C916: RSW Time-Lock Puzzle Missing phi(N) Wipe Shortcut
 In an RSW time-lock puzzle a^{2^T} (mod N), knowing phi(N) = (p-1)(q-1)
 lets an attacker reduce e = 2^T mod phi(N) in O(log T) instead of T squarings.
 Control: wiping (p, q, phi(N)) blocks the modular-exponent shortcut (0/5).
+
+Primitive : timelock puzzle rsw missing phi wipe
+Technique : C916: RSW Time-Lock Puzzle Missing phi(N) Wipe Shortcut
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c916_timelock_puzzle_rsw_missing_phi_wipe.py
+Control   : wiping (p, q, phi(N)) blocks the modular-exponent shortcut (0/5).
 """
 
 from __future__ import annotations

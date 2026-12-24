@@ -5,6 +5,12 @@ C824: Plookup Duplicate Table-Entry / Z(1) == 1 Boundary Guard
 Omitting L_1(X) * (Z(X) - 1) == 0 in Plookup lets a malicious prover
 set Z(X) = 0 everywhere, bypassing lookup-table membership.
 Control: enforcing Z(1) == 1 rejects Z(X) = 0 (0/5).
+
+Primitive : plookup duplicate table entry
+Technique : C824: Plookup Duplicate Table-Entry / Z(1) == 1 Boundary Guard
+Target    : kind=attack, scale=toy (local self-contained harness)
+Verifier  : main() assertions in c824_plookup_duplicate_table_entry.py
+Control   : enforcing Z(1) == 1 rejects Z(X) = 0 (0/5).
 """
 
 from __future__ import annotations

@@ -3,6 +3,12 @@
 C1199 [MODEL]: zkML Fixed-Point Quantization Wraparound & Range-Check Guard.
 Verifies that quantized int8/int16 activations and weights are range-checked
 before modular field arithmetic to prevent wraparound divergence.
+
+Primitive : zkml quantization wraparound guard
+Technique : C1199 [MODEL]: zkML Fixed-Point Quantization Wraparound & Range-Check Guard.
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1199_zkml_quantization_wraparound_guard.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

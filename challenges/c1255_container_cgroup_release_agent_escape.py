@@ -3,6 +3,12 @@
 Models the cgroup v1 notify_on_release + release_agent container escape
 and verifies that dropping CAP_SYS_ADMIN and mounting cgroupfs read-only
 blocks the escape.
+
+Primitive : container cgroup release agent escape
+Technique : C1255: Container cgroup release_agent escape vs CAP_SYS_ADMIN drop guard.
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1255_container_cgroup_release_agent_escape.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

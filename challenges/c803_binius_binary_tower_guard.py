@@ -6,6 +6,12 @@ In Binius, packing GF(2^8) elements into GF(2^128) must enforce
 subfield membership (high tower bits == 0). Omitting the subfield
 check lets out-of-subfield elements corrupt sumcheck packing.
 Control: enforcing x >> 8 == 0 rejects out-of-subfield elements (0/5).
+
+Primitive : binius binary tower guard
+Technique : C803: Binius Binary-Tower Subfield Embedding Guard
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c803_binius_binary_tower_guard.py
+Control   : enforcing x >> 8 == 0 rejects out-of-subfield elements (0/5).
 """
 
 from __future__ import annotations

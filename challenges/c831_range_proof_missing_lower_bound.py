@@ -5,6 +5,12 @@ C831: ZK Range-Proof Missing Lower-Bound Wrap-Around
 Checking only x <= MAX without 0 <= x (or bit-length < k) lets
 negative/wrapped field elements (P - 1) bypass upper-bound-only checks.
 Control: enforcing 0 <= x <= MAX rejects negative/wrapped values (0/5).
+
+Primitive : range proof missing lower bound
+Technique : C831: ZK Range-Proof Missing Lower-Bound Wrap-Around
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c831_range_proof_missing_lower_bound.py
+Control   : enforcing 0 <= x <= MAX rejects negative/wrapped values (0/5).
 """
 
 from __future__ import annotations

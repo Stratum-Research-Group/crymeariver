@@ -2,6 +2,12 @@
 """
 C1222 [MODEL]: Zenbleed / Inception Speculative Return-Stack Buffer (RSB) Guard.
 Verifies RSB stuffing / SRSO mitigation on VMEXIT and kernel-entry boundaries.
+
+Primitive : zenbleed inception ret guard
+Technique : C1222 [MODEL]: Zenbleed / Inception Speculative Return-Stack Buffer (RSB) Guard.
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1222_zenbleed_inception_ret_guard.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

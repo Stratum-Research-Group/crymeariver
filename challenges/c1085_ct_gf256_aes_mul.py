@@ -6,6 +6,12 @@ Exhaustively verifies the branchless, table-free C++20 `c_ct_gf256_mul(a, b)`
 kernel over all 65,536 `(a, b)` pairs in `[0, 255]^2` against reference
 Rijndael GF(2^8) multiplication (polynomial `x^8 + x^4 + x^3 + x + 1`),
 confirming cache-timing-immune constant-time field arithmetic.
+
+Primitive : ct gf256 aes mul
+Technique : C1085: Constant-Time C++20 Table-Free AES GF(2^8) Multiplication
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1085_ct_gf256_aes_mul.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

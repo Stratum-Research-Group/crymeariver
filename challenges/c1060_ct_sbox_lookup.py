@@ -4,6 +4,12 @@ C1060: Constant-Time C++20 AES S-Box Lookup (`c_sbox_ct_lookup`) Verification.
 Verifies the branchless 256-entry full-table scan in libcrypto_kernels.so
 matches the AES S-Box across all 256 inputs (0..255) and exhibits constant-time
 behavior (idx=0 vs idx=255 timing ratio ~ 1.0x).
+
+Primitive : ct sbox lookup
+Technique : C1060: Constant-Time C++20 AES S-Box Lookup (`c_sbox_ct_lookup`) Verification.
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1060_ct_sbox_lookup.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

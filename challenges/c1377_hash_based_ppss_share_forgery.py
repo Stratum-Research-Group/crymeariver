@@ -7,6 +7,12 @@ Models Hash-Based Proactive/Threshold Password-Protected Secret Sharing
 secret from server shares without verifying each share's hash commitment
 `H(server_id || share)`, a corrupted server can inject a forged share
 (`5/5`). Verifying the hash commitment rejects forged shares (`0/5`).
+
+Primitive : hash based ppss share forgery
+Technique : C1377: Hash-Based PPSS Share Forgery Attack
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1377_hash_based_ppss_share_forgery.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

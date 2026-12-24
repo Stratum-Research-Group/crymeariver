@@ -4,6 +4,12 @@ C975: TLS X.509 Wildcard Matching (RFC 6125) Multi-Label Bypass
 ===============================================================
 Naive suffix matching allows '*.example.com' to match 'a.b.example.com'.
 Control: RFC 6125 single-leftmost-label matching rejects multi-label matches (0/5).
+
+Primitive : tls wildcard rfc6125
+Technique : C975: TLS X.509 Wildcard Matching (RFC 6125) Multi-Label Bypass
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c975_tls_wildcard_rfc6125.py
+Control   : RFC 6125 single-leftmost-label matching rejects multi-label matches (0/5).
 """
 
 from __future__ import annotations

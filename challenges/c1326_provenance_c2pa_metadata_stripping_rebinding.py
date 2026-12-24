@@ -9,6 +9,12 @@ media payload, an attacker can transplant a genuine camera-signed manifest onto
 a deepfake/edited image!
 Fix: always recompute the asset hard-binding SHA-256 hash and verify it matches
 the signed C2PA manifest assertion.
+
+Primitive : provenance c2pa metadata stripping rebinding
+Technique : C1326: C2PA Cryptographic Media Provenance Stripping & Asset-Hash Rebinding
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1326_provenance_c2pa_metadata_stripping_rebinding.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

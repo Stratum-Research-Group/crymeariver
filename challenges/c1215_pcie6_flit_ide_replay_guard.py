@@ -2,6 +2,12 @@
 """
 C1215 [MODEL]: PCIe 6.0 Flit-Mode IDE Link-Stream Anti-Replay Guard.
 Verifies monotonic Flit-mode IDE sequence numbers and stream-ID binding.
+
+Primitive : pcie6 flit ide replay guard
+Technique : C1215 [MODEL]: PCIe 6.0 Flit-Mode IDE Link-Stream Anti-Replay Guard.
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1215_pcie6_flit_ide_replay_guard.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

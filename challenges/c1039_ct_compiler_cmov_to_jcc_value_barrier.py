@@ -8,6 +8,12 @@ constant-time bitmasks / value barriers and verified at the machine-code level.
 This challenge verifies that `crymeariver_cli.py verify-ct-asm` passes with
 0 conditional jumps (`0 jcc`) across all 28 scalar `c_ct_*` symbols in
 `libcrypto_kernels.so`.
+
+Primitive : ct compiler cmov to jcc value barrier
+Technique : C1039: Compiler-Introduced Branching (`cmov` -> `jcc`) vs. Value-Barrier CT Gate
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1039_ct_compiler_cmov_to_jcc_value_barrier.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

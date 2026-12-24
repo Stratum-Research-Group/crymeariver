@@ -3,6 +3,12 @@
 C1182: Ethereum `ecrecover` Returning `0x0` Address Bypass
 =========================================================
 When `ecrecover` fails on an invalid signature it returns `address(0)`; comparing against an uninitialized `owner == address(0)` grants admin! Fix: `require(signer != address(0))`.
+
+Primitive : ethereum ecrecover zero address bypass
+Technique : C1182: Ethereum `ecrecover` Returning `0x0` Address Bypass
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1182_ethereum_ecrecover_zero_address_bypass.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

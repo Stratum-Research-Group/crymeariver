@@ -7,6 +7,12 @@ Models Halderman et al. cold-boot attack: DRAM bits decay asymmetrically
 loss. Combining 7 redundant/decayed copies of an AES-128 key via bitwise
 majority vote recovers the full 128-bit key 5/5 times. Zeroizing DRAM on
 suspend / SME encryption reduces recovery to 0/5.
+
+Primitive : cold boot dram remanence attack
+Technique : C1358: Cold-Boot DRAM Remanence Key-Schedule Recovery Attack
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1358_cold_boot_dram_remanence_attack.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

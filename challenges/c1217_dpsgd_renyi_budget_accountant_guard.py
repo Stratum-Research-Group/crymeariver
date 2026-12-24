@@ -2,6 +2,12 @@
 """
 C1217 [MODEL]: DP-SGD Renyi Differential Privacy (RDP) Budget Accountant Guard.
 Verifies that cumulative privacy-loss epsilon stays within the configured cap.
+
+Primitive : dpsgd renyi budget accountant guard
+Technique : C1217 [MODEL]: DP-SGD Renyi Differential Privacy (RDP) Budget Accountant Guard.
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1217_dpsgd_renyi_budget_accountant_guard.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

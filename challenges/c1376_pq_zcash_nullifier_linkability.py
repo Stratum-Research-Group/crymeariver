@@ -6,6 +6,12 @@ Models PQ-Zcash shielded transactions (`anthropics/crypto-notes` 000012):
 if the nullifier PRF `nf = H(nk || rho)` omits `pool_id` domain separation,
 spending a note in two different pools/epochs produces identical nullifiers,
 linking shielded spends (`5/5`). Binding `pool_id` into `nf` isolates pools (`0/5`).
+
+Primitive : pq zcash nullifier linkability
+Technique : C1376: PQ-Zcash Shielded Nullifier Cross-Pool Linkability Attack
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1376_pq_zcash_nullifier_linkability.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

@@ -3,6 +3,12 @@
 Verifies a Sigstore-style checkpoint note (origin, tree size, root hash)
 against a threshold of distinct Ed25519 witness cosignatures, and rejects
 tampered root hashes or insufficient cosignatures.
+
+Primitive : sigstore tlog checkpoint cosig guard
+Technique : C1335: Sigstore transparency log checkpoint Ed25519 cosignature verification.
+Target    : kind=model, scale=library (local self-contained harness)
+Verifier  : main() assertions in c1335_sigstore_tlog_checkpoint_cosig_guard.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

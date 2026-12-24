@@ -8,6 +8,12 @@ public keys, substitutes her own ephemeral key, and decrypts/re-encrypts
 traffic transparently:
 - Attack: `20/20` unauthenticated X25519 sessions intercepted by MITM.
 - Control: `0/20` Ed25519-authenticated X25519 sessions accept substituted keys.
+
+Primitive : dh unauthenticated mitm
+Technique : C1012: Unauthenticated Diffie-Hellman Active MITM Attack
+Target    : kind=attack, scale=library (local self-contained harness)
+Verifier  : main() assertions in c1012_dh_unauthenticated_mitm.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

@@ -11,6 +11,12 @@ hash chains (including WOTS+ base-16 checksum chains) to forge a valid signature
 on an unqueried target root M_target (5/5), contrasted with a verify-before-release
 countermeasure negative control (0/5).
 Seeds: [17, 34, 51, 68, 85].
+
+Primitive : slh dsa wots fault
+Technique : C1134: SLH-DSA / SPHINCS+ Faulted WOTS+ Chain Grafting Forgery vs Self-Verify Control.
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1134_slh_dsa_wots_fault.py
+Control   : see negative-control assertion in main()
 """
 
 import hashlib

@@ -6,6 +6,12 @@ Models WireGuard Sec. 5.3: under load, a responder must verify `mac2 =
 HMAC(cookie, msg)` bound to the sender's IP. If the responder skips `mac2`
 verification under load, spoofed-IP initiation packets are accepted (`5/5`);
 verifying `mac2` rejects forged packets (`0/5`).
+
+Primitive : wireguard cookie mac2 under load dos
+Technique : C951: WireGuard Under-Load Cookie (mac2) Verification Bypass
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c951_wireguard_cookie_mac2_under_load_dos.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

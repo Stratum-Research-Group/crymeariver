@@ -7,6 +7,12 @@ verifying version_information in encrypted transport_parameters lets
 a MITM downgrade QUIC v2 to v1.
 Control: authenticating version_information in transport_parameters rejects
 forged downgrades (0/5).
+
+Primitive : quic version negotiation downgrade
+Technique : C966: QUIC Version-Negotiation Downgrade Attack (RFC 9368)
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c966_quic_version_negotiation_downgrade.py
+Control   : authenticating version_information in transport_parameters rejects
 """
 
 from __future__ import annotations

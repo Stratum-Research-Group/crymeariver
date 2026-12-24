@@ -5,6 +5,12 @@ C858: Groth16 Rerandomisation Malleability (r*A, r^{-1}*B, C)
 Given a valid Groth16 proof (A, B, C), rescaling A' = r*A, B' = r^{-1}*B
 for any r != 1 produces a distinct proof that still satisfies e(A', B') == e(A, B).
 Control: strict proof-tuple pinning rejects rescaled proofs (0/5).
+
+Primitive : groth16 rerandomisation malleability
+Technique : C858: Groth16 Rerandomisation Malleability (r*A, r^{-1}*B, C)
+Target    : kind=attack, scale=toy (local self-contained harness)
+Verifier  : main() assertions in c858_groth16_rerandomisation_malleability.py
+Control   : strict proof-tuple pinning rejects rescaled proofs (0/5).
 """
 
 from __future__ import annotations

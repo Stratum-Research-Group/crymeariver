@@ -5,6 +5,12 @@ C840: PLONK Permutation Copy-Constraint Z(1) == 1 Omission
 Omitting L_1(X) * (Z(X) - 1) == 0 in PLONK lets a malicious prover
 set Z(X) = 0 everywhere, bypassing copy constraints.
 Control: enforcing Z(1) == 1 rejects Z(X) = 0 (0/5).
+
+Primitive : plonk permutation copy constraint missing
+Technique : C840: PLONK Permutation Copy-Constraint Z(1) == 1 Omission
+Target    : kind=attack, scale=toy (local self-contained harness)
+Verifier  : main() assertions in c840_plonk_permutation_copy_constraint_missing.py
+Control   : enforcing Z(1) == 1 rejects Z(X) = 0 (0/5).
 """
 
 from __future__ import annotations

@@ -4,6 +4,12 @@ C1089: Constant-Time C++20 64-bit Parity (`c_ct_parity_u64`)
 ===========================================================
 Verifies the branchless C++20 XOR-fold `c_ct_parity_u64(uint64_t x)` kernel
 across edge values and 10,000 random 64-bit integers against `x.bit_count() & 1`.
+
+Primitive : ct parity u64 branchless
+Technique : C1089: Constant-Time C++20 64-bit Parity (`c_ct_parity_u64`)
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1089_ct_parity_u64_branchless.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

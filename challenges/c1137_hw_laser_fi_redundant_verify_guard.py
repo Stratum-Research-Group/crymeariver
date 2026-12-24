@@ -2,6 +2,12 @@
 """
 C1137 [MODEL]: Hardware Laser Fault-Injection Redundant-Execution Guard.
 Verifies that duplicated AES/ECC computations produce identical outputs.
+
+Primitive : hw laser fi redundant verify guard
+Technique : C1137 [MODEL]: Hardware Laser Fault-Injection Redundant-Execution Guard.
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1137_hw_laser_fi_redundant_verify_guard.py
+Control   : see negative-control assertion in main()
 """
 
 import hmac

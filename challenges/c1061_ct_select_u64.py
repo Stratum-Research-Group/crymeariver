@@ -3,6 +3,12 @@
 C1061: Constant-Time C++20 `c_select_u64_ct` Conditional-Select Kernel.
 Verifies branchless 64-bit constant-time select (cond=0 -> a, cond=1 -> b)
 across 10,000 random pairs in libcrypto_kernels.so.
+
+Primitive : ct select u64
+Technique : C1061: Constant-Time C++20 `c_select_u64_ct` Conditional-Select Kernel.
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1061_ct_select_u64.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

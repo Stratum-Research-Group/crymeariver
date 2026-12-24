@@ -3,6 +3,12 @@
 Verifies a WebAuthn assertion over authData || sha256(clientDataJSON) using
 P-256 ECDSA (cryptography), checks RP ID hash and UP/UV flags, and rejects
 cloned authenticators with non-increasing signCount.
+
+Primitive : webauthn backup signcount guard
+Technique : C1340: WebAuthn P-256 assertion verification and signCount monotonicity guard.
+Target    : kind=model, scale=library (local self-contained harness)
+Verifier  : main() assertions in c1340_webauthn_backup_signcount_guard.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

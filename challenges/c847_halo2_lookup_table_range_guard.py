@@ -5,6 +5,12 @@ C847: Halo2 Lookup-Table Range-Check Guard
 Omitting lookup-table membership (val in table) in Halo2 lets a
 malicious prover supply out-of-range values val >= table_max.
 Control: enforcing val in table rejects out-of-range values (0/5).
+
+Primitive : halo2 lookup table range guard
+Technique : C847: Halo2 Lookup-Table Range-Check Guard
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c847_halo2_lookup_table_range_guard.py
+Control   : enforcing val in table rejects out-of-range values (0/5).
 """
 
 from __future__ import annotations

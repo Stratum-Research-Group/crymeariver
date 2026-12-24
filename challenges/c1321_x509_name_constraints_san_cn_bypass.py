@@ -9,6 +9,12 @@ cert with `CN=app.corp.internal` and `SAN=DNS:bank.example.com` that passes
 constraint checks yet matches `bank.example.com`.
 Fix: per RFC 5280 Section 4.2.1.10, validate EVERY SAN dNSName against all
 permitted/excluded Name Constraints (and ignore CN when SAN is present).
+
+Primitive : x509 name constraints san cn bypass
+Technique : C1321: X.509 Name Constraints Bypass via CN-Only / SAN Confusion
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1321_x509_name_constraints_san_cn_bypass.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

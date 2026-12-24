@@ -5,6 +5,12 @@ C1120: FIPS 140-3 HSM Physical Tamper Zeroization Invariant
 On physical tamper-mesh trigger, FIPS 140-3 Level 3/4 HSMs must immediately
 overwrite all Critical Security Parameters (CSPs) using anti-DSE zeroization
 (`c_ct_secure_zeroize`).
+
+Primitive : hsm zeroize tamper mesh key destruction
+Technique : C1120: FIPS 140-3 HSM Physical Tamper Zeroization Invariant
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1120_hsm_zeroize_tamper_mesh_key_destruction.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

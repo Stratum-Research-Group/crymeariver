@@ -9,6 +9,12 @@ Demonstrates two classic Double Ratchet implementation bugs:
   counter `N`.
 - Control: Enforcing `MAX_SKIP = 100` + deleting each skipped message key
   immediately upon consumption blocks both replay and DoS (`0/20`).
+
+Primitive : double ratchet skip replay
+Technique : C1013: Signal Double Ratchet — Skipped-Message Key Exhaustion & Replay Desync
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1013_double_ratchet_skip_replay.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

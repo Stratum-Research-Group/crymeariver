@@ -3,6 +3,12 @@
 Shows that U+212A ('K') bypasses a naive pre-normalization check against
 'Key', whereas unicodedata.normalize('NFKC', ...) canonicalizes it before
 HMAC/allowlist comparison.
+
+Primitive : unicode nfkc kelvin auth bypass
+Technique : C1273: Unicode NFKC Kelvin sign (U+212A) auth/allowlist bypass attack.
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1273_unicode_nfkc_kelvin_auth_bypass.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

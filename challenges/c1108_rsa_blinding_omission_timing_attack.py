@@ -2,6 +2,12 @@
 
 Demonstrates RSA ciphertext blinding c' = c * r^e mod n, m = m' * r^-1 mod n
 recovering the exact plaintext while masking the modular exponentiation input.
+
+Primitive : rsa blinding omission timing attack
+Technique : C1108: RSA blinding omission timing attack vs r^e blinding guard.
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1108_rsa_blinding_omission_timing_attack.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

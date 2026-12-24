@@ -3,6 +3,12 @@
 Models an MLS TreeKEM group epoch hash that binds the ratchet tree root
 and unmerged_leaves list, showing that omitting unmerged_leaves causes
 epoch desync while binding them detects the mismatch.
+
+Primitive : mls treekem unmerged leaf desync attack
+Technique : C1000: MLS TreeKEM unmerged-leaf epoch transcript desync attack.
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1000_mls_treekem_unmerged_leaf_desync_attack.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

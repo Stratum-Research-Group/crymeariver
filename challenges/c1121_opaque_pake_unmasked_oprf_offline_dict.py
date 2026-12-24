@@ -15,6 +15,12 @@ Fix:
   Enforce fresh CSPRNG multiplicative blinding `r in [2, Q-1]` on every
   OPRF request so the server's view `H(pw)^r` is uniformly random and
   unlinkable across sessions and users.
+
+Primitive : opaque pake unmasked oprf offline dict
+Technique : C1121: OPAQUE / OPRF Unblinded Client Offline Dictionary & Linkability
+Target    : kind=attack, scale=toy (local self-contained harness)
+Verifier  : main() assertions in c1121_opaque_pake_unmasked_oprf_offline_dict.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

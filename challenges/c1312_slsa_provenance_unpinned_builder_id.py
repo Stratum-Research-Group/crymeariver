@@ -6,6 +6,12 @@ End-to-end signed-envelope simulation demonstrating acceptance of an
 unvalidated claim (`BUILDER=evil-ci|DIGEST=abc`) when only the outer cryptographic
 signature is checked, vs. strict policy + signature verification accepting
 only `BUILDER=slsa-github-gen|DIGEST=abc`.
+
+Primitive : slsa provenance unpinned builder id
+Technique : C1312: SLSA Build Provenance Unpinned builder.id Spoofing
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1312_slsa_provenance_unpinned_builder_id.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

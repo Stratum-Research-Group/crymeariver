@@ -12,6 +12,12 @@ Vulnerable behavior:
 
 Fix:
   Always verify `pow(s, e, N) == m` before releasing any RSA-CRT signature.
+
+Primitive : bellcore single bit fault factors rsa
+Technique : C1128: Flipping ONE Single Bit in RAM Factors a Full RSA Key (Bellcore CRT Fault)
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1128_bellcore_single_bit_fault_factors_rsa.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

@@ -5,6 +5,12 @@ C985: CRIME / BREACH Compression-Oracle Secret Recovery
 Compressing secret || guess with zlib leaks matching prefixes via
 shorter compressed ciphertext length.
 Control: disabling compression leaks 0 length bits (0/5).
+
+Primitive : crime breach compression oracle secret recovery
+Technique : C985: CRIME / BREACH Compression-Oracle Secret Recovery
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c985_crime_breach_compression_oracle_secret_recovery.py
+Control   : disabling compression leaks 0 length bits (0/5).
 """
 
 from __future__ import annotations

@@ -2,6 +2,12 @@
 
 Contrasts an early-exit Berlekamp-Massey decoder (leaking zero-syndrome
 error weight) with a fixed-iteration (2*t) constant-time decoder.
+
+Primitive : mceliece berlekamp massey timing
+Technique : C1055: Classic McEliece Berlekamp-Massey syndrome-decoding timing leak.
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1055_mceliece_berlekamp_massey_timing.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

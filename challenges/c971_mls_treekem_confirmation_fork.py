@@ -6,6 +6,12 @@ Omitting confirmation_tag verification in MLS (RFC 9420) allows
 silent group-state forks across members.
 Control: verifying confirmation_tag = MAC(conf_key, transcript_hash)
 rejects forked states (0/5).
+
+Primitive : mls treekem confirmation fork
+Technique : C971: MLS TreeKEM confirmation_tag Fork Detection
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c971_mls_treekem_confirmation_fork.py
+Control   : verifying confirmation_tag = MAC(conf_key, transcript_hash)
 """
 
 from __future__ import annotations

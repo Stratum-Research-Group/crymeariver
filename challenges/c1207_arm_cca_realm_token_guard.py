@@ -3,6 +3,12 @@
 C1207 [MODEL]: Arm CCA / Realm `COSE_Sign1` Attestation Challenge & RIM/REM Guard.
 Verifies Realm Initial Measurement (RIM) allowlisting and 64-byte challenge nonce
 binding in Arm CCA attestation tokens.
+
+Primitive : arm cca realm token guard
+Technique : C1207 [MODEL]: Arm CCA / Realm `COSE_Sign1` Attestation Challenge & RIM/REM Guard.
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1207_arm_cca_realm_token_guard.py
+Control   : see negative-control assertion in main()
 """
 
 import hmac

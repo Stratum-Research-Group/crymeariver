@@ -6,6 +6,12 @@ If a PSI-CA sender omits uniqueness and minimum-size checks on the
 receiver's set Y, a malicious receiver can submit Y = [x_target] to
 test membership x_target in X.
 Control: enforcing len(set(Y)) == len(Y) and len(Y) >= min_size blocks it (0/5).
+
+Primitive : mpc psi ca malicious receiver size probe
+Technique : C882: MPC PSI-CA Malicious Receiver Duplicate/Size Probe
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c882_mpc_psi_ca_malicious_receiver_size_probe.py
+Control   : enforcing len(set(Y)) == len(Y) and len(Y) >= min_size blocks it (0/5).
 """
 
 from __future__ import annotations

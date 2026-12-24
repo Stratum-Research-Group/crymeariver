@@ -5,6 +5,12 @@ C846: Groth16 IC Length-Match Guard
 In Groth16, len(pub_inputs) + 1 must equal len(vk.IC). Omitting this
 length check lets a prover supply truncated or extra public inputs.
 Control: enforcing len(pub_inputs) + 1 == len(vk.IC) rejects mismatches (0/5).
+
+Primitive : groth16 ic length match guard
+Technique : C846: Groth16 IC Length-Match Guard
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c846_groth16_ic_length_match_guard.py
+Control   : enforcing len(pub_inputs) + 1 == len(vk.IC) rejects mismatches (0/5).
 """
 
 from __future__ import annotations

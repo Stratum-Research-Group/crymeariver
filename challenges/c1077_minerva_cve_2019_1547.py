@@ -9,6 +9,12 @@ Demonstrates the Jancar-Sedlacek-Svenda-Sys (CHES 2020) Minerva attack:
   and recovers the exact private key `d` via LLL (`5/5` keys recovered).
 - Control: Fixed-length scalar blinding (`k_blind = k + N`) always executes
   identical bit-length iterations, eliminating bit-length filtering (`0/5`).
+
+Primitive : minerva cve 2019 1547
+Technique : C1077: Minerva (CVE-2019-1547) — ECDSA Nonce Bit-Length Timing Side-Channel
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1077_minerva_cve_2019_1547.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

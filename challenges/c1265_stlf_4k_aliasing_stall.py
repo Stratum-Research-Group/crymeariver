@@ -2,6 +2,12 @@
 
 Detects 4K-aliasing ((store_addr & 0xFFF) == (load_addr & 0xFFF)) that
 causes microarchitectural STLF stalls leaking secret-dependent address bits.
+
+Primitive : stlf 4k aliasing stall
+Technique : C1265: Store-to-load forwarding (STLF) 4K-aliasing timing stall attack.
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1265_stlf_4k_aliasing_stall.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

@@ -3,6 +3,12 @@
 Computes the TLS 1.3 PSK binder = HMAC-SHA256(binder_key, H(ClientHello))
 and verifies across 5 seeded ClientHello transcripts that tampering fails
 hmac.compare_digest.
+
+Primitive : tls13 psk binder truncation attack
+Technique : C1008: TLS 1.3 PSK binder truncation/mismatch attack + RFC 8448 key schedule.
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1008_tls13_psk_binder_truncation_attack.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

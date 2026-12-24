@@ -3,6 +3,12 @@
 C1098: Marvin Attack (CVE-2023-46218) Constant-Time PKCS#1 v1.5 Bleichenbacher Regression
 ========================================================================================
 Tiny branch/cache timing differences in PKCS#1 v1.5 unpadding revive Bleichenbacher's oracle 25 years later; fix: fully branchless constant-time implicit rejection or RSA-OAEP.
+
+Primitive : rsa marvin pkcs1 v15 timing oracle
+Technique : C1098: Marvin Attack (CVE-2023-46218) Constant-Time PKCS#1 v1.5 Bleichenbacher Regression
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1098_rsa_marvin_pkcs1_v15_timing_oracle.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

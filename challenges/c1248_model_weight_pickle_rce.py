@@ -3,6 +3,12 @@
 Demonstrates that an unguarded pickle-style opcode stream containing REDUCE
 triggers arbitrary execution, whereas an HMAC-SHA256-verified SafeTensors-style
 JSON header with strict dtype allowlist rejects executable payloads.
+
+Primitive : model weight pickle rce
+Technique : C1248: Model weight pickle RCE vs HMAC-verified SafeTensors header.
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1248_model_weight_pickle_rce.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

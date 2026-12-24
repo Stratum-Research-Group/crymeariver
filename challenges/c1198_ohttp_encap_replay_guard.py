@@ -3,6 +3,12 @@
 C1198 [MODEL]: Oblivious HTTP (RFC 9458) Gateway HPKE Encapsulated-Key Replay Guard.
 Verifies single-use HPKE encapsulated-key (enc) tracking at the OHTTP gateway
 to block cross-relay request replay.
+
+Primitive : ohttp encap replay guard
+Technique : C1198 [MODEL]: Oblivious HTTP (RFC 9458) Gateway HPKE Encapsulated-Key Replay Guard.
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1198_ohttp_encap_replay_guard.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

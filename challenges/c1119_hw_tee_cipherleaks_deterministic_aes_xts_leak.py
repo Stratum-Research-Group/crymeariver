@@ -7,6 +7,12 @@ an untrusted hypervisor observing repeated writes to the same guest physical
 address can detect whether two plaintext blocks are identical (`C_t1 == C_t2`)
 and infer secret branch outcomes inside the confidential VM!
 Fix: use constant-time / memory-oblivious writes or randomized per-write tweaks.
+
+Primitive : hw tee cipherleaks deterministic aes xts leak
+Technique : C1119: AMD SEV-SNP Cipherleaks Deterministic Ciphertext Equality Side-Channel
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1119_hw_tee_cipherleaks_deterministic_aes_xts_leak.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

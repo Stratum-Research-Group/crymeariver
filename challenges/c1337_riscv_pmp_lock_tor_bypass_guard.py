@@ -3,6 +3,12 @@
 Models priority-ordered RISC-V Physical Memory Protection (PMP) entries with
 TOR (Top-of-Range) and NAPOT (Naturally Aligned Power-of-Two) decoding,
 enforcing that locked (L=1) entries cannot be overwritten before reset.
+
+Primitive : riscv pmp lock tor bypass guard
+Technique : C1337: RISC-V PMP lock-bit and TOR/NAPOT range-matching enforcement.
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1337_riscv_pmp_lock_tor_bypass_guard.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

@@ -2,6 +2,12 @@
 """
 C1236 [MODEL]: Hardware PUF Helper-Data Fuzzy-Extractor MAC Integrity Guard.
 Verifies HMAC-SHA256 authentication of PUF helper data before syndrome decoding.
+
+Primitive : puf helper data mac guard
+Technique : C1236 [MODEL]: Hardware PUF Helper-Data Fuzzy-Extractor MAC Integrity Guard.
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1236_puf_helper_data_mac_guard.py
+Control   : see negative-control assertion in main()
 """
 
 import hashlib

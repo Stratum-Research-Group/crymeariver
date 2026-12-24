@@ -2,6 +2,12 @@
 
 Models across 5 seeded SAML assertions how binding the Ed25519 signature
 to the exact evaluated element digest blocks XSW assertion substitution.
+
+Primitive : saml xsw wrapping attack
+Technique : C1343: SAML XML Signature Wrapping (XSW) assertion-binding attack.
+Target    : kind=attack, scale=library (local self-contained harness)
+Verifier  : main() assertions in c1343_saml_xsw_wrapping_attack.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

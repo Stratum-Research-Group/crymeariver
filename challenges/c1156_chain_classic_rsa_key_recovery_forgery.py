@@ -8,6 +8,12 @@ End-to-end 4-stage classic RSA/CBC chain:
   3. Bleichenbacher e=3 signature forgery (C23) forges cube-root token on lax verifier.
   4. AES-CBC padding oracle (C18) recovers plaintext byte via PKCS#7 oracle.
 Mitigation: proves fixing ANY single stage breaks the end-to-end chain.
+
+Primitive : chain classic rsa key recovery forgery
+Technique : C1156: Classic Chain — Legacy RSA Key-Recovery & Forgery (C14->C816->C287->C18)
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1156_chain_classic_rsa_key_recovery_forgery.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

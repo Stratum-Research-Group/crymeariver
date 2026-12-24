@@ -6,6 +6,12 @@ In Noise IK, if a responder accepts an all-zero ephemeral key re = 0
 (skipping ee DH validation), an attacker with static key s can
 impersonate any initiator (KCI).
 Control: rejecting re == 0 (all-zero) blocks KCI impersonation (0/5).
+
+Primitive : noise protocol ik kci ephemeral binding
+Technique : C950: Noise Protocol IK KCI Ephemeral-Key Binding Guard
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c950_noise_protocol_ik_kci_ephemeral_binding.py
+Control   : rejecting re == 0 (all-zero) blocks KCI impersonation (0/5).
 """
 
 from __future__ import annotations

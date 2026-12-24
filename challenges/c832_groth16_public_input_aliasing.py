@@ -5,6 +5,12 @@ C832: Groth16 Public-Input Field Aliasing (x >= P)
 Omitting the < P range check on Groth16 public inputs lets a prover
 supply x_aliased = x + P that wraps to x mod P.
 Control: enforcing x < P rejects aliased public inputs (0/5).
+
+Primitive : groth16 public input aliasing
+Technique : C832: Groth16 Public-Input Field Aliasing (x >= P)
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c832_groth16_public_input_aliasing.py
+Control   : enforcing x < P rejects aliased public inputs (0/5).
 """
 
 from __future__ import annotations

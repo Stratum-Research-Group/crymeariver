@@ -7,6 +7,12 @@ of three 24-bit limbs per entry) from the Falcon reference implementation
 Contrasts a vulnerable early-exit RCDT scan (whose iteration count leaks sample
 magnitude z) against Falcon's constant-time full-table 18-entry borrow scan
 across 2000 random 72-bit inputs and boundary probes covering all z in 0..18.
+
+Primitive : falcon gaussian sampler timing
+Technique : C1104 [MODEL]: Falcon Half-Gaussian Sampler Timing & Constant-Time 72-Bit RCDT Scan.
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1104_falcon_gaussian_sampler_timing.py
+Control   : see negative-control assertion in main()
 """
 
 import random

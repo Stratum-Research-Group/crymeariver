@@ -6,6 +6,12 @@ Verifies the branchless SWAR C++20 `c_ct_bswap64` and `c_ct_popcount64` kernels
 in `crypto_kernels.cpp` against Python reference implementations over:
 - `10,000` random 64-bit unsigned integers.
 - `7` boundary values (`0`, `1`, `0xFF`, `1<<63`, `0x0123456789ABCDEF`, `0x5555...`, `2^64-1`).
+
+Primitive : ct bswap popcount64
+Technique : C1072: Constant-Time SWAR 64-Bit Byte-Swap & Popcount (c_ct_bswap64 / popcount64)
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1072_ct_bswap_popcount64.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

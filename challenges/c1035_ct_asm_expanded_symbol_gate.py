@@ -6,6 +6,12 @@ Runs `crymeariver_cli.py verify-ct-asm` over `libcrypto_kernels.so` to
 assert that all 21 scalar `c_ct_*` symbols (including Kyber Barrett/NTT,
 Dilithium reduction, GF(2^8) multiplication, ChaCha20 QR, and 64-bit
 clamping/comparators) compile with zero conditional jump (`jcc`) instructions.
+
+Primitive : ct asm expanded symbol gate
+Technique : C1035: Expanded C++20 Constant-Time Assembly Gate (21 Scalar Symbols, 0 jcc)
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1035_ct_asm_expanded_symbol_gate.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

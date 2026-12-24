@@ -6,6 +6,12 @@ In Free-XOR with point-and-permute, Delta must have LSB(Delta) == 1
 so that W_0 and W_1 = W_0 ^ Delta have opposite color bits.
 If LSB(Delta) == 0, both labels share the same color bit.
 Control: enforcing Delta |= 1 guarantees opposite color bits (0/5).
+
+Primitive : garbled circuits free xor delta lsb
+Technique : C880: Garbled Circuits Free-XOR Delta LSB == 0 Leak
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c880_garbled_circuits_free_xor_delta_lsb.py
+Control   : enforcing Delta |= 1 guarantees opposite color bits (0/5).
 """
 
 from __future__ import annotations

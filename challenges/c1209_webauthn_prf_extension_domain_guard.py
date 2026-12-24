@@ -2,6 +2,12 @@
 """
 C1209 [MODEL]: WebAuthn PRF Extension Key-Separation & RP-ID Domain Guard.
 Verifies distinct HKDF-style key derivation across distinct RP-IDs and salts.
+
+Primitive : webauthn prf extension domain guard
+Technique : C1209 [MODEL]: WebAuthn PRF Extension Key-Separation & RP-ID Domain Guard.
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1209_webauthn_prf_extension_domain_guard.py
+Control   : see negative-control assertion in main()
 """
 
 import hashlib

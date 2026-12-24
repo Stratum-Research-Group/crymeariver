@@ -3,6 +3,12 @@
 C1183: ERC-2612 `permit()` Missing Nonce Increment Replay
 ========================================================
 Forgetting `nonces[owner]++` lets a spender replay a single off-chain permit infinitely; fix: increment nonce atomically.
+
+Primitive : erc2612 permit missing nonce replay
+Technique : C1183: ERC-2612 `permit()` Missing Nonce Increment Replay
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1183_erc2612_permit_missing_nonce_replay.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

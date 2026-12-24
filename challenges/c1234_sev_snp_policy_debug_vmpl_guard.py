@@ -3,6 +3,12 @@
 C1234 [MODEL]: AMD SEV-SNP `SNP_REPORT` `POLICY.DEBUG == 0` & `VMPL == 0` Guard.
 Verifies that production SEV-SNP attestation rejects debuggable guests and
 non-zero VMPL privilege levels.
+
+Primitive : sev snp policy debug vmpl guard
+Technique : C1234 [MODEL]: AMD SEV-SNP `SNP_REPORT` `POLICY.DEBUG == 0` & `VMPL == 0` Guard.
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1234_sev_snp_policy_debug_vmpl_guard.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

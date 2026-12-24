@@ -6,6 +6,12 @@ End-to-end signed-envelope simulation demonstrating acceptance of an
 unvalidated claim (`MRENCLAVE=attacker_enclave_hash`) when only the outer cryptographic
 signature is checked, vs. strict policy + signature verification accepting
 only `MRENCLAVE=expected_prod_hash`.
+
+Primitive : sgx enclave missing mrenclave check
+Technique : C1314: TEE / SGX Remote Attestation Missing MRENCLAVE Pinning
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1314_sgx_enclave_missing_mrenclave_check.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

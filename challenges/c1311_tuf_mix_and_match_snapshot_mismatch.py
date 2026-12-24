@@ -7,6 +7,12 @@ Across 5 seeds, pairs a stale `targets.json` (v1) with a newer `snapshot.json`
 accepts mismatched package metadata (5/5), contrasted with strict snapshot
 SHA-256 binding negative control (0/5).
 Seeds: [542, 543, 544, 545, 546].
+
+Primitive : tuf mix and match snapshot mismatch
+Technique : C1311: TUF Mix-and-Match Attack Without Snapshot Metadata Binding
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1311_tuf_mix_and_match_snapshot_mismatch.py
+Control   : see negative-control assertion in main()
 """
 
 import hashlib

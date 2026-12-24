@@ -5,6 +5,12 @@ C963: QUIC (RFC 9000) Pre-Validation 3x Amplification Guard
 Before validating a client's address, a QUIC server must send at most
 3 * bytes_received bytes. Exceeding 3x enables UDP reflection amplification.
 Control: enforcing bytes_sent <= 3 * bytes_received blocks amplification (0/5).
+
+Primitive : quic address amplification
+Technique : C963: QUIC (RFC 9000) Pre-Validation 3x Amplification Guard
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c963_quic_address_amplification.py
+Control   : enforcing bytes_sent <= 3 * bytes_received blocks amplification (0/5).
 """
 
 from __future__ import annotations

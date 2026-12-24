@@ -7,6 +7,12 @@ subkeys via `LabeledExpand(exporter_secret, "sec", exporter_context, L)`.
 If an application omits `exporter_context` (or passes an empty/shared context
 across two distinct purposes), two unrelated subsystems derive the exact same
 key, enabling cross-protocol key reuse. Distinct contexts isolate keys 100%.
+
+Primitive : hpke export context collision
+Technique : C1026: HPKE Exporter Context Domain-Separation Collision Attack
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1026_hpke_export_context_collision.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

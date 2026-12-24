@@ -3,6 +3,12 @@
 C1063: Constant-Time C++20 `c_add_mod64_ct` & `c_sub_mod64_ct` Verification.
 Verifies branchless 64-bit constant-time modular addition and subtraction in
 libcrypto_kernels.so across 10,000 random pairs modulo a 64-bit prime.
+
+Primitive : ct add sub mod64
+Technique : C1063: Constant-Time C++20 `c_add_mod64_ct` & `c_sub_mod64_ct` Verification.
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1063_ct_add_sub_mod64.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

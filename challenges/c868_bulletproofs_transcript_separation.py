@@ -5,6 +5,12 @@ C868: Bulletproofs Transcript Domain-Separation Omission
 Omitting the domain separator ("bulletproofs") from the Fiat-Shamir
 transcript allows cross-protocol challenge collisions.
 Control: domain-separated transcript H("bulletproofs" || data) isolates (0/5).
+
+Primitive : bulletproofs transcript separation
+Technique : C868: Bulletproofs Transcript Domain-Separation Omission
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c868_bulletproofs_transcript_separation.py
+Control   : domain-separated transcript H("bulletproofs" || data) isolates (0/5).
 """
 
 from __future__ import annotations

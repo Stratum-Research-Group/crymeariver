@@ -3,6 +3,12 @@
 C1216 [MODEL]: zkML ONNX Operator-Constraint Completeness Guard.
 Verifies that every ONNX graph operator is mapped to a constrained ZK gadget
 before proof generation.
+
+Primitive : zkml onnx op completeness guard
+Technique : C1216 [MODEL]: zkML ONNX Operator-Constraint Completeness Guard.
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1216_zkml_onnx_op_completeness_guard.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

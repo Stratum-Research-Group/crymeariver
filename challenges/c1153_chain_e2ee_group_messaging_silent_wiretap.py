@@ -7,6 +7,12 @@ End-to-end 3-stage E2EE messaging compromise chain:
   2. MLS TreeKEM omitting `tree_hash` in GroupContext (C626) forks group with Eve.
   3. Double Ratchet unbounded skipped-key store (C449) stalls recovery via DoS.
 Mitigation: proves fixing ANY single stage breaks the end-to-end chain.
+
+Primitive : chain e2ee group messaging silent wiretap
+Technique : C1153: Multi-Stage Chain — E2EE Group Messaging Silent Wiretap (C627->C710->C449)
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1153_chain_e2ee_group_messaging_silent_wiretap.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

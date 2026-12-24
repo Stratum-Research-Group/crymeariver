@@ -3,6 +3,12 @@
 Builds 37-byte WebAuthn authenticatorData (SHA-256(rpId) || flags || signCount)
 across 5 seeded subdomains and verifies that subdomain rpIdHash values are
 rejected when expecting example.com.
+
+Primitive : webauthn rpid hash subdomain attack
+Technique : C1350: WebAuthn rpIdHash subdomain mismatch attack.
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1350_webauthn_rpid_hash_subdomain_attack.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

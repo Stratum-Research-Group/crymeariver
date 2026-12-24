@@ -6,6 +6,12 @@ Verifies the branchless C++20 `c_ct_reduce_q8380417(int64_t a)` kernel
 in `libcrypto_kernels.so` across 20,000 signed boundary and random inputs
 against exact Python `a % 8380417`, confirming 0 mismatches and branchless
 constant-time modular reduction for ML-DSA polynomial arithmetic.
+
+Primitive : ct dilithium mod reduce
+Technique : C1084: Constant-Time C++20 Dilithium/ML-DSA Modular Reduction (q=8380417)
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1084_ct_dilithium_mod_reduce.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

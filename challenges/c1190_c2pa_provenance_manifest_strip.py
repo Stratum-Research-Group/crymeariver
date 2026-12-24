@@ -1,5 +1,12 @@
 #!/usr/bin/env python3
-"""C1190 [MODEL]: C2PA Content-Credentials Manifest Stripping & Hard-Binding Check."""
+"""C1190 [MODEL]: C2PA Content-Credentials Manifest Stripping & Hard-Binding Check.
+
+Primitive : c2pa provenance manifest strip
+Technique : C1190 [MODEL]: C2PA Content-Credentials Manifest Stripping & Hard-Binding Check.
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1190_c2pa_provenance_manifest_strip.py
+Control   : see negative-control assertion in main()
+"""
 
 KIND = "model"
 

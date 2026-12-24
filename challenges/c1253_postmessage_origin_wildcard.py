@@ -2,6 +2,12 @@
 
 Shows that postMessage(secret, "*") leaks to any embedded origin, whereas
 pinning exact targetOrigin and checking event.origin blocks cross-origin leaks.
+
+Primitive : postmessage origin wildcard
+Technique : C1253: postMessage wildcard targetOrigin leak vs exact origin pinning.
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1253_postmessage_origin_wildcard.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

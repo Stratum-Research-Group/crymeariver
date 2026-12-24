@@ -2,6 +2,12 @@
 
 Models how flipping the User/Supervisor (U/S) or No-Execute (NX) bit in a PTE
 bypasses kernel isolation, and enforces SMEP/SMAP + immutable PTE invariants.
+
+Primitive : pte bitflip smep smap
+Technique : C1260: Page-table entry (PTE) U/S & NX bitflip SMEP/SMAP bypass attack.
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1260_pte_bitflip_smep_smap.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

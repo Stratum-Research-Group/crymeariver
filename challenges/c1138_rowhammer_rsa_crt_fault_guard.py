@@ -3,6 +3,12 @@
 Generates a real 2048-bit RSA key via cryptography, computes CRT signature
 s = CRT(s_p, s_q), and verifies pow(s, e, n) == m_pad before releasing s to
 prevent Lenstra's Bellcore fault attack (gcd(s^e - m, n) -> p).
+
+Primitive : rowhammer rsa crt fault guard
+Technique : C1138: RSA-CRT signing with Bellcore fault-attack verification.
+Target    : kind=model, scale=library (local self-contained harness)
+Verifier  : main() assertions in c1138_rowhammer_rsa_crt_fault_guard.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

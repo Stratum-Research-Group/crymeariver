@@ -5,6 +5,12 @@ C961: Signal Double Ratchet MAX_SKIP DoS Guard
 In Double Ratchet, accepting a header with n_msg - n_recv > MAX_SKIP
 forces unbounded symmetric-ratchet advances (CPU/memory DoS).
 Control: enforcing (n_msg - n_recv) <= MAX_SKIP rejects oversized skips (0/5).
+
+Primitive : double ratchet max skip dos
+Technique : C961: Signal Double Ratchet MAX_SKIP DoS Guard
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c961_double_ratchet_max_skip_dos.py
+Control   : enforcing (n_msg - n_recv) <= MAX_SKIP rejects oversized skips (0/5).
 """
 
 from __future__ import annotations

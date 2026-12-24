@@ -6,6 +6,12 @@ In Chou-Orlandi OT over a safe-prime group P = 2*Q + 1, if the sender
 skips checking B^Q == 1 (mod P), a malicious receiver can send B = -1
 (order 2) to leak sk mod 2.
 Control: enforcing B^Q == 1 (mod P) and B != 1 rejects torsion points (0/5).
+
+Primitive : mpc ot chou orlandi malleability check
+Technique : C921: MPC OT Chou-Orlandi Missing Subgroup Check
+Target    : kind=attack, scale=toy (local self-contained harness)
+Verifier  : main() assertions in c921_mpc_ot_chou_orlandi_malleability_check.py
+Control   : enforcing B^Q == 1 (mod P) and B != 1 rejects torsion points (0/5).
 """
 
 from __future__ import annotations

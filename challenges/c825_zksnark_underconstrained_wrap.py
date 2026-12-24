@@ -5,6 +5,12 @@ C825: ZK-SNARK Underconstrained Field Wrap-Around (bits >= P)
 Omitting the < P alias check on bit-decomposed inputs lets a prover
 supply x_aliased = x + P that wraps to x mod P.
 Control: enforcing x < P rejects aliased inputs (0/5).
+
+Primitive : zksnark underconstrained wrap
+Technique : C825: ZK-SNARK Underconstrained Field Wrap-Around (bits >= P)
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c825_zksnark_underconstrained_wrap.py
+Control   : enforcing x < P rejects aliased inputs (0/5).
 """
 
 from __future__ import annotations

@@ -13,6 +13,12 @@ Vulnerable behavior:
 Fix:
   Strictly verify `hmac.compare_digest(authData[:32], SHA256(expected_rp_id))`
   and `bool(authData[32] & 0x01)` (User Present) alongside the signature.
+
+Primitive : webauthn fido2 missing rp id hash phishing
+Technique : C1298: WebAuthn / FIDO2 Missing `rpIdHash` Verification Phishing
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1298_webauthn_fido2_missing_rp_id_hash_phishing.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

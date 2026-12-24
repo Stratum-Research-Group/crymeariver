@@ -7,6 +7,12 @@ nonce generation): when the number of loop iterations depends on the secret
 threshold or rejected candidate values, iteration count / timing leaks whether
 the accepted sample fell in a restricted range. Constant-time / fixed-iteration
 sampling leaks zero timing information.
+
+Primitive : sampler rejection timing
+Technique : C1117: Rejection-Sampling Timing Side-Channel Attack
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1117_sampler_rejection_timing.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

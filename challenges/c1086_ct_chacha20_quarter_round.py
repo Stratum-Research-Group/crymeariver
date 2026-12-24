@@ -5,6 +5,12 @@ C1086: Constant-Time C++20 ChaCha20 ARX Quarter-Round (RFC 8439)
 Verifies the branchless C++20 `c_ct_chacha20_qr(state[4])` kernel against
 the official RFC 8439 Section 2.1.1 test vector and 5,000 random 128-bit
 state vectors.
+
+Primitive : ct chacha20 quarter round
+Technique : C1086: Constant-Time C++20 ChaCha20 ARX Quarter-Round (RFC 8439)
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1086_ct_chacha20_quarter_round.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

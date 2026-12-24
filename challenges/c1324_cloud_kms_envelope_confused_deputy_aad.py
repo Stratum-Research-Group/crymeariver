@@ -8,6 +8,12 @@ a confused deputy (or Tenant B) to submit Tenant A's ciphertext to `kms:Decrypt`
 and recover Tenant A's plaintext!
 Fix: bind `EncryptionContext={"tenant_id": tenant}` as mandatory AAD in both
 `GenerateDataKey`/`Encrypt` and `Decrypt` (enforced by IAM condition).
+
+Primitive : cloud kms envelope confused deputy aad
+Technique : C1324: Cloud KMS Envelope Encryption Confused-Deputy Without `EncryptionContext`
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1324_cloud_kms_envelope_confused_deputy_aad.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

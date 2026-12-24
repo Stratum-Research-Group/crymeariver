@@ -3,6 +3,12 @@
 Demonstrates that 5G SUCI Protection Scheme 0x0 (null) exposes the SUPI in
 plaintext, whereas enforcing Profile A (X25519 + AES-CTR + HMAC-SHA256)
 rejects null-scheme downgrade.
+
+Primitive : 5g suci null scheme downgrade attack
+Technique : C1005: 5G SUCI null-scheme downgrade attack vs ECIES Profile A guard.
+Target    : kind=attack, scale=library (local self-contained harness)
+Verifier  : main() assertions in c1005_5g_suci_null_scheme_downgrade_attack.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

@@ -6,6 +6,12 @@ Models RFC 8446 Sec. 8: 0-RTT early data lacks forward-replay protection
 unless the server enforces a single-use ticket/strike-register cache. Without
 a seen-ticket cache, an active MITM can replay captured 0-RTT POST requests
 indefinitely; with single-use ticket tracking, replays are rejected 100%.
+
+Primitive : tls13 early data replay
+Technique : C1018: TLS 1.3 0-RTT Early Data Replay Attack
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1018_tls13_early_data_replay.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

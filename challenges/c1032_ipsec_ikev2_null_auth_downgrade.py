@@ -7,6 +7,12 @@ certificate/PSK authentication also accepts `AUTH_METHOD_NULL`, an active
 MITM can downgrade `IKE_AUTH` to `AUTH_NULL` and impersonate any peer
 identity. Enforcing an explicit `ALLOWED_AUTH = {"RSA_SIG", "ECDSA_SIG"}`
 policy rejects `AUTH_NULL` 100%.
+
+Primitive : ipsec ikev2 null auth downgrade
+Technique : C1032: IPsec IKEv2 AUTH_NULL Downgrade Attack
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1032_ipsec_ikev2_null_auth_downgrade.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

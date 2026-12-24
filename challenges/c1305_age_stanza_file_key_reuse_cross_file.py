@@ -13,6 +13,12 @@ Vulnerable behavior:
 Fix:
   Generate a fresh CSPRNG `file_key` and `stream_nonce` for every single
   encrypted file so chunk-0 keystreams are independent across files.
+
+Primitive : age stanza file key reuse cross file
+Technique : C1305: Hybrid File-Encryption (`age`-Style) File-Key Reuse
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1305_age_stanza_file_key_reuse_cross_file.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

@@ -7,6 +7,12 @@ Models RFC 9180 Sec. 5.2: HPKE `Context.Seal(aad, pt)` computes
 (or clones an HPKE context without advancing `seq`), two distinct plaintexts
 are encrypted under the same `(key, nonce)` pair, leaking `P1 XOR P2 = C1 XOR C2`.
 Monotonic `seq` advancement produces distinct nonces and blocks keystream reuse.
+
+Primitive : hpke nonce reuse export
+Technique : C1027: HPKE Sequence-Number Nonce Reuse Attack
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1027_hpke_nonce_reuse_export.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

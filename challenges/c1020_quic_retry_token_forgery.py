@@ -6,6 +6,12 @@ Models RFC 9000 Sec. 8.1.4: QUIC Retry tokens must be AEAD-encrypted/MACed
 and bound to the client's IP/port and Original Destination Connection ID
 (ODCID). If a server only checks token format/length or omits client-IP
 binding, an attacker can forge or replay Retry tokens from another IP.
+
+Primitive : quic retry token forgery
+Technique : C1020: QUIC Retry Token Forgery / Replay Attack
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1020_quic_retry_token_forgery.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

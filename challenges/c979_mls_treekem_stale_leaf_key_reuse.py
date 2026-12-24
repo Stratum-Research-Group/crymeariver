@@ -5,6 +5,12 @@ C979: MLS TreeKEM Stale Leaf-Key Reuse Guard
 Retaining a leaf HPKE keypair across Update epochs lets a compromise
 of the old leaf key decrypt future epochs.
 Control: generating a fresh leaf HPKE keypair per Update isolates epochs (0/5).
+
+Primitive : mls treekem stale leaf key reuse
+Technique : C979: MLS TreeKEM Stale Leaf-Key Reuse Guard
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c979_mls_treekem_stale_leaf_key_reuse.py
+Control   : generating a fresh leaf HPKE keypair per Update isolates epochs (0/5).
 """
 
 from __future__ import annotations

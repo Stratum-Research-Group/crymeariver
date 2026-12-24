@@ -9,6 +9,12 @@ short-circuit when the syndrome is zero (`wt(e) == 0`):
   whether a modified ciphertext stayed inside the decoding radius (`20/20`).
 - Control: Constant-time full-iteration decoding executes exactly `T = 64`
   iterations for both zero and non-zero syndromes (`0/20` distinguished).
+
+Primitive : hqc syndrome timing oracle
+Technique : C1078: Code-Based (HQC / McEliece) Early-Exit Syndrome-Weight Timing Oracle
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1078_hqc_syndrome_timing_oracle.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

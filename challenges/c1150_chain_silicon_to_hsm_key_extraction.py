@@ -7,6 +7,12 @@ End-to-end 3-stage hardware-to-HSM chain:
   2. Single Ed25519 deterministic-nonce fault (C617) recovers firmware-signing scalar.
   3. PKCS#11 C_WrapKey attribute conflict (C615) extracts CKA_SENSITIVE HSM master key.
 Mitigation: proves fixing ANY single stage breaks the end-to-end chain.
+
+Primitive : chain silicon to hsm key extraction
+Technique : C1150: Multi-Stage Chain — Silicon-to-HSM Key Extraction (C618->C824->C615)
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1150_chain_silicon_to_hsm_key_extraction.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

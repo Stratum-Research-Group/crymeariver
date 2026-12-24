@@ -9,6 +9,12 @@ Demonstrates the Cisco node-jose / JWT embedded-`jwk` vulnerability:
   header, and signs arbitrary admin tokens (`20/20` forged).
 - Control: Ignoring untrusted header `jwk` and verifying strictly against
   the server's pinned public key rejects `100%` of self-signed tokens (`0/20`).
+
+Primitive : jwt jwk header injection
+Technique : C1293: JWT Embedded `jwk` Header Self-Signed Key Injection (CVE-2018-0114)
+Target    : kind=model, scale=library (local self-contained harness)
+Verifier  : main() assertions in c1293_jwt_jwk_header_injection.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

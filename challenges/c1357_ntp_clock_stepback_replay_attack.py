@@ -3,6 +3,12 @@
 Shows that an unauthenticated NTP step-back re-enables expired tokens,
 whereas NTS (AES-GCM authenticated time) + monotonic step-back limits
 rejects unauthenticated backward clock jumps.
+
+Primitive : ntp clock stepback replay attack
+Technique : C1357: NTP clock step-back replay attack vs NTS AEAD + monotonicity guard.
+Target    : kind=attack, scale=library (local self-contained harness)
+Verifier  : main() assertions in c1357_ntp_clock_stepback_replay_attack.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

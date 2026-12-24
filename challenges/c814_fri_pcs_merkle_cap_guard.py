@@ -6,6 +6,12 @@ In FRI with Merkle-cap commitments, cap height h_cap requires
 len(cap) == 2^h_cap. Omitting this check lets a prover substitute
 a truncated cap.
 Control: enforcing len(cap) == 2^h_cap rejects truncated caps (0/5).
+
+Primitive : fri pcs merkle cap guard
+Technique : C814: FRI PCS Merkle-Cap Length Guard
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c814_fri_pcs_merkle_cap_guard.py
+Control   : enforcing len(cap) == 2^h_cap rejects truncated caps (0/5).
 """
 
 from __future__ import annotations

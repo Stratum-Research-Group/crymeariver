@@ -2,6 +2,12 @@
 """
 C1206 [MODEL]: OpenID4VP Verifiable Presentation `nonce` & `aud` Replay Guard.
 Verifies single-use verifier `nonce` and exact `aud == client_id` binding.
+
+Primitive : openid4vp nonce aud guard
+Technique : C1206 [MODEL]: OpenID4VP Verifiable Presentation `nonce` & `aud` Replay Guard.
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1206_openid4vp_nonce_aud_guard.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

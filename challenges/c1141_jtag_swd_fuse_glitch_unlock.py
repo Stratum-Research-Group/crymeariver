@@ -2,6 +2,12 @@
 
 Models a single-glitch fault flipping one debug-fuse read, and verifies
 that 3-way redundant fuse voting rejects the glitched unlock.
+
+Primitive : jtag swd fuse glitch unlock
+Technique : C1141: JTAG/SWD debug-fuse glitch unlock vs redundant-read voting guard.
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1141_jtag_swd_fuse_glitch_unlock.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

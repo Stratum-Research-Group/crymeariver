@@ -7,6 +7,12 @@ cap `N_r - N_s` (the number of skipped message keys derived per header), an
 attacker sending a single forged/replayed header with `N = 10_000_000` forces
 unbounded symmetric-ratchet derivation and memory exhaustion. Enforcing
 `MAX_SKIP = 1000` rejects oversized gaps immediately.
+
+Primitive : double ratchet skipped key dos
+Technique : C1025: Double Ratchet Skipped-Key Cache Exhaustion (DoS) Attack
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1025_double_ratchet_skipped_key_dos.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

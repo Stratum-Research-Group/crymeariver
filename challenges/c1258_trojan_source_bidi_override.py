@@ -2,6 +2,12 @@
 
 Detects Trojan Source bidirectional control characters (U+202A..U+202E,
 U+2066..U+2069) in source text so hidden control-flow reversals are rejected.
+
+Primitive : trojan source bidi override
+Technique : C1258: Trojan Source Unicode BiDi override (U+202E) attack.
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1258_trojan_source_bidi_override.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

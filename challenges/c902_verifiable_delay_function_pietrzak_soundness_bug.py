@@ -6,6 +6,12 @@ In Pietrzak's VDF, challenge r must be derived AFTER committing to
 midpoint mu: r = H(x || y || T || mu). Omitting mu from H lets a prover
 adapt mu after seeing r.
 Control: binding mu into r = H(x || y || T || mu) isolates r (0/5).
+
+Primitive : verifiable delay function pietrzak soundness bug
+Technique : C902: Pietrzak VDF Fiat-Shamir mu-Binding Soundness Bug
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c902_verifiable_delay_function_pietrzak_soundness_bug.py
+Control   : binding mu into r = H(x || y || T || mu) isolates r (0/5).
 """
 
 from __future__ import annotations

@@ -5,6 +5,12 @@ C886: Shamir vs Feldman VSS Invalid-Share Detection
 In plain Shamir secret sharing, a malicious dealer can send an
 inconsistent share s'_i != f(i) without detection.
 Control: Feldman VSS g^{s'_i} == prod C_j^{i^j} rejects bad shares (0/5).
+
+Primitive : shamir feldman vss
+Technique : C886: Shamir vs Feldman VSS Invalid-Share Detection
+Target    : kind=attack, scale=toy (local self-contained harness)
+Verifier  : main() assertions in c886_shamir_feldman_vss.py
+Control   : Feldman VSS g^{s'_i} == prod C_j^{i^j} rejects bad shares (0/5).
 """
 
 from __future__ import annotations

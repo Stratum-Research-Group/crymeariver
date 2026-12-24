@@ -2,6 +2,12 @@
 """
 C1235 [MODEL]: Intel SGX `MRSIGNER` & `ISVSVN` Minimum-Version Guard.
 Verifies exact MRSIGNER fingerprint match and monotonic ISVSVN >= min_svn.
+
+Primitive : sgx mrsigner isvsvn guard
+Technique : C1235 [MODEL]: Intel SGX `MRSIGNER` & `ISVSVN` Minimum-Version Guard.
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1235_sgx_mrsigner_isvsvn_guard.py
+Control   : see negative-control assertion in main()
 """
 
 import hmac

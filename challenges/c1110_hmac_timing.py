@@ -3,6 +3,12 @@
 C1110: HMAC Early-Exit Timing Side-Channel vs hmac.compare_digest.
 Demonstrates measurable timing separation between an early-exit byte-by-byte
 comparison (mismatch at byte 0 vs byte 31) and constant-time hmac.compare_digest.
+
+Primitive : hmac timing
+Technique : C1110: HMAC Early-Exit Timing Side-Channel vs hmac.compare_digest.
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1110_hmac_timing.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

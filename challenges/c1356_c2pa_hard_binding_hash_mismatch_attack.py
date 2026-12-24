@@ -2,6 +2,12 @@
 
 Signs a C2PA-style manifest with Ed25519 binding the SHA-256 hard-binding
 digest of an image asset, and rejects a tampered asset whose hash mismatches.
+
+Primitive : c2pa hard binding hash mismatch attack
+Technique : C1356: C2PA hard-binding asset hash mismatch attack.
+Target    : kind=attack, scale=library (local self-contained harness)
+Verifier  : main() assertions in c1356_c2pa_hard_binding_hash_mismatch_attack.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

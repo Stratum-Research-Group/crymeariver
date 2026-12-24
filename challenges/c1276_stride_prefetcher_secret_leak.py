@@ -2,6 +2,12 @@
 
 Contrasts secret-indexed table lookups (which train the hardware stride
 prefetcher) with a constant-time linear scan over all table entries.
+
+Primitive : stride prefetcher secret leak
+Technique : C1276: Stride prefetcher secret-dependent memory-access leak attack.
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1276_stride_prefetcher_secret_leak.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

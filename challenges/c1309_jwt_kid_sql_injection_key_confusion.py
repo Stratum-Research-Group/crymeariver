@@ -5,6 +5,12 @@ C1309: JWT `kid` Header Path-Traversal / SQLi Key Confusion
 Passing an unsanitized JWT `kid` header (`../../dev/null` or SQLi `' UNION SELECT 'secret'--`)
 forces HMAC verification with an attacker-controlled key, forging admin tokens.
 Fix: strict allowlist lookup of `kid` in an in-memory key registry.
+
+Primitive : jwt kid sql injection key confusion
+Technique : C1309: JWT `kid` Header Path-Traversal / SQLi Key Confusion
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1309_jwt_kid_sql_injection_key_confusion.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

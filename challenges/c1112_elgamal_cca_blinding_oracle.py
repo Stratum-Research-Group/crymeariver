@@ -10,6 +10,12 @@ Demonstrates why textbook ElGamal is NOT IND-CCA2 secure:
   recovers the exact plaintext `m` (`20/20` recovered).
 - Control: KEM-DEM (binding `(c1, c2)` with an HMAC-SHA256 authentication tag)
   rejects the blinded ciphertext before decryption (`0/20`).
+
+Primitive : elgamal cca blinding oracle
+Technique : C1112: ElGamal Multiplicative Homomorphism — IND-CCA2 Chosen-Ciphertext Oracle
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1112_elgamal_cca_blinding_oracle.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

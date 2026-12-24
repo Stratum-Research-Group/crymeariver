@@ -3,6 +3,12 @@
 C1066: Constant-Time C++20 `c_ct_zero_u64` & `c_ct_nonzero_u64` Predicates.
 Verifies branchless 64-bit zero/nonzero checks in libcrypto_kernels.so across
 10,000 random and boundary inputs (0, 1, 2^63, 2^64-1).
+
+Primitive : ct zero nonzero
+Technique : C1066: Constant-Time C++20 `c_ct_zero_u64` & `c_ct_nonzero_u64` Predicates.
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1066_ct_zero_nonzero.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

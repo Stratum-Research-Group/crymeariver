@@ -6,6 +6,12 @@ In Shamir reconstruction, if two shares share the same x-coordinate
 (x_i == x_j), the Lagrange denominator (x_i - x_j) mod Q == 0 causes
 a division-by-zero DoS.
 Control: rejecting duplicate x-coordinates prevents the DoS (0/5).
+
+Primitive : lagrange duplicate x dos
+Technique : C895: Lagrange Interpolation Duplicate x-Coordinate DoS
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c895_lagrange_duplicate_x_dos.py
+Control   : rejecting duplicate x-coordinates prevents the DoS (0/5).
 """
 
 from __future__ import annotations

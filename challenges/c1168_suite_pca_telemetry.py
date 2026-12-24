@@ -5,6 +5,12 @@ Extracts standardized numeric features (log10 runtime, pass/info tag, control
 presence, recovery ratio, output length) across all challenge rows in RESULTS.json,
 computes SVD/PCA explained variance ratios, and contrasts against a column-shuffled
 negative control.
+
+Primitive : suite pca telemetry
+Technique : C1168: Suite-Wide PCA Telemetry over RESULTS.json (C1-C130).
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1168_suite_pca_telemetry.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

@@ -4,6 +4,12 @@ C1111: Constant-Time C++20 `c_memcmp_ct` Kernel Verification.
 Verifies the branchless byte-buffer comparison in libcrypto_kernels.so across
 matching and single-bit-flipped buffers, and checks constant-time ratio between
 byte-0 mismatch and byte-63 mismatch.
+
+Primitive : ct memcmp
+Technique : C1111: Constant-Time C++20 `c_memcmp_ct` Kernel Verification.
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1111_ct_memcmp.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

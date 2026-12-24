@@ -3,6 +3,12 @@
 Models an untrusted MCP server requesting sampling/elicitation with
 exfiltration instructions, and enforces user-consent + HMAC-tagged
 context-isolation policy.
+
+Primitive : mcp sampling elicitation exfil
+Technique : C1370: MCP sampling/elicitation prompt exfiltration guard.
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1370_mcp_sampling_elicitation_exfil.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

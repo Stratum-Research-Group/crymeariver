@@ -4,6 +4,12 @@ C1193 [MODEL]: OpenID Connect Core 1.0 Sec 3.1.3.6 at_hash Access-Token Binding 
 Verifies the official OIDC Core 1.0 Appendix A.1 access_token -> at_hash test vector
 (jHkWEdUXMU1BwAsC4vtUsZwnNvTIxEl0z9K3vx5KF0Y => 77QmUPtjPfzWtF2AnpK9RQ) and rejects
 omitted or substituted access tokens in implicit/hybrid ID Token validation.
+
+Primitive : oidc at hash omission
+Technique : C1193 [MODEL]: OpenID Connect Core 1.0 Sec 3.1.3.6 at_hash Access-Token Binding Guard.
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1193_oidc_at_hash_omission.py
+Control   : see negative-control assertion in main()
 """
 
 import base64

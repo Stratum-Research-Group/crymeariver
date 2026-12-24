@@ -2,6 +2,12 @@
 
 Contrasts an exponential-backtracking pattern (a+)+$ with an unambiguous
 linear-time pattern ^a+$ on an adversarial non-matching input.
+
+Primitive : redos catastrophic backtracking
+Technique : C1283: ReDoS catastrophic backtracking vs linear-time regex guard.
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1283_redos_catastrophic_backtracking.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

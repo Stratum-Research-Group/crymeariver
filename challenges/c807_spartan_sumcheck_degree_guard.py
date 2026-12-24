@@ -5,6 +5,12 @@ C807: Spartan Sumcheck Round-Polynomial Degree Guard
 Omitting deg(s_i) <= d_max in Spartan's sumcheck verifier lets a
 malicious prover send a high-degree s_i(X) satisfying s_i(0) + s_i(1) == claim.
 Control: enforcing deg(s_i) <= d_max rejects high-degree polynomials (0/5).
+
+Primitive : spartan sumcheck degree guard
+Technique : C807: Spartan Sumcheck Round-Polynomial Degree Guard
+Target    : kind=attack, scale=toy (local self-contained harness)
+Verifier  : main() assertions in c807_spartan_sumcheck_degree_guard.py
+Control   : enforcing deg(s_i) <= d_max rejects high-degree polynomials (0/5).
 """
 
 from __future__ import annotations

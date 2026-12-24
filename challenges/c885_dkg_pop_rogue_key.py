@@ -5,6 +5,12 @@ C885: DKG Proof-of-Possession (PoP) Rogue-Key Attack
 Without PoP or hash-coefficient weighting, an attacker registers
 pk_rogue = pk_1^{-1} * g^r to cancel pk_1 in pk_agg = prod(pk_i).
 Control: hash-coefficient weighting a_i = H(i, pk_i, pk_set) blocks it (0/5).
+
+Primitive : dkg pop rogue key
+Technique : C885: DKG Proof-of-Possession (PoP) Rogue-Key Attack
+Target    : kind=attack, scale=toy (local self-contained harness)
+Verifier  : main() assertions in c885_dkg_pop_rogue_key.py
+Control   : hash-coefficient weighting a_i = H(i, pk_i, pk_set) blocks it (0/5).
 """
 
 from __future__ import annotations

@@ -5,6 +5,12 @@ C1095: 8-Bit Truncated MAC Online Forgery (1/256 Success)
 Truncating an HMAC-SHA256 tag to 1 byte (8 bits) allows an online attacker to
 forge a valid tag for any arbitrary message in at most 256 queries (expected 128).
 Fix: require full >= 128-bit (16-byte) HMAC tags compared in constant time.
+
+Primitive : hmac truncated 1byte timing oracle
+Technique : C1095: 8-Bit Truncated MAC Online Forgery (1/256 Success)
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1095_hmac_truncated_1byte_timing_oracle.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

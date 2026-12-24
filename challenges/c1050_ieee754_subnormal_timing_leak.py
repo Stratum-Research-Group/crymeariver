@@ -3,6 +3,12 @@
 Demonstrates detection of IEEE-754 binary64 subnormal values (< 2^-1022)
 that cause microcode-assist timing leaks, and enforces integer/fixed-point
 arithmetic for secret-dependent computations.
+
+Primitive : ieee754 subnormal timing leak
+Technique : C1050: IEEE-754 subnormal floating-point timing leak vs fixed-point guard.
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1050_ieee754_subnormal_timing_leak.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

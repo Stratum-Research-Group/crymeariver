@@ -7,6 +7,12 @@ accepts a VRF output `y` without verifying the accompanying proof `pi`
 against `(pk, alpha)`, a malicious prover can output arbitrary `y_evil`
 (`5/5` forgeries). Verifying `pi = MAC(sk, pk || alpha || y)` rejects
 forged outputs (`0/5`).
+
+Primitive : pq vrf unverified proof
+Technique : C1372: PQ-VRF Unverified Proof Output-Equivocation Attack
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1372_pq_vrf_unverified_proof.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

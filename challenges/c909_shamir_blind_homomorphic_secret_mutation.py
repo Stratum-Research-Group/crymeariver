@@ -5,6 +5,12 @@ C909: Shamir Blind Homomorphic Secret Mutation
 Adding delta to every Shamir share (s_i -> s_i + delta) blindly shifts
 the reconstructed secret to f(0) + delta without knowing f(0).
 Control: Feldman VSS g^{s'_i} == prod C_j^{i^j} rejects mutated shares (0/5).
+
+Primitive : shamir blind homomorphic secret mutation
+Technique : C909: Shamir Blind Homomorphic Secret Mutation
+Target    : kind=attack, scale=toy (local self-contained harness)
+Verifier  : main() assertions in c909_shamir_blind_homomorphic_secret_mutation.py
+Control   : Feldman VSS g^{s'_i} == prod C_j^{i^j} rejects mutated shares (0/5).
 """
 
 from __future__ import annotations

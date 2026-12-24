@@ -5,6 +5,12 @@ C976: TLS Static STEK (Session Ticket Encryption Key) Forward-Secrecy Break
 Reusing a static STEK across epochs lets a later STEK compromise decrypt
 all historical session tickets.
 Control: rotating STEK per epoch and wiping old keys blocks decryption (0/5).
+
+Primitive : tls static stekey fs break
+Technique : C976: TLS Static STEK (Session Ticket Encryption Key) Forward-Secrecy Break
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c976_tls_static_stekey_fs_break.py
+Control   : rotating STEK per epoch and wiping old keys blocks decryption (0/5).
 """
 
 from __future__ import annotations

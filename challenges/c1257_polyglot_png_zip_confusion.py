@@ -3,6 +3,12 @@
 Demonstrates a polyglot buffer containing a PNG IEND marker followed by
 trailing ZIP bytes, and enforces strict PNG-end-of-file (no trailing bytes)
 to reject polyglots.
+
+Primitive : polyglot png zip confusion
+Technique : C1257: Polyglot PNG+ZIP parser confusion attack.
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1257_polyglot_png_zip_confusion.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

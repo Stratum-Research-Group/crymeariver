@@ -5,6 +5,12 @@ C844: HyperNova Folding Missing Slack/Cross-Term Commitment
 Deriving folding challenge r = H(U_1, U_2) before committing to
 cross-term T lets a prover choose T adaptively to cancel R1CS errors.
 Control: binding T into r = H(U_1, U_2, T) prevents cancellation (0/5).
+
+Primitive : zk hypernova folding missing slack error term
+Technique : C844: HyperNova Folding Missing Slack/Cross-Term Commitment
+Target    : kind=attack, scale=toy (local self-contained harness)
+Verifier  : main() assertions in c844_zk_hypernova_folding_missing_slack_error_term.py
+Control   : binding T into r = H(U_1, U_2, T) prevents cancellation (0/5).
 """
 
 from __future__ import annotations

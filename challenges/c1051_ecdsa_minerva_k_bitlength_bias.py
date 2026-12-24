@@ -2,6 +2,12 @@
 
 Models how variable-time ECDSA scalar multiplication leaks leading zero bits
 of nonce k, and contrasts with RFC 6979 deterministic HMAC-SHA256 nonces.
+
+Primitive : ecdsa minerva k bitlength bias
+Technique : C1051: ECDSA Minerva nonce k bitlength timing bias attack.
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1051_ecdsa_minerva_k_bitlength_bias.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

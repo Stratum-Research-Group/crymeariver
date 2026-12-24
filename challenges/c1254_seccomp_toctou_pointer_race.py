@@ -3,6 +3,12 @@
 Models how inspecting a mutable user-space pointer in seccomp allows a
 concurrent thread to swap '/tmp/ok' for '/etc/shadow', whereas copying the
 string into an immutable kernel buffer before policy evaluation prevents TOCTOU.
+
+Primitive : seccomp toctou pointer race
+Technique : C1254: Seccomp TOCTOU user-pointer race vs kernel-copied buffer guard.
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1254_seccomp_toctou_pointer_race.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

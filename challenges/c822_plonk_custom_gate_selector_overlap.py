@@ -5,6 +5,12 @@ C822: PLONK Custom-Gate Selector Overlap Guard
 If mutually exclusive selectors q_add and q_mul are both 1 on the same
 row, a prover can cancel terms in q_add*(a+b-c) + q_mul*(a*b-c) == 0.
 Control: enforcing q_add * q_mul == 0 rejects overlapping selectors (0/5).
+
+Primitive : plonk custom gate selector overlap
+Technique : C822: PLONK Custom-Gate Selector Overlap Guard
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c822_plonk_custom_gate_selector_overlap.py
+Control   : enforcing q_add * q_mul == 0 rejects overlapping selectors (0/5).
 """
 
 from __future__ import annotations

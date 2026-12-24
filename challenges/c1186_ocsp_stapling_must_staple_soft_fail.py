@@ -5,6 +5,12 @@ C1186: OCSP Soft-Fail Revocation Bypass vs. TLS Must-Staple
 When a client treats a missing/blocked OCSP response as valid (soft-fail), a
 MitM presenting a revoked certificate simply drops OCSP traffic; TLS
 Must-Staple (RFC 7633) hard-fails whenever a valid stapled response is absent.
+
+Primitive : ocsp stapling must staple soft fail
+Technique : C1186: OCSP Soft-Fail Revocation Bypass vs. TLS Must-Staple
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1186_ocsp_stapling_must_staple_soft_fail.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

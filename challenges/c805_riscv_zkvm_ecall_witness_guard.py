@@ -6,6 +6,12 @@ In a RISC-V zkVM, ECALL reads host-supplied advice into a0.
 If the circuit omits post-ECALL verification of the host advice,
 a malicious prover can inject arbitrary forged values.
 Control: enforcing H(advice) == expected_digest rejects forged advice (0/5).
+
+Primitive : riscv zkvm ecall witness guard
+Technique : C805: RISC-V zkVM ECALL Host-Witness Constraint Guard
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c805_riscv_zkvm_ecall_witness_guard.py
+Control   : enforcing H(advice) == expected_digest rejects forged advice (0/5).
 """
 
 from __future__ import annotations

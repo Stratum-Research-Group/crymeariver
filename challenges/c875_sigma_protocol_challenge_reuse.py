@@ -6,6 +6,12 @@ Reusing commitment R = g^k across two Sigma-protocol transcripts
 (R, c1, z1) and (R, c2, z2) with c1 != c2 recovers the secret witness
 sk = (z1 - z2) / (c1 - c2) (mod q).
 Control: fresh k per transcript prevents witness extraction (0/5).
+
+Primitive : sigma protocol challenge reuse
+Technique : C875: Sigma-Protocol Commitment-R Reuse Witness Extraction
+Target    : kind=attack, scale=toy (local self-contained harness)
+Verifier  : main() assertions in c875_sigma_protocol_challenge_reuse.py
+Control   : fresh k per transcript prevents witness extraction (0/5).
 """
 
 from __future__ import annotations

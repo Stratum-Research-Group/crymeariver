@@ -7,6 +7,12 @@ certificates:
 - `10/10` leaf certificates verify cleanly against the trusted Root CA public key.
 - `0/10` leaf certificates signed by an untrusted Rogue CA pass verification
   against the trusted Root CA.
+
+Primitive : x509 ca chain verify
+Technique : C1286: 2-Level X.509 v3 Root CA -> Leaf Ed25519 Certificate Chain Verification
+Target    : kind=model, scale=library (local self-contained harness)
+Verifier  : main() assertions in c1286_x509_ca_chain_verify.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

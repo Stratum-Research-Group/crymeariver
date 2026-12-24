@@ -6,6 +6,12 @@ Models Bulletproofs inner-product / range-proof Fiat-Shamir challenge `x`:
 if `x % Q == 0` is not rejected, the linear combination `z_L = l_0 + x * l_1`
 collapses `l_1`, allowing a prover to forge a valid response for a false
 statement (`v != v_claimed`). Rejecting `x % Q == 0` blocks the forgery.
+
+Primitive : bulletproofs zero challenge
+Technique : C828: Bulletproofs Zero Fiat-Shamir Challenge Forgery
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c828_bulletproofs_zero_challenge.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

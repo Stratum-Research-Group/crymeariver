@@ -3,6 +3,12 @@
 C1062: Constant-Time C++20 `c_ct_cswap_u64` Conditional-Swap Kernel Verification.
 Verifies branchless 64-bit constant-time swap in libcrypto_kernels.so across
 10,000 random pairs and checks constant-time ratio (cond=0 vs cond=1).
+
+Primitive : ct cswap u64
+Technique : C1062: Constant-Time C++20 `c_ct_cswap_u64` Conditional-Swap Kernel Verification.
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1062_ct_cswap_u64.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

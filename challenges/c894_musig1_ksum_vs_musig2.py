@@ -5,6 +5,12 @@ C894: MuSig1 Concurrent k-Sum vs MuSig2 Nonce Binding
 In naive 2-round Schnorr multisig without pre-commitment or MuSig2's
 b-weighted nonce aggregation, concurrent sessions allow k-sum forgery.
 Control: MuSig2 b-weighted nonce binding isolates sessions (0/5).
+
+Primitive : musig1 ksum vs musig2
+Technique : C894: MuSig1 Concurrent k-Sum vs MuSig2 Nonce Binding
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c894_musig1_ksum_vs_musig2.py
+Control   : MuSig2 b-weighted nonce binding isolates sessions (0/5).
 """
 
 from __future__ import annotations

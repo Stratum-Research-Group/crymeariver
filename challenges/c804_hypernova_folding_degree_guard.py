@@ -6,6 +6,12 @@ In HyperNova, the sumcheck verifier must enforce deg(s_i) <= d_max
 on each round polynomial s_i(X). Omitting the degree bound lets a
 malicious prover send a high-degree s_i(X) that satisfies s_i(0) + s_i(1) == claim.
 Control: enforcing deg(s_i) <= d_max rejects high-degree round polynomials (0/5).
+
+Primitive : hypernova folding degree guard
+Technique : C804: HyperNova CCS Folding Sumcheck Degree Guard
+Target    : kind=attack, scale=toy (local self-contained harness)
+Verifier  : main() assertions in c804_hypernova_folding_degree_guard.py
+Control   : enforcing deg(s_i) <= d_max rejects high-degree round polynomials (0/5).
 """
 
 from __future__ import annotations

@@ -2,6 +2,12 @@
 
 Models Return Stack Buffer (RSB) underflow causing speculative execution to
 use an attacker-controlled fallback target, and RSB stuffing mitigation.
+
+Primitive : spectre rsb underflow
+Technique : C1249: Spectre-RSB underflow speculative return-target hijacking attack.
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1249_spectre_rsb_underflow.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

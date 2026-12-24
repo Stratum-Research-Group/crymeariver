@@ -8,6 +8,12 @@ Demonstrates why plain DNSSEC NSEC leaks private zone contents:
   `100%` of private subdomains by following `next_domain` pointers (`10/10`).
 - Control: NSEC3 chains salted iterated hashes `H(salt || name)` instead of
   cleartext names, preventing direct cleartext enumeration (`0/10`).
+
+Primitive : dnssec nsec zone walking
+Technique : C1292: DNSSEC NSEC Cleartext Zone-Walking Enumeration vs. NSEC3 Salted Hashes
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1292_dnssec_nsec_zone_walking.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

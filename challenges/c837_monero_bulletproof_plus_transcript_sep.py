@@ -5,6 +5,12 @@ C837: Monero Bulletproof+ Transcript Domain-Separation Omission
 Omitting the domain separator ("bulletproof_plus") from the Fiat-Shamir
 transcript allows cross-protocol challenge collisions.
 Control: domain-separated transcript H("bulletproof_plus" || data) isolates (0/5).
+
+Primitive : monero bulletproof plus transcript sep
+Technique : C837: Monero Bulletproof+ Transcript Domain-Separation Omission
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c837_monero_bulletproof_plus_transcript_sep.py
+Control   : domain-separated transcript H("bulletproof_plus" || data) isolates (0/5).
 """
 
 from __future__ import annotations

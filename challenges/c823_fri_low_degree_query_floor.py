@@ -5,6 +5,12 @@ C823: FRI Low-Degree Query-Count Floor Guard
 With FRI blowup rho = 1/4 (2 bits per query), using fewer than 64
 queries leaves soundness error > 2^{-128}.
 Control: enforcing num_queries >= 64 achieves >= 128-bit soundness (0/5).
+
+Primitive : fri low degree query floor
+Technique : C823: FRI Low-Degree Query-Count Floor Guard
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c823_fri_low_degree_query_floor.py
+Control   : enforcing num_queries >= 64 achieves >= 128-bit soundness (0/5).
 """
 
 from __future__ import annotations

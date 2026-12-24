@@ -8,6 +8,12 @@ on the authorize request), an attacker who intercepts the authorization URL or
 code can redeem the code directly without knowing the client's secret verifier.
 Fix: mandate PKCE `S256` on all public clients and reject `plain` or missing
 `code_verifier`.
+
+Primitive : auth oauth2 pkce downgrade plain bypass
+Technique : C996: OAuth 2.0 PKCE Downgrade (`plain` / Omitted `code_verifier`) Bypass
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c996_auth_oauth2_pkce_downgrade_plain_bypass.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

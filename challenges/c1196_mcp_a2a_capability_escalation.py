@@ -1,5 +1,12 @@
 #!/usr/bin/env python3
-"""C1196 [MODEL]: MCP/A2A Cross-Agent Capability Escalation Guard (750th Milestone)."""
+"""C1196 [MODEL]: MCP/A2A Cross-Agent Capability Escalation Guard (750th Milestone).
+
+Primitive : mcp a2a capability escalation
+Technique : C1196 [MODEL]: MCP/A2A Cross-Agent Capability Escalation Guard (750th Milestone).
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1196_mcp_a2a_capability_escalation.py
+Control   : see negative-control assertion in main()
+"""
 
 KIND = "model"
 

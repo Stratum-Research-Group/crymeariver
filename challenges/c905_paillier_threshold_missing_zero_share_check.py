@@ -5,6 +5,12 @@ C905: Threshold Paillier Missing Zero-Share / DLEQ Check
 If a threshold Paillier decryption share c_i = 1 (zero share) is
 accepted without a DLEQ proof, the combined decryption is corrupted.
 Control: rejecting c_i == 1 (identity) blocks zero-share sabotage (0/5).
+
+Primitive : paillier threshold missing zero share check
+Technique : C905: Threshold Paillier Missing Zero-Share / DLEQ Check
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c905_paillier_threshold_missing_zero_share_check.py
+Control   : rejecting c_i == 1 (identity) blocks zero-share sabotage (0/5).
 """
 
 from __future__ import annotations

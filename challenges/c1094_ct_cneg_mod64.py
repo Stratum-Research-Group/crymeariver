@@ -5,6 +5,12 @@ C1094: Constant-Time C++20 Conditional Modular Negation (`c_ct_cneg_mod64`)
 Verifies the branchless C++20 `c_ct_cneg_mod64(a, mod, cond)` kernel (used
 in ECC point negation and Montgomery ladders) across `a = 0`, `a = 1`,
 `a = mod - 1`, and 10,000 random `(a, mod, cond)` triples.
+
+Primitive : ct cneg mod64
+Technique : C1094: Constant-Time C++20 Conditional Modular Negation (`c_ct_cneg_mod64`)
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1094_ct_cneg_mod64.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

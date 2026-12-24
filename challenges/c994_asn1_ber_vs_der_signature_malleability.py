@@ -5,6 +5,12 @@ C994: ASN.1 BER vs Strict DER Signature Malleability
 Accepting non-canonical BER long-form length encoding (0x81 0x20)
 instead of strict DER (0x20) allows signature/hash malleability.
 Control: strict DER length-encoding check rejects BER padding (0/5).
+
+Primitive : asn1 ber vs der signature malleability
+Technique : C994: ASN.1 BER vs Strict DER Signature Malleability
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c994_asn1_ber_vs_der_signature_malleability.py
+Control   : strict DER length-encoding check rejects BER padding (0/5).
 """
 
 from __future__ import annotations

@@ -2,6 +2,12 @@
 
 Models how unauthenticated GET SSRF exfiltrates IMDSv1 credentials, whereas
 IMDSv2 requires a PUT-issued session token in X-aws-ec2-metadata-token.
+
+Primitive : imdsv1 ssrf token exfil attack
+Technique : C1351: AWS IMDSv1 SSRF credential exfiltration vs IMDSv2 session-token guard.
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1351_imdsv1_ssrf_token_exfil_attack.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

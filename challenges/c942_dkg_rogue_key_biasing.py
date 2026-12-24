@@ -7,6 +7,12 @@ Party 1's public share `Y1 = g^{s1}` and then chooses `Y2 = g^x * Y1^{-1}`,
 the aggregate key `Y = Y1 * Y2 = g^x` is controlled by Party 2 alone.
 Enforcing a cryptographic commitment `H(Y_i || r_i)` before revealing `Y_i`
 prevents adaptive rogue-key cancellation.
+
+Primitive : dkg rogue key biasing
+Technique : C942: DKG Adaptive Rogue-Key Selection Biasing Attack
+Target    : kind=attack, scale=toy (local self-contained harness)
+Verifier  : main() assertions in c942_dkg_rogue_key_biasing.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

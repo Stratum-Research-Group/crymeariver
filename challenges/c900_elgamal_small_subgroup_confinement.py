@@ -5,6 +5,12 @@ C900: ElGamal Small-Subgroup Confinement Attack
 In a safe-prime group P = 2*Q + 1, sending c1 = -1 (mod P) of order 2
 leaks sk mod 2 from c1^{sk} mod P.
 Control: enforcing c1^Q == 1 (mod P) and c1 != 1 rejects torsion points (0/5).
+
+Primitive : elgamal small subgroup confinement
+Technique : C900: ElGamal Small-Subgroup Confinement Attack
+Target    : kind=attack, scale=toy (local self-contained harness)
+Verifier  : main() assertions in c900_elgamal_small_subgroup_confinement.py
+Control   : enforcing c1^Q == 1 (mod P) and c1 != 1 rejects torsion points (0/5).
 """
 
 from __future__ import annotations

@@ -8,6 +8,12 @@ End-to-end 4-stage modern transport chain:
   3. HTTP/3 QPACK compression side-channel (C535) leaks secret token via length.
   4. QUIC Initial packet amplification >3x (C533) amplifies unvalidated traffic.
 Mitigation: proves fixing ANY single stage breaks the end-to-end chain.
+
+Primitive : chain aead stream compression oracle
+Technique : C1163: C301-C600 Chain — Transport Stream, POLYVAL & QPACK Oracle (C319->C194->C704->C533)
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1163_chain_aead_stream_compression_oracle.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

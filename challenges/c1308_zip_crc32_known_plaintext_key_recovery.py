@@ -13,6 +13,12 @@ Vulnerable behavior:
 Fix:
   Migrate from legacy ZipCrypto to AES-256-GCM / WinZip AE-2 where
   known-plaintext headers reveal zero information about the key or state.
+
+Primitive : zip crc32 known plaintext key recovery
+Technique : C1308: Legacy PKZIP Known-Plaintext 96-bit Key-State Inversion
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1308_zip_crc32_known_plaintext_key_recovery.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

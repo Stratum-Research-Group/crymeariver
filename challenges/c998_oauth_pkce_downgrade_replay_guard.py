@@ -2,6 +2,12 @@
 
 Computes base64url(SHA-256(code_verifier)) without padding, enforces S256
 method (rejecting plain downgrade), and rejects replayed authorization codes.
+
+Primitive : oauth pkce downgrade replay guard
+Technique : C998: OAuth 2.0 PKCE S256 code_challenge verification and replay guard.
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c998_oauth_pkce_downgrade_replay_guard.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

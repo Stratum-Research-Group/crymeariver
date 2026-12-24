@@ -2,6 +2,12 @@
 
 Contrasts a variable-iteration BGF decoder (leaking syndrome weight) with
 a fixed-iteration constant-time decoder running MAX_ITERS unconditionally.
+
+Primitive : bike mdpc decoder iter timing
+Technique : C1056: BIKE QC-MDPC Bit-Flipping decoder iteration-count timing leak.
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1056_bike_mdpc_decoder_iter_timing.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

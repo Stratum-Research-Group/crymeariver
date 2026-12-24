@@ -8,6 +8,12 @@ End-to-end 4-stage wireless/payment protocol chain:
   3. WPA3 Dragonblood timing side-channel (C551) leaks hunt-and-peck iterations.
   4. WPA2 KRACK PTK nonce reinstallation (C552) resets packet number PN=0.
 Mitigation: proves fixing ANY single stage breaks the end-to-end chain.
+
+Primitive : chain wireless ble wpa emv downgrade
+Technique : C1165: C301-C600 Chain — Wireless & Payment Downgrade (C548->C663->C797->C552)
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1165_chain_wireless_ble_wpa_emv_downgrade.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

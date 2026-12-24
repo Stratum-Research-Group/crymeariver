@@ -10,6 +10,12 @@ Implements Oswald-Mangard centered-product 2nd-order CPA against Boolean-masked 
   renders any 2-point combination independent of SBox(p ^ k), defeating 2O-CPA (0/5).
 Cross-checked against cryptography AES-128.
 Seeds: [44, 88, 132, 176, 220].
+
+Primitive : dpa second order mask leak
+Technique : C1135: 2nd-Order DPA (Centered-Product 2O-CPA) on 1st-Order Masked AES vs 3-Share Control.
+Target    : kind=attack, scale=library (local self-contained harness)
+Verifier  : main() assertions in c1135_dpa_second_order_mask_leak.py
+Control   : see negative-control assertion in main()
 """
 
 import numpy as np

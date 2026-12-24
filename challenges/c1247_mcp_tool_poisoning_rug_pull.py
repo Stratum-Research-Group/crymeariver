@@ -2,6 +2,12 @@
 
 Pins the SHA-256 digest of an MCP tool's JSON schema/description at approval
 time and detects post-approval rug-pull mutations.
+
+Primitive : mcp tool poisoning rug pull
+Technique : C1247: MCP tool-poisoning rug-pull manifest hash mismatch attack.
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1247_mcp_tool_poisoning_rug_pull.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

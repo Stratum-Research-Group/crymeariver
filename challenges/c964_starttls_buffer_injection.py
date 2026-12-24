@@ -5,6 +5,12 @@ C964: STARTTLS Plaintext Buffer-Injection Attack
 If a server does not flush/reject pipelined plaintext bytes after
 STARTTLS, injected commands are processed inside the TLS session.
 Control: clearing/rejecting pipelined pre-TLS bytes blocks injection (0/5).
+
+Primitive : starttls buffer injection
+Technique : C964: STARTTLS Plaintext Buffer-Injection Attack
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c964_starttls_buffer_injection.py
+Control   : clearing/rejecting pipelined pre-TLS bytes blocks injection (0/5).
 """
 
 from __future__ import annotations

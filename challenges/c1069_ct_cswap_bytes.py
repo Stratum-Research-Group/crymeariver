@@ -8,6 +8,12 @@ Verifies the branchless C++20 `c_ct_cswap_bytes(a, b, n, cond)` kernel in
   and remain unchanged when `cond=0`.
 - Timing: Median-of-5 interleaved timing of `cond=0` vs `cond=1` stays within
   the constant-time bound (`0.25 < ratio < 4.0`).
+
+Primitive : ct cswap bytes
+Technique : C1069: Constant-Time Conditional Byte-Buffer Swap (c_ct_cswap_bytes)
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1069_ct_cswap_bytes.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

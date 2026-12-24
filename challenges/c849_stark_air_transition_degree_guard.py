@@ -7,6 +7,12 @@ an honest transition quotient `Q(X) = C(X) / Z_H(X)` has degree `<= D_MAX`.
 If the verifier skips the FRI degree bound check, a cheating prover can
 interpolate a high-degree polynomial `Q_evil(X)` that vanishes on `H` and
 matches at an out-of-domain point `z`. Enforcing `deg(Q) <= D_MAX` rejects it.
+
+Primitive : stark air transition degree guard
+Technique : C849: STARK AIR Transition Polynomial Degree-Bound Bypass
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c849_stark_air_transition_degree_guard.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

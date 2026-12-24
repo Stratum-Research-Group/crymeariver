@@ -8,6 +8,12 @@ attacker multiplies the mean-centered leakages of the two shares:
 C = (HW(z ^ m) - mu) * (HW(m) - mu), which correlates strongly with HW(z) and
 recovers the secret key byte k!
 Fix: use 2nd-order (3-share) masking (z ^ m1 ^ m2, m1, m2).
+
+Primitive : hw second order cpa masked aes sbox
+Technique : C1132: 2nd-Order Correlation Power Analysis (CPA) Against 1st-Order Masking
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1132_hw_second_order_cpa_masked_aes_sbox.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

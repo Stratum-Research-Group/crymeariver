@@ -2,6 +2,12 @@
 """
 C1228 [MODEL]: Confidential Space OIDC `hwmodel` & `swname` Attestation Guard.
 Verifies TEE hardware model, software name, and `secboot == True` claims.
+
+Primitive : confidential space oidc hwmodel guard
+Technique : C1228 [MODEL]: Confidential Space OIDC `hwmodel` & `swname` Attestation Guard.
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1228_confidential_space_oidc_hwmodel_guard.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

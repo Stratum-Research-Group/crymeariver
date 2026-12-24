@@ -5,6 +5,12 @@ C931: GG20 MtA Identifiable-Abort Omission
 Without identifiable abort in GG20, a malicious party can repeatedly
 abort MtA without being attributed or excluded.
 Control: identifiable abort attributes and excludes the cheater (0/5).
+
+Primitive : gg20 mta abort bias
+Technique : C931: GG20 MtA Identifiable-Abort Omission
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c931_gg20_mta_abort_bias.py
+Control   : identifiable abort attributes and excludes the cheater (0/5).
 """
 
 from __future__ import annotations

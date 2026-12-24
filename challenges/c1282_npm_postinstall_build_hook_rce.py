@@ -2,6 +2,12 @@
 
 Detects lifecycle install scripts (preinstall/postinstall) in untrusted
 package manifests and enforces --ignore-scripts + lockfile SHA-256 pinning.
+
+Primitive : npm postinstall build hook rce
+Technique : C1282: npm postinstall build-hook RCE vs --ignore-scripts + SHA-256 guard.
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1282_npm_postinstall_build_hook_rce.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

@@ -2,6 +2,12 @@
 
 Detects dangerous YAML Python object tags (!!python/object, !!python/module)
 and enforces safe-loader tag allowlisting + HMAC-SHA256 config integrity.
+
+Primitive : yaml python object deser rce
+Technique : C1272: YAML !!python/object/apply deserialization RCE attack.
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1272_yaml_python_object_deser_rce.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

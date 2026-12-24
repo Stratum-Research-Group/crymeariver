@@ -6,6 +6,12 @@ End-to-end signed-envelope simulation demonstrating acceptance of an
 unvalidated claim (`TCB=2.0.100.50`) when only the outer cryptographic
 signature is checked, vs. strict policy + signature verification accepting
 only `TCB=3.0.151.115`.
+
+Primitive : amd sev snp missing tcb version check
+Technique : C1315: AMD SEV-SNP Attestation Missing Minimum TCB_VERSION Check
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1315_amd_sev_snp_missing_tcb_version_check.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

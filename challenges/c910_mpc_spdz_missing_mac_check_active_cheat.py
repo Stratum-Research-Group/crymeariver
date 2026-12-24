@@ -5,6 +5,12 @@ C910: MPC SPDZ Missing MAC Check Active Cheat
 In SPDZ, omitting the final MAC check (mac_x == alpha * x mod Q) lets
 a malicious party add an arbitrary offset delta to an opened value.
 Control: enforcing mac_x == alpha * x (mod Q) catches tampering (0/5).
+
+Primitive : mpc spdz missing mac check active cheat
+Technique : C910: MPC SPDZ Missing MAC Check Active Cheat
+Target    : kind=attack, scale=toy (local self-contained harness)
+Verifier  : main() assertions in c910_mpc_spdz_missing_mac_check_active_cheat.py
+Control   : enforcing mac_x == alpha * x (mod Q) catches tampering (0/5).
 """
 
 from __future__ import annotations

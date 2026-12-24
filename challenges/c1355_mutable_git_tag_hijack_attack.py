@@ -3,6 +3,12 @@
 Models 5 seeded release tags (refs/tags/v1.0.i) repointed to malicious
 commits and verifies that immutable SHA-256 commit OID pinning detects
 every repointing attempt.
+
+Primitive : mutable git tag hijack attack
+Technique : C1355: Mutable Git tag hijack vs immutable commit OID pinning.
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1355_mutable_git_tag_hijack_attack.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

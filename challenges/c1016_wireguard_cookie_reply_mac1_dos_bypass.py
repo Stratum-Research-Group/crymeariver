@@ -14,6 +14,12 @@ Fix:
   Under load, require a valid stateless `mac2 = HMAC(cookie, msg_prefix)`
   derived from `cookie = HMAC(rotating_secret, src_ip)` before executing
   any asymmetric DH work.
+
+Primitive : wireguard cookie reply mac1 dos bypass
+Technique : C1016: WireGuard-Style DoS Cookie Reply Missing `mac1` / Stateless Cookie
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1016_wireguard_cookie_reply_mac1_dos_bypass.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

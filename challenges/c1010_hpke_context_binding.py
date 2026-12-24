@@ -8,6 +8,12 @@ Demonstrates RFC 9180-style HPKE context binding:
   another context sharing the same KEM keypair (`10/10` cross-context replays).
 - Control: Binding `info` in HKDF-Expand and `aad` in AES-256-GCM rejects
   `10/10` cross-context replays while accepting `10/10` matching-context decrypts.
+
+Primitive : hpke context binding
+Technique : C1010: HPKE (X25519 + HKDF-SHA256 + AES-256-GCM) Context Binding
+Target    : kind=attack, scale=library (local self-contained harness)
+Verifier  : main() assertions in c1010_hpke_context_binding.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

@@ -2,6 +2,12 @@
 
 Verifies a SHA-256 Merkle inclusion proof for a cross-chain withdrawal leaf
 and enforces that finalization is rejected until the challenge window elapses.
+
+Primitive : optimistic bridge challenge window guard
+Technique : C1338: Optimistic bridge Merkle inclusion proof and challenge-window guard.
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1338_optimistic_bridge_challenge_window_guard.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

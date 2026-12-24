@@ -7,6 +7,12 @@ only the DSSE signature on the provenance statement without comparing the
 deployed artifact's SHA-256 digest against `subject[0].digest.sha256`, an
 attacker can substitute a trojaned binary under a valid provenance envelope.
 Enforcing `hmac.compare_digest(actual_sha256, subject_sha256)` blocks it 100%.
+
+Primitive : slsa materials substitution attack
+Technique : C1342: SLSA Provenance Materials / Subject Digest Substitution Attack
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1342_slsa_materials_substitution_attack.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

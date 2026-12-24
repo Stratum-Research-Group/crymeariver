@@ -5,6 +5,12 @@ C872: Recursive SNARK Field-Wrap Aliasing
 When passing a scalar from a larger field into a smaller field without
 a < P_SMALL range check, values in [P_SMALL, P_LARGE - 1] wrap mod P_SMALL.
 Control: enforcing x < P_SMALL rejects out-of-range scalars (0/5).
+
+Primitive : recursive snark field wrap
+Technique : C872: Recursive SNARK Field-Wrap Aliasing
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c872_recursive_snark_field_wrap.py
+Control   : enforcing x < P_SMALL rejects out-of-range scalars (0/5).
 """
 
 from __future__ import annotations

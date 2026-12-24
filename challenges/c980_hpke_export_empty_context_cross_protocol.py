@@ -5,6 +5,12 @@ C980: HPKE Export Empty-Context Cross-Protocol Collision
 In HPKE Export(exporter_context, L), omitting exporter_context from
 LabeledExpand causes distinct contexts to derive identical keys.
 Control: binding exporter_context isolates keys across contexts (0/5).
+
+Primitive : hpke export empty context cross protocol
+Technique : C980: HPKE Export Empty-Context Cross-Protocol Collision
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c980_hpke_export_empty_context_cross_protocol.py
+Control   : binding exporter_context isolates keys across contexts (0/5).
 """
 
 from __future__ import annotations

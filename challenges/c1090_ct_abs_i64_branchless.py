@@ -5,6 +5,12 @@ C1090: Constant-Time C++20 Signed 64-bit `abs` (`c_ct_abs_i64`)
 Verifies the branchless C++20 `c_ct_abs_i64(int64_t x)` kernel (used in
 lattice/ML-DSA centered-norm checks) across extreme signed boundaries and
 10,000 random signed 64-bit integers.
+
+Primitive : ct abs i64 branchless
+Technique : C1090: Constant-Time C++20 Signed 64-bit `abs` (`c_ct_abs_i64`)
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1090_ct_abs_i64_branchless.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

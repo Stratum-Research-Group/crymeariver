@@ -5,6 +5,12 @@ C857: Groth16 Missing Public-Input Length/IC Check Forgery
 In Groth16, len(pub_inputs) + 1 must equal len(vk.IC). Omitting this
 check lets a prover supply truncated or missing public inputs.
 Control: enforcing len(pub_inputs) + 1 == len(vk.IC) rejects mismatches (0/5).
+
+Primitive : groth16 missing public input forgery
+Technique : C857: Groth16 Missing Public-Input Length/IC Check Forgery
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c857_groth16_missing_public_input_forgery.py
+Control   : enforcing len(pub_inputs) + 1 == len(vk.IC) rejects mismatches (0/5).
 """
 
 from __future__ import annotations

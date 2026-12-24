@@ -5,6 +5,12 @@ C893: Paillier E-Voting Ballot Stuffing (Missing {0, 1} ZK Proof)
 In homomorphic Paillier e-voting, omitting the disjunctive ZK proof
 v in {0, 1} lets a malicious voter encrypt v = 1000 to stuff the tally.
 Control: enforcing v in {0, 1} rejects stuffed ballots (0/5).
+
+Primitive : paillier evoting ballot stuffing
+Technique : C893: Paillier E-Voting Ballot Stuffing (Missing {0, 1} ZK Proof)
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c893_paillier_evoting_ballot_stuffing.py
+Control   : enforcing v in {0, 1} rejects stuffed ballots (0/5).
 """
 
 from __future__ import annotations

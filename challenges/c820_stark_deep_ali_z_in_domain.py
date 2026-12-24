@@ -6,6 +6,12 @@ Models STARK DEEP-ALI: the out-of-domain evaluation point `z` MUST satisfy
 `z^N != 1 mod Q` (i.e. `z not in H`). If `z in H`, then `Z_H(z) = z^N - 1 = 0`,
 allowing a cheating prover to satisfy `C(z) == Q(z) * Z_H(z)` trivially (`5/5`).
 Enforcing `pow(z, N, Q) != 1` rejects `z in H` (`0/5`).
+
+Primitive : stark deep ali z in domain
+Technique : C820: STARK DEEP-ALI Out-of-Domain Point `z in H` Forgery
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c820_stark_deep_ali_z_in_domain.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

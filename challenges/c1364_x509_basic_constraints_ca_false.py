@@ -9,6 +9,12 @@ and `KeyUsage(keyCertSign=True)` on every intermediate certificate:
   sign arbitrary rogue sub-certificates (`20/20` bypassed).
 - Control: Enforcing `BasicConstraints(ca=True)` on all non-leaf certificates
   rejects `100%` of leaf-signed chains (`0/20`).
+
+Primitive : x509 basic constraints ca false
+Technique : C1364: X.509 Certificate Chain `BasicConstraints(CA:FALSE)` Leaf-as-CA Bypass
+Target    : kind=attack, scale=library (local self-contained harness)
+Verifier  : main() assertions in c1364_x509_basic_constraints_ca_false.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

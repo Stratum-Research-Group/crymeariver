@@ -7,6 +7,12 @@ ciphertext pair (c, c') satisfying S^{-1}(c ^ k) ^ S^{-1}(c' ^ k) == delta.
 Across just 2 faults on the same byte, the 256 possible last-round key bytes
 collapse to the unique true key byte k!
 Fix: redundant computation / infection-based fault detection before output.
+
+Primitive : hw aes dfa piret quisquater last round fault
+Technique : C1129: AES Differential Fault Analysis (Piret-Quisquater Last-Round Fault)
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1129_hw_aes_dfa_piret_quisquater_last_round_fault.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

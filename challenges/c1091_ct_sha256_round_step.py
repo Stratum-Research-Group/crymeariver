@@ -5,6 +5,12 @@ C1091: Constant-Time C++20 FIPS 180-4 SHA-256 Round Step
 Verifies the branchless C++20 `c_ct_sha256_round_step(st[8], k_i, w_i)`
 kernel across 5,000 random working states, round constants, and message
 schedule words against a reference Python SHA-256 round implementation.
+
+Primitive : ct sha256 round step
+Technique : C1091: Constant-Time C++20 FIPS 180-4 SHA-256 Round Step
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1091_ct_sha256_round_step.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

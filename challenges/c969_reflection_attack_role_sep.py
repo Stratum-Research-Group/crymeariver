@@ -6,6 +6,12 @@ In a symmetric challenge-response protocol MAC(K, nonce) without
 role/direction tags, an attacker can reflect Alice's challenge back
 to Alice to obtain a valid response.
 Control: role-tagged MAC(K, role || nonce) rejects reflected responses (0/5).
+
+Primitive : reflection attack role sep
+Technique : C969: Reflection Attack Missing Role/Direction Separation
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c969_reflection_attack_role_sep.py
+Control   : role-tagged MAC(K, role || nonce) rejects reflected responses (0/5).
 """
 
 from __future__ import annotations

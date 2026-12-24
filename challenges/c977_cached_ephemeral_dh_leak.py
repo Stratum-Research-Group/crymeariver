@@ -6,6 +6,12 @@ Models RFC 8446 / TLS-DHE ephemeral key reuse: if a server caches an
 ephemeral DH keypair `(x, g^x mod Q)` across two handshakes, compromising
 `x` from session 1 allows an attacker to compute `g^(x*y2) mod Q` and
 decrypt session 2. Generating a fresh ephemeral `x2` per handshake blocks it.
+
+Primitive : cached ephemeral dh leak
+Technique : C977: Cached Ephemeral DH Key Compromise Attack
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c977_cached_ephemeral_dh_leak.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

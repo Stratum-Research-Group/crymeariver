@@ -5,6 +5,12 @@ C821: Recursive SNARK Pasta (Pallas/Vesta) Field-Wrap Guard
 When passing a Pallas scalar into Vesta without a < P_VESTA range check,
 values in [P_VESTA, P_PALLAS - 1] wrap mod P_VESTA, causing aliasing.
 Control: enforcing x < P_VESTA rejects out-of-range scalars (0/5).
+
+Primitive : recursive snark pasta field wrap
+Technique : C821: Recursive SNARK Pasta (Pallas/Vesta) Field-Wrap Guard
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c821_recursive_snark_pasta_field_wrap.py
+Control   : enforcing x < P_VESTA rejects out-of-range scalars (0/5).
 """
 
 from __future__ import annotations

@@ -4,6 +4,12 @@ C1059: RSA Blinding Side-Channel Mitigation Demo.
 Demonstrates exact multiplicative blinding c' = c * r^e mod N, m' = (c')^d mod N,
 m = m' * r^-1 mod N: identical plaintext recovery across 50 trials with randomized
 internal inputs (0/50 deterministic input collisions vs 50/50 unblinded).
+
+Primitive : rsa blinding
+Technique : C1059: RSA Blinding Side-Channel Mitigation Demo.
+Target    : kind=model, scale=library (local self-contained harness)
+Verifier  : main() assertions in c1059_rsa_blinding.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

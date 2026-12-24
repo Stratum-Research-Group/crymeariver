@@ -2,6 +2,12 @@
 
 Unwraps IPv6-mapped IPv4 addresses via ipaddress.IPv6Address.ipv4_mapped
 before checking is_loopback/is_private, blocking ::ffff:127.0.0.1 SSRF.
+
+Primitive : ssrf ipv6 mapped loopback bypass
+Technique : C1269: SSRF IPv6-mapped IPv4 loopback (::ffff:127.0.0.1) bypass attack.
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1269_ssrf_ipv6_mapped_loopback_bypass.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

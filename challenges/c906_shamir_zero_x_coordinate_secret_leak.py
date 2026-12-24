@@ -4,6 +4,12 @@ C906: Shamir Zero x-Coordinate (x_i == 0) Secret Leak
 =====================================================
 Evaluating Shamir polynomial f(x) at x_i = 0 directly outputs f(0) = secret.
 Control: enforcing x_i >= 1 (x_i != 0 mod Q) prevents direct secret leak (0/5).
+
+Primitive : shamir zero x coordinate secret leak
+Technique : C906: Shamir Zero x-Coordinate (x_i == 0) Secret Leak
+Target    : kind=attack, scale=toy (local self-contained harness)
+Verifier  : main() assertions in c906_shamir_zero_x_coordinate_secret_leak.py
+Control   : enforcing x_i >= 1 (x_i != 0 mod Q) prevents direct secret leak (0/5).
 """
 
 from __future__ import annotations

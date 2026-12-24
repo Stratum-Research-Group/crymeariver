@@ -2,6 +2,12 @@
 """
 C1232 [MODEL]: Sigstore Fulcio OIDC `issuer` & `subject` SAN Pinning Guard.
 Verifies exact OIDC issuer and SAN identity match on Fulcio code-signing certs.
+
+Primitive : fulcio oidc issuer subject guard
+Technique : C1232 [MODEL]: Sigstore Fulcio OIDC `issuer` & `subject` SAN Pinning Guard.
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1232_fulcio_oidc_issuer_subject_guard.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

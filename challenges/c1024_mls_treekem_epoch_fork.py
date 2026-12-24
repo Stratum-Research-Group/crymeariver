@@ -7,6 +7,12 @@ confirmed_transcript_hash)`. If a member skips verifying `confirmation_tag`
 on incoming Commit messages, a malicious delivery service can fork the group
 into two different ratchet-tree states; verifying `confirmation_tag` detects
 all forks immediately.
+
+Primitive : mls treekem epoch fork
+Technique : C1024: MLS TreeKEM Epoch Fork / Confirmation Tag Attack
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1024_mls_treekem_epoch_fork.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

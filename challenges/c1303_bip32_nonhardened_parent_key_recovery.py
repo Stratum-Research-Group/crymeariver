@@ -15,6 +15,12 @@ Vulnerable behavior:
 Fix:
   Use hardened derivation (`index >= 2^31`, hashing `0x00 || k_par || index`)
   for sensitive account levels so `IL` cannot be computed from `xpub` alone.
+
+Primitive : bip32 nonhardened parent key recovery
+Technique : C1303: BIP-32 HD Wallet Non-Hardened Child-to-Parent Key Recovery
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1303_bip32_nonhardened_parent_key_recovery.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

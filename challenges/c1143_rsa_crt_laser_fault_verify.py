@@ -7,6 +7,12 @@ C1143: RSA-2048 CRT Bellcore Laser Fault Attack & Verify-After-Sign Countermeasu
 2. Runs 5 deterministic seeded RSA-2048 keys (seeds [10, 20, 30, 40, 50]),
    factoring 5/5 under a single fault in s_q while verifying that the
    verify-after-sign countermeasure blocks release of every faulted signature (0/5).
+
+Primitive : rsa crt laser fault verify
+Technique : C1143: RSA-2048 CRT Bellcore Laser Fault Attack & Verify-After-Sign Countermeasure.
+Target    : kind=attack, scale=library (local self-contained harness)
+Verifier  : main() assertions in c1143_rsa_crt_laser_fault_verify.py
+Control   : see negative-control assertion in main()
 """
 
 import base64

@@ -2,6 +2,12 @@
 
 Signs SPDM M1 transcript (VCA || GET_CERTIFICATES || CHALLENGE) with Ed25519
 and verifies that downgrading VCA algorithms breaks signature verification.
+
+Primitive : spdm vca transcript downgrade attack
+Technique : C1007: SPDM VCA transcript downgrade attack vs Ed25519 transcript binding.
+Target    : kind=attack, scale=library (local self-contained harness)
+Verifier  : main() assertions in c1007_spdm_vca_transcript_downgrade_attack.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

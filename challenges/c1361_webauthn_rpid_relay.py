@@ -10,6 +10,12 @@ Demonstrates why FIDO2/WebAuthn Relying Parties MUST validate `rpIdHash` and
   authenticates on `bank.example` (`20/20` relayed).
 - Control: Strict `rpIdHash` + `origin` + `UP/UV` flag validation rejects
   `100%` of cross-origin relays (`0/20`).
+
+Primitive : webauthn rpid relay
+Technique : C1361: WebAuthn / Passkey Missing `rpIdHash` & `origin` Phishing Relay Attack
+Target    : kind=attack, scale=library (local self-contained harness)
+Verifier  : main() assertions in c1361_webauthn_rpid_relay.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

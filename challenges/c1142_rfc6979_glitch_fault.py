@@ -10,6 +10,12 @@ Demonstrates fault-injection key recovery against pure deterministic ECDSA
   recovers the private key immediately (`20/20`).
 - Control: Hedged RFC 6979 (mixing fresh auxiliary entropy into nonce derivation)
   produces independent `k1 != k2` even under identical input + fault (`0/20`).
+
+Primitive : rfc6979 glitch fault
+Technique : C1142: RFC 6979 Deterministic Nonce Glitch Fault Injection vs. Hedged Signing
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1142_rfc6979_glitch_fault.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

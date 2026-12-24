@@ -7,6 +7,12 @@ End-to-end 3-stage software supply-chain compromise:
   2. TUF freeze attack via missing timestamp metadata expiration check (C541).
   3. TUF mix-and-match attack via unchecked snapshot version mismatch (C542).
 Mitigation: proves fixing ANY single stage breaks the end-to-end chain.
+
+Primitive : chain supply chain sigstore tuf takeover
+Technique : C1164: C301-C600 Chain — Software Supply-Chain Sigstore/TUF Takeover (C540->C1057->C542)
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1164_chain_supply_chain_sigstore_tuf_takeover.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

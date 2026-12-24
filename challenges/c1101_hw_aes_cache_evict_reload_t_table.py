@@ -6,6 +6,12 @@ Across 5 seeds, contrasts secret-dependent T-table cache-line indexing
 (leaking cache-line index idx >> 4) (5/5) against C++20 `ct_sbox_lookup_simd`
 full-table scan (0/5 mismatches).
 Seeds: [597, 598, 599, 600, 601].
+
+Primitive : hw aes cache evict reload t table
+Technique : C1101: AES T-Table Cache-Timing Side-Channel vs Constant-Time SIMD Lookup
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1101_hw_aes_cache_evict_reload_t_table.py
+Control   : see negative-control assertion in main()
 """
 
 import random

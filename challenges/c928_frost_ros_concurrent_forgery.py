@@ -5,6 +5,12 @@ C928: FROST ROS Concurrent-Session Forgery
 In naive 2-round Schnorr threshold signing without FROST's binding
 factor rho_i = H(i || m || B), concurrent sessions allow ROS forgery.
 Control: FROST binding factor rho_i isolates concurrent sessions (0/5).
+
+Primitive : frost ros concurrent forgery
+Technique : C928: FROST ROS Concurrent-Session Forgery
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c928_frost_ros_concurrent_forgery.py
+Control   : FROST binding factor rho_i isolates concurrent sessions (0/5).
 """
 
 from __future__ import annotations

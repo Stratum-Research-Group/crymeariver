@@ -4,6 +4,12 @@ Models an EVM staticcall to a precompile (e.g. ecrecover/sha256) that runs
 out of gas and returns (success=False, returndata=b""), showing that an
 unguarded caller treats empty returndata as 0x00..00 while a guarded caller
 reverts on success=False.
+
+Primitive : evm precompile oog silent fail
+Technique : C1246: EVM precompile out-of-gas (OOG) silent failure attack.
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1246_evm_precompile_oog_silent_fail.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

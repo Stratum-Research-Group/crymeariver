@@ -6,6 +6,12 @@ In MLS (RFC 9420), an ExternalProposal must be authorized by
 external_senders in GroupContext. Omitting this check lets an
 unauthorized outsider inject proposals.
 Control: enforcing sender in external_senders rejects outsiders (0/5).
+
+Primitive : mls external proposal auth guard
+Technique : C958: MLS External Proposal Authorization Guard
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c958_mls_external_proposal_auth_guard.py
+Control   : enforcing sender in external_senders rejects outsiders (0/5).
 """
 
 from __future__ import annotations

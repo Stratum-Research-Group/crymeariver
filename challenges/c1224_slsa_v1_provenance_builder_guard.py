@@ -2,6 +2,12 @@
 """
 C1224 [MODEL]: SLSA v1.0 Provenance Builder-ID & Artifact-Digest Verification Guard.
 Verifies builder.id allowlisting and exact SHA-256 subject digest match.
+
+Primitive : slsa v1 provenance builder guard
+Technique : C1224 [MODEL]: SLSA v1.0 Provenance Builder-ID & Artifact-Digest Verification Guard.
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1224_slsa_v1_provenance_builder_guard.py
+Control   : see negative-control assertion in main()
 """
 
 import hmac

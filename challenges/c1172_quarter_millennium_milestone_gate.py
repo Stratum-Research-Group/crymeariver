@@ -8,6 +8,12 @@ Meta-verification gate confirming the 250-challenge milestone:
   `challenges/registry.py`.
 - `CITATION.cff`, `pyproject.toml`, and `CHANGELOG.md` versions are in sync.
 - `RESULTS.json` has `>= 250` rows and `0` `[FAIL]` rows.
+
+Primitive : quarter millennium milestone gate
+Technique : C1172: Quarter-Millennium Milestone Integrity & Coverage Gate (C1-C250)
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1172_quarter_millennium_milestone_gate.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

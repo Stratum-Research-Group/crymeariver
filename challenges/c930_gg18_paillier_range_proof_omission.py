@@ -9,6 +9,12 @@ If Alice omits the range proof `|beta| < B_RANGE`, Bob can set `beta > N`
 or wrap `a * beta` modulo `q_ec` to leak `a mod small_m` from Alice's
 decrypted share `alpha = (a * beta + beta_hat) mod q_ec`. Enforcing
 `|beta| < B_RANGE` rejects oversized `beta` 100%.
+
+Primitive : gg18 paillier range proof omission
+Technique : C930: GG18 Threshold ECDSA Paillier Range-Proof Omission Attack
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c930_gg18_paillier_range_proof_omission.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

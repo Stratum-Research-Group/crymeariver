@@ -3,6 +3,12 @@
 Computes CREATE2 address H(0xff || deployer || salt || init_code_hash) and
 shows that pinning EXTCODEHASH of the deployed runtime bytecode detects a
 metamorphic SELFDESTRUCT + redeployment swap.
+
+Primitive : evm create2 metamorphic swap
+Technique : C1270: EVM CREATE2 metamorphic contract swap attack.
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1270_evm_create2_metamorphic_swap.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

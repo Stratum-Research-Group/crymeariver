@@ -3,6 +3,12 @@
 Shows that deterministic encryption maps identical plaintexts to identical
 ciphertexts (leaking frequency), whereas randomized AESGCM with unique nonces
 produces distinct ciphertexts.
+
+Primitive : deterministic db frequency leak attack
+Technique : C1353: Deterministic DB encryption frequency leakage vs randomized AES-GCM.
+Target    : kind=attack, scale=library (local self-contained harness)
+Verifier  : main() assertions in c1353_deterministic_db_frequency_leak_attack.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

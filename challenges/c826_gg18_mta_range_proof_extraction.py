@@ -6,6 +6,12 @@ In GG18 MtA, omitting the Paillier ZK range proof (|beta| < B_range)
 lets Bob send oversized beta that wraps mod N, leaking Alice's share
 via signature abort/verification failure.
 Control: enforcing |beta| < B_range rejects oversized MtA responses (0/5).
+
+Primitive : gg18 mta range proof extraction
+Technique : C826: GG18 Threshold ECDSA MtA Missing Range-Proof Extraction
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c826_gg18_mta_range_proof_extraction.py
+Control   : enforcing |beta| < B_range rejects oversized MtA responses (0/5).
 """
 
 from __future__ import annotations

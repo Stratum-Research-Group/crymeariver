@@ -5,6 +5,12 @@ C960: OpenSSH KRL Revoked-Serial Check Guard
 Validating an SSH CA certificate signature without checking
 cert.serial not in krl_revoked_serials lets revoked certs authenticate.
 Control: enforcing serial not in krl_revoked_serials rejects revoked certs (0/5).
+
+Primitive : ssh krl revoked serial guard
+Technique : C960: OpenSSH KRL Revoked-Serial Check Guard
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c960_ssh_krl_revoked_serial_guard.py
+Control   : enforcing serial not in krl_revoked_serials rejects revoked certs (0/5).
 """
 
 from __future__ import annotations

@@ -6,6 +6,12 @@ Across 5 seeds, simulates SAE hunt-and-peck hash-to-curve where variable
 iteration counts k_iter leak password-dependent quadratic-residue branches (5/5),
 contrasted with RFC 9380 constant-time SWU hash-to-curve (0/5).
 Seeds: [551, 552, 553, 554, 555].
+
+Primitive : wpa3 dragonblood timing sidechannel
+Technique : C1100: WPA3 Dragonblood Hunt-and-Peck Iteration Timing Side-Channel
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1100_wpa3_dragonblood_timing_sidechannel.py
+Control   : see negative-control assertion in main()
 """
 
 import hashlib

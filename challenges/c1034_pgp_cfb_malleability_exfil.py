@@ -6,6 +6,12 @@ Models RFC 4880 Sec. 5.13 (SEIPD / MDC): legacy OpenPGP CFB without a
 Modification Detection Code (MDC) allows an attacker who knows or guesses
 a plaintext prefix to XOR-flip ciphertext blocks and exfiltrate decrypted
 content. Enforcing SEIPD v1 (MDC SHA-1/SHA-256) or AEAD rejects tampering.
+
+Primitive : pgp cfb malleability exfil
+Technique : C1034: OpenPGP CFB Malleability / Missing MDC (Efail) Attack
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1034_pgp_cfb_malleability_exfil.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

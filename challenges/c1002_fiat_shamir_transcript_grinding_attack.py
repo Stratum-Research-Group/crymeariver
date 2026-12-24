@@ -3,6 +3,12 @@
 Shows how omitting the public commitment R from a Fiat-Shamir challenge
 c = H(msg) lets an attacker grind a favorable challenge, whereas binding
 H(domain || pk || R || msg) prevents offline grinding without changing R.
+
+Primitive : fiat shamir transcript grinding attack
+Technique : C1002: Fiat-Shamir weak transcript grinding attack.
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1002_fiat_shamir_transcript_grinding_attack.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

@@ -5,6 +5,12 @@ Parses and cryptographically verifies the official RFC 9449 Section 4.1 Figure 2
 DPoP ES256 proof JWT against its embedded P-256 JWK, checks the RFC 9449 Section 6.1
 RFC 7638 SHA-256 JWK Thumbprint (jkt = 0ZcOCORZNYy-DWpqq30jZyJGHTN0d2HglBV3uiguA4I),
 and enforces htm, htu, jkt, and single-use jti replay guards.
+
+Primitive : oauth2 dpop token binding
+Technique : C1328 [MODEL]: OAuth2 DPoP (RFC 9449) Sender-Constrained Proof Verification & Binding.
+Target    : kind=model, scale=library (local self-contained harness)
+Verifier  : main() assertions in c1328_oauth2_dpop_token_binding.py
+Control   : see negative-control assertion in main()
 """
 
 import base64

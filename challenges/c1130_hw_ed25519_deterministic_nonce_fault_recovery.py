@@ -8,6 +8,12 @@ message/hash input during h (producing h' != h) while reusing the same r,
 then S - S' = (h - h') * a mod L, immediately recovering the private scalar
 a = (S - S') * (h - h')^{-1} mod L!
 Fix: verify-after-sign (check S*B == R + h*A before releasing signature).
+
+Primitive : hw ed25519 deterministic nonce fault recovery
+Technique : C1130: Ed25519 Deterministic-Nonce Fault Attack (Romailler-Pelissier)
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1130_hw_ed25519_deterministic_nonce_fault_recovery.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

@@ -8,6 +8,12 @@ Meta-verification gate confirming the 400-challenge milestone:
   `challenges/registry.py`.
 - `CITATION.cff`, `pyproject.toml`, and `CHANGELOG.md` versions are in sync.
 - `RESULTS.json` has `>= 400` rows and `0` `[FAIL]` rows.
+
+Primitive : quadricentennial milestone gate
+Technique : C1175: Quadricentennial Milestone Integrity & Coverage Gate (C1-C400)
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1175_quadricentennial_milestone_gate.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

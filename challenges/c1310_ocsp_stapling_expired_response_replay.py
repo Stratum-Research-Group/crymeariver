@@ -6,6 +6,12 @@ End-to-end signed-envelope simulation demonstrating acceptance of an
 unvalidated claim (`STATUS=GOOD|NEXT=1765100000`) when only the outer cryptographic
 signature is checked, vs. strict policy + signature verification accepting
 only `STATUS=GOOD|NEXT=1765200000`.
+
+Primitive : ocsp stapling expired response replay
+Technique : C1310: OCSP Stapling Expired nextUpdate Revoked-Cert Replay
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1310_ocsp_stapling_expired_response_replay.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

@@ -12,6 +12,12 @@ Fix:
   `volatile uint8_t *` stores and a compiler memory barrier
   (`asm volatile("" ::: "memory")`), verified across unaligned and
   multi-kilobyte buffers.
+
+Primitive : ct secure zeroize dead store
+Technique : C1081: Compiler-Safe C++20 Secure Zeroization Kernel (Anti-DSE)
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1081_ct_secure_zeroize_dead_store.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

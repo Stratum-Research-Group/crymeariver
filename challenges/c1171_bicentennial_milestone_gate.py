@@ -8,6 +8,12 @@ Meta-verification gate confirming the 200-challenge milestone:
   `challenges/run_all.py`.
 - `CITATION.cff`, `pyproject.toml`, and `CHANGELOG.md` versions are in sync.
 - `RESULTS.json` has `>= 200` rows and `0` `[FAIL]` rows.
+
+Primitive : bicentennial milestone gate
+Technique : C1171: Bicentennial Milestone Integrity & Coverage Gate (C1-C200)
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1171_bicentennial_milestone_gate.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

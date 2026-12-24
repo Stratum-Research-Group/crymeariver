@@ -7,6 +7,12 @@ End-to-end 3-stage kleptographic/PQC compromise chain:
   2. Biased non-zero-mean LWE error sampling (C608) distinguishes lattice keys.
   3. Balanced OV Kipnis-Shamir invariant subspace (C606) exposes oil signing subspace.
 Mitigation: proves fixing ANY single stage breaks the end-to-end chain.
+
+Primitive : chain kleptographic rng pqc compromise
+Technique : C1154: Multi-Stage Chain — Kleptographic RNG to PQC Key Compromise (C614->C516->C606)
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1154_chain_kleptographic_rng_pqc_compromise.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

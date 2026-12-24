@@ -5,6 +5,12 @@ C834: PLONK Fiat-Shamir Missing Public Inputs
 Omitting public inputs PI from PLONK's Fiat-Shamir transcript leaves
 challenges unchanged when PI is altered, enabling proof malleability.
 Control: binding PI into H(PI || commitments) isolates challenges (0/5).
+
+Primitive : plonk fiat shamir missing public inputs
+Technique : C834: PLONK Fiat-Shamir Missing Public Inputs
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c834_plonk_fiat_shamir_missing_public_inputs.py
+Control   : binding PI into H(PI || commitments) isolates challenges (0/5).
 """
 
 from __future__ import annotations

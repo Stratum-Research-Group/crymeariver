@@ -3,6 +3,12 @@
 C1044 [MODEL]: ML-DSA (FIPS 204) Constant-Time ||z||_inf Norm-Bound Check Guard.
 Verifies branchless full-vector norm checking across all coefficients so rejection
 decisions do not short-circuit on the first out-of-bounds coefficient.
+
+Primitive : mldsa rejection bound ct guard
+Technique : C1044 [MODEL]: ML-DSA (FIPS 204) Constant-Time ||z||_inf Norm-Bound Check Guard.
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1044_mldsa_rejection_bound_ct_guard.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

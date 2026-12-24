@@ -3,6 +3,12 @@
 C1109: Kocher-Style Differential Timing Attack on Variable-Time ModExp.
 Demonstrates distinguishing bit=1 vs bit=0 in variable-time square-and-multiply
 via perf_counter_ns, contrasted with constant-time Montgomery ladder.
+
+Primitive : kocher timing
+Technique : C1109: Kocher-Style Differential Timing Attack on Variable-Time ModExp.
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1109_kocher_timing.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

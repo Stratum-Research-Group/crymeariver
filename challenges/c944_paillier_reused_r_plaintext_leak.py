@@ -5,6 +5,12 @@ C944: Paillier Reused Blinding Factor `r` Full Plaintext Recovery
 Models known-plaintext recovery under Paillier `r` reuse: given `m1`, `c1`,
 and `c2 = Enc(m2, r)`, an attacker recovers `m2 = (m1 - ((c1 * c2^{-1} - 1) // N)) mod N`
 directly without the private key. Fresh `r2 != r1` blocks recovery 100%.
+
+Primitive : paillier reused r plaintext leak
+Technique : C944: Paillier Reused Blinding Factor `r` Full Plaintext Recovery
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c944_paillier_reused_r_plaintext_leak.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

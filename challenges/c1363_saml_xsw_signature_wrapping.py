@@ -9,6 +9,12 @@ Demonstrates XML Signature Wrapping (Somorovsky et al. USENIX Security 2012):
   allowing privilege escalation without breaking the signature (`20/20`).
 - Control: Extracting the subject strictly from the exact verified `ref_id`
   node rejects `100%` of XSW payloads (`0/20`).
+
+Primitive : saml xsw signature wrapping
+Technique : C1363: SAML XML Signature Wrapping (XSW) — Signed-Element Detachment Bypass
+Target    : kind=attack, scale=library (local self-contained harness)
+Verifier  : main() assertions in c1363_saml_xsw_signature_wrapping.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

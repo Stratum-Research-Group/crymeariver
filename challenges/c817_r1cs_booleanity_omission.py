@@ -5,6 +5,12 @@ C817: R1CS Booleanity b * (b - 1) == 0 Omission
 Omitting b * (b - 1) == 0 on a selector/flag bit b in R1CS lets a
 malicious prover supply b not in {0, 1} to forge linear combinations.
 Control: enforcing (b * (b - 1)) % P == 0 rejects non-boolean b (0/5).
+
+Primitive : r1cs booleanity omission
+Technique : C817: R1CS Booleanity b * (b - 1) == 0 Omission
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c817_r1cs_booleanity_omission.py
+Control   : enforcing (b * (b - 1)) % P == 0 rejects non-boolean b (0/5).
 """
 
 from __future__ import annotations

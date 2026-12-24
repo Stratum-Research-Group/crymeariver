@@ -6,6 +6,12 @@ Retaining Megolm ratchet_index = 0 state lets a compromise at index
 i > 0 decrypt all past messages 0..i-1.
 Control: one-way SHA-256 ratchet advancement R_{i+1} = H(R_i) blocks
 backward recovery (0/5).
+
+Primitive : megolm ratchet forward secrecy guard
+Technique : C959: Megolm Ratchet Forward-Secrecy Guard
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c959_megolm_ratchet_forward_secrecy_guard.py
+Control   : one-way SHA-256 ratchet advancement R_{i+1} = H(R_i) blocks
 """
 
 from __future__ import annotations

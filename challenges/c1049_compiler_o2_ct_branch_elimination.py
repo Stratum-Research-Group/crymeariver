@@ -2,6 +2,12 @@
 
 Models how a branchy secret-dependent selection leaks via execution path,
 whereas constant-time bitwise masking selects without secret-dependent branches.
+
+Primitive : compiler o2 ct branch elimination
+Technique : C1049: Compiler -O2 constant-time branch elimination vs bitwise mask select.
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1049_compiler_o2_ct_branch_elimination.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

@@ -6,6 +6,12 @@ In ProtoGalaxy, the folding challenge alpha must be derived AFTER
 committing to F(X): alpha = H(transcript || F_comm). Omitting F_comm
 lets a prover adapt F(X) after seeing alpha to cancel errors.
 Control: binding F_comm into alpha prevents adaptive cancellation (0/5).
+
+Primitive : protogalaxy vanishing poly guard
+Technique : C809: ProtoGalaxy Folding Vanishing-Polynomial Transcript Guard
+Target    : kind=attack, scale=toy (local self-contained harness)
+Verifier  : main() assertions in c809_protogalaxy_vanishing_poly_guard.py
+Control   : binding F_comm into alpha prevents adaptive cancellation (0/5).
 """
 
 from __future__ import annotations

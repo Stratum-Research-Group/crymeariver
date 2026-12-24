@@ -5,6 +5,12 @@ C943: Threshold ECDSA Presignature Reuse Key Recovery
 Reusing a threshold ECDSA presignature (r, k) across two messages h1 != h2
 recovers k = (h1 - h2) / (s1 - s2) and the signing key sk = (s1*k - h1) / r.
 Control: fresh presignature k2 != k1 per signature blocks recovery (0/5).
+
+Primitive : threshold ecdsa presignature reuse
+Technique : C943: Threshold ECDSA Presignature Reuse Key Recovery
+Target    : kind=attack, scale=toy (local self-contained harness)
+Verifier  : main() assertions in c943_threshold_ecdsa_presignature_reuse.py
+Control   : fresh presignature k2 != k1 per signature blocks recovery (0/5).
 """
 
 from __future__ import annotations

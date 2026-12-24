@@ -7,6 +7,12 @@ both shares x0 and x1 to arrive at the same gate in a single clock cycle,
 momentarily computing x0 ^ x1 = x and leaking the unmasked secret!
 Fix: insert a pipeline register barrier (Domain-Oriented Masking / TI) so
 cross-domain terms are synchronized before recombination.
+
+Primitive : hw masked b2a glitch probing leak
+Technique : C1131: Masked Hardware Gadget Glitch-Extended Probing Leak
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1131_hw_masked_b2a_glitch_probing_leak.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

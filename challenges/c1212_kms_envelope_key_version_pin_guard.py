@@ -2,6 +2,12 @@
 """
 C1212 [MODEL]: Cloud KMS Envelope DEK Key-Version Pinning & Context Guard.
 Verifies encryption-context AAD binding and minimum key-version enforcement.
+
+Primitive : kms envelope key version pin guard
+Technique : C1212 [MODEL]: Cloud KMS Envelope DEK Key-Version Pinning & Context Guard.
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1212_kms_envelope_key_version_pin_guard.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

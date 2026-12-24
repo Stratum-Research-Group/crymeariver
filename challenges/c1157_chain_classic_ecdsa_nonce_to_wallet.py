@@ -7,6 +7,12 @@ End-to-end 4-stage classic ECDSA chain:
   2. ECDSA nonce reuse (C6) recovers exact private key d = (s2*z1 - s1*z2)/(r*(s1-s2)).
   3. ECDSA s-malleability (C36) produces distinct valid signature (r, n - s).
 Mitigation: proves fixing ANY single stage breaks the end-to-end chain.
+
+Primitive : chain classic ecdsa nonce to wallet
+Technique : C1157: Classic Chain — ECDSA Nonce-Leak to Wallet Compromise (C21->C418->C415->C36)
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1157_chain_classic_ecdsa_nonce_to_wallet.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

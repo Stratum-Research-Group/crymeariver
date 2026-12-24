@@ -6,6 +6,12 @@ Models Paillier encryption `Enc(m, r) = (1 + m*N) * r^N mod N^2`:
 if two ciphertexts `c1, c2` reuse the same blinding factor `r`, then
 `c1 * c2^{-1} mod N^2 = 1 + ((m1 - m2) mod N) * N`, leaking `m1 - m2 mod N`
 without knowing `phi(N)`. Using a fresh `r2 != r1` eliminates the leak.
+
+Primitive : paillier reused r leak
+Technique : C926: Paillier Reused Blinding Factor `r` Difference Leak
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c926_paillier_reused_r_leak.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

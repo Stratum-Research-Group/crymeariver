@@ -9,6 +9,12 @@ against a pinned trusted `pk_root` rather than a root embedded in the proof:
   verification (`20/20` forged).
 - Control: Pinning `trusted_root` rejects `100%` of self-signed Merkle proofs
   (`0/20`).
+
+Primitive : merkle unpinned root forgery
+Technique : C1296: Merkle Inclusion Proof Unpinned Self-Signed Root Forgery vs. Pinned Root
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1296_merkle_unpinned_root_forgery.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

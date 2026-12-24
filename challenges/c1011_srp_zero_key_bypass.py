@@ -10,6 +10,12 @@ In SRP-6a, the server computes `S = (A * v^u)^b mod N` and derives
   the password (`20/20` bypassed).
 - Control: RFC 5054 validation (`A % N != 0`) rejects `20/20` malicious logins
   (`0/20` bypassed).
+
+Primitive : srp zero key bypass
+Technique : C1011: SRP-6a Zero-Client-Key (A = 0 mod N) Login Bypass (Cryptopals #37)
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1011_srp_zero_key_bypass.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

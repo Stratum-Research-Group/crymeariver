@@ -7,6 +7,12 @@ SAK (Secure Association Key) before the 32-bit Packet Number `PN` wraps
 around (`2^32`), `PN` repeats under the same `(SAK, SCI)` nonce, enabling
 keystream recovery (`P1 XOR P2 = C1 XOR C2`). Enforcing SAK rotation at
 `PN >= PN_LIMIT` prevents nonce reuse 100%.
+
+Primitive : macsec pn exhaustion rotation
+Technique : C1033: MACsec Packet Number (PN) Exhaustion / Wraparound Nonce Reuse Attack
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1033_macsec_pn_exhaustion_rotation.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

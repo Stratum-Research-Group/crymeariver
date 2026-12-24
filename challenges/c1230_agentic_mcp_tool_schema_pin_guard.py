@@ -3,6 +3,12 @@
 C1230 [MODEL]: Agentic MCP Tool-Schema Integrity & Rug-Pull Pinning Guard.
 Verifies SHA-256 pinning of MCP tool JSON schemas before invocation to block
 post-approval tool-description poisoning.
+
+Primitive : agentic mcp tool schema pin guard
+Technique : C1230 [MODEL]: Agentic MCP Tool-Schema Integrity & Rug-Pull Pinning Guard.
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1230_agentic_mcp_tool_schema_pin_guard.py
+Control   : see negative-control assertion in main()
 """
 
 import hashlib

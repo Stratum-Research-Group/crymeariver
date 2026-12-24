@@ -9,6 +9,12 @@ in-memory allowlist and NEVER interpolated into filesystem paths:
   letting the attacker forge valid HS256 admin tokens signed with `b""` (`20/20`).
 - Control: Strict allowlist lookup (`KEY_STORE.get(kid)`) rejects path
   traversal `kid` values (`0/20`).
+
+Primitive : jwt kid path traversal
+Technique : C1291: JWT `kid` Path-Traversal Empty-Key (`/dev/null`) HMAC Forgery
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1291_jwt_kid_path_traversal.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

@@ -5,6 +5,12 @@ C948: Bluetooth KNOB Entropy-Length Downgrade Attack
 In Bluetooth KNOB, negotiating encryption-key entropy length L = 1 byte
 (8 bits) lets an attacker brute-force the session key in 256 trials.
 Control: enforcing L >= 16 bytes (128 bits) blocks brute-force (0/5).
+
+Primitive : bluetooth ble knob entropy downgrade
+Technique : C948: Bluetooth KNOB Entropy-Length Downgrade Attack
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c948_bluetooth_ble_knob_entropy_downgrade.py
+Control   : enforcing L >= 16 bytes (128 bits) blocks brute-force (0/5).
 """
 
 from __future__ import annotations

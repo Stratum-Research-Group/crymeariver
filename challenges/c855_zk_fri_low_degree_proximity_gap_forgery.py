@@ -5,6 +5,12 @@ C855: ZK FRI Low-Degree Proximity-Gap Query-Count Forgery
 With FRI blowup rho = 1/4 (2 bits per query), using fewer than 64
 queries leaves soundness error > 2^{-128}.
 Control: enforcing num_queries >= 64 achieves >= 128-bit soundness (0/5).
+
+Primitive : zk fri low degree proximity gap forgery
+Technique : C855: ZK FRI Low-Degree Proximity-Gap Query-Count Forgery
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c855_zk_fri_low_degree_proximity_gap_forgery.py
+Control   : enforcing num_queries >= 64 achieves >= 128-bit soundness (0/5).
 """
 
 from __future__ import annotations

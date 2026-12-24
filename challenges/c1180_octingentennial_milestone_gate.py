@@ -7,6 +7,12 @@ Meta-verification gate confirming the 800-challenge milestone:
 - Every Python challenge has a non-empty module docstring, `main()`, `KIND`,
   and `>= 2` non-constant `assert`s.
 - All challenge files are discovered by `challenges/registry.py`.
+
+Primitive : octingentennial milestone gate
+Technique : C1180 [MODEL]: Octingentennial Milestone Integrity & Coverage Gate (C1-C800)
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1180_octingentennial_milestone_gate.py
+Control   : see negative-control assertion in main()
 """
 
 import ast

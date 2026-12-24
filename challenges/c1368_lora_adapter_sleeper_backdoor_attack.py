@@ -5,6 +5,12 @@ and demonstrates that replacing tensor bytes after manifest signing (or signing
 an outlier trojanized tensor without L-infinity norm bounds) is caught when
 both Ed25519 SHA-256 weight-digest verification and L-infinity norm bounds are
 enforced (`0/5` trojanized accepted), while an unverified loader accepts (`5/5`).
+
+Primitive : lora adapter sleeper backdoor attack
+Technique : C1368: LoRA adapter sleeper backdoor vs Ed25519 weight-hash + norm guard.
+Target    : kind=attack, scale=library (local self-contained harness)
+Verifier  : main() assertions in c1368_lora_adapter_sleeper_backdoor_attack.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

@@ -2,6 +2,12 @@
 
 Models TPM PCR extend (PCR_new = SHA256(PCR_old || measurement)) and
 verifies that an unmeasured S3 resume (PCR=0) fails PCR-sealed unsealing.
+
+Primitive : tpm2 s3 sleep pcr reset
+Technique : C1277: TPM 2.0 S3 sleep PCR reset/replay attack vs PCR-sealed policy.
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1277_tpm2_s3_sleep_pcr_reset.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

@@ -14,6 +14,12 @@ Vulnerable behavior:
 Fix:
   Sample a fresh ephemeral CSPRNG secret `k_S` per PSI session so blinded
   sets from earlier sessions cannot be correlated with later queries.
+
+Primitive : psi ecdh malicious client set probing
+Technique : C1127: ECDH-PSI Static-Key Membership Probing Attack
+Target    : kind=model, scale=toy (local self-contained harness)
+Verifier  : main() assertions in c1127_psi_ecdh_malicious_client_set_probing.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

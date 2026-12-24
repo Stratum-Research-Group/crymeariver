@@ -7,6 +7,12 @@ compromised: if the handshake relies only on `es = DH(e_i, s_r)` without
 authenticating the initiator's static key `ss = DH(s_i, s_r)` (or `se`), an
 attacker holding `s_r` can impersonate any initiator `I` to `R`. Including
 `se` / `ss` with a trusted initiator static key `s_i` blocks KCI.
+
+Primitive : noise kci static compromise
+Technique : C1022: Noise Protocol Key-Compromise Impersonation (KCI) Attack
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1022_noise_kci_static_compromise.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

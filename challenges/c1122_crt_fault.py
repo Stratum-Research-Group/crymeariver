@@ -2,6 +2,12 @@
 """
 C1122: Bellcore / CRT Fault Attack on 2048-bit RSA-CRT (1,000 signatures)
 with verify-before-release negative control (0/1000).
+
+Primitive : crt fault
+Technique : C1122: Bellcore / CRT Fault Attack on 2048-bit RSA-CRT (1,000 signatures)
+Target    : kind=attack, scale=library (local self-contained harness)
+Verifier  : main() assertions in c1122_crt_fault.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

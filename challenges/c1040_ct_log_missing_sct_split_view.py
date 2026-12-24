@@ -5,6 +5,12 @@ C1040: Certificate Transparency Missing SCT Split-View Defense
 Accepting a certificate with < 2 independent Signed Certificate Timestamps
 (SCTs) from distinct CT log operators allows a rogue CA to perform a targeted
 split-view attack; enforcing >= 2 distinct-operator SCTs detects misissuance.
+
+Primitive : ct log missing sct split view
+Technique : C1040: Certificate Transparency Missing SCT Split-View Defense
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1040_ct_log_missing_sct_split_view.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

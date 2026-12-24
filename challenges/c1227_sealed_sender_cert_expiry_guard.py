@@ -2,6 +2,12 @@
 """
 C1227 [MODEL]: Signal Sealed-Sender Certificate Expiry & Trust-Root Guard.
 Verifies sender-certificate expiration timestamp and trust-root key-ID pinning.
+
+Primitive : sealed sender cert expiry guard
+Technique : C1227 [MODEL]: Signal Sealed-Sender Certificate Expiry & Trust-Root Guard.
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1227_sealed_sender_cert_expiry_guard.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

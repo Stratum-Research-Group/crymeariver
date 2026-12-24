@@ -5,6 +5,12 @@ C945: Verifiable Encryption DLEQ Ciphertext-Binding Omission
 If verifiable encryption omits binding ciphertext c into the DLEQ
 Fiat-Shamir challenge, a prover can encrypt x' != x under pk.
 Control: binding (comm || c) into H(comm || c) rejects mismatches (0/5).
+
+Primitive : verifiable encryption dleq omission
+Technique : C945: Verifiable Encryption DLEQ Ciphertext-Binding Omission
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c945_verifiable_encryption_dleq_omission.py
+Control   : binding (comm || c) into H(comm || c) rejects mismatches (0/5).
 """
 
 from __future__ import annotations

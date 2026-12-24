@@ -8,6 +8,12 @@ Demonstrates offline AS-REP Roasting when `DONT_REQ_PREAUTH` is set:
   against a known-plaintext ticket structure (`20/20` cracked).
 - Control: Requiring Kerberos Pre-Auth + high-entropy 256-bit AES key prevents
   unauthenticated offline cracking (`0/20`).
+
+Primitive : kerberos asrep roasting
+Technique : C1294: Kerberos AS-REP Roasting (Pre-Auth Disabled) vs. Pre-Auth + High-Entropy Key
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1294_kerberos_asrep_roasting.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

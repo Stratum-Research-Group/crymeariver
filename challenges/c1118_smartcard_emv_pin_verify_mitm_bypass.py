@@ -6,6 +6,12 @@ Across 5 seeds, demonstrates how an unauthenticated VERIFY 0x9000 response
 allows a MitM shim to bypass offline PIN verification (5/5), contrasted with
 HMAC-SHA256 ARQC cryptogram binding over CVM results (0/5).
 Seeds: [548, 549, 550, 551, 552].
+
+Primitive : smartcard emv pin verify mitm bypass
+Technique : C1118: EMV Chip-and-PIN No-CVM Downgrade / PIN-Verify MitM Spoofing
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1118_smartcard_emv_pin_verify_mitm_bypass.py
+Control   : see negative-control assertion in main()
 """
 
 import hashlib

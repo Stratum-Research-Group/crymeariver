@@ -5,6 +5,12 @@ C1184: ACME HTTP-01 Single-Vantage BGP Hijack vs. Multi-Perspective Validation
 A single-vantage ACME CA validating HTTP-01 over a BGP-hijacked route issues a
 rogue certificate; multi-perspective validation (RFC 8555 / Let's Encrypt MPIC)
 requiring quorum agreement across >= 3 independent ASNs rejects the hijack.
+
+Primitive : acme http01 domain validation hijack
+Technique : C1184: ACME HTTP-01 Single-Vantage BGP Hijack vs. Multi-Perspective Validation
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1184_acme_http01_domain_validation_hijack.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

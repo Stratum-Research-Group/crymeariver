@@ -7,6 +7,12 @@ End-to-end 3-stage threshold custody wallet drain chain:
   2. Naive Schnorr multisig rogue-key cancellation (C622) signs unilaterally.
   3. Non-canonical BER signature malleability (C611) mutates txid past watchtowers.
 Mitigation: proves fixing ANY single stage breaks the end-to-end chain.
+
+Primitive : chain threshold custody wallet drain
+Technique : C1152: Multi-Stage Chain — Threshold Custody Wallet Drain (C621->C652->C611)
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1152_chain_threshold_custody_wallet_drain.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

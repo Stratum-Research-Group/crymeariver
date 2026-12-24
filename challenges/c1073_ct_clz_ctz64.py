@@ -6,6 +6,12 @@ Verifies the branchless SWAR C++20 `c_ct_clz64` and `c_ct_ctz64` kernels in
 `crypto_kernels.cpp` (returning `64` for `x == 0`, UB-free) over:
 - `10,000` random 64-bit unsigned integers.
 - `66` boundary values (`0`, `2^64 - 1`, and all `64` single-bit powers `1 << k`).
+
+Primitive : ct clz ctz64
+Technique : C1073: Constant-Time UB-Free 64-Bit CLZ & CTZ (c_ct_clz64 / c_ct_ctz64)
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1073_ct_clz_ctz64.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

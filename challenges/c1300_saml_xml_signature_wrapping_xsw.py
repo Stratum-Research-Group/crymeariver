@@ -14,6 +14,12 @@ Fix:
   Return and consume ONLY the exact signed `<Assertion>` element whose
   `ID` matches the verified `<Reference URI>` and reject documents with
   multiple/unverified assertions or duplicate IDs.
+
+Primitive : saml xml signature wrapping xsw
+Technique : C1300: SAML / XML-DSig Signature Wrapping (XSW) Reference-ID Confusion
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1300_saml_xml_signature_wrapping_xsw.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

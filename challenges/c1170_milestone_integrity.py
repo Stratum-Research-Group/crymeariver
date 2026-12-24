@@ -12,6 +12,12 @@ Verifies the structural integrity of the Crymeariver C1-C1370 suite:
    challenges, and the timing-sensitive challenges the blocking run defers to
    `make test-timing`. The set is compared, not counted, so an unexpected skip
    and a skip that should have happened are both reported.
+
+Primitive : milestone integrity
+Technique : C1170: Suite-Wide Milestone Integrity Gate (C1-C1370)
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1170_milestone_integrity.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

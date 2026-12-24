@@ -6,6 +6,12 @@ Verifies the branchless C++20 `c_ct_bitrev64(uint64_t x)` kernel (used in
 NTT Cooley-Tukey / Gentleman-Sande bit-reversal permutations) across edge
 values and 10,000 random 64-bit integers, asserting both exact bit
 reversal and involution (`bitrev(bitrev(x)) == x`).
+
+Primitive : ct bitrev bswap64
+Technique : C1093: Constant-Time C++20 64-bit Bit-Reversal (`c_ct_bitrev64`)
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1093_ct_bitrev_bswap64.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

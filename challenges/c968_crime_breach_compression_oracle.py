@@ -5,6 +5,12 @@ C968: CRIME / BREACH Compression-Oracle Secret Extraction
 Compressing secret || guess with zlib leaks matching prefixes via
 shorter compressed ciphertext length.
 Control: disabling compression (no compression) leaks 0 length bits (0/5).
+
+Primitive : crime breach compression oracle
+Technique : C968: CRIME / BREACH Compression-Oracle Secret Extraction
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c968_crime_breach_compression_oracle.py
+Control   : disabling compression (no compression) leaks 0 length bits (0/5).
 """
 
 from __future__ import annotations

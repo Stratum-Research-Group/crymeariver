@@ -2,6 +2,12 @@
 
 Detects ambiguous HTTP requests containing both Content-Length and
 Transfer-Encoding headers (RFC 9112 Section 6.3), rejecting smuggling attempts.
+
+Primitive : http cl te request smuggling
+Technique : C1268: HTTP CL.TE request smuggling attack and RFC 9112 rejection guard.
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1268_http_cl_te_request_smuggling.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

@@ -6,6 +6,12 @@ Models Sparse-LPN (`y = <a, s> xor e` over GF(2) with sparsity `k = 3`):
 when `e = 0` on `n = 8` linearly independent equations, Gaussian elimination
 over GF(2) recovers `s` in `O(n^3)` (`5/5`). Adding Bernoulli noise `p = 0.25`
 corrupts the linear system (`0/5` exact solves).
+
+Primitive : sparse lpn linearization
+Technique : C1374: Sparse-LPN Low-Weight Parity Linearization Attack
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1374_sparse_lpn_linearization.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

@@ -2,6 +2,12 @@
 
 Contrasts a branchy zero-check fast-path (leaking whether a secret share
 is zero) with constant-time masked multiplication.
+
+Primitive : zero value mul fastpath
+Technique : C1054: Zero-value multiplication fast-path timing leak attack.
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1054_zero_value_mul_fastpath.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

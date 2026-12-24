@@ -5,6 +5,12 @@ C1088: Constant-Time C++20 Conditional Byte-Array Copy (`c_ct_cmov_bytes`)
 Verifies the masked C++20 `c_ct_cmov_bytes(dst, src, len, cond)` kernel
 used in Fujisaki-Okamoto implicit rejection to select `K_valid` vs `K_reject`
 without secret-dependent branches, across 1,000 random 32B/64B buffers.
+
+Primitive : ct cmov bytes mask
+Technique : C1088: Constant-Time C++20 Conditional Byte-Array Copy (`c_ct_cmov_bytes`)
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1088_ct_cmov_bytes_mask.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

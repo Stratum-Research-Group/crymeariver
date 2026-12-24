@@ -6,6 +6,12 @@ Verifies the branchless C++20 `c_ct_min_u64` and `c_ct_max_u64` kernels in
 `crypto_kernels.cpp` across:
 - `10,000` random 64-bit unsigned pairs.
 - `36` boundary pairs (`{0, 1, 2^63-1, 2^63, 2^64-2, 2^64-1}^2`).
+
+Primitive : ct minmax u64
+Technique : C1070: Constant-Time C++20 min/max on uint64_t (c_ct_min_u64 / c_ct_max_u64)
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1070_ct_minmax_u64.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

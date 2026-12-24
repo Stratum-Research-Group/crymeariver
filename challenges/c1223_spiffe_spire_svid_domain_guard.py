@@ -2,6 +2,12 @@
 """
 C1223 [MODEL]: SPIFFE / SPIRE SVID Workload-Identity Trust-Domain Pinning Guard.
 Verifies exact `spiffe://<trust_domain>/<path>` SAN URI prefix pinning.
+
+Primitive : spiffe spire svid domain guard
+Technique : C1223 [MODEL]: SPIFFE / SPIRE SVID Workload-Identity Trust-Domain Pinning Guard.
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1223_spiffe_spire_svid_domain_guard.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

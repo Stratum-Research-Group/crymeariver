@@ -8,6 +8,12 @@ End-to-end 4-stage enterprise auth escalation chain:
   3. AES-ECB cookie block splicing (C376) grafts `role=admin` block into session.
   4. JWT `kid` path-traversal key confusion (C511) signs forged admin token.
 Mitigation: proves fixing ANY single stage breaks the end-to-end chain.
+
+Primitive : chain web jwt cose kerberos escalation
+Technique : C1162: C301-C600 Chain — COSE/Kerberos/Cookie/JWT Auth Escalation (C440->C991->C27->C511)
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1162_chain_web_jwt_cose_kerberos_escalation.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

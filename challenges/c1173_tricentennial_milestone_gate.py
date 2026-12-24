@@ -8,6 +8,12 @@ Meta-verification gate confirming the 300-challenge Tricentennial Milestone:
   `challenges/registry.py`.
 - `CITATION.cff`, `pyproject.toml`, and `CHANGELOG.md` versions are in sync.
 - `RESULTS.json` has `>= 300` rows and `0` `[FAIL]` rows.
+
+Primitive : tricentennial milestone gate
+Technique : C1173: Tricentennial Milestone Integrity & Coverage Gate (C1-C300)
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1173_tricentennial_milestone_gate.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

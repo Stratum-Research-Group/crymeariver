@@ -2,6 +2,12 @@
 
 Signs an ARM CCA-style Realm token (challenge + RIM) with Ed25519, showing
 that substituting a token from another session/Realm fails challenge/RIM binding.
+
+Primitive : arm cca realm token substitution attack
+Technique : C1347: ARM CCA Realm attestation token substitution attack.
+Target    : kind=attack, scale=library (local self-contained harness)
+Verifier  : main() assertions in c1347_arm_cca_realm_token_substitution_attack.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

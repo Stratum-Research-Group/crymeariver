@@ -8,6 +8,12 @@ Meta-verification gate confirming the 500-challenge milestone:
   `challenges/registry.py`.
 - `CITATION.cff`, `pyproject.toml`, and `CHANGELOG.md` versions are in sync.
 - `RESULTS.json` has `>= 500` rows and `0` `[FAIL]` rows.
+
+Primitive : quincentennial milestone gate
+Technique : C1176: Quincentennial Milestone Integrity & Coverage Gate (C1-C500)
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1176_quincentennial_milestone_gate.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

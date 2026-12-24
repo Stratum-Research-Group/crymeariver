@@ -7,6 +7,12 @@ End-to-end 3-stage classic side-channel chain:
   2. ASCAD CPA power-leakage correlation (C11) leaks MSB/LSB nonce bits.
   3. Minerva / HNP biased-nonce recovery (C284/C253) recovers ECDSA private key.
 Mitigation: proves fixing ANY single stage breaks the end-to-end chain.
+
+Primitive : chain classic sidechannel to ecdsa key
+Technique : C1161: Classic Chain — Side-Channel to Full ECDSA Key Recovery (C27->C811->C284)
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1161_chain_classic_sidechannel_to_ecdsa_key.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

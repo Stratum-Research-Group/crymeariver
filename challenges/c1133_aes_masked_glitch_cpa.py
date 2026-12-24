@@ -7,6 +7,12 @@ Pearson-correlation CPA (recovering the exact subkey byte across 5/5 seeds),
 contrasted with a dual-rail mask-activity guard negative control (0/5 leaks).
 Cross-checked against cryptography AES-128 SubBytes.
 Seeds: [10, 20, 30, 40, 50].
+
+Primitive : aes masked glitch cpa
+Technique : C1133: Combined Masked AES Mask-Latch Glitch + 1st-Order CPA Key Recovery.
+Target    : kind=attack, scale=library (local self-contained harness)
+Verifier  : main() assertions in c1133_aes_masked_glitch_cpa.py
+Control   : see negative-control assertion in main()
 """
 
 import numpy as np

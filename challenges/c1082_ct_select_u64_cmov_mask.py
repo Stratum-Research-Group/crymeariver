@@ -6,6 +6,12 @@ Verifies the branchless C++20 `c_ct_ge_u64(a, b)` and
 `c_ct_clamp_u64(x, lo, hi)` kernels across extreme 64-bit unsigned
 boundary values (`0`, `1`, `2^63-1`, `2^63`, `2^64-1`) and 5,000 random
 triples, ensuring exact results with zero secret-dependent branches.
+
+Primitive : ct select u64 cmov mask
+Technique : C1082: Branchless C++20 Constant-Time 64-bit Comparators & Clamping
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1082_ct_select_u64_cmov_mask.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

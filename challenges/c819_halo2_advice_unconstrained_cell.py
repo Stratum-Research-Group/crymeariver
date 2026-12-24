@@ -5,6 +5,12 @@ C819: Halo2 Advice-Cell Selector-Gate Omission
 In Halo2, when selector q_enable == 0 on a row, the advice cell is
 unconstrained, letting a malicious prover inject arbitrary values.
 Control: enabling q_enable == 1 enforces the gate constraint (0/5).
+
+Primitive : halo2 advice unconstrained cell
+Technique : C819: Halo2 Advice-Cell Selector-Gate Omission
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c819_halo2_advice_unconstrained_cell.py
+Control   : enabling q_enable == 1 enforces the gate constraint (0/5).
 """
 
 from __future__ import annotations

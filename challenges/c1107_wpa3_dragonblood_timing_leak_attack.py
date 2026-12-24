@@ -3,6 +3,12 @@
 Models how variable-iteration quadratic-residue hunting in SAE leaks timing
 information correlated with the password, whereas constant-time SSWU mapping
 executes in fixed iteration count.
+
+Primitive : wpa3 dragonblood timing leak attack
+Technique : C1107: WPA3 Dragonblood SAE hunting-and-pecking timing leak attack.
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1107_wpa3_dragonblood_timing_leak_attack.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

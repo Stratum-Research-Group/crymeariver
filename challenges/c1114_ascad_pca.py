@@ -3,6 +3,12 @@
 C1114: ASCAD Real Side-Channel Trace Evaluation (1st/2nd-order CPA + PCA Class-Mean Template).
 Evaluates across 50 seeded random 2,000-trace subsets of Attack_traces (10,000 total)
 with a shuffled-label negative control.
+
+Primitive : ascad pca
+Technique : C1114: ASCAD Real Side-Channel Trace Evaluation (1st/2nd-order CPA + PCA Class-Mean Template).
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1114_ascad_pca.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

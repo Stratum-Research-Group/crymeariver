@@ -6,6 +6,12 @@ In Wesolowski's VDF, challenge l must be a prime sampled from H_prime(x, y).
 If l is composite/fixed (e.g. l = 2), an attacker with a known 2-torsion
 element (-1 mod N) can forge a valid-looking VDF proof.
 Control: prime l sampled from H_prime rejects non-prime l (0/5).
+
+Primitive : wesolowski vdf prover prime
+Technique : C898: Wesolowski VDF Non-Prime Challenge l Forgery
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c898_wesolowski_vdf_prover_prime.py
+Control   : prime l sampled from H_prime rejects non-prime l (0/5).
 """
 
 from __future__ import annotations

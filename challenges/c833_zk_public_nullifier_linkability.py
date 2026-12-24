@@ -5,6 +5,12 @@ C833: ZK Public Nullifier Linkability Attack
 If a shielded pool derives nullifier = commitment (without mixing sk),
 anyone can link deposits to withdrawals.
 Control: deriving nullifier = H(sk || commitment) hides the link (0/5).
+
+Primitive : zk public nullifier linkability
+Technique : C833: ZK Public Nullifier Linkability Attack
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c833_zk_public_nullifier_linkability.py
+Control   : deriving nullifier = H(sk || commitment) hides the link (0/5).
 """
 
 from __future__ import annotations

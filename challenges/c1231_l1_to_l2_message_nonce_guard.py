@@ -2,6 +2,12 @@
 """
 C1231 [MODEL]: Cross-Rollup L1-to-L2 Message-Nonce Monotonicity Guard.
 Verifies strict sequential L1->L2 deposit/message nonce processing.
+
+Primitive : l1 to l2 message nonce guard
+Technique : C1231 [MODEL]: Cross-Rollup L1-to-L2 Message-Nonce Monotonicity Guard.
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1231_l1_to_l2_message_nonce_guard.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

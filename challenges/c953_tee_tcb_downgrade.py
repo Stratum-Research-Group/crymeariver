@@ -5,6 +5,12 @@ C953: TEE Attestation TCB SVN Downgrade Attack
 Accepting a TEE attestation quote with tcb_svn < min_tcb_svn allows
 an attacker to run unpatched/vulnerable microcode.
 Control: enforcing tcb_svn >= min_tcb_svn rejects downgraded TCBs (0/5).
+
+Primitive : tee tcb downgrade
+Technique : C953: TEE Attestation TCB SVN Downgrade Attack
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c953_tee_tcb_downgrade.py
+Control   : enforcing tcb_svn >= min_tcb_svn rejects downgraded TCBs (0/5).
 """
 
 from __future__ import annotations

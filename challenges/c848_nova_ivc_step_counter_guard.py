@@ -5,6 +5,12 @@ C848: Nova IVC Step-Counter Monotonicity Guard
 In Nova IVC, each folding step must enforce i_next == i + 1.
 Omitting this check lets a prover skip or forge step counts.
 Control: enforcing i_next == i + 1 rejects non-monotonic steps (0/5).
+
+Primitive : nova ivc step counter guard
+Technique : C848: Nova IVC Step-Counter Monotonicity Guard
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c848_nova_ivc_step_counter_guard.py
+Control   : enforcing i_next == i + 1 rejects non-monotonic steps (0/5).
 """
 
 from __future__ import annotations

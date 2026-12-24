@@ -1,5 +1,12 @@
 #!/usr/bin/env python3
-"""C1369 [MODEL]: Rowhammer Bit-Flip Fault on Key Schedule (CRC/MAC Integrity)."""
+"""C1369 [MODEL]: Rowhammer Bit-Flip Fault on Key Schedule (CRC/MAC Integrity).
+
+Primitive : rowhammer bitflip key fault
+Technique : C1369 [MODEL]: Rowhammer Bit-Flip Fault on Key Schedule (CRC/MAC Integrity).
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1369_rowhammer_bitflip_key_fault.py
+Control   : see negative-control assertion in main()
+"""
 
 KIND = "model"
 

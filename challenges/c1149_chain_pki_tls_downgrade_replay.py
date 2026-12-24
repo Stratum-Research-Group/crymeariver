@@ -7,6 +7,12 @@ End-to-end 3-stage TLS/PKI chain:
   2. Bleichenbacher 2B-3B interval shrinkage (C526) narrows RSA PKCS#1 v1.5 secret.
   3. TLS 1.3 0-RTT early-data replay (C532) duplicates non-idempotent API transfer.
 Mitigation: proves fixing ANY single stage breaks the end-to-end chain.
+
+Primitive : chain pki tls downgrade replay
+Technique : C1149: Multi-Stage Chain — PKI/TLS Downgrade & Replay (C612->C224->C532)
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1149_chain_pki_tls_downgrade_replay.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

@@ -2,6 +2,12 @@
 """
 C1332 [MODEL]: Confidential AI KV-Cache Multi-Tenant Enclave Isolation Guard.
 Verifies per-tenant AEAD AAD binding on encrypted KV-cache pages.
+
+Primitive : confidential ai kv cache isolation
+Technique : C1332 [MODEL]: Confidential AI KV-Cache Multi-Tenant Enclave Isolation Guard.
+Target    : kind=model, scale=library (local self-contained harness)
+Verifier  : main() assertions in c1332_confidential_ai_kv_cache_isolation.py
+Control   : see negative-control assertion in main()
 """
 
 from cryptography.exceptions import InvalidTag

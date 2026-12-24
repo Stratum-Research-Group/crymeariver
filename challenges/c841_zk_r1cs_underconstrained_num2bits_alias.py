@@ -5,6 +5,12 @@ C841: ZK R1CS Underconstrained Num2Bits Field Alias
 Omitting the < P alias check in Num2Bits lets a prover supply
 x_aliased = x + P that wraps to x mod P.
 Control: enforcing x < P rejects aliased bit decompositions (0/5).
+
+Primitive : zk r1cs underconstrained num2bits alias
+Technique : C841: ZK R1CS Underconstrained Num2Bits Field Alias
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c841_zk_r1cs_underconstrained_num2bits_alias.py
+Control   : enforcing x < P rejects aliased bit decompositions (0/5).
 """
 
 from __future__ import annotations

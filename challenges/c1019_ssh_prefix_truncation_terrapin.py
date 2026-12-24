@@ -7,6 +7,12 @@ if an implementation does not reset packet sequence numbers or negotiate
 strict-kex (`kex-strict-c-v00@openssh.com`), an attacker can inject an
 ignored message and drop `EXT_INFO` without breaking post-NEWKEYS MACs.
 With strict-kex, any unexpected pre-NEWKEYS packet aborts the handshake.
+
+Primitive : ssh prefix truncation terrapin
+Technique : C1019: SSH Prefix Truncation (Terrapin / CVE-2023-48795) Attack
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1019_ssh_prefix_truncation_terrapin.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

@@ -5,6 +5,12 @@ C1185: DNSSEC NSEC3 Offline Dictionary Zone Walking vs. NSEC5
 Because NSEC3 hashes owner names publicly with a known salt and iteration count,
 an attacker can crack zone names offline via dictionary hashing; NSEC5 uses a
 VRF with a secret zone key so offline dictionary hashing is impossible.
+
+Primitive : dnssec nsec3 zone walking offline crack
+Technique : C1185: DNSSEC NSEC3 Offline Dictionary Zone Walking vs. NSEC5
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1185_dnssec_nsec3_zone_walking_offline_crack.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

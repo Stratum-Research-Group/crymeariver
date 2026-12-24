@@ -10,6 +10,12 @@ derivation (`index < 2^31`):
   with `(K_par, c_par)` computes `k_par = (k_child - I_L) mod n` (`20/20`).
 - Control: Hardened derivation (`index >= 2^31`) hashes `0x00 || k_par || index`
   using the *private* parent key, preventing parent key recovery (`0/20`).
+
+Primitive : bip32 nonhardened key escalation
+Technique : C1287: BIP-32 HD Wallet Non-Hardened Child Private-Key Escalation to Master Key
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1287_bip32_nonhardened_key_escalation.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

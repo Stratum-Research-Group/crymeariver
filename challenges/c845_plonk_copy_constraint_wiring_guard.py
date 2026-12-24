@@ -5,6 +5,12 @@ C845: PLONK Copy-Constraint Wiring Z(1) == 1 Guard
 Omitting L_1(X) * (Z(X) - 1) == 0 in PLONK lets a malicious prover
 set Z(X) = 0 everywhere, bypassing copy-constraint wiring.
 Control: enforcing Z(1) == 1 rejects Z(X) = 0 (0/5).
+
+Primitive : plonk copy constraint wiring guard
+Technique : C845: PLONK Copy-Constraint Wiring Z(1) == 1 Guard
+Target    : kind=attack, scale=toy (local self-contained harness)
+Verifier  : main() assertions in c845_plonk_copy_constraint_wiring_guard.py
+Control   : enforcing Z(1) == 1 rejects Z(X) = 0 (0/5).
 """
 
 from __future__ import annotations

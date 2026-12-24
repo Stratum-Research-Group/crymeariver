@@ -6,6 +6,12 @@ End-to-end signed-envelope simulation demonstrating acceptance of an
 unvalidated claim (`ISS=github|SUB=attacker/fork`) when only the outer cryptographic
 signature is checked, vs. strict policy + signature verification accepting
 only `ISS=github|SUB=Stratum/crymeariver`.
+
+Primitive : cosign keyless missing oidc issuer pin
+Technique : C1313: Keyless Cosign Missing OIDC Issuer & Subject Pinning
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1313_cosign_keyless_missing_oidc_issuer_pin.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

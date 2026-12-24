@@ -7,6 +7,12 @@ Builds `pq-code-package/mldsa-native` intact, verifies that
 `cmp = mld_ct_memcmp(c, c2, MLDSA_CTILDEBYTES);` line in `mldsa/src/sign.c`
 to `cmp = 0;`, rebuilds, and shows `5/5` tampered signatures pass.
 Falls back to `dilithium_py.ml_dsa.ML_DSA_44` if `/tmp/mldsa-native` is absent.
+
+Primitive : threshold mldsa abort bias
+Technique : C1373: mldsa-native (PQ Code Package) Signature Verification Bypass
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1373_threshold_mldsa_abort_bias.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

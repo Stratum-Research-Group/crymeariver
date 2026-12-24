@@ -13,6 +13,12 @@ Fix:
   Use `NSEC3` (RFC 5155) with a random zone salt and iterative SHA-1/SHA-256
   hashing so `next_hashed_owner` reveals only opaque hashes, preventing
   trivial zone walking.
+
+Primitive : dnssec nsec zone walking
+Technique : C1302: DNSSEC `NSEC` Zone-Walking Enumeration vs. `NSEC3` Salted Hashing
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1302_dnssec_nsec_zone_walking.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

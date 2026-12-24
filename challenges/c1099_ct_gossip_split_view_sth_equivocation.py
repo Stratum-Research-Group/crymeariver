@@ -6,6 +6,12 @@ End-to-end signed-envelope simulation demonstrating acceptance of an
 unvalidated claim (`SIZE=1000|ROOT=BBBB`) when only the outer cryptographic
 signature is checked, vs. strict policy + signature verification accepting
 only `SIZE=1000|ROOT=AAAA`.
+
+Primitive : ct gossip split view sth equivocation
+Technique : C1099: Certificate Transparency Split-View STH Equivocation Detection
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1099_ct_gossip_split_view_sth_equivocation.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

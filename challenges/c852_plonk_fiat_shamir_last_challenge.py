@@ -5,6 +5,12 @@ C852: PLONK Fiat-Shamir Last-Challenge Omission (Frozen Heart)
 Omitting commitment R and public key pk from the Fiat-Shamir challenge
 c = H(msg) lets an attacker choose z and c first and solve for R = g^z * pk^{-c}.
 Control: binding c = H(dom || pk || R || msg) rejects forgery (0/5).
+
+Primitive : plonk fiat shamir last challenge
+Technique : C852: PLONK Fiat-Shamir Last-Challenge Omission (Frozen Heart)
+Target    : kind=attack, scale=toy (local self-contained harness)
+Verifier  : main() assertions in c852_plonk_fiat_shamir_last_challenge.py
+Control   : binding c = H(dom || pk || R || msg) rejects forgery (0/5).
 """
 
 from __future__ import annotations

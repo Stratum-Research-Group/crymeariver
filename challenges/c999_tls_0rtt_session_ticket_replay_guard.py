@@ -2,6 +2,12 @@
 
 Encrypts a TLS-style session ticket with AES-256-GCM bound to ticket AAD,
 derives a 0-RTT early-data key via HKDF-SHA256, and rejects replayed tickets.
+
+Primitive : tls 0rtt session ticket replay guard
+Technique : C999: TLS 1.3 0-RTT session ticket AEAD decryption and single-use replay guard.
+Target    : kind=model, scale=library (local self-contained harness)
+Verifier  : main() assertions in c999_tls_0rtt_session_ticket_replay_guard.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

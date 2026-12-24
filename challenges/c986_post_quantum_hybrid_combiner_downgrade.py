@@ -6,6 +6,12 @@ Without binding kem_id || ct_1 || ct_2 in the hybrid KEM combiner,
 different KEM instantiations produce identical session keys.
 Control: domain-separated combiner H(dom || kem_id || ss1 || ss2 || ct1 || ct2)
 isolates distinct KEMs (0/5).
+
+Primitive : post quantum hybrid combiner downgrade
+Technique : C986: Post-Quantum Hybrid Combiner Downgrade Attack
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c986_post_quantum_hybrid_combiner_downgrade.py
+Control   : domain-separated combiner H(dom || kem_id || ss1 || ss2 || ct1 || ct2)
 """
 
 from __future__ import annotations

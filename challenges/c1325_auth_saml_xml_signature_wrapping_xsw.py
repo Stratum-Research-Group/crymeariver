@@ -8,6 +8,12 @@ the XML digital signature over the `<Assertion id="orig">` referenced by
 `<Assertion>` element in document order—allowing an attacker to prepend an
 unsigned forged `<Assertion user="admin">` while keeping the valid signature!
 Fix: extract claims strictly from the exact DOM node whose bytes were verified.
+
+Primitive : auth saml xml signature wrapping xsw
+Technique : C1325: SAML 2.0 XML Signature Wrapping (XSW) Assertion-Identity Confusion
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1325_auth_saml_xml_signature_wrapping_xsw.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

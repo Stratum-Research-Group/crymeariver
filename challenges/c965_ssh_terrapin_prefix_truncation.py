@@ -6,6 +6,12 @@ Without strict-kex, a MITM injects SSH_MSG_IGNORE before NEWKEYS and
 deletes SSH_MSG_EXT_INFO after NEWKEYS while keeping seq_num aligned.
 Control: strict-kex resets seq_num = 0 on NEWKEYS and rejects pre-NEWKEYS
 IGNORE packets (0/5).
+
+Primitive : ssh terrapin prefix truncation
+Technique : C965: SSH Terrapin (CVE-2023-48795) Prefix-Truncation Attack
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c965_ssh_terrapin_prefix_truncation.py
+Control   : strict-kex resets seq_num = 0 on NEWKEYS and rejects pre-NEWKEYS
 """
 
 from __future__ import annotations

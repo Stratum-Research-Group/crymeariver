@@ -2,6 +2,12 @@
 """
 C1048 [MODEL]: Constant-Time Secret-Buffer Zeroization (`explicit_bzero` / `memzero`) Guard.
 Verifies that ephemeral secret buffers are zeroed after use across all bytes.
+
+Primitive : ct constant time memzero guard
+Technique : C1048 [MODEL]: Constant-Time Secret-Buffer Zeroization (`explicit_bzero` / `memzero`) Guard.
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1048_ct_constant_time_memzero_guard.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

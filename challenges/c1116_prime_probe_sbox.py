@@ -8,6 +8,12 @@ table-driven AES: for each plaintext `pt`, T-table lookup touches cache set
 latency (~180 cycles vs ~30 cycles). Averaging probe latencies over 16
 random plaintexts recovers `k >> 4` via argmax. Bitsliced AES-NI touches
 all 16 sets uniformly, yielding 0/5 recovery.
+
+Primitive : prime probe sbox
+Technique : C1116: Cache Prime+Probe AES T-Table / S-Box Key Recovery Attack
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1116_prime_probe_sbox.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

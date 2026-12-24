@@ -3,6 +3,12 @@
 Demonstrates that omitting MixHash(prologue) in a Noise handshake leaves the
 handshake hash h invariant under prologue tampering, whereas MixHash(prologue)
 binds negotiation parameters into h.
+
+Primitive : noise prologue bypass mitm attack
+Technique : C1001: Noise Protocol prologue bypass MITM attack.
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1001_noise_prologue_bypass_mitm_attack.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

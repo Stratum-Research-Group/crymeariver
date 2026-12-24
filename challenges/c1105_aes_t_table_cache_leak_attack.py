@@ -3,6 +3,12 @@
 Demonstrates how first-round AES T-table lookups leak the upper nibble of
 plaintext[i] ^ key[i] via cache-line index (idx >> 4), uniquely recovering the
 secret key byte's upper nibble across two known plaintexts.
+
+Primitive : aes t table cache leak attack
+Technique : C1105: AES T-table cache-line timing leak attack.
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1105_aes_t_table_cache_leak_attack.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

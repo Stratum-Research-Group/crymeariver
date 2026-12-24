@@ -2,6 +2,12 @@
 
 Validates the WebSocket handshake Origin header against an exact allowlist
 and verifies an HMAC-SHA256 CSRF token to block cross-origin hijacking.
+
+Primitive : websocket cswsh origin bypass
+Technique : C1279: WebSocket Cross-Site WebSocket Hijacking (CSWSH) origin guard.
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1279_websocket_cswsh_origin_bypass.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

@@ -6,6 +6,12 @@ Across 5 seeds, demonstrates how replaying EAPOL Message 3 resets the
 CCMP packet number (PN) to 0 under the same PTK, causing AES-CCM nonce
 reuse (5/5), contrasted with single-installation PTK guard (0/5).
 Seeds: [552, 553, 554, 555, 556].
+
+Primitive : wpa2 krack ptk nonce reinstall zero
+Technique : C1316: WPA2 KRACK Key Reinstallation Attack (PTK Nonce Reset PN=0)
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1316_wpa2_krack_ptk_nonce_reinstall_zero.py
+Control   : see negative-control assertion in main()
 """
 
 import hashlib

@@ -5,6 +5,12 @@ C987: TLS 1.3 0-RTT Anti-Replay Strike-Register Cache
 Accepting TLS 1.3 0-RTT early data without checking a single-use
 strike register (ticket_id not in seen_tickets) allows replay attacks.
 Control: enforcing ticket_id not in seen_tickets rejects replays (0/5).
+
+Primitive : tls13 0rtt replay anti replay cache
+Technique : C987: TLS 1.3 0-RTT Anti-Replay Strike-Register Cache
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c987_tls13_0rtt_replay_anti_replay_cache.py
+Control   : enforcing ticket_id not in seen_tickets rejects replays (0/5).
 """
 
 from __future__ import annotations

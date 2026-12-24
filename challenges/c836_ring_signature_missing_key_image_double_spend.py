@@ -6,6 +6,12 @@ Models CryptoNote/Monero linkable ring signatures: each spend publishes a
 deterministic key image `I = H(sk || pk)`. If the ledger omits checking
 `I not in spent_images`, a signer can spend the same UTXO twice with two
 different ring signatures. Tracking `spent_images` rejects double-spends.
+
+Primitive : ring signature missing key image double spend
+Technique : C836: Ring Signature Missing Key-Image Double-Spend Attack
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c836_ring_signature_missing_key_image_double_spend.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

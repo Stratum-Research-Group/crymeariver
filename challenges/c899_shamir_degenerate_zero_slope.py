@@ -5,6 +5,12 @@ C899: Shamir Degenerate Zero-Slope (a_1 == 0) Polynomial
 If a (2, n)-Shamir dealer sets a_1 = 0, every share equals the secret
 a_0 directly, allowing 1-share recovery.
 Control: non-zero random a_1 hides a_0 from 1 share (0/5).
+
+Primitive : shamir degenerate zero slope
+Technique : C899: Shamir Degenerate Zero-Slope (a_1 == 0) Polynomial
+Target    : kind=attack, scale=toy (local self-contained harness)
+Verifier  : main() assertions in c899_shamir_degenerate_zero_slope.py
+Control   : non-zero random a_1 hides a_0 from 1 share (0/5).
 """
 
 from __future__ import annotations

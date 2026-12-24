@@ -3,6 +3,12 @@
 Models package resolution across 5 seeded internal packages where a higher
 semver on a public registry shadows an unpinned internal package, whereas
 scoped registry + SHA-256 lockfile pinning blocks the hijack.
+
+Primitive : dependency confusion registry attack
+Technique : C1354: Dependency confusion public-registry hijack attack.
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1354_dependency_confusion_registry_attack.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

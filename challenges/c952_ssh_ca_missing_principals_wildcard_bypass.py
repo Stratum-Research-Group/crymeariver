@@ -6,6 +6,12 @@ In OpenSSH CA certificates, an empty principals list (or wildcard '*')
 allows a certificate to authenticate as any user (including root).
 Control: requiring target_user in principals and rejecting empty/wildcard
 lists blocks lateral privilege escalation (0/5).
+
+Primitive : ssh ca missing principals wildcard bypass
+Technique : C952: SSH CA Certificate Empty-Principals / Wildcard Bypass
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c952_ssh_ca_missing_principals_wildcard_bypass.py
+Control   : requiring target_user in principals and rejecting empty/wildcard
 """
 
 from __future__ import annotations

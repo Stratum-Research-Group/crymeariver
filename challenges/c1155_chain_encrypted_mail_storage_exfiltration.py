@@ -7,6 +7,12 @@ End-to-end 3-stage unauthenticated-encryption exfiltration chain:
   2. AES-XTS unauthenticated sector swap (C351) substitutes disk sector without error.
   3. 8-bit truncated MAC (C515) forges integrity tag in <= 256 online queries.
 Mitigation: proves fixing ANY single stage breaks the end-to-end chain.
+
+Primitive : chain encrypted mail storage exfiltration
+Technique : C1155: Multi-Stage Chain — Encrypted Mail & Storage Exfiltration (C613->C189->C515)
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1155_chain_encrypted_mail_storage_exfiltration.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

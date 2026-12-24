@@ -3,6 +3,12 @@
 C1210 [MODEL]: OIDC Back-Channel Logout Token `events` & `jti` Replay Guard.
 Verifies required `events` claim and single-use `jti` tracking, rejecting
 non-logout tokens (no `nonce` allowed in logout_token).
+
+Primitive : oidc backchannel logout jti guard
+Technique : C1210 [MODEL]: OIDC Back-Channel Logout Token `events` & `jti` Replay Guard.
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1210_oidc_backchannel_logout_jti_guard.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

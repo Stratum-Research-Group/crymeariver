@@ -3,6 +3,12 @@
 C1200 [MODEL]: Cross-Chain Bridge Finality & Source-Chain-ID Domain Guard.
 Verifies minimum block-finality confirmations and source/destination chainId
 binding before releasing cross-chain bridge messages.
+
+Primitive : cross chain bridge finality guard
+Technique : C1200 [MODEL]: Cross-Chain Bridge Finality & Source-Chain-ID Domain Guard.
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1200_cross_chain_bridge_finality_guard.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

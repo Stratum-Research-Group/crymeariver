@@ -6,6 +6,12 @@ If a (t, n)-Shamir dealer sets the highest coefficient a_{t-1} = 0,
 the polynomial degree drops to t - 2, allowing t - 1 shares to
 reconstruct f(0).
 Control: non-zero random a_{t-1} requires all t shares (0/5).
+
+Primitive : shamir biased coeff
+Technique : C887: Shamir Secret Sharing Biased/Zero High-Order Coefficient
+Target    : kind=attack, scale=toy (local self-contained harness)
+Verifier  : main() assertions in c887_shamir_biased_coeff.py
+Control   : non-zero random a_{t-1} requires all t shares (0/5).
 """
 
 from __future__ import annotations

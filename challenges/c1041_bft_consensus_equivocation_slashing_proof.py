@@ -5,6 +5,12 @@ C1041: BFT Consensus Double-Sign Equivocation Slashing Proof
 In BFT consensus (Tendermint/HotStuff), a validator signing two conflicting
 block hashes at the same (height, round) produces an unforgeable cryptographic
 equivocation proof triggering deterministic stake slashing.
+
+Primitive : bft consensus equivocation slashing proof
+Technique : C1041: BFT Consensus Double-Sign Equivocation Slashing Proof
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1041_bft_consensus_equivocation_slashing_proof.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

@@ -8,6 +8,12 @@ attacker can enumerate valid accounts prior to targeted credential stuffing.
 Fix: for unknown usernames, deterministically derive a fake OPRF key + dummy
 envelope from a server-only `fake_key_seed` so both paths return identically
 structured responses.
+
+Primitive : auth opaque pake error oracle enumeration
+Technique : C997: Augmented PAKE (OPAQUE) Account-Enumeration Error Oracle
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c997_auth_opaque_pake_error_oracle_enumeration.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

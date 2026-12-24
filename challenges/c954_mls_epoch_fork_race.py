@@ -5,6 +5,12 @@ C954: MLS (RFC 9420) Epoch Fork Race Attack
 Accepting two distinct Commits at the same MLS epoch forks the group
 key schedule.
 Control: strict single-commit-per-epoch locking rejects forked commits (0/5).
+
+Primitive : mls epoch fork race
+Technique : C954: MLS (RFC 9420) Epoch Fork Race Attack
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c954_mls_epoch_fork_race.py
+Control   : strict single-commit-per-epoch locking rejects forked commits (0/5).
 """
 
 from __future__ import annotations

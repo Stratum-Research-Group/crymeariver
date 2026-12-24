@@ -2,6 +2,12 @@
 
 Encrypts 5 seeded PCIe TLPs with cryptography's AESGCM using a 64-bit
 monotonic invocation counter in AAD, rejecting replayed older counters.
+
+Primitive : pcie ide replay rollback attack
+Technique : C1345: PCIe IDE TLP replay/rollback attack with AES-GCM counter guard.
+Target    : kind=attack, scale=library (local self-contained harness)
+Verifier  : main() assertions in c1345_pcie_ide_replay_rollback_attack.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

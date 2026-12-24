@@ -3,6 +3,12 @@
 Models a speculative out-of-bounds read followed by a cache-line probe
 (Flush+Reload timing) that recovers a secret byte despite an architectural
 bounds check, and contrasts with index masking.
+
+Primitive : spectre v1 bounds bypass attack
+Technique : C1341: Spectre-v1 bounds-bypass speculative cache side-channel attack.
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1341_spectre_v1_bounds_bypass_attack.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

@@ -2,6 +2,12 @@
 
 Models 32-bit two's-complement abs(INT_MIN) == INT_MIN < 0 bypassing
 abs(x) < limit, and enforces explicit INT_MIN rejection.
+
+Primitive : int min abs signedness overflow
+Technique : C1271: INT_MIN abs(-2^31) signedness overflow attack.
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1271_int_min_abs_signedness_overflow.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

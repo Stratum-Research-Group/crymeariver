@@ -7,6 +7,12 @@ the CA signature on a CRL without tracking the highest seen `crlNumber`,
 an attacker can replay an older signed CRL that predates a certificate's
 revocation, making a revoked certificate appear valid. Enforcing
 `crl_number > last_seen` blocks CRL rollback 100%.
+
+Primitive : crl missing crl number rollback
+Technique : C991: X.509 CRL Missing crlNumber Monotonicity Rollback Attack
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c991_crl_missing_crl_number_rollback.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

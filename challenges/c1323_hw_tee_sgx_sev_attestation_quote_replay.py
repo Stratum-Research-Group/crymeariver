@@ -8,6 +8,12 @@ When a Relying Party verifies a TEE attestation quote's signature and
 or compromised session.
 Fix: bind `report_data == SHA256(fresh_nonce || ephemeral_pubkey)` and verify
 `MRENCLAVE`, `TCB_status`, and quote signature.
+
+Primitive : hw tee sgx sev attestation quote replay
+Technique : C1323: TEE (SGX/TDX/SEV-SNP) Attestation Quote Replay Without Fresh Nonce
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1323_hw_tee_sgx_sev_attestation_quote_replay.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

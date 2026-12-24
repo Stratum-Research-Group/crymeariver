@@ -14,6 +14,12 @@ Fix:
   Bind `CBT = SHA256(tls_server_cert)` into the NTLMv2 HMAC response and
   reject any authentication whose `CBT` does not match the server's own
   TLS certificate hash.
+
+Primitive : ntlm relay missing mic channel binding
+Technique : C1307: NTLM Relay Without TLS Channel-Binding Token (CBT) / MIC
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1307_ntlm_relay_missing_mic_channel_binding.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

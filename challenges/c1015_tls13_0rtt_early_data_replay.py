@@ -8,6 +8,12 @@ Demonstrates why RFC 8446 Section 8 warns against non-idempotent 0-RTT data:
   can replay the exact encrypted `POST /transfer` flight (`20/20` replayed).
 - Control: Single-use ticket strike register (recording consumed ticket binder
   + rejecting non-idempotent 0-RTT) blocks `100%` of replays (`0/20`).
+
+Primitive : tls13 0rtt early data replay
+Technique : C1015: TLS 1.3 0-RTT Early-Data Replay Attack vs. Anti-Replay Strike Register
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1015_tls13_0rtt_early_data_replay.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

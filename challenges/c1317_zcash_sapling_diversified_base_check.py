@@ -6,6 +6,12 @@ End-to-end signed-envelope simulation demonstrating acceptance of an
 unvalidated claim (`G_D=IDENTITY_ZERO`) when only the outer cryptographic
 signature is checked, vs. strict policy + signature verification accepting
 only `G_D=PRIME_ORDER_PT`.
+
+Primitive : zcash sapling diversified base check
+Technique : C1317: Zcash Sapling Diversified Generator Non-Identity Check
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1317_zcash_sapling_diversified_base_check.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

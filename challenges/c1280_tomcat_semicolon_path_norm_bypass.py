@@ -2,6 +2,12 @@
 
 Detects matrix-parameter semicolons (e.g. /public/..;/admin) that cause
 proxy/backend path-normalization differentials, rejecting ';' in paths.
+
+Primitive : tomcat semicolon path norm bypass
+Technique : C1280: Tomcat semicolon (;) path-normalization bypass attack.
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1280_tomcat_semicolon_path_norm_bypass.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

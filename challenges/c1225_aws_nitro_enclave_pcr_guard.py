@@ -3,6 +3,12 @@
 C1225 [MODEL]: AWS Nitro Enclave PCR0 / PCR8 Attestation Pinning Guard.
 Verifies Nitro Enclave COSE attestation PCR0 (image) and PCR8 (signing cert)
 against pinned golden measurements.
+
+Primitive : aws nitro enclave pcr guard
+Technique : C1225 [MODEL]: AWS Nitro Enclave PCR0 / PCR8 Attestation Pinning Guard.
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1225_aws_nitro_enclave_pcr_guard.py
+Control   : see negative-control assertion in main()
 """
 
 import hmac

@@ -5,6 +5,12 @@ C869: Circom Underconstrained Signal Double-Spend
 Using <-- without a matching === constraint leaves the output signal
 unconstrained, letting a malicious prover supply any arbitrary output.
 Control: enforcing out == (a * b) mod P rejects forged outputs (0/5).
+
+Primitive : circom underconstrained signal double spend
+Technique : C869: Circom Underconstrained Signal Double-Spend
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c869_circom_underconstrained_signal_double_spend.py
+Control   : enforcing out == (a * b) mod P rejects forged outputs (0/5).
 """
 
 from __future__ import annotations

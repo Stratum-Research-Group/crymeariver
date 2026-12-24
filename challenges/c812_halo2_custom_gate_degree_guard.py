@@ -6,6 +6,12 @@ In Halo2, custom gates must satisfy gate_deg <= max_degree for the
 extended quotient domain. Exceeding max_degree causes quotient wrap-around
 aliasing.
 Control: enforcing gate_deg <= max_degree rejects oversized gates (0/5).
+
+Primitive : halo2 custom gate degree guard
+Technique : C812: Halo2 Custom-Gate Degree-Bound Guard
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c812_halo2_custom_gate_degree_guard.py
+Control   : enforcing gate_deg <= max_degree rejects oversized gates (0/5).
 """
 
 from __future__ import annotations

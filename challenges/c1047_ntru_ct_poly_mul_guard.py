@@ -2,6 +2,12 @@
 """
 C1047 [MODEL]: NTRU Constant-Time Polynomial Multiplication Guard.
 Verifies fixed-iteration schoolbook convolution mod q without zero-skipping.
+
+Primitive : ntru ct poly mul guard
+Technique : C1047 [MODEL]: NTRU Constant-Time Polynomial Multiplication Guard.
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1047_ntru_ct_poly_mul_guard.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

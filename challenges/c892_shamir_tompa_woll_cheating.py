@@ -6,6 +6,12 @@ In plain Shamir secret sharing without VSS, a cheating participant
 can submit s'_1 = s_1 + delta * lambda_1^{-1} to shift the reconstructed
 secret to S + delta while recovering S themselves.
 Control: Feldman VSS rejects the perturbed share s'_1 != s_1 (0/5).
+
+Primitive : shamir tompa woll cheating
+Technique : C892: Shamir Tompa-Woll Cheating Attack
+Target    : kind=attack, scale=toy (local self-contained harness)
+Verifier  : main() assertions in c892_shamir_tompa_woll_cheating.py
+Control   : Feldman VSS rejects the perturbed share s'_1 != s_1 (0/5).
 """
 
 from __future__ import annotations

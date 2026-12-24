@@ -8,6 +8,12 @@ to `int8_t selector = 0;` disables FO implicit rejection and creates a
 decryption-failure / validity oracle (not a `ct_verify` timing oracle).
 `recovered=5/5` measures validity-oracle bit recovery on perturbed
 ciphertexts; intact FO implicit rejection rejects them (`0/5`).
+
+Primitive : frodokem reconciliation oracle
+Technique : C1371: liboqs FrodoKEM-640-AES FO Validity-Oracle Bypass
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1371_frodokem_reconciliation_oracle.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

@@ -4,6 +4,12 @@ C1043 [MODEL]: KyberSlash Constant-Time Barrett Division-Free Compression Guard.
 Verifies division-free Barrett-style multiply-shift ((x * 80635) >> 28) against
 exact round(x * 16 / 3329) across all q = 3329 field elements without variable-time
 hardware division.
+
+Primitive : kyberslash ct div guard
+Technique : C1043 [MODEL]: KyberSlash Constant-Time Barrett Division-Free Compression Guard.
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1043_kyberslash_ct_div_guard.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

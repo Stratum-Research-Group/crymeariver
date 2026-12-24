@@ -7,6 +7,12 @@ End-to-end 4-stage DH/SSH chain:
   2. Small-subgroup confinement (C38/C16) forces shared secret into tiny order-r subgroup.
   3. SSH Terrapin prefix truncation (C280) strips EXT_INFO security negotiation.
 Mitigation: proves fixing ANY single stage breaks the end-to-end chain.
+
+Primitive : chain classic dh subgroup ssh hijack
+Technique : C1159: Classic Chain — DH/ECDH Subgroup-to-SSH Hijack (C15->C417->C419->C280)
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1159_chain_classic_dh_subgroup_ssh_hijack.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

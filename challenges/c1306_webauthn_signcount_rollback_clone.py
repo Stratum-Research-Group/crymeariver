@@ -14,6 +14,12 @@ Fix:
   When either `stored_count > 0` or `new_count > 0`, strictly require
   `new_count > stored_count`, update `stored_count = new_count`, and
   reject/lock the credential on any rollback or equality.
+
+Primitive : webauthn signcount rollback clone
+Technique : C1306: WebAuthn / Passkey Clone-Detector `signCount` Rollback
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1306_webauthn_signcount_rollback_clone.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

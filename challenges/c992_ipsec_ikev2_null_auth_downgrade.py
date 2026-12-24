@@ -5,6 +5,12 @@ C992: IPsec IKEv2 AUTH_NULL (RFC 7619) Downgrade Attack
 If an IKEv2 responder accepts AuthMethod = NULL (13) on an
 authenticated peer policy, an unauthenticated MITM can establish an SA.
 Control: rejecting AUTH_NULL for authenticated policies blocks downgrade (0/5).
+
+Primitive : ipsec ikev2 null auth downgrade
+Technique : C992: IPsec IKEv2 AUTH_NULL (RFC 7619) Downgrade Attack
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c992_ipsec_ikev2_null_auth_downgrade.py
+Control   : rejecting AUTH_NULL for authenticated policies blocks downgrade (0/5).
 """
 
 from __future__ import annotations

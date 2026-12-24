@@ -3,6 +3,12 @@
 Demonstrates across 5 seeded callback URLs that prefix matching accepts
 attacker-controlled lookalike domains, whereas exact SHA-256 matching
 rejects the open redirect.
+
+Primitive : oauth redirect open redirect attack
+Technique : C1344: OAuth redirect_uri prefix-match open-redirect attack.
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1344_oauth_redirect_open_redirect_attack.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

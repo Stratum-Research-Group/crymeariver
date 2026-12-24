@@ -3,6 +3,12 @@
 C1065: Constant-Time C++20 `c_ct_eq_u64` & `c_ct_lt_u64` Comparison Kernels.
 Verifies branchless 64-bit equality and unsigned less-than comparisons in
 libcrypto_kernels.so across 10,000 random and boundary pairs (0, 1, 2^63, 2^64-1).
+
+Primitive : ct eq lt u64
+Technique : C1065: Constant-Time C++20 `c_ct_eq_u64` & `c_ct_lt_u64` Comparison Kernels.
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1065_ct_eq_lt_u64.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

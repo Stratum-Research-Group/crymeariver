@@ -10,6 +10,12 @@ boundary oracle in MAC-then-Encrypt:
   than an invalid-padding fallback, leaking padding validity (`10/10` distinguished).
 - Control: Encrypt-then-MAC (RFC 7366) authenticates the fixed-length ciphertext
   before decryption, executing identical SHA-256 blocks regardless of padding (`0/10`).
+
+Primitive : lucky13 mte block oracle
+Technique : C1076: TLS 1.2 Lucky13 MAC-then-Encrypt Block-Boundary Oracle vs. Encrypt-then-MAC
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1076_lucky13_mte_block_oracle.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

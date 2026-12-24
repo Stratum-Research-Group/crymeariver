@@ -5,6 +5,12 @@ C1103: Constant-Time AES-NI / Bit-Sliced vs. Table-Lookup Invariant
 Verifies that bit-sliced/CT GF(2^8) multiplication (`c_ct_gf256_mul`) in
 `libcrypto_kernels.so` matches FIPS-197 (`0x57 * 0x83 == 0xC1`) with zero
 secret-dependent table indexing.
+
+Primitive : ct aes ni vs table timing invariant
+Technique : C1103: Constant-Time AES-NI / Bit-Sliced vs. Table-Lookup Invariant
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1103_ct_aes_ni_vs_table_timing_invariant.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

@@ -6,6 +6,12 @@ Models unauthenticated Shamir Secret Sharing: if shareholders add a constant
 `delta` to their shares `y_i -> y_i + delta`, Lagrange interpolation at `x = 0`
 silently shifts the reconstructed secret `S -> S + delta mod Q`. Adding
 Feldman VSS commitments `C_k = g^{a_k} mod P` detects share tampering 100%.
+
+Primitive : shamir additive malleability
+Technique : C925: Shamir Secret Sharing Additive Malleability Attack
+Target    : kind=attack, scale=toy (local self-contained harness)
+Verifier  : main() assertions in c925_shamir_additive_malleability.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

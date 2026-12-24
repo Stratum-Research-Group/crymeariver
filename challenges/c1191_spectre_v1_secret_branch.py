@@ -1,5 +1,12 @@
 #!/usr/bin/env python3
-"""C1191 [MODEL]: Spectre-v1 Bounds-Check Bypass & Index Masking Guard."""
+"""C1191 [MODEL]: Spectre-v1 Bounds-Check Bypass & Index Masking Guard.
+
+Primitive : spectre v1 secret branch
+Technique : C1191 [MODEL]: Spectre-v1 Bounds-Check Bypass & Index Masking Guard.
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1191_spectre_v1_secret_branch.py
+Control   : see negative-control assertion in main()
+"""
 
 KIND = "model"
 

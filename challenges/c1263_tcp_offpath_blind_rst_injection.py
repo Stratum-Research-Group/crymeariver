@@ -2,6 +2,12 @@
 
 Models RFC 5961 exact-sequence RST validation and HMAC-SHA256 ISN generation,
 rejecting off-path blind RST packets outside RCV.NXT.
+
+Primitive : tcp offpath blind rst injection
+Technique : C1263: TCP off-path blind RST injection vs RFC 5961 exact-SEQ + PRF ISN guard.
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1263_tcp_offpath_blind_rst_injection.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

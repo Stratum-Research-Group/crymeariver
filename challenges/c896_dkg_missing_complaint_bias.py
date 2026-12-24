@@ -7,6 +7,12 @@ Generation (DKG) ceremony: if a participant accepts a dealer's share `s_i`
 without verifying `g^{s_i} == C_0 * C_1^i mod P`, a malicious dealer can
 deliver a corrupted share that biases the reconstructed group secret.
 Enforcing the VSS commitment check rejects 100% of bad shares.
+
+Primitive : dkg missing complaint bias
+Technique : C896: Feldman DKG Missing VSS Complaint Verification Bias
+Target    : kind=attack, scale=toy (local self-contained harness)
+Verifier  : main() assertions in c896_dkg_missing_complaint_bias.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

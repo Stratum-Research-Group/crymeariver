@@ -3,6 +3,12 @@
 C1037: ECDSA LadderLeak Sub-1-Bit Nonce Bias Fourier Recovery
 ============================================================
 Even <1 bit of nonce leakage per signature recovers P-256 keys via FFT; fix: constant-time Montgomery ladder.
+
+Primitive : ecdsa ladderleak 1bit nonce fourier
+Technique : C1037: ECDSA LadderLeak Sub-1-Bit Nonce Bias Fourier Recovery
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1037_ecdsa_ladderleak_1bit_nonce_fourier.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

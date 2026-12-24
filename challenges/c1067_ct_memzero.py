@@ -10,6 +10,12 @@ Demonstrates why compilers optimize away plain `memset` on dead stack buffers
   secret bytes.
 - Control: `kernels_ctypes.ct_memzero(buf)` zeroes every byte in place via a
   volatile pointer, verified over 256 random buffers of sizes 1..256.
+
+Primitive : ct memzero
+Technique : C1067: Volatile Secure Memory Zeroization (c_ct_memzero)
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1067_ct_memzero.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

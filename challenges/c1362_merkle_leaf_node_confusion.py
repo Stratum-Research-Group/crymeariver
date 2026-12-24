@@ -10,6 +10,12 @@ and internal nodes with `0x01`:
   same Merkle root (`20/20` second-preimage forgeries).
 - Control: RFC 6962 domain separation (`0x00 || leaf` vs `0x01 || left || right`)
   prevents internal-node-as-leaf collisions (`0/20`).
+
+Primitive : merkle leaf node confusion
+Technique : C1362: Merkle Tree Internal-Node / Leaf Domain-Confusion Second-Preimage Forgery
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1362_merkle_leaf_node_confusion.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

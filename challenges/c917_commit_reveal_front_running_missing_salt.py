@@ -5,6 +5,12 @@ C917: Commit-Reveal Front-Running Missing Salt
 Committing to a small-domain choice via H(choice) without a random salt
 lets an attacker brute-force choice in O(|domain|).
 Control: committing H(choice || 256-bit salt) blocks brute-force (0/5).
+
+Primitive : commit reveal front running missing salt
+Technique : C917: Commit-Reveal Front-Running Missing Salt
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c917_commit_reveal_front_running_missing_salt.py
+Control   : committing H(choice || 256-bit salt) blocks brute-force (0/5).
 """
 
 from __future__ import annotations

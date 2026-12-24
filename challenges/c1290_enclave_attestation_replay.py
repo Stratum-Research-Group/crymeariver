@@ -8,6 +8,12 @@ fresh verifier-generated challenge nonce into `quote.report_data`:
   a stale signed quote from an older enclave session (`20/20` replays accepted).
 - Control: Enforcing `hmac.compare_digest(quote.report_data, fresh_nonce)`
   rejects `100%` of replayed quotes (`0/20`).
+
+Primitive : enclave attestation replay
+Technique : C1290: Hardware Enclave Remote-Attestation Quote Replay vs. Fresh Nonce Binding
+Target    : kind=model, scale=library (local self-contained harness)
+Verifier  : main() assertions in c1290_enclave_attestation_replay.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

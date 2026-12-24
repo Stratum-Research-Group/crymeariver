@@ -2,6 +2,12 @@
 """
 C1208 [MODEL]: CXL 3.0 IDE Link-Encryption Key-Refresh & IV-Monotonicity Guard.
 Verifies monotonic 64-bit IV progression and mandatory key rotation before IV wrap.
+
+Primitive : cxl3 ide iv monotonic guard
+Technique : C1208 [MODEL]: CXL 3.0 IDE Link-Encryption Key-Refresh & IV-Monotonicity Guard.
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1208_cxl3_ide_iv_monotonic_guard.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

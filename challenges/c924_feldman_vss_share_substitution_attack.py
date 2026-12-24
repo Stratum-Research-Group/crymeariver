@@ -5,6 +5,12 @@ C924: Feldman VSS Share-Substitution Attack
 Without Feldman VSS commitment verification g^{s_i} == prod C_j^{i^j},
 a malicious dealer or participant can substitute s'_i != f(i).
 Control: Feldman VSS rejects substituted shares (0/5).
+
+Primitive : feldman vss share substitution attack
+Technique : C924: Feldman VSS Share-Substitution Attack
+Target    : kind=attack, scale=toy (local self-contained harness)
+Verifier  : main() assertions in c924_feldman_vss_share_substitution_attack.py
+Control   : Feldman VSS rejects substituted shares (0/5).
 """
 
 from __future__ import annotations

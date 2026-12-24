@@ -3,6 +3,12 @@
 C1220 [MODEL]: Downfall / GDS AVX-Gather Stale-Register Microcode Mitigation Guard.
 Verifies GDS_NO / microcode mitigation active and zeroing of vector registers
 across security-domain transitions.
+
+Primitive : downfall gds avx gather guard
+Technique : C1220 [MODEL]: Downfall / GDS AVX-Gather Stale-Register Microcode Mitigation Guard.
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1220_downfall_gds_avx_gather_guard.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

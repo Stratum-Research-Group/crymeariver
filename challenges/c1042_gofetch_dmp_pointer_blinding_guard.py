@@ -3,6 +3,12 @@
 C1042 [MODEL]: GoFetch / DMP Data-Memory-Dependent Prefetcher Guard.
 Verifies Data Independent Timing (DIT) enforcement and pointer-tag blinding
 so secret scalars cannot be coerced into dereferenceable pointer patterns.
+
+Primitive : gofetch dmp pointer blinding guard
+Technique : C1042 [MODEL]: GoFetch / DMP Data-Memory-Dependent Prefetcher Guard.
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1042_gofetch_dmp_pointer_blinding_guard.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

@@ -6,6 +6,12 @@ In Plonky3 batch FRI, committing polynomials over mismatched coset
 domain sizes N_i != N_expected without alignment lets a high-degree
 polynomial pass as low-degree.
 Control: enforcing N_i == N_expected rejects mismatched domains (0/5).
+
+Primitive : plonky3 batch fri domain guard
+Technique : C810: Plonky3 Batch-FRI Domain-Size Alignment Guard
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c810_plonky3_batch_fri_domain_guard.py
+Control   : enforcing N_i == N_expected rejects mismatched domains (0/5).
 """
 
 from __future__ import annotations

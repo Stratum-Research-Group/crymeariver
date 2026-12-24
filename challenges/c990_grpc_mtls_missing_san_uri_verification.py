@@ -6,6 +6,12 @@ Verifying only the client certificate's CA signature without checking
 san_uri in allowed_spiffe_ids lets any mesh workload impersonate a
 privileged service.
 Control: enforcing san_uri in allowed_spiffe_ids rejects unauthorized IDs (0/5).
+
+Primitive : grpc mtls missing san uri verification
+Technique : C990: gRPC mTLS Missing SAN URI (SPIFFE ID) Verification
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c990_grpc_mtls_missing_san_uri_verification.py
+Control   : enforcing san_uri in allowed_spiffe_ids rejects unauthorized IDs (0/5).
 """
 
 from __future__ import annotations

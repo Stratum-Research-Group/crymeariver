@@ -5,6 +5,12 @@ C843: ZK LogUp Multiplicity Overflow Soundness
 In LogUp, if multiplicity m_i is not range-checked (< Q), a prover
 can supply m_i = Q + 1 (or Q) that wraps mod Q in sum(m_i / (beta + t_i)).
 Control: enforcing 0 <= m_i < Q rejects wrapped multiplicities (0/5).
+
+Primitive : zk logup multiplicity overflow soundness
+Technique : C843: ZK LogUp Multiplicity Overflow Soundness
+Target    : kind=attack, scale=toy (local self-contained harness)
+Verifier  : main() assertions in c843_zk_logup_multiplicity_overflow_soundness.py
+Control   : enforcing 0 <= m_i < Q rejects wrapped multiplicities (0/5).
 """
 
 from __future__ import annotations

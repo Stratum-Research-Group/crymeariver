@@ -5,6 +5,12 @@ C982: SPAKE2 (RFC 9382) Missing Identity Transcript UKS Attack
 In SPAKE2, omitting party identities (idA, idB) from the transcript TT
 allows an Unknown Key-Share (UKS) attack across distinct identities.
 Control: binding idA || idB into TT isolates sessions (0/5).
+
+Primitive : spake2 missing identity transcript ukc
+Technique : C982: SPAKE2 (RFC 9382) Missing Identity Transcript UKS Attack
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c982_spake2_missing_identity_transcript_ukc.py
+Control   : binding idA || idB into TT isolates sessions (0/5).
 """
 
 from __future__ import annotations

@@ -6,6 +6,12 @@ Models a single-trace template attack on an unblinded modular exponentiation
 or scalar multiplication step where branch/register Hamming weight leaks the
 secret bit `b in {0, 1}` via a Gaussian template. Scalar blinding /
 constant-time branchless execution collapses the SNR to zero (chance ~50%).
+
+Primitive : sma single trace template
+Technique : C1115: Single-Trace Simple Power / EM Template Attack (SMA)
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1115_sma_single_trace_template.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

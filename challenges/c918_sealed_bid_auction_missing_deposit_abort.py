@@ -5,6 +5,12 @@ C918: Sealed-Bid Auction Missing Deposit Abort Attack
 Without a slashing deposit (deposit == 0), a losing bidder can abort
 the reveal phase at zero cost.
 Control: enforcing deposit >= min_deposit penalizes aborters (0/5).
+
+Primitive : sealed bid auction missing deposit abort
+Technique : C918: Sealed-Bid Auction Missing Deposit Abort Attack
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c918_sealed_bid_auction_missing_deposit_abort.py
+Control   : enforcing deposit >= min_deposit penalizes aborters (0/5).
 """
 
 from __future__ import annotations

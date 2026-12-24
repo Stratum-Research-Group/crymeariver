@@ -2,6 +2,12 @@
 
 Models RISC-V M-mode memory access when mstatus.MPRV=1 and MPP=U, and
 enforces clearing MPRV before dereferencing untrusted pointers.
+
+Primitive : riscv mstatus mprv privilege escalation
+Technique : C1266: RISC-V mstatus.MPRV privilege-escalation guard.
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1266_riscv_mstatus_mprv_privilege_escalation.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

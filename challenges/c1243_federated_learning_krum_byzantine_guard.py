@@ -2,6 +2,12 @@
 """
 C1243 [MODEL]: Federated Learning Byzantine-Robust Median Aggregation Guard.
 Verifies coordinate-wise median aggregation resists single-client poisoning.
+
+Primitive : federated learning krum byzantine guard
+Technique : C1243 [MODEL]: Federated Learning Byzantine-Robust Median Aggregation Guard.
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1243_federated_learning_krum_byzantine_guard.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

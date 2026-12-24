@@ -5,6 +5,12 @@ C806: Jolt / Lasso Subtable Chunk Range-Check Guard
 Omitting the 0 <= c_i < 2^k chunk range check in Jolt/Lasso lets
 an attacker forge out-of-range chunks c_i >= 2^k that still sum to target.
 Control: enforcing 0 <= c_i < 2^k rejects out-of-range chunks (0/5).
+
+Primitive : jolt lasso subtable guard
+Technique : C806: Jolt / Lasso Subtable Chunk Range-Check Guard
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c806_jolt_lasso_subtable_guard.py
+Control   : enforcing 0 <= c_i < 2^k rejects out-of-range chunks (0/5).
 """
 
 from __future__ import annotations

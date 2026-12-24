@@ -5,6 +5,12 @@ C911: Path ORAM Stash-Overflow / Eviction-Failure Guard
 In Path ORAM, bucket size Z < 4 (insufficient eviction capacity) causes
 stash overflow, leaking access-pattern-dependent state.
 Control: Z >= 4 with bounded stash capacity prevents overflow (0/5).
+
+Primitive : oblivious ram path oram stash overflow
+Technique : C911: Path ORAM Stash-Overflow / Eviction-Failure Guard
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c911_oblivious_ram_path_oram_stash_overflow.py
+Control   : Z >= 4 with bounded stash capacity prevents overflow (0/5).
 """
 
 from __future__ import annotations

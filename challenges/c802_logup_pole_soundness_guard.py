@@ -6,6 +6,12 @@ In LogUp, the fractional sum sum(m_i / (beta + t_i)) requires
 beta + t_i != 0 (mod q) for all table entries t_i. Hitting a pole
 beta == -t_i (mod q) causes division-by-zero / soundness failure.
 Control: rejecting beta == -t_i (mod q) blocks pole forgery (0/5).
+
+Primitive : logup pole soundness guard
+Technique : C802: LogUp Lookup-Argument Pole Soundness Guard
+Target    : kind=attack, scale=toy (local self-contained harness)
+Verifier  : main() assertions in c802_logup_pole_soundness_guard.py
+Control   : rejecting beta == -t_i (mod q) blocks pole forgery (0/5).
 """
 
 from __future__ import annotations

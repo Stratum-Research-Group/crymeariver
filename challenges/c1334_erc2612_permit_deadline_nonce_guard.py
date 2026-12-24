@@ -3,6 +3,12 @@
 Computes an EIP-712 structured Permit digest (\\x19\\x01 || domainSeparator || structHash),
 signs and verifies it with secp256k1 ECDSA, and rejects expired deadlines or
 replayed nonces.
+
+Primitive : erc2612 permit deadline nonce guard
+Technique : C1334: ERC-2612 EIP-712 Permit digest, ECDSA verification, nonce, and deadline.
+Target    : kind=model, scale=library (local self-contained harness)
+Verifier  : main() assertions in c1334_erc2612_permit_deadline_nonce_guard.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

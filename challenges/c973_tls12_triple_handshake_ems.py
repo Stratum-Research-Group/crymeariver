@@ -5,6 +5,12 @@ C973: TLS 1.2 Triple Handshake Missing Extended Master Secret (RFC 7627)
 Without Extended Master Secret (EMS), master_secret depends only on
 (pms, client_random, server_random), ignoring certificate/transcript differences.
 Control: EMS binds session_hash into master_secret, isolating transcripts (0/5).
+
+Primitive : tls12 triple handshake ems
+Technique : C973: TLS 1.2 Triple Handshake Missing Extended Master Secret (RFC 7627)
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c973_tls12_triple_handshake_ems.py
+Control   : EMS binds session_hash into master_secret, isolating transcripts (0/5).
 """
 
 from __future__ import annotations

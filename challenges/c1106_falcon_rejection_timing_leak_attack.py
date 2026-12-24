@@ -3,6 +3,12 @@
 Models how variable rejection-sampling iteration counts in lattice signatures
 correlate with the secret key norm, allowing an attacker to distinguish a
 high-norm secret key from a low-norm secret key via timing observations.
+
+Primitive : falcon rejection timing leak attack
+Technique : C1106: Falcon Gaussian rejection-sampling timing leak attack.
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1106_falcon_rejection_timing_leak_attack.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

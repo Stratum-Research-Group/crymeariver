@@ -7,6 +7,12 @@ small-order elements `x in {-1, 0, 1} mod N`, a cheating prover can submit
 `x = N - 1` (`-1 mod N`) and output `y = 1 mod N`, `pi = 1` in `O(1)` time
 without performing `T` sequential squarings. Rejecting `x % N in (0, 1, N - 1)`
 blocks the shortcut 100%.
+
+Primitive : vdf wesolowski small order
+Technique : C946: Wesolowski VDF Small-Order Element Shortcut Attack
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c946_vdf_wesolowski_small_order.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

@@ -6,6 +6,12 @@ In a zkVM memory-checking argument, every read at clk_read must
 observe a write with clk_write < clk_read. Omitting the timestamp
 ordering check lets a prover read from a future write (clk_write > clk_read).
 Control: enforcing clk_write < clk_read rejects future-write reads (0/5).
+
+Primitive : zkvm memory timestamp forge
+Technique : C816: zkVM Memory-Consistency Timestamp Ordering Forgery
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c816_zkvm_memory_timestamp_forge.py
+Control   : enforcing clk_write < clk_read rejects future-write reads (0/5).
 """
 
 from __future__ import annotations

@@ -2,6 +2,12 @@
 
 Models how a 1-bit side-channel bias in ECDSA nonce LSBs accumulates across
 signatures, and contrasts with constant-time scalar multiplication + blinding.
+
+Primitive : ecdsa ladderleak fourier bias
+Technique : C1052: ECDSA LadderLeak sub-bit Fourier bias attack.
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1052_ecdsa_ladderleak_fourier_bias.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

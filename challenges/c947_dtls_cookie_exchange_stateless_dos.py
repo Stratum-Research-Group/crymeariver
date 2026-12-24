@@ -5,6 +5,12 @@ C947: DTLS Stateless Cookie-Exchange DoS Guard
 Skipping DTLS HelloVerifyRequest stateless HMAC cookie validation lets
 spoofed-IP ClientHello packets allocate server handshake state.
 Control: enforcing HMAC(secret, ip || client_random) rejects spoofed hellos (0/5).
+
+Primitive : dtls cookie exchange stateless dos
+Technique : C947: DTLS Stateless Cookie-Exchange DoS Guard
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c947_dtls_cookie_exchange_stateless_dos.py
+Control   : enforcing HMAC(secret, ip || client_random) rejects spoofed hellos (0/5).
 """
 
 from __future__ import annotations

@@ -3,6 +3,12 @@
 C1046 [MODEL]: HQC Fujisaki-Okamoto Constant-Time Re-Encryption & Implicit Rejection Guard.
 Verifies that HQC decapsulation uses constant-time ciphertext comparison
 (hmac.compare_digest) and deterministic implicit rejection on mismatch.
+
+Primitive : hqc fo reencrypt ct guard
+Technique : C1046 [MODEL]: HQC Fujisaki-Okamoto Constant-Time Re-Encryption & Implicit Rejection Guard.
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1046_hqc_fo_reencrypt_ct_guard.py
+Control   : see negative-control assertion in main()
 """
 
 import hashlib

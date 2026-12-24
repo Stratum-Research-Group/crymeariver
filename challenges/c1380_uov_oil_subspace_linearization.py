@@ -7,6 +7,12 @@ Builds `pqov/pqov` (`_OV16_160_64`, classic) intact, verifies that
 `return (0 == cc) ? 0 : -1;` line in `src/ov.c` to `return 0;`, rebuilds,
 and shows `5/5` tampered signatures pass. Falls back to the Python UOV
 linearization model if `/tmp/pqov` is absent (e.g., on CI runners).
+
+Primitive : uov oil subspace linearization
+Technique : C1380: pqov (UOV) Signature Verification Bypass (Real C Revert)
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1380_uov_oil_subspace_linearization.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

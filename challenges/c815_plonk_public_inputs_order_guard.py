@@ -5,6 +5,12 @@ C815: PLONK Public-Inputs Ordering & Length Guard
 In PLONK, public inputs PI = [pi_0, ..., pi_{l-1}] are bound positionally.
 Omitting positional/length binding lets an attacker swap pi_0 and pi_1.
 Control: strict positional binding rejects swapped public inputs (0/5).
+
+Primitive : plonk public inputs order guard
+Technique : C815: PLONK Public-Inputs Ordering & Length Guard
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c815_plonk_public_inputs_order_guard.py
+Control   : strict positional binding rejects swapped public inputs (0/5).
 """
 
 from __future__ import annotations

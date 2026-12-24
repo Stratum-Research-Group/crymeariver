@@ -6,6 +6,12 @@ Omitting the AIR boundary constraint trace[0] == initial_state lets
 a prover start the execution trace from an arbitrary forged state
 while still satisfying every transition constraint.
 Control: enforcing trace[0] == initial_state rejects forged traces (0/5).
+
+Primitive : stark air missing boundary forgery
+Technique : C862: STARK AIR Missing Boundary Constraint Forgery
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c862_stark_air_missing_boundary_forgery.py
+Control   : enforcing trace[0] == initial_state rejects forged traces (0/5).
 """
 
 from __future__ import annotations

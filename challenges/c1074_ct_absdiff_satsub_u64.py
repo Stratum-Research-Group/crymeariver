@@ -6,6 +6,12 @@ Verifies the branchless C++20 `c_ct_abs_diff_u64` (`|a - b|`) and
 `c_ct_sat_sub_u64` (`max(0, a - b)`) kernels in `crypto_kernels.cpp` over:
 - `10,000` random 64-bit unsigned pairs.
 - `36` boundary pairs (`{0, 1, 2^63-1, 2^63, 2^64-2, 2^64-1}^2`).
+
+Primitive : ct absdiff satsub u64
+Technique : C1074: Constant-Time 64-Bit abs_diff & sat_sub (c_ct_abs_diff_u64 / sat_sub_u64)
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1074_ct_absdiff_satsub_u64.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

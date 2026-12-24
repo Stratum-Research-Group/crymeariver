@@ -5,6 +5,12 @@ C956: TLS 1.3 ECH retry_configs Authentication Guard
 Accepting TLS 1.3 ECH retry_configs from an unauthenticated handshake
 lets a MITM inject a rogue ECHConfig.
 Control: requiring server_cert_verified == True rejects unauthenticated configs (0/5).
+
+Primitive : tls ech retry configs guard
+Technique : C956: TLS 1.3 ECH retry_configs Authentication Guard
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c956_tls_ech_retry_configs_guard.py
+Control   : requiring server_cert_verified == True rejects unauthenticated configs (0/5).
 """
 
 from __future__ import annotations

@@ -5,6 +5,12 @@ C912: Verifiable Encryption Missing DLEQ Ciphertext-to-Commitment Binding
 If verifiable encryption omits binding (c1, c2) and commitment C into the
 DLEQ Fiat-Shamir challenge, a prover can encrypt x' != x under pk.
 Control: binding (c1, c2, C) into H(c1 || c2 || C) rejects mismatches (0/5).
+
+Primitive : verifiable encryption missing dleq binding
+Technique : C912: Verifiable Encryption Missing DLEQ Ciphertext-to-Commitment Binding
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c912_verifiable_encryption_missing_dleq_binding.py
+Control   : binding (c1, c2, C) into H(c1 || c2 || C) rejects mismatches (0/5).
 """
 
 from __future__ import annotations

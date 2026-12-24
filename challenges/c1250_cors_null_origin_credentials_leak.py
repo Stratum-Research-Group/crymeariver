@@ -3,6 +3,12 @@
 Demonstrates that allowing Origin: null alongside Access-Control-Allow-Credentials
 permits sandboxed iframes to read authenticated responses, whereas rejecting
 null origins in the CORS allowlist blocks the leak.
+
+Primitive : cors null origin credentials leak
+Technique : C1250: CORS Origin: null with Allow-Credentials leak attack.
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1250_cors_null_origin_credentials_leak.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

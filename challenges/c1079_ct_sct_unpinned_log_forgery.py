@@ -9,6 +9,12 @@ against a pinned list of trusted CT Log public keys and valid timestamps:
   an attacker issues a self-signed SCT for a rogue certificate (`20/20` forged).
 - Control: Pinning `TRUSTED_CT_LOGS` + verifying `timestamp <= now` rejects
   `100%` of self-signed SCTs (`0/20`).
+
+Primitive : ct sct unpinned log forgery
+Technique : C1079: Certificate Transparency (CT) Missing Pinned Log-Key SCT Forgery
+Target    : kind=model, scale=library (local self-contained harness)
+Verifier  : main() assertions in c1079_ct_sct_unpinned_log_forgery.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

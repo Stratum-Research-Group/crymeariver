@@ -6,6 +6,12 @@ If an OAuth 2.0 token endpoint allows omitting code_verifier (or
 downgrading from S256), an attacker with an intercepted auth code
 can exchange it for tokens.
 Control: enforcing S256 (SHA256(code_verifier) == code_challenge) blocks it (0/5).
+
+Primitive : oauth2 pkce downgrade bypass
+Technique : C984: OAuth 2.0 PKCE Downgrade Bypass (RFC 7636)
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c984_oauth2_pkce_downgrade_bypass.py
+Control   : enforcing S256 (SHA256(code_verifier) == code_challenge) blocks it (0/5).
 """
 
 from __future__ import annotations

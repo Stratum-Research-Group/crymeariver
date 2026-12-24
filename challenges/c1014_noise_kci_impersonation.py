@@ -9,6 +9,12 @@ on static-static DH `DH(s_A, s_B)`:
 - Control: Noise IK / WireGuard mixes ephemeral-ephemeral `DH(e_A, e_B)` and
   ephemeral-static `DH(e_A, s_B)` (requiring Alice's ephemeral `e_A` or fresh
   bidirectional authentication), blocking static-only KCI (`0/20`).
+
+Primitive : noise kci impersonation
+Technique : C1014: Static-Static DH Key-Compromise Impersonation (KCI) vs. Noise IK / WireGuard
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1014_noise_kci_impersonation.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

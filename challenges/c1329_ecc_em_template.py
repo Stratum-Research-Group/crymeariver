@@ -12,6 +12,12 @@ C1329: ECC EM Multivariate Gaussian Template Attack & Coron Scalar Blinding Cont
    secp256k1 via cryptography), asserting accuracy sits inside the 1/16 uniform
    chance band [0.01, 0.15] rather than structurally impossible 0.
 Seeds: [1, 2, 3, 4, 5].
+
+Primitive : ecc em template
+Technique : C1329: ECC EM Multivariate Gaussian Template Attack & Coron Scalar Blinding Control.
+Target    : kind=model, scale=library (local self-contained harness)
+Verifier  : main() assertions in c1329_ecc_em_template.py
+Control   : see negative-control assertion in main()
 """
 
 import numpy as np

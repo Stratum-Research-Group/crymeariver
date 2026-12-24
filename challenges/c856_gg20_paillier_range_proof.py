@@ -5,6 +5,12 @@ C856: GG20 Threshold ECDSA Paillier Range-Proof Omission
 In GG20 MtA, omitting the Paillier ZK range proof (|beta| < B_range)
 lets Bob send oversized beta that wraps mod N, leaking Alice's share.
 Control: enforcing |beta| < B_range rejects oversized MtA responses (0/5).
+
+Primitive : gg20 paillier range proof
+Technique : C856: GG20 Threshold ECDSA Paillier Range-Proof Omission
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c856_gg20_paillier_range_proof.py
+Control   : enforcing |beta| < B_range rejects oversized MtA responses (0/5).
 """
 
 from __future__ import annotations

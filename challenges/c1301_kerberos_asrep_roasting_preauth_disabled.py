@@ -13,6 +13,12 @@ Fix:
   Enforce Kerberos pre-authentication (`PA-ENC-TIMESTAMP` / FAST) so the
   KDC rejects any `AS-REQ` that lacks a valid encrypted timestamp proof
   of `K_u`.
+
+Primitive : kerberos asrep roasting preauth disabled
+Technique : C1301: Kerberos AS-REP Roasting (`DONT_REQUIRE_PREAUTH`) Offline Cracking
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1301_kerberos_asrep_roasting_preauth_disabled.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

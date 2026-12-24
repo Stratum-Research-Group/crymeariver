@@ -5,6 +5,12 @@ C835: Bulletproofs Unconstrained Bit Decomposition
 Omitting b_i * (b_i - 1) == 0 in Bulletproofs range proofs lets a prover
 use non-boolean digits b_i not in {0, 1}.
 Control: enforcing b_i * (b_i - 1) == 0 rejects non-boolean digits (0/5).
+
+Primitive : bulletproofs unconstrained bit decomposition
+Technique : C835: Bulletproofs Unconstrained Bit Decomposition
+Target    : kind=attack, scale=toy (local self-contained harness)
+Verifier  : main() assertions in c835_bulletproofs_unconstrained_bit_decomposition.py
+Control   : enforcing b_i * (b_i - 1) == 0 rejects non-boolean digits (0/5).
 """
 
 from __future__ import annotations

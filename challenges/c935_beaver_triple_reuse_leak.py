@@ -6,6 +6,12 @@ Models SPDZ/Beaver-triple multiplication: opening `d = x - a mod Q` for
 two multiplications `(x1, y1)` and `(x2, y2)` that reuse the same Beaver
 triple `(a, b, c)` leaks `d1 - d2 = x1 - x2 mod Q` directly to every party.
 Using a fresh Beaver triple `(a2, b2, c2)` per multiplication blocks the leak.
+
+Primitive : beaver triple reuse leak
+Technique : C935: MPC Beaver Triple Reuse Plaintext-Difference Leak
+Target    : kind=attack, scale=toy (local self-contained harness)
+Verifier  : main() assertions in c935_beaver_triple_reuse_leak.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

@@ -7,6 +7,12 @@ lets a proxy transform `Enc_A(m)` into `Enc_B(m)`, but `rk_{A->B}^{-1} = rk_{B->
 allowing a colluding proxy + Bob to transform `Enc_B(m)` back into `Enc_A(m)`
 (or recover `sk_A = sk_B * rk_{A->B}^{-1} mod Q`). Unidirectional PRE
 prevents key inversion.
+
+Primitive : proxy reencryption bidirectional abuse
+Technique : C915: Bidirectional Proxy Re-Encryption (PRE) Reverse-Key Abuse
+Target    : kind=attack, scale=toy (local self-contained harness)
+Verifier  : main() assertions in c915_proxy_reencryption_bidirectional_abuse.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

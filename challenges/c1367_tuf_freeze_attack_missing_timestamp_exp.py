@@ -6,6 +6,12 @@ Across 5 seeds, signs TUF timestamp metadata with Ed25519 (via cryptography)
 whose `expires` timestamp is in the past, demonstrating that a client omitting
 expiration checks accepts frozen stale metadata (`5/5`), contrasted with strict
 timestamp-expiry enforcement negative control (`0/5`).
+
+Primitive : tuf freeze attack missing timestamp exp
+Technique : C1367: TUF Software-Update Freeze Attack via Ignored Timestamp Expiry
+Target    : kind=attack, scale=library (local self-contained harness)
+Verifier  : main() assertions in c1367_tuf_freeze_attack_missing_timestamp_exp.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

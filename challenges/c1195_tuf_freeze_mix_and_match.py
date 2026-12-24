@@ -1,5 +1,12 @@
 #!/usr/bin/env python3
-"""C1195 [MODEL]: TUF Freeze & Mix-and-Match Metadata Version Guard."""
+"""C1195 [MODEL]: TUF Freeze & Mix-and-Match Metadata Version Guard.
+
+Primitive : tuf freeze mix and match
+Technique : C1195 [MODEL]: TUF Freeze & Mix-and-Match Metadata Version Guard.
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1195_tuf_freeze_mix_and_match.py
+Control   : see negative-control assertion in main()
+"""
 
 KIND = "model"
 

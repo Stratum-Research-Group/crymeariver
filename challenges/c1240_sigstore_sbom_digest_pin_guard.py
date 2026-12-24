@@ -2,6 +2,12 @@
 """
 C1240 [MODEL]: Sigstore SBOM Attestation Digest-Pinning Guard.
 Verifies SPDX/CycloneDX SBOM subject SHA-256 matches the deployed artifact.
+
+Primitive : sigstore sbom digest pin guard
+Technique : C1240 [MODEL]: Sigstore SBOM Attestation Digest-Pinning Guard.
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1240_sigstore_sbom_digest_pin_guard.py
+Control   : see negative-control assertion in main()
 """
 
 import hmac

@@ -6,6 +6,12 @@ Committing to a polynomial C = <a, G> + r * H with r = 0 (missing
 blinding factor) produces deterministic commitments for identical
 witnesses, breaking zero-knowledge.
 Control: fresh CSPRNG blinding factor r randomizes commitments (0/5).
+
+Primitive : halo2 ipa missing blind zero knowledge
+Technique : C838: Halo2 IPA Missing Blinding Factor Zero-Knowledge Leak
+Target    : kind=attack, scale=toy (local self-contained harness)
+Verifier  : main() assertions in c838_halo2_ipa_missing_blind_zero_knowledge.py
+Control   : fresh CSPRNG blinding factor r randomizes commitments (0/5).
 """
 
 from __future__ import annotations

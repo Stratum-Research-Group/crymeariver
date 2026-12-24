@@ -6,6 +6,12 @@ Models commit-reveal randomness beacon biasing: if the last revealer can
 abort and retry without penalty, they can grind `r_last` until
 `SHA256(r_prior || r_last)[0] & 1 == 0` (`5/5` bias). Passing the combined
 seed through a VDF `pow(x, 2, P)` prevents pre-reveal LSB grinding (`0/5`).
+
+Primitive : randomness beacon last revealer bias
+Technique : C919: Randomness Beacon Last-Revealer Biasing Attack
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c919_randomness_beacon_last_revealer_bias.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

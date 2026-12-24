@@ -3,6 +3,12 @@
 C1331 [MODEL]: Confidential GPU (CC-On PCIe) Bounce-Buffer DMA Anti-Replay Guard.
 Verifies monotonic AES-GCM-256 DMA transfer sequence numbers and AAD channel
 binding using cryptography AESGCM.
+
+Primitive : confidential gpu pcie dma guard
+Technique : C1331 [MODEL]: Confidential GPU (CC-On PCIe) Bounce-Buffer DMA Anti-Replay Guard.
+Target    : kind=model, scale=library (local self-contained harness)
+Verifier  : main() assertions in c1331_confidential_gpu_pcie_dma_guard.py
+Control   : see negative-control assertion in main()
 """
 
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM

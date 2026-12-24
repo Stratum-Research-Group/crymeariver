@@ -6,6 +6,12 @@ Models RFC 5054 Sec. 2.5.1: in SRP-6a, if the server fails to reject
 client ephemeral `A` with `A % N == 0`, then `S = (A * v^u)^b mod N = 0`,
 allowing an attacker who knows no password to compute `K = H(0)` and forge
 the client proof `M1`. Rejecting `A % N == 0` blocks the bypass 100%.
+
+Primitive : srp zero key bypass
+Technique : C1030: SRP-6a Zero-Key (A mod N == 0) Authentication Bypass
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1030_srp_zero_key_bypass.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

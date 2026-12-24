@@ -9,6 +9,12 @@ RSA-PSS:
   on the second execution yields `gcd(s_1 - s_2, N) = p` (`10/10` factored).
 - Control: Randomized RSA-PSS (`sLen = 32` fresh salt) yields `EM_1 != EM_2`,
   so `gcd(s_1 - s_2, N) == 1` even under a CRT fault (`0/10` factored).
+
+Primitive : rsa pss zero salt fault
+Technique : C1126: RSA-PSS Zero-Salt Deterministic-EM CRT Fault vs. Randomized Salt (sLen=32)
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1126_rsa_pss_zero_salt_fault.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

@@ -8,6 +8,12 @@ clock frequency when power draw (proportional to Hamming weight of data)
 exceeds the thermal/power budget, turning a power side channel into a remote
 timing side channel!
 Fix: dual-rail / masked constant-Hamming-weight representations (HW(x, ~x) = n).
+
+Primitive : hw hertzbleed dvfs frequency throttling leak
+Technique : C1102: Hertzbleed DVFS Frequency-Throttling Side Channel
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1102_hw_hertzbleed_dvfs_frequency_throttling_leak.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

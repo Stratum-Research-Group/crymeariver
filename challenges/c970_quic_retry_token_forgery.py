@@ -6,6 +6,12 @@ Models RFC 9000 Sec. 8.1.4: if a QUIC server verifies only the Retry token
 MAC over `ODCID` without binding `client_ip`, an attacker can replay a
 captured token from `attacker_ip != victim_ip` (`5/5` bypasses). Binding
 `client_ip` into the HMAC rejects cross-IP replay (`0/5`).
+
+Primitive : quic retry token forgery
+Technique : C970: QUIC Retry Token Client-IP Binding Bypass
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c970_quic_retry_token_forgery.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

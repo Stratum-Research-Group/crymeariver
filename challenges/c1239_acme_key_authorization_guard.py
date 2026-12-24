@@ -2,6 +2,12 @@
 """
 C1239 [MODEL]: ACME (RFC 8555) `keyAuthorization` Token-Binding Guard.
 Verifies `keyAuthorization == token || "." || jwk_thumbprint`.
+
+Primitive : acme key authorization guard
+Technique : C1239 [MODEL]: ACME (RFC 8555) `keyAuthorization` Token-Binding Guard.
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1239_acme_key_authorization_guard.py
+Control   : see negative-control assertion in main()
 """
 
 import hmac

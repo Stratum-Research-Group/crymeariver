@@ -6,6 +6,12 @@ Across 5 seeds, recovers a client's exact private training input x_true from
 shared linear-layer gradients dL/dW = dL/db * x_true (5/5), contrasted with
 additive secret-sharing / secure aggregation masking (0/5).
 Seeds: [583, 584, 585, 586, 587].
+
+Primitive : federated learning gradient inversion dlg
+Technique : C1319: Federated Learning Deep Leakage from Gradients (Single-Batch Inversion)
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1319_federated_learning_gradient_inversion_dlg.py
+Control   : see negative-control assertion in main()
 """
 
 import hashlib

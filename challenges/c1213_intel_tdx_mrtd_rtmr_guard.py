@@ -2,6 +2,12 @@
 """
 C1213 [MODEL]: Intel TDX MRTD / RTMR Quote-Measurement Pinning Guard.
 Verifies both static MRTD and runtime RTMR[0..3] against attested golden values.
+
+Primitive : intel tdx mrtd rtmr guard
+Technique : C1213 [MODEL]: Intel TDX MRTD / RTMR Quote-Measurement Pinning Guard.
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1213_intel_tdx_mrtd_rtmr_guard.py
+Control   : see negative-control assertion in main()
 """
 
 import hmac

@@ -2,6 +2,12 @@
 """
 C1221 [MODEL]: Spectre-v2 / Retbleed IBPB & eIBRS Branch-Target Isolation Guard.
 Verifies eIBRS hardware mode or IBPB flush on context switch between untrusted tenants.
+
+Primitive : spectre v2 retbleed ibpb guard
+Technique : C1221 [MODEL]: Spectre-v2 / Retbleed IBPB & eIBRS Branch-Target Isolation Guard.
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1221_spectre_v2_retbleed_ibpb_guard.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

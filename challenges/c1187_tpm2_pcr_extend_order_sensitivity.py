@@ -5,6 +5,12 @@ C1187: TPM 2.0 PCR Extend Non-Commutativity & Boot-Order Binding
 TPM 2.0 `PCR_Extend(old, m) = SHA256(old || m)` is strictly non-commutative,
 ensuring that reordered boot measurements produce distinct PCR digests and
 cannot be replayed out of order.
+
+Primitive : tpm2 pcr extend order sensitivity
+Technique : C1187: TPM 2.0 PCR Extend Non-Commutativity & Boot-Order Binding
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1187_tpm2_pcr_extend_order_sensitivity.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

@@ -7,6 +7,12 @@ signs an admin JWT with `jku` pointing to an untrusted URL, and verifies that a
 naive verifier fetching `jku` accepts the forged token (5/5), contrasted with
 an allowlisted-JWKS-origin negative control (0/5).
 Seeds: [512, 513, 514, 515, 516].
+
+Primitive : jwt jku untrusted jwks ssrf forgery
+Technique : C1365: JWT `jku` Untrusted JWKS SSRF & RS256 Key-Substitution Forgery
+Target    : kind=attack, scale=library (local self-contained harness)
+Verifier  : main() assertions in c1365_jwt_jku_untrusted_jwks_ssrf_forgery.py
+Control   : see negative-control assertion in main()
 """
 
 import base64

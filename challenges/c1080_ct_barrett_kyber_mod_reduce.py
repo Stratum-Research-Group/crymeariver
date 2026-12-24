@@ -6,6 +6,12 @@ Verifies the branchless C++20 `c_ct_barrett_reduce_q3329(int32_t a)` kernel
 in `libcrypto_kernels.so` across the full signed range `[-16384, 16384]`
 against exact Python `a % 3329`, confirming 0 mismatches and branchless
 constant-time modular reduction for ML-KEM polynomial arithmetic.
+
+Primitive : ct barrett kyber mod reduce
+Technique : C1080: Constant-Time C++20 Kyber/ML-KEM Barrett Reduction (q=3329)
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1080_ct_barrett_kyber_mod_reduce.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

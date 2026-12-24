@@ -3,6 +3,12 @@
 C1038: Tor v3 Onion Service Periodic Key Blinding Unlinkability
 ==============================================================
 Verifies that daily blinded Ed25519 keys `A' = h_period * A` are unlinkable across periods without knowing the master identity key.
+
+Primitive : tor onion v3 key blinding unlinkability
+Technique : C1038: Tor v3 Onion Service Periodic Key Blinding Unlinkability
+Target    : kind=model, scale=toy (local self-contained harness)
+Verifier  : main() assertions in c1038_tor_onion_v3_key_blinding_unlinkability.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

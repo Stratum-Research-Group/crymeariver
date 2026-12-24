@@ -8,6 +8,12 @@ Meta-verification gate confirming the 600-challenge milestone:
   `challenges/registry.py`.
 - `CITATION.cff`, `pyproject.toml`, and `CHANGELOG.md` versions are in sync.
 - `RESULTS.json` has `>= 600` rows and `0` `[FAIL]` rows.
+
+Primitive : sexcentennial milestone gate
+Technique : C1178: Sexcentennial Milestone Integrity & Coverage Gate (C1-C600)
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1178_sexcentennial_milestone_gate.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

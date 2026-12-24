@@ -6,6 +6,12 @@ Models Signal PQXDH / X3DH: if the server/recipient fails to delete and reject
 replayed One-Time Prekey (OPK) / PQOPK identifiers, an attacker can replay an
 initial handshake message to force the recipient to derive the exact same
 session root key repeatedly. Tracking and burning used OPK IDs blocks replay.
+
+Primitive : signal pqxdh opk replay
+Technique : C1023: Signal PQXDH One-Time Prekey (OPK) Replay Attack
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1023_signal_pqxdh_opk_replay.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

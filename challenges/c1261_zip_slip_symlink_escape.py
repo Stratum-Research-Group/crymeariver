@@ -2,6 +2,12 @@
 
 Validates archive member extraction paths using os.path.realpath and
 os.path.commonpath against the extraction root, rejecting '../../' escapes.
+
+Primitive : zip slip symlink escape
+Technique : C1261: Zip-Slip path traversal and symlink escape attack.
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1261_zip_slip_symlink_escape.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

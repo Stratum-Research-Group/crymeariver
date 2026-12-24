@@ -6,6 +6,12 @@ Models Boneh-DeMillo-Lipton (Bellcore) fault attack on RSA-CRT: if a
 voltage glitch corrupts `s_q = m^d_q mod q` into `s_q' != s_q` while `s_p`
 is intact, then `gcd(s_fault^e - m, N) = p`, factoring `N = p * q` in one
 GCD. Verifying `s^e mod N == m` before returning the signature blocks it 100%.
+
+Primitive : rsa crt voltage glitch recovery
+Technique : C1145: RSA-CRT Bellcore Voltage-Glitch Fault Recovery Attack
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1145_rsa_crt_voltage_glitch_recovery.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

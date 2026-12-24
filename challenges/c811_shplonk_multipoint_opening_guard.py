@@ -6,6 +6,12 @@ In SHPLONK, opening at point set T requires Z_T(z) != 0 (z not in T).
 If z hits a root of Z_T(X) (Z_T(z) == 0), the division by Z_T(z)
 collapses and allows forged multipoint openings.
 Control: rejecting Z_T(z) == 0 blocks pole forgery (0/5).
+
+Primitive : shplonk multipoint opening guard
+Technique : C811: SHPLONK Multipoint Opening Z_T(z) != 0 Guard
+Target    : kind=attack, scale=toy (local self-contained harness)
+Verifier  : main() assertions in c811_shplonk_multipoint_opening_guard.py
+Control   : rejecting Z_T(z) == 0 blocks pole forgery (0/5).
 """
 
 from __future__ import annotations

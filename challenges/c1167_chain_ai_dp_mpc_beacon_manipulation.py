@@ -8,6 +8,12 @@ End-to-end 4-stage privacy-preserving AI & decentralized protocol chain:
   3. Federated Learning DLG gradient inversion (C583) recovers private training sample.
   4. Commit-reveal randomness beacon last-revealer abort (C594) biases output bit.
 Mitigation: proves fixing ANY single stage breaks the end-to-end chain.
+
+Primitive : chain ai dp mpc beacon manipulation
+Technique : C1167: C301-C600 Chain — AI/DP/MPC/Beacon Manipulation (C579->C31->C1009->C594)
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1167_chain_ai_dp_mpc_beacon_manipulation.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

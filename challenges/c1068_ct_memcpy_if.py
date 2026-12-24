@@ -8,6 +8,12 @@ Verifies the branchless C++20 `c_ct_memcpy_if(dst, src, n, cond)` kernel in
   and preserve `dst` when `cond=0`.
 - Timing: Median-of-5 interleaved timing of `cond=0` vs `cond=1` stays within
   the constant-time bound (`0.25 < ratio < 4.0`).
+
+Primitive : ct memcpy if
+Technique : C1068: Constant-Time Conditional Buffer Copy (c_ct_memcpy_if)
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1068_ct_memcpy_if.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

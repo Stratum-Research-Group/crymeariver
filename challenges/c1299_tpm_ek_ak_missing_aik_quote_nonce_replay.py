@@ -13,6 +13,12 @@ Vulnerable behavior:
 Fix:
   Strictly verify `hmac.compare_digest(extraData, expected_nonce)` AND
   `hmac.compare_digest(pcrDigest, expected_pcr)` alongside the AK signature.
+
+Primitive : tpm ek ak missing aik quote nonce replay
+Technique : C1299: TPM 2.0 Remote Attestation Quote Missing Nonce Replay
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1299_tpm_ek_ak_missing_aik_quote_nonce_replay.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

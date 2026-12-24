@@ -8,6 +8,12 @@ If peers skip PoK verification, a rogue participant can set
 `C_{rogue,0} = g^x * C_{victim,0}^{-1}` to cancel the victim's key and
 know the aggregate secret `x`. Verifying `g^{mu_i} == R_i * C_{i,0}^c`
 rejects forged PoKs 100%.
+
+Primitive : frost dkg missing complaint
+Technique : C933: FROST DKG Missing Proof-of-Knowledge Rogue-Key Attack
+Target    : kind=attack, scale=toy (local self-contained harness)
+Verifier  : main() assertions in c933_frost_dkg_missing_complaint.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

@@ -3,6 +3,12 @@
 Demonstrates that compressing (secret + guess) with zlib leaks the secret
 byte-by-byte via ciphertext length, whereas disabling compression (AESGCM
 without pre-compression) keeps lengths identical.
+
+Primitive : crime breach compression oracle attack
+Technique : C1003: CRIME/BREACH HTTP compression-length oracle attack.
+Target    : kind=attack, scale=library (local self-contained harness)
+Verifier  : main() assertions in c1003_crime_breach_compression_oracle_attack.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

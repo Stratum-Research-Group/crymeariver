@@ -3,6 +3,12 @@
 Demonstrates that untrusted retrieved documents cannot forge a trusted
 system-instruction HMAC-SHA256 tag, enforcing strict data/instruction
 separation in RAG pipelines.
+
+Primitive : rag indirect prompt injection attack
+Technique : C1348: RAG indirect prompt injection trust-boundary HMAC guard.
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1348_rag_indirect_prompt_injection_attack.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

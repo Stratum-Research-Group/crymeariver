@@ -3,6 +3,12 @@
 Encrypts 5 seeded messages with cryptography's AESGCM, shows that forged
 tags fail InvalidTag verification, and models constant-time
 hmac.compare_digest checks.
+
+Primitive : voltage glitch gcm tag attack
+Technique : C1139: Voltage-glitch AES-GCM tag comparison bypass attack.
+Target    : kind=attack, scale=library (local self-contained harness)
+Verifier  : main() assertions in c1139_voltage_glitch_gcm_tag_attack.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

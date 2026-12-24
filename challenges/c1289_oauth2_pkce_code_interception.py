@@ -7,6 +7,12 @@ Demonstrates why RFC 7636 PKCE (`S256`) is mandatory for public OAuth 2.0 client
   redirect URI exchanges it directly at the token endpoint (`20/20` stolen).
 - Control: Enforcing PKCE `S256` (`BASE64URL(SHA256(code_verifier)) == code_challenge`)
   rejects `100%` of intercepted codes without the client's secret verifier (`0/20`).
+
+Primitive : oauth2 pkce code interception
+Technique : C1289: OAuth 2.0 / OIDC Missing PKCE `code_verifier` Code-Interception Attack
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1289_oauth2_pkce_code_interception.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

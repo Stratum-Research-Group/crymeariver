@@ -3,6 +3,12 @@
 Models TOCTOU DNS rebinding where a hostname resolves to a public IP during
 validation and 127.0.0.1 at connect time, and enforces IP pinning after
 private-range validation.
+
+Primitive : dns rebinding ttl0 ssrf
+Technique : C1262: DNS rebinding TTL=0 SSRF attack and IP-pinning guard.
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1262_dns_rebinding_ttl0_ssrf.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

@@ -7,6 +7,12 @@ wraps around (`(0xFFFFFFFF + 1) & 0xFFFFFFFF == 0`), re-encrypting with the
 same cipher key and nonce `0` produces identical AEAD ciphertexts, leaking
 plaintext equality / keystream. Using a 64-bit non-wrapping counter produces
 distinct AEAD ciphertexts (`0/5` reuse).
+
+Primitive : noise protocol rekey nonce wraparound
+Technique : C978: Noise Protocol Rekey Nonce Wraparound AEAD Reuse Attack
+Target    : kind=attack, scale=library (local self-contained harness)
+Verifier  : main() assertions in c978_noise_protocol_rekey_nonce_wraparound.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

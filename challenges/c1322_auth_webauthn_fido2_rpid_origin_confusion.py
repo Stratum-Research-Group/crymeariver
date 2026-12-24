@@ -8,6 +8,12 @@ signature and challenge while skipping `rpIdHash == SHA256(expected_rp_id)` and
 `clientData.origin == expected_origin`, an assertion created for a sibling or
 phishing RP can be replayed!
 Fix: strictly verify `rpIdHash`, `origin`, `type == "webauthn.get"`, and `UP` bit.
+
+Primitive : auth webauthn fido2 rpid origin confusion
+Technique : C1322: WebAuthn / FIDO2 Missing `rpIdHash` & `origin` Verification Bypass
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1322_auth_webauthn_fido2_rpid_origin_confusion.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

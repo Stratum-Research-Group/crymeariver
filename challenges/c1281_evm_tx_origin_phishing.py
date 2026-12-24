@@ -2,6 +2,12 @@
 
 Demonstrates how tx.origin == owner allows a phishing contract to drain
 funds when invoked by owner, whereas msg.sender == owner blocks it.
+
+Primitive : evm tx origin phishing
+Technique : C1281: EVM tx.origin phishing attack vs msg.sender authorization guard.
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1281_evm_tx_origin_phishing.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

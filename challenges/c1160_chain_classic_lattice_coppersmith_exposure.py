@@ -7,6 +7,12 @@ End-to-end 3-stage classic RSA-lattice chain:
   2. Franklin-Reiter related-message GCD (C20) recovers m from (m^3, (m+1)^3) mod N.
   3. Babai CVP rounding (C30) recovers closest lattice vector from small noise.
 Mitigation: proves fixing ANY single stage breaks the end-to-end chain.
+
+Primitive : chain classic lattice coppersmith exposure
+Technique : C1160: Classic Chain — Lattice / Coppersmith Partial-Exposure (C4->C319->C30)
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1160_chain_classic_lattice_coppersmith_exposure.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

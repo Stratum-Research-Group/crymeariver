@@ -3,6 +3,12 @@
 C1045 [MODEL]: BIKE QC-MDPC Constant-Time Fixed-Iteration Decoder Guard.
 Verifies that BGF/QC-MDPC syndrome decoding always executes a fixed number
 of iterations without early-exit timing leaks on syndrome weight.
+
+Primitive : bike qc mdpc ct decoder guard
+Technique : C1045 [MODEL]: BIKE QC-MDPC Constant-Time Fixed-Iteration Decoder Guard.
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1045_bike_qc_mdpc_ct_decoder_guard.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

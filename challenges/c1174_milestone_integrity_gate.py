@@ -8,6 +8,12 @@ Meta-verification gate confirming the 350-challenge milestone:
   `challenges/registry.py`.
 - `CITATION.cff`, `pyproject.toml`, and `CHANGELOG.md` versions are in sync.
 - `RESULTS.json` has `>= 350` rows and `0` `[FAIL]` rows.
+
+Primitive : milestone integrity gate
+Technique : C1174: 350-Challenge Milestone Integrity & Coverage Gate (C1-C350)
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1174_milestone_integrity_gate.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

@@ -4,6 +4,12 @@ C1330 [MODEL]: SAML 2.0 XML Comment-Truncation (CVE-2017-11427) Canonicalization
 Demonstrates the Duo/SAML NameID XML comment-splitting differential using Python's
 xml.dom.minidom (where naive firstChild.data truncates at an embedded XML comment
 node) versus xml.etree.ElementTree canonical text concatenation across comments.
+
+Primitive : saml xsw comment splitting
+Technique : C1330 [MODEL]: SAML 2.0 XML Comment-Truncation (CVE-2017-11427) Canonicalization Guard.
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1330_saml_xsw_comment_splitting.py
+Control   : see negative-control assertion in main()
 """
 
 import xml.dom.minidom as minidom

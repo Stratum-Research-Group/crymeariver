@@ -5,6 +5,12 @@ C827: Poseidon / MiMC Low-Round Algebraic Interpolation Attack
 When Poseidon/MiMC uses too few rounds R, the algebraic degree 3^R
 falls below the attacker's interpolation budget, enabling key recovery.
 Control: full round count R >= R_min exceeds interpolation budget (0/5).
+
+Primitive : poseidon mimc interpolation
+Technique : C827: Poseidon / MiMC Low-Round Algebraic Interpolation Attack
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c827_poseidon_mimc_interpolation.py
+Control   : full round count R >= R_min exceeds interpolation budget (0/5).
 """
 
 from __future__ import annotations

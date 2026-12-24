@@ -5,6 +5,12 @@ C962: RPKI ROA Loose maxLength Sub-Prefix Hijack
 When an RPKI ROA sets maxLength > prefix_len (e.g. /24 with maxLength=/32),
 more-specific /25 sub-prefix announcements pass ROA length checks.
 Control: enforcing maxLength == prefix_len blocks sub-prefix hijacks (0/5).
+
+Primitive : rpki roa maxlength hijack
+Technique : C962: RPKI ROA Loose maxLength Sub-Prefix Hijack
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c962_rpki_roa_maxlength_hijack.py
+Control   : enforcing maxLength == prefix_len blocks sub-prefix hijacks (0/5).
 """
 
 from __future__ import annotations

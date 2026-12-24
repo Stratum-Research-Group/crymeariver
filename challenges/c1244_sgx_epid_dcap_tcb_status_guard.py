@@ -2,6 +2,12 @@
 """
 C1244 [MODEL]: Intel SGX DCAP Quote `TCB_STATUS` Up-to-Date Policy Guard.
 Verifies that SGX DCAP attestation rejects `OutOfDate` and `Revoked` TCBs.
+
+Primitive : sgx epid dcap tcb status guard
+Technique : C1244 [MODEL]: Intel SGX DCAP Quote `TCB_STATUS` Up-to-Date Policy Guard.
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1244_sgx_epid_dcap_tcb_status_guard.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

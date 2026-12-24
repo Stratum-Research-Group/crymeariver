@@ -3,6 +3,12 @@
 C1205 [MODEL]: Confidential AI TEE-Bound Model-Weight Integrity Guard.
 Verifies SHA-256 weight-shard digests against an attested TEE manifest before
 loading weights into confidential GPU memory.
+
+Primitive : tee model weight integrity guard
+Technique : C1205 [MODEL]: Confidential AI TEE-Bound Model-Weight Integrity Guard.
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1205_tee_model_weight_integrity_guard.py
+Control   : see negative-control assertion in main()
 """
 
 import hashlib

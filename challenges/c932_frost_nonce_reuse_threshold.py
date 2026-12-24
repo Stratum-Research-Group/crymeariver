@@ -5,6 +5,12 @@ C932: FROST Threshold Nonce-Reuse Share Recovery
 Reusing a FROST nonce k_i across two signatures (z1, c1) and (z2, c2)
 with c1 != c2 recovers party i's secret share s_i = (z1 - z2) / (c1 - c2).
 Control: fresh nonces k2 != k1 per signature prevent share recovery (0/5).
+
+Primitive : frost nonce reuse threshold
+Technique : C932: FROST Threshold Nonce-Reuse Share Recovery
+Target    : kind=attack, scale=toy (local self-contained harness)
+Verifier  : main() assertions in c932_frost_nonce_reuse_threshold.py
+Control   : fresh nonces k2 != k1 per signature prevent share recovery (0/5).
 """
 
 from __future__ import annotations

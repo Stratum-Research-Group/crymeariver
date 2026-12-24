@@ -11,6 +11,12 @@ Vulnerable behavior:
 Fix:
   Enforce fixed-iteration constant-time scalar multiplication (always 256
   iterations regardless of leading zero bits in `k`).
+
+Primitive : tpm fail ecdsa timing leak
+Technique : C1096: TPM-Fail (CVE-2019-16863) Leading-Zero Nonce Timing Side-Channel
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1096_tpm_fail_ecdsa_timing_leak.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

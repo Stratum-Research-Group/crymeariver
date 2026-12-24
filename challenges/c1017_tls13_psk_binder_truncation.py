@@ -7,6 +7,12 @@ authenticated with `HMAC(binder_key, Transcript-Hash(truncated ClientHello))`.
 If a server skips binder HMAC verification, an attacker can tamper with the
 ClientHello extensions/cipher suites while keeping the PSK identity; verifying
 the binder HMAC rejects 100% of tampered ClientHellos.
+
+Primitive : tls13 psk binder truncation
+Technique : C1017: TLS 1.3 PSK Binder Truncation / Modification Attack
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1017_tls13_psk_binder_truncation.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

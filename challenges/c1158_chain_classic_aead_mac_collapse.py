@@ -8,6 +8,12 @@ End-to-end 4-stage symmetric/MAC collapse chain:
   3. AES-CBC bit-flipping (C35) flips `role=user` to `role=admn` via IV XOR.
   4. Naive byte-by-byte MAC comparison (C43) leaks matching prefix length via timing.
 Mitigation: proves fixing ANY single stage breaks the end-to-end chain.
+
+Primitive : chain classic aead mac collapse
+Technique : C1158: Classic Chain — AEAD & MAC Collapse (C22->C215->C14->C43)
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1158_chain_classic_aead_mac_collapse.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

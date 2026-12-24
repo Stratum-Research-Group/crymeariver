@@ -5,6 +5,12 @@ C907: Lagrange Interpolation Duplicate Index Zero-Division DoS
 In Shamir reconstruction, duplicate x-coordinates (x_i == x_j) cause
 the Lagrange denominator (x_i - x_j) == 0, triggering division-by-zero DoS.
 Control: rejecting duplicate x-coordinates prevents the DoS (0/5).
+
+Primitive : lagrange duplicate index zero div
+Technique : C907: Lagrange Interpolation Duplicate Index Zero-Division DoS
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c907_lagrange_duplicate_index_zero_div.py
+Control   : rejecting duplicate x-coordinates prevents the DoS (0/5).
 """
 
 from __future__ import annotations

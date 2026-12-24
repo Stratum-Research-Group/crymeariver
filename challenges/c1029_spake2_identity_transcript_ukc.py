@@ -7,6 +7,12 @@ both party identities (`idA`, `idB`) alongside `pA`, `pB`, `K`, and `w`.
 If `idA`/`idB` are omitted from TT, an active MITM can relay messages between
 Alice and Bob while claiming to be Carol, causing Alice to believe she shares
 a session key with Carol when she actually shares it with Bob (UKS).
+
+Primitive : spake2 identity transcript ukc
+Technique : C1029: SPAKE2 Identity-Omitted Transcript Unknown Key-Share (UKS) Attack
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1029_spake2_identity_transcript_ukc.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

@@ -5,6 +5,12 @@ C929: MPC Beaver Triple Reuse Secret-Input Leak
 Reusing the same Beaver triple (a, b, c) across two multiplications
 reveals d1 - d2 = x1 - x2 (mod Q), leaking private inputs.
 Control: fresh Beaver triple (a2 != a1) hides x1 - x2 (0/5).
+
+Primitive : mpc beaver triple reuse
+Technique : C929: MPC Beaver Triple Reuse Secret-Input Leak
+Target    : kind=attack, scale=toy (local self-contained harness)
+Verifier  : main() assertions in c929_mpc_beaver_triple_reuse.py
+Control   : fresh Beaver triple (a2 != a1) hides x1 - x2 (0/5).
 """
 
 from __future__ import annotations

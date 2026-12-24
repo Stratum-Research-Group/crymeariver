@@ -7,6 +7,12 @@ fault before Round 9 MixColumns propagates to 4 bytes of the ciphertext,
 allowing algebraic recovery of `K_10` byte candidates from `S^-1(C ^ K10) XOR
 S^-1(C' ^ K10)`. Redundant dual-execution / fault-detection parity rejects
 corrupted outputs before release.
+
+Primitive : aes128 dfa round8 single fault
+Technique : C1144: AES-128 Round-8 Differential Fault Analysis (DFA) Key Recovery
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1144_aes128_dfa_round8_single_fault.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

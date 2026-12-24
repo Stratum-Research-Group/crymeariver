@@ -3,6 +3,12 @@
 Models how checking out fork PR code inside a privileged pull_request_target
 workflow exposes write-scoped tokens/OIDC, whereas isolating fork code to
 unprivileged pull_request prevents secret access.
+
+Primitive : gha pull request target artifact
+Technique : C1251: GitHub Actions pull_request_target untrusted checkout attack.
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1251_gha_pull_request_target_artifact.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

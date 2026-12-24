@@ -2,6 +2,12 @@
 
 Models an HLS playlist #EXT-X-KEY URI pointing to link-local metadata
 (169.254.169.254), and verifies that an HTTPS + non-link-local guard rejects it.
+
+Primitive : hls ext x key ssrf
+Technique : C1256: HLS #EXT-X-KEY URI SSRF attack and scheme/host guard.
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1256_hls_ext_x_key_ssrf.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

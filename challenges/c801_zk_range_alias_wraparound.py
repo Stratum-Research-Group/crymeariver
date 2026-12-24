@@ -6,6 +6,12 @@ In R1CS/Circom, if a bit-decomposition does not enforce bits < p
 (alias check against field prime p), a prover can supply x_bits >= p
 that wraps to x mod p while passing bit-range checks.
 Control: enforcing bits < p rejects aliased decompositions (0/5).
+
+Primitive : zk range alias wraparound
+Technique : C801: ZK Range-Check Alias Wrap-Around (bits >= p)
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c801_zk_range_alias_wraparound.py
+Control   : enforcing bits < p rejects aliased decompositions (0/5).
 """
 
 from __future__ import annotations

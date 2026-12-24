@@ -5,6 +5,12 @@ C974: LWR (Learning With Rounding) Small-Modulus Noise Recovery
 In LWR, when the rounding modulus p is too close to q (q / p is small),
 deterministic rounding error is small enough to recover s from (a, round(p/q * a*s)).
 Control: large q / p ratio hides s behind rounding noise (0/5).
+
+Primitive : lwr rounding noise recovery
+Technique : C974: LWR (Learning With Rounding) Small-Modulus Noise Recovery
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c974_lwr_rounding_noise_recovery.py
+Control   : large q / p ratio hides s behind rounding noise (0/5).
 """
 
 from __future__ import annotations

@@ -8,6 +8,12 @@ End-to-end 4-stage ZK-bridge drain chain:
   3. STARK AIR missing final boundary constraint (C603) forges withdrawal amount.
   4. EIP-712 missing `chainId` (C560) replays withdrawal across L2 chains.
 Mitigation: proves fixing ANY single stage breaks the end-to-end chain.
+
+Primitive : chain zk rollup l2 bridge drain
+Technique : C1151: Multi-Stage Chain — ZK-Rollup / L2 Bridge Drain (C601->C202->C597->C560)
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1151_chain_zk_rollup_l2_bridge_drain.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

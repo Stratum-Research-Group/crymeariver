@@ -8,6 +8,12 @@ End-to-end 4-stage identity takeover chain:
   3. JWT `kid` path-traversal (`../../dev/null`, C511) forges admin session JWT.
   4. WebAuthn missing `rpIdHash` check (C628) replays sibling-origin assertion.
 Mitigation: proves fixing ANY single stage breaks the end-to-end takeover chain.
+
+Primitive : chain enterprise sso identity takeover
+Technique : C1148: Multi-Stage Chain — Enterprise SSO & Identity Takeover (C630->C711->C999->C628)
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1148_chain_enterprise_sso_identity_takeover.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

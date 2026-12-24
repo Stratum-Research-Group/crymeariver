@@ -2,6 +2,12 @@
 """
 C1241 [MODEL]: TUF Delegation Path-Pattern & Threshold-Role Guard.
 Verifies delegated target path matches allowed prefix and threshold >= 2.
+
+Primitive : tuf delegation path glob guard
+Technique : C1241 [MODEL]: TUF Delegation Path-Pattern & Threshold-Role Guard.
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1241_tuf_delegation_path_glob_guard.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

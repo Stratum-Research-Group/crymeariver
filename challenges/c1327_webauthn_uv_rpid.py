@@ -5,6 +5,12 @@ Parses a real 37-byte W3C WebAuthn binary authenticatorData structure
 (32-byte rpIdHash || 1-byte flags || 4-byte big-endian signCount) and verifies a
 real P-256 ECDSA assertion signature over authenticatorData || SHA-256(clientDataJSON),
 rejecting missing User-Verified (UV=0x04) flags and parent-domain rpIdHash confusion.
+
+Primitive : webauthn uv rpid
+Technique : C1327 [MODEL]: WebAuthn Level 2 Sec 6.1 Binary authenticatorData UV Flag & RP-ID Guard.
+Target    : kind=model, scale=library (local self-contained harness)
+Verifier  : main() assertions in c1327_webauthn_uv_rpid.py
+Control   : see negative-control assertion in main()
 """
 
 import hashlib

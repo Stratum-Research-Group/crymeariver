@@ -2,6 +2,12 @@
 
 Models peer-to-peer DMA bypassing the IOMMU when PCIe Access Control
 Services (ACS) redirect bits are disabled, and enforces ACS_SV | ACS_RR | ACS_CR.
+
+Primitive : pcie acs p2p iommu bypass
+Technique : C1267: PCIe ACS P2P IOMMU bypass attack and ACS enforcement guard.
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c1267_pcie_acs_p2p_iommu_bypass.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations
