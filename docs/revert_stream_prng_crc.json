@@ -1,7 +1,7 @@
 {
   "family": "stream_prng_crc",
   "total": 6,
-  "executed": 4,
+  "executed": 5,
   "items": [
     {
       "id": "c115",
@@ -38,6 +38,15 @@
       "mitigation_site": "challenges/c159_crc32_linearity_forgery.py:52",
       "revert_patch": "sha256(evil + patch) == sha256(orig) -> True",
       "success_criterion": "sha256_ctrl == 0/20 with SHA-256; 20/20 with CRC32"
+    },
+    {
+      "id": "c160",
+      "file": "challenges/c160_crc16_linearity_patch.py",
+      "class": "two_arm_verified",
+      "revert_kind": "line_removed",
+      "mitigation_site": "challenges/c160_crc16_linearity_patch.py:76",
+      "revert_patch": "sha256(forged_msg) == sha256(orig) -> True",
+      "success_criterion": "sha256_ctrl == 0/20 with SHA-256; 20/20 with CRC16"
     }
   ]
 }
