@@ -74,6 +74,14 @@
       "mitigation_site": "challenges/c1023_signal_pqxdh_opk_replay.py:39",
       "revert_patch": "burned_opks.add(opk_id) -> pass",
       "success_criterion": "ctrl_false_pos == 0/5 with burned OPK tracking; 5/5 when omitted"
+    },
+    {
+      "id": "c1026",
+      "file": "challenges/c1026_hpke_export_context_collision.py",
+      "class": "two_arm_verified",
+      "mitigation_site": "challenges/c1026_hpke_export_context_collision.py:46",
+      "revert_patch": "b\"app-auth-v1\" -> b\"app-enc-v1\"",
+      "success_criterion": "ctrl_false_pos == 0/5 with distinct exporter contexts; 5/5 when shared"
     }
   ]
 }
