@@ -1,7 +1,7 @@
 {
   "family": "pqc",
   "total": 17,
-  "executed": 3,
+  "executed": 4,
   "items": [
     {
       "id": "c478",
@@ -29,6 +29,15 @@
       "mitigation_site": "challenges/c665_hqc_decryption_failure_oracle.py:42",
       "revert_patch": "implicit_reject=True -> implicit_reject=False",
       "success_criterion": "ctrl_false_pos == 0/5 with FO implicit rejection; 5/5 when disabled"
+    },
+    {
+      "id": "c689",
+      "file": "challenges/c689_uov_oil_subspace_linearization.py",
+      "class": "two_arm_verified",
+      "revert_kind": "line_removed",
+      "mitigation_site": "challenges/c689_uov_oil_subspace_linearization.py:37",
+      "revert_patch": "kipnis_shamir_vulnerable(2 * o_dim + 4, o_dim) -> kipnis_shamir_vulnerable(o_dim, o_dim)",
+      "success_criterion": "ctrl_false_pos == 0/5 with unbalanced UOV; 5/5 with balanced v==o"
     }
   ]
 }
