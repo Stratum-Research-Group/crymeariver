@@ -1,7 +1,7 @@
 {
   "family": "protocol_handshake",
   "total": 10,
-  "executed": 7,
+  "executed": 8,
   "items": [
     {
       "id": "c241",
@@ -53,6 +53,15 @@
       "mitigation_site": "challenges/c972_tls13_keyupdate_seq_reset.py:36",
       "revert_patch": "secret_new = hashlib.sha256(b\"tls13 traffic upd|\" + secret).digest() -> secret_new = secret",
       "success_criterion": "ctrl_false_pos == 0/5 with key rotation; 5/5 when secret reused"
+    },
+    {
+      "id": "c980",
+      "file": "challenges/c980_hpke_export_empty_context_cross_protocol.py",
+      "class": "two_arm_verified",
+      "revert_kind": "line_removed",
+      "mitigation_site": "challenges/c980_hpke_export_empty_context_cross_protocol.py:30",
+      "revert_patch": "hashlib.sha256(b\"HPKE-v1|sec|\" + exp_secret + ctx) -> drop + ctx",
+      "success_criterion": "ctrl_false_pos == 0/5 with context binding; 5/5 when ctx dropped"
     }
   ]
 }
