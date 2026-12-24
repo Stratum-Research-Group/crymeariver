@@ -23,21 +23,24 @@ from challenges._common import seeded_rng
 
 
 def main() -> dict[str, int]:
-    rng = seeded_rng(10833)
-    trials = 5
+    seeds = (10833, 10877)
+    trials_per_seed = 5
+    trials = trials_per_seed * len(seeds)
     recovered = 0
     ctrl_false_pos = 0
 
-    for _ in range(trials):
-        sk = rng.randbytes(32)
-        comm = rng.randbytes(32)
-        nf_vuln = comm
-        if hmac.compare_digest(nf_vuln, comm):
-            recovered += 1
+    for seed in seeds:
+        rng = seeded_rng(seed)
+        for _ in range(trials_per_seed):
+            sk = rng.randbytes(32)
+            comm = rng.randbytes(32)
+            nf_vuln = comm
+            if hmac.compare_digest(nf_vuln, comm):
+                recovered += 1
 
-        nf_strict = hashlib.sha256(sk + comm).digest()
-        if hmac.compare_digest(nf_strict, comm):
-            ctrl_false_pos += 1
+            nf_strict = hashlib.sha256(sk + comm).digest()
+            if hmac.compare_digest(nf_strict, comm):
+                ctrl_false_pos += 1
 
     assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
     assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"

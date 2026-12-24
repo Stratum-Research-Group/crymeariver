@@ -22,22 +22,25 @@ from challenges._common import seeded_rng
 
 
 def main() -> dict[str, int]:
-    rng = seeded_rng(10880)
-    trials = 5
+    seeds = (10880, 10939)
+    trials_per_seed = 5
+    trials = trials_per_seed * len(seeds)
     recovered = 0
     ctrl_false_pos = 0
 
-    for _ in range(trials):
-        w0 = rng.getrandbits(128)
-        delta_even = rng.getrandbits(128) & ~1
-        w1_bad = w0 ^ delta_even
-        if (w0 & 1) == (w1_bad & 1):
-            recovered += 1
+    for seed in seeds:
+        rng = seeded_rng(seed)
+        for _ in range(trials_per_seed):
+            w0 = rng.getrandbits(128)
+            delta_even = rng.getrandbits(128) & ~1
+            w1_bad = w0 ^ delta_even
+            if (w0 & 1) == (w1_bad & 1):
+                recovered += 1
 
-        delta_odd = delta_even | 1
-        w1_good = w0 ^ delta_odd
-        if (w0 & 1) == (w1_good & 1):
-            ctrl_false_pos += 1
+            delta_odd = delta_even | 1
+            w1_good = w0 ^ delta_odd
+            if (w0 & 1) == (w1_good & 1):
+                ctrl_false_pos += 1
 
     assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
     assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"
