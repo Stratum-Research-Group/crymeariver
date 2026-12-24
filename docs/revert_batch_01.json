@@ -10,6 +10,14 @@
       "mitigation_site": "challenges/c1000_mls_treekem_unmerged_leaf_desync_attack.py:16",
       "revert_patch": "hashlib.sha256(tree_root + repr(sorted(unmerged)).encode()).digest() -> hashlib.sha256(tree_root).digest()",
       "success_criterion": "guarded_sync is False with unmerged bound; True when omitted"
+    },
+    {
+      "id": "c1001",
+      "file": "challenges/c1001_noise_prologue_bypass_mitm_attack.py",
+      "class": "two_arm_verified",
+      "mitigation_site": "challenges/c1001_noise_prologue_bypass_mitm_attack.py:16",
+      "revert_patch": "hashlib.sha256(h + data).digest() -> hashlib.sha256(h).digest()",
+      "success_criterion": "guarded_collision is False with MixHash(prologue); True when omitted"
     }
   ]
 }
