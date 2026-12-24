@@ -1,7 +1,7 @@
 {
   "family": "web_cloud_supply_chain",
   "total": 14,
-  "executed": 10,
+  "executed": 11,
   "items": [
     {
       "id": "c1196",
@@ -80,6 +80,15 @@
       "mitigation_site": "challenges/c1311_tuf_mix_and_match_snapshot_mismatch.py:33",
       "revert_patch": "if hmac.compare_digest(hashlib.sha256(targets_v1).digest(), snap_expected_hash): -> if targets_v1 != targets_v2:",
       "success_criterion": "snapshot_ctrl_accepted == 0/5 with hash check; 5/5 when check removed"
+    },
+    {
+      "id": "c1324",
+      "file": "challenges/c1324_cloud_kms_envelope_confused_deputy_aad.py",
+      "class": "two_arm_verified",
+      "revert_kind": "line_removed",
+      "mitigation_site": "challenges/c1324_cloud_kms_envelope_confused_deputy_aad.py:29",
+      "revert_patch": "if not hmac.compare_digest(exp, tag): return None -> pass",
+      "success_criterion": "kms_decrypt returns None for wrong tenant AAD; decrypts when check removed"
     }
   ]
 }
