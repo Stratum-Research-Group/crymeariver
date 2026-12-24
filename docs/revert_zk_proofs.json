@@ -1,7 +1,7 @@
 {
   "family": "zk_proofs",
   "total": 20,
-  "executed": 15,
+  "executed": 16,
   "items": [
     {
       "id": "c629",
@@ -134,6 +134,15 @@
       "mitigation_site": "challenges/c858_groth16_rerandomisation_malleability.py:40",
       "revert_patch": "if (a_prime, b_prime) == (a, b): -> if (a_prime * b_prime) % Q == (a * b) % Q:",
       "success_criterion": "ctrl_false_pos == 0/5 with tuple pinning; 5/5 when checking product only"
+    },
+    {
+      "id": "c860",
+      "file": "challenges/c860_plonk_permutation_missing_copy_constraint.py",
+      "class": "two_arm_verified",
+      "revert_kind": "line_removed",
+      "mitigation_site": "challenges/c860_plonk_permutation_missing_copy_constraint.py:40",
+      "revert_patch": "if _plonk_step(1, 0, num, den): -> if _plonk_step(0, 0, num, den):",
+      "success_criterion": "ctrl_false_pos == 0/5 with Z(1)==1 boundary; 5/5 with Z(1)==0"
     }
   ]
 }
