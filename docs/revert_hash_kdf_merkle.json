@@ -1,7 +1,7 @@
 {
   "family": "hash_kdf_merkle",
   "total": 8,
-  "executed": 5,
+  "executed": 6,
   "items": [
     {
       "id": "c133",
@@ -44,6 +44,12 @@
       "mitigation_site": "challenges/c177_merkle_hellman_commitment_ambiguity.py:41",
       "revert_patch": "if sha256(found[0]) == sha256(found[1]): -> if True:",
       "success_criterion": "ctrl_false_pos == 0/5 with SHA-256 commitment; 5/5 with subset-sum collision"
+    },
+    {
+      "id": "c189",
+      "file": "challenges/c189_weak_kdf_vs_pbkdf2.py",
+      "class": "demo_no_mitigation",
+      "reason": "timing benchmark comparing 10k SHA-256 guesses vs 1 PBKDF2(100k) call; no toggleable guard"
     }
   ]
 }
