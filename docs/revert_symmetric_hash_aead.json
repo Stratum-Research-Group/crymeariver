@@ -1,7 +1,7 @@
 {
   "family": "symmetric_hash_aead",
   "total": 40,
-  "executed": 6,
+  "executed": 7,
   "items": [
     {
       "id": "c109",
@@ -53,6 +53,15 @@
       "mitigation_site": "challenges/c151_hash_domain_suffix_extension_attack.py:28",
       "revert_patch": "drop len(a)/len(b) prefixes in h_len_prefixed (a + b)",
       "success_criterion": "guarded_collision is False with length prefixes; True when dropped"
+    },
+    {
+      "id": "c155",
+      "file": "challenges/c155_hashdos_bucket_collision_attack.py",
+      "class": "two_arm_verified",
+      "revert_kind": "line_removed",
+      "mitigation_site": "challenges/c155_hashdos_bucket_collision_attack.py:24",
+      "revert_patch": "int.from_bytes(hmac.new(seed, k, hashlib.sha256).digest()[:4], \"big\") % 16 -> sum(k) % 16",
+      "success_criterion": "guarded_all_collided is False with keyed HMAC; True with unkeyed sum(k) % 16"
     }
   ]
 }
