@@ -1,0 +1,186 @@
+{
+  "batch": 3,
+  "range": "61..90 of 286",
+  "items": [
+    {
+      "id": "c133",
+      "file": "challenges/c133_merkle_inclusion_proof.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c1341",
+      "file": "challenges/c1341_spectre_v1_bounds_bypass_attack.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c1342",
+      "file": "challenges/c1342_slsa_materials_substitution_attack.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c1351",
+      "file": "challenges/c1351_imdsv1_ssrf_token_exfil_attack.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c1353",
+      "file": "challenges/c1353_deterministic_db_frequency_leak_attack.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c1356",
+      "file": "challenges/c1356_c2pa_hard_binding_hash_mismatch_attack.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c1360",
+      "file": "challenges/c1360_spi_flash_xip_toctou_swap_attack.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c1361",
+      "file": "challenges/c1361_webauthn_rpid_relay.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c1368",
+      "file": "challenges/c1368_lora_adapter_sleeper_backdoor_attack.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c1375",
+      "file": "challenges/c1375_bitcoin_hybrid_shrincs_bypass.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c1377",
+      "file": "challenges/c1377_hash_based_ppss_share_forgery.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c1379",
+      "file": "challenges/c1379_fast_hash_to_group_non_ct_swu.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c137",
+      "file": "challenges/c137_md_chosen_prefix_collision.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c13",
+      "file": "challenges/c13_adfgvx_fractionation_break.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c151",
+      "file": "challenges/c151_hash_domain_suffix_extension_attack.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c155",
+      "file": "challenges/c155_hashdos_bucket_collision_attack.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c159",
+      "file": "challenges/c159_crc32_linearity_forgery.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c15",
+      "file": "challenges/c15_bacon_null_cipher.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c160",
+      "file": "challenges/c160_crc16_linearity_patch.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c171",
+      "file": "challenges/c171_sha3_zero_sum_distinguisher.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c172",
+      "file": "challenges/c172_blake2b_boomerang_collision.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c174",
+      "file": "challenges/c174_ascon_hash_6round_collision.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c175",
+      "file": "challenges/c175_groestl_rebound_collision.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c177",
+      "file": "challenges/c177_merkle_hellman_commitment_ambiguity.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c178",
+      "file": "challenges/c178_crc32_linearity_signature_bypass.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c189",
+      "file": "challenges/c189_weak_kdf_vs_pbkdf2.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c191",
+      "file": "challenges/c191_jwt_key_confusion.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c199",
+      "file": "challenges/c199_hkdf_expand_equivalence.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c211",
+      "file": "challenges/c211_hmac_long_key_equivalence.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c212",
+      "file": "challenges/c212_wots_missing_checksum_forgery.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    }
+  ]
+}
