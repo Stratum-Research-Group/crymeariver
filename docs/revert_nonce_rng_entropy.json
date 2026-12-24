@@ -1,7 +1,7 @@
 {
   "family": "nonce_rng_entropy",
   "total": 21,
-  "executed": 19,
+  "executed": 20,
   "items": [
     {
       "id": "c103",
@@ -170,6 +170,15 @@
       "mitigation_site": "challenges/c536_ecdsa_polynonce_quadratic_relation_recovery.py:53",
       "revert_patch": "k1_rfc, k2_rfc = sha256(RFC6979|...) -> k1_rfc, k2_rfc = k1, k2",
       "success_criterion": "algebraic elimination fails with independent RFC 6979 nonces; recovers d with LCG k1/k2"
+    },
+    {
+      "id": "c576",
+      "file": "challenges/c576_ecdsa_cross_user_nonce_reuse.py",
+      "class": "two_arm_verified",
+      "revert_kind": "line_removed",
+      "mitigation_site": "challenges/c576_ecdsa_cross_user_nonce_reuse.py:43",
+      "revert_patch": "k_a, k_b = secrets.randbelow(...) -> k_a = k_b = k_shared",
+      "success_criterion": "csprng_ctrl == 0/20 with independent CSPRNG nonces; 20/20 with k_shared"
     }
   ]
 }
