@@ -1,7 +1,7 @@
 {
   "family": "pqc",
   "total": 17,
-  "executed": 13,
+  "executed": 14,
   "items": [
     {
       "id": "c478",
@@ -119,6 +119,15 @@
       "mitigation_site": "challenges/c746_frodokem_seeda_reuse_precomp.py:35",
       "revert_patch": "s1, s2 = rng.randbytes(16) -> s1 = s2 = static_seed_a",
       "success_criterion": "ctrl_false_pos == 0/5 with fresh seed_A; 5/5 with reused static_seed_a"
+    },
+    {
+      "id": "c753",
+      "file": "challenges/c753_mldsa_ctilde_omission_forgery.py",
+      "class": "two_arm_verified",
+      "revert_kind": "line_removed",
+      "mitigation_site": "challenges/c753_mldsa_ctilde_omission_forgery.py:32",
+      "revert_patch": "return hmac.compare_digest(c_tilde, expected_c_tilde) -> return True",
+      "success_criterion": "ctrl_false_pos == 0/5 with c_tilde check; 5/5 when check removed"
     }
   ]
 }
