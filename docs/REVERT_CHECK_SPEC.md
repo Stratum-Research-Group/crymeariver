@@ -1,0 +1,28 @@
+# Two-Arm Revert-Check Spec (`challenges/`)
+
+Replaces proxy metrics (keyword matching, assert counts) with a mechanical two-arm verification standard generalized from `C1371`, `C1373`, and `C1380`.
+
+## Registry Schema (per item)
+Each participating challenge declares three fields:
+1. **`mitigation_site`**: exact `file:line` or named toggle implementing the defense.
+2. **`revert_patch`**: minimal single-line revert (or toggle) that removes the mitigation.
+3. **`success_criterion`**: predicate proving the attack actually recovered the secret/value (not merely returning without raising).
+
+## Classification & Pass Condition
+- **`two_arm_verified` (PASS):**
+  - *Mitigation present:* attack fails for the stated reason.
+  - *Mitigation reverted:* attack succeeds across **3 distinct seeds** and satisfies `success_criterion`.
+- **`unmeasured`:** mitigation lives in an upstream library that cannot be patched; counted and listed separately (not a failure).
+- **`fail`:** either arm fails its contract.
+
+## Reporting Format
+Publish: **`N` two-arm verified out of `M`** + explicit **`unmeasured`** list (never fold `unmeasured` into `N` or silently drop it).
+
+## Pilot (first 20 items)
+Start with single-line mitigations where the revert is unambiguous:
+- Constant-time checks (e.g. `c1060`, `c1062`, `c1109`–`c1111`)
+- RSA blinding (e.g. `c1108`)
+- RFC 6979 deterministic nonce (e.g. `c495`)
+- NSEC5 / DNSSEC (e.g. `c1185`)
+- Existing real-library anchors (`c1371` `liboqs`, `c1373` `mldsa-native`, `c1380` `pqov`)
+Scale beyond 20 only after the harness passes cleanly on the pilot set.
