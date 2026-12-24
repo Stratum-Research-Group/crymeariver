@@ -1,7 +1,7 @@
 {
   "family": "protocol_handshake",
   "total": 10,
-  "executed": 3,
+  "executed": 4,
   "items": [
     {
       "id": "c241",
@@ -20,6 +20,15 @@
       "file": "challenges/c542_tls_logjam_512bit_export_dh_downgrade.py",
       "class": "demo_no_mitigation",
       "reason": "single-arm BSGS + assert p_export.bit_length() < 2048; no 2048-bit control arm"
+    },
+    {
+      "id": "c754",
+      "file": "challenges/c754_pqc_hybrid_combiner_downgrade.py",
+      "class": "two_arm_verified",
+      "revert_kind": "line_removed",
+      "mitigation_site": "challenges/c754_pqc_hybrid_combiner_downgrade.py:31",
+      "revert_patch": "hashlib.sha256(b\"KEM-COMBINE|\" + kem_id + ss1 + ss2 + ct1 + ct2) -> hashlib.sha256(ss1 + ss2)",
+      "success_criterion": "ctrl_false_pos == 0/5 with domain-separated combiner; 5/5 when kem_id dropped"
     }
   ]
 }
