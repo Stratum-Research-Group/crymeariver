@@ -1,7 +1,7 @@
 {
   "family": "mpc_threshold",
   "total": 12,
-  "executed": 8,
+  "executed": 9,
   "items": [
     {
       "id": "c884",
@@ -74,6 +74,15 @@
       "mitigation_site": "challenges/c929_mpc_beaver_triple_reuse.py:43",
       "revert_patch": "d2_fresh = (x2 - a2) % Q -> d2_fresh = d2_reused",
       "success_criterion": "ctrl_false_pos == 0/5 with fresh Beaver triple; 5/5 when reused"
+    },
+    {
+      "id": "c931",
+      "file": "challenges/c931_gg20_mta_abort_bias.py",
+      "class": "two_arm_verified",
+      "revert_kind": "line_removed",
+      "mitigation_site": "challenges/c931_gg20_mta_abort_bias.py:37",
+      "revert_patch": "strict=True -> strict=False",
+      "success_criterion": "ctrl_false_pos == 0/5 with identifiable abort; 5/5 when disabled"
     }
   ]
 }
