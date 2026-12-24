@@ -1,7 +1,7 @@
 {
   "family": "one_off_tail",
   "total": 54,
-  "executed": 33,
+  "executed": 34,
   "items": [
     {
       "id": "c1297",
@@ -287,6 +287,15 @@
       "mitigation_site": "challenges/c726_lwe_dual_attack_advantage.py:43",
       "revert_patch": "unif_vals -> lwe_vals",
       "success_criterion": "ctrl_false_pos == 0/5 with uniform samples; 5/5 with LWE samples"
+    },
+    {
+      "id": "c729",
+      "file": "challenges/c729_rlwe_subfield_attack.py",
+      "class": "two_arm_verified",
+      "revert_kind": "line_removed",
+      "mitigation_site": "challenges/c729_rlwe_subfield_attack.py:39",
+      "revert_patch": "q_std -> q_over",
+      "success_criterion": "ctrl_false_pos == 0/5 with standard q; 5/5 with overstretched q"
     }
   ]
 }
