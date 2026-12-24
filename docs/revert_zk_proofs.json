@@ -1,7 +1,7 @@
 {
   "family": "zk_proofs",
   "total": 20,
-  "executed": 7,
+  "executed": 8,
   "items": [
     {
       "id": "c629",
@@ -62,6 +62,15 @@
       "mitigation_site": "challenges/c797_stark_fri_grinding.py:43",
       "revert_patch": "pow_bits=20 -> pow_bits=4",
       "success_criterion": "ctrl_false_pos == 0/5 with 20-bit PoW; 5/5 with 4-bit PoW"
+    },
+    {
+      "id": "c799",
+      "file": "challenges/c799_zkvm_memory_alignment.py",
+      "class": "two_arm_verified",
+      "revert_kind": "line_removed",
+      "mitigation_site": "challenges/c799_zkvm_memory_alignment.py:29",
+      "revert_patch": "return addr >= 0 and (addr % 4) == 0 -> return addr >= 0",
+      "success_criterion": "ctrl_false_pos == 0/5 with alignment check; 5/5 when check removed"
     }
   ]
 }
