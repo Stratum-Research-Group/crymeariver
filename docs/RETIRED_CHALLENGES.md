@@ -31,7 +31,7 @@ No renumbering is performed. Holes remain in `c1..c1377` so existing references 
 | `c934` | `c920` | MuSig2/FROST rogue-key aggregation |
 | `c867` | `c835` | Bulletproofs unconstrained bit decomposition (byte-for-byte duplicate; census re-baselined to `231/275`) |
 
-## Band 2: Jaccard 0.75..0.85 (in progress — 4 retired, 43 pairs remaining)
+## Band 2: Jaccard 0.75..0.85 (in progress — 6 retired, 41 pairs remaining)
 
 | Retired | Survivor | Reason |
 |---|---|---|
@@ -39,5 +39,7 @@ No renumbering is performed. Holes remain in `c1..c1377` so existing references 
 | `c941` | `c924` | Feldman VSS share substitution (identical attack/pass condition; seed `10941` folded into `c924`; census re-baselined to `230/274`) |
 | `c713` | `c716` | CKKS IND-CPA-D key recovery (identical attack/pass condition; seed `10713` folded into `c716`) |
 | `c995` | `c971` | MLS TreeKEM confirmation_tag fork (identical attack/pass condition; seed `10995` folded into `c971`) |
+| `c851` | `c858` | Groth16 alpha-beta rerandomization malleability (identical attack/pass condition; seed `10851` folded into `c858`) |
+| `c903` | `c921` | Chou-Orlandi OT missing subgroup check (identical attack/pass condition; seed `10903` folded into `c921`) |
 
-- Remaining 43 pairs pending hand-read against primitive, technique, and pass condition. Do not quote a final de-duplicated suite count until resolved.
+- Remaining 41 pairs pending hand-read against primitive, technique, and pass condition. Do not quote a final de-duplicated suite count until resolved.

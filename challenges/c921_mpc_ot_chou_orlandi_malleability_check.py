@@ -26,20 +26,23 @@ P = 2 * Q + 1
 
 
 def main() -> dict[str, int]:
-    rng = seeded_rng(10921)
-    trials = 5
+    seeds = (10903, 10921)
+    trials_per_seed = 5
+    trials = trials_per_seed * len(seeds)
     recovered = 0
     ctrl_false_pos = 0
 
-    for _ in range(trials):
-        a_sender = rng.randrange(2, Q)
-        b_torsion = P - 1
-        leaked_lsb = 0 if pow(b_torsion, a_sender, P) == 1 else 1
-        if leaked_lsb == (a_sender & 1):
-            recovered += 1
+    for seed in seeds:
+        rng = seeded_rng(seed)
+        for _ in range(trials_per_seed):
+            a_sender = rng.randrange(2, Q)
+            b_torsion = P - 1
+            leaked_lsb = 0 if pow(b_torsion, a_sender, P) == 1 else 1
+            if leaked_lsb == (a_sender & 1):
+                recovered += 1
 
-        if pow(b_torsion, Q, P) == 1:
-            ctrl_false_pos += 1
+            if pow(b_torsion, Q, P) == 1:
+                ctrl_false_pos += 1
 
     assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
     assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"

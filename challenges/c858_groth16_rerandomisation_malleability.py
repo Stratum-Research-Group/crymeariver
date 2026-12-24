@@ -24,22 +24,25 @@ Q = 1000000289
 
 
 def main() -> dict[str, int]:
-    rng = seeded_rng(10858)
-    trials = 5
+    seeds = (10851, 10858)
+    trials_per_seed = 5
+    trials = trials_per_seed * len(seeds)
     recovered = 0
     ctrl_false_pos = 0
 
-    for _ in range(trials):
-        a = rng.randrange(2, Q)
-        b = rng.randrange(2, Q)
-        r = rng.randrange(2, Q)
-        a_prime = (a * r) % Q
-        b_prime = (b * pow(r, -1, Q)) % Q
+    for seed in seeds:
+        rng = seeded_rng(seed)
+        for _ in range(trials_per_seed):
+            a = rng.randrange(2, Q)
+            b = rng.randrange(2, Q)
+            r = rng.randrange(2, Q)
+            a_prime = (a * r) % Q
+            b_prime = (b * pow(r, -1, Q)) % Q
 
-        if (a_prime, b_prime) != (a, b) and (a_prime * b_prime) % Q == (a * b) % Q:
-            recovered += 1
-        if (a_prime, b_prime) == (a, b):
-            ctrl_false_pos += 1
+            if (a_prime, b_prime) != (a, b) and (a_prime * b_prime) % Q == (a * b) % Q:
+                recovered += 1
+            if (a_prime, b_prime) == (a, b):
+                ctrl_false_pos += 1
 
     assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
     assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"
