@@ -1,7 +1,7 @@
 {
   "family": "one_off_tail",
   "total": 54,
-  "executed": 21,
+  "executed": 22,
   "items": [
     {
       "id": "c1297",
@@ -182,6 +182,15 @@
       "mitigation_site": "challenges/c441_roca_fingerprint_bloom_1e5.py:50",
       "revert_patch": "p_r, q_r = random primes -> p, q",
       "success_criterion": "ctrl_false_pos == 0/5 on random moduli; 5/5 on ROCA moduli"
+    },
+    {
+      "id": "c450",
+      "file": "challenges/c450_babai_cvp.py",
+      "class": "two_arm_verified",
+      "revert_kind": "line_removed",
+      "mitigation_site": "challenges/c450_babai_cvp.py:86",
+      "revert_patch": "e_large -> e_small",
+      "success_criterion": "ctrl_ok == 0/20 with large noise; 20/20 with small noise"
     }
   ]
 }
