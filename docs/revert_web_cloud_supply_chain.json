@@ -1,7 +1,7 @@
 {
   "family": "web_cloud_supply_chain",
   "total": 14,
-  "executed": 11,
+  "executed": 12,
   "items": [
     {
       "id": "c1196",
@@ -89,6 +89,15 @@
       "mitigation_site": "challenges/c1324_cloud_kms_envelope_confused_deputy_aad.py:29",
       "revert_patch": "if not hmac.compare_digest(exp, tag): return None -> pass",
       "success_criterion": "kms_decrypt returns None for wrong tenant AAD; decrypts when check removed"
+    },
+    {
+      "id": "c1351",
+      "file": "challenges/c1351_imdsv1_ssrf_token_exfil_attack.py",
+      "class": "two_arm_verified",
+      "revert_kind": "line_removed",
+      "mitigation_site": "challenges/c1351_imdsv1_ssrf_token_exfil_attack.py:23",
+      "revert_patch": "guarded_ok = hmac.compare_digest(...) -> guarded_ok = True",
+      "success_criterion": "guarded_ok is False without IMDSv2 token; True when check bypassed"
     }
   ]
 }
