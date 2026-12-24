@@ -248,6 +248,7 @@ def main() -> int:
 
     # Optionally include the 3 Mathlib-backed CN* files via `lake env lean` when .lake exists
     mathlib_cn = [
+        pqc_dir / "CN000001_ThresholdMldsa.lean",
         pqc_dir / "CN000003_FastNttIdentity.lean",
         pqc_dir / "CN000028_EkemMatrixIdentity.lean",
         pqc_dir / "CN000016_FastHashToGroup.lean",
