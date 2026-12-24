@@ -1,0 +1,18 @@
+{
+  "spec": "docs/REVERT_CHECK_SPEC.md",
+  "seeds": [1, 2, 3],
+  "pilot_items": [
+    {"id": "c1371", "file": "challenges/c1371_frodokem_reconciliation_fo.py", "class": "two_arm_verified", "upstream": "liboqs"},
+    {"id": "c1373", "file": "challenges/c1373_threshold_mldsa_abort_bias.py", "class": "two_arm_verified", "upstream": "mldsa-native"},
+    {"id": "c1380", "file": "challenges/c1380_uov_oil_subspace_recovery.py", "class": "two_arm_verified", "upstream": "pqov"},
+    {"id": "c1060", "file": "challenges/c1060_ct_sbox_lookup.py", "class": "pending"},
+    {"id": "c1062", "file": "challenges/c1062_ct_cswap_u64.py", "class": "pending"},
+    {"id": "c1108", "file": "challenges/c1108_rsa_blinding_omission_timing_attack.py", "class": "pending"},
+    {"id": "c1109", "file": "challenges/c1109_kocher_timing.py", "class": "pending"},
+    {"id": "c1110", "file": "challenges/c1110_hmac_timing.py", "class": "pending"},
+    {"id": "c1111", "file": "challenges/c1111_ct_memcmp.py", "class": "pending"},
+    {"id": "c495", "file": "challenges/c495_ecdsa_lcg_nonce_prediction.py", "class": "pending"},
+    {"id": "c501", "file": "challenges/c501_forward_secrecy_ecdhe.py", "class": "pending"},
+    {"id": "c1185", "file": "challenges/c1185_dnssec_nsec3_zone_walking_offline_crack.py", "class": "pending"}
+  ]
+}
