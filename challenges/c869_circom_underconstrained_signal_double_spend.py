@@ -29,20 +29,23 @@ def verify_circom_mul(a: int, b: int, out: int, enforce_constraint: bool) -> boo
 
 
 def main() -> dict[str, int]:
-    rng = seeded_rng(10869)
-    trials = 5
+    seeds = (10818, 10869)
+    trials_per_seed = 5
+    trials = trials_per_seed * len(seeds)
     recovered = 0
     ctrl_false_pos = 0
 
-    for _ in range(trials):
-        a = rng.randrange(2, P)
-        b = rng.randrange(2, P)
-        expected_out = (a * b) % P
-        forged_out = (expected_out + rng.randrange(1, 1000)) % P
-        if verify_circom_mul(a, b, forged_out, enforce_constraint=False):
-            recovered += 1
-        if verify_circom_mul(a, b, forged_out, enforce_constraint=True):
-            ctrl_false_pos += 1
+    for seed in seeds:
+        rng = seeded_rng(seed)
+        for _ in range(trials_per_seed):
+            a = rng.randrange(2, P)
+            b = rng.randrange(2, P)
+            expected_out = (a * b) % P
+            forged_out = (expected_out + rng.randrange(1, 1000)) % P
+            if verify_circom_mul(a, b, forged_out, enforce_constraint=False):
+                recovered += 1
+            if verify_circom_mul(a, b, forged_out, enforce_constraint=True):
+                ctrl_false_pos += 1
 
     assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
     assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"
