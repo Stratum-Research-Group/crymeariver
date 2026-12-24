@@ -1,7 +1,7 @@
 {
   "family": "one_off_tail",
   "total": 54,
-  "executed": 1,
+  "executed": 2,
   "items": [
     {
       "id": "c1297",
@@ -11,6 +11,15 @@
       "mitigation_site": "challenges/c1297_export_key_truncation_bruteforce.py:44",
       "revert_patch": "k_full = rng.randbytes(16) -> k_full = k_trunc",
       "success_criterion": "cracked_128bit == 0/10 with full 128-bit key; 10/10 with truncated 12-bit key"
+    },
+    {
+      "id": "c212",
+      "file": "challenges/c212_wots_missing_checksum_forgery.py",
+      "class": "two_arm_verified",
+      "revert_kind": "line_removed",
+      "mitigation_site": "challenges/c212_wots_missing_checksum_forgery.py:64",
+      "revert_patch": "range(total) -> range(MSG_CHAINS)",
+      "success_criterion": "forged_with_csum == 0/20 with checksum chains; 20/20 when dropped"
     }
   ]
 }
