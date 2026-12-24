@@ -7,20 +7,17 @@ unprivileged pull_request prevents secret access.
 
 from __future__ import annotations
 
-import hashlib
-
 KIND = "model"
 
 
-def main() -> None:
-    event = "pull_request_target"
-    checks_out_fork_head = True
-    for _ in range(5):
-        assert event == "pull_request_target" and checks_out_fork_head
+def workflow_allows_secret_exfil(event: str, checks_out_fork_head: bool, has_write_token: bool) -> bool:
+    return event == "pull_request_target" and checks_out_fork_head and has_write_token
 
-    guarded_safe = not (event == "pull_request_target" and checks_out_fork_head)
-    assert not guarded_safe
-    assert hashlib.sha256(event.encode()).digest() != b"\x00" * 32
+
+def main() -> None:
+    assert workflow_allows_secret_exfil("pull_request_target", checks_out_fork_head=True, has_write_token=True)
+    assert not workflow_allows_secret_exfil("pull_request", checks_out_fork_head=True, has_write_token=False)
+    assert not workflow_allows_secret_exfil("pull_request_target", checks_out_fork_head=False, has_write_token=True)
 
 
 if __name__ == "__main__":

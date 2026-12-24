@@ -4,7 +4,7 @@ C869: Circom Underconstrained Signal Double-Spend
 ================================================
 Using <-- without a matching === constraint leaves the output signal
 unconstrained, letting a malicious prover supply any arbitrary output.
-Control: enforcing out == expected_out rejects forged outputs (0/5).
+Control: enforcing out == (a * b) mod P rejects forged outputs (0/5).
 """
 
 from __future__ import annotations
@@ -22,6 +22,12 @@ from challenges._common import seeded_rng
 P = 1000000289
 
 
+def verify_circom_mul(a: int, b: int, out: int, enforce_constraint: bool) -> bool:
+    if not enforce_constraint:
+        return 0 <= out < P
+    return out == (a * b) % P
+
+
 def main() -> dict[str, int]:
     rng = seeded_rng(10869)
     trials = 5
@@ -29,11 +35,13 @@ def main() -> dict[str, int]:
     ctrl_false_pos = 0
 
     for _ in range(trials):
-        expected_out = rng.randrange(1, P)
+        a = rng.randrange(2, P)
+        b = rng.randrange(2, P)
+        expected_out = (a * b) % P
         forged_out = (expected_out + rng.randrange(1, 1000)) % P
-        if forged_out != expected_out:
+        if verify_circom_mul(a, b, forged_out, enforce_constraint=False):
             recovered += 1
-        if forged_out == expected_out:
+        if verify_circom_mul(a, b, forged_out, enforce_constraint=True):
             ctrl_false_pos += 1
 
     assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
