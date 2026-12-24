@@ -1,7 +1,7 @@
 {
   "family": "web_cloud_supply_chain",
   "total": 14,
-  "executed": 5,
+  "executed": 6,
   "items": [
     {
       "id": "c1196",
@@ -41,6 +41,12 @@
       "file": "challenges/c1258_trojan_source_bidi_override.py",
       "class": "demo_no_mitigation",
       "reason": "single-arm Unicode BiDi character detector; no bypass or two-arm attack"
+    },
+    {
+      "id": "c1270",
+      "file": "challenges/c1270_evm_create2_metamorphic_swap.py",
+      "class": "demo_no_mitigation",
+      "reason": "checks only len(addr)==20 and sha256(v1)!=sha256(v2); no attack arm or toggleable guard"
     }
   ]
 }
