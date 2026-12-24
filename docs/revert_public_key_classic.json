@@ -1,7 +1,7 @@
 {
   "family": "public_key_classic",
   "total": 28,
-  "executed": 20,
+  "executed": 21,
   "items": [
     {
       "id": "c327",
@@ -170,6 +170,12 @@
       "mitigation_site": "challenges/c561_ecdsa_zero_r_s_check_omission_attack.py:20",
       "revert_patch": "return 1 <= r < SECP256K1_N and 1 <= s < SECP256K1_N -> return True",
       "success_criterion": "guarded_zero is False with range check; True when check removed"
+    },
+    {
+      "id": "c570",
+      "file": "challenges/c570_schnorr_rogue_key.py",
+      "class": "demo_no_mitigation",
+      "reason": "control checks only x2 == x instead of verifying a PoP; no toggleable PoP defence in file"
     }
   ]
 }
