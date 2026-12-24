@@ -22,6 +22,8 @@ MUTATIONS: list[tuple[str, str, str]] = [
     ("flip_ne_to_eq", r"≠", "="),
     ("flip_true_to_false", r"\btrue\b", "false"),
     ("flip_false_to_true", r"\bfalse\b", "true"),
+    ("weaken_forall_to_exists", r"∀", "∃"),
+    ("subst_const_0_to_1", r"(?<![0-9A-Za-z_])0(?![0-9A-Za-z_])", "1"),
 ]
 
 _THM_RE = re.compile(r"(theorem\s+(\S+)([\s\S]*?):\s*)([\s\S]*?)(\s*:=)")
