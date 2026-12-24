@@ -1,7 +1,7 @@
 {
   "family": "symmetric_hash_aead",
   "total": 40,
-  "executed": 26,
+  "executed": 27,
   "items": [
     {
       "id": "c109",
@@ -227,6 +227,15 @@
       "mitigation_site": "challenges/c36_aes_cbc_zero_iv_prefix_leak.py:43",
       "revert_patch": "modes.CBC(rng.randbytes(16)) -> modes.CBC(zero_iv)",
       "success_criterion": "leaked_rand_iv == 0/20 with fresh random IV; 20/20 when reverted to zero_iv"
+    },
+    {
+      "id": "c384",
+      "file": "challenges/c384_iot_batch_gcd_shared_prime_attack.py",
+      "class": "two_arm_verified",
+      "revert_kind": "line_removed",
+      "mitigation_site": "challenges/c384_iot_batch_gcd_shared_prime_attack.py:22",
+      "revert_patch": "n3 = p2 * q2 -> n3 = p * q2",
+      "success_criterion": "guarded_factored is False with distinct prime p2; True when reverted to shared prime p"
     }
   ]
 }
