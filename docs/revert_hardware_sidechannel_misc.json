@@ -1,0 +1,16 @@
+{
+  "family": "hardware_sidechannel_misc",
+  "total": 10,
+  "executed": 1,
+  "items": [
+    {
+      "id": "c1115",
+      "file": "challenges/c1115_sma_single_trace_template.py",
+      "class": "two_arm_verified",
+      "revert_kind": "line_removed",
+      "mitigation_site": "challenges/c1115_sma_single_trace_template.py:40",
+      "revert_patch": "blinded_traces = [15.0 + rng.gauss(0, 0.5) ...] -> blinded_traces = unblinded_traces",
+      "success_criterion": "ctrl_false_pos == 0/5 with blinded traces; 5/5 with unblinded traces"
+    }
+  ]
+}
