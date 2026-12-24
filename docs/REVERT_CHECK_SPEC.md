@@ -9,10 +9,12 @@ Each participating challenge declares three fields:
 3. **`success_criterion`**: predicate proving the attack actually recovered the secret/value (not merely returning without raising).
 
 ## Corpus Classes (4-class schema)
-1. **`attack_with_mitigation`:** the only class in scope for the two-arm revert denominator.
-2. **`attack_demo` (`demo_no_mitigation`):** attack demonstration with no mitigation arm in the file; counted separately.
-3. **`policy_guard`:** verifier/policy `*_guard.py` check (own registry `KIND`, outside the two-arm standard).
-4. **`integrity_gate`:** repo milestone/meta gate (`c1170`–`c1179`), outside the two-arm standard.
+Precedence order (first match wins, reproducible across runs):
+1. **`integrity_gate`:** repo milestone/meta gate (`c1170`–`c1179`), outside the two-arm standard.
+2. **`policy_guard`:** verifier/policy `*_guard.py` check (own registry `KIND`, outside the two-arm standard). *(Note: `c1123_crt_fault_native_guard.py` matches `policy_guard` before `upstream_only`.)*
+3. **`upstream_only`:** calls an external native library (`libcrypto_kernels.so`, `liboqs`, `mldsa-native`, `pqov`).
+4. **`attack_with_mitigation`:** the only class in scope for the two-arm revert denominator.
+5. **`attack_demo` (`demo_no_mitigation`):** attack demonstration with no mitigation arm in the file; counted separately.
 
 ## Classification & Pass Condition
 - **`two_arm_verified` (PASS):**
