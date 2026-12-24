@@ -1,7 +1,7 @@
 {
   "family": "one_off_tail",
   "total": 54,
-  "executed": 43,
+  "executed": 44,
   "items": [
     {
       "id": "c1297",
@@ -377,6 +377,15 @@
       "mitigation_site": "challenges/c831_range_proof_missing_lower_bound.py:35",
       "revert_patch": "if 0 <= x_neg <= MAX_VAL: -> if x_neg <= MAX_VAL:",
       "success_criterion": "ctrl_false_pos == 0/5 with lower bound; 5/5 when omitted"
+    },
+    {
+      "id": "c836",
+      "file": "challenges/c836_ring_signature_missing_key_image_double_spend.py",
+      "class": "two_arm_verified",
+      "revert_kind": "line_removed",
+      "mitigation_site": "challenges/c836_ring_signature_missing_key_image_double_spend.py:42",
+      "revert_patch": "if key_image not in spent_images: -> if len(key_image) == 32:",
+      "success_criterion": "ctrl_false_pos == 0/5 with spent_images check; 5/5 when omitted"
     }
   ]
 }
