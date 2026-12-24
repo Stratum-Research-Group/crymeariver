@@ -1,7 +1,7 @@
 {
   "family": "constant_time_sidechannel",
   "total": 16,
-  "executed": 2,
+  "executed": 3,
   "items": [
     {
       "id": "c1055",
@@ -14,6 +14,12 @@
       "file": "challenges/c1059_rsa_blinding.py",
       "class": "demo_no_mitigation",
       "reason": "single-arm RSA blinding correctness/uniqueness demo; no unblinded attack arm"
+    },
+    {
+      "id": "c1085",
+      "file": "challenges/c1085_ct_gf256_aes_mul.py",
+      "class": "not_applicable_kat",
+      "reason": "exhaustive differential conformance check of C++20 ct_gf256_mul kernel vs Python reference; not an attack"
     }
   ]
 }
