@@ -29,7 +29,14 @@
       "revert_patch": "c_blind = (c * pow(r, e, n)) % n -> c_blind = c",
       "success_criterion": "guarded_blind_collisions == 0 with blinding; > 0 (4/5 collisions) when blinding omitted"
     },
-    {"id": "c1109", "file": "challenges/c1109_kocher_timing.py", "class": "pending"},
+    {
+      "id": "c1109",
+      "file": "challenges/c1109_kocher_timing.py",
+      "class": "two_arm_verified",
+      "mitigation_site": "libcrypto_kernels.so:c_dudect_pow_mod64_t",
+      "revert_patch": "swap CT Montgomery ladder -> pow_mod_vartime",
+      "success_criterion": "timing_detection (rounds=60, warmup=8): abs(vuln_t) > 4.5 and bits_matched >= 6/16"
+    },
     {"id": "c1110", "file": "challenges/c1110_hmac_timing.py", "class": "pending"},
     {
       "id": "c1111",
