@@ -1,7 +1,7 @@
 {
   "family": "zk_proofs",
   "total": 20,
-  "executed": 12,
+  "executed": 13,
   "items": [
     {
       "id": "c629",
@@ -107,6 +107,15 @@
       "mitigation_site": "challenges/c835_bulletproofs_unconstrained_bit_decomposition.py:35",
       "revert_patch": "if (b_nonbool * (b_nonbool - 1)) % Q == 0: -> if b_nonbool != 0:",
       "success_criterion": "ctrl_false_pos == 0/5 with booleanity check; 5/5 when check removed"
+    },
+    {
+      "id": "c840",
+      "file": "challenges/c840_plonk_permutation_copy_constraint_missing.py",
+      "class": "two_arm_verified",
+      "revert_kind": "line_removed",
+      "mitigation_site": "challenges/c840_plonk_permutation_copy_constraint_missing.py:40",
+      "revert_patch": "if _plonk_step(1, 0, num, den): -> if _plonk_step(0, 0, num, den):",
+      "success_criterion": "ctrl_false_pos == 0/5 with Z(1)==1 boundary; 5/5 with Z(1)==0"
     }
   ]
 }
