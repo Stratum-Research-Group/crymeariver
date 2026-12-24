@@ -50,6 +50,14 @@
       "mitigation_site": "challenges/c1020_quic_retry_token_forgery.py:34",
       "revert_patch": "verify_retry_strict(...) -> verify_retry_vuln(stolen_token)",
       "success_criterion": "ctrl_false_pos == 0/5 with IP+ODCID MAC check; 5/5 when reverted to length-only check"
+    },
+    {
+      "id": "c1021",
+      "file": "challenges/c1021_quic_version_negotiation_downgrade.py",
+      "class": "two_arm_verified",
+      "mitigation_site": "challenges/c1021_quic_version_negotiation_downgrade.py:45",
+      "revert_patch": "accept_vn_strict(...) -> accept_vn_vuln(chosen_ver, supported)",
+      "success_criterion": "ctrl_false_pos == 0/5 with authenticated version_information; 5/5 when reverted"
     }
   ]
 }
