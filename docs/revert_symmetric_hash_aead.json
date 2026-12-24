@@ -1,7 +1,7 @@
 {
   "family": "symmetric_hash_aead",
   "total": 40,
-  "executed": 28,
+  "executed": 29,
   "items": [
     {
       "id": "c109",
@@ -245,6 +245,15 @@
       "mitigation_site": "challenges/c39_aes_impossible_differential_4round_distinguisher.py:67",
       "revert_patch": "d2 = mix_columns(shift_rows(d1)) -> d2 = d1",
       "success_criterion": "impossible_hits == 0/200 with 2-round AES SR+MC diffusion; 200/200 when 2nd round removed"
+    },
+    {
+      "id": "c436",
+      "file": "challenges/c436_shared_prime_sign_encrypt_ca.py",
+      "class": "two_arm_verified",
+      "revert_kind": "line_removed",
+      "mitigation_site": "challenges/c436_shared_prime_sign_encrypt_ca.py:35",
+      "revert_patch": "n3 = p2 * q3 -> n3 = p * q3",
+      "success_criterion": "ctrl_false_pos == 0/5 with disjoint prime p2; 5/5 when reverted to shared prime p"
     }
   ]
 }
