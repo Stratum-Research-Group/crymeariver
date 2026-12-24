@@ -1,7 +1,7 @@
 {
   "family": "auth_identity",
   "total": 8,
-  "executed": 2,
+  "executed": 3,
   "items": [
     {
       "id": "c1148",
@@ -17,6 +17,15 @@
       "mitigation_site": "challenges/c1289_oauth2_pkce_code_interception.py:47",
       "revert_patch": "if hmac.compare_digest(s256_challenge(attacker_verifier), issued_codes[code]): -> if code in issued_codes:",
       "success_criterion": "stolen_with_pkce == 0/20 with PKCE S256 check; 20/20 when removed"
+    },
+    {
+      "id": "c1298",
+      "file": "challenges/c1298_webauthn_fido2_missing_rp_id_hash_phishing.py",
+      "class": "two_arm_verified",
+      "revert_kind": "line_removed",
+      "mitigation_site": "challenges/c1298_webauthn_fido2_missing_rp_id_hash_phishing.py:50",
+      "revert_patch": "if not hmac.compare_digest(auth_data[:32], expected_rp_hash): return False -> pass",
+      "success_criterion": "evil.example assertion rejected with rpIdHash check; accepted when removed"
     }
   ]
 }
