@@ -1,7 +1,7 @@
 {
   "family": "constant_time_sidechannel",
   "total": 16,
-  "executed": 5,
+  "executed": 6,
   "items": [
     {
       "id": "c1055",
@@ -32,6 +32,12 @@
       "file": "challenges/c1090_ct_abs_i64_branchless.py",
       "class": "not_applicable_kat",
       "reason": "differential conformance check of C++20 ct_abs_i64 kernel vs Python abs(); not an attack"
+    },
+    {
+      "id": "c1091",
+      "file": "challenges/c1091_ct_sha256_round_step.py",
+      "class": "not_applicable_kat",
+      "reason": "differential conformance check of C++20 ct_sha256_round_step kernel vs Python ref; not an attack"
     }
   ]
 }
