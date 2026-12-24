@@ -1,7 +1,7 @@
 {
   "family": "one_off_tail",
   "total": 54,
-  "executed": 16,
+  "executed": 17,
   "items": [
     {
       "id": "c1297",
@@ -137,6 +137,15 @@
       "mitigation_site": "challenges/c416_squfof_50digit.py:75",
       "revert_patch": "p_prime = _next_prime(...) -> p_prime = n",
       "success_criterion": "ctrl_false_pos == 0/5 on prime N; 5/5 on semiprime n"
+    },
+    {
+      "id": "c420",
+      "file": "challenges/c420_pollard_pm1_stage2_sweep.py",
+      "class": "two_arm_verified",
+      "revert_kind": "line_removed",
+      "mitigation_site": "challenges/c420_pollard_pm1_stage2_sweep.py:64",
+      "revert_patch": "p_prime = _next_prime(...) -> p_prime = n",
+      "success_criterion": "ctrl_false_pos == 0/5 on prime N; 5/5 on smooth-(p-1) semiprime n"
     }
   ]
 }
