@@ -9,6 +9,12 @@ duplicate passwords across users:
   batch cracking).
 - Control: Per-user 128-bit random salt (`os.urandom(16)`) produces `20/20`
   distinct digests for the same password.
+
+Primitive : pbkdf2 salt reuse
+Technique : C196: Password-Hash Salt Reuse Collision vs Per-User Random Salt
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c196_pbkdf2_salt_reuse.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

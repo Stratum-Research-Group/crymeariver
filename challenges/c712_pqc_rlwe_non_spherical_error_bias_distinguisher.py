@@ -6,6 +6,12 @@ If Ring-LWE error e is non-spherical (biased mean in a canonical
 embedding coordinate), projecting b - a*s onto that coordinate
 distinguishes RLWE samples from uniform.
 Control: spherical zero-mean error has zero projection bias (0/5).
+
+Primitive : pqc rlwe non spherical error bias distinguisher
+Technique : C712: PQC Ring-LWE Non-Spherical Error-Bias Distinguisher
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c712_pqc_rlwe_non_spherical_error_bias_distinguisher.py
+Control   : spherical zero-mean error has zero projection bias (0/5).
 """
 
 from __future__ import annotations

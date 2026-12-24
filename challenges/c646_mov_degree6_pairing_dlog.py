@@ -6,6 +6,12 @@ When an elliptic curve E(F_p) has small embedding degree k = 6 (r | p^6 - 1),
 the Weil/Tate pairing embeds ECDLP into F_{p^6}^*, where DLog can be solved
 directly (e.g. via BSGS) to recover the secret scalar x.
 Control: when r does not divide p^d - 1 for d <= 6, the embedding fails (0/5).
+
+Primitive : mov degree6 pairing dlog
+Technique : C646: MOV / Frey-Ruck Embedding-Degree-6 Pairing DLog Reduction
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c646_mov_degree6_pairing_dlog.py
+Control   : when r does not divide p^d - 1 for d <= 6, the embedding fails (0/5).
 """
 
 from __future__ import annotations

@@ -2,6 +2,12 @@
 """
 C492 [MODEL]: X-Wing (ML-KEM-768 + X25519) Ciphertext-Binding Combiner Guard.
 Verifies X-Wing label + ct_c + pk_c transcript binding in SHA3-256 combiner.
+
+Primitive : xwing mlkem x25519 combiner guard
+Technique : C492 [MODEL]: X-Wing (ML-KEM-768 + X25519) Ciphertext-Binding Combiner Guard.
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c492_xwing_mlkem_x25519_combiner_guard.py
+Control   : see negative-control assertion in main()
 """
 
 import hashlib

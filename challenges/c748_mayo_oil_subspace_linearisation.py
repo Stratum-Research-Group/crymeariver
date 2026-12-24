@@ -5,6 +5,12 @@ C748: MAYO Oil-Subspace Linearisation Attack
 In MAYO, if the oil dimension o < o_min, Kipnis-Shamir / MinRank
 recovers the secret oil subspace O.
 Control: full-rank whipping + o >= o_min blocks recovery (0/5).
+
+Primitive : mayo oil subspace linearisation
+Technique : C748: MAYO Oil-Subspace Linearisation Attack
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c748_mayo_oil_subspace_linearisation.py
+Control   : full-rank whipping + o >= o_min blocks recovery (0/5).
 """
 
 from __future__ import annotations

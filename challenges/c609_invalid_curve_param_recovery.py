@@ -7,6 +7,12 @@ Models Biehl-Meyer-Muller invalid-curve attack on short Weierstrass ECDH
 `y^2 == x^3 + a*x + b mod p`, an attacker sends a point `Q_bad` on a weak
 curve `b' != b` of small order `r = 7` and recovers `k mod 7` by
 exhaustive search over `0..6`. Checking on-curve membership rejects `Q_bad`.
+
+Primitive : invalid curve param recovery
+Technique : C609: Invalid-Curve ECDH Parameter Recovery Attack
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c609_invalid_curve_param_recovery.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

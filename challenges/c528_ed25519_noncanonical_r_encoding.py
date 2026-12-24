@@ -9,6 +9,12 @@ encodings `x >= p`:
   string (different tx hash) that still verifies (`20/20` malleated).
 - Control: Strict canonical range check (`0 <= x_enc < p`) rejects `100%` of
   non-canonical encodings (`0/20`).
+
+Primitive : ed25519 noncanonical r encoding
+Technique : C528: Ed25519 / Schnorr Non-Canonical Field Encoding (`x + p`) Malleability
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c528_ed25519_noncanonical_r_encoding.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

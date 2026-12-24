@@ -6,6 +6,12 @@ In GGH/NTRUSign without Falcon's spherical ffSampling, signatures are
 uniform in the secret basis parallelepiped P(B), leaking the secret
 basis orientation via sample covariance/skew.
 Control: spherical discrete Gaussian ffSampling has zero skew (0/5).
+
+Primitive : falcon ggh parallelepiped signature leak
+Technique : C700: GGH / NTRUSign Parallelepiped Signature Key-Leakage (Nguyen-Regev)
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c700_falcon_ggh_parallelepiped_signature_leak.py
+Control   : spherical discrete Gaussian ffSampling has zero skew (0/5).
 """
 
 from __future__ import annotations

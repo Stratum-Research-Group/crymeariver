@@ -8,6 +8,12 @@ plaintext equality (violating IND-CPA):
   `1/20` unique ciphertexts.
 - Control: Fresh random 96-bit nonces (`os.urandom(12)`) yield `20/20` unique
   ciphertexts for the same plaintext.
+
+Primitive : aes gcm zero iv leak
+Technique : C256: AES-GCM Fixed/Zero-IV Deterministic Ciphertext Equality Leak
+Target    : kind=attack, scale=library (local self-contained harness)
+Verifier  : main() assertions in c256_aes_gcm_zero_iv_leak.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

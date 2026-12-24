@@ -13,6 +13,12 @@ Vulnerable behavior:
 Fix:
   Protect `d` with constant-time blinded exponentiation and compiler-safe
   `c_ct_secure_zeroize` memory wiping so no LSBs of `d` leak.
+
+Primitive : rsa boneh glenn partial key exposure lsb
+Technique : C446: RSA Partial Key Exposure (Known LSBs of `d` Recover `p, q`)
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c446_rsa_boneh_glenn_partial_key_exposure_lsb.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

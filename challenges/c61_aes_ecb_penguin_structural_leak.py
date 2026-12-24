@@ -12,6 +12,12 @@ Vulnerable behavior:
 Fix:
   Use randomized-IV AES-GCM / CTR so identical plaintext blocks map to
   statistically independent ciphertext blocks (0 structural correlation).
+
+Primitive : aes ecb penguin structural leak
+Technique : C61: The "ECB Penguin" — Seeing a Secret 2D Pattern Through Unbroken AES-256
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c61_aes_ecb_penguin_structural_leak.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

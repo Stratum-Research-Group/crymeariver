@@ -7,6 +7,12 @@ images of Bob's torsion basis phi_A(P_B), phi_A(Q_B). Castryck-Decru showed
 that this auxiliary torsion information leaks the secret isogeny step-by-step
 via 2-isogeny glue-and-split (polynomial-time key recovery).
 Fix: use torsion-free PQC schemes (ML-KEM FIPS 203, CSIDH, or SQIsign).
+
+Primitive : pqc sidh castryck decru torsion hint leak
+Technique : C591: SIDH Auxiliary Torsion-Point Hint Leakage (Castryck-Decru Model)
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c591_pqc_sidh_castryck_decru_torsion_hint_leak.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

@@ -3,6 +3,12 @@
 C569: Diffie-Hellman Small-Subgroup Confinement Attack.
 Recovers secret exponent x mod q_i on a non-safe prime p = 2*q1*q2*q3*r + 1 by
 injecting small-order generators, paired with a safe-prime / order-check control.
+
+Primitive : dh small subgroup
+Technique : C569: Diffie-Hellman Small-Subgroup Confinement Attack.
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c569_dh_small_subgroup.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

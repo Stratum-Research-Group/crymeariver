@@ -9,6 +9,12 @@ Demonstrates the Adrian et al. (CCS 2015) Logjam precomputation principle:
   `x` in O(sqrt(p)) / sub-millisecond online time (`10/10` broken).
 - Control: Using a 256-bit X25519 / 2048-bit RFC 7919 FFDHE group makes
   shared-prime precomputation infeasible (`0/10` broken under bounded table).
+
+Primitive : dh logjam precomputation
+Technique : C523: Diffie-Hellman Logjam (CVE-2015-4000) — Shared-Prime Precomputation
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c523_dh_logjam_precomputation.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

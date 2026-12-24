@@ -6,6 +6,12 @@ Recovers arbitrary unknown byte-shift keys `k in 0..255` (`C_i = (P_i + k) mod 2
 without any known plaintext using English letter-frequency scoring:
 - Attack: `20/20` random shift keys recovered 100%.
 - Control: ChaCha20 ciphertext yields `0/20` key recoveries.
+
+Primitive : caesar chi squared break
+Technique : C1: Caesar / Byte-Shift Cipher Automated Chi-Squared Break
+Target    : kind=attack, scale=library (local self-contained harness)
+Verifier  : main() assertions in c1_caesar_chi_squared_break.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

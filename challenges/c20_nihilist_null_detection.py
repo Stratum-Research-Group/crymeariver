@@ -7,6 +7,12 @@ with injected null symbols (`99`, outside valid Polybius sum range `[22, 110]`
 or breaking `1..5` digit-sum bounds). Filtering nulls and intersecting valid
 `(c_i - polybius_set)` per key column recovers the repeating key `k` on 5/5
 trials; random unframed digits fail (`0/5`).
+
+Primitive : nihilist null detection
+Technique : C20: Nihilist Cipher Null-Symbol Detection & Key-Period Recovery
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c20_nihilist_null_detection.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

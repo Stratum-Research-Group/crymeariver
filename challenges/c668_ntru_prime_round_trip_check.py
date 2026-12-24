@@ -6,6 +6,12 @@ In Streamlined NTRU Prime, omitting the Fujisaki-Okamoto re-encryption
 round-trip check (ct_reenc == ct) lets an attacker submit malformed
 ciphertexts that decapsulate to a valid-looking session key.
 Control: strict constant-time FO round-trip check rejects malformed ct (0/5).
+
+Primitive : ntru prime round trip check
+Technique : C668: NTRU Prime Missing FO Re-Encryption Round-Trip Check
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c668_ntru_prime_round_trip_check.py
+Control   : strict constant-time FO round-trip check rejects malformed ct (0/5).
 """
 
 from __future__ import annotations

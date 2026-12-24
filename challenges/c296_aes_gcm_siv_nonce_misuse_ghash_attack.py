@@ -3,6 +3,12 @@
 Encrypts two plaintexts under the same key and nonce with cryptography's
 AESGCM, showing C1 ^ C2 == P1 ^ P2, and contrasts with AESGCMSIV where
 synthetic nonce derivation prevents keystream reuse.
+
+Primitive : aes gcm siv nonce misuse ghash attack
+Technique : C296: AES-GCM nonce-reuse XOR leak vs AES-GCM-SIV synthetic nonce guard.
+Target    : kind=attack, scale=library (local self-contained harness)
+Verifier  : main() assertions in c296_aes_gcm_siv_nonce_misuse_ghash_attack.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

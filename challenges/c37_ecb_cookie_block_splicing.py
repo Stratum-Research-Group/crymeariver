@@ -8,6 +8,12 @@ AES-ECB session cookies:
   chosen-plaintext registration cookie into a regular user's cookie decrypts
   cleanly to an admin session (`20/20` forged).
 - Control: AES-GCM authenticated cookies reject `100%` of spliced blocks (`0/20`).
+
+Primitive : ecb cookie block splicing
+Technique : C37: Unauthenticated AES-ECB Session-Cookie Block-Splicing Privilege Escalation
+Target    : kind=model, scale=library (local self-contained harness)
+Verifier  : main() assertions in c37_ecb_cookie_block_splicing.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

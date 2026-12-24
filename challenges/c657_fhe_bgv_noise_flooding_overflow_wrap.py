@@ -7,6 +7,12 @@ In threshold/exact FHE decryption, if flooding noise B_flood is too small
 leaks the secret key s via simple modular division when e_ct == 0.
 Control: super-polynomial flooding noise masks e_ct so s cannot be
 recovered from a single decryption sample (0/5).
+
+Primitive : fhe bgv noise flooding overflow wrap
+Technique : C657: FHE BGV/BFV Noise-Flooding Overflow / Wrap-Around Key Recovery
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c657_fhe_bgv_noise_flooding_overflow_wrap.py
+Control   : super-polynomial flooding noise masks e_ct so s cannot be
 """
 
 from __future__ import annotations

@@ -2,6 +2,12 @@
 """
 C130 [MODEL]: SLH-DSA (FIPS 205) FORS Tree-Index Domain-Separation Guard.
 Verifies distinct tree-index and layer-address encoding across FORS trees.
+
+Primitive : slhdsa fors tree collision guard
+Technique : C130 [MODEL]: SLH-DSA (FIPS 205) FORS Tree-Index Domain-Separation Guard.
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c130_slhdsa_fors_tree_collision_guard.py
+Control   : see negative-control assertion in main()
 """
 
 import hashlib

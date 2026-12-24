@@ -3,6 +3,12 @@
 Simulates a Bleichenbacher-style oracle that leaks whether c' = c * s^e mod n
 decrypts to PKCS#1 v1.5 0x00 0x02 ... padding, narrowing the plaintext interval,
 and contrasts with RSA-OAEP implicit rejection.
+
+Primitive : rsa pkcs1 padding oracle
+Technique : C329: RSA PKCS#1 v1.5 Bleichenbacher padding oracle attack.
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c329_rsa_pkcs1_padding_oracle.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

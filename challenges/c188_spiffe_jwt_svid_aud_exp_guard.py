@@ -2,6 +2,12 @@
 """
 C188 [MODEL]: SPIFFE JWT-SVID `aud` & `exp` Validation Guard.
 Verifies audience membership and non-expired `exp > now_ts` on JWT-SVIDs.
+
+Primitive : spiffe jwt svid aud exp guard
+Technique : C188 [MODEL]: SPIFFE JWT-SVID `aud` & `exp` Validation Guard.
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c188_spiffe_jwt_svid_aud_exp_guard.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

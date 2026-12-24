@@ -7,6 +7,12 @@ to E(Z/p^2 Z) and computing [p]P_tilde, [p]Q_tilde yields formal-group
 coordinates whose ratio (-X_Q/Y_Q) / (-X_P/Y_P) recovers x mod p in O(log p).
 Control: on a non-anomalous curve (#E(F_p) != p), [p]P_tilde is not in the
 formal group kernel, so the p-adic lift fails (0/5).
+
+Primitive : smart anomalous padic
+Technique : C648: Smart's p-Adic Anomalous Curve Attack (#E(F_p) == p)
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c648_smart_anomalous_padic.py
+Control   : on a non-anomalous curve (#E(F_p) != p), [p]P_tilde is not in the
 """
 
 from __future__ import annotations

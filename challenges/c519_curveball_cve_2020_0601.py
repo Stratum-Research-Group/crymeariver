@@ -9,6 +9,12 @@ Demonstrates the NSA/Windows CryptoAPI "Curveball" vulnerability:
   and signs arbitrary leaf certificates that verify under the real CA public
   key `Q_CA` (`20/20` spoofed).
 - Control: Enforcing canonical named-curve generator `G` rejects `100%` (`0/20`).
+
+Primitive : curveball cve 2020 0601
+Technique : C519: Curveball (CVE-2020-0601) — ECC Custom Generator Spoofing
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c519_curveball_cve_2020_0601.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

@@ -3,6 +3,12 @@
 Verifies RFC 8439 Section 2.5.2 Poly1305 test vector and demonstrates that
 Poly1305's final addition (a + s) must be reduced modulo 2^128 rather than
 modulo (2^130 - 5).
+
+Primitive : poly1305 s carry wrap attack
+Technique : C298: Poly1305 final (a + s) mod 2^128 carry-wrap bug + RFC 8439 vector.
+Target    : kind=attack, scale=library (local self-contained harness)
+Verifier  : main() assertions in c298_poly1305_s_carry_wrap_attack.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

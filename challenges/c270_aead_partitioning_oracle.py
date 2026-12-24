@@ -11,6 +11,12 @@ non-key-committing AEADs:
 - Control: Key-committing AEAD (`HMAC-SHA256` key-bound tag) accepts at most
   `1` key per ciphertext, defeating binary partitioning (`0/10` recovered in
   8 queries).
+
+Primitive : aead partitioning oracle
+Technique : C270: AEAD Multi-Key Partitioning-Oracle Key Recovery (Len-Grubbs-Ristenpart'21)
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c270_aead_partitioning_oracle.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

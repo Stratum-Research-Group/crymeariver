@@ -14,6 +14,12 @@ Vulnerable behavior:
 Fix:
   Require a verified Proof-of-Possession (Schnorr/BLS PoP proving knowledge
   of `sk_i`) at registration, and reject any key without a valid PoP.
+
+Primitive : bls rogue key pop missing
+Technique : C631: BLS Aggregate / Multi-Signature Rogue-Key Attack
+Target    : kind=model, scale=toy (local self-contained harness)
+Verifier  : main() assertions in c631_bls_rogue_key_pop_missing.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

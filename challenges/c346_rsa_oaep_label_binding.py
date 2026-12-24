@@ -7,6 +7,12 @@ Demonstrates RSA-OAEP `label` parameter binding (RFC 8017):
   (`20/20`).
 - Decrypting the same ciphertexts with `label=None` or `label=b"ctx-B"` is
   rejected (`0/20` bypasses).
+
+Primitive : rsa oaep label binding
+Technique : C346: RSA-OAEP Label Context Binding
+Target    : kind=model, scale=library (local self-contained harness)
+Verifier  : main() assertions in c346_rsa_oaep_label_binding.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

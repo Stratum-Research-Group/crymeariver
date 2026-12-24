@@ -3,6 +3,12 @@
 Generates a real 2048-bit RSA key via cryptography, injects a fault into the
 CRT q-branch, shows gcd(sig^e - m, n) == p factors n, and verifies that
 post-sign pow(sig, e, n) == m blocks the leak.
+
+Primitive : rsa crt qinv sign leak attack
+Technique : C380: RSA-CRT qinv fault leak (gcd(sig^e - m, n) -> p) vs post-sign verify.
+Target    : kind=attack, scale=library (local self-contained harness)
+Verifier  : main() assertions in c380_rsa_crt_qinv_sign_leak_attack.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

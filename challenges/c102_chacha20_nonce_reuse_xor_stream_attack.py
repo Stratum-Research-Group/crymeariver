@@ -3,6 +3,12 @@
 Encrypts two plaintexts under the same key and nonce with cryptography's
 ChaCha20Poly1305, showing C1 ^ C2 == P1 ^ P2, and contrasts with unique
 nonces.
+
+Primitive : chacha20 nonce reuse xor stream attack
+Technique : C102: ChaCha20-Poly1305 nonce-reuse XOR keystream leak attack.
+Target    : kind=attack, scale=library (local self-contained harness)
+Verifier  : main() assertions in c102_chacha20_nonce_reuse_xor_stream_attack.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

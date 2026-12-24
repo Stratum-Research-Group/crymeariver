@@ -7,6 +7,12 @@ subgroup using Pollard's Rho with O(sqrt(q)) time and O(1) memory:
 - Attack: `10/10` discrete logs recovered in bounded O(sqrt(q)) steps.
 - Control: `0/10` recovered on a 64-bit prime-order subgroup within the same
   step budget.
+
+Primitive : pollard rho dlog
+Technique : C402: Pollard's Rho Discrete Logarithm (Floyd Cycle Detection)
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c402_pollard_rho_dlog.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

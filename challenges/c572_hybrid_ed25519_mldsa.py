@@ -4,6 +4,12 @@ C572: Post-Quantum Hybrid Signature (Ed25519 + ML-DSA-65).
 Demonstrates dual-signature verification combining classical Ed25519 and
 FIPS 204 ML-DSA-65, verifying that tampering with either signature causes
 hybrid verification to fail (0/10 bypasses).
+
+Primitive : hybrid ed25519 mldsa
+Technique : C572: Post-Quantum Hybrid Signature (Ed25519 + ML-DSA-65).
+Target    : kind=attack, scale=library (local self-contained harness)
+Verifier  : main() assertions in c572_hybrid_ed25519_mldsa.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

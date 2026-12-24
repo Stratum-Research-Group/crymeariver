@@ -8,6 +8,12 @@ and therefore TWO distinct valid public keys `Q1 != Q2` for the same `(r, s, h)`
 when the recovery parity bit `v` is omitted:
 - Attack: `20/20` signatures yield 2 distinct valid candidate public keys (`Q1 != Q2`).
 - Control: `0/20` ambiguities remain when the parity bit `v = y & 1` is bound.
+
+Primitive : ecdsa pubkey recovery ambiguity
+Technique : C582: ECDSA Public-Key Recovery Ambiguity (Missing Recovery ID `v`)
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c582_ecdsa_pubkey_recovery_ambiguity.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

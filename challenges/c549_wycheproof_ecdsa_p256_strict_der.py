@@ -5,6 +5,12 @@ C549: Project Wycheproof Real-Library Conformance — ECDSA P-256 Strict DER
 Exercises Python `cryptography` (OpenSSL) against canonical Project Wycheproof
 ECDSA P-256 edge cases: valid DER signature acceptance, trailing-garbage
 rejection, redundant-0x00 BER integer rejection, and zero-r/zero-s rejection.
+
+Primitive : wycheproof ecdsa p256 strict der
+Technique : C549: Project Wycheproof Real-Library Conformance — ECDSA P-256 Strict DER
+Target    : kind=model, scale=library (local self-contained harness)
+Verifier  : main() assertions in c549_wycheproof_ecdsa_p256_strict_der.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

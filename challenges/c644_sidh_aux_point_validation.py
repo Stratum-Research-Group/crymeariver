@@ -7,6 +7,12 @@ if Alice skips order-2^a and Weil-pairing validation on Bob's auxiliary
 points (R, S), Bob perturbs (R, S) -> (R + 2^(a-1)*S, S) and observes
 whether Alice's shared j-invariant changes, recovering Alice's secret bits.
 Control: strict order + Weil-pairing validation rejects perturbed points (0/5).
+
+Primitive : sidh aux point validation
+Technique : C644: SIDH Auxiliary Torsion-Point Validation Bypass (GPST Attack)
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c644_sidh_aux_point_validation.py
+Control   : strict order + Weil-pairing validation rejects perturbed points (0/5).
 """
 
 from __future__ import annotations

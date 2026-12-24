@@ -5,6 +5,12 @@ C626: EIP-4844 KZG Blob Versioned-Hash Binding Guard
 In EIP-4844, a blob's versioned_hash must equal 0x01 || SHA-256(commitment)[1:].
 If a verifier checks a KZG evaluation proof against a supplied commitment C'
 without binding C' to versioned_hash, an attacker can substitute any polynomial.
+
+Primitive : eip4844 kzg blob versioned hash guard
+Technique : C626: EIP-4844 KZG Blob Versioned-Hash Binding Guard
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c626_eip4844_kzg_blob_versioned_hash_guard.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

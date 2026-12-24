@@ -3,6 +3,12 @@
 Shows that seeding a PRNG with a predictable PID after fork() yields
 identical/predictable outputs, whereas os.urandom(32) per-process reseeding
 produces independent 256-bit outputs.
+
+Primitive : csprng fork pid prediction attack
+Technique : C101: CSPRNG fork/PID-seeded state prediction attack.
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c101_csprng_fork_pid_prediction_attack.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

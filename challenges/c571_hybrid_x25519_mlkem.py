@@ -5,6 +5,12 @@ Demonstrates IETF-style hybrid key exchange combining classical X25519 and
 FIPS 203 ML-KEM-768 shared secrets through HKDF-SHA256, verifying exact
 initiator/responder agreement and that compromising either component alone
 yields a completely different key (0/10 collisions).
+
+Primitive : hybrid x25519 mlkem
+Technique : C571: Post-Quantum Hybrid KEM (X25519 + ML-KEM-768 via HKDF-SHA256).
+Target    : kind=attack, scale=library (local self-contained harness)
+Verifier  : main() assertions in c571_hybrid_x25519_mlkem.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

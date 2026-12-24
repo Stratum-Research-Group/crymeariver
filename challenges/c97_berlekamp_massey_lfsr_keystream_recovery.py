@@ -12,6 +12,12 @@ Vulnerable behavior:
 Fix:
   Replace linear LFSR stream ciphers with nonlinear ChaCha20 / AES-CTR
   whose keystream has maximal linear complexity.
+
+Primitive : berlekamp massey lfsr keystream recovery
+Technique : C97: Berlekamp-Massey Exact LFSR Synthesis & Keystream Prediction
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c97_berlekamp_massey_lfsr_keystream_recovery.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

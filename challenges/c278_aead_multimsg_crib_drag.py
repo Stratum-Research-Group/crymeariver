@@ -8,6 +8,12 @@ AES-GCM / ChaCha20-Poly1305:
   `(K, N)` lets an attacker compute `ks = c_0 ^ m_0` and recover `m_1 = c_1 ^ ks`
   verbatim (`20/20` recovered).
 - Control: Fresh unique nonces per message yield `0/20` recoveries.
+
+Primitive : aead multimsg crib drag
+Technique : C278: Multi-Message AEAD Nonce-Reuse Keystream Crib-Dragging Recovery
+Target    : kind=model, scale=library (local self-contained harness)
+Verifier  : main() assertions in c278_aead_multimsg_crib_drag.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

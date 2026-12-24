@@ -3,6 +3,12 @@
 Encrypts 5 seeded secrets with RSA-2048 OAEP(SHA-256, label=b"ctx-a")
 using cryptography and verifies that decrypting with a mismatched label
 fails OAEP integrity verification.
+
+Primitive : rsa oaep mgf1 truncation attack
+Technique : C411: RSA-OAEP MGF1 label/truncation mismatch attack.
+Target    : kind=attack, scale=library (local self-contained harness)
+Verifier  : main() assertions in c411_rsa_oaep_mgf1_truncation_attack.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

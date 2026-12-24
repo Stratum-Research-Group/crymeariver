@@ -9,6 +9,12 @@ same ECDSA signature:
 - Attack: `20/20` extended messages verify under the original signature when
   the verifier truncates raw messages to 32 bytes.
 - Control: `0/20` extended messages verify under standard SHA-256 ECDSA.
+
+Primitive : ecdsa hash truncation confusion
+Technique : C514: ECDSA Raw-Message Truncation Confusion Forgery
+Target    : kind=attack, scale=library (local self-contained harness)
+Verifier  : main() assertions in c514_ecdsa_hash_truncation_confusion.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

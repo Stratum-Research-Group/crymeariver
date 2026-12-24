@@ -5,6 +5,12 @@ C730: Kyber / ML-KEM Decapsulation-Failure Key Recovery
 Querying crafted ciphertexts near q/4 against a non-FO decryption oracle
 leaks secret key coefficients s_i.
 Control: FO implicit rejection masks decryption failures (0/5).
+
+Primitive : kyber decapsulation failure key recovery
+Technique : C730: Kyber / ML-KEM Decapsulation-Failure Key Recovery
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c730_kyber_decapsulation_failure_key_recovery.py
+Control   : FO implicit rejection masks decryption failures (0/5).
 """
 
 from __future__ import annotations

@@ -12,6 +12,12 @@ Vulnerable behavior:
 Fix:
   Prefix every commitment and Fiat-Shamir transcript with an explicit
   domain separator encoding node role and tree depth (`role || depth`).
+
+Primitive : verkle tree ipa missing domain sep
+Technique : C633: Verkle Tree / IPA Inner-Product Argument Missing Domain Separation
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c633_verkle_tree_ipa_missing_domain_sep.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

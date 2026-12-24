@@ -5,6 +5,12 @@ C778: LMS / XMSS State Reuse Attack
 Reusing the same OTS leaf index for two distinct messages reveals
 complementary chain preimages, enabling forgery.
 Control: monotonic distinct leaf indices prevent reuse (0/5).
+
+Primitive : lms xmss state reuse attack
+Technique : C778: LMS / XMSS State Reuse Attack
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c778_lms_xmss_state_reuse_attack.py
+Control   : monotonic distinct leaf indices prevent reuse (0/5).
 """
 
 from __future__ import annotations

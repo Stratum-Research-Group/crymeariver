@@ -5,6 +5,12 @@ C763: Classic McEliece Prange Information-Set Decoding (ISD)
 Models Prange's ISD on a binary linear code syndrome s = H * e^T:
 searching low-weight column combinations recovers e.
 Control: mismatched syndrome outside the low-weight coset yields 0/5.
+
+Primitive : mceliece prange isd
+Technique : C763: Classic McEliece Prange Information-Set Decoding (ISD)
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c763_mceliece_prange_isd.py
+Control   : mismatched syndrome outside the low-weight coset yields 0/5.
 """
 
 from __future__ import annotations

@@ -5,6 +5,12 @@ C768: GEPP / Multivariate Overdefined Linearisation Attack
 When a multivariate quadratic system has m >= n*(n+1)//2 linearly
 independent equations, relinearisation solves for x in polynomial time.
 Control: underdefined system m < n*(n+1)//2 blocks linearisation (0/5).
+
+Primitive : gepp linearisation attack
+Technique : C768: GEPP / Multivariate Overdefined Linearisation Attack
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c768_gepp_linearisation_attack.py
+Control   : underdefined system m < n*(n+1)//2 blocks linearisation (0/5).
 """
 
 from __future__ import annotations

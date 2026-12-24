@@ -3,6 +3,12 @@
 C488: BabyJubjub Cofactor-8 Subgroup Check in Circom EdDSA
 ==========================================================
 Omitting cofactor-8 clearing on BabyJubjub public keys allows 8 equivalent public keys per signature; fix: enforce `8 * A != O` and prime-order check.
+
+Primitive : circom eddsa babyjubjub cofactor 8
+Technique : C488: BabyJubjub Cofactor-8 Subgroup Check in Circom EdDSA
+Target    : kind=model, scale=toy (local self-contained harness)
+Verifier  : main() assertions in c488_circom_eddsa_babyjubjub_cofactor_8.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

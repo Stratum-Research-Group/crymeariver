@@ -7,6 +7,12 @@ are the exact integer roots of `x^2 - S*x + N = 0`, solved in `< 1 ms` via
 `p, q = (S ± isqrt(S^2 - 4*N)) // 2`:
 - Attack: `20/20` 2048-bit RSA moduli factored in closed form.
 - Control: Random wrong `phi` values fail (`0/20` factored).
+
+Primitive : rsa leaked phi factoring
+Technique : C400: RSA-2048 Closed-Form Factoring from Leaked phi(N)
+Target    : kind=attack, scale=library (local self-contained harness)
+Verifier  : main() assertions in c400_rsa_leaked_phi_factoring.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

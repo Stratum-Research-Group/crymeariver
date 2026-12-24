@@ -8,6 +8,12 @@ anomalous elliptic curves where `#E(F_p) = p`:
   lemma, multiplies both by `p` on `E(Z/p^2 Z)`, and extracts `d = psi(Q)/psi(P) mod p`
   where `psi(X, Y) = -X/Y mod p^2` (`5/5` discrete logs recovered).
 - Control: Non-anomalous curve (`#E(F_p) != p`) fails the p-adic lift (`0/5`).
+
+Primitive : smart anomalous ecdlp
+Technique : C516: Smart's Attack on Anomalous Elliptic Curves (#E(F_p) = p)
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c516_smart_anomalous_ecdlp.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

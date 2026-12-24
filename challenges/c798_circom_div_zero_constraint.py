@@ -5,6 +5,12 @@ C798: Circom Division-by-Zero Underconstrained R1CS Gadget
 In Circom, constraining only b * q == a without asserting b != 0
 lets a malicious prover set a = 0, b = 0, and arbitrary q.
 Control: enforcing b != 0 (IsZero(b) == 0) rejects b = 0 (0/5).
+
+Primitive : circom div zero constraint
+Technique : C798: Circom Division-by-Zero Underconstrained R1CS Gadget
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c798_circom_div_zero_constraint.py
+Control   : enforcing b != 0 (IsZero(b) == 0) rejects b = 0 (0/5).
 """
 
 from __future__ import annotations

@@ -14,6 +14,12 @@ Fix:
   Enforce unique nonces (or SIV-style synthetic nonce derivation
   `N_syn = H(K || AD || P)[:16]`) so distinct messages never share a
   sponge initial state.
+
+Primitive : acorn ascon nonce misuse state recovery
+Technique : C282: Ascon / Duplex-Sponge AEAD Nonce-Reuse Keystream Leak
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c282_acorn_ascon_nonce_misuse_state_recovery.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

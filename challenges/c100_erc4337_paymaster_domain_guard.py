@@ -3,6 +3,12 @@
 Computes a domain-separated UserOperation + Paymaster hash (binding
 entryPoint, chainId, sender, nonce, and validUntil) and verifies the
 paymaster's secp256k1 ECDSA signature.
+
+Primitive : erc4337 paymaster domain guard
+Technique : C100: ERC-4337 Paymaster domain-separated UserOperation ECDSA verification.
+Target    : kind=model, scale=library (local self-contained harness)
+Verifier  : main() assertions in c100_erc4337_paymaster_domain_guard.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

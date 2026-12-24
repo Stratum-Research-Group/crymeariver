@@ -4,6 +4,12 @@ C192: HKDF-SHA256 Domain-Separation & Key-Reuse Collision Demo.
 Demonstrates cross-protocol key collision when HKDF `info` context is omitted
 (both encryption and MAC derive identical keys), paired with distinct `info`
 domain-separation negative control.
+
+Primitive : hkdf domain separation
+Technique : C192: HKDF-SHA256 Domain-Separation & Key-Reuse Collision Demo.
+Target    : kind=model, scale=library (local self-contained harness)
+Verifier  : main() assertions in c192_hkdf_domain_separation.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

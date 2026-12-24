@@ -11,6 +11,12 @@ Demonstrates structural differential cryptanalysis on reduced-round AES:
   probability 1, `5/5` distinguished).
 - Control: Full 10-round AES-128 diffuses across all 16 bytes (`ΔC[1] == 0`
   with probability `1/256`, `0/5` distinguished).
+
+Primitive : aes128 2r structural diff
+Technique : C307: AES-128 2-Round Structural Zero-Difference (Impossible-Differential) Distinguisher
+Target    : kind=attack, scale=library (local self-contained harness)
+Verifier  : main() assertions in c307_aes128_2r_structural_diff.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

@@ -3,6 +3,12 @@
 C25: AES-ECB IND-CPA Distinguisher (Block-Repetition Leak).
 Demonstrates 100% distinguishing advantage on repeated 16-byte plaintext blocks
 under AES-ECB, paired with an AES-CBC (random IV) negative control.
+
+Primitive : aes ecb distinguisher
+Technique : C25: AES-ECB IND-CPA Distinguisher (Block-Repetition Leak).
+Target    : kind=attack, scale=library (local self-contained harness)
+Verifier  : main() assertions in c25_aes_ecb_distinguisher.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

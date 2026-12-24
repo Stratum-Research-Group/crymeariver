@@ -5,6 +5,12 @@ C762: Classic McEliece Goppa Support Leak via Reaction Oracle
 Querying crafted error vectors against a non-FO decryption oracle
 leaks the secret Goppa support positions.
 Control: FO implicit rejection masks decoding failures (0/5).
+
+Primitive : classic mceliece goppa support leak
+Technique : C762: Classic McEliece Goppa Support Leak via Reaction Oracle
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c762_classic_mceliece_goppa_support_leak.py
+Control   : FO implicit rejection masks decoding failures (0/5).
 """
 
 from __future__ import annotations

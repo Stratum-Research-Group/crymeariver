@@ -6,6 +6,12 @@ Verifies RFC 7693 BLAKE2b keyed MAC with `person` domain separation:
 - `20/20` valid MACs verify cleanly.
 - `0/20` cross-person (`b"svc-auth"` vs `b"svc-pay"`) tags collide.
 - `0/20` 1-bit tampered messages match the original MAC.
+
+Primitive : blake2b keyed mac
+Technique : C134: BLAKE2b Keyed MAC & Personalization Domain Separation
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c134_blake2b_keyed_mac.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

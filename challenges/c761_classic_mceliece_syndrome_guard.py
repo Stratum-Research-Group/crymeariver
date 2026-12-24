@@ -6,6 +6,12 @@ In Classic McEliece, decapsulation must verify wt(e) == t and H*e^T == C_0.
 Omitting the exact Hamming-weight check wt(e) == t lets an attacker submit
 low-weight / zero-weight error vectors.
 Control: strict wt(e) == t check rejects non-t-weight vectors (0/5).
+
+Primitive : classic mceliece syndrome guard
+Technique : C761: Classic McEliece Syndrome Weight & Canonical Ciphertext Guard
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c761_classic_mceliece_syndrome_guard.py
+Control   : strict wt(e) == t check rejects non-t-weight vectors (0/5).
 """
 
 from __future__ import annotations

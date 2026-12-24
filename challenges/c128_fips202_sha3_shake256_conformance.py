@@ -3,6 +3,12 @@
 C128: FIPS 202 SHA3-256 & SHAKE256 Official Empty-Input Vectors
 ===============================================================
 Verifies hashlib SHA3-256 and SHAKE256 against NIST FIPS 202 empty-string reference digests.
+
+Primitive : fips202 sha3 shake256 conformance
+Technique : C128: FIPS 202 SHA3-256 & SHAKE256 Official Empty-Input Vectors
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c128_fips202_sha3_shake256_conformance.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

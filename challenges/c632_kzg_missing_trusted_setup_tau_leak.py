@@ -15,6 +15,12 @@ Fix:
   Generate the SRS via a multi-party Powers-of-Tau ceremony where each
   participant mixes fresh CSPRNG entropy `tau_i` so `tau = prod(tau_i)`
   is unknown to any strict subset of participants (1-of-N honesty).
+
+Primitive : kzg missing trusted setup tau leak
+Technique : C632: KZG Polynomial Commitment Toxic-Waste Tau Trapdoor Forgery
+Target    : kind=model, scale=toy (local self-contained harness)
+Verifier  : main() assertions in c632_kzg_missing_trusted_setup_tau_leak.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

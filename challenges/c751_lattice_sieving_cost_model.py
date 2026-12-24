@@ -5,6 +5,12 @@ C751: Lattice Sieving (BDGL) Cost Model & BKZ Blocksize Gate
 Models BDGL lattice sieving cost 2^(0.292 * beta): when BKZ blocksize
 beta is small (e.g. beta <= 50), sieving succeeds within a 2^20 budget.
 Control: cryptographic blocksize beta >= 380 exceeds 2^110, blocking sieving (0/5).
+
+Primitive : lattice sieving cost model
+Technique : C751: Lattice Sieving (BDGL) Cost Model & BKZ Blocksize Gate
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c751_lattice_sieving_cost_model.py
+Control   : cryptographic blocksize beta >= 380 exceeds 2^110, blocking sieving (0/5).
 """
 
 from __future__ import annotations

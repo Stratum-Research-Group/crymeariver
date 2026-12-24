@@ -3,6 +3,12 @@
 C395: Williams' p + 1 Smooth-Order RSA Factoring (Lucas Sequences).
 Demonstrates factoring a 512-bit RSA modulus where p + 1 is B-smooth via
 Lucas sequence V_k(P, 1) mod N, paired with a random-prime negative control.
+
+Primitive : williams p plus 1
+Technique : C395: Williams' p + 1 Smooth-Order RSA Factoring (Lucas Sequences).
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c395_williams_p_plus_1.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

@@ -8,6 +8,12 @@ with bit-pairs at distance d, the attacker recovers the secret parity-check
 distance spectrum.
 Control: CCA2 implicit rejection (Fujisaki-Okamoto) masks decoding failures
 with pseudorandom output, yielding 0/5 recovery.
+
+Primitive : pqc mceliece gjs reaction decoding failure
+Technique : C660: Classic McEliece / QC-MDPC GJS Reaction Decoding-Failure Attack
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c660_pqc_mceliece_gjs_reaction_decoding_failure.py
+Control   : CCA2 implicit rejection (Fujisaki-Okamoto) masks decoding failures
 """
 
 from __future__ import annotations

@@ -8,6 +8,12 @@ precomputed lookup/rainbow tables:
   `20/20` unsalted SHA-256 digests in O(1) lookup time.
 - Control: Per-user 128-bit random salt + memory-hard `hashlib.scrypt`
   invalidates the precomputed table completely (`0/20` cracked).
+
+Primitive : rainbow table vs salted scrypt
+Technique : C209: Unsalted Fast-Hash Rainbow-Table Precomputation vs. Salted Memory-Hard scrypt
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c209_rainbow_table_vs_salted_scrypt.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

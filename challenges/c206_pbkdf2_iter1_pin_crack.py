@@ -6,6 +6,12 @@ Demonstrates how setting PBKDF2 `iterations=1` on a 3-digit PIN (000..999)
 allows instant offline exhaustive recovery even with a unique 16-byte salt:
 - Attack: `20/20` salted `iter=1` PIN digests cracked in < 1,000 hashes each.
 - Control: `0/20` 128-bit random secrets cracked in the same search space.
+
+Primitive : pbkdf2 iter1 pin crack
+Technique : C206: PBKDF2-HMAC-SHA256 Single-Iteration (iter=1) Low-Entropy PIN Crack
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c206_pbkdf2_iter1_pin_crack.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

@@ -3,6 +3,12 @@
 C444: Post-Quantum Cryptography (FIPS 203 ML-KEM & FIPS 204 ML-DSA) ACVP Verification.
 Computes ML-KEM and ML-DSA keyGen from ACVP seeds (d, z and xi) via kyber-py & dilithium-py
 and compares ek/dk and pk/sk byte-for-byte against NIST ACVP expectedResults.
+
+Primitive : pqc acvp
+Technique : C444: Post-Quantum Cryptography (FIPS 203 ML-KEM & FIPS 204 ML-DSA) ACVP Verification.
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c444_pqc_acvp.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

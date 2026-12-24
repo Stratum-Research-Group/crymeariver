@@ -3,6 +3,12 @@
 Shows that encrypting a small integer m with e=3 and no padding (m^3 < n)
 allows exact integer cube-root recovery, whereas cryptography's RSA-OAEP
 pads to full modulus width.
+
+Primitive : rsa e3 cube root unpadded attack
+Technique : C386: RSA e=3 unpadded cube-root attack vs RSA-OAEP padding.
+Target    : kind=attack, scale=library (local self-contained harness)
+Verifier  : main() assertions in c386_rsa_e3_cube_root_unpadded_attack.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

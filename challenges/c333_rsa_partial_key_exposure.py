@@ -2,6 +2,12 @@
 
 Demonstrates that leaking the low k bits of d (d mod 2^k) determines
 (p + q) mod 2^k via e*d - 1 = k_phi * (N - (p + q) + 1) mod 2^k.
+
+Primitive : rsa partial key exposure
+Technique : C333: RSA partial key exposure (d LSBs) attack.
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c333_rsa_partial_key_exposure.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

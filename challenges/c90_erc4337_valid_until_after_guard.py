@@ -2,6 +2,12 @@
 """
 C90 [MODEL]: ERC-4337 EntryPoint `validAfter` / `validUntil` Time-Range Guard.
 Verifies block.timestamp falls within [validAfter, validUntil] (0 = unbounded).
+
+Primitive : erc4337 valid until after guard
+Technique : C90 [MODEL]: ERC-4337 EntryPoint `validAfter` / `validUntil` Time-Range Guard.
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c90_erc4337_valid_until_after_guard.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

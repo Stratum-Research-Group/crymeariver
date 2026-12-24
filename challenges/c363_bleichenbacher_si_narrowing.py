@@ -7,6 +7,12 @@ Demonstrates Bleichenbacher's (CRYPTO 1998) adaptive interval-narrowing step:
   multipliers `s_i` such that `(m * s_i) mod N in [2B, 3B - 1]` shrinks the
   candidate interval `[a, b]` by `> 99%` (`5/5` narrowed to `< 1%` width).
 - Control: Implicit-rejection RSA-KEM / OAEP leaks `0` interval bits (`0/5`).
+
+Primitive : bleichenbacher si narrowing
+Technique : C363: RSA-PKCS#1 v1.5 Bleichenbacher Adaptive `s_i` Interval-Narrowing Step
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c363_bleichenbacher_si_narrowing.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

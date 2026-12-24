@@ -8,6 +8,12 @@ Demonstrates why NIST SP 800-38D forbids short authentication tags:
   (`5/5` forged).
 - Control: Full 128-bit AEAD tag (`2^128` space) yields `0/5` forgeries under
   the same query budget.
+
+Primitive : aead tag truncation amp
+Technique : C273: AEAD Tag-Truncation Forgery Amplification (12-Bit Tag vs. 128-Bit Tag)
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c273_aead_tag_truncation_amp.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

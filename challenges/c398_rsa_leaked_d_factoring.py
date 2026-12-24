@@ -8,6 +8,12 @@ squaring of `g^t mod N` finds a non-trivial square root of `1 mod N` with
 probability >= 1/2 per trial, factoring 1024-bit `N` via `gcd(x - 1, N)`:
 - Attack: `20/20` 1024-bit moduli factored from `(N, e, d)`.
 - Control: Random wrong `d` fails to factor (`0/20`).
+
+Primitive : rsa leaked d factoring
+Technique : C398: RSA Factoring from Leaked (N, e, d) via Square-Root of Unity
+Target    : kind=attack, scale=library (local self-contained harness)
+Verifier  : main() assertions in c398_rsa_leaked_d_factoring.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

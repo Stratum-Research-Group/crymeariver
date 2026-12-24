@@ -8,6 +8,12 @@ Demonstrates why signature verifiers MUST explicitly reject the identity point
   `g^0 == 1 * 1^c` for *any* message (`20/20` bypassed).
 - Control: Explicit `pk != 1 and R != 1 and 1 <= s < Q` validation rejects
   `100%` of degenerate identity signatures (`0/20`).
+
+Primitive : schnorr identity point bypass
+Technique : C529: Schnorr / EdDSA Missing Identity-Point Rejection (`R = O`, `pk = O`, `s = 0`)
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c529_schnorr_identity_point_bypass.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

@@ -7,6 +7,12 @@ a small 12-bit unknown suffix (e.g., a 4-digit PIN or short OTP), an attacker
 without the private key recovers the suffix directly by testing pow(prefix + s, 3, n):
 - Attack: `20/20` 12-bit suffixes recovered from textbook RSA e=3 ciphertexts.
 - Control: `0/20` recovered when RSA-OAEP randomized padding is used.
+
+Primitive : rsa small e coppersmith pad
+Technique : C455: RSA e=3 Known-Prefix Short-Suffix Recovery
+Target    : kind=attack, scale=library (local self-contained harness)
+Verifier  : main() assertions in c455_rsa_small_e_coppersmith_pad.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

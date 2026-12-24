@@ -11,6 +11,12 @@ an independent random scalar `z_i`:
   accepts (`20/20` forged batches).
 - Control: Multiplying each equation by random 128-bit weights `z_1, z_2`
   rejects `100%` of cancelled forgeries (`0/20`).
+
+Primitive : batch verify rogue cancellation
+Technique : C588: Schnorr / EdDSA Batch-Verification Rogue Cancellation (Missing Random Weights)
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c588_batch_verify_rogue_cancellation.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

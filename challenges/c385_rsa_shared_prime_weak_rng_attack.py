@@ -3,6 +3,12 @@
 Demonstrates that two RSA moduli sharing a prime factor due to weak/seeded
 RNG are factored in O(log n) via math.gcd(n1, n2), whereas distinct
 CSPRNG-generated primes yield gcd == 1.
+
+Primitive : rsa shared prime weak rng attack
+Technique : C385: RSA shared-prime weak RNG factoring attack.
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c385_rsa_shared_prime_weak_rng_attack.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

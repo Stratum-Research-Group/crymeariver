@@ -3,6 +3,12 @@
 C552: RFC 7748 X448 Key Exchange Conformance & Low-Order Rejection
 ==================================================================
 Verifies OpenSSL X448 Diffie-Hellman agreement and rejection of all-zero low-order public key.
+
+Primitive : rfc7748 x448 conformance
+Technique : C552: RFC 7748 X448 Key Exchange Conformance & Low-Order Rejection
+Target    : kind=model, scale=library (local self-contained harness)
+Verifier  : main() assertions in c552_rfc7748_x448_conformance.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

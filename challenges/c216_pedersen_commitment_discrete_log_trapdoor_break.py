@@ -13,6 +13,12 @@ Fix:
   Generate `h` via a verifiable nothing-up-my-sleeve hash-to-group
   construction `h = H_G("PEDERSEN-H-v1")` whose discrete log relative
   to `g` is unknown to every party.
+
+Primitive : pedersen commitment discrete log trapdoor break
+Technique : C216: Pedersen Commitment Known-Trapdoor (log_g h) Binding Break
+Target    : kind=model, scale=toy (local self-contained harness)
+Verifier  : main() assertions in c216_pedersen_commitment_discrete_log_trapdoor_break.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

@@ -2,6 +2,12 @@
 
 Models Manger's adaptive chosen-ciphertext interval narrowing using
 c' = c * f^e mod n and an oracle distinguishing m' >= B from m' < B.
+
+Primitive : manger oaep b oracle
+Technique : C334: Manger's RSA-OAEP B-oracle attack vs constant-time uniform error.
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c334_manger_oaep_b_oracle.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

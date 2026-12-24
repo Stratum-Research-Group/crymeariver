@@ -14,6 +14,12 @@ Vulnerable behavior:
 Fix:
   Use twist-secure curves (e.g., Curve25519 whose twist order is `4 * q'`
   for a 253-bit prime `q'`) or validate on-curve membership + prime subgroup.
+
+Primitive : ecdh twist security invalid curve leak
+Technique : C541: Extracting an ECC Private Key Using Points NOT on the Curve (Quadratic Twist)
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c541_ecdh_twist_security_invalid_curve_leak.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

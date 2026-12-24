@@ -3,6 +3,12 @@
 C131: Three Cryptanalytic Space Probes on SHA-1 (Differential, Algebraic, Grover).
 Shows why 1-round SHA-1 has structure while 80-round SHA-1 flattens,
 and simulates Grover amplitude amplification on a 10-bit target.
+
+Primitive : sha1 space probes
+Technique : C131: Three Cryptanalytic Space Probes on SHA-1 (Differential, Algebraic, Grover).
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c131_sha1_space_probes.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

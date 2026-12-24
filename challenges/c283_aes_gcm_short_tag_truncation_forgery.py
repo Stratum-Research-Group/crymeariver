@@ -12,6 +12,12 @@ Vulnerable behavior:
 Fix:
   Always enforce full 128-bit AES-GCM authentication tags (never truncate
   tags below 96/128 bits).
+
+Primitive : aes gcm short tag truncation forgery
+Technique : C283: Truncated AES-GCM Tag Forgery (Ferguson's Attack Principle)
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c283_aes_gcm_short_tag_truncation_forgery.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

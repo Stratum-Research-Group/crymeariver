@@ -5,6 +5,12 @@ C745: BIKE MDPC Decoder Iteration-Count Timing Leak
 In BIKE's BGF bit-flipping decoder, early exit when syndrome == 0
 leaks iteration count, correlating with secret parity-check overlap.
 Control: fixed-iteration constant-time BGF decoder leaks 0 timing bits (0/5).
+
+Primitive : bike mdpc decoder iteration leak
+Technique : C745: BIKE MDPC Decoder Iteration-Count Timing Leak
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c745_bike_mdpc_decoder_iteration_leak.py
+Control   : fixed-iteration constant-time BGF decoder leaks 0 timing bits (0/5).
 """
 
 from __future__ import annotations

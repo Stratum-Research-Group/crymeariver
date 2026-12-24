@@ -7,6 +7,12 @@ When a one-time pad key `K` is reused across two messages `P1` and `P2`:
 `C1 ^ C2` reveals the exact offset where `P2`'s corresponding slice is clean
 ASCII, recovering the hidden target word (`20/20` recovered):
 - Control: Independent one-time pads (`K1 != K2`) yield `0/20` recoveries.
+
+Primitive : otp crib drag recovery
+Technique : C93: Two-Time-Pad (OTP Key Reuse) Automated Crib-Dragging Attack
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c93_otp_crib_drag_recovery.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

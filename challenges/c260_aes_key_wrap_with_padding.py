@@ -7,6 +7,12 @@ Verifies RFC 5649 AES-256 Key Wrap with Padding (`aes_key_wrap_with_padding` /
 `1..20` bytes):
 - `20/20` exact wrap/unwrap round-trips.
 - `0/20` 1-bit wrapped-key tamper bypasses (`InvalidUnwrap`).
+
+Primitive : aes key wrap with padding
+Technique : C260: RFC 5649 AES Key Wrap with Padding (Non-Aligned Key Lengths)
+Target    : kind=model, scale=library (local self-contained harness)
+Verifier  : main() assertions in c260_aes_key_wrap_with_padding.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

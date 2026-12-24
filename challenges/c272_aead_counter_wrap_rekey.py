@@ -8,6 +8,12 @@ from a narrow counter without enforcing a rekey limit before overflow:
   `(K, N=0)` on packet 65536, leaking `P_0 ^ P_65536` (`20/20` keystream leaks).
 - Control: Enforcing a strict rekey limit (`seq < 0xFFFF`) before wrap-around
   rotates the key and prevents nonce reuse (`0/20`).
+
+Primitive : aead counter wrap rekey
+Technique : C272: AEAD Transport 16-Bit Sequence-Counter Nonce Wrap-Around vs. Rekey Limit
+Target    : kind=model, scale=library (local self-contained harness)
+Verifier  : main() assertions in c272_aead_counter_wrap_rekey.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

@@ -17,6 +17,12 @@ Vulnerable behavior:
 Fix:
   Always use full 10-round AES-128 (or 14-round AES-256), never reduced-round
   variants.
+
+Primitive : aes impossible differential 4round distinguisher
+Technique : C39: 4-Round AES Impossible Differential Distinguisher
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c39_aes_impossible_differential_4round_distinguisher.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

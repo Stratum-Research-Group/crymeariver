@@ -3,6 +3,12 @@
 Shows across 5 seeded WOTS+ message digit vectors that without the checksum
 sum(w - 1 - d_i), advancing a digit d_i -> d_i + 1 is trivially forged,
 whereas including the checksum forces a checksum digit to decrease.
+
+Primitive : slhdsa wots checksum omission attack
+Technique : C225: SLH-DSA (SPHINCS+) WOTS+ checksum omission forgery attack.
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c225_slhdsa_wots_checksum_omission_attack.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

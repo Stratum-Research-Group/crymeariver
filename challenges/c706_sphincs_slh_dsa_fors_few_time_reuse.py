@@ -5,6 +5,12 @@ C706: SPHINCS+ / SLH-DSA FORS Few-Time Reuse Degradation
 Reusing a FORS keypair across many messages reveals enough secret leaves
 per tree that a new message's FORS indices are covered by revealed leaves.
 Control: single-use FORS keypair prevents subset coverage (0/5).
+
+Primitive : sphincs slh dsa fors few time reuse
+Technique : C706: SPHINCS+ / SLH-DSA FORS Few-Time Reuse Degradation
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c706_sphincs_slh_dsa_fors_few_time_reuse.py
+Control   : single-use FORS keypair prevents subset coverage (0/5).
 """
 
 from __future__ import annotations

@@ -11,6 +11,12 @@ aggregation (without Proof-of-Possession):
   for `{victim, attacker}` on any message (`20/20`).
 - Control: Requiring a valid Proof-of-Possession (Schnorr PoP proving knowledge
   of `log_g(pk)`) rejects the rogue key (`0/20` accepted).
+
+Primitive : bls rogue key aggregate forgery
+Technique : C639: BLS Aggregate Signature Rogue-Key Forgery vs. Proof-of-Possession (PoP)
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c639_bls_rogue_key_aggregate_forgery.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

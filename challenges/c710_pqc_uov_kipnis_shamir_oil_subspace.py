@@ -5,6 +5,12 @@ C710: PQC UOV Kipnis-Shamir Oil-Subspace Recovery
 Balanced UOV (v < 2*o) exposes the oil subspace O as an invariant
 subspace of P_1^{-1} P_2 (Kipnis-Shamir).
 Control: unbalanced UOV (v >= 2*o) blocks Kipnis-Shamir recovery (0/5).
+
+Primitive : pqc uov kipnis shamir oil subspace
+Technique : C710: PQC UOV Kipnis-Shamir Oil-Subspace Recovery
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c710_pqc_uov_kipnis_shamir_oil_subspace.py
+Control   : unbalanced UOV (v >= 2*o) blocks Kipnis-Shamir recovery (0/5).
 """
 
 from __future__ import annotations

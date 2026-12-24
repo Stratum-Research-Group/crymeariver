@@ -8,6 +8,12 @@ catastrophically leak the secret key `s_1` if the masking vector `y` is reused:
   sharing `y` with distinct challenges `c_1 != c_2`, subtracting cancels `y`:
   `s_1 = (z_1 - z_2) * (c_1 - c_2)^{-1} (mod q)` (`10/10` secret vectors recovered).
 - Control: Fresh independent masking vectors `y_1 != y_2` yield `0/10` recoveries.
+
+Primitive : mldsa nonce reuse recovery
+Technique : C268: Dilithium / ML-DSA Masking-Nonce Reuse Secret-Key Recovery
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c268_mldsa_nonce_reuse_recovery.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

@@ -3,6 +3,12 @@
 Demonstrates across 5 seeded EIP-1967-style slot names that naive slot 0
 collides with an implementation contract's owner at slot 0, whereas
 H(label) - 1 avoids collision.
+
+Primitive : delegatecall storage collision attack
+Technique : C152: EVM delegatecall proxy storage-slot collision attack.
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c152_delegatecall_storage_collision_attack.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

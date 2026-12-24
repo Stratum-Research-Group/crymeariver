@@ -6,6 +6,12 @@ Models Stern's ISD collision search on a binary linear code syndrome
 s = H * e^T: partitioning columns into (X, Y) and colliding
 H_X * e_X == s ^ (H_Y * e_Y) recovers low-weight error e.
 Control: mismatched syndrome outside the low-weight coset yields 0/5.
+
+Primitive : mceliece stern isd complexity
+Technique : C742: Classic McEliece Stern Information-Set Decoding (ISD)
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c742_mceliece_stern_isd_complexity.py
+Control   : mismatched syndrome outside the low-weight coset yields 0/5.
 """
 
 from __future__ import annotations

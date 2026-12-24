@@ -8,6 +8,12 @@ integrity protection:
   corrupted/swapped plaintext without raising any authentication error (`20/20`).
 - Control: AEAD-authenticated sector encryption (AES-GCM bound to sector_id
   AAD) rejects `100%` of swapped or modified sectors (`0/20`).
+
+Primitive : aes xts sector swap malleability
+Technique : C274: AES-XTS Disk-Encryption Tweak-Reuse Block-Swapping Malleability vs. AEAD
+Target    : kind=model, scale=library (local self-contained harness)
+Verifier  : main() assertions in c274_aes_xts_sector_swap_malleability.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

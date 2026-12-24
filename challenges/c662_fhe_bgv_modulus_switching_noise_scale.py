@@ -7,6 +7,12 @@ c_new == c_old (mod t) so that decryption c_0 + c_1*s == m (mod t) holds.
 Omitting the t-congruence in rounding corrupts decryption and leaks the
 secret key s from the rounding residual.
 Control: t-congruent modulus switching preserves m mod t (0/5).
+
+Primitive : fhe bgv modulus switching noise scale
+Technique : C662: FHE BGV Modulus-Switching Noise-Scale Congruence Attack
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c662_fhe_bgv_modulus_switching_noise_scale.py
+Control   : t-congruent modulus switching preserves m mod t (0/5).
 """
 
 from __future__ import annotations

@@ -2,6 +2,12 @@
 
 Rejects JWT headers containing untrusted 'jku' URLs or inline 'jwk' keys,
 pinning Ed25519 verification strictly to a pre-configured local keyring.
+
+Primitive : jwt jku ssrf jwk injection attack
+Technique : C226: JWT jku SSRF and embedded jwk header injection attack.
+Target    : kind=attack, scale=library (local self-contained harness)
+Verifier  : main() assertions in c226_jwt_jku_ssrf_jwk_injection_attack.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

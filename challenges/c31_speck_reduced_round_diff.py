@@ -9,6 +9,12 @@ which flips only the MSB of the modular addition with probability 1 (no carry
 out of bit 15), producing exact output difference `(0x8000, 0x8000)`:
 - Attack: `20/20` 1-round Speck32/64 pairs match `(0x8000, 0x8000)`.
 - Control: `0/20` full 22-round Speck32/64 pairs match the differential.
+
+Primitive : speck reduced round diff
+Technique : C31: Reduced-Round (1-Round) Speck32/64 Differential Distinguisher
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c31_speck_reduced_round_diff.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

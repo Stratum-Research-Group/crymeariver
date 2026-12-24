@@ -9,6 +9,12 @@ nothing-up-my-sleeve (NUMS) hash-to-curve so `log_g(h)` is unknown:
   computing `r' = (r + (m - m') * alpha^{-1}) mod q` (`20/20` equivocated).
 - Control: Without knowing `log_g(h)` (NUMS generator), guessing `r'` fails
   the commitment opening check (`0/20`).
+
+Primitive : pedersen trapdoor equivocation
+Technique : C208: Pedersen Commitment Binding Break via Known Discrete-Log Trapdoor
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c208_pedersen_trapdoor_equivocation.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

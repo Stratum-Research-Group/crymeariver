@@ -3,6 +3,12 @@
 Recovers m1 from c1 = m1^3 mod n and c2 = (m1 + 1)^3 mod n via the
 Franklin-Reiter algebraic relation m1 = (c2 + 2*c1 - 1) / (c2 - c1 + 2) mod n
 for e=3, and contrasts with randomized RSA-OAEP.
+
+Primitive : franklin reiter linear pad
+Technique : C443: Franklin-Reiter related-message attack (e=3, m2 = m1 + 1).
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c443_franklin_reiter_linear_pad.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

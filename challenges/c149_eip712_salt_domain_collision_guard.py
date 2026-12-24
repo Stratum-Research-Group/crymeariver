@@ -3,6 +3,12 @@
 Computes an EIP-712 domain separator binding name, version, chainId,
 verifyingContract, and salt, signs a typed message with secp256k1 ECDSA, and
 rejects cross-chain or salt-mismatched domain replay.
+
+Primitive : eip712 salt domain collision guard
+Technique : C149: EIP-712 domain separator with salt and cross-chain ECDSA verification.
+Target    : kind=model, scale=library (local self-contained harness)
+Verifier  : main() assertions in c149_eip712_salt_domain_collision_guard.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

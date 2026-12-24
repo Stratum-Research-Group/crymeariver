@@ -7,6 +7,12 @@ a 12-bit slot holds `[0, 4095]` while `Q = 3329`. Without the modulus check
 `c < Q`, a non-canonical coefficient `c_bad = c + Q` (`< 4096`) decodes to
 the same residue `c_bad mod Q == c`, enabling malleable/non-canonical `ek`
 acceptance. Enforcing `all(c < Q for c in coeffs)` rejects `c_bad` 100%.
+
+Primitive : mlkem fips203 modulus check
+Technique : C691: ML-KEM FIPS 203 Encapsulation Key Modulus Check Bypass
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c691_mlkem_fips203_modulus_check.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

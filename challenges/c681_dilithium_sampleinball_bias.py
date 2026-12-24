@@ -6,6 +6,12 @@ In Dilithium, SampleInBall samples tau +/-1 coefficients via Fisher-Yates.
 Using biased modulo reduction (byte % (i + 1)) instead of rejection
 sampling skews the challenge distribution when (i + 1) does not divide 256.
 Control: rejection sampling eliminates modulo bias (0/5).
+
+Primitive : dilithium sampleinball bias
+Technique : C681: Dilithium / ML-DSA SampleInBall Modulo-Bias Guard
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c681_dilithium_sampleinball_bias.py
+Control   : rejection sampling eliminates modulo bias (0/5).
 """
 
 from __future__ import annotations

@@ -10,6 +10,12 @@ Demonstrates why Blind-RSA clients MUST sample a fresh random blinding factor
   `(m_1, m_2)` back to the signing session with `100%` certainty (`20/20`).
 - Control: Fresh independent blinding factors `r_1 != r_2` make `b_1 * b_2^{-1}`
   statistically independent of `m_1 * m_2^{-1}` (`0/20` linked).
+
+Primitive : blind rsa factor reuse link
+Technique : C357: Blind-RSA (RFC 9474) Unlinkability Break on Blinding-Factor Reuse
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c357_blind_rsa_factor_reuse_link.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

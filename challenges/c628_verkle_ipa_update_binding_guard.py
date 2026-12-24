@@ -6,6 +6,12 @@ In a Verkle tree using Pedersen/IPA vector commitments C = prod_i G_i^{v_i},
 updating leaf i by delta_v must update the node commitment by G_i^{delta_v}.
 If a verifier checks against the wrong basis G_0 or skips the homomorphic
 update equation, an attacker can forge arbitrary leaf-update transitions.
+
+Primitive : verkle ipa update binding guard
+Technique : C628: Verkle-Tree IPA Commitment-Update Binding Guard
+Target    : kind=attack, scale=toy (local self-contained harness)
+Verifier  : main() assertions in c628_verkle_ipa_update_binding_guard.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

@@ -9,6 +9,12 @@ probability 1 through the first Feistel update (`dv0_out == 0x80000000` after
 of v0's output difference deterministic with probability 1 on 1-round XTEA):
 - Attack: `20/20` 1-round XTEA pairs distinguished deterministically.
 - Control: `0/20` full 64-round XTEA pairs exhibit the differential invariant.
+
+Primitive : xtea reduced round diff
+Technique : C29: Reduced-Round (2-Round) XTEA Differential Distinguisher
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c29_xtea_reduced_round_diff.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

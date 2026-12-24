@@ -7,6 +7,12 @@ SHA-256):
 - Requesting `8,160` bytes succeeds and produces `8,160` bytes of OKM.
 - Requesting `8,161` bytes is cleanly rejected with `ValueError` (preventing
   1-byte counter wrap-around).
+
+Primitive : hkdf expand limit
+Technique : C197: RFC 5869 HKDF-SHA256 Output Length Limit (255 * HashLen)
+Target    : kind=model, scale=library (local self-contained harness)
+Verifier  : main() assertions in c197_hkdf_expand_limit.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

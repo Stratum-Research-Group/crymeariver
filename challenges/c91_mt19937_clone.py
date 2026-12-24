@@ -2,6 +2,12 @@
 """
 C91: MT19937 State Cloning (Weak Randomness, 100/100 future outputs predicted).
 Untempers 624 consecutive 32-bit outputs from Python's random.Random to clone state.
+
+Primitive : mt19937 clone
+Technique : C91: MT19937 State Cloning (Weak Randomness, 100/100 future outputs predicted).
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c91_mt19937_clone.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

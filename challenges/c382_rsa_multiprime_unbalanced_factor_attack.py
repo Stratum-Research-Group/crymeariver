@@ -3,6 +3,12 @@
 Demonstrates that an unbalanced multi-prime RSA modulus N = p * q * r with
 a small prime factor r is trivially factored by trial division, whereas
 balanced prime bitlengths resist small-factor attacks.
+
+Primitive : rsa multiprime unbalanced factor attack
+Technique : C382: RSA multi-prime unbalanced factor attack.
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c382_rsa_multiprime_unbalanced_factor_attack.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

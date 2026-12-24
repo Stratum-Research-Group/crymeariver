@@ -3,6 +3,12 @@
 C147: Wycheproof RSA-PSS SHA-256 Real-Library Conformance
 =========================================================
 Verifies OpenSSL RSA-2048 PSS-SHA256 signing, verification, and message/signature tamper rejection.
+
+Primitive : wycheproof rsa pss sha256 conformance
+Technique : C147: Wycheproof RSA-PSS SHA-256 Real-Library Conformance
+Target    : kind=model, scale=library (local self-contained harness)
+Verifier  : main() assertions in c147_wycheproof_rsa_pss_sha256_conformance.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

@@ -3,6 +3,12 @@
 Models Multiplicative-to-Additive (MtA) share conversion a * b = alpha + beta mod Q
 with consistency verification against public commitments, aborting when a
 malicious party injects an out-of-range or inconsistent beta share.
+
+Primitive : threshold ecdsa mta abort guard
+Technique : C554: Threshold ECDSA MtA share conversion and abort-on-fault guard.
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c554_threshold_ecdsa_mta_abort_guard.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

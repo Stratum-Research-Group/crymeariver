@@ -7,6 +7,12 @@ same 16-byte prefix produce identical first ciphertext blocks `C234[0] == C2[0]`
 breaking IND-CPA confidentiality:
 - Attack: `20/20` static-IV CBC pairs with shared prefix distinguished.
 - Control: `0/20` random-IV CBC pairs produce identical first ciphertext blocks.
+
+Primitive : aes cbc iv reuse prefix leak
+Technique : C32: AES-CBC Static-IV Common-Prefix Distinguisher
+Target    : kind=attack, scale=library (local self-contained harness)
+Verifier  : main() assertions in c32_aes_cbc_iv_reuse_prefix_leak.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

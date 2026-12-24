@@ -3,6 +3,12 @@
 C543: BIP-340 / Taproot Odd-Y Point Negation Key-Tweak Mismatch
 ===============================================================
 BIP-340 x-only public keys implicitly require even Y; forgetting to negate `d` when `P.y` is odd produces invalid signatures; fix: always normalize `d = n - d` when `P.y % 2 == 1`.
+
+Primitive : schnorr taproot tweak missing even y
+Technique : C543: BIP-340 / Taproot Odd-Y Point Negation Key-Tweak Mismatch
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c543_schnorr_taproot_tweak_missing_even_y.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

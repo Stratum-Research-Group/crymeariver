@@ -8,6 +8,12 @@ Demonstrates CVE-2022-21449 ("Psychic Signatures") style ECDSA bypass:
   signatures on arbitrary messages without the private key (`20/20` forged).
 - Control: Strict FIPS 186-4 range check (`1 <= r < n` and `1 <= s < n`)
   rejects `20/20` zero-signature forgeries (`0/20`).
+
+Primitive : ecdsa zero sig bypass
+Technique : C511: ECDSA r=0 / s=0 Signature Verification Bypass (Psychic Signatures)
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c511_ecdsa_zero_sig_bypass.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

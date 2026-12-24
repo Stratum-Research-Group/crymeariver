@@ -6,6 +6,12 @@ Models 2D lattice reduction `(N, 0), (a, X)` with Lovasz `delta`:
 for `X < sqrt(N)` (`delta = 0.99`), Gauss/LLL reduction finds a short
 vector `||u|| < N` on 5/5 trials. Above the `X >= N` boundary, even
 reduced vectors have `||u|| >= N` (`0/5` control).
+
+Primitive : lll delta sweep root boundary
+Technique : C468: LLL Delta-Parameter Sweep & Coppersmith Root Boundary
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c468_lll_delta_sweep_root_boundary.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

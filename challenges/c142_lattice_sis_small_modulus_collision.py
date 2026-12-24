@@ -9,6 +9,12 @@ short difference `||x_1 - x_2||_inf <= 1` on an under-parameterized SIS instance
   in `<= 600` samples (`5/5` collisions found).
 - Control: SHA-256 (256-bit output) yields `0/5` collisions under the same
   600-sample budget.
+
+Primitive : lattice sis small modulus collision
+Technique : C142: Post-Quantum Lattice SIS (Short Integer Solution) Collision on Small Modulus
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c142_lattice_sis_small_modulus_collision.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

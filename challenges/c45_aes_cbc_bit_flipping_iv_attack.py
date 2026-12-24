@@ -3,6 +3,12 @@
 Encrypts a structured plaintext with cryptography's AES-128-CBC, flips IV
 bytes to alter the decrypted first block without the key, and contrasts with
 AESGCM authentication rejecting any IV/ciphertext tampering.
+
+Primitive : aes cbc bit flipping iv attack
+Technique : C45: AES-CBC IV bit-flipping attack vs authenticated AES-GCM.
+Target    : kind=attack, scale=library (local self-contained harness)
+Verifier  : main() assertions in c45_aes_cbc_bit_flipping_iv_attack.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

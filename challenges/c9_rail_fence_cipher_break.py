@@ -6,6 +6,12 @@ Recovers unknown rail-fence depths (2..12) and full plaintexts automatically
 by enumerating rail depths and matching a known crib (`AUTH_APPROVED`):
 - Attack: `20/20` rail-fence ciphertexts broken 100%.
 - Control: `0/20` ChaCha20 ciphertexts match the crib at any rail depth.
+
+Primitive : rail fence cipher break
+Technique : C9: Rail-Fence Transposition Cipher Automated Crib Break
+Target    : kind=attack, scale=library (local self-contained harness)
+Verifier  : main() assertions in c9_rail_fence_cipher_break.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

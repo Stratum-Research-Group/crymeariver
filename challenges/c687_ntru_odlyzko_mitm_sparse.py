@@ -6,6 +6,12 @@ For a sparse ternary NTRU secret f = f1 + f2 with small weight,
 splitting f into two halves and matching f1 * h == -f2 * h (mod q)
 in a hash table recovers f in O(sqrt(search_space)).
 Control: mismatched/wrong public key h yields 0/5 collisions.
+
+Primitive : ntru odlyzko mitm sparse
+Technique : C687: NTRU Odlyzko Meet-in-the-Middle Sparse Ternary Key Recovery
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c687_ntru_odlyzko_mitm_sparse.py
+Control   : mismatched/wrong public key h yields 0/5 collisions.
 """
 
 from __future__ import annotations

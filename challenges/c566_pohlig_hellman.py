@@ -2,6 +2,12 @@
 """
 C566: Pohlig-Hellman Discrete Log on Smooth-Order Multiplicative Group (50 seeded trials).
 Recovers x from g^x = h (mod p) when p - 1 factors into small primes.
+
+Primitive : pohlig hellman
+Technique : C566: Pohlig-Hellman Discrete Log on Smooth-Order Multiplicative Group (50 seeded trials).
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c566_pohlig_hellman.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

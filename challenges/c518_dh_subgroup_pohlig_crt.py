@@ -9,6 +9,12 @@ modulus `p` is NOT a safe prime (`p - 1` has multiple small prime factors):
   exact private key `x` (`5/5` keys recovered).
 - Control: Safe prime `p = 2q + 1` with subgroup validation (`y^q == 1 mod p`
   and `y != 1`) rejects all small-order confinement points (`0/5`).
+
+Primitive : dh subgroup pohlig crt
+Technique : C518: Diffie-Hellman Small-Subgroup Confinement + Pohlig-Hellman CRT Recovery
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c518_dh_subgroup_pohlig_crt.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

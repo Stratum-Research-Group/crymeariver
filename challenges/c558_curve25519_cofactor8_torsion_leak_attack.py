@@ -3,6 +3,12 @@
 Verifies RFC 7748 Section 6.1 X25519 key-exchange vector, shows that
 unclamped scalar multiplication by an order-8 torsion point leaks (s mod 8),
 and confirms cryptography's X25519PrivateKey rejects low-order points.
+
+Primitive : curve25519 cofactor8 torsion leak attack
+Technique : C558: Curve25519 cofactor-8 torsion leak vs RFC 7748 clamped X25519 guard.
+Target    : kind=attack, scale=library (local self-contained harness)
+Verifier  : main() assertions in c558_curve25519_cofactor8_torsion_leak_attack.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

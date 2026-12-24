@@ -5,6 +5,12 @@ C625: SQIsign Quaternion Norm-Equation & Backtracking Guard
 SQIsign responses represent non-backtracking walks of exact degree l^e
 on a supersingular isogeny graph. Omitting the backtracking or norm
 check lets an attacker pad a shorter walk with (s, -s) detours.
+
+Primitive : sqisign quaternion norm guard
+Technique : C625: SQIsign Quaternion Norm-Equation & Backtracking Guard
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c625_sqisign_quaternion_norm_guard.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

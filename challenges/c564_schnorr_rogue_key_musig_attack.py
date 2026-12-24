@@ -3,6 +3,12 @@
 Demonstrates that naive Schnorr public-key product aggregation allows
 X_evil = g^r * X_1^-1, whereas MuSig2 coefficient weighting a_i = H(L, X_i)
 prevents rogue-key cancellation.
+
+Primitive : schnorr rogue key musig attack
+Technique : C564: Schnorr MuSig rogue-key attack vs MuSig2 key-aggregation coefficients.
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c564_schnorr_rogue_key_musig_attack.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

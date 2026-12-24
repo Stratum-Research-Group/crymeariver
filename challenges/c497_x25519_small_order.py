@@ -4,6 +4,12 @@ C497: X25519 / Ed25519 Small-Order Point (Cofactor-8 Torsion) Check.
 Demonstrates how a low-order point (order 1/2/4/8) on Curve25519 collapses
 ECDH shared secrets to all-zero (0x00*32), paired with RFC 7748 all-zero
 shared-secret rejection control.
+
+Primitive : x25519 small order
+Technique : C497: X25519 / Ed25519 Small-Order Point (Cofactor-8 Torsion) Check.
+Target    : kind=model, scale=library (local self-contained harness)
+Verifier  : main() assertions in c497_x25519_small_order.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

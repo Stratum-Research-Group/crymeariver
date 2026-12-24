@@ -9,6 +9,12 @@ Hashing multiple variable-length fields by flat concatenation
   concatenation `SHA-256(a + b)`.
 - Control: `0/20` collide under length-prefixed encoding
   `SHA-256(len(a) || a || len(b) || b)`.
+
+Primitive : sha256 concat field confusion
+Technique : C139: SHA-256 Flat-Concatenation Multi-Field Hash Ambiguity
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c139_sha256_concat_field_confusion.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

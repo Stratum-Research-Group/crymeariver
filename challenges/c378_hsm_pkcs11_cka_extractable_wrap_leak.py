@@ -6,6 +6,12 @@ End-to-end signed-envelope simulation demonstrating acceptance of an
 unvalidated claim (`USAGE=WRAP+DECRYPT`) when only the outer cryptographic
 signature is checked, vs. strict policy + signature verification accepting
 only `USAGE=WRAP_ONLY`.
+
+Primitive : hsm pkcs11 cka extractable wrap leak
+Technique : C378: PKCS#11 HSM CKA_WRAP + CKA_DECRYPT Key-Extraction Conflict
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c378_hsm_pkcs11_cka_extractable_wrap_leak.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

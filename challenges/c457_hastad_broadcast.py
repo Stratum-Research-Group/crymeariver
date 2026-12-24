@@ -2,6 +2,12 @@
 """
 C457: Hastad Broadcast Attack (e=3, k=3 recipients, 2048-bit moduli, 200 seeds)
 plus RSA-OAEP padded negative control (0/200 recovered).
+
+Primitive : hastad broadcast
+Technique : C457: Hastad Broadcast Attack (e=3, k=3 recipients, 2048-bit moduli, 200 seeds)
+Target    : kind=attack, scale=library (local self-contained harness)
+Verifier  : main() assertions in c457_hastad_broadcast.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

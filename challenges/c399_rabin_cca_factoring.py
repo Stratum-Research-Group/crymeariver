@@ -9,6 +9,12 @@ quadratic residue has 4 square roots `{±a, ±b}` mod `N`.
   and `gcd(r - x, N)` immediately factors 1024-bit `N` (`20/20` factored).
 - Control: A redundancy-checking oracle rejects random `r^2 mod N` inputs that
   lack a valid 64-bit magic suffix (`0/20` factored).
+
+Primitive : rabin cca factoring
+Technique : C399: Rabin (e = 2) Chosen-Ciphertext Factoring Attack
+Target    : kind=attack, scale=library (local self-contained harness)
+Verifier  : main() assertions in c399_rabin_cca_factoring.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

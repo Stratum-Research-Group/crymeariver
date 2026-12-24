@@ -7,6 +7,12 @@ When two RSA keys `(N1, e1)` and `(N2, e2)` with distinct public exponents
 recovers both private keys `d1` and `d2` and decrypts ciphertexts under `N2`:
 - Attack: `20/20` ciphertexts under `N2` decrypted via shared-prime GCD.
 - Control: `0/20` independent-prime key pairs yield a non-trivial GCD.
+
+Primitive : rsa reused prime different e
+Technique : C352: RSA Shared-Prime Cross-Key Private-Exponent Recovery
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c352_rsa_reused_prime_different_e.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

@@ -8,6 +8,12 @@ immediately factors N:
 - Attack: `20/20` 1024-bit RSA moduli factored from a single faulty CRT sig.
 - Control: `0/20` factored when the signer verifies pow(s', e, N) == m before
   releasing the signature.
+
+Primitive : rsa crt dp dq mismatch
+Technique : C404: RSA-CRT dp/dq Fault-Injection Key Recovery
+Target    : kind=attack, scale=library (local self-contained harness)
+Verifier  : main() assertions in c404_rsa_crt_dp_dq_mismatch.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

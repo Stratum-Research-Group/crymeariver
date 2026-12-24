@@ -2,6 +2,12 @@
 
 Checks whether an RSA private exponent d falls below the Boneh-Durfee bound
 (d_bits < 0.292 * n_bits), and contrasts with standard e = 65537 where d ~ N.
+
+Primitive : boneh durfee lattice bound
+Technique : C442: Boneh-Durfee small private exponent (d < N^0.292) attack.
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c442_boneh_durfee_lattice_bound.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

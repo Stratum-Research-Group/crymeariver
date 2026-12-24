@@ -5,6 +5,12 @@ C733: Kyber NTT Coefficient Overflow Guard
 Omitting the FIPS 203 0 <= c < 3329 modulus check accepts
 out-of-range 12-bit NTT coefficients in [3329, 4095].
 Control: strict 0 <= c < 3329 check rejects out-of-range ek (0/5).
+
+Primitive : kyber ntt coefficient overflow
+Technique : C733: Kyber NTT Coefficient Overflow Guard
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c733_kyber_ntt_coefficient_overflow.py
+Control   : strict 0 <= c < 3329 check rejects out-of-range ek (0/5).
 """
 
 from __future__ import annotations

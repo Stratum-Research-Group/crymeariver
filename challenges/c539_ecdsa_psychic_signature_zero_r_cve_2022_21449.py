@@ -14,6 +14,12 @@ Vulnerable behavior:
 
 Fix:
   Strictly enforce `1 <= r < n` and `1 <= s < n` before any arithmetic.
+
+Primitive : ecdsa psychic signature zero r cve 2022 21449
+Technique : C539: Java "Psychic Signatures" (CVE-2022-21449) — Forging ANY ECDSA Signature with (0, 0)
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c539_ecdsa_psychic_signature_zero_r_cve_2022_21449.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

@@ -3,6 +3,12 @@
 C291: Wycheproof AES-128-OCB3 Conformance & Tag Rejection
 =========================================================
 Verifies OpenSSL AES-128-OCB3 authenticated encryption and ciphertext tamper rejection.
+
+Primitive : wycheproof aes ocb3 conformance
+Technique : C291: Wycheproof AES-128-OCB3 Conformance & Tag Rejection
+Target    : kind=model, scale=library (local self-contained harness)
+Verifier  : main() assertions in c291_wycheproof_aes_ocb3_conformance.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

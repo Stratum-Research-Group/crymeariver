@@ -5,6 +5,12 @@ C729: Ring-LWE Subfield / Overstretched-Modulus Attack
 When q > n^2 (overstretched modulus) or secrets lie in a proper subfield K',
 the relative norm / trace projects Ring-LWE into a smaller-dimension lattice.
 Control: standard modulus q ~ O(n) blocks subfield reduction (0/5).
+
+Primitive : rlwe subfield attack
+Technique : C729: Ring-LWE Subfield / Overstretched-Modulus Attack
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c729_rlwe_subfield_attack.py
+Control   : standard modulus q ~ O(n) blocks subfield reduction (0/5).
 """
 
 from __future__ import annotations

@@ -9,6 +9,12 @@ MUST append checksum digits `csum = sum(w - 1 - d_i)`:
   signature on `d'` with `d'[0] = d[0] + 1` (`20/20` forged).
 - Control: With WOTS+ checksum chains, incrementing `d[0]` *decrements* the
   checksum digit, requiring a hash preimage to forge (`0/20` forged).
+
+Primitive : wots missing checksum forgery
+Technique : C212: WOTS+ Missing Checksum-Chain Verification — Forward-Hash Forgery
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c212_wots_missing_checksum_forgery.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

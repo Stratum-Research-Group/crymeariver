@@ -2,6 +2,12 @@
 """
 C46: AES-CBC PKCS#7 Padding Oracle Attack (20 seeded messages).
 Recovers full plaintext byte-by-byte against a local CBC padding oracle.
+
+Primitive : cbc padding oracle
+Technique : C46: AES-CBC PKCS#7 Padding Oracle Attack (20 seeded messages).
+Target    : kind=attack, scale=library (local self-contained harness)
+Verifier  : main() assertions in c46_cbc_padding_oracle.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

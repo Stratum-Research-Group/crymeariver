@@ -6,6 +6,12 @@ In PLONK, L_1(X) * (Z(X) - 1) == 0 pins Z(1) = 1. Omitting this
 boundary check lets a malicious prover set Z(X) = 0 everywhere,
 trivially satisfying the recurrence while breaking copy constraints.
 Control: enforcing Z(1) == 1 rejects Z(X) = 0 (0/5).
+
+Primitive : zk plonk permutation grand product check
+Technique : C792: ZK PLONK Permutation Grand-Product Z(1) == 1 Boundary Omission
+Target    : kind=attack, scale=toy (local self-contained harness)
+Verifier  : main() assertions in c792_zk_plonk_permutation_grand_product_check.py
+Control   : enforcing Z(1) == 1 rejects Z(X) = 0 (0/5).
 """
 
 from __future__ import annotations

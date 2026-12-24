@@ -5,6 +5,12 @@ C753: ML-DSA c_tilde == H(mu || w_1) Omission Forgery
 If ML-DSA.Verify skips recomputing c_tilde' = H(mu || w_1), an attacker
 can forge a signature on any message with z = 0, c_tilde = 0.
 Control: strict c_tilde' == c_tilde check rejects the forgery (0/5).
+
+Primitive : mldsa ctilde omission forgery
+Technique : C753: ML-DSA c_tilde == H(mu || w_1) Omission Forgery
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c753_mldsa_ctilde_omission_forgery.py
+Control   : strict c_tilde' == c_tilde check rejects the forgery (0/5).
 """
 
 from __future__ import annotations

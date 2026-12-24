@@ -7,6 +7,12 @@ when floating-point truncation skews the discrete Gaussian center t,
 the sample covariance leaks the secret NTRU basis orientation.
 Control: exact-precision integer-emulated Gaussian sampling has zero
 drift bias, yielding 0/5 key recovery.
+
+Primitive : falcon ffsampling floating point drift
+Technique : C658: Falcon ffSampling Floating-Point Drift Key-Recovery Bias
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c658_falcon_ffsampling_floating_point_drift.py
+Control   : exact-precision integer-emulated Gaussian sampling has zero
 """
 
 from __future__ import annotations

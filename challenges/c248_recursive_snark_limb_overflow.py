@@ -1,5 +1,12 @@
 #!/usr/bin/env python3
-"""C248 [MODEL]: Recursive SNARK Verifier Public-Input Limb Overflow."""
+"""C248 [MODEL]: Recursive SNARK Verifier Public-Input Limb Overflow.
+
+Primitive : recursive snark limb overflow
+Technique : C248 [MODEL]: Recursive SNARK Verifier Public-Input Limb Overflow.
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c248_recursive_snark_limb_overflow.py
+Control   : see negative-control assertion in main()
+"""
 
 KIND = "model"
 

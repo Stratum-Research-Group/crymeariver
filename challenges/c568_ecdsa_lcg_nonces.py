@@ -3,6 +3,12 @@
 C568: ECDSA with Linear-Congruential (LCG) Nonces k_i = (a*k_{i-1} + c) mod n.
 Demonstrates recovering P-256 private key d from consecutive LCG-correlated signatures
 via fpylll LLL, plus an HMAC-DRBG / CSPRNG negative control (0/5).
+
+Primitive : ecdsa lcg nonces
+Technique : C568: ECDSA with Linear-Congruential (LCG) Nonces k_i = (a*k_{i-1} + c) mod n.
+Target    : kind=attack, scale=library (local self-contained harness)
+Verifier  : main() assertions in c568_ecdsa_lcg_nonces.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

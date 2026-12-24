@@ -3,6 +3,12 @@
 Uses cryptography's X25519PrivateKey/X25519PublicKey across 5 seeded
 private keys to verify that exchanging with the all-zero low-order public
 key raises ValueError.
+
+Primitive : x25519 all zero shared secret attack
+Technique : C557: X25519 all-zero shared secret (low-order point) attack.
+Target    : kind=attack, scale=library (local self-contained harness)
+Verifier  : main() assertions in c557_x25519_all_zero_shared_secret_attack.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

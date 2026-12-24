@@ -4,6 +4,12 @@ C181: Memory-Hard Scrypt KDF vs Unsalted SHA-256 Rainbow-Table Precomputation.
 Demonstrates identical digests for identical passwords under unsalted SHA-256
 (100% rainbow-table match), contrasted with salted memory-hard hashlib.scrypt
 (0/20 collisions across fresh salts).
+
+Primitive : scrypt vs sha256
+Technique : C181: Memory-Hard Scrypt KDF vs Unsalted SHA-256 Rainbow-Table Precomputation.
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c181_scrypt_vs_sha256.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

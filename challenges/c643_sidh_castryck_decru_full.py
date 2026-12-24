@@ -8,6 +8,12 @@ the attacker recovers Alice's secret 2^a-isogeny bits via (2,2)-isogeny
 splitting (Kani's theorem) on E_0 x E_A.
 Control: when 2^a > 3^(2b) (or auxiliary torsion images are omitted),
 Kani's condition fails and key recovery yields 0/5.
+
+Primitive : sidh castryck decru full
+Technique : C643: SIDH / SIKE Castryck-Decru Full Key Recovery (NPAIR01)
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c643_sidh_castryck_decru_full.py
+Control   : when 2^a > 3^(2b) (or auxiliary torsion images are omitted),
 """
 
 from __future__ import annotations

@@ -6,6 +6,12 @@ In BIKE QC-MDPC, if a decryption oracle leaks decoding failures on
 error vectors with cyclic bit-pair distance d, the attacker recovers
 the cyclic distance spectrum of the secret parity-check polynomial h_0.
 Control: CCA2 implicit rejection masks decoding failures (0/5).
+
+Primitive : bike qc mdpc decoding failure
+Technique : C667: BIKE QC-MDPC Decoding-Failure Reaction Attack
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c667_bike_qc_mdpc_decoding_failure.py
+Control   : CCA2 implicit rejection masks decoding failures (0/5).
 """
 
 from __future__ import annotations

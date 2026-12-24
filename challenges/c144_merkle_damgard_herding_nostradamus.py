@@ -15,6 +15,12 @@ Vulnerable behavior:
 Fix:
   Use a wide-pipe / SHA-3-256 sponge hash (256-bit output, 512-bit
   capacity) where building a diamond structure requires infeasible `>= 2^128` work.
+
+Primitive : merkle damgard herding nostradamus
+Technique : C144: Kelsey-Kohno "Nostradamus / Herding" Attack — Predicting the Future with a Hash
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c144_merkle_damgard_herding_nostradamus.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

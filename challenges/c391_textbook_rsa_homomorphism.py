@@ -4,6 +4,12 @@ C391: Textbook RSA Multiplicative Homomorphism & Existential Signature Forgery.
 Demonstrates (1) chosen-ciphertext blinding decryption without querying c, and
 (2) forging signature s(m1*m2) = s(m1)*s(m2) mod N on textbook RSA, paired with
 an RSA-PSS negative control.
+
+Primitive : textbook rsa homomorphism
+Technique : C391: Textbook RSA Multiplicative Homomorphism & Existential Signature Forgery.
+Target    : kind=attack, scale=library (local self-contained harness)
+Verifier  : main() assertions in c391_textbook_rsa_homomorphism.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

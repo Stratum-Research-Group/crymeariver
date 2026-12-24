@@ -13,6 +13,12 @@ Fix:
   Require a unique 16-byte CSPRNG salt per user and enforce minimum
   memory-hard cost floors (`n >= 16384, r >= 8, p >= 1`), invalidating
   any shared precomputed table.
+
+Primitive : argon2 zero salt lane collision
+Technique : C230: Memory-Hard KDF Static-Salt & Low-Cost TMTO Precomputation Attack
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c230_argon2_zero_salt_lane_collision.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

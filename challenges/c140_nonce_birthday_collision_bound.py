@@ -8,6 +8,12 @@ Demonstrates why random short nonces hit the birthday bound (`2^{b/2}`):
   probability (`10/10` trials exhibit nonce reuse).
 - Control: Extended 192-bit random nonces (XChaCha20-Poly1305) / deterministic
   monotonic counter nonces yield `0/10` collisions.
+
+Primitive : nonce birthday collision bound
+Technique : C140: Random Nonce Birthday Collision Bound vs. Extended 192-Bit / Counter Nonces
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c140_nonce_birthday_collision_bound.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

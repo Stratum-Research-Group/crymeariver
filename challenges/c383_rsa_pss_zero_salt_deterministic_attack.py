@@ -2,6 +2,12 @@
 
 Signs the same message twice with cryptography's RSA-PSS using salt_length=0
 (deterministic, identical signatures) vs salt_length=32 (randomized).
+
+Primitive : rsa pss zero salt deterministic attack
+Technique : C383: RSA-PSS zero-salt deterministic signature vs random-salt PSS guard.
+Target    : kind=attack, scale=library (local self-contained harness)
+Verifier  : main() assertions in c383_rsa_pss_zero_salt_deterministic_attack.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

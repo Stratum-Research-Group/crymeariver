@@ -8,6 +8,12 @@ padding (`PS`) in PKCS#1 v1.5 signatures:
   short-padding encodings pass verification (`20/20` accepted).
 - Control: Strict RFC 8017 verification (`len(PS) >= 8` and exact full-width
   right alignment) rejects `100%` of short-`PS` encodings (`0/20`).
+
+Primitive : rsa pkcs1 short ps check
+Technique : C367: RSA-PKCS#1 v1.5 Missing Minimum Padding-Length Check (`len(PS) >= 8`)
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c367_rsa_pkcs1_short_ps_check.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

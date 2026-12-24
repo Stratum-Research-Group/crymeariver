@@ -4,6 +4,12 @@ C342: Pollard's Rho Discrete-Log Attack (Floyd Cycle-Finding).
 Recovers discrete logarithm x from h = g^x mod p in O(sqrt(q)) steps on a
 small prime-order subgroup (q = 100003), paired with a large-order bounded-step
 negative control.
+
+Primitive : pollard rho dlog
+Technique : C342: Pollard's Rho Discrete-Log Attack (Floyd Cycle-Finding).
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c342_pollard_rho_dlog.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

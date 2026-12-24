@@ -6,6 +6,12 @@ OFB mode generates a keystream independent of plaintext. Reusing `(key, iv)`
 across two messages `(P1, P2)` yields `C1 ^ C2 = P1 ^ P2`, so knowing `P1`
 recovers `P2 = C1 ^ C2 ^ P1` (`20/20` recovered):
 - Control: Unique random IV per message defeats keystream recovery (`0/20`).
+
+Primitive : aes ofb iv reuse
+Technique : C54: AES-128-OFB IV-Reuse Keystream Recovery
+Target    : kind=attack, scale=library (local self-contained harness)
+Verifier  : main() assertions in c54_aes_ofb_iv_reuse.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

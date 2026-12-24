@@ -9,6 +9,12 @@ Demonstrates why x-only Montgomery ladders require twist-secure curves:
   low-order twist points leaks `d mod q_i` via CRT (`5/5` keys recovered).
 - Control: Twist-secure Curve25519 (twist order `4 * L_t` with 253-bit prime
   `L_t`) prevents small-subgroup twist confinement (`0/5`).
+
+Primitive : ecdh twist confinement
+Technique : C524: x-Only ECDH Quadratic-Twist Confinement Attack vs. Twist-Secure Curve25519
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c524_ecdh_twist_confinement.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

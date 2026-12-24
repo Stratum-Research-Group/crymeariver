@@ -10,6 +10,12 @@ Demonstrates the Quan (2017) JWE `ECDH-ES` invalid-curve attack:
   `d mod q_i` and recovers the static private key `d` via CRT (`5/5` recovered).
 - Control: Strict on-curve validation (`y^2 == x^3 + a*x + b mod p`) rejects
   every invalid-curve `epk` before scalar multiplication (`0/5`).
+
+Primitive : jwe invalid curve cve 2017 11424
+Technique : C522: JWE ECDH-ES Invalid-Curve Key Recovery (CVE-2017-11424)
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c522_jwe_invalid_curve_cve_2017_11424.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

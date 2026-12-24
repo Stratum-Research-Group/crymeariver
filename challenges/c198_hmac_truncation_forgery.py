@@ -5,6 +5,12 @@ C198: 8-Bit Truncated HMAC-SHA512 Blind Forgery vs Full 512-Bit Tag
 Demonstrates why truncating HMAC tags to 1 byte (8 bits) enables blind forgery
 in <= 256 attempts (`1/1`), whereas full 512-bit HMAC-SHA512 rejects `256/256`
 blind guesses (`0/256`).
+
+Primitive : hmac truncation forgery
+Technique : C198: 8-Bit Truncated HMAC-SHA512 Blind Forgery vs Full 512-Bit Tag
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c198_hmac_truncation_forgery.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

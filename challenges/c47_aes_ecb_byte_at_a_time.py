@@ -8,6 +8,12 @@ an attacker controls a prefix `A` in `AES_ECB(key, A || secret)`:
   recovered 100%).
 - Control: AES-128-CBC with a fresh random IV per query defeats the dictionary
   lookup (`0/10` recovered).
+
+Primitive : aes ecb byte at a time
+Technique : C47: AES-ECB Byte-at-a-Time Chosen-Plaintext Oracle Attack (Cryptopals #12)
+Target    : kind=attack, scale=library (local self-contained harness)
+Verifier  : main() assertions in c47_aes_ecb_byte_at_a_time.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

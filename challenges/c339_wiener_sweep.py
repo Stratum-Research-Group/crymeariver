@@ -2,6 +2,12 @@
 """
 C339: Wiener Small-d Attack Sweep across delta in {0.20, 0.25, 0.28, 0.30, 0.33, 0.40}.
 Uses 1024-bit moduli (20 seeded keys per delta) to measure the 0.25 threshold.
+
+Primitive : wiener sweep
+Technique : C339: Wiener Small-d Attack Sweep across delta in {0.20, 0.25, 0.28, 0.30, 0.33, 0.40}.
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c339_wiener_sweep.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

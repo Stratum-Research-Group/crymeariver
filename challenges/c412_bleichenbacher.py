@@ -2,6 +2,12 @@
 """
 C412: Bleichenbacher (1998) PKCS#1 v1.5 Padding-Oracle Attack (1024-bit RSA).
 Reports oracle query count per message + implicit-rejection control (0 recoveries).
+
+Primitive : bleichenbacher
+Technique : C412: Bleichenbacher (1998) PKCS#1 v1.5 Padding-Oracle Attack (1024-bit RSA).
+Target    : kind=model, scale=library (local self-contained harness)
+Verifier  : main() assertions in c412_bleichenbacher.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

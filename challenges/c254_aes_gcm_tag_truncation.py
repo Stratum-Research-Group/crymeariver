@@ -8,6 +8,12 @@ destroys integrity: a blind attacker forges a valid ciphertext/tag pair in
 
 - Attack: 8-bit truncated GCM tag forged blindly in <= 256 attempts.
 - Control: Full 128-bit AES-GCM tag rejects 256/256 blind forgery attempts.
+
+Primitive : aes gcm tag truncation
+Technique : C254: AES-GCM Tag Truncation Blind Forgery
+Target    : kind=model, scale=library (local self-contained harness)
+Verifier  : main() assertions in c254_aes_gcm_tag_truncation.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

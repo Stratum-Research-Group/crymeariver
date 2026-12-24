@@ -5,6 +5,12 @@ C727: LWE BKW + Modulus-Switching Dimension Reduction
 In BKW, pairing LWE samples that collide on b-bit blocks of a_i
 reduces dimension n -> n - b.
 Control: insufficient sample count yields no colliding pairs (0/5).
+
+Primitive : lwe bkw modulus switching
+Technique : C727: LWE BKW + Modulus-Switching Dimension Reduction
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c727_lwe_bkw_modulus_switching.py
+Control   : insufficient sample count yields no colliding pairs (0/5).
 """
 
 from __future__ import annotations

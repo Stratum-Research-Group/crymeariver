@@ -10,6 +10,12 @@ Demonstrates the classic Mantin-Shamir (2001) RC4 keystream bias:
   often as any other byte, recovering `P_2` via majority vote (`5/5` bytes).
 - Control: ChaCha20 with `20,000` independent random keys exhibits no such
   bias (`0/5` expected; verified `< 2/5` / uniform).
+
+Primitive : rc4 second byte bias
+Technique : C92: RC4 Mantin-Shamir Second-Byte Zero Bias Attack
+Target    : kind=model, scale=library (local self-contained harness)
+Verifier  : main() assertions in c92_rc4_second_byte_bias.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

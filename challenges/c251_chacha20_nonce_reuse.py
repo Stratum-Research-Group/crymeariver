@@ -4,6 +4,12 @@ C251: ChaCha20 Stream-Cipher Nonce-Reuse Keystream Recovery (Two-Time Pad).
 Demonstrates recovering plaintext pt2 from two raw ChaCha20 ciphertexts sharing
 a 128-bit counter/nonce when pt1 is known (pt2 = ct1 ^ ct2 ^ pt1), paired with
 a unique-nonce negative control.
+
+Primitive : chacha20 nonce reuse
+Technique : C251: ChaCha20 Stream-Cipher Nonce-Reuse Keystream Recovery (Two-Time Pad).
+Target    : kind=attack, scale=library (local self-contained harness)
+Verifier  : main() assertions in c251_chacha20_nonce_reuse.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

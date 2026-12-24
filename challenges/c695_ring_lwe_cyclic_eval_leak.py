@@ -5,6 +5,12 @@ C695: Ring-LWE Cyclic X^N - 1 Evaluation-at-1 Leak
 In the cyclic ring Z_q[X]/(X^N - 1), evaluating at X = 1 maps
 b(1) = a(1)*s(1) + e(1) (mod q), leaking s(1) = sum(s_i) directly.
 Control: negacyclic Z_q[X]/(X^N + 1) has no X = 1 ring homomorphism (0/5).
+
+Primitive : ring lwe cyclic eval leak
+Technique : C695: Ring-LWE Cyclic X^N - 1 Evaluation-at-1 Leak
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c695_ring_lwe_cyclic_eval_leak.py
+Control   : negacyclic Z_q[X]/(X^N + 1) has no X = 1 ring homomorphism (0/5).
 """
 
 from __future__ import annotations

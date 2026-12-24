@@ -6,6 +6,12 @@ In SSH sntrup761x25519-sha512, the session key is SHA-512(K_sntrup || K_x25519).
 Accepting an all-zero X25519 shared secret (from a small-order point) or
 omitting K_sntrup weakens the hybrid KEX.
 Control: rejecting all-zero K_x25519 and binding both secrets blocks downgrade (0/5).
+
+Primitive : ssh pq hybrid sntrup761 guard
+Technique : C674: SSH PQ-Hybrid sntrup761x25519-sha512 All-Zero & Downgrade Guard
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c674_ssh_pq_hybrid_sntrup761_guard.py
+Control   : rejecting all-zero K_x25519 and binding both secrets blocks downgrade (0/5).
 """
 
 from __future__ import annotations

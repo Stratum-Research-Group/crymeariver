@@ -7,6 +7,12 @@ binding the KEM identifiers and ciphertexts, an attacker can substitute
 or downgrade the PQC component without changing the combiner structure.
 Control: domain-separated combiner H(dom || kem_id || ss_c || ss_pqc || ct_c || ct_pqc)
 rejects cross-KEM / downgraded combinations (0/5).
+
+Primitive : hybrid pqc tls downgrade
+Technique : C663: Hybrid PQC TLS Combiner Domain-Separation Downgrade
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c663_hybrid_pqc_tls_downgrade.py
+Control   : domain-separated combiner H(dom || kem_id || ss_c || ss_pqc || ct_c || ct_pqc)
 """
 
 from __future__ import annotations

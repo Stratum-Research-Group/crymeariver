@@ -5,6 +5,12 @@ C664: FHE Insufficient Noise-Flooding Key Recovery
 In threshold/shared FHE decryption, if flooding noise e_flood is zero or
 too small relative to q, b - a*s + e_flood (mod q) leaks s directly.
 Control: full-range uniform/super-polynomial flooding noise masks s (0/5).
+
+Primitive : fhe noise flooding
+Technique : C664: FHE Insufficient Noise-Flooding Key Recovery
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c664_fhe_noise_flooding.py
+Control   : full-range uniform/super-polynomial flooding noise masks s (0/5).
 """
 
 from __future__ import annotations

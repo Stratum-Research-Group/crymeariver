@@ -8,6 +8,12 @@ exceeds the output count, the sighash function returns the constant digest
 from one transaction to be replayed verbatim on any other transaction:
 - Attack: `20/20` signatures replayed across unrelated transactions.
 - Control: `0/20` signatures replay when sighash binds the full transaction.
+
+Primitive : ecdsa sighash single bug
+Technique : C581: Bitcoin SIGHASH_SINGLE Constant-Hash (0x01...00) Replay Forgery
+Target    : kind=attack, scale=library (local self-contained harness)
+Verifier  : main() assertions in c581_ecdsa_sighash_single_bug.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

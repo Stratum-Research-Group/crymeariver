@@ -8,6 +8,12 @@ to save 1 byte in DER encoding) creates a statistically detectable bias
 signatures):
 - Attack: `20/20` ground-r signature batches distinguished (`max bit_len <= 252`).
 - Control: `0/20` uniform-nonce batches have all 16 signatures with `r < 2^252`.
+
+Primitive : ecdsa low r grinding distinguisher
+Technique : C515: ECDSA Low-r Signature Grinding Bias Distinguisher
+Target    : kind=attack, scale=library (local self-contained harness)
+Verifier  : main() assertions in c515_ecdsa_low_r_grinding_distinguisher.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

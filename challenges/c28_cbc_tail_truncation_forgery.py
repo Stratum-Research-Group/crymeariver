@@ -7,6 +7,12 @@ ciphertext blocks (e.g., removing `;role=user` or `;limit=100` clauses) while
 the remaining prefix still decrypts cleanly without error:
 - Attack: `20/20` truncated AES-CBC ciphertexts decrypt cleanly to the forged prefix.
 - Control: `0/20` truncated AES-GCM ciphertexts pass authentication (InvalidTag).
+
+Primitive : cbc tail truncation forgery
+Technique : C28: AES-CBC Unauthenticated Tail-Truncation Forgery
+Target    : kind=attack, scale=library (local self-contained harness)
+Verifier  : main() assertions in c28_cbc_tail_truncation_forgery.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

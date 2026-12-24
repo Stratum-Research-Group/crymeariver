@@ -4,6 +4,12 @@ C190: Merkle Tree Second-Preimage / Leaf-Node Confusion Attack.
 Demonstrates forging a valid inclusion proof for an internal node (concatenation
 of two child hashes) in a naive Merkle tree without domain separation, paired
 with an RFC 6962 (0x00 leaf / 0x01 internal) domain-separation negative control.
+
+Primitive : merkle second preimage
+Technique : C190: Merkle Tree Second-Preimage / Leaf-Node Confusion Attack.
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c190_merkle_second_preimage.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

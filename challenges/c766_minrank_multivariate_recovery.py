@@ -5,6 +5,12 @@ C766: MinRank Multivariate Key-Recovery Attack
 Given matrices M_0, M_1 where a linear combination M_0 - x * M_1
 has low rank (rank <= r_target), searching for x recovers the secret.
 Control: full-rank random matrices with no low-rank combination yield 0/5.
+
+Primitive : minrank multivariate recovery
+Technique : C766: MinRank Multivariate Key-Recovery Attack
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c766_minrank_multivariate_recovery.py
+Control   : full-rank random matrices with no low-rank combination yield 0/5.
 """
 
 from __future__ import annotations

@@ -9,6 +9,12 @@ Demonstrates ECB block-reordering privilege escalation:
   profile to forge a valid `role=admin` ciphertext (`20/20` forged).
 - Control: AES-128-GCM authenticates the entire ciphertext and rejects spliced
   blocks (`0/20` forged).
+
+Primitive : aes ecb cut and paste
+Technique : C49: AES-ECB Cut-and-Paste Block-Splicing Attack (Cryptopals #13)
+Target    : kind=attack, scale=library (local self-contained harness)
+Verifier  : main() assertions in c49_aes_ecb_cut_and_paste.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

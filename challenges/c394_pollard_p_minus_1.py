@@ -3,6 +3,12 @@
 C394: Pollard's p - 1 Smooth-Prime RSA Factoring.
 Demonstrates factoring a 512-bit RSA modulus where p - 1 is B-smooth (B = 10000)
 in milliseconds, paired with a random-prime negative control.
+
+Primitive : pollard p minus 1
+Technique : C394: Pollard's p - 1 Smooth-Prime RSA Factoring.
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c394_pollard_p_minus_1.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

@@ -6,6 +6,12 @@ Signing two distinct messages m1 != m2 with the same Lamport OTS
 keypair reveals both preimages at differing bit positions, enabling
 forgery on any third message m3 covered by the revealed bits.
 Control: single-use Lamport OTS leaves complementary bits unrevealed (0/5).
+
+Primitive : lamport ots reuse
+Technique : C774: Lamport One-Time Signature (OTS) Keypair Reuse
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c774_lamport_ots_reuse.py
+Control   : single-use Lamport OTS leaves complementary bits unrevealed (0/5).
 """
 
 from __future__ import annotations

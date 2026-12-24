@@ -2,6 +2,12 @@
 """
 C459: ECDSA Biased-Nonce HNP Grid (P-256 & P-384) using fpylll LLL.
 Tests b in {32, 24, 16, 12, 8} and b=0 negative control (uniform nonces).
+
+Primitive : hnp fpylll grid
+Technique : C459: ECDSA Biased-Nonce HNP Grid (P-256 & P-384) using fpylll LLL.
+Target    : kind=model, scale=library (local self-contained harness)
+Verifier  : main() assertions in c459_hnp_fpylll_grid.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

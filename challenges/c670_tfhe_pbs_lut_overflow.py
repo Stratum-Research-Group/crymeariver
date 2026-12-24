@@ -6,6 +6,12 @@ In TFHE, the PBS test polynomial in Z[X]/(X^N + 1) is negacyclic:
 when the discretized phase u >= N (missing 1-bit MSB padding), the
 lookup wraps around with a sign flip: -LUT[u - N] instead of LUT[u].
 Control: enforcing 1-bit MSB padding (u < N) prevents negacyclic flip (0/5).
+
+Primitive : tfhe pbs lut overflow
+Technique : C670: TFHE Programmable Bootstrapping (PBS) LUT Negacyclic Overflow
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c670_tfhe_pbs_lut_overflow.py
+Control   : enforcing 1-bit MSB padding (u < N) prevents negacyclic flip (0/5).
 """
 
 from __future__ import annotations

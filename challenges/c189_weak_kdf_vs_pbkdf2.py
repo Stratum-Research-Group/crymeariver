@@ -3,6 +3,12 @@
 C189: Weak Unsalted SHA-256 KDF Brute-Force vs PBKDF2-HMAC-SHA256 Stretch.
 Demonstrates cracking 4-digit PINs hashed with unsalted SHA-256 in milliseconds,
 contrasted with PBKDF2-HMAC-SHA256 (100,000 iterations) throughput penalty.
+
+Primitive : weak kdf vs pbkdf2
+Technique : C189: Weak Unsalted SHA-256 KDF Brute-Force vs PBKDF2-HMAC-SHA256 Stretch.
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c189_weak_kdf_vs_pbkdf2.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

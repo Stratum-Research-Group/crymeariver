@@ -13,6 +13,12 @@ Vulnerable behavior:
 Fix:
   Use key-committing AEAD (CTX construction: `T_commit = H(K || N || A || T)`)
   so any ciphertext is cryptographically bound to a single unique key `K`.
+
+Primitive : chacha20 poly1305 invisible salamanders
+Technique : C281: AEAD Key-Committing Failure ("Invisible Salamanders")
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c281_chacha20_poly1305_invisible_salamanders.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

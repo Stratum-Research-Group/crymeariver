@@ -5,6 +5,12 @@ C186: RFC 9381 ECVRF Output Uniqueness & Grinding Prevention
 A Verifiable Random Function (VRF) must map each (sk, alpha) to a unique
 verifiable output beta; allowing randomized/malleable VRF proofs lets a
 proposer grind multiple outputs for the same slot.
+
+Primitive : vrf ecvrf uniqueness determinism check
+Technique : C186: RFC 9381 ECVRF Output Uniqueness & Grinding Prevention
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c186_vrf_ecvrf_uniqueness_determinism_check.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

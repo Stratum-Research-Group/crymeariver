@@ -14,6 +14,12 @@ Fix:
   Bind the signer's public key into the signed digest (`z = H(pk || m)`,
   Ed25519 / Exclusive-Ownership style) so a signature can only verify
   under the exact public key that produced it.
+
+Primitive : dsks ecdsa public key recovery claim
+Technique : C540: Duplicate-Signature Key Selection (DSKS) — Stealing Ownership of an ECDSA Signature
+Target    : kind=model, scale=toy (local self-contained harness)
+Verifier  : main() assertions in c540_dsks_ecdsa_public_key_recovery_claim.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

@@ -3,6 +3,12 @@
 C292: Wycheproof AES-256-GCM-SIV Conformance & Tag Rejection
 ============================================================
 Verifies OpenSSL AES-256-GCM-SIV nonce-misuse-resistant AEAD and tag tamper rejection.
+
+Primitive : wycheproof aes gcmsiv conformance
+Technique : C292: Wycheproof AES-256-GCM-SIV Conformance & Tag Rejection
+Target    : kind=model, scale=library (local self-contained harness)
+Verifier  : main() assertions in c292_wycheproof_aes_gcmsiv_conformance.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

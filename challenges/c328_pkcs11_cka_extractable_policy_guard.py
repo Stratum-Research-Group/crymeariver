@@ -2,6 +2,12 @@
 """
 C328 [MODEL]: PKCS#11 HSM `CKA_EXTRACTABLE=False` & `CKA_SENSITIVE=True` Policy Guard.
 Verifies HSM key-attribute policy blocks raw key export and untrusted wrapping.
+
+Primitive : pkcs11 cka extractable policy guard
+Technique : C328 [MODEL]: PKCS#11 HSM `CKA_EXTRACTABLE=False` & `CKA_SENSITIVE=True` Policy Guard.
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c328_pkcs11_cka_extractable_policy_guard.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

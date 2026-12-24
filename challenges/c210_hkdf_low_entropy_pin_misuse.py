@@ -8,6 +8,12 @@ password-based KDF:
   an offline attacker brute-forces all 10,000 PINs in milliseconds (`20/20`).
 - Control: Pre-stretching with salted memory-hard `scrypt` (or using a
   256-bit high-entropy IKM) defeats fast HKDF brute-force (`0/20`).
+
+Primitive : hkdf low entropy pin misuse
+Technique : C210: HKDF-Extract Low-Entropy PIN Misuse vs. Memory-Hard scrypt Pre-Stretching
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c210_hkdf_low_entropy_pin_misuse.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

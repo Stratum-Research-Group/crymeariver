@@ -7,6 +7,12 @@ Demonstrates how a symmetric Feistel cipher with palindromic round subkeys
 an involution where encryption equals decryption: E_K(E_K(P)) == P:
 - Attack: `20/20` weak-key encryptions are exact involutions (`E_K(E_K(P)) == P`).
 - Control: `0/20` AES-128 encryptions are involutions.
+
+Primitive : des weak key involution
+Technique : C57: Feistel / DES Weak-Key Involution Property (E_K(E_K(P)) = P)
+Target    : kind=attack, scale=library (local self-contained harness)
+Verifier  : main() assertions in c57_des_weak_key_involution.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

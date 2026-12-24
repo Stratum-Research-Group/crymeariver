@@ -5,6 +5,12 @@ C769: QC-MDPC Syndrome-Decoding Low-Weight Error Recovery
 Given a binary QC-MDPC syndrome s = H * e^T for low-weight e,
 searching low-weight column combinations recovers e.
 Control: mismatched syndrome outside the low-weight coset yields 0/5.
+
+Primitive : qc mdpc syndrome decoding
+Technique : C769: QC-MDPC Syndrome-Decoding Low-Weight Error Recovery
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c769_qc_mdpc_syndrome_decoding.py
+Control   : mismatched syndrome outside the low-weight coset yields 0/5.
 """
 
 from __future__ import annotations

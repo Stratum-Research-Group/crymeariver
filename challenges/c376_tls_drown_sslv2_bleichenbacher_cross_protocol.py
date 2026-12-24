@@ -10,6 +10,12 @@ Vulnerable behavior:
 
 Fix:
   Disable SSLv2 completely and enforce strict per-protocol key isolation.
+
+Primitive : tls drown sslv2 bleichenbacher cross protocol
+Technique : C376: DROWN Cross-Protocol SSLv2 Bleichenbacher Key Reuse Attack
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c376_tls_drown_sslv2_bleichenbacher_cross_protocol.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

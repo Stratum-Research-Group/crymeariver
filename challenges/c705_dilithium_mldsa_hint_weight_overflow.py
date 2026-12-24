@@ -6,6 +6,12 @@ In ML-DSA, Verify must enforce ||h||_1 <= omega on the hint vector.
 Omitting this weight check lets an attacker supply an oversized hint
 vector to force UseHint to match w'_1.
 Control: strict sum(h) <= omega check rejects oversized hints (0/5).
+
+Primitive : dilithium mldsa hint weight overflow
+Technique : C705: Dilithium / ML-DSA Hint-Weight Overflow Guard
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c705_dilithium_mldsa_hint_weight_overflow.py
+Control   : strict sum(h) <= omega check rejects oversized hints (0/5).
 """
 
 from __future__ import annotations

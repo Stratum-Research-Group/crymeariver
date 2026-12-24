@@ -11,6 +11,12 @@ the AES key):
   `P_target` (`5/5` arbitrary blocks forged).
 - Control: Authenticated encryption (AES-GCM) rejects all forged ciphertexts
   (`0/5` accepted).
+
+Primitive : aes cbcr arbitrary forgery
+Technique : C306: AES-CBC-R — Arbitrary Ciphertext Forgery via Padding Oracle
+Target    : kind=attack, scale=library (local self-contained harness)
+Verifier  : main() assertions in c306_aes_cbcr_arbitrary_forgery.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

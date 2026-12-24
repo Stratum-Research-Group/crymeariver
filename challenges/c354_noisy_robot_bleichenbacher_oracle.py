@@ -9,6 +9,12 @@ Upgrades textbook padding-oracle attacks to a noisy real-world timing oracle
   interval narrowing to recover the exact RSA plaintext (`5/5` recovered).
 - Control: RSA-OAEP with implicit rejection returns uniform random error
   regardless of plaintext parity/padding (`0/5` recovered).
+
+Primitive : noisy robot bleichenbacher oracle
+Technique : C354: Noise-Resilient Bleichenbacher / ROBOT Padding Oracle Attack
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c354_noisy_robot_bleichenbacher_oracle.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

@@ -3,6 +3,12 @@
 C218: RFC 7914 Scrypt Password KDF Official Vector Conformance
 ==============================================================
 Verifies OpenSSL Scrypt against RFC 7914 Section 12 test vector 1 (N=16, r=1, p=1).
+
+Primitive : rfc7914 scrypt kdf conformance
+Technique : C218: RFC 7914 Scrypt Password KDF Official Vector Conformance
+Target    : kind=model, scale=library (local self-contained harness)
+Verifier  : main() assertions in c218_rfc7914_scrypt_kdf_conformance.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

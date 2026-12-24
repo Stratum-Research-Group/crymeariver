@@ -6,6 +6,12 @@ Demonstrates why HMAC-SHA256 security depends on key entropy:
 - A 16-bit key (65,536 possibilities) is recovered deterministically by offline
   brute-force against a single `(message, tag)` pair (`1/1` recovered).
 - Control: A 256-bit CSPRNG key resists 256 random guesses (`0/256`).
+
+Primitive : hmac short key bruteforce
+Technique : C195: Weak 16-Bit HMAC Key Exhaustive Search vs 256-Bit Key Control
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c195_hmac_short_key_bruteforce.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

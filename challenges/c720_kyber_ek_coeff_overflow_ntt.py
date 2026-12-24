@@ -5,6 +5,12 @@ C720: Kyber / ML-KEM ek Coefficient Overflow in NTT
 Omitting the FIPS 203 0 <= t_i < 3329 modulus check in ML-KEM.Encaps
 accepts malformed 12-bit NTT coefficients in [3329, 4095].
 Control: strict 0 <= t_i < 3329 check rejects out-of-range ek (0/5).
+
+Primitive : kyber ek coeff overflow ntt
+Technique : C720: Kyber / ML-KEM ek Coefficient Overflow in NTT
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c720_kyber_ek_coeff_overflow_ntt.py
+Control   : strict 0 <= t_i < 3329 check rejects out-of-range ek (0/5).
 """
 
 from __future__ import annotations

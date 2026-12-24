@@ -4,6 +4,12 @@ C499: Ed25519 Deterministic Signing & Domain-Separation Context Check.
 Demonstrates RFC 8032 Ed25519 deterministic signing (identical signatures for
 identical messages without nonce-reuse vulnerability) and cross-context
 domain-separation rejection control.
+
+Primitive : ed25519 context sep
+Technique : C499: Ed25519 Deterministic Signing & Domain-Separation Context Check.
+Target    : kind=model, scale=library (local self-contained harness)
+Verifier  : main() assertions in c499_ed25519_context_sep.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

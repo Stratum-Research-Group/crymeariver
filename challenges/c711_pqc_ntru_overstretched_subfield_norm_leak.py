@@ -6,6 +6,12 @@ In overstretched NTRU (q >> n^2), projecting (f, g) to a subfield K'
 via the relative norm N_{K/K'}(h) yields a short vector in a smaller
 lattice, enabling key recovery (Albrecht-Bai-Ducas).
 Control: standard non-overstretched modulus q ~ O(n) blocks subfield attack (0/5).
+
+Primitive : pqc ntru overstretched subfield norm leak
+Technique : C711: PQC NTRU Overstretched-Modulus Subfield Norm Leak
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c711_pqc_ntru_overstretched_subfield_norm_leak.py
+Control   : standard non-overstretched modulus q ~ O(n) blocks subfield attack (0/5).
 """
 
 from __future__ import annotations

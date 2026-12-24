@@ -12,6 +12,12 @@ Demonstrates the Daemen-Knudsen-Rijmen Square (integral) attack on 4-round AES:
   (`5/5` full 16-byte keys recovered).
 - Control: Full 10-round AES-128 destroys the 3-round integral property
   (`0/5` keys recovered).
+
+Primitive : aes128 4round square attack
+Technique : C60: AES-128 4-Round Square / Integral Key-Recovery Attack
+Target    : kind=attack, scale=library (local self-contained harness)
+Verifier  : main() assertions in c60_aes128_4round_square_attack.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

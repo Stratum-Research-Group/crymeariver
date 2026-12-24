@@ -3,6 +3,12 @@
 Computes FROST binding factors rho_i = H(i, msg, commitments) mod Q, derives
 group commitment R, and rejects commitment-nonce reuse across two distinct
 messages (which would leak the signer's secret share).
+
+Primitive : frost commitment reuse binding guard
+Technique : C222: FROST threshold Schnorr commitment binding and nonce-reuse guard.
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c222_frost_commitment_reuse_binding_guard.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

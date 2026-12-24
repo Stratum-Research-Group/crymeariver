@@ -5,6 +5,12 @@ C629: EIP-4844 Blob KZG Versioned Hash Binding Attack
 Computes EIP-4844 versioned_hash = 0x01 || sha256(kzg_commitment)[1:],
 showing that omitting the versioned-hash check allows commitment substitution
 while verifying the 0x01-prefixed SHA-256 digest rejects it.
+
+Primitive : eip4844 blob kzg versioned hash
+Technique : C629: EIP-4844 Blob KZG Versioned Hash Binding Attack
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c629_eip4844_blob_kzg_versioned_hash.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

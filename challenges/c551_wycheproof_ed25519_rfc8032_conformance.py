@@ -3,6 +3,12 @@
 C551: RFC 8032 / Wycheproof Ed25519 Real-Library Conformance
 ============================================================
 Verifies OpenSSL Ed25519 against RFC 8032 §7.1 test vector 1 and rejects 1-bit signature mutations.
+
+Primitive : wycheproof ed25519 rfc8032 conformance
+Technique : C551: RFC 8032 / Wycheproof Ed25519 Real-Library Conformance
+Target    : kind=model, scale=library (local self-contained harness)
+Verifier  : main() assertions in c551_wycheproof_ed25519_rfc8032_conformance.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

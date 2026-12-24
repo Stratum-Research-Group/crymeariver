@@ -3,6 +3,12 @@
 C502: Ed25519 Batch Verification & Single-Invalid-Signature Detection.
 Verifies a batch of 20 valid Ed25519 signatures and confirms that corrupting
 any single signature in the batch is caught 20/20 times.
+
+Primitive : ed25519 batch verify
+Technique : C502: Ed25519 Batch Verification & Single-Invalid-Signature Detection.
+Target    : kind=model, scale=library (local self-contained harness)
+Verifier  : main() assertions in c502_ed25519_batch_verify.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

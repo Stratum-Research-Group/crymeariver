@@ -12,6 +12,12 @@ Vulnerable behavior:
 Fix:
   Enforce Rabin-OAEP / structured redundancy padding and reject any
   decryption whose recovered root does not match the padding format.
+
+Primitive : rsa rabin chosen ciphertext root factoring
+Technique : C373: Rabin Cryptosystem Chosen-Ciphertext Square-Root Factoring
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c373_rsa_rabin_chosen_ciphertext_root_factoring.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

@@ -12,6 +12,12 @@ Vulnerable behavior:
 
 Fix:
   Enforce unbiased RFC 6979 deterministic nonces spanning the full order `n`.
+
+Primitive : ecdsa lattice biased msb hnp 2d
+Technique : C538: ECDSA Hidden Number Problem (HNP) 2D Gauss Lattice Reduction
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c538_ecdsa_lattice_biased_msb_hnp_2d.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

@@ -8,6 +8,12 @@ nonce collisions, exposing plaintext XOR directly:
 - Attack: `10/10` 20-bit random-nonce streams collide within 4,000 messages and
   recover the colliding plaintext XOR.
 - Control: `0/10` standard 96-bit random-nonce streams collide in the same budget.
+
+Primitive : aes gcm short nonce collision
+Technique : C303: AES-GCM Short (20-bit) Nonce Birthday Collision & Keystream Recovery
+Target    : kind=attack, scale=library (local self-contained harness)
+Verifier  : main() assertions in c303_aes_gcm_short_nonce_collision.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

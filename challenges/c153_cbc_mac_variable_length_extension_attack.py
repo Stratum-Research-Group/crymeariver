@@ -2,6 +2,12 @@
 
 Demonstrates how raw AES-CBC-MAC allows length-extension forgery m1 || (m2 ^ t1)
 when variable-length messages are accepted, whereas HMAC-SHA256 rejects it.
+
+Primitive : cbc mac variable length extension attack
+Technique : C153: CBC-MAC variable-length extension attack vs HMAC-SHA256.
+Target    : kind=attack, scale=library (local self-contained harness)
+Verifier  : main() assertions in c153_cbc_mac_variable_length_extension_attack.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

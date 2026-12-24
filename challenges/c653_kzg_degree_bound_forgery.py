@@ -7,6 +7,12 @@ requires checking the shifted commitment C_shift = g^{tau^{D-d} * f(tau)}.
 Without this check, a prover commits to a degree-3 polynomial and passes
 standard KZG evaluation verification.
 Control: strict degree-shift check rejects degree > d polynomials (0/5).
+
+Primitive : kzg degree bound forgery
+Technique : C653: KZG Degree-Bound Forgery (Missing Shift Pairing Check)
+Target    : kind=attack, scale=toy (local self-contained harness)
+Verifier  : main() assertions in c653_kzg_degree_bound_forgery.py
+Control   : strict degree-shift check rejects degree > d polynomials (0/5).
 """
 
 from __future__ import annotations

@@ -5,6 +5,12 @@ C698: Kyber / ML-KEM FO Implicit-Rejection Oracle
 Explicit rejection on ct' != ct leaks a chosen-ciphertext oracle,
 whereas constant-time implicit rejection J(z || ct) masks mismatches.
 Control: implicit rejection returns a 32-byte key != shared_k without error (0/5).
+
+Primitive : kyber fo implicit rejection oracle
+Technique : C698: Kyber / ML-KEM FO Implicit-Rejection Oracle
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c698_kyber_fo_implicit_rejection_oracle.py
+Control   : implicit rejection returns a 32-byte key != shared_k without error (0/5).
 """
 
 from __future__ import annotations

@@ -8,6 +8,12 @@ with proper padding):
   `s = m` satisfies `s^1 mod N == m` (universal signature forgery, `20/20`).
 - Control: Standard `e = 65537` RSA-PSS rejects trivial `s = m` forgeries
   (`0/20`).
+
+Primitive : rsa degenerate e1
+Technique : C350: RSA Degenerate Exponent (e = 1) Trivial Encryption & Signature Forgery
+Target    : kind=attack, scale=library (local self-contained harness)
+Verifier  : main() assertions in c350_rsa_degenerate_e1.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

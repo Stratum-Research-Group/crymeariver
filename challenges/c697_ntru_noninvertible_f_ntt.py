@@ -5,6 +5,12 @@ C697: NTRU Non-Invertible f in NTT Slot Key-Leakage Guard
 In NTRU, if secret polynomial f has a zero NTT slot (f(omega^k) == 0 mod q),
 f is non-invertible in R_q and leaks a linear relation on f.
 Control: rejecting any f with a zero NTT slot prevents degenerate keys (0/5).
+
+Primitive : ntru noninvertible f ntt
+Technique : C697: NTRU Non-Invertible f in NTT Slot Key-Leakage Guard
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c697_ntru_noninvertible_f_ntt.py
+Control   : rejecting any f with a zero NTT slot prevents degenerate keys (0/5).
 """
 
 from __future__ import annotations

@@ -2,6 +2,12 @@
 """
 C490 [MODEL]: Signal PQXDH One-Time Post-Quantum Prekey (`PQOPK`) Consumption Guard.
 Verifies that each uploaded PQOPK is consumed at most once to preserve forward secrecy.
+
+Primitive : signal pqxdh pqopk guard
+Technique : C490 [MODEL]: Signal PQXDH One-Time Post-Quantum Prekey (`PQOPK`) Consumption Guard.
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c490_signal_pqxdh_pqopk_guard.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

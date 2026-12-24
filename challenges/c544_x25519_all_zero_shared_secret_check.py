@@ -6,6 +6,12 @@ Models RFC 7748 Sec. 6.1: if an X25519 peer sends a low-order public key
 (e.g., `0x00 * 32`), `X25519(sk, peer_pub)` outputs `0x00 * 32`. Without
 checking `not hmac.compare_digest(shared, b"\\x00" * 32)`, both parties
 derive a known key. Enforcing the all-zero check rejects low-order points.
+
+Primitive : x25519 all zero shared secret check
+Technique : C544: X25519 All-Zero Shared Secret Low-Order Point Check
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c544_x25519_all_zero_shared_secret_check.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

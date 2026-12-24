@@ -2,6 +2,12 @@
 """
 C449: Franklin-Reiter Related-Message RSA Attack (e=3, 2048-bit, 50 seeded trials).
 Recovers m from c1 = m^3 mod N and c2 = (m + delta)^3 mod N via polynomial GCD.
+
+Primitive : franklin reiter
+Technique : C449: Franklin-Reiter Related-Message RSA Attack (e=3, 2048-bit, 50 seeded trials).
+Target    : kind=attack, scale=library (local self-contained harness)
+Verifier  : main() assertions in c449_franklin_reiter.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

@@ -10,6 +10,12 @@ reject small-order public keys (`pk^8 == O`):
   message (`20/20` forged).
 - Control: Clamping (`s >= 2^254`) + rejecting small-order public keys
   (`pk^8 == 1`) blocks `100%` of identity-key forgeries (`0/20`).
+
+Primitive : ed25519 unclamped identity key
+Technique : C525: Ed25519 / Schnorr Unclamped Zero/Order-Multiple Scalar Small-Subgroup Key
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c525_ed25519_unclamped_identity_key.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

@@ -9,6 +9,12 @@ both decryption and raw signing:
   `s' = (c')^d = m * r mod N`), and unblinds `m = s' * r^{-1} mod N` (`20/20`).
 - Control: Strict key-usage separation (distinct keypairs for signing vs.
   decryption) prevents cross-mode decryption (`0/20`).
+
+Primitive : rsa sign decrypt key reuse
+Technique : C361: RSA Key Reuse Across Signing & Decryption — Blinding Decryption Oracle
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c361_rsa_sign_decrypt_key_reuse.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

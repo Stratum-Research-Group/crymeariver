@@ -5,6 +5,12 @@ C257: AES-GMAC (AAD-Only Authentication with Empty Plaintext)
 Demonstrates AES-GMAC using AES-256-GCM with empty plaintext (`b""`):
 - `20/20` valid GMAC tags authenticate cleanly.
 - `0/20` 1-bit AAD tamper attempts pass verification.
+
+Primitive : aes gmac aad only
+Technique : C257: AES-GMAC (AAD-Only Authentication with Empty Plaintext)
+Target    : kind=model, scale=library (local self-contained harness)
+Verifier  : main() assertions in c257_aes_gmac_aad_only.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

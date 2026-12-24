@@ -5,6 +5,12 @@ C732: Kyber Compression Rounding Chosen-Ciphertext Oracle
 In non-FO Kyber, crafting (u, v) near the Compress_d rounding boundary
 leaks secret key coefficients s_i via plaintext bit-flip observations.
 Control: FO re-encryption check rejects crafted ciphertexts (0/5).
+
+Primitive : kyber compression rounding chosen ct
+Technique : C732: Kyber Compression Rounding Chosen-Ciphertext Oracle
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c732_kyber_compression_rounding_chosen_ct.py
+Control   : FO re-encryption check rejects crafted ciphertexts (0/5).
 """
 
 from __future__ import annotations

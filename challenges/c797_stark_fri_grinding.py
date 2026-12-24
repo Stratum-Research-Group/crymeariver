@@ -5,6 +5,12 @@ C797: STARK FRI Weak PoW Grinding Attack
 In FRI, weak Fiat-Shamir PoW (pow_bits = 4) lets a prover grind
 the nonce within budget to select favorable query indices.
 Control: strong PoW (pow_bits >= 20) blocks grinding within budget (0/5).
+
+Primitive : stark fri grinding
+Technique : C797: STARK FRI Weak PoW Grinding Attack
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c797_stark_fri_grinding.py
+Control   : strong PoW (pow_bits >= 20) blocks grinding within budget (0/5).
 """
 
 from __future__ import annotations

@@ -8,6 +8,12 @@ Head-to-head comparison under identical nonce reuse:
 - Control (AES-GCM-SIV, RFC 8452): Derives the synthetic IV from the
   plaintext, so distinct plaintexts under the same nonce produce independent
   keystreams (`0/20` recovered).
+
+Primitive : aes gcm siv vs gcm nonce reuse
+Technique : C264: AES-GCM Nonce-Reuse Keystream Recovery vs AES-GCM-SIV Resistance
+Target    : kind=attack, scale=library (local self-contained harness)
+Verifier  : main() assertions in c264_aes_gcm_siv_vs_gcm_nonce_reuse.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

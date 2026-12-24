@@ -14,6 +14,12 @@ Vulnerable behavior:
 Fix:
   Enforce a receiver-side `(IK_A, EK_A)` replay cache for initial X3DH
   messages and reject any replayed ephemeral key immediately.
+
+Primitive : signal x3dh missing opk replay
+Technique : C532: Signal X3DH Missing One-Time Prekey (OPK) Handshake Replay
+Target    : kind=model, scale=toy (local self-contained harness)
+Verifier  : main() assertions in c532_signal_x3dh_missing_opk_replay.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

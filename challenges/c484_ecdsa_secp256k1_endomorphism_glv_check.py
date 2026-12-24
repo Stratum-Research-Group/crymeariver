@@ -3,6 +3,12 @@
 C484: secp256k1 GLV Endomorphism Cube-Root-of-Unity Verification
 ================================================================
 Verifies secp256k1's famous Gallant-Lambert-Vanstone (GLV) endomorphism `lambda^3 == 1 mod n` and `beta^3 == 1 mod p` that halves scalar multiplication cost.
+
+Primitive : ecdsa secp256k1 endomorphism glv check
+Technique : C484: secp256k1 GLV Endomorphism Cube-Root-of-Unity Verification
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c484_ecdsa_secp256k1_endomorphism_glv_check.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

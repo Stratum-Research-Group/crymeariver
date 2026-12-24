@@ -7,6 +7,12 @@ invertible GF(2)-linear bijection:
 - Inverting the 3 shift-XOR steps recovers the exact prior state from a single
   32-bit output and predicts the next 10 outputs (`20/20` cracked).
 - Control: `secrets.randbits(32)` CSPRNG outputs cannot be predicted (`0/20`).
+
+Primitive : xorshift32 state inversion
+Technique : C105: Xorshift32 Bijective State Inversion Attack
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c105_xorshift32_state_inversion.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

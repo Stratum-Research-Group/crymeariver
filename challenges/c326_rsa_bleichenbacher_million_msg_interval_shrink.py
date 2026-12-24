@@ -3,6 +3,12 @@
 C326: Bleichenbacher Million-Message Interval Shrinkage
 =======================================================
 2B-3B interval narrowing recovers exact RSA PKCS#1 v1.5 plaintext; fix: RSA-OAEP.
+
+Primitive : rsa bleichenbacher million msg interval shrink
+Technique : C326: Bleichenbacher Million-Message Interval Shrinkage
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c326_rsa_bleichenbacher_million_msg_interval_shrink.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

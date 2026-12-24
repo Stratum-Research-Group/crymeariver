@@ -4,6 +4,12 @@ C301: ChaCha20-Poly1305 Nonce-Reuse Poly1305 Key Recovery & Forgery.
 Demonstrates recovering the Poly1305 one-time key (r, s) modulo 2^130 - 5 from
 two ciphertexts sharing a ChaCha20-Poly1305 nonce and forging a valid tag for a
 chosen ciphertext, paired with a unique-nonce negative control.
+
+Primitive : chacha20 poly1305 nonce reuse
+Technique : C301: ChaCha20-Poly1305 Nonce-Reuse Poly1305 Key Recovery & Forgery.
+Target    : kind=attack, scale=library (local self-contained harness)
+Verifier  : main() assertions in c301_chacha20_poly1305_nonce_reuse.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

@@ -6,6 +6,12 @@ Across 5 seeds, demonstrates how naive IEEE-754 floating-point Laplace addition
 exhibits non-uniform LSB parity / representation drift (5/5), contrasted with
 Mironov snapping / discrete integer Laplace noise (0/5).
 Seeds: [582, 583, 584, 585, 586].
+
+Primitive : differential privacy laplace float snap
+Technique : C41: Differential Privacy Naive Floating-Point Laplace LSB Leakage (Mironov)
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c41_differential_privacy_laplace_float_snap.py
+Control   : see negative-control assertion in main()
 """
 
 import hashlib

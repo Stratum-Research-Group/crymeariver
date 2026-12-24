@@ -5,6 +5,12 @@ C693: LWE CPA Bit-Flip Malleability vs Fujisaki-Okamoto CCA2
 In plain CPA LWE encryption v = b*r + e2 + round(q/2)*m, adding round(q/2)
 to v flips the decrypted bit m without knowing s.
 Control: FO re-encryption check rejects the malleated ciphertext (0/5).
+
+Primitive : lwe cpa bitflip vs fo cca
+Technique : C693: LWE CPA Bit-Flip Malleability vs Fujisaki-Okamoto CCA2
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c693_lwe_cpa_bitflip_vs_fo_cca.py
+Control   : FO re-encryption check rejects the malleated ciphertext (0/5).
 """
 
 from __future__ import annotations

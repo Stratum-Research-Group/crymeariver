@@ -6,6 +6,12 @@ Verifies RFC 8452 AES-256-GCM-SIV (`AESGCMSIV`):
 - Reusing the exact same 96-bit nonce across 20 distinct plaintexts produces
   `20/20` distinct ciphertexts (no XOR-of-plaintexts keystream collapse).
 - `20/20` valid decryptions succeed and `0/20` 1-bit tampered ciphertexts pass.
+
+Primitive : aes gcmsiv nonce misuse
+Technique : C262: RFC 8452 AES-256-GCM-SIV Nonce-Misuse Resistance
+Target    : kind=model, scale=library (local self-contained harness)
+Verifier  : main() assertions in c262_aes_gcmsiv_nonce_misuse.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

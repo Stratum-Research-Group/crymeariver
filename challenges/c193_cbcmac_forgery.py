@@ -3,6 +3,12 @@
 C193: CBC-MAC Variable-Length Message Forgery vs Length-Prefixed / HMAC Control.
 Demonstrates forging a valid CBC-MAC tag for m1 || (m2 ^ t1) from (m1, t1) and
 (m2, t2) without knowing the AES key, paired with an HMAC-SHA256 negative control.
+
+Primitive : cbcmac forgery
+Technique : C193: CBC-MAC Variable-Length Message Forgery vs Length-Prefixed / HMAC Control.
+Target    : kind=attack, scale=library (local self-contained harness)
+Verifier  : main() assertions in c193_cbcmac_forgery.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

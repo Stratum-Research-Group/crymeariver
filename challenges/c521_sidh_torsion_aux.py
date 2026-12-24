@@ -10,6 +10,12 @@ alongside an isogeny of known smooth degree `2^e` breaks SIDH/SIKE:
   the full secret scalar `s` (`10/10` recovered).
 - Control: CSIDH / SQIsign (which publish NO auxiliary torsion-point images)
   yield `0/10` recoveries.
+
+Primitive : sidh torsion aux
+Technique : C521: SIDH / Isogeny Torsion-Point Auxiliary-Information Attack (Castryck-Decru Model)
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c521_sidh_torsion_aux.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

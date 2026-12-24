@@ -5,6 +5,12 @@ C741: LMS / HSS Leaf-Index Exhaustion & Wrap-Around Reuse
 In LMS (RFC 8554), each keypair has 2^h one-time leaves. Wrapping around
 on exhaustion reuses leaf index q_idx, exposing LM-OTS chains.
 Control: strict q_idx < 2^h check halts before wrap-around (0/5).
+
+Primitive : lms hss index exhaustion
+Technique : C741: LMS / HSS Leaf-Index Exhaustion & Wrap-Around Reuse
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c741_lms_hss_index_exhaustion.py
+Control   : strict q_idx < 2^h check halts before wrap-around (0/5).
 """
 
 from __future__ import annotations

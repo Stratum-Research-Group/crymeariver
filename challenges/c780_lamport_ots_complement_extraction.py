@@ -6,6 +6,12 @@ Signing a message m and its bitwise complement ~m with the same
 Lamport OTS keypair reveals 100% of both sk[i][0] and sk[i][1],
 enabling universal forgery on any message m3.
 Control: single-use Lamport OTS leaves complementary bits unrevealed (0/5).
+
+Primitive : lamport ots complement extraction
+Technique : C780: Lamport OTS Complement Extraction Attack
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c780_lamport_ots_complement_extraction.py
+Control   : single-use Lamport OTS leaves complementary bits unrevealed (0/5).
 """
 
 from __future__ import annotations

@@ -10,6 +10,12 @@ DLEQ proof:
   unblinded token (`20/20` tagged).
 - Control: Enforcing the Chaum-Pedersen DLEQ proof (`log_g(pk) == log_M(Z)`)
   rejects `100%` of mismatched-key evaluations (`0/20`).
+
+Primitive : oprf missing dleq tagging
+Technique : C207: OPRF / PrivacyPass Missing DLEQ Proof Key-Mismatch Tagging Attack
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c207_oprf_missing_dleq_tagging.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

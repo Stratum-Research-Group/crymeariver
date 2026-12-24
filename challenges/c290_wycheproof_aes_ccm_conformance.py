@@ -3,6 +3,12 @@
 C290: Wycheproof AES-128-CCM Conformance & Tag Rejection
 ========================================================
 Verifies OpenSSL AES-128-CCM authenticated encryption, AAD binding, and tag tamper rejection.
+
+Primitive : wycheproof aes ccm conformance
+Technique : C290: Wycheproof AES-128-CCM Conformance & Tag Rejection
+Target    : kind=model, scale=library (local self-contained harness)
+Verifier  : main() assertions in c290_wycheproof_aes_ccm_conformance.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

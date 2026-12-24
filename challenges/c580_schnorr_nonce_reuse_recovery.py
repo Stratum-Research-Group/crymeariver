@@ -8,6 +8,12 @@ R and distinct challenges e1 != e2, exposing the private key x directly:
   x = (s1 - s2) * (e1 - e2)^(-1) mod q
 - Attack: `20/20` Schnorr private keys recovered from reused-nonce pairs.
 - Control: `0/20` recovered when distinct random nonces k1 != k2 are used.
+
+Primitive : schnorr nonce reuse recovery
+Technique : C580: Schnorr Signature Nonce-Reuse Private Key Recovery
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c580_schnorr_nonce_reuse_recovery.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

@@ -6,6 +6,12 @@ In MAYO (UOV-based signature), the public quadratic map P vanishes on
 the secret oil subspace O. If the whipping/oil dimension is too small,
 Kipnis-Shamir / MinRank recovers O.
 Control: full-rank whipping + sufficient oil dimension blocks recovery (0/5).
+
+Primitive : mayo oil subspace guard
+Technique : C671: MAYO Oil-Subspace Rank / Whipping-Parameter Guard
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c671_mayo_oil_subspace_guard.py
+Control   : full-rank whipping + sufficient oil dimension blocks recovery (0/5).
 """
 
 from __future__ import annotations

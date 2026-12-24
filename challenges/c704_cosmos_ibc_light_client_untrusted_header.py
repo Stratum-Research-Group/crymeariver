@@ -7,6 +7,12 @@ ValidatorsHash == trusted.NextValidatorsHash and the 2/3+1 voting-power
 threshold, an attacker can submit a forged untrusted header with an
 arbitrary AppHash.
 Control: strict validator-set hash + 2/3+1 power check rejects it (0/5).
+
+Primitive : cosmos ibc light client untrusted header
+Technique : C704: Cosmos IBC Light Client Untrusted Header Forgery
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c704_cosmos_ibc_light_client_untrusted_header.py
+Control   : strict validator-set hash + 2/3+1 power check rejects it (0/5).
 """
 
 from __future__ import annotations

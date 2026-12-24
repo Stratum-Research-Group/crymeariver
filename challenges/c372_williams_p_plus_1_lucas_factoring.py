@@ -12,6 +12,12 @@ Vulnerable behavior:
 Fix:
   Generate strong primes where BOTH `p - 1` and `p + 1` contain large
   prime factors.
+
+Primitive : williams p plus 1 lucas factoring
+Technique : C372: Williams' p+1 Factoring via Lucas Sequences
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c372_williams_p_plus_1_lucas_factoring.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

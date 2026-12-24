@@ -2,6 +2,12 @@
 
 Verifies RFC 5869 Appendix A.1 (HKDF-SHA256) and shows that omitting salt
 (salt=None) diverges from salted domain-separated derivation.
+
+Primitive : hkdf extract salt omission attack
+Technique : C227: HKDF-Extract salt omission vs RFC 5869 Test Case 1.
+Target    : kind=attack, scale=library (local self-contained harness)
+Verifier  : main() assertions in c227_hkdf_extract_salt_omission_attack.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

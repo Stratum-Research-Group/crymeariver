@@ -7,6 +7,12 @@ When a Feistel cipher reuses the exact same round function F_k in every round
 `E(P') = F_round(E(P))` regardless of the number of rounds (here 16 rounds):
 - Attack: `20/20` identical-round-key Feistel pairs satisfy the slide relation.
 - Control: `0/20` distinct-round-key Feistel pairs satisfy the slide relation.
+
+Primitive : feistel slide attack distinguisher
+Technique : C30: Identical-Round-Key Feistel Slide-Attack Distinguisher
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c30_feistel_slide_attack_distinguisher.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

@@ -6,6 +6,12 @@ End-to-end signed-envelope simulation demonstrating acceptance of an
 unvalidated claim (`PID=EvilSpoofProgram`) when only the outer cryptographic
 signature is checked, vs. strict policy + signature verification accepting
 only `PID=Ed25519SigVerify`.
+
+Primitive : solana ed25519 sysvar missing program id
+Technique : C545: Solana Ed25519 Precompile Missing Instruction Program-ID Check
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c545_solana_ed25519_sysvar_missing_program_id.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

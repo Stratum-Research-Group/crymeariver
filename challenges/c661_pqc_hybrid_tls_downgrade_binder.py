@@ -7,6 +7,12 @@ shared secret) from the Finished/key-derivation binder, a MITM can strip
 the PQC share and downgrade to classical-only key derivation.
 Control: transcript-bound hybrid KDF HKDF(ss_c || ss_pqc || transcript)
 rejects stripped transcripts (0/5).
+
+Primitive : pqc hybrid tls downgrade binder
+Technique : C661: PQC Hybrid TLS 1.3 Downgrade Binder Attack
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c661_pqc_hybrid_tls_downgrade_binder.py
+Control   : transcript-bound hybrid KDF HKDF(ss_c || ss_pqc || transcript)
 """
 
 from __future__ import annotations

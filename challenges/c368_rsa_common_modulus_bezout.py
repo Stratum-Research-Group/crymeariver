@@ -9,6 +9,12 @@ Demonstrates why two RSA recipients MUST NEVER share the same modulus `N`:
   or `d_2` (`20/20` recovered).
 - Control: Distinct RSA moduli `N_1 != N_2` per recipient prevent Bezout
   common-modulus recovery (`0/20`).
+
+Primitive : rsa common modulus bezout
+Technique : C368: RSA Multi-Recipient Common-Modulus Bezout Recovery (`gcd(e_1, e_2) = 1`)
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c368_rsa_common_modulus_bezout.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

@@ -7,6 +7,12 @@ p has a B-smooth totient p-1 (all prime factors of p-1 <= B):
 - Attack: `10/10` smooth-(p-1) moduli factored completely via a^(M) - 1 mod N.
 - Control: `0/10` safe-prime moduli (p = 2r + 1 with large prime r > B) factored
   within the same bound B.
+
+Primitive : pollard pm1 factoring
+Technique : C401: Pollard's p-1 Factoring on B-Smooth RSA Primes
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c401_pollard_pm1_factoring.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

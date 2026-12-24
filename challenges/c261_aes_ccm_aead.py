@@ -6,6 +6,12 @@ Verifies AES-256-CCM (`AESCCM` with 13-byte nonce and 16-byte tag):
 - `20/20` valid encrypt/decrypt round-trips succeed.
 - `0/20` 1-bit AAD tamper attempts pass verification.
 - `0/20` 1-bit ciphertext tamper attempts pass verification.
+
+Primitive : aes ccm aead
+Technique : C261: RFC 3610 AES-256-CCM Authenticated Encryption
+Target    : kind=attack, scale=library (local self-contained harness)
+Verifier  : main() assertions in c261_aes_ccm_aead.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

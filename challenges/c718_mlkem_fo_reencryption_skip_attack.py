@@ -5,6 +5,12 @@ C718: ML-KEM FO Re-Encryption Skip Attack
 Omitting the Fujisaki-Okamoto re-encryption check (ct_reenc == ct)
 lets malformed ciphertexts decapsulate to a valid-looking session key.
 Control: strict constant-time FO re-encryption check rejects malformed ct (0/5).
+
+Primitive : mlkem fo reencryption skip attack
+Technique : C718: ML-KEM FO Re-Encryption Skip Attack
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c718_mlkem_fo_reencryption_skip_attack.py
+Control   : strict constant-time FO re-encryption check rejects malformed ct (0/5).
 """
 
 from __future__ import annotations

@@ -7,6 +7,12 @@ without absorbing the public statement/inputs `pub_in`, a prover can reuse or
 forge a Schnorr-style proof (R, z) for an arbitrary forged public input.
 Fix: absorb domain separator, public key/VK, public inputs, and commitment R
 into the Fiat-Shamir transcript: e = H(vk || pub_in || R).
+
+Primitive : zk recursive snark frozen heart fiat shamir
+Technique : C287: Recursive SNARK "Frozen Heart" Fiat-Shamir Missing Public-Input Absorption
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c287_zk_recursive_snark_frozen_heart_fiat_shamir.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

@@ -10,6 +10,12 @@ C308: 2-of-3 FROST (RFC 9591) Nonce-Reuse Key Recovery & Fresh-Nonce Control.
    verify), solving the 3x3 linear system over F_Q to recover P1's long-term
    secret share s_1 (5/5), contrasted with a fresh-nonce negative control (0/5).
 Seeds: [11, 22, 33, 44, 55].
+
+Primitive : frost nonce reuse
+Technique : C308: 2-of-3 FROST (RFC 9591) Nonce-Reuse Key Recovery & Fresh-Nonce Control.
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c308_frost_nonce_reuse.py
+Control   : see negative-control assertion in main()
 """
 
 import hashlib

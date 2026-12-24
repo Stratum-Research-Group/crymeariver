@@ -6,6 +6,12 @@ Compares RSA-PSS signatures with `salt_length=0` (deterministic) vs
 `padding.PSS.MAX_LENGTH` (probabilistic):
 - `salt_length=0` produces `1/20` unique signatures for the same message.
 - `PSS.MAX_LENGTH` produces `20/20` unique, valid signatures.
+
+Primitive : rsa pss salt length
+Technique : C345: RSA-PSS Salt Length (salt_length=0 Deterministic vs MAX_LENGTH)
+Target    : kind=model, scale=library (local self-contained harness)
+Verifier  : main() assertions in c345_rsa_pss_salt_length.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

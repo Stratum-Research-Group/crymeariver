@@ -5,6 +5,12 @@ C719: ML-DSA z-Norm Bound Omission Attack
 Omitting ||z||_inf < gamma_1 - beta in ML-DSA.Verify lets an attacker
 solve A*z == target (mod q) for an oversized z.
 Control: strict ||z||_inf < gamma_1 - beta rejects oversized z (0/5).
+
+Primitive : mldsa z norm bound omission attack
+Technique : C719: ML-DSA z-Norm Bound Omission Attack
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c719_mldsa_z_norm_bound_omission_attack.py
+Control   : strict ||z||_inf < gamma_1 - beta rejects oversized z (0/5).
 """
 
 from __future__ import annotations

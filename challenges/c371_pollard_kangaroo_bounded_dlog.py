@@ -12,6 +12,12 @@ Vulnerable behavior:
 Fix:
   Sample private scalars uniformly over the full 256-bit prime order `q`
   so `sqrt(W) ~ 2^128` is computationally infeasible.
+
+Primitive : pollard kangaroo bounded dlog
+Technique : C371: Pollard's Kangaroo (Lambda) Bounded-Range Discrete Logarithm
+Target    : kind=model, scale=toy (local self-contained harness)
+Verifier  : main() assertions in c371_pollard_kangaroo_bounded_dlog.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

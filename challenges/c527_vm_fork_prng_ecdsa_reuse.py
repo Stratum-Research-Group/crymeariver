@@ -8,6 +8,12 @@ Demonstrates why userspace PRNGs MUST re-seed on `fork()` / VM snapshot clone:
   the private key `d` immediately (`20/20` keys recovered).
 - Control: Kernel `getrandom()` / VM-generation-ID re-seeding produces
   independent nonces `k_1 != k_2` across clones (`0/20`).
+
+Primitive : vm fork prng ecdsa reuse
+Technique : C527: Forked-VM PRNG State Reuse — Cross-Process ECDSA Nonce Collision
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c527_vm_fork_prng_ecdsa_reuse.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

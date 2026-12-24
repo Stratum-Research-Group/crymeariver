@@ -6,6 +6,12 @@ FORS is a few-time signature: reusing the same FORS keypair across many
 messages exposes enough secret leaves that a new message's FORS indices
 are covered by previously revealed leaves, enabling forgery.
 Control: single-use FORS keypair (1 signature) prevents subset coverage (0/5).
+
+Primitive : sphincs fors fts degradation
+Technique : C686: SPHINCS+ FORS Few-Time Signature (FTS) Reuse Degradation
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c686_sphincs_fors_fts_degradation.py
+Control   : single-use FORS keypair (1 signature) prevents subset coverage (0/5).
 """
 
 from __future__ import annotations

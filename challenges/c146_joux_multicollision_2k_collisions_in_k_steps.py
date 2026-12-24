@@ -13,6 +13,12 @@ Vulnerable behavior:
 Fix:
   Use a wide-pipe / SHA-3-256 sponge hash (512-bit capacity) where even
   a single internal state collision is infeasible (`2^256` / `2^128`).
+
+Primitive : joux multicollision 2k collisions in k steps
+Technique : C146: Joux's Multicollision — 2^16 = 65,536 Colliding Messages for the Cost of 16 Collisions
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c146_joux_multicollision_2k_collisions_in_k_steps.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

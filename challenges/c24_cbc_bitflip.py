@@ -3,6 +3,12 @@
 C24: AES-CBC Bit-Flipping / Malleability Attack.
 Demonstrates forging 'role=admn' from 'role=user' by flipping IV bytes in
 unauthenticated AES-CBC, paired with an AES-GCM authenticated negative control.
+
+Primitive : cbc bitflip
+Technique : C24: AES-CBC Bit-Flipping / Malleability Attack.
+Target    : kind=attack, scale=library (local self-contained harness)
+Verifier  : main() assertions in c24_cbc_bitflip.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

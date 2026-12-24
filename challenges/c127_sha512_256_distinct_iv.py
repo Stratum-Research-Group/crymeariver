@@ -5,6 +5,12 @@ C127: FIPS 180-4 SHA-512/256 Distinct IVs vs Naive Truncated SHA-512
 Verifies that FIPS 180-4 `SHA-512/256` uses distinct initial hash values (IVs)
 so its 32-byte digest never equals `SHA-512(msg)[:32]` (`20/20` distinct),
 preventing cross-algorithm prefix collisions and length-extension equivalence.
+
+Primitive : sha512 256 distinct iv
+Technique : C127: FIPS 180-4 SHA-512/256 Distinct IVs vs Naive Truncated SHA-512
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c127_sha512_256_distinct_iv.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

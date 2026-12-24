@@ -9,6 +9,12 @@ injection attack against legacy OpenPGP without MDC/AEAD integrity:
   (e.g. `<img src=http://x>` exfiltration gadget, `20/20` forged).
 - Control: OpenPGP SEIPD v2 / AES-GCM AEAD rejects `100%` of modified
   ciphertexts (`0/20`).
+
+Primitive : openpgp efail cfb malleability
+Technique : C34: OpenPGP EFAIL (CVE-2017-17688) — CFB Malleability Without MDC Integrity
+Target    : kind=model, scale=library (local self-contained harness)
+Verifier  : main() assertions in c34_openpgp_efail_cfb_malleability.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

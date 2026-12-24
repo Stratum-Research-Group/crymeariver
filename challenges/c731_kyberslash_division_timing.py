@@ -6,6 +6,12 @@ In KyberSlash, variable-time hardware division t // q in compression
 leaks operand bit-length, revealing secret-dependent message bits.
 Control: Barrett constant-time multiplication (t * M) >> shift has
 uniform execution regardless of t (0/5).
+
+Primitive : kyberslash division timing
+Technique : C731: KyberSlash Non-Constant-Time Division Timing Side-Channel
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c731_kyberslash_division_timing.py
+Control   : Barrett constant-time multiplication (t * M) >> shift has
 """
 
 from __future__ import annotations

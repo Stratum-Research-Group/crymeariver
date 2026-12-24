@@ -7,6 +7,12 @@ prime `q = 257`, and small bounded error `e in {-1, 0, 1}`, embeds it into
 Kannan's `(m + n + 1)`-dimensional lattice, and recovers `s` via `fpylll`
 LLL/BKZ. Control: error scaled above the Gaussian-heuristic gap (`e in [-40, 40]`)
 fails uSVP recovery 0/5.
+
+Primitive : lwe primal usvp bkz n80
+Technique : C725: LWE Primal uSVP Attack via Kannan Embedding & LLL/BKZ
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c725_lwe_primal_usvp_bkz_n80.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

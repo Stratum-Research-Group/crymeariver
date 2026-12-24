@@ -6,6 +6,12 @@ In an RLWE KEM without FO implicit rejection, querying ciphertexts with
 elevated noise near q/4 and observing decryption failures leaks the sign
 of secret key coefficients s_i.
 Control: FO implicit rejection masks decryption failures (0/5).
+
+Primitive : rlwe decryption failure reaction
+Technique : C685: RLWE Decryption-Failure Reaction Key Recovery
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c685_rlwe_decryption_failure_reaction.py
+Control   : FO implicit rejection masks decryption failures (0/5).
 """
 
 from __future__ import annotations

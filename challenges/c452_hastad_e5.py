@@ -3,6 +3,12 @@
 C452: Hastad Broadcast Attack (e = 5, 1024-bit RSA).
 Recovers unpadded plaintext m from 5 pairwise-coprime RSA moduli via CRT +
 exact integer 5th root, paired with an RSA-OAEP negative control.
+
+Primitive : hastad e5
+Technique : C452: Hastad Broadcast Attack (e = 5, 1024-bit RSA).
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c452_hastad_e5.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

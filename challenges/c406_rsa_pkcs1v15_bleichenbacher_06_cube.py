@@ -7,6 +7,12 @@ a naive verifier that checks the prefix `00 01 FF ... FF 00 || DigestInfo`
 without verifying that DigestInfo ends at the exact last byte of the block:
 - Attack: `20/20` forged e=3 signatures accepted by the naive prefix verifier.
 - Control: `0/20` forged signatures accepted by a strict end-of-block verifier.
+
+Primitive : rsa pkcs1v15 bleichenbacher 06 cube
+Technique : C406: Bleichenbacher '06 RSA e=3 Signature Forgery (Trailing Garbage)
+Target    : kind=attack, scale=library (local self-contained harness)
+Verifier  : main() assertions in c406_rsa_pkcs1v15_bleichenbacher_06_cube.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

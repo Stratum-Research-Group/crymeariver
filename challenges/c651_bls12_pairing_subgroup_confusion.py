@@ -6,6 +6,12 @@ If a pairing verifier clears the cofactor h before checking e(P, Q)
 without enforcing prime-order subgroup membership Q^r == 1, an attacker
 can inject a torsion component T (T^h == 1, T^r != 1) into Q.
 Control: strict subgroup check Q^r == 1 rejects torsion-injected Q (0/5).
+
+Primitive : bls12 pairing subgroup confusion
+Technique : C651: BLS12-381 Pairing Subgroup Confusion Attack
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c651_bls12_pairing_subgroup_confusion.py
+Control   : strict subgroup check Q^r == 1 rejects torsion-injected Q (0/5).
 """
 
 from __future__ import annotations

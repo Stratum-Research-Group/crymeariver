@@ -7,6 +7,12 @@ and append a 2-byte compensating patch so the forged message has the exact
 same 16-bit CRC checksum as the original:
 - Attack: `20/20` tampered messages forged to match the original CRC-16.
 - Control: `0/20` forged messages collide under SHA-256.
+
+Primitive : crc16 linearity patch
+Technique : C160: CRC-16/CCITT Linearity Forgery (Arbitrary Payload Patching)
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c160_crc16_linearity_patch.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

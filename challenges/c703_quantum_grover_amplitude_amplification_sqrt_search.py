@@ -6,6 +6,12 @@ Simulates Grover's phase-oracle + diffusion operator on N = 64 states
 for floor(pi/4 * sqrt(N)) = 6 iterations, amplifying the marked state's
 measurement probability to > 0.96.
 Control: unamplified uniform state (0 iterations) has prob 1/64 <= 0.02 (0/5).
+
+Primitive : quantum grover amplitude amplification sqrt search
+Technique : C703: Quantum Grover Amplitude Amplification O(sqrt(N)) Search
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c703_quantum_grover_amplitude_amplification_sqrt_search.py
+Control   : unamplified uniform state (0 iterations) has prob 1/64 <= 0.02 (0/5).
 """
 
 from __future__ import annotations

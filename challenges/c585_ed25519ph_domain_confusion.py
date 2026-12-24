@@ -8,6 +8,12 @@ omits RFC 8032 `dom2(phflag=1, ctx)` domain separation:
   pure Ed25519 signature over the 64-byte message `M' = H(M)` (`20/20`).
 - Control: RFC 8032 `dom2(1, ctx)` prefixing completely blocks cross-mode
   acceptance (`0/20`).
+
+Primitive : ed25519ph domain confusion
+Technique : C585: Ed25519 vs. Ed25519ph Domain-Separation Confusion
+Target    : kind=attack, scale=library (local self-contained harness)
+Verifier  : main() assertions in c585_ed25519ph_domain_confusion.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

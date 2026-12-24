@@ -8,6 +8,12 @@ takes 257 possible values. Brute-forcing `x mod 257` recovers the effective
 private key and decrypts every ciphertext in <= 257 steps (`20/20` recovered):
 - Control: Full-order generator in a 127-bit prime field resists the 257-step
   search (`0/20`).
+
+Primitive : elgamal small order gen
+Technique : C577: ElGamal Small-Order Generator (q = 257) Key Recovery
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c577_elgamal_small_order_gen.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

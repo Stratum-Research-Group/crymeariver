@@ -9,6 +9,12 @@ Demonstrates cracking a 48-bit Linear Congruential Generator
   65,536 possible low 16 bits of `s_0` uniquely recovers the full 48-bit state
   and predicts the next 10 outputs (`10/10` cracked).
 - Control: `secrets.randbits(32)` CSPRNG outputs cannot be predicted (`0/10`).
+
+Primitive : truncated lcg crack
+Technique : C103: Truncated 48-Bit LCG (java.util.Random-Style) State Recovery
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c103_truncated_lcg_crack.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

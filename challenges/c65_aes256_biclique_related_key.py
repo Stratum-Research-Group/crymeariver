@@ -7,6 +7,12 @@ distinguishing: a 1-byte key difference `delta_k` in the final round key
 produces a deterministic 1-byte output difference `c1 ^ c2 == delta_k`
 after 1 round (`_aes_rounds`), whereas independent random keys `(K1, K_rand)`
 produce uniform random differences (`0/5` control).
+
+Primitive : aes256 biclique related key
+Technique : C65: AES-256 Related-Key Differential / Biclique Distinguisher
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c65_aes256_biclique_related_key.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

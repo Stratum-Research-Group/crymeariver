@@ -5,6 +5,12 @@ C737: Falcon GPV Floating-Point Drift Key Recovery
 Float64 truncation drift in Falcon's GPV/ffSampling biases the sample
 mean toward the secret NTRU basis orientation.
 Control: zero-drift exact integer-emulated sampling has zero bias (0/5).
+
+Primitive : falcon gpv float drift key recovery
+Technique : C737: Falcon GPV Floating-Point Drift Key Recovery
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c737_falcon_gpv_float_drift_key_recovery.py
+Control   : zero-drift exact integer-emulated sampling has zero bias (0/5).
 """
 
 from __future__ import annotations

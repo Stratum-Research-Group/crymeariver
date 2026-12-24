@@ -6,6 +6,12 @@ Verifies RFC 5869 HKDF-SHA512:
 - `20/20` distinct derived keys compared to HKDF-SHA256 on identical inputs.
 - Max output ceiling `255 * 64 = 16,320` bytes succeeds (`1/1`).
 - Requesting `16,321` bytes is cleanly rejected with `ValueError` (`1/1`).
+
+Primitive : hkdf sha512 ceiling
+Technique : C201: RFC 5869 HKDF-SHA512 vs HKDF-SHA256 & 16,320-Byte Ceiling
+Target    : kind=model, scale=library (local self-contained harness)
+Verifier  : main() assertions in c201_hkdf_sha512_ceiling.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

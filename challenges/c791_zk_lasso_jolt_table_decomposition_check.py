@@ -6,6 +6,12 @@ In Lasso/Jolt, a value x is decomposed into k-bit chunks x_i with
 0 <= x_i < 2^k. Omitting the chunk range check lets an attacker forge
 a decomposition with out-of-range chunks x_i >= 2^k that still sum to x.
 Control: enforcing 0 <= x_i < 2^k rejects out-of-range chunks (0/5).
+
+Primitive : zk lasso jolt table decomposition check
+Technique : C791: ZK Lasso / Jolt Table Decomposition Range-Check Omission
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c791_zk_lasso_jolt_table_decomposition_check.py
+Control   : enforcing 0 <= x_i < 2^k rejects out-of-range chunks (0/5).
 """
 
 from __future__ import annotations

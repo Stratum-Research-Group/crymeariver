@@ -6,6 +6,12 @@ Rolling back a VM snapshot resets the XMSS leaf index to a previously
 used value, causing WOTS+ leaf reuse and exposing complementary chain
 preimages.
 Control: monotonic non-rolled-back leaf indices prevent reuse (0/5).
+
+Primitive : xmss stateful ots index rollback vm
+Technique : C777: XMSS Stateful OTS Index Rollback (VM Snapshot) Attack
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c777_xmss_stateful_ots_index_rollback_vm.py
+Control   : monotonic non-rolled-back leaf indices prevent reuse (0/5).
 """
 
 from __future__ import annotations

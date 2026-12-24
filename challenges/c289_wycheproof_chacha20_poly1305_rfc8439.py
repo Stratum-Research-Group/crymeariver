@@ -4,6 +4,12 @@ C289: Project Wycheproof Real-Library Conformance — ChaCha20-Poly1305 RFC 8439
 ==============================================================================
 Verifies Python `cryptography` (OpenSSL) ChaCha20-Poly1305 against RFC 8439
 Section 2.8.2 test vector and Wycheproof tag-tamper / AAD-tamper rejections.
+
+Primitive : wycheproof chacha20 poly1305 rfc8439
+Technique : C289: Project Wycheproof Real-Library Conformance — ChaCha20-Poly1305 RFC 8439
+Target    : kind=model, scale=library (local self-contained harness)
+Verifier  : main() assertions in c289_wycheproof_chacha20_poly1305_rfc8439.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

@@ -4,6 +4,12 @@ C252: Nonce-Misuse-Resistant Synthetic-IV (SIV) AEAD Concept Demo.
 Demonstrates how SIV (IV = HMAC-SHA256(K_mac, nonce || pt)[:16]) prevents
 keystream reuse on distinct plaintexts even when the caller reuses a nonce
 (0/20 keystream leaks), contrasted with raw AES-CTR nonce reuse (20/20 leaked).
+
+Primitive : siv nonce misuse resistant
+Technique : C252: Nonce-Misuse-Resistant Synthetic-IV (SIV) AEAD Concept Demo.
+Target    : kind=attack, scale=library (local self-contained harness)
+Verifier  : main() assertions in c252_siv_nonce_misuse_resistant.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

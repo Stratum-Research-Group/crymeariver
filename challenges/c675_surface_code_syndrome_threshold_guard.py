@@ -6,6 +6,12 @@ A distance-d surface code can only correct Pauli error weights
 w <= floor((d - 1) / 2). When physical error weight exceeds this
 threshold, logical miscorrection occurs.
 Control: below-threshold error weights w <= (d - 1)//2 decode cleanly (0/5).
+
+Primitive : surface code syndrome threshold guard
+Technique : C675: Quantum Surface-Code Syndrome-Decoding Threshold Guard
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c675_surface_code_syndrome_threshold_guard.py
+Control   : below-threshold error weights w <= (d - 1)//2 decode cleanly (0/5).
 """
 
 from __future__ import annotations

@@ -6,6 +6,12 @@ When textbook RSA uses e=3 without randomized padding and m^3 < N, encryption
 never wraps modulo N, so the integer cube root recovers m directly:
 - Attack: `20/20` unpadded small messages recovered via exact integer cube root.
 - Control: `0/20` RSA-OAEP ciphertexts recovered by cube root.
+
+Primitive : rsa small m cuberoot
+Technique : C403: RSA e=3 Unpadded Small-Message Cube-Root Recovery
+Target    : kind=attack, scale=library (local self-contained harness)
+Verifier  : main() assertions in c403_rsa_small_m_cuberoot.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

@@ -9,6 +9,12 @@ Demonstrates RFC 2104 HMAC key-normalization equivalences:
    HMAC(K, m) == HMAC(K || 0x00*t, m).
 - Attack: `20/20` equivalent-key pairs produce identical HMAC-SHA256 tags.
 - Control: `0/20` distinct fixed-32-byte random keys collide.
+
+Primitive : hmac equivalent keys
+Technique : C202: HMAC-SHA256 Equivalent-Key Collisions
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c202_hmac_equivalent_keys.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

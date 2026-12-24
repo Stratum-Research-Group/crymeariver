@@ -10,6 +10,12 @@ Vulnerable behavior:
 Fix:
   Deprecate RC4 (RFC 7465) and use ChaCha20 / AES-CTR where every output
   byte is uniformly distributed (`1/256`).
+
+Primitive : rc4 fluhrer mantin shamir key bias
+Technique : C98: RC4 Mantin-Shamir Second-Byte Bias Distinguisher (P(Z_2=0) ~ 2/256)
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c98_rc4_fluhrer_mantin_shamir_key_bias.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

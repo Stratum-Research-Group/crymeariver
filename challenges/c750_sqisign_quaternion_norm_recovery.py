@@ -5,6 +5,12 @@ C750: SQIsign Quaternion Norm & Backtracking Recovery
 In SQIsign, backtracking steps (s_i == -s_{i+1}) leak kernel-path
 cancellation and reduce the effective quaternion norm l^e.
 Control: non-backtracking canonical walks have zero cancellation (0/5).
+
+Primitive : sqisign quaternion norm recovery
+Technique : C750: SQIsign Quaternion Norm & Backtracking Recovery
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c750_sqisign_quaternion_norm_recovery.py
+Control   : non-backtracking canonical walks have zero cancellation (0/5).
 """
 
 from __future__ import annotations

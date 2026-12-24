@@ -6,6 +6,12 @@ Demonstrates Shor's order-finding reduction: for a semiprime N = p * q,
 finding even period r of a^r == 1 (mod N) with a^(r/2) != -1 (mod N)
 recovers non-trivial factors gcd(a^(r/2) +/- 1, N).
 Control: prime N has no non-trivial factors (0/5).
+
+Primitive : shor and resources
+Technique : C682: Shor's Period-Finding Semiprime Factorization
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c682_shor_and_resources.py
+Control   : prime N has no non-trivial factors (0/5).
 """
 
 from __future__ import annotations

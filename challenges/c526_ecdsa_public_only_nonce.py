@@ -9,6 +9,12 @@ Demonstrates why deterministic ECDSA nonce derivation MUST mix the secret key
   and extracts `d = (s * k - h) * r^{-1} mod n` (`20/20` keys recovered).
 - Control: RFC 6979 mixes `d` via `HMAC(d, msg)`, so `k` cannot be recomputed
   from `msg` alone (`0/20` recovered).
+
+Primitive : ecdsa public only nonce
+Technique : C526: ECDSA Public-Input-Only Nonce (`k = H(msg)`) Total Key Recovery vs. RFC 6979
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c526_ecdsa_public_only_nonce.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

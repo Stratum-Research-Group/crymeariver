@@ -6,6 +6,12 @@ Verifies HMAC-SHA3-256:
 - `20/20` valid 32-byte tags verify cleanly.
 - `0/20` 1-bit tampered messages match.
 - `0/20` 1-bit tampered tags match.
+
+Primitive : hmac sha3 256 integrity
+Technique : C135: HMAC-SHA3-256 Message Authentication & Tamper Rejection
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c135_hmac_sha3_256_integrity.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

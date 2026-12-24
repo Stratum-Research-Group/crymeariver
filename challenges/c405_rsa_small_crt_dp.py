@@ -7,6 +7,12 @@ to speed up signing, an attacker can brute-force dp directly via
 gcd(a^(e*dp) - a, N) = p without knowing e*dp mod (p-1):
 - Attack: `10/10` small-dp RSA moduli factored completely.
 - Control: `0/10` full-size-dp RSA moduli factored within the same bound.
+
+Primitive : rsa small crt dp
+Technique : C405: RSA Small CRT Exponent (dp) Factoring Attack
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c405_rsa_small_crt_dp.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

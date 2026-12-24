@@ -6,6 +6,12 @@ In FIPS 204, hedged signing mixes fresh 32-byte rnd into rho''.
 Using deterministic all-zero rnd = 0^32 makes repeated signatures under
 fault injection identical in rho'', enabling differential fault recovery.
 Control: fresh CSPRNG rnd per signature produces distinct rho'' (0/5).
+
+Primitive : mldsa hedged randomness guard
+Technique : C678: ML-DSA (FIPS 204) Hedged-Randomness Guard
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c678_mldsa_hedged_randomness_guard.py
+Control   : fresh CSPRNG rnd per signature produces distinct rho'' (0/5).
 """
 
 from __future__ import annotations

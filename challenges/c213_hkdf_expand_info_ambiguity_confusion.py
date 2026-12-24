@@ -14,6 +14,12 @@ Fix:
   Encode every structured KDF `info` tuple with canonical length-prefixed
   fields (`len(field).to_bytes(4, "big") + field`) so distinct tuples are
   injectively mapped to distinct `info` byte strings.
+
+Primitive : hkdf expand info ambiguity confusion
+Technique : C213: HKDF-Expand `info` Concatenation Ambiguity & Cross-Context Key Confusion
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c213_hkdf_expand_info_ambiguity_confusion.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

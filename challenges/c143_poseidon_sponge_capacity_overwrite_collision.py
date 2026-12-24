@@ -14,6 +14,12 @@ Vulnerable behavior:
 Fix:
   Restrict absorption and squeezing strictly to the `r` rate lanes (`state[:r]`)
   and never mix external input directly into the `c` capacity lanes (`state[r:]`).
+
+Primitive : poseidon sponge capacity overwrite collision
+Technique : C143: ZK-Friendly Sponge (Poseidon-Style) Capacity-Lane Overwrite Collision
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c143_poseidon_sponge_capacity_overwrite_collision.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

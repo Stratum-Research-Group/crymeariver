@@ -3,6 +3,12 @@
 C390: Weak-PRNG RSA Shared-Prime Keygen Attack.
 Demonstrates factoring RSA moduli generated from a low-entropy / colliding PRNG
 seed via pairwise GCD, paired with an os.urandom high-entropy negative control.
+
+Primitive : weak prng rsa
+Technique : C390: Weak-PRNG RSA Shared-Prime Keygen Attack.
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c390_weak_prng_rsa.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

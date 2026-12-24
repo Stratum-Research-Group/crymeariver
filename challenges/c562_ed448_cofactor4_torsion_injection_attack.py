@@ -2,6 +2,12 @@
 
 Uses cryptography's Ed448PrivateKey/Ed448PublicKey to sign and verify a
 message, and rejects tampered/small-order signatures.
+
+Primitive : ed448 cofactor4 torsion injection attack
+Technique : C562: Ed448 cofactor-4 torsion injection and signature verification.
+Target    : kind=attack, scale=library (local self-contained harness)
+Verifier  : main() assertions in c562_ed448_cofactor4_torsion_injection_attack.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

@@ -3,6 +3,12 @@
 C387: RSA Common Modulus Attack (2048-bit, 200 seeded trials).
 If the same message m is encrypted under (N, e1) and (N, e2) with gcd(e1, e2) == 1,
 m is recovered without factoring N via Extended GCD: a*e1 + b*e2 = 1.
+
+Primitive : common modulus
+Technique : C387: RSA Common Modulus Attack (2048-bit, 200 seeded trials).
+Target    : kind=attack, scale=library (local self-contained harness)
+Verifier  : main() assertions in c387_common_modulus.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

@@ -3,6 +3,12 @@
 Verifies RFC 7693 Appendix B BLAKE2s-256("abc") test vector and shows that
 binding tree parameters (node_depth, node_offset) separates leaf and
 internal-node digests across 5 seeded payloads.
+
+Primitive : blake2s tree node depth confusion attack
+Technique : C154: BLAKE2s tree-hashing node_depth/node_offset confusion + RFC 7693 KAT.
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c154_blake2s_tree_node_depth_confusion_attack.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

@@ -10,6 +10,12 @@ Demonstrates why bidirectional encrypted channels MUST derive separate keys
   `P_c2s ^ P_s2c` (`20/20` leaked).
 - Control: Directional HKDF-Expand (`K_c2s = HKDF(K, "c2s")`, `K_s2c = HKDF(K, "s2c")`)
   eliminates directional nonce clash (`0/20`).
+
+Primitive : bidirectional aead nonce clash
+Technique : C275: Bidirectional AEAD Shared-Key Counter Nonce Clash vs. Directional HKDF
+Target    : kind=model, scale=library (local self-contained harness)
+Verifier  : main() assertions in c275_bidirectional_aead_nonce_clash.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

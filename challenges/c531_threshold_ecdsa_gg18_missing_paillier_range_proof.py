@@ -16,6 +16,12 @@ Fix:
   Verify the ZK range proof `0 <= a < q^3` (and `N > q^8`) before
   performing the homomorphic MtA multiplication; reject any out-of-range
   ciphertext.
+
+Primitive : threshold ecdsa gg18 missing paillier range proof
+Technique : C531: Threshold ECDSA (GG18 / BitForge-Style) Missing Paillier MtA Range Proof
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c531_threshold_ecdsa_gg18_missing_paillier_range_proof.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

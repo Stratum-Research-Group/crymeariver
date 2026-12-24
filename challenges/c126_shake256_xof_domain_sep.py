@@ -8,6 +8,12 @@ Demonstrates a key property of Extendable-Output Functions (SHAKE256):
   of different lengths from the same seed).
 - Control: Prefixing distinct domain labels (`b"len64:"` vs `b"len128:"`)
   eliminates prefix collisions (`0/20`).
+
+Primitive : shake256 xof domain sep
+Technique : C126: SHAKE256 XOF Prefix-Collision vs Domain Separation
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c126_shake256_xof_domain_sep.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

@@ -6,6 +6,12 @@ In WOTS+, the checksum C = sum(w - 1 - m_i) prevents forward-only
 forgery: increasing any m_i forces C to decrease. Omitting C lets
 an attacker forge a signature for any m' >= m by hashing forward.
 Control: enforcing WOTS+ checksum C blocks forward-only forgery (0/5).
+
+Primitive : wots checksum forgery
+Technique : C775: WOTS+ Checksum Omission Forward-Hash Forgery
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c775_wots_checksum_forgery.py
+Control   : enforcing WOTS+ checksum C blocks forward-only forgery (0/5).
 """
 
 from __future__ import annotations

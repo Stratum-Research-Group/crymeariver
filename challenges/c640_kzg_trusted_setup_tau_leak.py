@@ -7,6 +7,12 @@ y_false != f(z) at Fiat-Shamir point z while satisfying the KZG verification che
 contrasted with a 2-party multiplicative MPC ceremony (tau = tau_1 * tau_2) where
 wiping tau_2 blocks forgery completely (0/5).
 Seeds: [14, 28, 42, 56, 70].
+
+Primitive : kzg trusted setup tau leak
+Technique : C640: KZG Trusted-Setup Leaked Toxic-Waste (tau) Opening Forgery vs MPC Ceremony Control.
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c640_kzg_trusted_setup_tau_leak.py
+Control   : see negative-control assertion in main()
 """
 
 import hashlib

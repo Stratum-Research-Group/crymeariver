@@ -8,6 +8,12 @@ and "EVIL_CERT"), finds suffixes S1, S2 in O(2^12) evaluations such that
 H(P1 || S1) == H(P2 || S2):
 - Attack: `10/10` chosen-prefix collisions found in < 10,000 hashes each.
 - Control: `0/10` full SHA-256 chosen-prefix collisions found in the same budget.
+
+Primitive : md chosen prefix collision
+Technique : C137: Toy Merkle-Damgard Chosen-Prefix Collision Attack
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c137_md_chosen_prefix_collision.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

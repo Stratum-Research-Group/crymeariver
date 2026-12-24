@@ -7,6 +7,12 @@ only 12 unknown LSBs), a single signature (r, s) suffices to recover the full
 256-bit private key d by searching k_cand = k_high + low for low in [0, 2^12):
 - Attack: `10/10` P-256 private keys recovered from a single signature.
 - Control: `0/10` recovered when k is a full 256-bit CSPRNG nonce.
+
+Primitive : ecdsa partial nonce search
+Technique : C579: ECDSA Single-Signature Partial-Nonce Suffix Search
+Target    : kind=attack, scale=library (local self-contained harness)
+Verifier  : main() assertions in c579_ecdsa_partial_nonce_search.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

@@ -8,6 +8,12 @@ commitment `H(d)` (or `d*G`) brute-forces `k in 1..65535` via
 `d_cand = (s * k - z) * r^(-1) mod n`:
 - Attack: `10/10` 256-bit private keys recovered from a single signature.
 - Control: Full 256-bit CSPRNG nonces resist the 16-bit search (`0/10`).
+
+Primitive : ecdsa small k bruteforce
+Technique : C574: ECDSA P-256 16-Bit Nonce (k < 65536) Single-Signature Key Recovery
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c574_ecdsa_small_k_bruteforce.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

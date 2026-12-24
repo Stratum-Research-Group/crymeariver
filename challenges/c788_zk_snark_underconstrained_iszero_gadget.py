@@ -5,6 +5,12 @@ C788: ZK-SNARK Underconstrained IsZero R1CS Gadget
 In R1CS, IsZero(in) requires both out == -in * inv + 1 AND in * out == 0.
 Omitting in * out == 0 lets a malicious prover set inv = 0, out = 1 for in != 0.
 Control: full R1CS constraints reject (in != 0, out = 1) (0/5).
+
+Primitive : zk snark underconstrained iszero gadget
+Technique : C788: ZK-SNARK Underconstrained IsZero R1CS Gadget
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c788_zk_snark_underconstrained_iszero_gadget.py
+Control   : full R1CS constraints reject (in != 0, out = 1) (0/5).
 """
 
 from __future__ import annotations

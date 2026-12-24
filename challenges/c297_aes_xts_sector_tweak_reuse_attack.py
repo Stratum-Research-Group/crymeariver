@@ -3,6 +3,12 @@
 Encrypts two 32-byte sectors sharing a 16-byte prefix under the same
 AES-XTS tweak using cryptography, showing identical first-block ciphertexts,
 and contrasts with distinct per-sector tweaks.
+
+Primitive : aes xts sector tweak reuse attack
+Technique : C297: AES-XTS sector tweak reuse attack.
+Target    : kind=attack, scale=library (local self-contained harness)
+Verifier  : main() assertions in c297_aes_xts_sector_tweak_reuse_attack.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

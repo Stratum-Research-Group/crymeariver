@@ -11,6 +11,12 @@ Vulnerable behavior:
 
 Fix:
   Use standard `e = 65537` so `d ~ N` is far above the Wiener bound.
+
+Primitive : rsa wiener large e continued fractions
+Technique : C370: RSA 2048-bit Small-d Continued-Fraction Factoring (Wiener)
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c370_rsa_wiener_large_e_continued_fractions.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

@@ -9,6 +9,12 @@ Demonstrates why Diffie-Hellman peers must validate received public keys:
   (order-2 subgroup), leaking `a mod 2` and collapsing entropy to 1 bit.
 - Control: Strict validation `2 <= pub <= p - 2` (and safe-prime subgroup check
   `pow(pub, (p - 1) // 2, p) == 1`) rejects both malicious keys.
+
+Primitive : dh generator validation
+Technique : C503: Diffie-Hellman Malicious Peer Public Key (pub=1 / pub=p-1) Collapse
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c503_dh_generator_validation.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

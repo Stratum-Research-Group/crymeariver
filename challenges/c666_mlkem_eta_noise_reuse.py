@@ -6,6 +6,12 @@ If two ML-KEM encapsulations reuse the same ephemeral randomness r
 (and CBD noise e_1, e_2), then v_1 - v_2 cancels s^T u = t^T r + e_2,
 leaking the plaintext difference m_1 - m_2 (mod q).
 Control: fresh CSPRNG r per encapsulation prevents cancellation (0/5).
+
+Primitive : mlkem eta noise reuse
+Technique : C666: ML-KEM Ephemeral Eta-Noise / Randomness Reuse Attack
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c666_mlkem_eta_noise_reuse.py
+Control   : fresh CSPRNG r per encapsulation prevents cancellation (0/5).
 """
 
 from __future__ import annotations

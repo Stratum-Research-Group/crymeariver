@@ -6,6 +6,12 @@ In ML-KEM, CBD_eta samples sum(a_i - b_i) with zero mean. If an
 implementation uses unsigned/biased noise sum(a_i) (mean +eta/2),
 the sample mean of b - A*s shifts away from 0, leaking s.
 Control: symmetric zero-mean CBD_eta has zero mean shift (0/5).
+
+Primitive : mlkem cbd noise bias
+Technique : C694: ML-KEM CBD Noise-Bias Key Recovery
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c694_mlkem_cbd_noise_bias.py
+Control   : symmetric zero-mean CBD_eta has zero mean shift (0/5).
 """
 
 from __future__ import annotations

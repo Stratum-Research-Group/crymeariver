@@ -9,6 +9,12 @@ produce the exact same Merkle root hash:
   to identical Merkle roots under odd-leaf duplication.
 - Control: `0/20` collide in an RFC 6962 style tree that promotes odd nodes
   without duplication and binds leaf count / domain separation.
+
+Primitive : merkle tree odd leaf duplication
+Technique : C161: Bitcoin Merkle Tree Odd-Leaf Duplication Collision (CVE-2012-2459)
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c161_merkle_tree_odd_leaf_duplication.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

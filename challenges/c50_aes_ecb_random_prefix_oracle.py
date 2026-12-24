@@ -9,6 +9,12 @@ where `random_prefix` has an unknown fixed length in `0..31` bytes:
   alignment, then recovers the 16-byte secret byte-by-byte (`10/10` recovered).
 - Control: AES-128-CBC with a fresh random IV per query defeats alignment
   detection (`0/10` recovered).
+
+Primitive : aes ecb random prefix oracle
+Technique : C50: AES-ECB Byte-at-a-Time with Unknown Random Prefix (Cryptopals #14)
+Target    : kind=attack, scale=library (local self-contained harness)
+Verifier  : main() assertions in c50_aes_ecb_random_prefix_oracle.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

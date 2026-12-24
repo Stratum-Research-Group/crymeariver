@@ -8,6 +8,12 @@ trapdoor `e`, then from a single output point `R_i = s_i * Q`, the backdoor
 holder computes `e * R_i = s_i * (e * Q) = s_i * P`, recovering the exact next
 internal state `s_{i+1}` and predicting all future DRBG outputs!
 Fix: use NIST SP 800-90A CTR_DRBG or Hash_DRBG (with nothing-up-my-sleeve constants).
+
+Primitive : dual ec drbg backdoor state recovery
+Technique : C99: Dual_EC_DRBG Kleptographic Backdoor (`P = e * Q`) State Recovery
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c99_dual_ec_drbg_backdoor_state_recovery.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

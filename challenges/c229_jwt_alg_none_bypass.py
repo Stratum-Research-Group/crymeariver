@@ -7,6 +7,12 @@ the untrusted `alg` header field and skips HMAC verification when `alg == "none"
 - Attack: `20/20` forged `role=admin` tokens with empty signatures accepted by
   the vulnerable verifier.
 - Control: `0/20` accepted by a strict allowlist verifier requiring `HS256`.
+
+Primitive : jwt alg none bypass
+Technique : C229: JWT `alg: none` Signature-Stripping Authentication Bypass
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c229_jwt_alg_none_bypass.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

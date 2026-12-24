@@ -6,6 +6,12 @@ Demonstrates that ROT13 (Caesar shift 13 over A-Z/a-z) is a keyless
 self-inverse obfuscation (`ROT13(ROT13(P)) == P`), offering zero security:
 - Attack: `20/20` ROT13 ciphertexts recovered verbatim without any key.
 - Control: `0/20` ChaCha20 ciphertexts recovered by ROT13.
+
+Primitive : rot13 self inverse break
+Technique : C3: ROT13 Self-Inverse Substitution Automated Recovery
+Target    : kind=attack, scale=library (local self-contained harness)
+Verifier  : main() assertions in c3_rot13_self_inverse_break.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

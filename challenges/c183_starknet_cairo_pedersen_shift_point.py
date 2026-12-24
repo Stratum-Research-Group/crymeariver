@@ -3,6 +3,12 @@
 C183: Cairo / StarkNet Pedersen Hash Shift-Point Non-Zero Binding
 =================================================================
 Omitting the initial shift point `P_0` in elliptic-curve Pedersen hashing allows `H(0, 0) = O` trivial collisions; fix: always add `P_0`.
+
+Primitive : starknet cairo pedersen shift point
+Technique : C183: Cairo / StarkNet Pedersen Hash Shift-Point Non-Zero Binding
+Target    : kind=model, scale=toy (local self-contained harness)
+Verifier  : main() assertions in c183_starknet_cairo_pedersen_shift_point.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

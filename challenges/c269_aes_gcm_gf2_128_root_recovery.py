@@ -11,6 +11,12 @@ key `H = AES_K(0^128)` under nonce reuse:
   128-bit GHASH key `H` (`10/10` exact recoveries).
 - Control: Unique nonces per encryption mask `T_1 ^ T_2` with distinct
   `AES_K(J_0)` pads, yielding `0/10` recoveries.
+
+Primitive : aes gcm gf2 128 root recovery
+Technique : C269: AES-GCM Forbidden Attack — Exact GF(2^128) GHASH Key Recovery
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c269_aes_gcm_gf2_128_root_recovery.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

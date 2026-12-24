@@ -3,6 +3,12 @@
 Demonstrates that standard AES-GCM is not key-committing, and adds a
 key-commitment tag H(key || nonce || ct) so two distinct keys cannot
 both verify the same ciphertext.
+
+Primitive : aead invisible salamanders key commit attack
+Technique : C295: AEAD Invisible Salamanders key-commitment failure attack.
+Target    : kind=attack, scale=library (local self-contained harness)
+Verifier  : main() assertions in c295_aead_invisible_salamanders_key_commit_attack.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

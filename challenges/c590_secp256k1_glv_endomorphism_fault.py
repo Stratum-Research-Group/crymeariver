@@ -2,6 +2,12 @@
 
 Verifies the secp256k1 GLV endomorphism constants (lambda^2 + lambda + 1 == 0 mod N
 and beta^3 == 1 mod P) and rejects tampered GLV parameters.
+
+Primitive : secp256k1 glv endomorphism fault
+Technique : C590: secp256k1 GLV endomorphism parameter verification.
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c590_secp256k1_glv_endomorphism_fault.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

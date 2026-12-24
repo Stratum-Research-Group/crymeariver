@@ -9,6 +9,12 @@ Demonstrates the Java 15–18 "Psychic Signatures" ECDSA verification bypass:
   under *any* public key (`20/20` forged).
 - Control: Strict FIPS 186-5 range check (`1 <= r < n` and `1 <= s < n`)
   rejects `100%` (`0/20`).
+
+Primitive : psychic signatures cve 2022 21449
+Technique : C587: Psychic Signatures (CVE-2022-21449) — ECDSA (r=0, s=0) Bypass
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c587_psychic_signatures_cve_2022_21449.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

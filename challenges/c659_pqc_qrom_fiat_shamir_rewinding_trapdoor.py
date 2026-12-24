@@ -7,6 +7,12 @@ from the challenge hash c = H(m), an attacker can choose z and c first
 and solve for R = g^z * pk^{-c} (or rewind), forging a valid transcript
 without knowing the secret witness sk.
 Control: QROM-secure binding c = H(dom || pk || R || m) rejects forgery (0/5).
+
+Primitive : pqc qrom fiat shamir rewinding trapdoor
+Technique : C659: PQC QROM Fiat-Shamir Rewinding / Missing-Binding Forgery
+Target    : kind=attack, scale=toy (local self-contained harness)
+Verifier  : main() assertions in c659_pqc_qrom_fiat_shamir_rewinding_trapdoor.py
+Control   : QROM-secure binding c = H(dom || pk || R || m) rejects forgery (0/5).
 """
 
 from __future__ import annotations

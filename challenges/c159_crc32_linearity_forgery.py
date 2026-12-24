@@ -7,6 +7,12 @@ CRC32 is an affine GF(2)-linear checksum, not a cryptographic MAC:
   appending a 4-byte GF(2)-computed patch `patch` to `m2` makes
   `crc32(m2 || patch) == crc32(m1)` (`20/20` forged).
 - Control: SHA-256 resists the same 4-byte patch forgery (`0/20`).
+
+Primitive : crc32 linearity forgery
+Technique : C159: CRC32 Linearity / Unkeyed Integrity Forgery
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c159_crc32_linearity_forgery.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

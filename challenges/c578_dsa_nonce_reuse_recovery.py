@@ -8,6 +8,12 @@ distinct messages are signed with the same ephemeral nonce k:
   x = (s1 * k - h1) * r^(-1) mod q
 - Attack: `20/20` DSA private keys recovered from reused-nonce signature pairs.
 - Control: `0/20` recovered when distinct random nonces are used.
+
+Primitive : dsa nonce reuse recovery
+Technique : C578: Classic DSA (Z_p*) Nonce-Reuse Private Key Recovery
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c578_dsa_nonce_reuse_recovery.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

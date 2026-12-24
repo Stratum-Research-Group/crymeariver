@@ -9,6 +9,12 @@ an attacker with a decryption oracle modifies a 3-block ciphertext
 - Therefore `P1' ^ P3' == K`, recovering the exact 16-byte AES key (`20/20`).
 - Control: Using a random IV independent of `K` yields `P1' ^ P3' == IV != K`
   (`0/20` keys recovered).
+
+Primitive : aes cbc iv equals key
+Technique : C48: AES-CBC IV == Key Key-Recovery Attack (Cryptopals #27)
+Target    : kind=attack, scale=library (local self-contained harness)
+Verifier  : main() assertions in c48_aes_cbc_iv_equals_key.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

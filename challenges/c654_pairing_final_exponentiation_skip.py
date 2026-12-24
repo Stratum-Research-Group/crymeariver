@@ -7,6 +7,12 @@ exponentiation leaves Miller-loop outputs defined only up to r-th powers.
 An attacker can forge a matching Miller-loop value using a coset element
 u^r != 1 that passes an un-exponentiated check but fails after final exp.
 Control: applying the full final exponentiation (p^k - 1)/r rejects it (0/5).
+
+Primitive : pairing final exponentiation skip
+Technique : C654: Pairing Final Exponentiation Skip Attack
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c654_pairing_final_exponentiation_skip.py
+Control   : applying the full final exponentiation (p^k - 1)/r rejects it (0/5).
 """
 
 from __future__ import annotations

@@ -10,6 +10,12 @@ Full degree-d polynomial implementation over F_q[x] (d = 6) with SRS
    `pi_forged = g^{(f(tau) - y_fake) / (tau - z)}` for ANY false evaluation
    `y_fake != f(z)`, passing the pairing verification check!
 Fix: multi-party Powers-of-Tau ceremony (1-of-N honest) or transparent FRI/IPA.
+
+Primitive : zk kzg trusted setup toxic waste tau forgery
+Technique : C636: KZG Polynomial Commitment Trusted-Setup Toxic-Waste (`tau`) Forgery
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c636_zk_kzg_trusted_setup_toxic_waste_tau_forgery.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

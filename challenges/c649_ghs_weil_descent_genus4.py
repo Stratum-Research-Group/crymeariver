@@ -8,6 +8,12 @@ ECDLP to the Jacobian of a genus-4 hyperelliptic curve over F_{2^m},
 enabling index-calculus key recovery.
 Control: over a prime-degree extension F_{2^q} (q prime), GHS descent
 produces no low-genus cover and key recovery fails (0/5).
+
+Primitive : ghs weil descent genus4
+Technique : C649: GHS Weil Descent Attack on Genus-4 Extension Field E(F_{2^{4m}})
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c649_ghs_weil_descent_genus4.py
+Control   : over a prime-degree extension F_{2^q} (q prime), GHS descent
 """
 
 from __future__ import annotations

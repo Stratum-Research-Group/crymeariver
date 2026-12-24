@@ -8,6 +8,12 @@ after step 3 of KSA, the first keystream byte leaks `K[0]` with ~5% probability
 (vs 0.39% uniform), recovering `K[0]` via majority vote across 256 weak IVs:
 - Attack: `>= 4/5` RC4 secret key bytes `K[0]` recovered from 256 weak IVs.
 - Control: `0/5` ChaCha20 key bytes recovered under the same IV sequence.
+
+Primitive : rc4 weak iv fms bias
+Technique : C107: RC4 Fluhrer-Mantin-Shamir (FMS) Weak-IV Key-Byte Recovery
+Target    : kind=attack, scale=library (local self-contained harness)
+Verifier  : main() assertions in c107_rc4_weak_iv_fms_bias.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

@@ -2,6 +2,12 @@
 """
 C337: Scaled RSA Factoring Ladder (Pollard's rho + Brent) across 35-bit, 48-bit, and 60-bit semiprimes.
 Records bit length, decimal digits, and wall time.
+
+Primitive : factoring ladder
+Technique : C337: Scaled RSA Factoring Ladder (Pollard's rho + Brent) across 35-bit, 48-bit, and 60-bit semiprimes.
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c337_factoring_ladder.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

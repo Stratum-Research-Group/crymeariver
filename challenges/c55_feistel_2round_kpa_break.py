@@ -10,6 +10,12 @@ Given a single known `(L0, R0) -> (L2, R2)`:
 - `F(L2, K2) = R2 ^ R0` -> invert `F` to recover `K2` in closed form!
 - Attack: `20/20` random `(K1, K2)` round-key pairs recovered from 1 plaintext.
 - Control: Full 10-round AES-128 resists single-pair algebraic inversion (`0/20`).
+
+Primitive : feistel 2round kpa break
+Technique : C55: 2-Round Feistel Cipher Chosen-Plaintext Key Recovery
+Target    : kind=attack, scale=library (local self-contained harness)
+Verifier  : main() assertions in c55_feistel_2round_kpa_break.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

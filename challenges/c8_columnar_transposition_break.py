@@ -6,6 +6,12 @@ Recovers unknown 6-column transposition permutations automatically by searching
 over column permutations and matching a known plaintext crib (`TRANSFER_AUTH`):
 - Attack: `20/20` columnar transposition keys & plaintexts recovered 100%.
 - Control: `0/20` ChaCha20 ciphertexts match the crib under any permutation.
+
+Primitive : columnar transposition break
+Technique : C8: Columnar Transposition Cipher Automated Crib Break
+Target    : kind=attack, scale=library (local self-contained harness)
+Verifier  : main() assertions in c8_columnar_transposition_break.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

@@ -12,6 +12,12 @@ Vulnerable behavior:
 Fix:
   Enforce strict canonical CBOR (RFC 8949 Section 4.2) decoding that
   rejects any map containing duplicate keys before signature verification.
+
+Primitive : cose cbor duplicate map key bypass
+Technique : C215: COSE / CBOR (RFC 9052) Duplicate Map-Key Header Smuggling
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c215_cose_cbor_duplicate_map_key_bypass.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

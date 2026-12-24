@@ -6,6 +6,12 @@ Verifies that `cryptography`'s `EllipticCurvePublicKey.from_encoded_point`
 validates NIST P-256 curve membership (`y^2 = x^3 - 3x + b mod p`):
 - `20/20` valid uncompressed P-256 public keys (`0x04 || x || y`) are accepted.
 - `20/20` off-curve points (perturbed `y + 1`) are rejected with `ValueError`.
+
+Primitive : p256 offcurve point rejection
+Technique : C506: NIST P-256 ECDH Off-Curve Public Key Point Rejection
+Target    : kind=model, scale=library (local self-contained harness)
+Verifier  : main() assertions in c506_p256_offcurve_point_rejection.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

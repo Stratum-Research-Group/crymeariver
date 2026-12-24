@@ -2,6 +2,12 @@
 
 Shows that a small CRT exponent dp allows factoring n via
 gcd(x^(e*dp) - x, n) == p, whereas full-size dp resists enumeration.
+
+Primitive : rsa small crt dp exponent
+Technique : C335: RSA small CRT exponent dp factoring attack.
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c335_rsa_small_crt_dp_exponent.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

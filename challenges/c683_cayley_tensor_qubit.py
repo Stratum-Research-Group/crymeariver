@@ -6,6 +6,12 @@ In a Cayley-tensor quantum LDPC code, a Pauli error E is detectable iff
 it anticommutes with at least one stabilizer generator S (syndrome != 0).
 Omitting stabilizer commutation checks lets logical errors pass undetected.
 Control: full stabilizer syndrome check detects non-commuting errors (0/5).
+
+Primitive : cayley tensor qubit
+Technique : C683: Cayley-Tensor Quantum LDPC Stabilizer Commutation Guard
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c683_cayley_tensor_qubit.py
+Control   : full stabilizer syndrome check detects non-commuting errors (0/5).
 """
 
 from __future__ import annotations

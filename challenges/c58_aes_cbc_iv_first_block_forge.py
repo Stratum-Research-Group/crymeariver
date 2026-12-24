@@ -8,6 +8,12 @@ IV' = IV XOR P_0 XOR P_target to force decryption of any arbitrary 16-byte
 first block P_target without corrupting any subsequent block:
 - Attack: `20/20` AES-CBC ciphertexts forged to decrypt to `ROLE=SUPERADMIN!`.
 - Control: `0/20` AES-GCM ciphertexts accept nonce/IV manipulation (InvalidTag).
+
+Primitive : aes cbc iv first block forge
+Technique : C58: AES-CBC First-Block Arbitrary Forgery via IV Manipulation
+Target    : kind=attack, scale=library (local self-contained harness)
+Verifier  : main() assertions in c58_aes_cbc_iv_first_block_forge.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

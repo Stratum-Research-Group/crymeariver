@@ -3,6 +3,12 @@
 Recovers every bit of a secret exponent from the operation trace ('S' vs 'SM')
 of a non-constant-time square-and-multiply modular exponentiation, and
 contrasts with a constant-time Montgomery ladder.
+
+Primitive : branchy montgomery ladder leak attack
+Technique : C555: Branchy square-and-multiply exponentiation timing/power leak attack.
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c555_branchy_montgomery_ladder_leak_attack.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

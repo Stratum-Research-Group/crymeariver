@@ -4,6 +4,12 @@ C302: AES-GCM Forbidden-Attack Multi-Block + Non-Empty AAD Forgery.
 Demonstrates forging a valid AES-GCM tag on a 3-block (48-byte) ciphertext with
 non-empty AAD (b'header-v2') once GHASH key H is recovered from nonce reuse,
 paired with a unique-nonce negative control.
+
+Primitive : aes gcm multiblock aad
+Technique : C302: AES-GCM Forbidden-Attack Multi-Block + Non-Empty AAD Forgery.
+Target    : kind=attack, scale=library (local self-contained harness)
+Verifier  : main() assertions in c302_aes_gcm_multiblock_aad.py
+Control   : see negative-control assertion in main()
 """
 
 import sys

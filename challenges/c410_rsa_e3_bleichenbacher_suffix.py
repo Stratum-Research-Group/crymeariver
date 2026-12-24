@@ -9,6 +9,12 @@ when a verifier fails to check that the ASN.1 DigestInfo is right-aligned:
   whose high bytes match the exact PKCS#1 v1.5 prefix + DigestInfo (`10/10`
   accepted by a sloppy prefix parser).
 - Control: Strict right-aligned PKCS#1 v1.5 verifier rejects `100%` (`0/10`).
+
+Primitive : rsa e3 bleichenbacher suffix
+Technique : C410: RSA e=3 Bleichenbacher'06 Cube-Root Signature Forgery with Trailing Garbage
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c410_rsa_e3_bleichenbacher_suffix.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

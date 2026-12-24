@@ -3,6 +3,12 @@
 C253: ChaCha20-Poly1305 AAD Tampering & Tag-Corruption Rejection.
 Verifies that single-bit AAD tampering or tag bit-flips are rejected 50/50
 times under ChaCha20-Poly1305 while authentic ciphertexts decrypt cleanly.
+
+Primitive : chacha20 aad tag integrity
+Technique : C253: ChaCha20-Poly1305 AAD Tampering & Tag-Corruption Rejection.
+Target    : kind=model, scale=library (local self-contained harness)
+Verifier  : main() assertions in c253_chacha20_aad_tag_integrity.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

@@ -3,6 +3,12 @@
 C486: Ed448-Goldilocks Cofactor-4 Low-Order Point Rejection
 ===========================================================
 Validates rejection of order-2 and order-4 torsion points in Ed448 signatures.
+
+Primitive : ed448 goldilocks cofactor 4 validation
+Technique : C486: Ed448-Goldilocks Cofactor-4 Low-Order Point Rejection
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c486_ed448_goldilocks_cofactor_4_validation.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

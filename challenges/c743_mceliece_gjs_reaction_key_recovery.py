@@ -5,6 +5,12 @@ C743: McEliece GJS Reaction Key-Recovery Attack
 Querying crafted error vectors with bit-pair distance d against a
 non-FO decryption oracle recovers the secret distance spectrum.
 Control: FO implicit rejection masks decoding failures (0/5).
+
+Primitive : mceliece gjs reaction key recovery
+Technique : C743: McEliece GJS Reaction Key-Recovery Attack
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c743_mceliece_gjs_reaction_key_recovery.py
+Control   : FO implicit rejection masks decoding failures (0/5).
 """
 
 from __future__ import annotations

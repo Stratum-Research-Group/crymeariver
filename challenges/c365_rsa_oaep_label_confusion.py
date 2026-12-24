@@ -8,6 +8,12 @@ Demonstrates why RSA-OAEP decryption MUST verify `lHash == Hash(expected_L)`:
   `L = b"staging"` decrypts validly in context `L = b"production"` (`20/20`).
 - Control: Strict `hmac.compare_digest(lHash, SHA256(expected_L))` rejects
   `100%` of cross-context ciphertexts (`0/20`).
+
+Primitive : rsa oaep label confusion
+Technique : C365: RSA-OAEP Ignored Label (`lHash`) Cross-Context Ciphertext Confusion
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c365_rsa_oaep_label_confusion.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

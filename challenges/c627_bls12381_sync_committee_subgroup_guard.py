@@ -5,6 +5,12 @@ C627: BLS12-381 Sync-Committee Aggregate Pubkey Subgroup & Infinity Guard
 If a sync-committee verifier aggregates public keys without checking
 for the identity element (O) and prime-order subgroup membership (r * PK == O),
 an attacker can inject torsion or identity keys to forge aggregate checks.
+
+Primitive : bls12381 sync committee subgroup guard
+Technique : C627: BLS12-381 Sync-Committee Aggregate Pubkey Subgroup & Infinity Guard
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c627_bls12381_sync_committee_subgroup_guard.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

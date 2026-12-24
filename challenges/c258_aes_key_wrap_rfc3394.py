@@ -5,6 +5,12 @@ C258: RFC 3394 AES Key Wrap Integrity & Tamper Rejection
 Verifies RFC 3394 AES-256 Key Wrap (`aes_key_wrap` / `aes_key_unwrap`):
 - `20/20` 256-bit DEKs wrap to 40 bytes and unwrap identically.
 - `0/20` 1-bit tampered wrapped keys pass integrity verification (`InvalidUnwrap`).
+
+Primitive : aes key wrap rfc3394
+Technique : C258: RFC 3394 AES Key Wrap Integrity & Tamper Rejection
+Target    : kind=model, scale=library (local self-contained harness)
+Verifier  : main() assertions in c258_aes_key_wrap_rfc3394.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

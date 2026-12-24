@@ -8,6 +8,12 @@ inside `((v1 << 4) + k0) ^ (v1 + sum) ^ ((v1 >> 5) + k1)` in every single
 round, producing byte-for-byte identical ciphertexts for all plaintexts:
 - Attack: `20/20` TEA equivalent-key pairs produce identical ciphertexts.
 - Control: `0/20` AES-128 keys with flipped MSBs produce identical ciphertexts.
+
+Primitive : tea equivalent keys property
+Technique : C59: TEA (Tiny Encryption Algorithm) Equivalent-Key Collision
+Target    : kind=attack, scale=library (local self-contained harness)
+Verifier  : main() assertions in c59_tea_equivalent_keys_property.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

@@ -2,6 +2,12 @@
 """
 C338: Shared-Prime Key Corpus (Batch GCD via Product Tree & Remainder Tree).
 Reference: Heninger et al., "Mining your Ps and Qs", USENIX Security 2012.
+
+Primitive : batch gcd
+Technique : C338: Shared-Prime Key Corpus (Batch GCD via Product Tree & Remainder Tree).
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c338_batch_gcd.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

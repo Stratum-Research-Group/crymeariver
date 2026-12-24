@@ -6,6 +6,12 @@ In ML-DSA, verification must check both A*z - c*t == w (mod q) AND
 ||z||_inf < gamma_1 - beta. Omitting the infinity-norm bound lets an
 attacker solve the linear equation mod q for an oversized z.
 Control: strict ||z||_inf < gamma_1 - beta rejects oversized z (0/5).
+
+Primitive : mldsa norm check forgery
+Technique : C692: ML-DSA (Dilithium) Infinity-Norm Check Omission Forgery
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c692_mldsa_norm_check_forgery.py
+Control   : strict ||z||_inf < gamma_1 - beta rejects oversized z (0/5).
 """
 
 from __future__ import annotations

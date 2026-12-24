@@ -3,6 +3,12 @@
 C389: Bleichenbacher e=3 Signature Forgery (Lax PKCS#1 v1.5 Verifier, 2048-bit).
 Forges a valid-looking signature for a lax verifier that ignores trailing bytes,
 while the strict cryptography verifier rejects 100% (0/20).
+
+Primitive : e3 sig forgery
+Technique : C389: Bleichenbacher e=3 Signature Forgery (Lax PKCS#1 v1.5 Verifier, 2048-bit).
+Target    : kind=attack, scale=library (local self-contained harness)
+Verifier  : main() assertions in c389_e3_sig_forgery.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

@@ -5,6 +5,12 @@ C784: Merkle Tree Odd-Leaf Duplication Collision (CVE-2012-2459)
 Duplicating the last node on odd-length Merkle layers causes distinct
 leaf lists [A, B, C] and [A, B, C, C] to produce the exact same root.
 Control: committing to leaf count H(len(leaves) || root) rejects [A, B, C, C] (0/5).
+
+Primitive : merkle tree odd leaf duplication
+Technique : C784: Merkle Tree Odd-Leaf Duplication Collision (CVE-2012-2459)
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c784_merkle_tree_odd_leaf_duplication.py
+Control   : committing to leaf count H(len(leaves) || root) rejects [A, B, C, C] (0/5).
 """
 
 from __future__ import annotations

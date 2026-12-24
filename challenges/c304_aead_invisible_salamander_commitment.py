@@ -8,6 +8,12 @@ Demonstrates multi-key tag-collision vulnerability in non-committing AEADs:
   `K1 != K2` (`20/20`).
 - Control: Committing AEAD (`tag = HMAC-SHA256(K, N || AAD || CT)`) binds the
   key cryptographically (`0/20` cross-key accepts).
+
+Primitive : aead invisible salamander commitment
+Technique : C304: AEAD Key-Commitment (Invisible Salamander) vs. Committing Tag Binding
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c304_aead_invisible_salamander_commitment.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

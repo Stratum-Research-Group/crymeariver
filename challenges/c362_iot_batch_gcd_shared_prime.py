@@ -8,6 +8,12 @@ Demonstrates Heninger et al. (USENIX Security 2012) "Mining Your Ps and Qs":
   public moduli immediately factors both vulnerable keys (`5/5` batches cracked).
 - Control: Full-entropy CSPRNG prime generation across all 32 devices yields
   `0/5` shared-prime factorizations.
+
+Primitive : iot batch gcd shared prime
+Technique : C362: Embedded IoT Shared-Entropy RSA Multi-Target Batch-GCD Recovery
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c362_iot_batch_gcd_shared_prime.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

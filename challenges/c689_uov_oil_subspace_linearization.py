@@ -5,6 +5,12 @@ C689: UOV Oil-Subspace Linearization (Kipnis-Shamir)
 In balanced UOV (v == o), the oil subspace O is an invariant subspace
 of P_1^{-1} P_2, allowing Kipnis-Shamir recovery of O.
 Control: unbalanced UOV (v >= 2*o) blocks Kipnis-Shamir recovery (0/5).
+
+Primitive : uov oil subspace linearization
+Technique : C689: UOV Oil-Subspace Linearization (Kipnis-Shamir)
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c689_uov_oil_subspace_linearization.py
+Control   : unbalanced UOV (v >= 2*o) blocks Kipnis-Shamir recovery (0/5).
 """
 
 from __future__ import annotations

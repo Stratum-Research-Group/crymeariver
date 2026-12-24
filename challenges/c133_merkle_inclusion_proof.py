@@ -7,6 +7,12 @@ Builds a 16-leaf Merkle tree with RFC 6962 domain separation (`0x00` for leaves,
 - `16/16` valid inclusion proofs pass against the Merkle root.
 - `0/16` tampered-sibling proofs pass.
 - `0/16` wrong-leaf proofs pass.
+
+Primitive : merkle inclusion proof
+Technique : C133: RFC 6962 Domain-Separated Merkle Inclusion Proofs
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c133_merkle_inclusion_proof.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

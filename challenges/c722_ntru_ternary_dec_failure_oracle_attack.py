@@ -5,6 +5,12 @@ C722: NTRU Ternary Decryption-Failure Oracle Attack
 Querying crafted ciphertexts near the ternary wrap-around boundary q/2
 against a non-FO NTRU decryption oracle leaks secret f coefficients.
 Control: FO implicit rejection masks decryption failures (0/5).
+
+Primitive : ntru ternary dec failure oracle attack
+Technique : C722: NTRU Ternary Decryption-Failure Oracle Attack
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c722_ntru_ternary_dec_failure_oracle_attack.py
+Control   : FO implicit rejection masks decryption failures (0/5).
 """
 
 from __future__ import annotations

@@ -8,6 +8,12 @@ unguarded pairing verifier e(G2, sum(C_i - y_i*G1)) == e(tau*G2, sum(pi_i)) *
 e(-G2, sum(z_i*pi_i)), while failing the guarded degree-bound shift pairing
 check e(tau^{D-d}*G2, C) == e(G2, C_shift) because tau^4 * G1 is absent from
 the degree-3 SRS.
+
+Primitive : kzg degree bound forge attack
+Technique : C641: KZG polynomial commitment degree-bound forge attack over BLS12-381.
+Target    : kind=attack, scale=library (local self-contained harness)
+Verifier  : main() assertions in c641_kzg_degree_bound_forge_attack.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

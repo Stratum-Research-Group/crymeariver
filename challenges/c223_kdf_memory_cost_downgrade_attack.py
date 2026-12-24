@@ -2,6 +2,12 @@
 
 Uses cryptography's Scrypt across 5 seeded salts/passwords and enforces
 minimum work-factor parameters (n >= 16384), rejecting downgraded n = 2.
+
+Primitive : kdf memory cost downgrade attack
+Technique : C223: KDF memory/iteration cost downgrade attack.
+Target    : kind=attack, scale=library (local self-contained harness)
+Verifier  : main() assertions in c223_kdf_memory_cost_downgrade_attack.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

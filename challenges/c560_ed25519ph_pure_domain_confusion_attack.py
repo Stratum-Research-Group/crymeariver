@@ -2,6 +2,12 @@
 
 Uses cryptography's Ed25519PrivateKey to show that signing a raw message
 under pure Ed25519 does not verify against Ed25519ph's dom2(1, ctx) || SHA512(msg).
+
+Primitive : ed25519ph pure domain confusion attack
+Technique : C560: Ed25519ph vs pure Ed25519 domain separation attack.
+Target    : kind=attack, scale=library (local self-contained harness)
+Verifier  : main() assertions in c560_ed25519ph_pure_domain_confusion_attack.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

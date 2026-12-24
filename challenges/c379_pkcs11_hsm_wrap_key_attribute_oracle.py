@@ -9,6 +9,12 @@ attacker can import or use a known wrapping key with `CKA_WRAP=True`, calling
 wrapped form!
 Fix: enforce `CKA_EXTRACTABLE=False` (or `CKA_WRAP_WITH_TRUSTED=True` with
 SO-only `CKA_TRUSTED` wrapping keys).
+
+Primitive : pkcs11 hsm wrap key attribute oracle
+Technique : C379: PKCS#11 HSM `C_WrapKey` Attribute-Conflict Key Extraction Oracle
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c379_pkcs11_hsm_wrap_key_attribute_oracle.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

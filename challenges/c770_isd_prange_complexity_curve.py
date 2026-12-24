@@ -5,6 +5,12 @@ C770: ISD Prange Complexity-Curve Attack
 Models Prange's ISD complexity C(n, k, w) = comb(n, w) / comb(n - k, w):
 small error weight w falls within the attacker's query budget.
 Control: cryptographic error weight w >= 64 exceeds budget (0/5).
+
+Primitive : isd prange complexity curve
+Technique : C770: ISD Prange Complexity-Curve Attack
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c770_isd_prange_complexity_curve.py
+Control   : cryptographic error weight w >= 64 exceeds budget (0/5).
 """
 
 from __future__ import annotations

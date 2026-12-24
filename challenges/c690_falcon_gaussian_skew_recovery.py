@@ -6,6 +6,12 @@ When Falcon's ffSampling leaks a non-spherical covariance skew aligned
 with the secret NTRU basis, averaging signed projections recovers the
 secret basis orientation.
 Control: spherical zero-skew discrete Gaussian leaks no orientation (0/5).
+
+Primitive : falcon gaussian skew recovery
+Technique : C690: Falcon Discrete-Gaussian Skew Key Recovery
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c690_falcon_gaussian_skew_recovery.py
+Control   : spherical zero-skew discrete Gaussian leaks no orientation (0/5).
 """
 
 from __future__ import annotations

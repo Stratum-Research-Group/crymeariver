@@ -6,6 +6,12 @@ Demonstrates Ed25519 signature malleability (`S' = S + L`, where `L` is the
 Ed25519 base-point order) and verifies RFC 8032 canonical rejection:
 - `20/20` original Ed25519 signatures verify cleanly.
 - `0/20` malleated signatures (`S + L < 2^256`) are accepted by `cryptography`.
+
+Primitive : ed25519 canonical s check
+Technique : C505: Ed25519 RFC 8032 Canonical S < L Malleability Rejection
+Target    : kind=model, scale=library (local self-contained harness)
+Verifier  : main() assertions in c505_ed25519_canonical_s_check.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

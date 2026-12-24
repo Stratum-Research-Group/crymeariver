@@ -7,6 +7,12 @@ keyless fixed involution (`E(E(P)) == P`), allowing 100% immediate plaintext
 recovery without any key:
 - Attack: `20/20` Atbash ciphertexts recovered verbatim by applying the involution.
 - Control: `0/20` ChaCha20 ciphertexts recovered by Atbash involution.
+
+Primitive : atbash involution break
+Technique : C2: Atbash / Fixed-Involution Cipher Automated Recovery
+Target    : kind=attack, scale=library (local self-contained harness)
+Verifier  : main() assertions in c2_atbash_involution_break.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

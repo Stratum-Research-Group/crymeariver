@@ -5,6 +5,12 @@ C757: Falcon NTRU Gram-Schmidt Norm / Float-Drift Leak
 Float64 truncation drift in Falcon's ffSampling biases the sample mean
 toward the secret NTRU basis orientation.
 Control: zero-drift exact sampler has zero bias (0/5).
+
+Primitive : falcon ntru gram schmidt leak
+Technique : C757: Falcon NTRU Gram-Schmidt Norm / Float-Drift Leak
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c757_falcon_ntru_gram_schmidt_leak.py
+Control   : zero-drift exact sampler has zero bias (0/5).
 """
 
 from __future__ import annotations

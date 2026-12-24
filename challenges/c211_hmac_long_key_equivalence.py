@@ -8,6 +8,12 @@ Demonstrates RFC 2104 key-hashing equivalence in HMAC-SHA256:
   identically equal to `HMAC(SHA256(K), m)` (`20/20` equivalent key pairs).
 - Control: Fixed 32-byte keys (`len(K) == 32 <= 64`) are NOT hashed first,
   so `HMAC(K, m) != HMAC(SHA256(K), m)` (`0/20` collisions).
+
+Primitive : hmac long key equivalence
+Technique : C211: HMAC-SHA256 Long-Key (`len(K) > 64`) Equivalence to `SHA256(K)` (RFC 2104)
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c211_hmac_long_key_equivalence.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

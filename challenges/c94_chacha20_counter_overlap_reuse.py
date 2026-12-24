@@ -8,6 +8,12 @@ Encrypting a 128-byte message at `counter=0` and a 64-byte message at
 share the exact same 64-byte keystream as block 0 of message 2:
 - Attack: `20/20` overlapping ChaCha20 blocks recovered via XOR with known P1.
 - Control: `0/20` recovered when distinct 12-byte nonces are used.
+
+Primitive : chacha20 counter overlap reuse
+Technique : C94: ChaCha20 Overlapping Block-Counter Keystream Reuse
+Target    : kind=attack, scale=library (local self-contained harness)
+Verifier  : main() assertions in c94_chacha20_counter_overlap_reuse.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

@@ -6,6 +6,12 @@ Verifies Ed448 digital signatures:
 - `20/20` valid 114-byte signatures verify cleanly.
 - `0/20` 1-bit tampered messages pass verification.
 - `0/20` 1-bit tampered signatures pass verification.
+
+Primitive : ed448 sign verify
+Technique : C508: RFC 8032 Ed448 (114-Byte Signature) Sign/Verify & Tamper Rejection
+Target    : kind=model, scale=library (local self-contained harness)
+Verifier  : main() assertions in c508_ed448_sign_verify.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

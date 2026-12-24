@@ -6,6 +6,12 @@ In CFB mode, block 0 is decrypted as `P_0 = C_0 ^ E_K(IV)`, so flipping a byte
 in `C_0` flips the exact same bit in `P_0`:
 - Attack: Flips `admin=0;` to `admin=1;` in block 0 (`20/20` forged).
 - Control: AES-128-GCM rejects the flipped ciphertext (`0/20` forged).
+
+Primitive : aes cfb bitflip forgery
+Technique : C53: AES-128-CFB Unauthenticated Bit-Flipping Forgery
+Target    : kind=attack, scale=library (local self-contained harness)
+Verifier  : main() assertions in c53_aes_cfb_bitflip_forgery.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

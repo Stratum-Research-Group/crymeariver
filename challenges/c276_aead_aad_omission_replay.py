@@ -9,6 +9,12 @@ metadata (`tenant_id || record_type`) into the AAD parameter:
   `tenant=A` into `tenant=B` and decrypts it cleanly (`20/20` replays).
 - Control: Passing `aad = f"tenant={tenant_id}".encode()` rejects `100%` of
   cross-tenant replays (`0/20`).
+
+Primitive : aead aad omission replay
+Technique : C276: AEAD Unauthenticated Associated-Data (AAD) Omission Cross-Tenant Replay
+Target    : kind=model, scale=library (local self-contained harness)
+Verifier  : main() assertions in c276_aead_aad_omission_replay.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

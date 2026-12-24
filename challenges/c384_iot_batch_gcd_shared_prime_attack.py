@@ -2,6 +2,12 @@
 
 Demonstrates that two RSA moduli sharing a prime factor (n1 = p*q1, n2 = p*q2)
 are factored by math.gcd(n1, n2), whereas distinct primes yield gcd == 1.
+
+Primitive : iot batch gcd shared prime attack
+Technique : C384: IoT batch-GCD shared-prime RSA factoring attack.
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c384_iot_batch_gcd_shared_prime_attack.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

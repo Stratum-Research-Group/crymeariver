@@ -6,6 +6,12 @@ Verifies RFC 8439 standalone Poly1305 one-time MAC with fresh 32-byte keys:
 - `20/20` valid 16-byte tags verify cleanly.
 - `0/20` 1-bit tampered messages pass verification.
 - `0/20` 1-bit tampered tags pass verification.
+
+Primitive : poly1305 mac standalone
+Technique : C259: Standalone Poly1305 One-Time MAC Integrity & Tamper Rejection
+Target    : kind=model, scale=library (local self-contained harness)
+Verifier  : main() assertions in c259_poly1305_mac_standalone.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

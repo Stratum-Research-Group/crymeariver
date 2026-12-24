@@ -8,6 +8,12 @@ period s = k1). Simon's quantum algorithm samples n-1 linearly independent
 vectors y_i with <y_i, s> = 0 mod 2 and solves the GF(2) linear system in O(n)
 queries to recover k1 and then k2 = E(0) ^ P(k1).
 Fix: increase block/key size or use multi-round Q2-secure constructions.
+
+Primitive : quantum simon even mansour period recovery
+Technique : C42: Simon's Quantum Algorithm on 1-Round Even-Mansour (Exact Period Recovery)
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c42_quantum_simon_even_mansour_period_recovery.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

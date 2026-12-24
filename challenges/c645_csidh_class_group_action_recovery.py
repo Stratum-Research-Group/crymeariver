@@ -7,6 +7,12 @@ a non-constant-time implementation executes |e_i| isogenies per prime l_i,
 leaking |e_i| from execution count/timing.
 Control: constant-time dummy-isogeny CSIDH always executes B steps per l_i,
 yielding uniform traces and 0/5 key recovery.
+
+Primitive : csidh class group action recovery
+Technique : C645: CSIDH Class-Group Action Timing / Dummy-Free Key Recovery
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c645_csidh_class_group_action_recovery.py
+Control   : constant-time dummy-isogeny CSIDH always executes B steps per l_i,
 """
 
 from __future__ import annotations

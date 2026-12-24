@@ -10,6 +10,12 @@ attack principle:
   legacy oracle (`5/5` recovered).
 - Control: Ephemeral ECDHE (`TLS_ECDHE_*`) + strict key separation makes
   captured handshakes immune to static-RSA cross-protocol oracles (`0/5`).
+
+Primitive : drown cross protocol rsa
+Technique : C358: TLS 1.2 DROWN Cross-Protocol Shared-RSA-Key Oracle Decryption
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c358_drown_cross_protocol_rsa.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

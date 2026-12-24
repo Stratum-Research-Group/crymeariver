@@ -11,6 +11,12 @@ Vulnerable behavior:
 Fix:
   Disable all DHE_EXPORT cipher suites and enforce >= 2048-bit DH / X25519
   plus TLS 1.3 transcript signing over ClientHello/ServerHello.
+
+Primitive : tls logjam 512bit export dh downgrade
+Technique : C542: Logjam (CVE-2015-4000) Export DH Downgrade & Small-Prime DLOG Recovery
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c542_tls_logjam_512bit_export_dh_downgrade.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

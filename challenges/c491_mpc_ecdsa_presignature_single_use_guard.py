@@ -3,6 +3,12 @@
 C491 [MODEL]: Threshold ECDSA Presignature Single-Use Consumption Guard.
 Verifies that CGGMP21/GG20 presignature tuples (R, k_share) are consumed once
 and never reused across messages.
+
+Primitive : mpc ecdsa presignature single use guard
+Technique : C491 [MODEL]: Threshold ECDSA Presignature Single-Use Consumption Guard.
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c491_mpc_ecdsa_presignature_single_use_guard.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

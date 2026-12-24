@@ -3,6 +3,12 @@
 C489: Blind Schnorr / Okamoto-Schnorr ROS Attack (Concurrent Sessions)
 ======================================================================
 Opening `l + 1` concurrent blind Schnorr sessions allows solving a linear ROS system to forge an `l+1`-th signature; fix: enforce sequential sessions or Abe's blind signature.
+
+Primitive : blind ecdsa ros concurrent sessions
+Technique : C489: Blind Schnorr / Okamoto-Schnorr ROS Attack (Concurrent Sessions)
+Target    : kind=model, scale=toy (local self-contained harness)
+Verifier  : main() assertions in c489_blind_ecdsa_ros_concurrent_sessions.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

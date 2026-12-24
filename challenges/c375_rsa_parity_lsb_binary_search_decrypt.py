@@ -12,6 +12,12 @@ Vulnerable behavior:
 Fix:
   Enforce RSA-OAEP with constant-time implicit rejection so no bit of the
   decrypted plaintext is ever exposed to an unauthenticated caller.
+
+Primitive : rsa parity lsb binary search decrypt
+Technique : C375: Decrypting RSA Using ONLY a 1-Bit "Is Plaintext Even or Odd?" Oracle
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c375_rsa_parity_lsb_binary_search_decrypt.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

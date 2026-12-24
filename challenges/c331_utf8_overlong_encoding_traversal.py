@@ -2,6 +2,12 @@
 
 Shows that overlong UTF-8 sequences (\\xc0\\xae for '.') are rejected by
 strict RFC 3629 UTF-8 decoding (UnicodeDecodeError), preventing '../' bypasses.
+
+Primitive : utf8 overlong encoding traversal
+Technique : C331: UTF-8 overlong encoding path-traversal attack.
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c331_utf8_overlong_encoding_traversal.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

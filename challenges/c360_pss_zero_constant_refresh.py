@@ -11,6 +11,12 @@ refresh polynomial's Feldman VSS commitments:
   (`20/20` silent corruptions).
 - Control: Checking `C_0 == 1` (identity element) rejects `100%` of non-zero
   constant refresh polynomials (`0/20`).
+
+Primitive : pss zero constant refresh
+Technique : C360: Proactive Secret Sharing (PSS) Missing Zero-Constant Refresh Check
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c360_pss_zero_constant_refresh.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

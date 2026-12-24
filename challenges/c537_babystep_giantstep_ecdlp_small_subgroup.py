@@ -11,6 +11,12 @@ Vulnerable behavior:
 Fix:
   Enforce 256-bit prime-order elliptic curves (P-256 / Curve25519) where
   `sqrt(n) ~ 2^128` makes BSGS infeasible.
+
+Primitive : babystep giantstep ecdlp small subgroup
+Technique : C537: Shanks Baby-Step Giant-Step (BSGS) Exact ECDLP Solver
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c537_babystep_giantstep_ecdlp_small_subgroup.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

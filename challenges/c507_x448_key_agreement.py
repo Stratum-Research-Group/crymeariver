@@ -5,6 +5,12 @@ C507: RFC 7748 X448 (Curve448) 56-Byte ECDH Key Agreement
 Verifies X448 key agreement:
 - `20/20` Alice-Bob pairs derive identical 56-byte shared secrets.
 - `0/20` mismatched third-party peers derive the same shared secret.
+
+Primitive : x448 key agreement
+Technique : C507: RFC 7748 X448 (Curve448) 56-Byte ECDH Key Agreement
+Target    : kind=model, scale=library (local self-contained harness)
+Verifier  : main() assertions in c507_x448_key_agreement.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

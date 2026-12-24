@@ -7,6 +7,12 @@ clamping mask allows top-bit carry-induced tag collisions/forgeries in a 130-bit
 Poly1305 accumulator (5/5), contrasted with RFC 8439 clamped-key verification
 cross-checked against cryptography ChaCha20Poly1305 (0/5).
 Seeds: [528, 529, 530, 531, 532].
+
+Primitive : chacha20 poly1305 r clamp verification
+Technique : C285: RFC 8439 Poly1305 Unclamped Key-Forging vs Clamped Key Control
+Target    : kind=attack, scale=library (local self-contained harness)
+Verifier  : main() assertions in c285_chacha20_poly1305_r_clamp_verification.py
+Control   : see negative-control assertion in main()
 """
 
 import hashlib

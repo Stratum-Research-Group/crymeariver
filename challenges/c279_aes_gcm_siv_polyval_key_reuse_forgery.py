@@ -13,6 +13,12 @@ Vulnerable behavior:
 Fix:
   Derive independent per-nonce `(H_n, K_enc_n)` via the RFC 8452 KDF and
   reject nonce reuse so no two distinct messages share `(H, S)`.
+
+Primitive : aes gcm siv polyval key reuse forgery
+Technique : C279: AES-GCM-SIV / POLYVAL Auth-Key Reuse Forgery
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c279_aes_gcm_siv_polyval_key_reuse_forgery.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

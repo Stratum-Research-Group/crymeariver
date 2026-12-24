@@ -3,6 +3,12 @@
 C219: RFC 4493 AES-128-CMAC Official Test Vector Conformance
 ============================================================
 Verifies OpenSSL AES-128-CMAC against RFC 4493 Section 4 Example 1 (empty message).
+
+Primitive : rfc4493 aes cmac conformance
+Technique : C219: RFC 4493 AES-128-CMAC Official Test Vector Conformance
+Target    : kind=model, scale=library (local self-contained harness)
+Verifier  : main() assertions in c219_rfc4493_aes_cmac_conformance.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

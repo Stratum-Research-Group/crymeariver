@@ -6,6 +6,12 @@ In Nova IVC, the folding challenge r must be derived AFTER committing
 to cross-term T: r = H(U_1, U_2, T). Omitting T from r lets a malicious
 prover choose T = -(err_1 + r^2 * err_2) / r to cancel R1CS errors.
 Control: binding T into r = H(U_1, U_2, T) prevents adaptive cancellation (0/5).
+
+Primitive : nova ivc folding soundness
+Technique : C795: Nova IVC Folding Soundness (Cross-Term T Binding)
+Target    : kind=attack, scale=toy (local self-contained harness)
+Verifier  : main() assertions in c795_nova_ivc_folding_soundness.py
+Control   : binding T into r = H(U_1, U_2, T) prevents adaptive cancellation (0/5).
 """
 
 from __future__ import annotations

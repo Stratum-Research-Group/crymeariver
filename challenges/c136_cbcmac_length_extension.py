@@ -8,6 +8,12 @@ M_forged = M1 || (M2_block0 XOR T1) || M2_rest has the exact same tag T2
 without knowing K:
 - Attack: `20/20` variable-length CBC-MAC forgeries verify under the secret key.
 - Control: `0/20` forgeries verify under HMAC-SHA256.
+
+Primitive : cbcmac length extension
+Technique : C136: CBC-MAC Variable-Length Message Extension Forgery
+Target    : kind=attack, scale=library (local self-contained harness)
+Verifier  : main() assertions in c136_cbcmac_length_extension.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

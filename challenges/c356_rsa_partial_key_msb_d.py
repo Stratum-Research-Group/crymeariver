@@ -10,6 +10,12 @@ public exponent `e = 3`:
   of `d` (and factors `N`) (`10/10` keys recovered).
 - Control: Zero leaked MSB bits of `d` (with `e = 65537` and unknown `k`)
   yields `0/10` recoveries.
+
+Primitive : rsa partial key msb d
+Technique : C356: RSA Partial Key Exposure — Recovering Private Exponent `d` from Top Half of `d`
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c356_rsa_partial_key_msb_d.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

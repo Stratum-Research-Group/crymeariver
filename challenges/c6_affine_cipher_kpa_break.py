@@ -10,6 +10,12 @@ completely broken by 2 known plaintext-ciphertext bytes `(p0, c0)` and
 - Attack: `20/20` random `(a, b)` keys recovered exactly.
 - Control: AES-128-ECB is non-affine; fitting `(a, b)` fails to predict a 3rd
   block (`0/20`).
+
+Primitive : affine cipher kpa break
+Technique : C6: Affine Cipher (C = a*P + b mod 256) Known-Plaintext Key Recovery
+Target    : kind=attack, scale=library (local self-contained harness)
+Verifier  : main() assertions in c6_affine_cipher_kpa_break.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

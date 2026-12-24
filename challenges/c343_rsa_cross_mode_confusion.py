@@ -4,6 +4,12 @@ C343: RSA PKCS#1 v1.5 Cross-Mode Padding Confusion (0x00 0x02 vs 0x00 0x01).
 Demonstrates how reusing an RSA key across decryption (0x00 0x02) and raw
 signing (0x00 0x01) allows a decryption oracle to forge a signature, paired
 with strict key-usage separation negative control.
+
+Primitive : rsa cross mode confusion
+Technique : C343: RSA PKCS#1 v1.5 Cross-Mode Padding Confusion (0x00 0x02 vs 0x00 0x01).
+Target    : kind=model, scale=library (local self-contained harness)
+Verifier  : main() assertions in c343_rsa_cross_mode_confusion.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

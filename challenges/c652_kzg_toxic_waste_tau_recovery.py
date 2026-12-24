@@ -6,6 +6,12 @@ If the KZG trusted-setup trapdoor tau is sampled from a small/weak
 space, BSGS on (g, g^tau) recovers tau, enabling arbitrary false
 opening proofs pi = (C * g^{-y_fake})^{(tau - z)^{-1}}.
 Control: full-entropy MPC-ceremony tau cannot be recovered by bounded BSGS (0/5).
+
+Primitive : kzg toxic waste tau recovery
+Technique : C652: KZG Toxic-Waste Tau Recovery & Arbitrary Opening Forgery
+Target    : kind=attack, scale=toy (local self-contained harness)
+Verifier  : main() assertions in c652_kzg_toxic_waste_tau_recovery.py
+Control   : full-entropy MPC-ceremony tau cannot be recovered by bounded BSGS (0/5).
 """
 
 from __future__ import annotations

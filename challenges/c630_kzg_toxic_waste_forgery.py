@@ -10,6 +10,12 @@ ceremony:
   (`20/20` false openings accepted).
 - Control: Without knowing `tau`, guessed/random opening proofs fail the
   pairing/evaluation verification equation (`0/20`).
+
+Primitive : kzg toxic waste forgery
+Technique : C630: KZG Polynomial Commitment Trusted-Setup Toxic-Waste (tau) Forgery
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c630_kzg_toxic_waste_forgery.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

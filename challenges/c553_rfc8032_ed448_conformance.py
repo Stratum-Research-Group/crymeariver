@@ -3,6 +3,12 @@
 C553: RFC 8032 Ed448 Signature Conformance & Tamper Rejection
 =============================================================
 Verifies OpenSSL Ed448 signing, verification, and 1-bit signature tamper rejection.
+
+Primitive : rfc8032 ed448 conformance
+Technique : C553: RFC 8032 Ed448 Signature Conformance & Tamper Rejection
+Target    : kind=model, scale=library (local self-contained harness)
+Verifier  : main() assertions in c553_rfc8032_ed448_conformance.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

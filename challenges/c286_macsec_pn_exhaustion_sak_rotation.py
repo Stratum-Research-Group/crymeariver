@@ -6,6 +6,12 @@ End-to-end signed-envelope simulation demonstrating acceptance of an
 unvalidated claim (`PN=32bit|WRAPPED=True`) when only the outer cryptographic
 signature is checked, vs. strict policy + signature verification accepting
 only `XPN=64bit|ROTATED=True`.
+
+Primitive : macsec pn exhaustion sak rotation
+Technique : C286: MACsec (802.1AE) 32-Bit Packet-Number Exhaustion Without XPN/SAK Rotation
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c286_macsec_pn_exhaustion_sak_rotation.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

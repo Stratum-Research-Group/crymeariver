@@ -3,6 +3,12 @@
 C344: RSA e=3 Low-Message Cube-Root Attack (Single Ciphertext, No Broadcast).
 Demonstrates trivial m = floor(c^(1/3)) recovery when m^3 < N on unpadded
 1024-bit RSA, paired with an RSA-OAEP negative control.
+
+Primitive : rsa e3 low msg
+Technique : C344: RSA e=3 Low-Message Cube-Root Attack (Single Ciphertext, No Broadcast).
+Target    : kind=attack, scale=library (local self-contained harness)
+Verifier  : main() assertions in c344_rsa_e3_low_msg.py
+Control   : see negative-control assertion in main()
 """
 
 import sys

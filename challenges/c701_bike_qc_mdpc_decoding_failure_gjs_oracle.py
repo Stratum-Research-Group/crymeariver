@@ -5,6 +5,12 @@ C701: BIKE QC-MDPC Decoding-Failure GJS Oracle Attack
 Querying crafted error vectors with cyclic bit-pair distance d against
 a non-FO decryption oracle recovers the secret distance spectrum of h_0.
 Control: FO implicit rejection masks decoding failures (0/5).
+
+Primitive : bike qc mdpc decoding failure gjs oracle
+Technique : C701: BIKE QC-MDPC Decoding-Failure GJS Oracle Attack
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c701_bike_qc_mdpc_decoding_failure_gjs_oracle.py
+Control   : FO implicit rejection masks decoding failures (0/5).
 """
 
 from __future__ import annotations

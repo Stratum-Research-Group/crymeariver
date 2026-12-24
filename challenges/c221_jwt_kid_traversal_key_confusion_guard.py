@@ -3,6 +3,12 @@
 Verifies a JWT-like compact token signed with Ed25519, pinning alg=EdDSA and
 validating kid against an explicit allowlist to prevent path-traversal kid
 injection and alg-confusion attacks.
+
+Primitive : jwt kid traversal key confusion guard
+Technique : C221: JWT kid allowlist and asymmetric EdDSA verification (no HS256 confusion).
+Target    : kind=model, scale=library (local self-contained harness)
+Verifier  : main() assertions in c221_jwt_kid_traversal_key_confusion_guard.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

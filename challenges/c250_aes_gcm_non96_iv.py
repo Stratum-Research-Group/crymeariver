@@ -4,6 +4,12 @@ C250: AES-GCM Non-96-bit IV GHASH Collision Demo.
 Demonstrates how a non-96-bit IV in AES-GCM is hashed via J0 = GHASH_H(IV) and
 can collide with a crafted 96-bit IV (J0 = IV_96 || 0x00000001) once H is known,
 paired with a strict 96-bit-only IV enforcement negative control.
+
+Primitive : aes gcm non96 iv
+Technique : C250: AES-GCM Non-96-bit IV GHASH Collision Demo.
+Target    : kind=model, scale=library (local self-contained harness)
+Verifier  : main() assertions in c250_aes_gcm_non96_iv.py
+Control   : see negative-control assertion in main()
 """
 
 import sys

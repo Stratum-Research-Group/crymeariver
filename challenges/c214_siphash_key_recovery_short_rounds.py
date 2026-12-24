@@ -13,6 +13,12 @@ Vulnerable behavior:
 Fix:
   Enforce full SipHash-2-4 (`c=2, d=4`) with a CSPRNG 128-bit key so
   every output bit exhibits ~50% avalanche across single-bit input flips.
+
+Primitive : siphash key recovery short rounds
+Technique : C214: Reduced-Round SipHash (c=1, d=0) Differential Bias & HashDoS Fix
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c214_siphash_key_recovery_short_rounds.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

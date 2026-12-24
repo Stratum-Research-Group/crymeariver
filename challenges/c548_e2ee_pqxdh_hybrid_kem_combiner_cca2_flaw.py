@@ -8,6 +8,12 @@ secure if one component KEM is malleable or re-randomizable: an attacker can
 modify `ct_ecdh` to `ct_ecdh'` that decapsulates to the same `ss_ecdh`, causing
 a distinct ciphertext `(ct_ecdh', ct_mlkem)` to yield the identical session key!
 Fix: X-Wing / IETF hybrid KEM combiner `K = H(ss1 || ss2 || ct1 || ct2 || pk)`.
+
+Primitive : e2ee pqxdh hybrid kem combiner cca2 flaw
+Technique : C548: PQXDH / Hybrid KEM Combiner Non-IND-CCA2 Ciphertext-Swap Flaw
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c548_e2ee_pqxdh_hybrid_kem_combiner_cca2_flaw.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

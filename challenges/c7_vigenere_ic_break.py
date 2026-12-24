@@ -7,6 +7,12 @@ Index of Coincidence (IC) to identify key length followed by per-column
 chi-squared frequency analysis:
 - Attack: `20/20` Vigenere keys recovered 100% from English ciphertext.
 - Control: `0/20` ChaCha20 ciphertexts yield the key.
+
+Primitive : vigenere ic break
+Technique : C7: Vigenere Cipher Index-of-Coincidence & Chi-Squared Break
+Target    : kind=attack, scale=library (local self-contained harness)
+Verifier  : main() assertions in c7_vigenere_ic_break.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

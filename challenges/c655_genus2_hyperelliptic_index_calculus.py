@@ -6,6 +6,12 @@ Models index-calculus DLog recovery on a genus-2 hyperelliptic curve
 Jacobian Jac(C / F_q) of order r: smooth degree-1 divisor relations
 yield the discrete logarithm x of Q = [x]P.
 Control: target outside the smooth factor-base subgroup fails (0/5).
+
+Primitive : genus2 hyperelliptic index calculus
+Technique : C655: Genus-2 Hyperelliptic Curve Jacobian Index Calculus
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c655_genus2_hyperelliptic_index_calculus.py
+Control   : target outside the smooth factor-base subgroup fails (0/5).
 """
 
 from __future__ import annotations

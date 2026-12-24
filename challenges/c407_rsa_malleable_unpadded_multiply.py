@@ -7,6 +7,12 @@ directly, textbook RSA's multiplicative homomorphism lets an attacker submit
 `c' = c * 2^e mod N`, receive `m' = 2*m mod N`, and recover `m = m' * 2^(-1) mod N`:
 - Attack: `20/20` secret plaintexts recovered via multiplicative CCA blinding.
 - Control: `0/20` RSA-OAEP ciphertexts survive blinding (ValueError rejected).
+
+Primitive : rsa malleable unpadded multiply
+Technique : C407: Unpadded RSA Chosen-Ciphertext Multiplicative Blinding Attack
+Target    : kind=attack, scale=library (local self-contained harness)
+Verifier  : main() assertions in c407_rsa_malleable_unpadded_multiply.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

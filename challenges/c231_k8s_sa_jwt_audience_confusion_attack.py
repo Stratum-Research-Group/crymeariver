@@ -5,6 +5,12 @@ Signs 5 seeded Kubernetes ServiceAccount JWTs (`alg=EdDSA`) scoped to
 verifying only the Ed25519 signature and issuer accepts cross-audience
 replays (`5/5`), whereas an audience-pinned verifier (`expected_aud="api"`)
 rejects them (`0/5`).
+
+Primitive : k8s sa jwt audience confusion attack
+Technique : C231: Kubernetes ServiceAccount JWT audience confusion attack.
+Target    : kind=attack, scale=library (local self-contained harness)
+Verifier  : main() assertions in c231_k8s_sa_jwt_audience_confusion_attack.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

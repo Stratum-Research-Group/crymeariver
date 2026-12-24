@@ -5,6 +5,12 @@ C789: ZK-STARK FRI Low-Degree Grinding with Weak PoW
 In FRI, if the Fiat-Shamir grinding PoW is too small (e.g. pow_bits = 4),
 a prover can grind the nonce within budget to select favorable query indices.
 Control: strong PoW (pow_bits >= 20) blocks grinding within budget (0/5).
+
+Primitive : zk stark fri low degree grinding weak pow
+Technique : C789: ZK-STARK FRI Low-Degree Grinding with Weak PoW
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c789_zk_stark_fri_low_degree_grinding_weak_pow.py
+Control   : strong PoW (pow_bits >= 20) blocks grinding within budget (0/5).
 """
 
 from __future__ import annotations

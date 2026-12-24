@@ -9,6 +9,12 @@ for ANY message under `A = O`:
 - Attack: `20/20` arbitrary messages forged under identity public key `A = O`
   on a naive cofactored verifier.
 - Control: `0/20` accepted when small-order / identity public keys are rejected.
+
+Primitive : ed25519 small order pubkey bypass
+Technique : C513: Ed25519 Cofactor / Identity Public-Key Verification Bypass
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c513_ed25519_small_order_pubkey_bypass.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

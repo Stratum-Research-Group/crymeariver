@@ -2,6 +2,12 @@
 """
 C89 [MODEL]: ERC-4337 Account-Abstraction UserOp Paymaster Signature-Malleability Guard.
 Verifies low-s ECDSA canonicalization and paymasterAndData hash binding.
+
+Primitive : erc4337 paymaster malleability guard
+Technique : C89 [MODEL]: ERC-4337 Account-Abstraction UserOp Paymaster Signature-Malleability Guard.
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c89_erc4337_paymaster_malleability_guard.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

@@ -6,6 +6,12 @@ In BFV, decryption computes round(t * (c0 + c1*s) / q) mod t.
 When homomorphic noise |e| >= q / (2*t), decryption overflows
 and corrupts the plaintext m.
 Control: noise |e| < q / (2*t) decodes m cleanly (0/5).
+
+Primitive : bfv noise budget overflow attack
+Technique : C717: BFV Noise-Budget Overflow Attack
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c717_bfv_noise_budget_overflow_attack.py
+Control   : noise |e| < q / (2*t) decodes m cleanly (0/5).
 """
 
 from __future__ import annotations

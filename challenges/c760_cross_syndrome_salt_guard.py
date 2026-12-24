@@ -6,6 +6,12 @@ Models Niederreiter/McEliece syndrome hashing: if two sessions omit a
 per-session salt `salt` when hashing syndrome `s = H * e^T`, identical
 error vectors `e` produce identical digests across sessions, leaking
 message equality. Salting `H(salt || s)` isolates sessions 100%.
+
+Primitive : cross syndrome salt guard
+Technique : C760: Code-Based Cross-Syndrome Salt-Omission Equality Leak
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c760_cross_syndrome_salt_guard.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

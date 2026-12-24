@@ -5,6 +5,12 @@ C510: X.509 v3 Ed25519 Self-Signed Certificate Verification & TBS Tamper Check
 Generates 10 self-signed X.509 v3 certificates with Ed25519 keys and verifies:
 - `10/10` certificates pass signature verification against their own public key.
 - `0/10` 1-bit tampered TBS-certificate payloads pass signature verification.
+
+Primitive : x509 ed25519 cert verify
+Technique : C510: X.509 v3 Ed25519 Self-Signed Certificate Verification & TBS Tamper Check
+Target    : kind=model, scale=library (local self-contained harness)
+Verifier  : main() assertions in c510_x509_ed25519_cert_verify.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

@@ -15,6 +15,12 @@ Fix:
   random salt) to every FPE invocation so identical PINs encrypt to
   independent ciphertexts and a codebook built on one tweak fails on all
   other records.
+
+Primitive : format preserving ff1 small domain cycle
+Technique : C38: Format-Preserving Encryption (FF1/Feistel) Small-Domain Codebook Attack
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c38_format_preserving_ff1_small_domain_cycle.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

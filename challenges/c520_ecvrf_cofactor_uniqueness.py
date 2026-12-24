@@ -10,6 +10,12 @@ uniqueness on the VRF point `Gamma`:
   `beta_i = H(Gamma * T_i)` for the SAME `(pk, alpha)` (`20/20` grinded).
 - Control: RFC 9381 ECVRF enforces `Gamma^L == 1` (prime-order subgroup) and
   clears cofactor before hashing, guaranteeing a single unique output (`0/20`).
+
+Primitive : ecvrf cofactor uniqueness
+Technique : C520: ECVRF Non-Unique Output Grinding via Cofactor Torsion vs. RFC 9381
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c520_ecvrf_cofactor_uniqueness.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

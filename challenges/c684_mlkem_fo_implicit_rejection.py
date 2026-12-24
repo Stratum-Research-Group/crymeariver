@@ -6,6 +6,12 @@ In ML-KEM (FIPS 203), decapsulation must return J(z || ct) on re-encryption
 mismatch (implicit rejection) in constant time. Returning an explicit error
 creates a chosen-ciphertext oracle.
 Control: implicit rejection returns pseudorandom J(z || ct) with no oracle leak (0/5).
+
+Primitive : mlkem fo implicit rejection
+Technique : C684: ML-KEM Fujisaki-Okamoto Implicit Rejection vs Explicit Error Oracle
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c684_mlkem_fo_implicit_rejection.py
+Control   : implicit rejection returns pseudorandom J(z || ct) with no oracle leak (0/5).
 """
 
 from __future__ import annotations

@@ -4,6 +4,12 @@ C589: Bleichenbacher-Style Fourier / Bias Attack on ECDSA Nonces.
 Demonstrates detecting and exploiting a 2-bit MSB nonce bias (k < n/4) on
 ECDSA P-256 via Fourier bias magnitude |E[exp(2*pi*i * (h + r*d_guess)*s^-1 / n)]|,
 recovering the secret key bits / distinguishing biased nonces vs a CSPRNG control.
+
+Primitive : bleichenbacher fft ecdsa
+Technique : C589: Bleichenbacher-Style Fourier / Bias Attack on ECDSA Nonces.
+Target    : kind=attack, scale=library (local self-contained harness)
+Verifier  : main() assertions in c589_bleichenbacher_fft_ecdsa.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

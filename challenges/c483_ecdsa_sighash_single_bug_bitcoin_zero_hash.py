@@ -5,6 +5,12 @@ C483: Bitcoin SIGHASH_SINGLE Out-of-Range Index Hash=1 Bug
 When a transaction input index exceeds output count under SIGHASH_SINGLE,
 legacy Bitcoin signs the constant hash `0x00...01`, letting anyone reuse
 that signature on any tx; fix: reject out-of-range SIGHASH_SINGLE.
+
+Primitive : ecdsa sighash single bug bitcoin zero hash
+Technique : C483: Bitcoin SIGHASH_SINGLE Out-of-Range Index Hash=1 Bug
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c483_ecdsa_sighash_single_bug_bitcoin_zero_hash.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

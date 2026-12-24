@@ -6,6 +6,12 @@ In a RISC-V / zkVM circuit, omitting the 4-byte alignment check
 (addr % 4 == 0) on word loads/stores lets a malicious prover read/write
 unaligned overlapping memory words.
 Control: enforcing addr % 4 == 0 rejects unaligned accesses (0/5).
+
+Primitive : zkvm memory alignment
+Technique : C799: zkVM Unaligned Memory-Access Constraint Omission
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c799_zkvm_memory_alignment.py
+Control   : enforcing addr % 4 == 0 rejects unaligned accesses (0/5).
 """
 
 from __future__ import annotations

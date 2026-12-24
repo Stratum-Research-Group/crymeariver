@@ -8,6 +8,12 @@ the XOR tag completely unchanged without knowing K:
 - Attack: `20/20` forged messages with swapped blocks + injected duplicates
   produce identical tags under XOR-MAC.
 - Control: `0/20` forged messages verify under HMAC-SHA256.
+
+Primitive : sha256 xor mac forgery
+Technique : C138: Naive XOR-of-Block-Hashes MAC Forgery
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c138_sha256_xor_mac_forgery.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

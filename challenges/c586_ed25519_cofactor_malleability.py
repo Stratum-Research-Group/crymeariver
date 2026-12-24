@@ -10,6 +10,12 @@ with cofactor `h = 8`:
   (`20/20` malleable).
 - Control: Strict un-cofactored / canonical prime-order subgroup check
   rejects torsion-shifted signatures (`0/20`).
+
+Primitive : ed25519 cofactor malleability
+Technique : C586: Ed25519 Cofactor (h = 8) Torsion-Component Signature Malleability
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c586_ed25519_cofactor_malleability.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

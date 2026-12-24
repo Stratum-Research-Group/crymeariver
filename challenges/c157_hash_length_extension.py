@@ -3,6 +3,12 @@
 C157: SHA-256 Hash Length-Extension Attack on H(key || msg) (20 seeded trials).
 Includes a from-scratch SHA-256 compression function resumable from a 256-bit state,
 plus an HMAC-SHA256 negative control (0/20).
+
+Primitive : hash length extension
+Technique : C157: SHA-256 Hash Length-Extension Attack on H(key || msg) (20 seeded trials).
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c157_hash_length_extension.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

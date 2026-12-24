@@ -6,6 +6,12 @@ In 3-prime RSA (N = p*q*r), sharing even a single prime factor across two
 moduli lets pairwise GCD peel off the shared prime immediately:
 - Attack: `10/10` multi-prime moduli sharing a prime factor are split via GCD.
 - Control: `0/10` independent multi-prime moduli yield a non-trivial GCD.
+
+Primitive : rsa multi prime shared factor
+Technique : C351: Multi-Prime RSA (N = p*q*r) Shared-Factor GCD Corpus Recovery
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c351_rsa_multi_prime_shared_factor.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

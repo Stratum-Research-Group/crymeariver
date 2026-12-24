@@ -6,6 +6,12 @@ Generates 5 seeded Infineon-style ROCA RSA moduli N = p * q where p, q = k * M +
 (M = 2*3*5*7*11*13 = 30030) and fingerprints 5/5 vulnerable keys via N mod M membership in
 {65537^c mod M}, contrasted with 5 uniform-prime RSA moduli negative control (0/5 flagged).
 Seeds: [506, 507, 508, 509, 510].
+
+Primitive : rsa roca coppersmith primorial fingerprint
+Technique : C456: ROCA (CVE-2017-15361) Infineon Primorial Prime Fingerprinting
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c456_rsa_roca_coppersmith_primorial_fingerprint.py
+Control   : see negative-control assertion in main()
 """
 
 import random

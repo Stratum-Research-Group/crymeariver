@@ -7,6 +7,12 @@ standard Fermat factoring on `N = p*q` fails, but applying Fermat's method to
 `k*N = p*(k*q)` factors `N` immediately because `|p - k*q|` is small:
 - Attack: `10/10` 512-bit moduli with `p ≈ 3*q` factored via generalized Fermat.
 - Control: `0/10` random-ratio 512-bit moduli factored in the same step budget.
+
+Primitive : rsa fermat imbalanced shift
+Technique : C408: Generalized Fermat Factoring on Small-Ratio Primes (p ~ k*q)
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c408_rsa_fermat_imbalanced_shift.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

@@ -5,6 +5,12 @@ C656: Imaginary Quadratic Class-Group Cl(Delta) DLog Recovery
 Models discrete-log recovery in an imaginary quadratic class group
 Cl(Delta) via smooth prime-ideal relation collection (index calculus).
 Control: target outside the smooth class-group subgroup fails (0/5).
+
+Primitive : class group dlog imaginary quadratic
+Technique : C656: Imaginary Quadratic Class-Group Cl(Delta) DLog Recovery
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c656_class_group_dlog_imaginary_quadratic.py
+Control   : target outside the smooth class-group subgroup fails (0/5).
 """
 
 from __future__ import annotations

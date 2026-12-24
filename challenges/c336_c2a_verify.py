@@ -2,6 +2,12 @@
 """
 C336 (RSA-896) and C2A (RSA-250) Published Factorization Verification.
 Independent verifier: checks p*q == N, bit lengths, and 40-round Miller-Rabin.
+
+Primitive : c2a verify
+Technique : C336 (RSA-896) and C2A (RSA-250) Published Factorization Verification.
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c336_c2a_verify.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

@@ -8,6 +8,12 @@ factors N, solves the discrete log modulo p and modulo q independently, and
 combines them via CRT:
 - Attack: `10/10` composite-modulus DH private exponents recovered via CRT.
 - Control: `0/10` 64-bit safe-prime DH exponents recovered in the same step budget.
+
+Primitive : dh composite modulus crt
+Technique : C583: Diffie-Hellman Composite-Modulus CRT Discrete Log Reduction
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c583_dh_composite_modulus_crt.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

@@ -5,6 +5,12 @@ C624: Pairing-Based BLS12-381 Missing G2 Subgroup Check Forgery
 Skipping G2 subgroup membership (r * Q == O) lets an attacker add a
 cofactor torsion element T (h * T == O, r * T != O) to a valid G2 point
 so that a cofactor-cleared pairing check still passes.
+
+Primitive : pairing bls12 381 subgroup check missing
+Technique : C624: Pairing-Based BLS12-381 Missing G2 Subgroup Check Forgery
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c624_pairing_bls12_381_subgroup_check_missing.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

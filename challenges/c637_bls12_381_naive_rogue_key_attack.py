@@ -6,6 +6,12 @@ Demonstrates that naive product aggregation allows pk_rogue = pk_1^{-1} * g^r
 to cancel pk_1 and forge aggregate signatures on arbitrary messages, whereas
 Delacroix-style hash-coefficient weighting a_i = H(i, pk_i, pk_set) prevents
 key cancellation.
+
+Primitive : bls12 381 naive rogue key attack
+Technique : C637: BLS12-381 Naive Rogue-Key Aggregation vs Hash-Coefficient Weighting
+Target    : kind=attack, scale=toy (local self-contained harness)
+Verifier  : main() assertions in c637_bls12_381_naive_rogue_key_attack.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

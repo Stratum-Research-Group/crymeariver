@@ -12,6 +12,12 @@ Vulnerable behavior:
 Fix:
   Enforce strict right-aligned full-modulus PKCS#1 v1.5 verification
   (exact `0xFF` padding length with zero trailing bytes) or RSA-PSS.
+
+Primitive : rsa bleichenbacher 06 cube root forge
+Technique : C374: Bleichenbacher '06 — Forging RSA-2048 Signatures with Just a Cube Root
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c374_rsa_bleichenbacher_06_cube_root_forge.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

@@ -9,6 +9,12 @@ letters (`E`, `T`, `A`, `O`, `I`, `N`) and decrypts the target crib:
 - Attack: `5/5` random substitution permutations broken (>= 80% top-letter
   recovery + exact top-2 `E`/`T` match).
 - Control: `0/5` ChaCha20 ciphertexts match the English frequency profile.
+
+Primitive : substitution cipher bigram break
+Technique : C10: Monoalphabetic Substitution Cipher Frequency-Order Break
+Target    : kind=attack, scale=library (local self-contained harness)
+Verifier  : main() assertions in c10_substitution_cipher_bigram_break.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

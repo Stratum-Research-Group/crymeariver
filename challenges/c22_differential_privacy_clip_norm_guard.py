@@ -2,6 +2,12 @@
 """
 C22 [MODEL]: Differential Privacy Per-Sample Gradient L2-Norm Clipping Guard.
 Verifies gradient norm <= C_clip before noise addition to bound sensitivity.
+
+Primitive : differential privacy clip norm guard
+Technique : C22 [MODEL]: Differential Privacy Per-Sample Gradient L2-Norm Clipping Guard.
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c22_differential_privacy_clip_norm_guard.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

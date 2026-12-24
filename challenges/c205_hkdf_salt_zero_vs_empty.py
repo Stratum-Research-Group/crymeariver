@@ -7,6 +7,12 @@ to a string of `HashLen` (32) zero bytes, so `HKDF(ikm, salt=None)` and
 `HKDF(ikm, salt=b"\\x00"*32)` derive identical keys:
 - Attack: `20/20` omitted-salt and all-zero-salt HKDF derivations collide.
 - Control: `0/20` random-salt derivations collide with omitted-salt HKDF.
+
+Primitive : hkdf salt zero vs empty
+Technique : C205: HKDF-SHA256 RFC 5869 `salt=None` vs All-Zero Salt Equivalence
+Target    : kind=attack, scale=library (local self-contained harness)
+Verifier  : main() assertions in c205_hkdf_salt_zero_vs_empty.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

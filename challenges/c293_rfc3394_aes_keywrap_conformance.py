@@ -3,6 +3,12 @@
 C293: RFC 3394 AES-128 Key Wrap Official Vector Conformance
 ===========================================================
 Verifies OpenSSL AES-128 Key Wrap against RFC 3394 Section 4.1 official test vector.
+
+Primitive : rfc3394 aes keywrap conformance
+Technique : C293: RFC 3394 AES-128 Key Wrap Official Vector Conformance
+Target    : kind=model, scale=library (local self-contained harness)
+Verifier  : main() assertions in c293_rfc3394_aes_keywrap_conformance.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

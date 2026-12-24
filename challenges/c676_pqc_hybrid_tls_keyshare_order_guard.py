@@ -6,6 +6,12 @@ In IETF hybrid TLS 1.3 (X25519MLKEM768), the keyshare order is
 MLKEM768 || X25519. Swapping or ignoring keyshare order causes
 silent key-derivation mismatch or cross-group confusion.
 Control: strict order-tagged parser rejects swapped keyshares (0/5).
+
+Primitive : pqc hybrid tls keyshare order guard
+Technique : C676: PQC Hybrid TLS 1.3 KeyShare Concatenation Order Guard
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c676_pqc_hybrid_tls_keyshare_order_guard.py
+Control   : strict order-tagged parser rejects swapped keyshares (0/5).
 """
 
 from __future__ import annotations

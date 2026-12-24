@@ -2,6 +2,12 @@
 """
 C461: LWE / SIS Scaling Ladder with fpylll BKZ (n = 20, 30, 40; q = 3329).
 Uses Kannan primal uSVP embedding + BKZ-20, plus a large-noise negative control (0/5).
+
+Primitive : lwe bkz ladder
+Technique : C461: LWE / SIS Scaling Ladder with fpylll BKZ (n = 20, 30, 40; q = 3329).
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c461_lwe_bkz_ladder.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

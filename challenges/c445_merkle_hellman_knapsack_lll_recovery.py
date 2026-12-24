@@ -12,6 +12,12 @@ Vulnerable behavior:
 Fix:
   Replace broken subset-sum / knapsack encryption with NIST-standardized
   lattice-based ML-KEM (FIPS 203).
+
+Primitive : merkle hellman knapsack lll recovery
+Technique : C445: Merkle-Hellman Superincreasing Knapsack Trapdoor Break
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c445_merkle_hellman_knapsack_lll_recovery.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

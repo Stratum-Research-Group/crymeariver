@@ -10,6 +10,12 @@ non-interactive zero-knowledge proofs:
   `R = g^z * pk^{-c} mod p`, and forges a valid ZK proof (`20/20`).
 - Control: Full domain-separated transcript binding `c = H(ctx || pk || R || stmt)`
   blocks forgery completely (`0/20`).
+
+Primitive : frozen heart fiat shamir
+Technique : C162: Frozen Heart — Fiat-Shamir Weak Transcript Forgery in Schnorr ZK Proofs
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c162_frozen_heart_fiat_shamir.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

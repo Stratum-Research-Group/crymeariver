@@ -3,6 +3,12 @@
 Shows across 5 seeded messages that adding the Ed25519 group order L to S
 produces a malleable signature mod L, whereas strict canonical S < L
 verification rejects non-canonical signatures.
+
+Primitive : ed25519 small order malleability attack
+Technique : C556: Ed25519 signature malleability (S >= L) attack.
+Target    : kind=attack, scale=library (local self-contained harness)
+Verifier  : main() assertions in c556_ed25519_small_order_malleability_attack.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

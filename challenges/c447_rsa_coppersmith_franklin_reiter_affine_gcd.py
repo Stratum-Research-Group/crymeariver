@@ -11,6 +11,12 @@ Vulnerable behavior:
 Fix:
   Always apply randomized RSA-OAEP padding so related plaintexts produce
   unrelated ciphertexts.
+
+Primitive : rsa coppersmith franklin reiter affine gcd
+Technique : C447: Franklin-Reiter Related-Message RSA Recovery via Polynomial GCD
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c447_rsa_coppersmith_franklin_reiter_affine_gcd.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

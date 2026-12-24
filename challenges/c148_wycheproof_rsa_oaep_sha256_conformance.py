@@ -3,6 +3,12 @@
 C148: Wycheproof RSA-OAEP SHA-256 Real-Library Conformance
 ==========================================================
 Verifies OpenSSL RSA-2048 OAEP-SHA256 round-trip encryption and ciphertext-bit-flip rejection.
+
+Primitive : wycheproof rsa oaep sha256 conformance
+Technique : C148: Wycheproof RSA-OAEP SHA-256 Real-Library Conformance
+Target    : kind=model, scale=library (local self-contained harness)
+Verifier  : main() assertions in c148_wycheproof_rsa_oaep_sha256_conformance.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

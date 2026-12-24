@@ -9,6 +9,12 @@ the resulting signature pair shares `r` with distinct hashes `h1 != h2`,
 recovering the P-256 private key `d` completely:
 - Attack: `20/20` P-256 private keys recovered from cross-domain nonce reuse.
 - Control: `0/20` recovered when `k` is domain-separated (`H(d || domain || msg)`).
+
+Primitive : ecdsa cross domain k reuse
+Technique : C584: ECDSA Cross-Domain Deterministic-Nonce Reuse Key Recovery
+Target    : kind=attack, scale=library (local self-contained harness)
+Verifier  : main() assertions in c584_ecdsa_cross_domain_k_reuse.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

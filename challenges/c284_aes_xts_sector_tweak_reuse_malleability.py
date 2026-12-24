@@ -12,6 +12,12 @@ Vulnerable behavior:
 Fix:
   Layer dm-integrity / AEAD (per-sector MAC over `sector_id || ciphertext`)
   so any block splicing fails tag verification.
+
+Primitive : aes xts sector tweak reuse malleability
+Technique : C284: Disk Encryption AES-XTS Snapshot-Diff Block-Splicing Malleability
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c284_aes_xts_sector_tweak_reuse_malleability.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

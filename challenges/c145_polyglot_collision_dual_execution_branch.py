@@ -12,6 +12,12 @@ Vulnerable behavior:
 Fix:
   Migrate to collision-resistant SHA-256 / SHA-3-256 so no colliding
   prefix pair `(C1, C2)` can be generated.
+
+Primitive : polyglot collision dual execution branch
+Technique : C145: Polyglot Hash Collision — Two Opposite Payloads with the EXACT Same Digest
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c145_polyglot_collision_dual_execution_branch.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

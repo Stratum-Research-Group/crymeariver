@@ -6,6 +6,12 @@ messages to demonstrate that sharing a generic Domain Separation Tag (`DST`)
 allows BLS signatures from Protocol A to verify under Protocol B (`5/5`
 cross-protocol replays), whereas protocol-specific RFC 9380 DSTs reject
 cross-protocol replay (`0/5`).
+
+Primitive : bls12 381 dst collision attack
+Technique : C642: BLS12-381 domain separation tag (DST) collision attack.
+Target    : kind=attack, scale=library (local self-contained harness)
+Verifier  : main() assertions in c642_bls12_381_dst_collision_attack.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

@@ -5,6 +5,12 @@ C647: Frey-Ruck Trace-Zero / k=1 Tate Pairing ECDLP Reduction
 When r | (p - 1) (embedding degree k = 1), the Tate pairing maps
 E(F_p)[r] into F_p^* / (F_p^*)^r, reducing ECDLP to DLP in F_p^*.
 Control: when r does not divide p - 1, k > 1 and the F_p^* reduction fails (0/5).
+
+Primitive : frey ruck trace zero
+Technique : C647: Frey-Ruck Trace-Zero / k=1 Tate Pairing ECDLP Reduction
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c647_frey_ruck_trace_zero.py
+Control   : when r does not divide p - 1, k > 1 and the F_p^* reduction fails (0/5).
 """
 
 from __future__ import annotations

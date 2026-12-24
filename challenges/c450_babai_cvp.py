@@ -4,6 +4,12 @@ C450: Babai's Nearest Plane CVP & LLL Orthogonality Defect.
 Implements Gram-Schmidt orthogonalization + Babai's Nearest Plane algorithm
 (PaperLib/NumberTheory/GeometryOfNumbers/BabaiBasis.lean & OrthogonalityDefect.lean)
 on LLL-reduced lattices via fpylll, with a large-noise negative control.
+
+Primitive : babai cvp
+Technique : C450: Babai's Nearest Plane CVP & LLL Orthogonality Defect.
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c450_babai_cvp.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

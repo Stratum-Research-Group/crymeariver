@@ -3,6 +3,12 @@
 Verifies RFC 7748 Section 6.1 X25519 key-exchange test vector and confirms
 that cryptography's X25519PrivateKey.exchange() rejects the all-zero
 low-order public key with ValueError.
+
+Primitive : ecdh point at infinity zero attack
+Technique : C563: ECDH point-at-infinity / all-zero public key rejection + RFC 7748 vector.
+Target    : kind=attack, scale=library (local self-contained harness)
+Verifier  : main() assertions in c563_ecdh_point_at_infinity_zero_attack.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

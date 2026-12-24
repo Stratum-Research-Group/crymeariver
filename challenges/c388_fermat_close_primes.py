@@ -1,6 +1,12 @@
 #!/usr/bin/env python3
 """
 C388: Fermat's Close-Prime RSA Factorization (2048-bit, |p - q| < 2^520, 20 seeded trials).
+
+Primitive : fermat close primes
+Technique : C388: Fermat's Close-Prime RSA Factorization (2048-bit, |p - q| < 2^520, 20 seeded trials).
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c388_fermat_close_primes.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

@@ -4,6 +4,12 @@ C396: Lenstra Elliptic-Curve Method (ECM) Small-Factor Extraction.
 Demonstrates extracting a 24-bit prime factor from a 128-bit composite using
 affine elliptic-curve scalar multiplication (catching non-invertible denominators
 via gcd), paired with a prime-modulus negative control.
+
+Primitive : lenstra ecm
+Technique : C396: Lenstra Elliptic-Curve Method (ECM) Small-Factor Extraction.
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c396_lenstra_ecm.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

@@ -8,6 +8,12 @@ Demonstrates differential propagation in reduced-round ChaCha20:
   distinguishing 2-round ChaCha from random with `> 10 sigma` (`5/5`).
 - Control: Full 20-round ChaCha20 exhibits zero measurable differential bias
   (`0/5` distinguished).
+
+Primitive : chacha20 2round diff
+Technique : C95: ChaCha20 Reduced-Round (2-Round) ARX Differential Distinguisher
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c95_chacha20_2round_diff.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

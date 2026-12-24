@@ -6,6 +6,12 @@ Generates a 50-key 1024-bit RSA corpus containing 5 injected shared-prime pairs
 (10 vulnerable moduli) alongside 40 independent moduli:
 - Pairwise `gcd(N_i, N_j)` factors all `10/10` shared-prime moduli in `< 5 ms`.
 - Control: An independent 50-key corpus yields `0/10` factored moduli.
+
+Primitive : rsa common prime multi target
+Technique : C349: Multi-Target RSA Shared-Prime GCD Corpus Attack (50 Keys)
+Target    : kind=attack, scale=library (local self-contained harness)
+Verifier  : main() assertions in c349_rsa_common_prime_multi_target.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

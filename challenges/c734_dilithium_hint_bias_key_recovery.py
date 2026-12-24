@@ -5,6 +5,12 @@ C734: Dilithium Hint-Bias Key Recovery
 In Dilithium, MakeHint triggers when |r_0| == gamma_2. Across
 biased/faulted signatures, hint correlation leaks c * s_2.
 Control: uncorrupted fresh masking y yields zero hint bias (0/5).
+
+Primitive : dilithium hint bias key recovery
+Technique : C734: Dilithium Hint-Bias Key Recovery
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c734_dilithium_hint_bias_key_recovery.py
+Control   : uncorrupted fresh masking y yields zero hint bias (0/5).
 """
 
 from __future__ import annotations

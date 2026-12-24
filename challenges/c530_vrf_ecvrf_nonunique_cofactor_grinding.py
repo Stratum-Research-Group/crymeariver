@@ -16,6 +16,12 @@ Vulnerable behavior:
 Fix:
   Enforce strict prime-order subgroup validation `pow(Gamma, Q, P) == 1`
   (and canonical encoding) so low-order torsion components are rejected.
+
+Primitive : vrf ecvrf nonunique cofactor grinding
+Technique : C530: ECVRF Non-Unique Output Grinding via Low-Order Torsion Point
+Target    : kind=model, scale=toy (local self-contained harness)
+Verifier  : main() assertions in c530_vrf_ecvrf_nonunique_cofactor_grinding.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

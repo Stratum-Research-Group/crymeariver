@@ -10,6 +10,12 @@ other integer `m'`. Because textbook RSA is multiplicatively homomorphic:
   `m_forbid` (`20/20` forged).
 - Control: RSA-PSS hashes and pads the message before exponentiation, so
   unblinding fails (`0/20` forged).
+
+Primitive : rsa blind sig forgery
+Technique : C397: Textbook RSA Unconstrained Blind-Signature Forgery
+Target    : kind=attack, scale=library (local self-contained harness)
+Verifier  : main() assertions in c397_rsa_blind_sig_forgery.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

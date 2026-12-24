@@ -10,6 +10,12 @@ Eliminating `k1` yields a closed-form linear equation for the private key `d`:
   d = (s1 * z2 - s2 * z1 - s1 * s2 * delta) * (s2 * r1 - s1 * r2)^(-1) mod n
 - Attack: `20/20` 256-bit private keys recovered exactly.
 - Control: Independent CSPRNG nonces yield `0/20` recovered.
+
+Primitive : ecdsa related nonce offset
+Technique : C573: ECDSA P-256 Related-Nonce Key Recovery (k2 = k1 + delta)
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c573_ecdsa_related_nonce_offset.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

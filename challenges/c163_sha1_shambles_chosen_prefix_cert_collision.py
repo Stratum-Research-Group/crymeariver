@@ -15,6 +15,12 @@ Fix:
   Use SHA-256/SHA-3 AND inject >= 64 bits of fresh CSPRNG entropy into
   the certificate serial number at signing time (CA/B Forum Baseline
   Requirements), invalidating any precomputed chosen-prefix collision.
+
+Primitive : sha1 shambles chosen prefix cert collision
+Technique : C163: Chosen-Prefix Certificate Collision with Predictable CA Serial Numbers
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c163_sha1_shambles_chosen_prefix_cert_collision.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

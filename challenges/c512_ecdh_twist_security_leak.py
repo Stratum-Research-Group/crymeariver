@@ -9,6 +9,12 @@ non-residue places the point on the quadratic twist E'(F_p) with small prime
 subgroup order r_t, leaking `d mod r_t`:
 - Attack: `10/10` secret keys' `d mod r_t` recovered via twist point oracle.
 - Control: `0/10` leaked when the server validates `y^2 == x^3 + a*x + b mod p`.
+
+Primitive : ecdh twist security leak
+Technique : C512: Elliptic Curve Quadratic-Twist ECDH Small-Subgroup Key-Bit Leak
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c512_ecdh_twist_security_leak.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

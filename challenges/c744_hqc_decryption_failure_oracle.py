@@ -5,6 +5,12 @@ C744: HQC Decryption-Failure Oracle Reaction Attack
 Querying crafted error-weight perturbations against a non-FO HQC
 decryption oracle recovers the secret support y.
 Control: FO implicit rejection masks decoding failures (0/5).
+
+Primitive : hqc decryption failure oracle
+Technique : C744: HQC Decryption-Failure Oracle Reaction Attack
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c744_hqc_decryption_failure_oracle.py
+Control   : FO implicit rejection masks decoding failures (0/5).
 """
 
 from __future__ import annotations

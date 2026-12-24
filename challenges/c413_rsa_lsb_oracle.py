@@ -3,6 +3,12 @@
 C413: RSA LSB / Parity Oracle Attack (1024-bit RSA).
 Recovers plaintext m via binary search using only a 1-bit parity oracle
 (m_dec % 2) in ~1024 queries, paired with an RSA-OAEP negative control.
+
+Primitive : rsa lsb oracle
+Technique : C413: RSA LSB / Parity Oracle Attack (1024-bit RSA).
+Target    : kind=model, scale=library (local self-contained harness)
+Verifier  : main() assertions in c413_rsa_lsb_oracle.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

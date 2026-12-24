@@ -2,6 +2,12 @@
 
 Encrypts 5 seeded payloads with cryptography's AESGCM using 12-byte IVs
 and verifies that a strict 96-bit IV guard rejects non-12-byte IVs.
+
+Primitive : aes gcm non96 iv collision attack
+Technique : C150: AES-GCM non-96-bit IV length policy and GHASH J0 guard.
+Target    : kind=attack, scale=library (local self-contained harness)
+Verifier  : main() assertions in c150_aes_gcm_non96_iv_collision_attack.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

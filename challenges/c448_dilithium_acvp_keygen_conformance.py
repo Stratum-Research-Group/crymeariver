@@ -3,6 +3,12 @@
 C448 [MODEL]: ML-DSA (FIPS 204) ACVP KeyGen & Sign/Verify Conformance via dilithium_py.
 Verifies official NIST ACVP FIPS 204 ML-DSA-44/65/87 internal keygen vectors
 and 5 round-trip sign/verify + tampered-message rejection checks.
+
+Primitive : dilithium acvp keygen conformance
+Technique : C448 [MODEL]: ML-DSA (FIPS 204) ACVP KeyGen & Sign/Verify Conformance via dilithium_py.
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c448_dilithium_acvp_keygen_conformance.py
+Control   : see negative-control assertion in main()
 """
 
 import json

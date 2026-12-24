@@ -3,6 +3,12 @@
 C185: RFC 4231 HMAC-SHA256 Official Test Case 1 Conformance
 ===========================================================
 Verifies hmac-sha256 against RFC 4231 Section 4.2 Test Case 1 ('Hi There').
+
+Primitive : rfc4231 hmac sha256 conformance
+Technique : C185: RFC 4231 HMAC-SHA256 Official Test Case 1 Conformance
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c185_rfc4231_hmac_sha256_conformance.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

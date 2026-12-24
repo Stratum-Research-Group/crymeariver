@@ -9,6 +9,12 @@ Lagarias-Odlyzko lattice:
 - Attack: `10/10` 24-bit plaintexts recovered directly from `(a, S)`.
 - Control: High-density random subset-sum (`a_i in [1, 2^12]`) yields `0/10`
   unique recoveries via the same low-density LLL reduction.
+
+Primitive : knapsack lll break
+Technique : C454: Merkle-Hellman Knapsack Cryptosystem Break via fpylll LLL
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c454_knapsack_lll_break.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

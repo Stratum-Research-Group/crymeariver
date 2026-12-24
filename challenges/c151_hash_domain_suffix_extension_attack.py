@@ -3,6 +3,12 @@
 Shows across 5 seeded prefix/suffix pairs that H(a || b) collides when
 moving boundary characters, whereas length-prefixed H(len(a)||a||len(b)||b)
 prevents ambiguity.
+
+Primitive : hash domain suffix extension attack
+Technique : C151: Hash domain concatenation ambiguity (suffix-extension) attack.
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c151_hash_domain_suffix_extension_attack.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

@@ -9,6 +9,12 @@ timing oracle:
   message `m < B` (`5/5` recovered).
 - Control: Constant-time OAEP decryption with unified indistinguishable error
   (50% random coin flip) yields `0/5` recoveries.
+
+Primitive : noisy manger oaep oracle
+Technique : C359: RSA-OAEP Manger's Attack with Noisy (>= B) Timing Oracle
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c359_noisy_manger_oaep_oracle.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

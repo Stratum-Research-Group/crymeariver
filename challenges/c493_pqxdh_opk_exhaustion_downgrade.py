@@ -2,6 +2,12 @@
 
 Models how exhausting a peer's one-time prekeys (OPK/PQOPK) forces fallback
 to a static signed prekey, and enforces a minimum PQ-prekey presence policy.
+
+Primitive : pqxdh opk exhaustion downgrade
+Technique : C493: PQXDH one-time prekey (OPK) exhaustion downgrade attack.
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c493_pqxdh_opk_exhaustion_downgrade.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

@@ -7,6 +7,12 @@ Implements RFC 6979 Section 3.2 deterministic nonce `k` generation for P-256:
   eliminating dependence on runtime RNG quality.
 - Signing 20 distinct messages with the same private key produces `20/20`
   distinct nonces `k` in `[1, q - 1]`.
+
+Primitive : ecdsa rfc6979 determinism
+Technique : C504: RFC 6979 Deterministic ECDSA Nonce Derivation (HMAC-DRBG)
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c504_ecdsa_rfc6979_determinism.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

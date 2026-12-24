@@ -5,6 +5,12 @@ C724: FrodoKEM Decryption-Failure Oracle Reaction Attack
 Querying crafted ciphertexts near q/4 against a non-FO FrodoKEM
 decryption oracle leaks secret key entries s_i.
 Control: FO implicit rejection masks decryption failures (0/5).
+
+Primitive : frodokem decryption failure oracle
+Technique : C724: FrodoKEM Decryption-Failure Oracle Reaction Attack
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c724_frodokem_decryption_failure_oracle.py
+Control   : FO implicit rejection masks decryption failures (0/5).
 """
 
 from __future__ import annotations

@@ -4,6 +4,12 @@ C194: HKDF-Extract Entropy Extraction from Biased IKM.
 Demonstrates how HKDF-SHA256 extracts uniform pseudorandom key material (PRK)
 from highly biased low-diversity input keying material (IKM = b'A'*32 + counter),
 verified via byte-mean & uniqueness checks across 100 derivations.
+
+Primitive : hkdf entropy extract
+Technique : C194: HKDF-Extract Entropy Extraction from Biased IKM.
+Target    : kind=model, scale=library (local self-contained harness)
+Verifier  : main() assertions in c194_hkdf_entropy_extract.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

@@ -13,6 +13,12 @@ Vulnerable behavior:
 Fix:
   Sample fresh per-signature CSPRNG weights `z_i in [1, Q-1]` on every
   batch verification so cancelling errors pass with negligible probability `1/Q`.
+
+Primitive : eddsa batch verify small weight cancellation
+Technique : C534: EdDSA / Schnorr Batch Verification Missing Random Weights
+Target    : kind=model, scale=toy (local self-contained harness)
+Verifier  : main() assertions in c534_eddsa_batch_verify_small_weight_cancellation.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

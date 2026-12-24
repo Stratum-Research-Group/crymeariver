@@ -5,6 +5,12 @@ Verifies that RFC 7748 scalar clamping (sk[0] &= 248, sk[31] &= 127, sk[31] |= 6
 guarantees (1) divisibility by cofactor 8 (killing torsion), (2) fixed bit-length
 255 (preventing variable-length ladder timing leaks), and (3) exact match with
 cryptography's X25519 key derivation.
+
+Primitive : x25519 clamping
+Technique : C500: X25519 Scalar Clamping & Bit-Masking Invariants (RFC 7748).
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c500_x25519_clamping.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

@@ -6,6 +6,12 @@ If ML-DSA.Verify checks ||z||_inf < gamma_1 - beta without recomputing
 c_tilde' = H(mu || w_1) and comparing c_tilde' == c_tilde, an attacker
 can forge a valid-looking signature on any message with z = 0, c_tilde = 0.
 Control: strict c_tilde' == c_tilde check rejects the forgery (0/5).
+
+Primitive : mldsa missing ctilde check
+Technique : C696: ML-DSA Missing c_tilde == H(mu || w_1) Check Forgery
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c696_mldsa_missing_ctilde_check.py
+Control   : strict c_tilde' == c_tilde check rejects the forgery (0/5).
 """
 
 from __future__ import annotations

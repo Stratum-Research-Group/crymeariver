@@ -6,6 +6,12 @@ In CKKS (Li-Micciancio), decryption outputs m + e without rounding away e.
 Sharing raw decrypted outputs leaks e = b - a*s - m (mod q), allowing
 direct algebraic recovery of the secret key s.
 Control: post-decryption noise flooding masks e and blocks recovery (0/5).
+
+Primitive : ckks rescaling precision leak
+Technique : C669: CKKS Rescaling / Approximate-FHE Decryption Key-Recovery Leak
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c669_ckks_rescaling_precision_leak.py
+Control   : post-decryption noise flooding masks e and blocks recovery (0/5).
 """
 
 from __future__ import annotations

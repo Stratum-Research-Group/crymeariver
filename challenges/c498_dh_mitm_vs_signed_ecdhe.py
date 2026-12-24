@@ -4,6 +4,12 @@ C498: Unauthenticated Diffie-Hellman MitM vs Signed-Ephemeral ECDHE.
 Demonstrates active Man-in-the-Middle key substitution on unauthenticated X25519
 DH (Mallory establishes independent shared secrets with Alice & Bob), paired
 with an ECDSA-signed ephemeral key exchange (TLS 1.3 style) negative control.
+
+Primitive : dh mitm vs signed ecdhe
+Technique : C498: Unauthenticated Diffie-Hellman MitM vs Signed-Ephemeral ECDHE.
+Target    : kind=model, scale=library (local self-contained harness)
+Verifier  : main() assertions in c498_dh_mitm_vs_signed_ecdhe.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

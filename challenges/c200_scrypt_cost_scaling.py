@@ -4,6 +4,12 @@ C200: RFC 7914 Scrypt Cost-Parameter Scaling (n=2^12 vs n=2^14)
 ===============================================================
 Verifies deterministic `hashlib.scrypt` derivation and compares latency between
 a lower cost (`n=2^12`) and a 4x higher memory-hard cost (`n=2^14`).
+
+Primitive : scrypt cost scaling
+Technique : C200: RFC 7914 Scrypt Cost-Parameter Scaling (n=2^12 vs n=2^14)
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c200_scrypt_cost_scaling.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

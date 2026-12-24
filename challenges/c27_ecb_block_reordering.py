@@ -7,6 +7,12 @@ ciphertext blocks (e.g., swapping `from=alice;to=bob` records into `from=bob;to=
 so the decrypted structured payload authenticates as a forged transfer:
 - Attack: `20/20` AES-ECB ciphertexts reordered to invert sender/receiver.
 - Control: `0/20` AES-GCM ciphertexts accept reordered blocks (InvalidTag).
+
+Primitive : ecb block reordering
+Technique : C27: AES-ECB Ciphertext Block-Reordering Forgery
+Target    : kind=attack, scale=library (local self-contained harness)
+Verifier  : main() assertions in c27_ecb_block_reordering.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

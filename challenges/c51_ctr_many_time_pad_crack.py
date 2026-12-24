@@ -8,6 +8,12 @@ nonce, every column `j` is XORed with the same keystream byte `K[j]`.
   prefix with >= 95% accuracy across `10/10` random keys.
 - Control: Unique random nonces per message defeat column frequency analysis
   (`0/10` recovered).
+
+Primitive : ctr many time pad crack
+Technique : C51: AES-CTR Fixed-Nonce Many-Time-Pad Attack (Cryptopals #20)
+Target    : kind=attack, scale=library (local self-contained harness)
+Verifier  : main() assertions in c51_ctr_many_time_pad_crack.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

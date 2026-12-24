@@ -6,6 +6,12 @@ End-to-end signed-envelope simulation demonstrating acceptance of an
 unvalidated claim (`DEALER=DISQUALIFIED`) when only the outer cryptographic
 signature is checked, vs. strict policy + signature verification accepting
 only `DEALER=IN_QUAL_SET`.
+
+Primitive : threshold bls dkg missing complaint phase
+Technique : C635: Threshold BLS DKG Missing Complaint / Qualification Phase
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c635_threshold_bls_dkg_missing_complaint_phase.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

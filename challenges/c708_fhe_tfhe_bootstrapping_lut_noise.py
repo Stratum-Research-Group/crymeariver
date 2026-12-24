@@ -5,6 +5,12 @@ C708: FHE TFHE Bootstrapping LUT Noise-Drift Overflow
 In TFHE PBS, if LWE noise |e| >= delta / 2, the discretized phase u
 shifts into an adjacent LUT bin, corrupting the bootstrapped output.
 Control: noise |e| < delta / 2 decodes to the exact LUT bin (0/5).
+
+Primitive : fhe tfhe bootstrapping lut noise
+Technique : C708: FHE TFHE Bootstrapping LUT Noise-Drift Overflow
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c708_fhe_tfhe_bootstrapping_lut_noise.py
+Control   : noise |e| < delta / 2 decodes to the exact LUT bin (0/5).
 """
 
 from __future__ import annotations

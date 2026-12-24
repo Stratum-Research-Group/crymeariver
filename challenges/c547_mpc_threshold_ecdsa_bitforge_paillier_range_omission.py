@@ -7,6 +7,12 @@ N containing small prime factors p_i without a ZK no-small-factors proof, the
 MtA protocol leaks the victim's secret share x modulo each small factor p_i
 (via signature-verification oracle), allowing full CRT recovery of x!
 Fix: enforce CGGMP21 ZK Paillier-Blum + no-small-factors proofs (`fac` proof).
+
+Primitive : mpc threshold ecdsa bitforge paillier range omission
+Technique : C547: Threshold ECDSA BitForge (CVE-2023-33241) Small-Factor Paillier Attack
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c547_mpc_threshold_ecdsa_bitforge_paillier_range_omission.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

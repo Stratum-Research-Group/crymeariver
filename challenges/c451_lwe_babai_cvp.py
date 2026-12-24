@@ -5,6 +5,12 @@ Connects C331 (LWE) and C320 (Babai CVP) using the q-ary lattice Lambda_q(A)
 (PaperLib/NumberTheory/GeometryOfNumbers/BanaszczykTransference.lean & BabaiBasis.lean)
 to recover the LWE error vector e (and secret s) directly via CVP, with a
 large-noise negative control.
+
+Primitive : lwe babai cvp
+Technique : C451: LWE-to-CVP Reduction via Babai's Nearest Plane & LLL/BKZ.
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c451_lwe_babai_cvp.py
+Control   : see negative-control assertion in main()
 """
 
 import sys

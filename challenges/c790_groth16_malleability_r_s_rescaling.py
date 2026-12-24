@@ -6,6 +6,12 @@ Given a valid Groth16 proof (A, B, C), an attacker can rescale
 A' = r*A, B' = r^{-1}*B, C' = C for any r != 1, producing a distinct
 proof that still satisfies e(A', B') == e(A, B).
 Control: nullifier / proof-hash pinning rejects rescaled proofs (0/5).
+
+Primitive : groth16 malleability r s rescaling
+Technique : C790: Groth16 Proof Malleability (r*A, r^{-1}*B, C) Rescaling
+Target    : kind=attack, scale=toy (local self-contained harness)
+Verifier  : main() assertions in c790_groth16_malleability_r_s_rescaling.py
+Control   : nullifier / proof-hash pinning rejects rescaled proofs (0/5).
 """
 
 from __future__ import annotations

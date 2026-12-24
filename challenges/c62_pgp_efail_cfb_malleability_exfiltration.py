@@ -7,6 +7,12 @@ gadget (`<img src="http:/`) into an unauthenticated CFB ciphertext block via IV 
 contrasted with an AES-128-GCM (AEAD) negative control where any IV/ciphertext
 modification is rejected (0/5).
 Seeds: [513, 514, 515, 516, 517].
+
+Primitive : pgp efail cfb malleability exfiltration
+Technique : C62: EFAIL OpenPGP CFB Gadget Malleability Exfiltration
+Target    : kind=attack, scale=library (local self-contained harness)
+Verifier  : main() assertions in c62_pgp_efail_cfb_malleability_exfiltration.py
+Control   : see negative-control assertion in main()
 """
 
 import hashlib

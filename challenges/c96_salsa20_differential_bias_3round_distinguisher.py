@@ -12,6 +12,12 @@ Vulnerable behavior:
 Fix:
   Always use full 20-round Salsa20/20 (or ChaCha20) where single-bit input
   flips yield ~0.50 balanced output differentials.
+
+Primitive : salsa20 differential bias 3round distinguisher
+Technique : C96: Reduced-Round Salsa20/2 Differential Bias Distinguisher
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c96_salsa20_differential_bias_3round_distinguisher.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

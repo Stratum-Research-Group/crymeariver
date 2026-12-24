@@ -7,6 +7,12 @@ x = N - 1 (order 2 in Z_N^*) to an unguarded Wesolowski VDF (T = 2^20) lets a
 prover forge y = 1 and proof pi = 1 in O(1) time without performing T squarings,
 contrasted with rejecting x in {0, 1, N-1} negative control (0/5).
 Seeds: [585, 586, 587, 588, 589].
+
+Primitive : vdf wesolowski small order element forgery
+Technique : C546: Wesolowski VDF Low-Order Element (`x = -1`) Instant Forgery
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c546_vdf_wesolowski_small_order_element_forgery.py
+Control   : see negative-control assertion in main()
 """
 
 import hashlib

@@ -5,6 +5,12 @@ C726: LWE Dual-Lattice Distinguisher Advantage
 Given a short dual vector v with v^T A == 0 (mod q), v^T b == v^T e (mod q)
 is concentrated near 0, yielding non-zero cosine correlation E[cos(2*pi*v^T b/q)].
 Control: uniform random b has ~0 cosine correlation (0/5).
+
+Primitive : lwe dual attack advantage
+Technique : C726: LWE Dual-Lattice Distinguisher Advantage
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c726_lwe_dual_attack_advantage.py
+Control   : uniform random b has ~0 cosine correlation (0/5).
 """
 
 from __future__ import annotations

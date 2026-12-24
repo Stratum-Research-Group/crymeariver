@@ -7,6 +7,12 @@ Verifies ECDSA over `secp256k1`:
 - `0/20` 1-bit tampered messages pass verification.
 - `20/20` signatures normalize cleanly to canonical low-`s` (`s <= n // 2`)
   and remain valid after canonicalization.
+
+Primitive : ecdsa secp256k1 low s
+Technique : C509: secp256k1 ECDSA Sign/Verify & BIP-62 Low-S Canonicalization
+Target    : kind=model, scale=library (local self-contained harness)
+Verifier  : main() assertions in c509_ecdsa_secp256k1_low_s.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

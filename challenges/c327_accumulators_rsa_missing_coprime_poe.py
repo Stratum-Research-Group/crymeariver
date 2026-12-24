@@ -3,6 +3,12 @@
 C327: RSA Cryptographic Accumulator Missing Proof-of-Exponentiation Check
 =========================================================================
 Omitting Wesolowski PoE verification on batch witness updates lets a malicious aggregator forge non-membership; fix: verify PoE.
+
+Primitive : accumulators rsa missing coprime poe
+Technique : C327: RSA Cryptographic Accumulator Missing Proof-of-Exponentiation Check
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c327_accumulators_rsa_missing_coprime_poe.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

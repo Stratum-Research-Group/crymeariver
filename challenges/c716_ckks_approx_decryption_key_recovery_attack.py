@@ -5,6 +5,12 @@ C716: CKKS Approximate-Decryption Key Recovery
 Sharing raw decrypted CKKS outputs m + e leaks exact noise
 e = b - a*s - m (mod q), enabling algebraic recovery of s.
 Control: post-decryption noise flooding masks e (0/5).
+
+Primitive : ckks approx decryption key recovery attack
+Technique : C716: CKKS Approximate-Decryption Key Recovery
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c716_ckks_approx_decryption_key_recovery_attack.py
+Control   : post-decryption noise flooding masks e (0/5).
 """
 
 from __future__ import annotations

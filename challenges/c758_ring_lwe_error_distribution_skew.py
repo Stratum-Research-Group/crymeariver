@@ -5,6 +5,12 @@ C758: Ring-LWE Error-Distribution Skew Distinguisher
 If Ring-LWE error e has a non-zero mean skew, projecting b - a*s
 distinguishes RLWE samples from uniform.
 Control: spherical zero-mean error has zero skew (0/5).
+
+Primitive : ring lwe error distribution skew
+Technique : C758: Ring-LWE Error-Distribution Skew Distinguisher
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c758_ring_lwe_error_distribution_skew.py
+Control   : spherical zero-mean error has zero skew (0/5).
 """
 
 from __future__ import annotations

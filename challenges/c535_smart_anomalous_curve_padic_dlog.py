@@ -14,6 +14,12 @@ Vulnerable behavior:
 Fix:
   Verify `#E(F_p) != p` (non-anomalous prime-order curve) during domain
   parameter validation.
+
+Primitive : smart anomalous curve padic dlog
+Technique : C535: Smart's Attack on Anomalous Elliptic Curves (#E(F_p) = p)
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c535_smart_anomalous_curve_padic_dlog.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

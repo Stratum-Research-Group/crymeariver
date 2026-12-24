@@ -3,6 +3,12 @@
 Verifies RFC 6962 Section 2.1 Merkle Tree Hash (MTH) domain separation
 (0x00 for leaves, 0x01 for internal nodes) across 5 seeded leaf pairs,
 blocking 2-leaf vs 1-leaf second-preimage collisions.
+
+Primitive : sha256 merkle second preimage attack
+Technique : C156: SHA-256 Merkle tree second-preimage attack + RFC 6962 MTH.
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c156_sha256_merkle_second_preimage_attack.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

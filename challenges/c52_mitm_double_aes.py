@@ -8,6 +8,12 @@ Demonstrates why double encryption `C = E_{K2}(E_{K1}(P))` provides only
   reduced keys `(K1, K2)`, building a table of `E_{K1}(P1)` and matching
   `D_{K2}(C1)` recovers `(K1, K2)` in `<= 2 * 4096` operations (`10/10`).
 - Control: Single full 128-bit AES key resists the same 12-bit search (`0/10`).
+
+Primitive : mitm double aes
+Technique : C52: Meet-in-the-Middle Attack on Double-AES (12-Bit Reduced Keys)
+Target    : kind=attack, scale=library (local self-contained harness)
+Verifier  : main() assertions in c52_mitm_double_aes.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

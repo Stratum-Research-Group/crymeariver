@@ -6,6 +6,12 @@ In HFE, when the secret univariate polynomial degree D is small (D <= 17),
 the degree of regularity d_reg ~ log2(D) is low enough for Grobner-basis
 key recovery.
 Control: high degree D >= 129 (or HFEv- modifiers) raises d_reg above bound (0/5).
+
+Primitive : hfe hfev groebner solve
+Technique : C767: HFE / HFEv- Grobner-Basis Low-Degree D Attack
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c767_hfe_hfev_groebner_solve.py
+Control   : high degree D >= 129 (or HFEv- modifiers) raises d_reg above bound (0/5).
 """
 
 from __future__ import annotations

@@ -8,6 +8,12 @@ Demonstrates the second half of Joux's Forbidden Attack on AES-GCM:
   tag for *any* arbitrary ciphertext block `C_forged` under that nonce (`20/20`).
 - Control: Fresh unique nonce `J_0' != J_0` has an unknown pad `S' != S`,
   so forged tags fail verification (`0/20`).
+
+Primitive : aes gcm forged tag from h
+Technique : C277: AES-GCM Arbitrary Tag Forgery After Nonce-Reuse GHASH Key (`H`) Recovery
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c277_aes_gcm_forged_tag_from_h.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

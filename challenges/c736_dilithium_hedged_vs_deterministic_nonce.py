@@ -6,6 +6,12 @@ Using deterministic rnd = 0^32 in Dilithium/ML-DSA repeats rho''
 across repeated signatures on the same message, enabling differential
 fault analysis.
 Control: fresh CSPRNG rnd per signature produces distinct rho'' (0/5).
+
+Primitive : dilithium hedged vs deterministic nonce
+Technique : C736: Dilithium Hedged vs Deterministic Nonce Fault Correlation
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c736_dilithium_hedged_vs_deterministic_nonce.py
+Control   : fresh CSPRNG rnd per signature produces distinct rho'' (0/5).
 """
 
 from __future__ import annotations

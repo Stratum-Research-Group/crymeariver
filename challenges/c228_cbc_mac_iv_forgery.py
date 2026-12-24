@@ -8,6 +8,12 @@ When a CBC-MAC protocol accepts an attacker-controlled IV alongside the message:
 - Since `P1' ^ IV' == P1 ^ IV`, the CBC-MAC output is identical, forging a
   valid MAC on a modified transaction (`20/20` forged).
 - Control: HMAC-SHA256 rejects the modified transaction (`0/20` forged).
+
+Primitive : cbc mac iv forgery
+Technique : C228: CBC-MAC Attacker-Controlled IV Forgery (Cryptopals #49)
+Target    : kind=attack, scale=library (local self-contained harness)
+Verifier  : main() assertions in c228_cbc_mac_iv_forgery.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

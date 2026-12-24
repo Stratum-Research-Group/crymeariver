@@ -6,6 +6,12 @@ Recovers a 24-bit secret exponent `x` from `h = g^x mod p` in `<= 2^12 = 4096`
 baby steps and `<= 4096` giant steps (`O(sqrt(q))` time & space):
 - Attack: `10/10` 24-bit exponents recovered from `g^x mod p`.
 - Control: Full 256-bit exponents resist the same bounded BSGS search (`0/10`).
+
+Primitive : bsgs dlog 32bit
+Technique : C575: Baby-Step Giant-Step (BSGS) O(sqrt(q)) Discrete-Log Attack
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c575_bsgs_dlog_32bit.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

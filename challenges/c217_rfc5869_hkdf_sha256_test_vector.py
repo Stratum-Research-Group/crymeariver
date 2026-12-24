@@ -4,6 +4,12 @@ C217: RFC 5869 Official Test Vector Conformance — HKDF-SHA256
 =============================================================
 Verifies Python `cryptography` (OpenSSL) HKDF-SHA256 byte-for-byte against
 RFC 5869 Appendix A.1 (Basic test case with SHA-256).
+
+Primitive : rfc5869 hkdf sha256 test vector
+Technique : C217: RFC 5869 Official Test Vector Conformance — HKDF-SHA256
+Target    : kind=model, scale=library (local self-contained harness)
+Verifier  : main() assertions in c217_rfc5869_hkdf_sha256_test_vector.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

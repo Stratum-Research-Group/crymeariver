@@ -4,6 +4,12 @@ C501: Static-Static DH Forward-Secrecy Failure vs Ephemeral ECDHE.
 Demonstrates how compromising Bob's long-term X25519 key exposes 10/10 recorded
 past sessions under static-static DH, whereas ephemeral ECDHE (with destroyed
 ephemeral private keys) exposes 0/10 past sessions.
+
+Primitive : forward secrecy ecdhe
+Technique : C501: Static-Static DH Forward-Secrecy Failure vs Ephemeral ECDHE.
+Target    : kind=attack, scale=library (local self-contained harness)
+Verifier  : main() assertions in c501_forward_secrecy_ecdhe.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

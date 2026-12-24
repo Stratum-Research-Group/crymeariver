@@ -7,6 +7,12 @@ coordinates `11..55`) is a deterministic keyless encoding easily inverted
 directly without any secret key:
 - Attack: `20/20` Polybius ciphertexts decoded verbatim.
 - Control: `0/20` ChaCha20 ciphertexts decode to valid Polybius plaintext.
+
+Primitive : polybius square break
+Technique : C4: Polybius Square Coordinate Substitution Automated Recovery
+Target    : kind=attack, scale=library (local self-contained harness)
+Verifier  : main() assertions in c4_polybius_square_break.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

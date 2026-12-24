@@ -3,6 +3,12 @@
 Demonstrates that an unkeyed hash (sum(bytes) % 16) allows crafting colliding
 keys all landing in bucket 0, whereas keyed HMAC-SHA256(seed, k) % 16
 distributes them across buckets.
+
+Primitive : hashdos bucket collision attack
+Technique : C155: HashDoS bucket collision attack vs keyed HMAC-SHA256 hashing.
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c155_hashdos_bucket_collision_attack.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

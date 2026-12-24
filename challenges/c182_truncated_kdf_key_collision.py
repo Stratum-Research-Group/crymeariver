@@ -7,6 +7,12 @@ Demonstrates why KDF outputs MUST NOT be truncated to narrow key sizes:
   key collisions across 1,024 users with `> 99.9%` probability (`5/5` trials
   have at least one pair of users sharing the exact same encryption key).
 - Control: Full 256-bit HKDF-derived keys yield `0/5` collisions.
+
+Primitive : truncated kdf key collision
+Technique : C182: Truncated KDF Output Multi-User Key Collision vs. Full 256-Bit HKDF
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c182_truncated_kdf_key_collision.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

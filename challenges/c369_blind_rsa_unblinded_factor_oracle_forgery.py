@@ -13,6 +13,12 @@ Fix:
   Use RFC 9474 RSABSSA: bind a 32-byte random prefix and hash/PSS-encode
   the message (`H(prefix || m)`) before blinding so the multiplicative
   homomorphism cannot transfer across distinct messages.
+
+Primitive : blind rsa unblinded factor oracle forgery
+Technique : C369: Blind RSA Homomorphic Multiplicative Forgery vs. RFC 9474 RSABSSA
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c369_blind_rsa_unblinded_factor_oracle_forgery.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

@@ -2,6 +2,12 @@
 """
 C565: ECDSA Nonce Reuse on P-256 and P-384 (1,000 pairs per curve + 1,000 negative controls).
 Closed-form recovery verified against the real public key.
+
+Primitive : ecdsa nonce reuse
+Technique : C565: ECDSA Nonce Reuse on P-256 and P-384 (1,000 pairs per curve + 1,000 negative controls).
+Target    : kind=attack, scale=library (local self-contained harness)
+Verifier  : main() assertions in c565_ecdsa_nonce_reuse.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

@@ -9,6 +9,12 @@ Demonstrates why leaking the RSA private exponent `d` is equivalent to factoring
   extracting `p = gcd(x - 1, N)` in O(log N) steps (`10/10` factored).
 - Control: Without `d` (only public `(N, e)` known), random bases yield `0/10`
   non-trivial factors.
+
+Primitive : rsa d to pq miller rabin
+Technique : C364: RSA Factoring `(N, e, d) -> (p, q)` via Miller-Rabin Square-Root Extraction
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c364_rsa_d_to_pq_miller_rabin.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

@@ -4,6 +4,12 @@ C567: Invalid-Curve Attack on ECDH (Weierstrass curve without point-on-curve val
 Sends points on small-order invalid curves (different b' != b) to a non-validating server,
 recovers residues of the static secret d mod small primes, and recombines via CRT.
 Includes a validating-server negative control (0/10).
+
+Primitive : invalid curve ecdh
+Technique : C567: Invalid-Curve Attack on ECDH (Weierstrass curve without point-on-curve validation).
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c567_invalid_curve_ecdh.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

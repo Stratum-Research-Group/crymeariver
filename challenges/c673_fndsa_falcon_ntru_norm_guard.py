@@ -6,6 +6,12 @@ In FN-DSA / Falcon, a signature (s1, s2) must satisfy
 s1 + h*s2 == H(r || m) (mod q) AND ||s1||_2^2 + ||s2||_2^2 <= beta^2.
 Omitting the l2-norm check lets any attacker forge (H(r || m), 0).
 Control: strict l2-norm check rejects trivial (H(r || m), 0) forgeries (0/5).
+
+Primitive : fndsa falcon ntru norm guard
+Technique : C673: FN-DSA (Falcon) NTRU Signature l2-Norm Guard
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c673_fndsa_falcon_ntru_norm_guard.py
+Control   : strict l2-norm check rejects trivial (H(r || m), 0) forgeries (0/5).
 """
 
 from __future__ import annotations

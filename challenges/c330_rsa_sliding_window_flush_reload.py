@@ -3,6 +3,12 @@
 Recovers secret exponent window positions from a simulated cache-hit trace
 of a non-constant-time sliding-window exponentiation, and contrasts with
 constant-time scatter-gather table lookup.
+
+Primitive : rsa sliding window flush reload
+Technique : C330: RSA sliding-window Flush+Reload side-channel attack.
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c330_rsa_sliding_window_flush_reload.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

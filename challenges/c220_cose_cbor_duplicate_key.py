@@ -5,6 +5,12 @@ Implements a binary RFC 8949 CBOR decoder, parses the official RFC 9052 Appendix
 COSE_Sign1 CBOR message (Tag 18, protected header h'a10126' = {1: -7} ES256, kid '11'),
 and contrasts a permissive last-wins CBOR map parser against a strict RFC 8949 Sec 5.6
 deterministic CBOR parser on wire bytes h'a201260105' ({1: -7, 1: 5} ES256 -> HS256).
+
+Primitive : cose cbor duplicate key
+Technique : C220 [MODEL]: COSE/CBOR (RFC 9052 / RFC 8949) Binary Duplicate Map-Key Differential.
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c220_cose_cbor_duplicate_key.py
+Control   : see negative-control assertion in main()
 """
 
 from typing import Any

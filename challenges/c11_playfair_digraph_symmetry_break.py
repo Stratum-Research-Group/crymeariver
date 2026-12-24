@@ -8,6 +8,12 @@ in different rows and columns (rectangle rule), and reverses row/column pairs
 predictably: `E(BA) == reverse(E(AB))` for 100% of rectangle pairs:
 - Attack: `20/20` random Playfair keys distinguished via reverse-digraph symmetry.
 - Control: `0/20` AES-128 ciphertexts exhibit reverse-digraph symmetry.
+
+Primitive : playfair digraph symmetry break
+Technique : C11: Playfair Cipher Reverse-Digraph Symmetry Distinguisher
+Target    : kind=attack, scale=library (local self-contained harness)
+Verifier  : main() assertions in c11_playfair_digraph_symmetry_break.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

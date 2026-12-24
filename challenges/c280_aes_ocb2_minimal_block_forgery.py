@@ -15,6 +15,12 @@ Fix:
   Migrate to OCB3 (RFC 7253) / AES-GCM where the final-block mask and
   authentication tag mask are domain-separated so the minimal-block
   cancellation identity never holds.
+
+Primitive : aes ocb2 minimal block forgery
+Technique : C280: AES-OCB2 Minimal-Block Forgery (Inoue-Minematsu Attack)
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c280_aes_ocb2_minimal_block_forgery.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

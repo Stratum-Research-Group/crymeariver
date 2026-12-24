@@ -10,6 +10,12 @@ elliptic curves with embedding degree `k = 1` or `k = 2`:
   (or smooth-order subgroup) reduces ECDLP to finite-field DLP (`5/5` recovered).
 - Control: Non-supersingular curve with prime order `r` not dividing `p^2 - 1`
   blocks the `k <= 2` MOV embedding (`0/5`).
+
+Primitive : mov supersingular ecdlp
+Technique : C517: MOV / Low-Embedding-Degree Supersingular ECDLP Reduction
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c517_mov_supersingular_ecdlp.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

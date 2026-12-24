@@ -2,6 +2,12 @@
 
 Checks the short-Weierstrass curve equation y^2 == x^3 + a*x + b mod P
 and rejects an off-curve twist point that would otherwise leak sk mod r.
+
+Primitive : weierstrass quadratic twist dlog
+Technique : C494: Weierstrass quadratic-twist invalid-curve point validation attack.
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c494_weierstrass_quadratic_twist_dlog.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

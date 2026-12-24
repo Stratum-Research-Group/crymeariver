@@ -5,6 +5,12 @@ Verifies official RFC 9180 Appendix A.1.1 encryption vectors
 (DHKEM(X25519, HKDF-SHA256), HKDF-SHA256, AES-128-GCM) across sequence numbers
 0, 1, 2, 4, and 255 using cryptography AESGCM, and verifies that sequence-number
 exhaustion raises OverflowError before AEAD nonce reuse can occur.
+
+Primitive : hpke nonce reuse export
+Technique : C294 [MODEL]: HPKE (RFC 9180) Encryption Context, Vector Conformance & Seq Overflow Guard.
+Target    : kind=model, scale=library (local self-contained harness)
+Verifier  : main() assertions in c294_hpke_nonce_reuse_export.py
+Control   : see negative-control assertion in main()
 """
 
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM

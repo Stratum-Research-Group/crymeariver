@@ -6,6 +6,12 @@ Per FIPS 203 Section 7.2, ML-KEM.Encaps must verify that every 12-bit
 decoded coefficient t_i of ek satisfies 0 <= t_i < q = 3329.
 Omitting this check allows out-of-range coefficients (3329 <= t_i < 4096).
 Control: strict FIPS 203 modulus check rejects out-of-range ek (0/5).
+
+Primitive : mlkem ek modulus check guard
+Technique : C677: ML-KEM (FIPS 203) Encapsulation-Key Modulus Check Guard
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c677_mlkem_ek_modulus_check_guard.py
+Control   : strict FIPS 203 modulus check rejects out-of-range ek (0/5).
 """
 
 from __future__ import annotations

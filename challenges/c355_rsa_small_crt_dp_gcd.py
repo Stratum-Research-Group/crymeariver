@@ -8,6 +8,12 @@ CRT exponent `d_p` (while keeping `d_q` large):
   `a^{e * d_p - 1} ≡ 1 (mod p)` while `a^{e * d_p - 1} != 1 (mod q)`, so
   `gcd(a^{e * d_p} - a, N) = p` factors `N` without knowing `d_q` (`5/5`).
 - Control: Full-size `d_p` (`d_p >= 2^20`) resists the small-`d_p` search (`0/5`).
+
+Primitive : rsa small crt dp gcd
+Technique : C355: RSA Small CRT Exponent (d_p) Factorization via Fermat-GCD Search
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c355_rsa_small_crt_dp_gcd.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

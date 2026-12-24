@@ -5,6 +5,12 @@ C746: FrodoKEM seed_A Reuse Precomputation Attack
 Reusing a static seed_A across key generations lets an attacker
 amortize precomputation of matrix A = Gen(seed_A) across sessions.
 Control: fresh CSPRNG seed_A per keygen prevents precomputation (0/5).
+
+Primitive : frodokem seeda reuse precomp
+Technique : C746: FrodoKEM seed_A Reuse Precomputation Attack
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c746_frodokem_seeda_reuse_precomp.py
+Control   : fresh CSPRNG seed_A per keygen prevents precomputation (0/5).
 """
 
 from __future__ import annotations

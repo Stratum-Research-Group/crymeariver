@@ -6,6 +6,12 @@ Verifies AES-256-OCB3 (`AESOCB3` with 12-byte nonce):
 - `20/20` valid encrypt/decrypt round-trips succeed.
 - `0/20` 1-bit AAD tamper attempts pass verification.
 - `0/20` 1-bit ciphertext tamper attempts pass verification.
+
+Primitive : aes ocb3 aead
+Technique : C263: RFC 7253 AES-256-OCB3 Authenticated Encryption
+Target    : kind=attack, scale=library (local self-contained harness)
+Verifier  : main() assertions in c263_aes_ocb3_aead.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

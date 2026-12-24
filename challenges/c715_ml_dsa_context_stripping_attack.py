@@ -5,6 +5,12 @@ C715: ML-DSA (FIPS 204) Context-String Stripping Attack
 In FIPS 204, ML-DSA.Sign hashes M' = 0x00 || len(ctx) || ctx || M.
 Omitting ctx allows a signature generated for ctx_a to replay under ctx_b.
 Control: FIPS 204 domain-separated M' rejects cross-context replay (0/5).
+
+Primitive : ml dsa context stripping attack
+Technique : C715: ML-DSA (FIPS 204) Context-String Stripping Attack
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c715_ml_dsa_context_stripping_attack.py
+Control   : FIPS 204 domain-separated M' rejects cross-context replay (0/5).
 """
 
 from __future__ import annotations

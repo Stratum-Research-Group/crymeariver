@@ -9,6 +9,12 @@ hashes:
   `2^4 = 16` distinct messages hashing to the exact same 16-bit digest
   (`10/10` 16-way multicollisions found).
 - Control: Full 256-bit SHA-256 yields `0/10` collisions across 256 trials.
+
+Primitive : joux multicollision
+Technique : C158: Joux's Merkle-Damgard 2^k Multicollision Attack
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c158_joux_multicollision.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

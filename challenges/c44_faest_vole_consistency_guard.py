@@ -3,6 +3,12 @@
 C44 [MODEL]: FAEST MPC-in-the-Head AES-VOLE Consistency Check Verifier.
 Verifies VOLE correlation consistency v + u * delta == w over GF(2^128) and
 cryptography AES-128 witness block evaluation.
+
+Primitive : faest vole consistency guard
+Technique : C44 [MODEL]: FAEST MPC-in-the-Head AES-VOLE Consistency Check Verifier.
+Target    : kind=model, scale=library (local self-contained harness)
+Verifier  : main() assertions in c44_faest_vole_consistency_guard.py
+Control   : see negative-control assertion in main()
 """
 
 from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes

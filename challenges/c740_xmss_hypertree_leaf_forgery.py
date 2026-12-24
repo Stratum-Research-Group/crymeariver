@@ -6,6 +6,12 @@ Reusing the same WOTS+ leaf index for two distinct messages m1 != m2
 reveals complementary Winternitz chain preimages, enabling forgery on
 a third message m3 whose digits lie between m1 and m2.
 Control: monotonic stateful leaf index (no reuse) blocks forgery (0/5).
+
+Primitive : xmss hypertree leaf forgery
+Technique : C740: XMSS / WOTS+ Stateful Leaf-Index Reuse Forgery
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c740_xmss_hypertree_leaf_forgery.py
+Control   : monotonic stateful leaf index (no reuse) blocks forgery (0/5).
 """
 
 from __future__ import annotations

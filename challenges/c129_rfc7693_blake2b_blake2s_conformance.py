@@ -3,6 +3,12 @@
 C129: RFC 7693 BLAKE2b & BLAKE2s Official Vector Conformance
 ============================================================
 Verifies hashlib BLAKE2b-512 and BLAKE2s-256 against RFC 7693 'abc' reference digests.
+
+Primitive : rfc7693 blake2b blake2s conformance
+Technique : C129: RFC 7693 BLAKE2b & BLAKE2s Official Vector Conformance
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c129_rfc7693_blake2b_blake2s_conformance.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

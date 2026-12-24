@@ -5,6 +5,12 @@ C679: SLH-DSA (FIPS 205) Hypertree PK.root Binding Guard
 In SLH-DSA, H_msg must bind R || PK.seed || PK.root || M.
 Omitting PK.root from H_msg allows cross-key FORS digest collisions.
 Control: full FIPS 205 H_msg(R || PK.seed || PK.root || M) isolates keys (0/5).
+
+Primitive : slhdsa ht root binding guard
+Technique : C679: SLH-DSA (FIPS 205) Hypertree PK.root Binding Guard
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c679_slhdsa_ht_root_binding_guard.py
+Control   : full FIPS 205 H_msg(R || PK.seed || PK.root || M) isolates keys (0/5).
 """
 
 from __future__ import annotations

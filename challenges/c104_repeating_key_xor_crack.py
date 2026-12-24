@@ -6,6 +6,12 @@ Recovers unknown multi-byte repeating-XOR keys using normalized Hamming-distance
 keysize estimation + English letter-frequency scoring on transposed blocks:
 - Attack: `10/10` unknown 5-byte keys recovered 100% from English ciphertext.
 - Control: ChaCha20 ciphertext yields `0/10` key recoveries.
+
+Primitive : repeating key xor crack
+Technique : C104: Repeating-Key XOR / Vigenere Cryptanalysis (Cryptopals #6)
+Target    : kind=attack, scale=library (local self-contained harness)
+Verifier  : main() assertions in c104_repeating_key_xor_crack.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

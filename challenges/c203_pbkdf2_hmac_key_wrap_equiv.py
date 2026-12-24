@@ -8,6 +8,12 @@ PBKDF2(P, salt) == PBKDF2(SHA-256(P), salt) for identical salt and iterations:
 - Attack: `20/20` long passwords collide identically with their 32-byte SHA-256
   digest under PBKDF2-HMAC-SHA256.
 - Control: `0/20` distinct normal passwords collide.
+
+Primitive : pbkdf2 hmac key wrap equiv
+Technique : C203: PBKDF2-HMAC-SHA256 Long-Password Equivalence Collision
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c203_pbkdf2_hmac_key_wrap_equiv.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

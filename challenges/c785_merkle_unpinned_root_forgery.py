@@ -6,6 +6,12 @@ If a Merkle inclusion verifier computes root_computed from (leaf, proof)
 without pinning root_computed == trusted_root, an attacker can forge
 membership for any arbitrary leaf_evil.
 Control: strict root_computed == trusted_root check rejects forgery (0/5).
+
+Primitive : merkle unpinned root forgery
+Technique : C785: Merkle Unpinned-Root Inclusion Forgery
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c785_merkle_unpinned_root_forgery.py
+Control   : strict root_computed == trusted_root check rejects forgery (0/5).
 """
 
 from __future__ import annotations

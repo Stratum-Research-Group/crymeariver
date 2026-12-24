@@ -6,6 +6,12 @@ Verifies RSA-2048 OAEP (SHA-256 / MGF1-SHA256):
 - Encrypting the exact same plaintext 20 times produces `20/20` distinct
   ciphertexts (IND-CPA randomized padding).
 - `0/20` 1-bit tampered ciphertexts decrypt successfully.
+
+Primitive : rsa oaep ind cpa
+Technique : C347: RSA-2048 OAEP IND-CPA Randomization & Ciphertext Tamper Rejection
+Target    : kind=model, scale=library (local self-contained harness)
+Verifier  : main() assertions in c347_rsa_oaep_ind_cpa.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

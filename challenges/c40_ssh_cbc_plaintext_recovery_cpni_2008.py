@@ -14,6 +14,12 @@ Fix:
   Use Encrypt-then-MAC (`etm@openssh.com`) or AEAD (`aes256-gcm@openssh.com`,
   `chacha20-poly1305@openssh.com`) which authenticates the packet length
   before decryption.
+
+Primitive : ssh cbc plaintext recovery cpni 2008
+Technique : C40: SSH-CBC Plaintext Recovery via Encrypted Packet-Length Oracle (CPNI-2008)
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c40_ssh_cbc_plaintext_recovery_cpni_2008.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

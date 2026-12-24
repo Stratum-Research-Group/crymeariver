@@ -6,6 +6,12 @@ In XMSS/SLH-DSA, every hash call must bind ADRS (tree, layer, keypair,
 chain, hash address). Omitting ADRS produces identical hashes across
 different tree positions, enabling multi-target collisions.
 Control: binding ADRS isolates distinct tree/chain positions (0/5).
+
+Primitive : merkle ots missing adrs
+Technique : C776: Merkle OTS Missing ADRS Domain-Separation Attack
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c776_merkle_ots_missing_adrs.py
+Control   : binding ADRS isolates distinct tree/chain positions (0/5).
 """
 
 from __future__ import annotations

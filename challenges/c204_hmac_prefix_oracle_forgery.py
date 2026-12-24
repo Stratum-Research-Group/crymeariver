@@ -8,6 +8,12 @@ mismatching byte (e.g., via timing side-channel): an attacker forges a full
 - Attack: `20/20` 8-byte HMAC tags forged completely via prefix-length oracle.
 - Control: `0/20` tags forged against constant-time `hmac.compare_digest`
   (which leaks 0 prefix-length information).
+
+Primitive : hmac prefix oracle forgery
+Technique : C204: Byte-by-Byte HMAC Forgery via Early-Exit Prefix-Length Oracle
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c204_hmac_prefix_oracle_forgery.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

@@ -5,6 +5,12 @@ C765: Rainbow Reduced Oil-Subspace (Beullens) Attack
 In Rainbow with small second-layer oil dimension o_2 (or v < 2*o),
 Beullens' rectangular/intersection attack recovers the oil subspace O_2.
 Control: unbalanced UOV (v >= 2*o) blocks oil-subspace recovery (0/5).
+
+Primitive : rainbow oil subspace reduced
+Technique : C765: Rainbow Reduced Oil-Subspace (Beullens) Attack
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c765_rainbow_oil_subspace_reduced.py
+Control   : unbalanced UOV (v >= 2*o) blocks oil-subspace recovery (0/5).
 """
 
 from __future__ import annotations

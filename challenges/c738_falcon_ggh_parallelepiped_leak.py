@@ -5,6 +5,12 @@ C738: Falcon / GGH Parallelepiped Signature Leak
 Uniform sampling in the secret basis parallelepiped P(B) leaks the
 secret basis orientation via sample covariance/skew.
 Control: spherical discrete Gaussian ffSampling has zero skew (0/5).
+
+Primitive : falcon ggh parallelepiped leak
+Technique : C738: Falcon / GGH Parallelepiped Signature Leak
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c738_falcon_ggh_parallelepiped_leak.py
+Control   : spherical discrete Gaussian ffSampling has zero skew (0/5).
 """
 
 from __future__ import annotations

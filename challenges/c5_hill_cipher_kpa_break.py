@@ -7,6 +7,12 @@ is completely linear over GF(251), 4 linearly independent known plaintext-
 ciphertext pairs `(P, C)` allow exact key recovery `K = C * P^(-1) (mod 251)`:
 - Attack: `20/20` random 4x4 secret key matrices recovered exactly.
 - Control: AES-128-ECB is non-linear; linear matrix inversion fails (`0/20`).
+
+Primitive : hill cipher kpa break
+Technique : C5: Hill Cipher (4x4 mod 251) Known-Plaintext Matrix Inversion Attack
+Target    : kind=attack, scale=library (local self-contained harness)
+Verifier  : main() assertions in c5_hill_cipher_kpa_break.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

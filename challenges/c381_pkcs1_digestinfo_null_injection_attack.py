@@ -3,6 +3,12 @@
 Shows that an unguarded PKCS#1 v1.5 verifier that ignores trailing garbage
 after DigestInfo accepts forged signatures, whereas strict DER comparison
 (hmac.compare_digest against exact expected EM) rejects it.
+
+Primitive : pkcs1 digestinfo null injection attack
+Technique : C381: PKCS#1 v1.5 DigestInfo ASN.1 NULL-parameter injection attack.
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c381_pkcs1_digestinfo_null_injection_attack.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

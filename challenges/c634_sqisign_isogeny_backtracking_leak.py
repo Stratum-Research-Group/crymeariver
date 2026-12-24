@@ -6,6 +6,12 @@ Across 5 seeds, detects backtracking isogeny steps (step_i == -step_{i+1})
 that leak secret quaternion/kernel-path cancellation (5/5), contrasted with
 non-backtracking canonical walk enforcement (0/5).
 Seeds: [577, 578, 579, 580, 581].
+
+Primitive : sqisign isogeny backtracking leak
+Technique : C634: SQIsign Isogeny Signature Backtracking-Step Leakage
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c634_sqisign_isogeny_backtracking_leak.py
+Control   : see negative-control assertion in main()
 """
 
 import hashlib

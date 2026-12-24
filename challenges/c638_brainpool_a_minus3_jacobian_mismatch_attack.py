@@ -5,6 +5,12 @@ C638: Brainpool a != -3 Jacobian Doubling Formula Mismatch Attack
 Shows that the a = -3 Jacobian doubling shortcut M = 3*(X - Z^2)*(X + Z^2)
 diverges from the general formula M = 3*X^2 + a*Z^4 when a != -3 mod P,
 producing off-curve points that fail the Jacobian curve equation.
+
+Primitive : brainpool a minus3 jacobian mismatch attack
+Technique : C638: Brainpool a != -3 Jacobian Doubling Formula Mismatch Attack
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c638_brainpool_a_minus3_jacobian_mismatch_attack.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

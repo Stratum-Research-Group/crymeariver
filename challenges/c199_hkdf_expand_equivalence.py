@@ -6,6 +6,12 @@ Verifies RFC 5869 two-stage Extract-then-Expand equivalence:
 - Computing `PRK = HMAC-SHA256(salt, IKM)` followed by `HKDFExpand(PRK, info)`
   matches full `HKDF(salt, info).derive(IKM)` byte-for-byte (`20/20`).
 - Changing `salt` yields completely distinct output (`0/20` matches).
+
+Primitive : hkdf expand equivalence
+Technique : C199: RFC 5869 HKDFExpand Equivalence vs Full HKDF
+Target    : kind=model, scale=library (local self-contained harness)
+Verifier  : main() assertions in c199_hkdf_expand_equivalence.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

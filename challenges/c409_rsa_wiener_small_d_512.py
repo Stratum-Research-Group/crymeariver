@@ -6,6 +6,12 @@ Recovers 512-bit RSA private exponents `d < (1/3) * N^(1/4)` directly from
 `(e, N)` via continued-fraction convergents of `e / N`:
 - Attack: `20/20` small-d 512-bit RSA keys recovered 100%.
 - Control: `0/20` standard `e = 65537` 512-bit RSA keys recovered.
+
+Primitive : rsa wiener small d 512
+Technique : C409: RSA Wiener Continued-Fraction Recovery on 512-bit Small-d Keys
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c409_rsa_wiener_small_d_512.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

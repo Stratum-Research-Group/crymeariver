@@ -8,6 +8,12 @@ commitment `C = SHA-256("kc-v1" || key || nonce)` binds the ciphertext to a
 single key:
 - `20/20` valid decryptions with matching key & commitment succeed.
 - `0/20` cross-key decryption attempts pass the commitment check.
+
+Primitive : aead key commitment
+Technique : C255: AEAD Key Commitment (SHA-256 Key-Commitment Tag)
+Target    : kind=model, scale=library (local self-contained harness)
+Verifier  : main() assertions in c255_aead_key_commitment.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

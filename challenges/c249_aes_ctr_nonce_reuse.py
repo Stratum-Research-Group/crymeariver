@@ -3,6 +3,12 @@
 C249: AES-CTR Nonce-Reuse Keystream Recovery (Many-Time Pad).
 Recovers plaintext pt2 from two AES-CTR ciphertexts sharing a nonce when pt1 is
 known (pt2 = ct1 ^ ct2 ^ pt1), paired with a unique-nonce negative control.
+
+Primitive : aes ctr nonce reuse
+Technique : C249: AES-CTR Nonce-Reuse Keystream Recovery (Many-Time Pad).
+Target    : kind=attack, scale=library (local self-contained harness)
+Verifier  : main() assertions in c249_aes_ctr_nonce_reuse.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

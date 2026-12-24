@@ -3,6 +3,12 @@
 C496: ECDSA Signature Malleability (s vs n - s) & Low-s Canonicalization.
 Demonstrates forging a distinct valid P-256 ECDSA signature (r, n - s) without
 the private key, paired with a BIP-62 / low-s canonicalization rejection control.
+
+Primitive : ecdsa malleability
+Technique : C496: ECDSA Signature Malleability (s vs n - s) & Low-s Canonicalization.
+Target    : kind=attack, scale=library (local self-contained harness)
+Verifier  : main() assertions in c496_ecdsa_malleability.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

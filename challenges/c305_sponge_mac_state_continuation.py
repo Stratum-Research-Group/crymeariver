@@ -10,6 +10,12 @@ state-continuation / length-extension forgery:
   forge `sponge_mac(K, M || M_ext)` without knowing `K` (`20/20`).
 - Control: Keyed BLAKE2b (`hashlib.blake2b(msg, key=K)`) with domain-separated
   finalization blocks state-continuation forgery (`0/20`).
+
+Primitive : sponge mac state continuation
+Technique : C305: Unpadded Sponge-Hash MAC State-Continuation Forgery vs. Keyed BLAKE2b
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c305_sponge_mac_state_continuation.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

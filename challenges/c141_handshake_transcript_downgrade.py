@@ -8,6 +8,12 @@ Demonstrates why TLS 1.3 and SSHv2 sign the *entire* handshake transcript
   `ClientHello` without invalidating the server's signature (`20/20` downgraded).
 - Control: Signing `SHA256(ClientHello || ServerHello || epk_S)` rejects
   `100%` of transcript modifications (`0/20`).
+
+Primitive : handshake transcript downgrade
+Technique : C141: TLS / SSH Cipher-Suite Downgrade via Missing Handshake Transcript Hash
+Target    : kind=attack, scale=library (local self-contained harness)
+Verifier  : main() assertions in c141_handshake_transcript_downgrade.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

@@ -5,6 +5,12 @@ C288: Project Wycheproof Real-Library Conformance — AES-GCM Edge Cases
 Exercises Python `cryptography` (OpenSSL) AES-256-GCM against canonical
 Wycheproof edge cases: empty plaintext (AAD-only authentication), 1-bit tag
 flip rejection, AAD mismatch rejection, and invalid 0-byte nonce rejection.
+
+Primitive : wycheproof aes gcm edge cases
+Technique : C288: Project Wycheproof Real-Library Conformance — AES-GCM Edge Cases
+Target    : kind=model, scale=library (local self-contained harness)
+Verifier  : main() assertions in c288_wycheproof_aes_gcm_edge_cases.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

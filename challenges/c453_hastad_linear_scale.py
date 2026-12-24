@@ -4,6 +4,12 @@ C453: Hastad Broadcast Attack with Known Scaling (m_i = a_i * m, e = 3).
 Recovers plaintext m from 3 RSA moduli when each recipient encrypts a known
 linear multiple a_i * m mod N_i via CRT after dividing out a_i^3 mod N_i,
 paired with an RSA-OAEP negative control.
+
+Primitive : hastad linear scale
+Technique : C453: Hastad Broadcast Attack with Known Scaling (m_i = a_i * m, e = 3).
+Target    : kind=attack, scale=library (local self-contained harness)
+Verifier  : main() assertions in c453_hastad_linear_scale.py
+Control   : see negative-control assertion in main()
 """
 
 import sys

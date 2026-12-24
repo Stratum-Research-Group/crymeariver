@@ -6,6 +6,12 @@ Demonstrates in-place ciphertext malleability on unauthenticated AES-128-CTR:
 - Flips `user=0;admin=0` to `user=0;admin=1` by XORing the ciphertext byte at
   the known offset with `ord('0') ^ ord('1')` (`20/20` forged).
 - Control: AES-128-GCM rejects the flipped ciphertext (`0/20` forged).
+
+Primitive : aes ctr bitflip privilege
+Technique : C26: AES-CTR Unauthenticated Bit-Flipping Attack (Cryptopals #26)
+Target    : kind=attack, scale=library (local self-contained harness)
+Verifier  : main() assertions in c26_aes_ctr_bitflip_privilege.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

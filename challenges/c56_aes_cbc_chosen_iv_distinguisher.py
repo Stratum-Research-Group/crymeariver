@@ -8,6 +8,12 @@ knowing the next `IV2` submits `P2 = P1_guess ^ IV1 ^ IV2`:
 - If `P1_guess == P1`, then `P2 ^ IV2 == P1 ^ IV1`, so `C2 == C1`, confirming
   the plaintext guess with 100% certainty (`20/20` distinguished).
 - Control: Unpredictable random IVs per message yield `0/20` matches.
+
+Primitive : aes cbc chosen iv distinguisher
+Technique : C56: AES-CBC Predictable-IV IND-CPA Distinguisher (BEAST-Style)
+Target    : kind=attack, scale=library (local self-contained harness)
+Verifier  : main() assertions in c56_aes_cbc_chosen_iv_distinguisher.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

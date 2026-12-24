@@ -6,6 +6,12 @@ Omitting the commitment R (and public key pk) from the Fiat-Shamir
 challenge hash c = H(msg) lets an attacker pick z and c first and
 solve for R = g^z * pk^{-c}, forging a proof without witness sk.
 Control: binding c = H(dom || pk || R || msg) rejects forgery (0/5).
+
+Primitive : zk fiat shamir transcript omission
+Technique : C794: ZK Fiat-Shamir Transcript Omission (Frozen Heart)
+Target    : kind=attack, scale=toy (local self-contained harness)
+Verifier  : main() assertions in c794_zk_fiat_shamir_transcript_omission.py
+Control   : binding c = H(dom || pk || R || msg) rejects forgery (0/5).
 """
 
 from __future__ import annotations

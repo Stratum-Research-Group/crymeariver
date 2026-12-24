@@ -8,6 +8,12 @@ leaks (m1 - m2) * r = (T1 - T2) mod 2^128 (up to a small carry multiple of 2^128
 enabling universal forgery on arbitrary third messages m3:
 - Attack: `20/20` Poly1305 tags forged from reused-key (m1, T1), (m2, T2) pairs.
 - Control: `0/20` forged when distinct one-time keys (r, s) are used per message.
+
+Primitive : chacha20 poly1305 poly key reuse
+Technique : C265: Poly1305 One-Time Key Reuse MAC Forgery
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c265_chacha20_poly1305_poly_key_reuse.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

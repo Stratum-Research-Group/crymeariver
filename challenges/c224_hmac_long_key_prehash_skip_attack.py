@@ -2,6 +2,12 @@
 
 Verifies RFC 4231 Test Case 6 (131-byte key > 64-byte SHA-256 block size)
 and shows that skipping the SHA-256(key) prehash produces a wrong MAC.
+
+Primitive : hmac long key prehash skip attack
+Technique : C224: HMAC long-key (> block_size) prehash-skip attack + RFC 4231 Case 6.
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c224_hmac_long_key_prehash_skip_attack.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

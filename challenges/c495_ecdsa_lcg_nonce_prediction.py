@@ -3,6 +3,12 @@
 Models an LCG-generated ECDSA nonce sequence k2 = (a * k1 + c) mod N
 allowing private-key recovery from two signatures, and contrasts with
 RFC 6979 HMAC-SHA256 deterministic nonces.
+
+Primitive : ecdsa lcg nonce prediction
+Technique : C495: ECDSA LCG nonce prediction key-recovery attack vs RFC 6979.
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c495_ecdsa_lcg_nonce_prediction.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

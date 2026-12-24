@@ -17,6 +17,12 @@ Fix:
   `rho_i = H(i || m || commitment_list)` so each signer's effective
   nonce `R_i = D_i * E_i^{rho_i}` is nonlinearly bound to the exact
   message and commitment set, preventing linear nonce combination.
+
+Primitive : frost threshold schnorr drijvers parallel
+Technique : C533: FROST / MuSig1 Parallel-Session Nonce-Linearity Forgery
+Target    : kind=model, scale=toy (local self-contained harness)
+Verifier  : main() assertions in c533_frost_threshold_schnorr_drijvers_parallel.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

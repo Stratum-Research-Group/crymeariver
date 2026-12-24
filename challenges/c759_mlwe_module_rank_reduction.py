@@ -5,6 +5,12 @@ C759: Module-LWE (MLWE) Module-Rank Reduction Attack
 When module rank k is too small (e.g. k * n < 512), the total LWE
 dimension falls below the BKZ-sieving security threshold.
 Control: k >= 3 (k * n >= 768) blocks lattice reduction (0/5).
+
+Primitive : mlwe module rank reduction
+Technique : C759: Module-LWE (MLWE) Module-Rank Reduction Attack
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c759_mlwe_module_rank_reduction.py
+Control   : k >= 3 (k * n >= 768) blocks lattice reduction (0/5).
 """
 
 from __future__ import annotations

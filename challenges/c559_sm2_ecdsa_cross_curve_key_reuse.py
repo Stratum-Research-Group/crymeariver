@@ -2,6 +2,12 @@
 
 Generates distinct P-256 and secp256k1 keys via cryptography and enforces
 that a key's curve OID/domain is pinned so keys cannot be reused cross-curve.
+
+Primitive : sm2 ecdsa cross curve key reuse
+Technique : C559: SM2 / ECDSA cross-curve key reuse guard.
+Target    : kind=model, scale=library (local self-contained harness)
+Verifier  : main() assertions in c559_sm2_ecdsa_cross_curve_key_reuse.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

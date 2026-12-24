@@ -3,6 +3,12 @@
 Models Ascon-style sponge absorption where repeating (K, N) produces
 identical keystream Z, leaking P1 ^ P2 = C1 ^ C2, whereas unique nonces
 yield independent keystreams.
+
+Primitive : ascon sponge nonce misuse state attack
+Technique : C299: Ascon sponge nonce-misuse keystream XOR leak attack.
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c299_ascon_sponge_nonce_misuse_state_attack.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

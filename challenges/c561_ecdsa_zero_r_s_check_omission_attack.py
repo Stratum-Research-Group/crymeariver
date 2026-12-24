@@ -2,6 +2,12 @@
 
 Verifies ECDSA signatures with cryptography and enforces 1 <= r < N and
 1 <= s < N so (r=0, s=0) or out-of-range signatures are rejected.
+
+Primitive : ecdsa zero r s check omission attack
+Technique : C561: ECDSA r=0 / s=0 range-check omission attack.
+Target    : kind=attack, scale=library (local self-contained harness)
+Verifier  : main() assertions in c561_ecdsa_zero_r_s_check_omission_attack.py
+Control   : see negative-control assertion in main()
 """
 
 from __future__ import annotations

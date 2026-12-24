@@ -8,6 +8,12 @@ a passive eavesdropper with a 4-entry known-ciphertext codebook decodes every
 observed token without the key:
 - Attack: `20/20` AES-ECB status tokens decoded via codebook lookup.
 - Control: `0/20` AES-GCM status tokens match the codebook (randomized nonces).
+
+Primitive : aes ecb known block dictionary
+Technique : C33: AES-ECB Known-Block Dictionary Attack on Status Tokens
+Target    : kind=attack, scale=library (local self-contained harness)
+Verifier  : main() assertions in c33_aes_ecb_known_block_dictionary.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

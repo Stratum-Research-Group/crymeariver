@@ -5,6 +5,12 @@ C756: NTRU Hybrid MITM + Lattice Reduction Attack
 For sparse ternary NTRU secret f = f1 + f2, splitting f into halves
 and matching f1 * h == target - f2 * h (mod q) recovers f.
 Control: mismatched target outside sparse space yields 0/5 collisions.
+
+Primitive : ntru hybrid mitm lattice
+Technique : C756: NTRU Hybrid MITM + Lattice Reduction Attack
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c756_ntru_hybrid_mitm_lattice.py
+Control   : mismatched target outside sparse space yields 0/5 collisions.
 """
 
 from __future__ import annotations

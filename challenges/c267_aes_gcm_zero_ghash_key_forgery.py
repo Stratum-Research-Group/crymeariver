@@ -9,6 +9,12 @@ making every tag equal to `E_K(J_0)` so any ciphertext modification verifies
 with the original tag:
 - Attack: `20/20` tampered ciphertexts verify under `H = 0` GHASH.
 - Control: `0/20` tampered ciphertexts verify under standard AES-GCM (`H = E_K(0)`).
+
+Primitive : aes gcm zero ghash key forgery
+Technique : C267: AES-GCM Zero GHASH Subkey (H = 0) Universal Tag Forgery
+Target    : kind=attack, scale=library (local self-contained harness)
+Verifier  : main() assertions in c267_aes_gcm_zero_ghash_key_forgery.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

@@ -6,6 +6,12 @@ In HAWK, a valid signature must satisfy both the modular lattice
 congruence and the Gram-matrix l2 norm bound ||w||_2^2 <= beta^2.
 Omitting the l2 norm check lets an attacker forge trivial large-norm vectors.
 Control: strict Gram-norm check rejects oversized vectors (0/5).
+
+Primitive : hawk gram norm guard
+Technique : C672: HAWK Lattice Signature Gram-Norm Bound Guard
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c672_hawk_gram_norm_guard.py
+Control   : strict Gram-norm check rejects oversized vectors (0/5).
 """
 
 from __future__ import annotations

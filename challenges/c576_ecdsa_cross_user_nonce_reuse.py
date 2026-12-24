@@ -9,6 +9,12 @@ rollback):
   `k = (z_A + r * d_A) * s_A^(-1) mod n` and immediately extracts Bob's 256-bit
   private key `d_B = (s_B * k - z_B) * r^(-1) mod n` (`20/20` recovered).
 - Control: Independent per-user CSPRNG nonces yield `0/20` recovered.
+
+Primitive : ecdsa cross user nonce reuse
+Technique : C576: ECDSA Cross-User Nonce Reuse Attack
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c576_ecdsa_cross_user_nonce_reuse.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

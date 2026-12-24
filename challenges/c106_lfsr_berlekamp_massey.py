@@ -8,6 +8,12 @@ GF(2) feedback polynomial and predicts the next 64 bits with 100% accuracy:
 - Attack: `20/20` 32-bit LFSR streams cracked and next 64 bits predicted.
 - Control: ChaCha20 keystream bits cannot be predicted by Berlekamp-Massey
   (`0/20` cracked).
+
+Primitive : lfsr berlekamp massey
+Technique : C106: LFSR Stream Cipher Break via Berlekamp-Massey Algorithm
+Target    : kind=attack, scale=library (local self-contained harness)
+Verifier  : main() assertions in c106_lfsr_berlekamp_massey.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

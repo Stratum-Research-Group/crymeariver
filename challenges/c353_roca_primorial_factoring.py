@@ -10,6 +10,12 @@ Demonstrates the Nemec et al. (CCS 2017) ROCA structural vulnerability:
   constraint solving (`5/5` ROCA-structured moduli factored).
 - Control: Standard random RSA primes have `p mod M` outside `<65537> mod M`
   and resist the ROCA fingerprint/recovery (`0/5` factored).
+
+Primitive : roca primorial factoring
+Technique : C353: ROCA (CVE-2017-15361) Primorial-Structured RSA Prime Factoring
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c353_roca_primorial_factoring.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

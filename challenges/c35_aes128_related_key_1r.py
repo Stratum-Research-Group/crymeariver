@@ -9,6 +9,12 @@ subsequent key-schedule rounds):
   `E_{K_0 ^ Δ}(P ^ Δ) == E_{K_0}(P)` with probability 1 (`20/20` collisions).
 - Control: Full 10-round AES-128 with non-linear key-schedule diffusion
   (`RotWord + SubWord + Rcon`) destroys the related-key cancellation (`0/20`).
+
+Primitive : aes128 related key 1r
+Technique : C35: AES-128 1-Round Related-Key Cancellation vs. Full 10-Round Key Schedule
+Target    : kind=model, scale=library (local self-contained harness)
+Verifier  : main() assertions in c35_aes128_related_key_1r.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

@@ -6,6 +6,12 @@ When LWE error e_i is restricted to {-1, 0, 1}, every sample satisfies
 the degree-3 annihilator polynomial (e_i - 1) * e_i * (e_i + 1) == 0 (mod q),
 enabling algebraic key recovery via linearization.
 Control: larger noise |e_i| > 1 does not vanish on the degree-3 annihilator (0/5).
+
+Primitive : lwe arora ge small noise
+Technique : C728: LWE Arora-Ge Small-Noise Algebraic Linearization
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c728_lwe_arora_ge_small_noise.py
+Control   : larger noise |e_i| > 1 does not vanish on the degree-3 annihilator (0/5).
 """
 
 from __future__ import annotations

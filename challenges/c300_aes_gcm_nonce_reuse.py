@@ -3,6 +3,12 @@
 C300: AES-GCM Nonce-Reuse (Joux's Forbidden Attack).
 Recovers the GHASH key H in GF(2^128) from two ciphertexts sharing a nonce
 and forges a valid authentication tag on a tampered ciphertext.
+
+Primitive : aes gcm nonce reuse
+Technique : C300: AES-GCM Nonce-Reuse (Joux's Forbidden Attack).
+Target    : kind=attack, scale=library (local self-contained harness)
+Verifier  : main() assertions in c300_aes_gcm_nonce_reuse.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

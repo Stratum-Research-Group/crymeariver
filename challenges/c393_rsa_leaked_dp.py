@@ -3,6 +3,12 @@
 C393: RSA-CRT Prime Recovery from Leaked d_p Only.
 Demonstrates factoring N = p*q when only d_p = d mod (p-1) is leaked via
 gcd(a^(e*d_p - 1) - 1, N) = p, paired with a random-d_p negative control.
+
+Primitive : rsa leaked dp
+Technique : C393: RSA-CRT Prime Recovery from Leaked d_p Only.
+Target    : kind=attack, scale=library (local self-contained harness)
+Verifier  : main() assertions in c393_rsa_leaked_dp.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

@@ -32,7 +32,7 @@ def main() -> int:
         if not m:
             continue
         idx = int(m.group(1))
-        if not (800 <= idx <= 1399):
+        if not (0 <= idx <= 1399):
             continue
         path = pathlib.Path(p)
         src = path.read_text(encoding="utf-8")

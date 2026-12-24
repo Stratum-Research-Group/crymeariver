@@ -6,6 +6,12 @@ In HQC (Hamming Quasi-Cyclic), if a decryption oracle leaks whether
 decoding failed on crafted error-weight perturbations, the attacker
 recovers the secret support y.
 Control: Fujisaki-Okamoto implicit rejection masks decoding failures (0/5).
+
+Primitive : hqc decryption failure oracle
+Technique : C665: HQC Decryption-Failure Oracle Reaction Attack
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c665_hqc_decryption_failure_oracle.py
+Control   : Fujisaki-Okamoto implicit rejection masks decoding failures (0/5).
 """
 
 from __future__ import annotations

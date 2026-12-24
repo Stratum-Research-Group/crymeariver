@@ -3,6 +3,12 @@
 C487: NIST P-256 Point-at-Infinity Public Key Verification Bypass
 =================================================================
 Accepting `Q = O` in ECDSA/ECDH collapses shared secrets to infinity; fix: reject `Q = O`.
+
+Primitive : secp256r1 invalid point infinity bypass
+Technique : C487: NIST P-256 Point-at-Infinity Public Key Verification Bypass
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c487_secp256r1_invalid_point_infinity_bypass.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

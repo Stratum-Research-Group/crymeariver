@@ -7,6 +7,12 @@ when g^r mod P factors completely over the small factor base, linear
 relations yield log_g(p_i), recovering secret x from h = g^x mod P.
 Control: when the target lies in a subgroup with no smooth factor-base
 representation, index calculus fails (0/5).
+
+Primitive : index calculus gf2n 40
+Technique : C650: Index Calculus in Small-Factor-Base Multiplicative Group
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c650_index_calculus_gf2n_40.py
+Control   : when the target lies in a subgroup with no smooth factor-base
 """
 
 from __future__ import annotations

@@ -7,6 +7,12 @@ When an AES-CTR implementation restricts its block counter to a narrow width
 back to 0 and repeats the exact same keystream, leaking `P_0 XOR P_256`:
 - Attack: `10/10` wrapped AES-CTR streams recover `P_256` from known `P_0`.
 - Control: `0/10` full 128-bit AES-CTR streams repeat keystream after 256 blocks.
+
+Primitive : aes ctr counter wrap reuse
+Technique : C266: AES-CTR Small-Counter (8-bit) Wraparound Keystream Reuse
+Target    : kind=attack, scale=library (local self-contained harness)
+Verifier  : main() assertions in c266_aes_ctr_counter_wrap_reuse.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "attack"

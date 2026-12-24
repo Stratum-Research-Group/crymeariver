@@ -10,6 +10,12 @@ Vulnerable behavior:
 
 Fix:
   Reject all `RSA_EXPORT` cipher suites and enforce >= 2048-bit RSA keys.
+
+Primitive : tls freak export rsa 512 factoring
+Technique : C377: FREAK (CVE-2015-0204) Export RSA Downgrade & Ephemeral Key Factoring
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c377_tls_freak_export_rsa_512_factoring.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

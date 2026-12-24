@@ -6,6 +6,12 @@ In FrodoKEM, A = Gen(seed_A) expands each row i with explicit row-index
 domain separation (i.to_bytes(2, 'little') || seed_A). Omitting the row
 index makes every row of A identical, collapsing LWE rank to 1.
 Control: row-indexed expansion produces distinct rows (0/5 collisions).
+
+Primitive : frodokem matrix a domain guard
+Technique : C680: FrodoKEM Matrix A Row-Index Domain-Separation Guard
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c680_frodokem_matrix_a_domain_guard.py
+Control   : row-indexed expansion produces distinct rows (0/5 collisions).
 """
 
 from __future__ import annotations

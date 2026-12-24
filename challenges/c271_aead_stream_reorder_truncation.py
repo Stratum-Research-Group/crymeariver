@@ -9,6 +9,12 @@ truncation:
   the last chunk) decrypts with valid GCM tags (`20/20` tampered streams accepted).
 - Control: STREAM / Tink-style AAD binding (`chunk_index.to_bytes(4) + is_final`)
   rejects `100%` of reordered or truncated streams (`0/20`).
+
+Primitive : aead stream reorder truncation
+Technique : C271: Streaming AEAD Chunk Reordering & Truncation vs. STREAM AAD Binding
+Target    : kind=model, scale=library (local self-contained harness)
+Verifier  : main() assertions in c271_aead_stream_reorder_truncation.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

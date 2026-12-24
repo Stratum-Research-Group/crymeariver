@@ -12,6 +12,12 @@ Vulnerable behavior:
 Fix:
   Use RFC 6979 deterministic HMAC-DRBG nonces (or fresh CSPRNG nonces)
   so consecutive nonces satisfy no low-degree algebraic relation.
+
+Primitive : ecdsa polynonce quadratic relation recovery
+Technique : C536: ECDSA Polynonce / Affine Nonce Recurrence Key Recovery
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c536_ecdsa_polynonce_quadratic_relation_recovery.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

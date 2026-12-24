@@ -8,6 +8,12 @@ Demonstrates why AES-CBC MUST use a fresh unpredictable IV per message:
   blocks, leaking message equality and prefix length (`20/20` distinguished).
 - Control: Fresh random 128-bit IV per encryption yields `0/20` prefix
   ciphertext collisions.
+
+Primitive : aes cbc zero iv prefix leak
+Technique : C36: AES-CBC Static Zero-IV Multi-Message Prefix Equality Leak
+Target    : kind=model, scale=library (local self-contained harness)
+Verifier  : main() assertions in c36_aes_cbc_zero_iv_prefix_leak.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

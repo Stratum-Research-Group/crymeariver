@@ -5,6 +5,12 @@ C772: LMS / HSS Leaf-Index Exhaustion Guard
 Wrapping around on LMS leaf-index exhaustion reuses q_idx,
 exposing LM-OTS chains.
 Control: strict q_idx < 2^h check halts before wrap-around (0/5).
+
+Primitive : lms hss index exhaustion guard
+Technique : C772: LMS / HSS Leaf-Index Exhaustion Guard
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c772_lms_hss_index_exhaustion_guard.py
+Control   : strict q_idx < 2^h check halts before wrap-around (0/5).
 """
 
 from __future__ import annotations

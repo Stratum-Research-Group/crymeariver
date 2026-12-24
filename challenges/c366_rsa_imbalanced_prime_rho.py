@@ -8,6 +8,12 @@ Demonstrates why RSA primes MUST be balanced (`|bitlen(p) - bitlen(q)| <= 1`):
   steps (`10/10` factored within 2,000 iterations).
 - Control: Balanced 32-bit x 32-bit primes resist the 2,000-step Pollard-rho
   budget (`0/10` factored).
+
+Primitive : rsa imbalanced prime rho
+Technique : C366: Imbalanced RSA Primes (`p << q`) Fast Pollard-Rho Factoring Exposure
+Target    : kind=model, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c366_rsa_imbalanced_prime_rho.py
+Control   : see negative-control assertion in main()
 """
 
 KIND = "model"

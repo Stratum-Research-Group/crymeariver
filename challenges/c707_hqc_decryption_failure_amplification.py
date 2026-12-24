@@ -5,6 +5,12 @@ C707: HQC Decryption-Failure Amplification Reaction Attack
 Crafting error-weight perturbations against a non-FO HQC decryption
 oracle amplifies decryption failures and leaks the secret support.
 Control: FO implicit rejection masks decoding failures (0/5).
+
+Primitive : hqc decryption failure amplification
+Technique : C707: HQC Decryption-Failure Amplification Reaction Attack
+Target    : kind=attack, scale=unspecified (local self-contained harness)
+Verifier  : main() assertions in c707_hqc_decryption_failure_amplification.py
+Control   : FO implicit rejection masks decoding failures (0/5).
 """
 
 from __future__ import annotations
