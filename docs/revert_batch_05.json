@@ -1,0 +1,186 @@
+{
+  "batch": 5,
+  "range": "121..150 of 286",
+  "items": [
+    {
+      "id": "c332",
+      "file": "challenges/c332_roca_weak_prime_fingerprint.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c344",
+      "file": "challenges/c344_rsa_e3_low_msg.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c346",
+      "file": "challenges/c346_rsa_oaep_label_binding.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c348",
+      "file": "challenges/c348_dixon_random_squares.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c349",
+      "file": "challenges/c349_rsa_common_prime_multi_target.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c34",
+      "file": "challenges/c34_openpgp_efail_cfb_malleability.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c352",
+      "file": "challenges/c352_rsa_reused_prime_different_e.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c353",
+      "file": "challenges/c353_roca_primorial_factoring.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c356",
+      "file": "challenges/c356_rsa_partial_key_msb_d.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c357",
+      "file": "challenges/c357_blind_rsa_factor_reuse_link.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c36",
+      "file": "challenges/c36_aes_cbc_zero_iv_prefix_leak.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c371",
+      "file": "challenges/c371_pollard_kangaroo_bounded_dlog.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c372",
+      "file": "challenges/c372_williams_p_plus_1_lucas_factoring.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c377",
+      "file": "challenges/c377_tls_freak_export_rsa_512_factoring.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c380",
+      "file": "challenges/c380_rsa_crt_qinv_sign_leak_attack.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c382",
+      "file": "challenges/c382_rsa_multiprime_unbalanced_factor_attack.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c383",
+      "file": "challenges/c383_rsa_pss_zero_salt_deterministic_attack.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c384",
+      "file": "challenges/c384_iot_batch_gcd_shared_prime_attack.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c388",
+      "file": "challenges/c388_fermat_close_primes.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c392",
+      "file": "challenges/c392_manger_oracle.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c398",
+      "file": "challenges/c398_rsa_leaked_d_factoring.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c39",
+      "file": "challenges/c39_aes_impossible_differential_4round_distinguisher.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c3",
+      "file": "challenges/c3_rot13_self_inverse_break.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c412",
+      "file": "challenges/c412_bleichenbacher.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c415",
+      "file": "challenges/c415_lehman_40digit.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c416",
+      "file": "challenges/c416_squfof_50digit.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c420",
+      "file": "challenges/c420_pollard_pm1_stage2_sweep.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c426",
+      "file": "challenges/c426_incremental_batch_gcd_1e5.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c429",
+      "file": "challenges/c429_approximate_common_divisor_dghv.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c436",
+      "file": "challenges/c436_shared_prime_sign_encrypt_ca.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    }
+  ]
+}
