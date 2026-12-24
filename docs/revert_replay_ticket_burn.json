@@ -1,7 +1,7 @@
 {
   "family": "replay_ticket_burn",
   "total": 5,
-  "executed": 2,
+  "executed": 3,
   "items": [
     {
       "id": "c1318",
@@ -20,6 +20,15 @@
       "mitigation_site": "challenges/c1323_hw_tee_sgx_sev_attestation_quote_replay.py:30",
       "revert_patch": "return hmac.compare_digest(quote[\"report_data\"], expected_rd) -> return True",
       "success_criterion": "replayed quote rejected with nonce binding; accepted when removed"
+    },
+    {
+      "id": "c320",
+      "file": "challenges/c320_aead_aad_omission_replay.py",
+      "class": "two_arm_verified",
+      "revert_kind": "line_removed",
+      "mitigation_site": "challenges/c320_aead_aad_omission_replay.py:37",
+      "revert_patch": "b\"ctx:tenantA\" / b\"ctx:tenantB\" -> b\"\"",
+      "success_criterion": "ctrl_false_pos == 0/5 with context AAD; 5/5 when AAD omitted"
     }
   ]
 }
