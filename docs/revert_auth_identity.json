@@ -1,0 +1,13 @@
+{
+  "family": "auth_identity",
+  "total": 8,
+  "executed": 1,
+  "items": [
+    {
+      "id": "c1148",
+      "file": "challenges/c1148_chain_enterprise_sso_identity_takeover.py",
+      "class": "demo_no_mitigation",
+      "reason": "4-stage chain file modeling fix_stage=0..4; not a single-mitigation two-arm revert"
+    }
+  ]
+}
