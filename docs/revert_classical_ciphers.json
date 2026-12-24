@@ -1,7 +1,7 @@
 {
   "family": "classical_ciphers",
   "total": 6,
-  "executed": 3,
+  "executed": 4,
   "items": [
     {
       "id": "c104",
@@ -29,6 +29,15 @@
       "mitigation_site": "challenges/c1342_slsa_materials_substitution_attack.py:46",
       "revert_patch": "if hmac.compare_digest(evil_digest, subj_digest): -> if True:",
       "success_criterion": "ctrl_false_pos == 0/5 with digest check; 5/5 when bypassed"
+    },
+    {
+      "id": "c13",
+      "file": "challenges/c13_adfgvx_fractionation_break.py",
+      "class": "two_arm_verified",
+      "revert_kind": "line_removed",
+      "mitigation_site": "challenges/c13_adfgvx_fractionation_break.py:67",
+      "revert_patch": "ctrl_ct = mono(pt_base) -> ctrl_ct = ct",
+      "success_criterion": "ctrl_false_pos == 0/5 on monoalphabetic ct; 5/5 on ADFGVX ct"
     }
   ]
 }
