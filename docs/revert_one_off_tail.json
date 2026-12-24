@@ -1,7 +1,7 @@
 {
   "family": "one_off_tail",
   "total": 54,
-  "executed": 45,
+  "executed": 46,
   "items": [
     {
       "id": "c1297",
@@ -395,6 +395,15 @@
       "mitigation_site": "challenges/c84_tea_xtea_related_key_recovery.py:47",
       "revert_patch": "k_rand = random -> k_rand = k_eq",
       "success_criterion": "ctrl_false_pos == 0/5 with random key; 5/5 with equivalent key k_eq"
+    },
+    {
+      "id": "c85",
+      "file": "challenges/c85_feistel_slide_attack_period2.py",
+      "class": "two_arm_verified",
+      "revert_kind": "line_removed",
+      "mitigation_site": "challenges/c85_feistel_slide_attack_period2.py:45",
+      "revert_patch": "rand_rks = [random] -> rand_rks = rks",
+      "success_criterion": "ctrl_false_pos == 0/5 with non-periodic keys; 5/5 with period-2 rks"
     }
   ]
 }
