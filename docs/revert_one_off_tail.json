@@ -1,7 +1,7 @@
 {
   "family": "one_off_tail",
   "total": 54,
-  "executed": 7,
+  "executed": 8,
   "items": [
     {
       "id": "c1297",
@@ -59,6 +59,15 @@
       "mitigation_site": "challenges/c348_dixon_random_squares.py:135",
       "revert_patch": "pr = rand_prime(28) -> pr = n",
       "success_criterion": "prime_ctrl == 0/10 on prime moduli; 10/10 on semiprimes"
+    },
+    {
+      "id": "c34",
+      "file": "challenges/c34_openpgp_efail_cfb_malleability.py",
+      "class": "two_arm_verified",
+      "revert_kind": "line_removed",
+      "mitigation_site": "challenges/c34_openpgp_efail_cfb_malleability.py:48",
+      "revert_patch": "AES-GCM decrypt check -> unauthenticated CFB",
+      "success_criterion": "forged_aead == 0/20 with AES-GCM; 20/20 with legacy CFB"
     }
   ]
 }
