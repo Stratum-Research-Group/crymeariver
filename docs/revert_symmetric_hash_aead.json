@@ -1,7 +1,7 @@
 {
   "family": "symmetric_hash_aead",
   "total": 40,
-  "executed": 37,
+  "executed": 38,
   "items": [
     {
       "id": "c109",
@@ -326,6 +326,15 @@
       "mitigation_site": "challenges/c86_xts_tweak_collision_key_recovery.py:46",
       "revert_patch": "tweak2 = bytes(rng.randrange(256) for _ in range(16)) -> tweak2 = tweak",
       "success_criterion": "ctrl_false_pos == 0/5 with distinct tweak2; 5/5 when reverted to tweak"
+    },
+    {
+      "id": "c88",
+      "file": "challenges/c88_mmo_hash_fixed_point_collision.py",
+      "class": "two_arm_verified",
+      "revert_kind": "line_removed",
+      "mitigation_site": "challenges/c88_mmo_hash_fixed_point_collision.py:48",
+      "revert_patch": "m_rand = bytes(rng.randrange(256) for _ in range(16)) -> m_rand = m",
+      "success_criterion": "ctrl_false_pos == 0/5 with random m_rand; 5/5 when reverted to m"
     }
   ]
 }
