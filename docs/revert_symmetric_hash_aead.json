@@ -1,7 +1,7 @@
 {
   "family": "symmetric_hash_aead",
   "total": 40,
-  "executed": 30,
+  "executed": 31,
   "items": [
     {
       "id": "c109",
@@ -263,6 +263,15 @@
       "mitigation_site": "challenges/c48_aes_cbc_iv_equals_key.py:51",
       "revert_patch": "iv = os.urandom(16) -> iv = key",
       "success_criterion": "rand_iv_ctrl == 0/20 with random IV; 20/20 when reverted to iv = key"
+    },
+    {
+      "id": "c54",
+      "file": "challenges/c54_aes_ofb_iv_reuse.py",
+      "class": "two_arm_verified",
+      "revert_kind": "line_removed",
+      "mitigation_site": "challenges/c54_aes_ofb_iv_reuse.py:47",
+      "revert_patch": "c2_unique = ofb_enc(key, iv2, p2) -> c2_unique = ofb_enc(key, iv1, p2)",
+      "success_criterion": "unique_ctrl == 0/20 with unique iv2; 20/20 when reverted to iv1"
     }
   ]
 }
