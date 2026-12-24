@@ -1,7 +1,7 @@
 {
   "family": "nonce_rng_entropy",
   "total": 21,
-  "executed": 12,
+  "executed": 13,
   "items": [
     {
       "id": "c103",
@@ -107,6 +107,15 @@
       "mitigation_site": "challenges/c264_aes_gcm_siv_vs_gcm_nonce_reuse.py:39",
       "revert_patch": "siv = AESGCMSIV(key) -> siv = AESGCM(key)",
       "success_criterion": "gcmsiv_ctrl == 0/20 with AES-GCM-SIV; 20/20 when reverted to AES-GCM"
+    },
+    {
+      "id": "c301",
+      "file": "challenges/c301_chacha20_poly1305_nonce_reuse.py",
+      "class": "two_arm_verified",
+      "revert_kind": "line_removed",
+      "mitigation_site": "challenges/c301_chacha20_poly1305_nonce_reuse.py:81",
+      "revert_patch": "n2 = os.urandom(12) -> n2 = nonce",
+      "success_criterion": "unique_ctrl == 0/10 with unique nonce; 10/10 when reverted to reused nonce"
     }
   ]
 }
