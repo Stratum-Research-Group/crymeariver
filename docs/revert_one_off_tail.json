@@ -1,7 +1,7 @@
 {
   "family": "one_off_tail",
   "total": 54,
-  "executed": 37,
+  "executed": 38,
   "items": [
     {
       "id": "c1297",
@@ -323,6 +323,15 @@
       "mitigation_site": "challenges/c759_mlwe_module_rank_reduction.py:37",
       "revert_patch": "k_rank=3 -> k_rank=1",
       "success_criterion": "ctrl_false_pos == 0/5 with k=3; 5/5 with k=1"
+    },
+    {
+      "id": "c774",
+      "file": "challenges/c774_lamport_ots_reuse.py",
+      "class": "two_arm_verified",
+      "revert_kind": "line_removed",
+      "mitigation_site": "challenges/c774_lamport_ots_reuse.py:39",
+      "revert_patch": "revealed_once -> revealed",
+      "success_criterion": "ctrl_false_pos == 0/5 with single-use OTS; 5/5 with reused OTS"
     }
   ]
 }
