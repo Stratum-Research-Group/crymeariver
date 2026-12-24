@@ -24,6 +24,7 @@ MUTATIONS: list[tuple[str, str, str]] = [
     ("flip_true_to_false", r"\btrue\b", "false"),
     ("flip_false_to_true", r"\bfalse\b", "true"),
     ("subst_const_0_to_1", r"(?<![<≤]\s)(?<![0-9A-Za-z_])0(?![0-9A-Za-z_])", "1"),
+    ("tighten_lt_0_to_neg1", r"(<|≤)\s*0(?![0-9A-Za-z_])", r"\1 (-1)"),
     ("strengthen_exists_to_forall", r"∃", "∀"),
 ]
 
