@@ -1,7 +1,7 @@
 {
   "family": "mpc_threshold",
   "total": 12,
-  "executed": 2,
+  "executed": 3,
   "items": [
     {
       "id": "c884",
@@ -20,6 +20,15 @@
       "mitigation_site": "challenges/c892_shamir_tompa_woll_cheating.py:48",
       "revert_patch": "if pow(G, s1_cheated, P) == (c0 * c1) % P: -> if True:",
       "success_criterion": "ctrl_false_pos == 0/5 with Feldman VSS check; 5/5 when check removed"
+    },
+    {
+      "id": "c893",
+      "file": "challenges/c893_paillier_evoting_ballot_stuffing.py",
+      "class": "two_arm_verified",
+      "revert_kind": "line_removed",
+      "mitigation_site": "challenges/c893_paillier_evoting_ballot_stuffing.py:33",
+      "revert_patch": "if v_stuffed in (0, 1): -> if v_stuffed > 1:",
+      "success_criterion": "ctrl_false_pos == 0/5 with {0,1} check; 5/5 when check removed"
     }
   ]
 }
