@@ -1,28 +1,28 @@
-import Common
+import Mathlib.Data.Matrix.Basic
+import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+import Mathlib.Data.ZMod.Basic
+import Mathlib.FieldTheory.Finite.Basic
+import Mathlib.Tactic.NormNum.Prime
 
 /-!
-000028 (eKEM): The receiver's finishing linear algebra, as a matrix identity.
-
-In eKEM, the receiver scrambles the second block of the permuted code with a
-secret invertible matrix `M` (having inverse `M_inv`, so `mulVec M_inv (mulVec M v) = v`).
-Given a ciphertext block `u₂' = mulVec M u₂`, unscrambling by `M_inv` recovers `u₂`,
-so the receiver's agreement check `u₁ = mulVec M_inv u₂'` is equivalent to `u₁ = u₂`.
+000028 (eKEM): The receiver's finishing linear algebra, as a matrix identity
+over `ZMod 37` (the actual eKEM field) using `Mathlib`'s `Matrix.mulVec` and `IsUnit`.
 -/
 
 namespace CN00028
 
-open CryptoNotesCommon
+instance : Fact (Nat.Prime 37) := ⟨by norm_num⟩
 
-/-- Receiver's finishing linear algebra identity: if `M_inv` is a left inverse of `M`
-under `mulVec`, then unscrambling `u₂' = mulVec M u₂` recovers `u₂`, and agreement
-with `u₁` holds iff `u₁ = u₂`. -/
+/-- Receiver's finishing linear algebra identity over `ZMod 37`:
+for any invertible matrix `M : Matrix (Fin m) (Fin m) (ZMod 37)` (`IsUnit M.det`),
+unscrambling `u₂' = M.mulVec u₂` with `M⁻¹` recovers `u₂`, so agreement with `u₁`
+holds iff `u₁ = u₂`. -/
 theorem receiver_unscramble_iff {m : Nat}
-    (M M_inv : Fin m → Fin m → Int)
-    (h_inv : ∀ v : Fin m → Int, mulVec M_inv (mulVec M v) = v)
-    (u₁ u₂ u₂' : Fin m → Int)
-    (h_enc : u₂' = mulVec M u₂) :
-    (u₁ = mulVec M_inv u₂') ↔ (u₁ = u₂) := by
-  rw [h_enc, h_inv u₂]
+    (M : Matrix (Fin m) (Fin m) (ZMod 37))
+    (h_unit : IsUnit M.det)
+    (u₁ u₂ : Fin m → ZMod 37) :
+    (u₁ = M⁻¹.mulVec (M.mulVec u₂)) ↔ (u₁ = u₂) := by
+  rw [Matrix.mulVec_mulVec, Matrix.nonsing_inv_mul M h_unit, Matrix.one_mulVec]
 
 #print axioms receiver_unscramble_iff
 
