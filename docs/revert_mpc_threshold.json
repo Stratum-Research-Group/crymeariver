@@ -1,7 +1,7 @@
 {
   "family": "mpc_threshold",
   "total": 12,
-  "executed": 10,
+  "executed": 11,
   "items": [
     {
       "id": "c884",
@@ -92,6 +92,15 @@
       "mitigation_site": "challenges/c941_feldman_vss_commitment_gap.py:43",
       "revert_patch": "if pow(G, s_sub, P) == (c0 * c1) % P: -> if True:",
       "success_criterion": "ctrl_false_pos == 0/5 with Feldman VSS check; 5/5 when check removed"
+    },
+    {
+      "id": "c942",
+      "file": "challenges/c942_dkg_rogue_key_biasing.py",
+      "class": "two_arm_verified",
+      "revert_kind": "line_removed",
+      "mitigation_site": "challenges/c942_dkg_rogue_key_biasing.py:48",
+      "revert_patch": "if hashlib.sha256(f\"{y2_rogue}:\".encode() + r2).digest() == commit2: -> if True:",
+      "success_criterion": "ctrl_false_pos == 0/5 with commit-before-reveal; 5/5 when check removed"
     }
   ]
 }
