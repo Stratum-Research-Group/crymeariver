@@ -31,7 +31,7 @@ No renumbering is performed. Holes remain in `c1..c1377` so existing references 
 | `c934` | `c920` | MuSig2/FROST rogue-key aggregation |
 | `c867` | `c835` | Bulletproofs unconstrained bit decomposition (byte-for-byte duplicate; census re-baselined to `231/275`) |
 
-## Band 2: Jaccard 0.75..0.85 (in progress — 10 retired, 37 pairs remaining)
+## Band 2: Jaccard 0.75..0.85 (in progress — 12 retired, 35 pairs remaining)
 
 | Retired | Survivor | Reason |
 |---|---|---|
@@ -45,5 +45,7 @@ No renumbering is performed. Holes remain in `c1..c1377` so existing references 
 | `c861` | `c819` | Halo2 unconstrained advice cell (identical attack/pass condition; seed `10861` folded into `c819`) |
 | `c723` | `c698` | Kyber/ML-KEM FO implicit rejection oracle (identical attack/pass condition; seed `10723` folded into `c698`) |
 | `c818` | `c869` | Circom underconstrained output signal (identical attack/pass condition; seed `10818` folded into `c869`) |
+| `c839` | `c844` | Nova/HyperNova folding missing cross-term T commitment (identical attack/pass condition; seed `10839` folded into `c844`) |
+| `c860` | `c840` | PLONK permutation Z(1)==1 omission (identical attack/pass condition; seed `10860` folded into `c840`; census re-baselined to `229/273`) |
 
-- Remaining 37 pairs pending hand-read against primitive, technique, and pass condition. Do not quote a final de-duplicated suite count until resolved.
+- Remaining 35 pairs pending hand-read against primitive, technique, and pass condition. Do not quote a final de-duplicated suite count until resolved.

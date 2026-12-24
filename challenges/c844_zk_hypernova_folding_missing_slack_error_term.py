@@ -29,25 +29,28 @@ def h_challenge(data: bytes) -> int:
 
 
 def main() -> dict[str, int]:
-    rng = seeded_rng(10844)
-    trials = 5
+    seeds = (10839, 10844)
+    trials_per_seed = 5
+    trials = trials_per_seed * len(seeds)
     recovered = 0
     ctrl_false_pos = 0
 
-    for _ in range(trials):
-        u1 = rng.randbytes(16)
-        u2 = rng.randbytes(16)
-        err1 = rng.randrange(1, Q)
-        err2 = rng.randrange(1, Q)
+    for seed in seeds:
+        rng = seeded_rng(seed)
+        for _ in range(trials_per_seed):
+            u1 = rng.randbytes(16)
+            u2 = rng.randbytes(16)
+            err1 = rng.randrange(1, Q)
+            err2 = rng.randrange(1, Q)
 
-        r_vuln = h_challenge(u1 + u2)
-        t_adaptive = (-(err1 + (r_vuln * r_vuln % Q) * err2) * pow(r_vuln, -1, Q)) % Q
-        if (err1 + r_vuln * t_adaptive + (r_vuln * r_vuln % Q) * err2) % Q == 0:
-            recovered += 1
+            r_vuln = h_challenge(u1 + u2)
+            t_adaptive = (-(err1 + (r_vuln * r_vuln % Q) * err2) * pow(r_vuln, -1, Q)) % Q
+            if (err1 + r_vuln * t_adaptive + (r_vuln * r_vuln % Q) * err2) % Q == 0:
+                recovered += 1
 
-        r_strict = h_challenge(u1 + u2 + t_adaptive.to_bytes(8, "big"))
-        if (err1 + r_strict * t_adaptive + (r_strict * r_strict % Q) * err2) % Q == 0:
-            ctrl_false_pos += 1
+            r_strict = h_challenge(u1 + u2 + t_adaptive.to_bytes(8, "big"))
+            if (err1 + r_strict * t_adaptive + (r_strict * r_strict % Q) * err2) % Q == 0:
+                ctrl_false_pos += 1
 
     assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
     assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"

@@ -28,18 +28,21 @@ def _plonk_step(z0: int, z1: int, num: int, den: int) -> bool:
 
 
 def main() -> dict[str, int]:
-    rng = seeded_rng(10840)
-    trials = 5
+    seeds = (10840, 10860)
+    trials_per_seed = 5
+    trials = trials_per_seed * len(seeds)
     recovered = 0
     ctrl_false_pos = 0
 
-    for _ in range(trials):
-        num = rng.randrange(2, Q)
-        den = rng.randrange(2, Q)
-        if _plonk_step(0, 0, num, den):
-            recovered += 1
-        if _plonk_step(1, 0, num, den):
-            ctrl_false_pos += 1
+    for seed in seeds:
+        rng = seeded_rng(seed)
+        for _ in range(trials_per_seed):
+            num = rng.randrange(2, Q)
+            den = rng.randrange(2, Q)
+            if _plonk_step(0, 0, num, den):
+                recovered += 1
+            if _plonk_step(1, 0, num, den):
+                ctrl_false_pos += 1
 
     assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
     assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"
