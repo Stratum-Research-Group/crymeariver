@@ -1,7 +1,7 @@
 {
   "family": "replay_ticket_burn",
   "total": 5,
-  "executed": 3,
+  "executed": 4,
   "items": [
     {
       "id": "c1318",
@@ -29,6 +29,12 @@
       "mitigation_site": "challenges/c320_aead_aad_omission_replay.py:37",
       "revert_patch": "b\"ctx:tenantA\" / b\"ctx:tenantB\" -> b\"\"",
       "success_criterion": "ctrl_false_pos == 0/5 with context AAD; 5/5 when AAD omitted"
+    },
+    {
+      "id": "c493",
+      "file": "challenges/c493_pqxdh_opk_exhaustion_downgrade.py",
+      "class": "demo_no_mitigation",
+      "reason": "boolean check opk_available and pqopk_available on (True, True) vs (False, False); no protocol or fallback arm"
     }
   ]
 }
