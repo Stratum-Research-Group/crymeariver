@@ -1,7 +1,7 @@
 {
   "family": "classical_ciphers",
   "total": 6,
-  "executed": 4,
+  "executed": 5,
   "items": [
     {
       "id": "c104",
@@ -38,6 +38,15 @@
       "mitigation_site": "challenges/c13_adfgvx_fractionation_break.py:67",
       "revert_patch": "ctrl_ct = mono(pt_base) -> ctrl_ct = ct",
       "success_criterion": "ctrl_false_pos == 0/5 on monoalphabetic ct; 5/5 on ADFGVX ct"
+    },
+    {
+      "id": "c15",
+      "file": "challenges/c15_bacon_null_cipher.py",
+      "class": "two_arm_verified",
+      "revert_kind": "line_removed",
+      "mitigation_site": "challenges/c15_bacon_null_cipher.py:44",
+      "revert_patch": "ctrl_carrier = lowercase -> ctrl_carrier = carrier",
+      "success_criterion": "ctrl_false_pos == 0/5 on uniform lowercase carrier; 5/5 on modulated carrier"
     }
   ]
 }
