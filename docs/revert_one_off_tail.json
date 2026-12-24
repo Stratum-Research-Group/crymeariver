@@ -1,7 +1,7 @@
 {
   "family": "one_off_tail",
   "total": 54,
-  "executed": 32,
+  "executed": 33,
   "items": [
     {
       "id": "c1297",
@@ -278,6 +278,15 @@
       "mitigation_site": "challenges/c716_ckks_approx_decryption_key_recovery_attack.py:42",
       "revert_patch": "e_masked = (e_leaked + e_flood) % Q -> e_masked = e_leaked",
       "success_criterion": "ctrl_false_pos == 0/5 with noise flooding; 5/5 without flooding"
+    },
+    {
+      "id": "c726",
+      "file": "challenges/c726_lwe_dual_attack_advantage.py",
+      "class": "two_arm_verified",
+      "revert_kind": "line_removed",
+      "mitigation_site": "challenges/c726_lwe_dual_attack_advantage.py:43",
+      "revert_patch": "unif_vals -> lwe_vals",
+      "success_criterion": "ctrl_false_pos == 0/5 with uniform samples; 5/5 with LWE samples"
     }
   ]
 }
