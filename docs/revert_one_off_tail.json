@@ -1,7 +1,7 @@
 {
   "family": "one_off_tail",
   "total": 54,
-  "executed": 53,
+  "executed": 54,
   "items": [
     {
       "id": "c1297",
@@ -461,6 +461,15 @@
       "file": "challenges/c971_mls_treekem_confirmation_fork.py",
       "class": "demo_no_mitigation",
       "reason": "checks only not compare_digest(tag_a, tag_b) vs compare_digest(tag_a, tag_b); no TreeKEM verifier"
+    },
+    {
+      "id": "c994",
+      "file": "challenges/c994_asn1_ber_vs_der_signature_malleability.py",
+      "class": "two_arm_verified",
+      "revert_kind": "line_removed",
+      "mitigation_site": "challenges/c994_asn1_ber_vs_der_signature_malleability.py:24",
+      "revert_patch": "return len(enc) == 1 and enc[0] < 0x80 -> return True",
+      "success_criterion": "ctrl_false_pos == 0/5 with strict DER check; 5/5 when check removed"
     }
   ]
 }
