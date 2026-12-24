@@ -1,7 +1,7 @@
 {
   "family": "zk_proofs",
   "total": 20,
-  "executed": 17,
+  "executed": 18,
   "items": [
     {
       "id": "c629",
@@ -149,6 +149,15 @@
       "file": "challenges/c862_stark_air_missing_boundary_forgery.py",
       "class": "demo_no_mitigation",
       "reason": "checks only forged_start != initial_state vs == initial_state; tautology with no AIR verifier or toggleable defence"
+    },
+    {
+      "id": "c867",
+      "file": "challenges/c867_bulletproofs_unconstrained_bit_decomposition.py",
+      "class": "two_arm_verified",
+      "revert_kind": "line_removed",
+      "mitigation_site": "challenges/c867_bulletproofs_unconstrained_bit_decomposition.py:35",
+      "revert_patch": "if (b_nonbool * (b_nonbool - 1)) % Q == 0: -> if b_nonbool != 0:",
+      "success_criterion": "ctrl_false_pos == 0/5 with booleanity check; 5/5 when check removed"
     }
   ]
 }
