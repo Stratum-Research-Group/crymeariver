@@ -1,7 +1,7 @@
 {
   "family": "pqc",
   "total": 17,
-  "executed": 2,
+  "executed": 3,
   "items": [
     {
       "id": "c478",
@@ -18,6 +18,15 @@
       "class": "two_arm_verified",
       "revert_kind": "line_removed",
       "mitigation_site": "challenges/c660_pqc_mceliece_gjs_reaction_decoding_failure.py:45",
+      "revert_patch": "implicit_reject=True -> implicit_reject=False",
+      "success_criterion": "ctrl_false_pos == 0/5 with FO implicit rejection; 5/5 when disabled"
+    },
+    {
+      "id": "c665",
+      "file": "challenges/c665_hqc_decryption_failure_oracle.py",
+      "class": "two_arm_verified",
+      "revert_kind": "line_removed",
+      "mitigation_site": "challenges/c665_hqc_decryption_failure_oracle.py:42",
       "revert_patch": "implicit_reject=True -> implicit_reject=False",
       "success_criterion": "ctrl_false_pos == 0/5 with FO implicit rejection; 5/5 when disabled"
     }
