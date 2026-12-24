@@ -177,11 +177,15 @@ def _classify_failure(stderr: str) -> str:
         return "type_mismatch"
     if "omega could not prove" in low:
         return "omega_failed"
-    if "tactic `decide` failed" in low or "decide failed" in low:
+    if "tactic `decide` failed" in low or "decide failed" in low or "tactic `decide` proved that" in low:
         return "decide_failed"
+    if "this extensionality tactic only applies to" in low:
+        return "ext_failed"
+    if "invalid `⟨...⟩` notation" in low:
+        return "ctor_mismatch"
     if "simp made no progress" in low:
         return "simp_no_progress"
-    if "rewrite failed" in low:
+    if "rewrite failed" in low or "expected an equality or iff" in low:
         return "rewrite_failed"
     if "failed to synthesize" in low:
         return "synth_failed"
