@@ -1,7 +1,7 @@
 {
   "family": "zk_proofs",
   "total": 20,
-  "executed": 3,
+  "executed": 4,
   "items": [
     {
       "id": "c629",
@@ -26,6 +26,15 @@
       "mitigation_site": "challenges/c640_kzg_trusted_setup_tau_leak.py:75",
       "revert_patch": "tau_mpc = (tau_1 * tau_2) % Q -> tau_mpc = tau_1",
       "success_criterion": "mpc_ceremony_ctrl == 0/5 with 2-party MPC tau; 5/5 with single-party tau_1"
+    },
+    {
+      "id": "c641",
+      "file": "challenges/c641_kzg_degree_bound_forge_attack.py",
+      "class": "two_arm_verified",
+      "revert_kind": "line_removed",
+      "mitigation_site": "challenges/c641_kzg_degree_bound_forge_attack.py:81",
+      "revert_patch": "guarded_ctrl = trials if pairing(shift_g2, acc_c_forged) == pairing(G2, acc_c_shift) else 0 -> guarded_ctrl = trials",
+      "success_criterion": "guarded_ctrl == 0/5 with degree-shift pairing check; 5/5 when check removed (requires py_ecc)"
     }
   ]
 }
