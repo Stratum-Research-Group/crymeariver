@@ -1,7 +1,7 @@
 {
   "family": "public_key_classic",
   "total": 28,
-  "executed": 9,
+  "executed": 10,
   "items": [
     {
       "id": "c327",
@@ -80,6 +80,15 @@
       "mitigation_site": "challenges/c398_rsa_leaked_d_factoring.py:61",
       "revert_patch": "wrong_d = secrets.randbelow(n - 2) + 2 -> wrong_d = d",
       "success_criterion": "wrong_d_ctrl == 0/20 with random wrong_d; 20/20 when reverted to true d"
+    },
+    {
+      "id": "c501",
+      "file": "challenges/c501_forward_secrecy_ecdhe.py",
+      "class": "two_arm_verified",
+      "revert_kind": "line_removed",
+      "mitigation_site": "challenges/c501_forward_secrecy_ecdhe.py:29",
+      "revert_patch": "bob_eph = x25519.X25519PrivateKey.generate() -> bob_eph = bob_static",
+      "success_criterion": "ecdhe_exposed == 0/10 with fresh bob_eph; 10/10 when reverted to bob_static"
     }
   ]
 }
