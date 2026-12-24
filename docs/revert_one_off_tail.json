@@ -1,7 +1,7 @@
 {
   "family": "one_off_tail",
   "total": 54,
-  "executed": 44,
+  "executed": 45,
   "items": [
     {
       "id": "c1297",
@@ -386,6 +386,15 @@
       "mitigation_site": "challenges/c836_ring_signature_missing_key_image_double_spend.py:42",
       "revert_patch": "if key_image not in spent_images: -> if len(key_image) == 32:",
       "success_criterion": "ctrl_false_pos == 0/5 with spent_images check; 5/5 when omitted"
+    },
+    {
+      "id": "c84",
+      "file": "challenges/c84_tea_xtea_related_key_recovery.py",
+      "class": "two_arm_verified",
+      "revert_kind": "line_removed",
+      "mitigation_site": "challenges/c84_tea_xtea_related_key_recovery.py:47",
+      "revert_patch": "k_rand = random -> k_rand = k_eq",
+      "success_criterion": "ctrl_false_pos == 0/5 with random key; 5/5 with equivalent key k_eq"
     }
   ]
 }
