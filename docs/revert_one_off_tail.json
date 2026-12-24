@@ -1,7 +1,7 @@
 {
   "family": "one_off_tail",
   "total": 54,
-  "executed": 17,
+  "executed": 18,
   "items": [
     {
       "id": "c1297",
@@ -146,6 +146,15 @@
       "mitigation_site": "challenges/c420_pollard_pm1_stage2_sweep.py:64",
       "revert_patch": "p_prime = _next_prime(...) -> p_prime = n",
       "success_criterion": "ctrl_false_pos == 0/5 on prime N; 5/5 on smooth-(p-1) semiprime n"
+    },
+    {
+      "id": "c426",
+      "file": "challenges/c426_incremental_batch_gcd_1e5.py",
+      "class": "two_arm_verified",
+      "revert_kind": "line_removed",
+      "mitigation_site": "challenges/c426_incremental_batch_gcd_1e5.py:51",
+      "revert_patch": "coprime = [independent moduli] -> coprime = mods",
+      "success_criterion": "ctrl_false_pos == 0/5 on coprime batch; 5/5 on shared-prime batch"
     }
   ]
 }
