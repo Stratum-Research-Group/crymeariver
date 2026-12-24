@@ -1,0 +1,13 @@
+{
+  "family": "hardware_tee_fault",
+  "total": 1,
+  "executed": 1,
+  "items": [
+    {
+      "id": "c1120",
+      "file": "challenges/c1120_hsm_zeroize_tamper_mesh_key_destruction.py",
+      "class": "not_applicable_kat",
+      "reason": "single-arm C++20 c_ct_secure_zeroize kernel conformance check; not a two-arm attack"
+    }
+  ]
+}
