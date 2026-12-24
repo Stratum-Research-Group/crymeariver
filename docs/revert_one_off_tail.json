@@ -1,7 +1,7 @@
 {
   "family": "one_off_tail",
   "total": 54,
-  "executed": 42,
+  "executed": 43,
   "items": [
     {
       "id": "c1297",
@@ -368,6 +368,15 @@
       "mitigation_site": "challenges/c827_poseidon_mimc_interpolation.py:36",
       "revert_patch": "r_strong -> r_weak",
       "success_criterion": "ctrl_false_pos == 0/5 with full rounds; 5/5 with reduced rounds"
+    },
+    {
+      "id": "c831",
+      "file": "challenges/c831_range_proof_missing_lower_bound.py",
+      "class": "two_arm_verified",
+      "revert_kind": "line_removed",
+      "mitigation_site": "challenges/c831_range_proof_missing_lower_bound.py:35",
+      "revert_patch": "if 0 <= x_neg <= MAX_VAL: -> if x_neg <= MAX_VAL:",
+      "success_criterion": "ctrl_false_pos == 0/5 with lower bound; 5/5 when omitted"
     }
   ]
 }
