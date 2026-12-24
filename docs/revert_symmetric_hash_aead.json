@@ -1,7 +1,7 @@
 {
   "family": "symmetric_hash_aead",
   "total": 40,
-  "executed": 10,
+  "executed": 11,
   "items": [
     {
       "id": "c109",
@@ -89,6 +89,15 @@
       "mitigation_site": "challenges/c211_hmac_long_key_equivalence.py:42",
       "revert_patch": "k_32 = rng.randbytes(32) -> rng.randbytes(80)",
       "success_criterion": "equiv_32b == 0/20 for 32-byte keys; 20/20 for 80-byte keys"
+    },
+    {
+      "id": "c214",
+      "file": "challenges/c214_siphash_key_recovery_short_rounds.py",
+      "class": "two_arm_verified",
+      "revert_kind": "line_removed",
+      "mitigation_site": "challenges/c214_siphash_key_recovery_short_rounds.py:104",
+      "revert_patch": "siphash_cd(..., c=2, d=4) -> siphash_cd(..., c=0, d=0)",
+      "success_criterion": "fixed_same_lsb <= 2/400 with SipHash-2-4; 400/400 when reverted to c=0, d=0"
     }
   ]
 }
