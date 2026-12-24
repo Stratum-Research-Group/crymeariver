@@ -1,7 +1,7 @@
 {
   "family": "pqc",
   "total": 17,
-  "executed": 16,
+  "executed": 17,
   "items": [
     {
       "id": "c478",
@@ -140,6 +140,15 @@
       "file": "challenges/c763_mceliece_prange_isd.py",
       "class": "demo_no_mitigation",
       "reason": "control merely passes corrupted syndrome (1 << 20) | syndrome; no toggleable defence"
+    },
+    {
+      "id": "c765",
+      "file": "challenges/c765_rainbow_oil_subspace_reduced.py",
+      "class": "two_arm_verified",
+      "revert_kind": "line_removed",
+      "mitigation_site": "challenges/c765_rainbow_oil_subspace_reduced.py:37",
+      "revert_patch": "rainbow_vulnerable(2 * o_dim + 4, o_dim) -> rainbow_vulnerable(o_dim, o_dim)",
+      "success_criterion": "ctrl_false_pos == 0/5 with unbalanced UOV; 5/5 with balanced v==o"
     }
   ]
 }
