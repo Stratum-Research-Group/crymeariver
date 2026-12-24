@@ -1,7 +1,7 @@
 {
   "family": "auth_identity",
   "total": 8,
-  "executed": 5,
+  "executed": 6,
   "items": [
     {
       "id": "c1148",
@@ -44,6 +44,15 @@
       "mitigation_site": "challenges/c1361_webauthn_rpid_relay.py:60",
       "revert_patch": "check_rp=True -> check_rp=False",
       "success_criterion": "relayed_strict == 0/20 with rpIdHash+origin check; 20/20 when disabled"
+    },
+    {
+      "id": "c191",
+      "file": "challenges/c191_jwt_key_confusion.py",
+      "class": "two_arm_verified",
+      "revert_kind": "line_removed",
+      "mitigation_site": "challenges/c191_jwt_key_confusion.py:46",
+      "revert_patch": "allowlist = {\"RS256\"} -> allowlist = {\"RS256\", \"none\", \"HS256\"}",
+      "success_criterion": "strict_ctrl == 0/2 with RS256 allowlist; 2/2 when alg:none/HS256 allowed"
     }
   ]
 }
