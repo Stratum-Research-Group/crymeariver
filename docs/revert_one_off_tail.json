@@ -1,7 +1,7 @@
 {
   "family": "one_off_tail",
   "total": 54,
-  "executed": 14,
+  "executed": 15,
   "items": [
     {
       "id": "c1297",
@@ -119,6 +119,15 @@
       "mitigation_site": "challenges/c412_bleichenbacher.py:113",
       "revert_patch": "lambda _c: False -> pkcs1_oracle",
       "success_criterion": "ctrl_recovered == 0 with implicit-rejection oracle; recovered with pkcs1_oracle"
+    },
+    {
+      "id": "c415",
+      "file": "challenges/c415_lehman_40digit.py",
+      "class": "two_arm_verified",
+      "revert_kind": "line_removed",
+      "mitigation_site": "challenges/c415_lehman_40digit.py:60",
+      "revert_patch": "p_prime = _next_prime(...) -> p_prime = n",
+      "success_criterion": "ctrl_false_pos == 0/5 on prime N; 5/5 on semiprime n"
     }
   ]
 }
