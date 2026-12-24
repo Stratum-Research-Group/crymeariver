@@ -1,7 +1,7 @@
 {
   "family": "pqc",
   "total": 17,
-  "executed": 15,
+  "executed": 16,
   "items": [
     {
       "id": "c478",
@@ -134,6 +134,12 @@
       "file": "challenges/c756_ntru_hybrid_mitm_lattice.py",
       "class": "demo_no_mitigation",
       "reason": "control merely passes shifted target outside sparse space; no toggleable defence"
+    },
+    {
+      "id": "c763",
+      "file": "challenges/c763_mceliece_prange_isd.py",
+      "class": "demo_no_mitigation",
+      "reason": "control merely passes corrupted syndrome (1 << 20) | syndrome; no toggleable defence"
     }
   ]
 }
