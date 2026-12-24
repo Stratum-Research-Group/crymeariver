@@ -22,9 +22,11 @@ MUTATIONS: list[tuple[str, str, str]] = [
     ("flip_ne_to_eq", r"≠", "="),
     ("flip_true_to_false", r"\btrue\b", "false"),
     ("flip_false_to_true", r"\bfalse\b", "true"),
-    ("weaken_forall_to_exists", r"∀", "∃"),
     ("subst_const_0_to_1", r"(?<![0-9A-Za-z_])0(?![0-9A-Za-z_])", "1"),
+    ("strengthen_exists_to_forall", r"∃", "∀"),
 ]
+
+_NON_PROOF_KINDS = {"syntax_error", "unknown_identifier", "timeout_or_depth"}
 
 _THM_RE = re.compile(r"(theorem\s+(\S+)([\s\S]*?):\s*)([\s\S]*?)(\s*:=)")
 
@@ -167,15 +169,25 @@ def _classify_failure(stderr: str) -> str:
     low = stderr.lower()
     if "unknown identifier" in low or "unknown constant" in low:
         return "unknown_identifier"
+    if "timeout" in low or "maxheartbeats" in low or "recursion depth" in low:
+        return "timeout_or_depth"
     if "unsolved goals" in low:
         return "unsolved_goals"
     if "type mismatch" in low:
         return "type_mismatch"
-    if "timeout" in low or "maxheartbeats" in low or "recursion depth" in low:
-        return "timeout_or_depth"
+    if "omega could not prove" in low:
+        return "omega_failed"
+    if "tactic `decide` failed" in low or "decide failed" in low:
+        return "decide_failed"
+    if "simp made no progress" in low:
+        return "simp_no_progress"
+    if "rewrite failed" in low:
+        return "rewrite_failed"
+    if "failed to synthesize" in low:
+        return "synth_failed"
     if "tactic " in low and "failed" in low:
         return "tactic_failed"
-    if "expected " in low or "unexpected token" in low:
+    if "unexpected token" in low or ("expected " in low and "expected to have type" not in low):
         return "syntax_error"
     return "other"
 
@@ -231,6 +243,7 @@ def main() -> int:
     mutants = _generate_mutants(standalone)
     assert mutants, "No mutants generated from standalone Lean theorem conclusions"
     killed = 0
+    invalid_kills = 0
     records: list[dict[str, str]] = []
     kind_counts: Counter[str] = Counter()
     for label, mutated_src in mutants:
@@ -240,23 +253,29 @@ def main() -> int:
         try:
             mut_res = subprocess.run([lean_bin, str(mut_path)], capture_output=True, text=True, env=env)
             if mut_res.returncode != 0:
-                killed += 1
                 kind = _classify_failure(mut_res.stdout + "\n" + mut_res.stderr)
                 kind_counts[kind] += 1
-                records.append({"label": label, "status": "killed", "kind": kind})
+                if kind in _NON_PROOF_KINDS:
+                    invalid_kills += 1
+                    records.append({"label": label, "status": "invalid_kill", "kind": kind})
+                else:
+                    killed += 1
+                    records.append({"label": label, "status": "killed", "kind": kind})
             else:
                 records.append({"label": label, "status": "survived", "kind": "survived"})
                 print(f"  [SURVIVED] {label}")
         finally:
             mut_path.unlink(missing_ok=True)
 
-    survived = len(mutants) - killed
-    survival_rate = survived / len(mutants)
-    status = "PASS" if survival_rate <= MAX_SURVIVAL_RATE else "FAIL"
+    examined = len(mutants) - invalid_kills
+    survived = examined - killed
+    survival_rate = (survived / examined) if examined else 0.0
+    status = "PASS" if (examined > 0 and survival_rate <= MAX_SURVIVAL_RATE) else "FAIL"
     print(f"  kill_kinds={dict(kind_counts)}")
     print(
         f"LEAN-MUTATION-GATE {status}: {len(standalone)} standalone Lean 4 files compiled, "
-        f"killed={killed}/{len(mutants)}, survival={survival_rate:.1%} (max={MAX_SURVIVAL_RATE:.0%})"
+        f"killed={killed}/{examined} (generator_defects={invalid_kills}), "
+        f"survival={survival_rate:.1%} (max={MAX_SURVIVAL_RATE:.0%})"
     )
     if json_path:
         json_path.parent.mkdir(parents=True, exist_ok=True)
@@ -266,7 +285,9 @@ def main() -> int:
                     "status": status,
                     "standalone_files": len(standalone),
                     "killed": killed,
-                    "total": len(mutants),
+                    "examined": examined,
+                    "invalid_kills": invalid_kills,
+                    "total_generated": len(mutants),
                     "survival_rate": survival_rate,
                     "max_survival_rate": MAX_SURVIVAL_RATE,
                     "kill_kinds": dict(kind_counts),
@@ -277,7 +298,7 @@ def main() -> int:
             + "\n",
             encoding="utf-8",
         )
-    return 0 if survival_rate <= MAX_SURVIVAL_RATE else 1
+    return 0 if status == "PASS" else 1
 
 
 if __name__ == "__main__":
