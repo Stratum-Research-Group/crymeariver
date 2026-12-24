@@ -1,7 +1,7 @@
 {
   "family": "symmetric_hash_aead",
   "total": 40,
-  "executed": 33,
+  "executed": 34,
   "items": [
     {
       "id": "c109",
@@ -290,6 +290,15 @@
       "mitigation_site": "challenges/c64_aes128_5round_impossible_differential.py:44",
       "revert_patch": "rng.randrange(256) == rng.randrange(256) -> _aes_rounds(p1, rkeys, 3)[:4] == _aes_rounds(p2, rkeys, 3)[:4]",
       "success_criterion": "ctrl_false_pos == 0/5 with random bytes; 5/5 when reverted to 3-round AES"
+    },
+    {
+      "id": "c66",
+      "file": "challenges/c66_aes_invariant_subspace_trail.py",
+      "class": "two_arm_verified",
+      "revert_kind": "line_removed",
+      "mitigation_site": "challenges/c66_aes_invariant_subspace_trail.py:44",
+      "revert_patch": "ct_aes = _spn_encrypt(pt, rkeys, AES_SBOX) -> ct_aes = _spn_encrypt(pt, rkeys, WEAK_SBOX)",
+      "success_criterion": "ctrl_false_pos == 0/5 with AES_SBOX; 5/5 when reverted to WEAK_SBOX"
     }
   ]
 }
