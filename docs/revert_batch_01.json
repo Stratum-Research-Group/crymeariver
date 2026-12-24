@@ -1,6 +1,6 @@
 {
   "batch": 1,
-  "range": "1..20 of 286",
+  "range": "1..30 of 286",
   "intact_3_seed_pass": "20/20",
   "items": [
     {
@@ -92,6 +92,126 @@
       "mitigation_site": "challenges/c1026_hpke_export_context_collision.py:46",
       "revert_patch": "b\"app-auth-v1\" -> b\"app-enc-v1\"",
       "success_criterion": "ctrl_false_pos == 0/5 with distinct exporter contexts; 5/5 when shared"
+    },
+    {
+      "id": "c103",
+      "file": "challenges/c103_truncated_lcg_crack.py",
+      "class": "two_arm_verified",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c104",
+      "file": "challenges/c104_repeating_key_xor_crack.py",
+      "class": "two_arm_verified",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c1055",
+      "file": "challenges/c1055_mceliece_berlekamp_massey_timing.py",
+      "class": "two_arm_verified",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c1059",
+      "file": "challenges/c1059_rsa_blinding.py",
+      "class": "two_arm_verified",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c105",
+      "file": "challenges/c105_xorshift32_state_inversion.py",
+      "class": "two_arm_verified",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c1085",
+      "file": "challenges/c1085_ct_gf256_aes_mul.py",
+      "class": "two_arm_verified",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c1086",
+      "file": "challenges/c1086_ct_chacha20_quarter_round.py",
+      "class": "two_arm_verified",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c1090",
+      "file": "challenges/c1090_ct_abs_i64_branchless.py",
+      "class": "two_arm_verified",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c1091",
+      "file": "challenges/c1091_ct_sha256_round_step.py",
+      "class": "two_arm_verified",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c1093",
+      "file": "challenges/c1093_ct_bitrev_bswap64.py",
+      "class": "two_arm_verified",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c1094",
+      "file": "challenges/c1094_ct_cneg_mod64.py",
+      "class": "two_arm_verified",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c109",
+      "file": "challenges/c109_rc4_systematic_bias_key_recovery.py",
+      "class": "two_arm_verified",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c1100",
+      "file": "challenges/c1100_wpa3_dragonblood_timing_sidechannel.py",
+      "class": "two_arm_verified",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c1110",
+      "file": "challenges/c1110_hmac_timing.py",
+      "class": "two_arm_verified",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c1115",
+      "file": "challenges/c1115_sma_single_trace_template.py",
+      "class": "two_arm_verified",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c1120",
+      "file": "challenges/c1120_hsm_zeroize_tamper_mesh_key_destruction.py",
+      "class": "two_arm_verified",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c1126",
+      "file": "challenges/c1126_rsa_pss_zero_salt_fault.py",
+      "class": "two_arm_verified",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c1130",
+      "file": "challenges/c1130_hw_ed25519_deterministic_nonce_fault_recovery.py",
+      "class": "two_arm_verified",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c1146",
+      "file": "challenges/c1146_masked_aes_second_order_cpa.py",
+      "class": "two_arm_verified",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c1148",
+      "file": "challenges/c1148_chain_enterprise_sso_identity_takeover.py",
+      "class": "two_arm_verified",
+      "revert_kind": "line_removed"
     }
   ]
 }
