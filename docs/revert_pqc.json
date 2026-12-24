@@ -1,7 +1,7 @@
 {
   "family": "pqc",
   "total": 17,
-  "executed": 6,
+  "executed": 7,
   "items": [
     {
       "id": "c478",
@@ -56,6 +56,15 @@
       "mitigation_site": "challenges/c698_kyber_fo_implicit_rejection_oracle.py:42",
       "revert_patch": "implicit_out = hashlib.sha256(z + bad_ct).digest() -> implicit_out = shared_k",
       "success_criterion": "ctrl_false_pos == 0/5 with implicit rejection; 5/5 when leaking shared_k"
+    },
+    {
+      "id": "c704",
+      "file": "challenges/c704_cosmos_ibc_light_client_untrusted_header.py",
+      "class": "two_arm_verified",
+      "revert_kind": "line_removed",
+      "mitigation_site": "challenges/c704_cosmos_ibc_light_client_untrusted_header.py:37",
+      "revert_patch": "drop val_hash check and voting-power threshold in verify_header_strict",
+      "success_criterion": "ctrl_false_pos == 0/5 with strict header checks; 5/5 when checks removed"
     }
   ]
 }
