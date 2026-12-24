@@ -1,7 +1,7 @@
 {
   "family": "one_off_tail",
   "total": 54,
-  "executed": 10,
+  "executed": 11,
   "items": [
     {
       "id": "c1297",
@@ -86,6 +86,12 @@
       "mitigation_site": "challenges/c371_pollard_kangaroo_bounded_dlog.py:76",
       "revert_patch": "x_full = rng.randrange(b + 10_000_000, Q - 1) -> x_full = x_true",
       "success_criterion": "pollard_kangaroo returns None for full-range x_full; recovers bounded x_true"
+    },
+    {
+      "id": "c372",
+      "file": "challenges/c372_williams_p_plus_1_lucas_factoring.py",
+      "class": "demo_no_mitigation",
+      "reason": "single-arm Williams p+1 factoring on smooth p+1; no strong-prime control arm"
     }
   ]
 }
