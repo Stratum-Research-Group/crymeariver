@@ -23,18 +23,21 @@ P = 1000000289
 
 
 def main() -> dict[str, int]:
-    rng = seeded_rng(10832)
-    trials = 5
+    seeds = (10832, 10878)
+    trials_per_seed = 5
+    trials = trials_per_seed * len(seeds)
     recovered = 0
     ctrl_false_pos = 0
 
-    for _ in range(trials):
-        x = rng.randrange(1, P)
-        x_aliased = x + P
-        if (x_aliased % P) == x:
-            recovered += 1
-        if x_aliased < P:
-            ctrl_false_pos += 1
+    for seed in seeds:
+        rng = seeded_rng(seed)
+        for _ in range(trials_per_seed):
+            x = rng.randrange(1, P)
+            x_aliased = x + P
+            if (x_aliased % P) == x:
+                recovered += 1
+            if x_aliased < P:
+                ctrl_false_pos += 1
 
     assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
     assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"

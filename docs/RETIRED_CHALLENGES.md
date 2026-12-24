@@ -31,7 +31,7 @@ No renumbering is performed. Holes remain in `c1..c1377` so existing references 
 | `c934` | `c920` | MuSig2/FROST rogue-key aggregation |
 | `c867` | `c835` | Bulletproofs unconstrained bit decomposition (byte-for-byte duplicate; census re-baselined to `231/275`) |
 
-## Band 2: Jaccard 0.75..0.85 (in progress — 16 retired, 31 pairs remaining)
+## Band 2: Jaccard 0.75..0.85 (in progress — 18 retired, 29 pairs remaining)
 
 | Retired | Survivor | Reason |
 |---|---|---|
@@ -51,5 +51,7 @@ No renumbering is performed. Holes remain in `c1..c1377` so existing references 
 | `c983` | `c961` | Double Ratchet MAX_SKIP DoS guard (identical attack/pass condition; seed `10983` folded into `c961`) |
 | `c864` | `c855` | FRI low-degree proximity-gap query-count floor (identical attack/pass condition; seed `10864` folded into `c855`) |
 | `c981` | `c967` | SSH Terrapin CVE-2023-48795 strict-kex guard (identical attack/pass condition; seed `10981` folded into `c967`) |
+| `c878` | `c832` | Groth16/ZK public-input field aliasing (identical attack/pass condition; seed `10878` folded into `c832`) |
+| `c865` | `c843` | LogUp multiplicity overflow soundness (identical attack/pass condition; seed `10865` folded into `c843`) |
 
-- Remaining 31 pairs pending hand-read against primitive, technique, and pass condition. Do not quote a final de-duplicated suite count until resolved.
+- Remaining 29 pairs pending hand-read against primitive, technique, and pass condition. Do not quote a final de-duplicated suite count until resolved.
