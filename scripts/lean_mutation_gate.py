@@ -17,27 +17,115 @@ MAX_SURVIVAL_RATE = 0.25
 
 MUTATIONS: list[tuple[str, str, str]] = [
     ("flip_lt_to_gt", r"(?<!<)<(?!=)", ">"),
+    ("flip_le_to_gt", r"≤", ">"),
     ("flip_eq_to_ne", r"(?<![!<>:=])=(?![=>])", "≠"),
+    ("flip_ne_to_eq", r"≠", "="),
     ("flip_true_to_false", r"\btrue\b", "false"),
     ("flip_false_to_true", r"\bfalse\b", "true"),
 ]
 
-_THM_RE = re.compile(r"(theorem\s+\S+[\s\S]*?:\s*)([\s\S]*?)(\s*:=)")
+_THM_RE = re.compile(r"(theorem\s+(\S+)([\s\S]*?):\s*)([\s\S]*?)(\s*:=)")
 
 
-def _generate_mutants(lean_files: list[Path], limit: int = 12) -> list[tuple[str, str]]:
+ENABLE_NAME_LINT = False
+
+_LOGICAL_SYMS = {
+    "∀", "∃", "¬", "→", "↔", "=", "≠", "≤", "<", ">", "≥", "∧", "∨",
+    "let", "if", "then", "else", "fun", "Prop", "Type", "Nat", "Int", "Bool",
+    "true", "false", "Fin", "BitVec", "by", "in",
+}
+
+
+def _rel_head(expr: str) -> str:
+    expr = expr.strip()
+    for sep in ("↔", "=", "≤", "<", "≠", ">", "≥"):
+        if sep in expr:
+            return sep
+    m = re.match(r"\(?([A-Za-z_][A-Za-z0-9_']*)", expr)
+    return m.group(1) if m else "expr"
+
+
+def _non_logical_syms(expr: str) -> set[str]:
+    tokens = set(re.findall(r"[A-Za-z_][A-Za-z0-9_']*", expr))
+    return {t for t in tokens if t not in _LOGICAL_SYMS}
+
+
+def _split_hyps(hyps_text: str) -> list[str]:
+    hyps: list[str] = []
+    depth = 0
+    cur: list[str] = []
+    for ch in hyps_text:
+        if ch in "({[":
+            if depth == 0 and cur:
+                cur = []
+            depth += 1
+            if depth > 1:
+                cur.append(ch)
+        elif ch in ")}]":
+            depth -= 1
+            if depth == 0:
+                hyps.append("".join(cur).strip())
+                cur = []
+            elif depth > 0:
+                cur.append(ch)
+        elif depth > 0:
+            cur.append(ch)
+    return [h for h in hyps if ":" in h]
+
+
+def _lint_theorems(lean_files: list[Path]) -> tuple[int, list[str], list[str]]:
+    examined = 0
+    hyp_hits: list[str] = []
+    name_hits: list[str] = []
+    for f in lean_files:
+        text = f.read_text(encoding="utf-8")
+        for tm in _THM_RE.finditer(text):
+            examined += 1
+            thm_name = tm.group(2)
+            hyps_text = tm.group(3)
+            concl = tm.group(4)
+            line = text[: tm.start()].count("\n") + 1
+
+            # Rule 1: same relation head + >= 2 shared non-logical symbols
+            concl_rel = _rel_head(concl)
+            concl_syms = _non_logical_syms(concl)
+            for h in _split_hyps(hyps_text):
+                h_body = h.split(":", 1)[1].strip()
+                # Strip implications: take consequent after last →
+                if "→" in h_body:
+                    h_body = h_body.rsplit("→", 1)[1].strip()
+                if _rel_head(h_body) == concl_rel:
+                    shared = concl_syms & _non_logical_syms(h_body)
+                    if len(shared) >= 2:
+                        hyp_hits.append(
+                            f"{f.name}:{line}: theorem `{thm_name}` hyp `({h})` shares rel `{concl_rel}` and {sorted(shared)}"
+                        )
+
+            # Rule 2: name tokens in statement (case-insensitive, snake_case split)
+            if ENABLE_NAME_LINT:
+                stmt_lower = (hyps_text + " " + concl).lower()
+                name_tokens = [t for t in thm_name.split("_") if t]
+                missing = [t for t in name_tokens if t.lower() not in stmt_lower]
+                if missing:
+                    name_hits.append(
+                        f"{f.name}:{line}: theorem `{thm_name}` missing name tokens {missing}"
+                    )
+    return examined, hyp_hits, name_hits
+
+
+def _generate_mutants(lean_files: list[Path], limit: int = 200) -> list[tuple[str, str]]:
     mutants: list[tuple[str, str]] = []
     for f in lean_files:
         text = f.read_text(encoding="utf-8")
         if "import Mathlib" in text:
             continue
         for tm in _THM_RE.finditer(text):
-            stmt = tm.group(2)
+            stmt = tm.group(4)
             for name, pat, repl in MUTATIONS:
                 m = re.search(pat, stmt)
                 if m and len(mutants) < limit:
                     mut_stmt = stmt[: m.start()] + repl + stmt[m.end() :]
-                    mutated = text[: tm.start(2)] + mut_stmt + text[tm.end(2) :]
+                    mutated = text[: tm.start(4)] + mut_stmt + text[tm.end(4) :]
                     mutants.append((f"{f.name}:{name}", mutated))
     return mutants
 
@@ -48,13 +136,36 @@ def main() -> int:
         print("LEAN-MUTATION-GATE: skipped (lean not installed)")
         return 77
 
-    lean_files = sorted((ROOT / "pqc_and_formal").glob("*.lean"))
+    pqc_dir = ROOT / "pqc_and_formal"
+    common_lean = pqc_dir / "Common.lean"
+    env = None
+    if common_lean.exists():
+        import os
+        subprocess.run([lean_bin, "-o", str(pqc_dir / "Common.olean"), str(common_lean)], check=True)
+        env = os.environ.copy()
+        env["LEAN_PATH"] = str(pqc_dir) + (os.pathsep + env["LEAN_PATH"] if "LEAN_PATH" in env else "")
+
+    lean_files = sorted(pqc_dir.glob("*.lean"))
+    examined, hyp_hits, name_hits = _lint_theorems(lean_files)
+    for hit in hyp_hits:
+        print(f"LINT-HYP-FAIL: {hit}")
+    for hit in name_hits:
+        print(f"LINT-NAME-FAIL: {hit}")
+    total_flags = len(hyp_hits) + len(name_hits)
+    print(
+        f"LEAN-LINT-GATE {'FAIL' if total_flags else 'PASS'}: "
+        f"examined={examined} theorems, flagged={total_flags} "
+        f"(hyp={len(hyp_hits)}, name={len(name_hits)})"
+    )
+    if total_flags:
+        return 1
+
     standalone: list[Path] = []
     for f in lean_files:
         text = f.read_text(encoding="utf-8")
         if "import Mathlib" in text:
             continue
-        res = subprocess.run([lean_bin, str(f)], capture_output=True, text=True)
+        res = subprocess.run([lean_bin, str(f)], capture_output=True, text=True, env=env)
         assert res.returncode == 0, f"Lean compile failed on {f.name}: {res.stderr}"
         standalone.append(f)
 
@@ -66,7 +177,7 @@ def main() -> int:
             tf.write(mutated_src)
             mut_path = Path(tf.name)
         try:
-            mut_res = subprocess.run([lean_bin, str(mut_path)], capture_output=True, text=True)
+            mut_res = subprocess.run([lean_bin, str(mut_path)], capture_output=True, text=True, env=env)
             if mut_res.returncode != 0:
                 killed += 1
             else:
