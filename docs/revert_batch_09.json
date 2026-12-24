@@ -1,0 +1,186 @@
+{
+  "batch": 9,
+  "range": "241..270 of 286",
+  "items": [
+    {
+      "id": "c831",
+      "file": "challenges/c831_range_proof_missing_lower_bound.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c834",
+      "file": "challenges/c834_plonk_fiat_shamir_missing_public_inputs.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "twin_call"
+    },
+    {
+      "id": "c835",
+      "file": "challenges/c835_bulletproofs_unconstrained_bit_decomposition.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c836",
+      "file": "challenges/c836_ring_signature_missing_key_image_double_spend.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c840",
+      "file": "challenges/c840_plonk_permutation_copy_constraint_missing.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c844",
+      "file": "challenges/c844_zk_hypernova_folding_missing_slack_error_term.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "twin_call"
+    },
+    {
+      "id": "c84",
+      "file": "challenges/c84_tea_xtea_related_key_recovery.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c858",
+      "file": "challenges/c858_groth16_rerandomisation_malleability.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c85",
+      "file": "challenges/c85_feistel_slide_attack_period2.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c860",
+      "file": "challenges/c860_plonk_permutation_missing_copy_constraint.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c862",
+      "file": "challenges/c862_stark_air_missing_boundary_forgery.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c867",
+      "file": "challenges/c867_bulletproofs_unconstrained_bit_decomposition.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c869",
+      "file": "challenges/c869_circom_underconstrained_signal_double_spend.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c86",
+      "file": "challenges/c86_xts_tweak_collision_key_recovery.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c876",
+      "file": "challenges/c876_fiat_shamir_weak_hash_grinding.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c884",
+      "file": "challenges/c884_threshold_eddsa_abort_bias.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c88",
+      "file": "challenges/c88_mmo_hash_fixed_point_collision.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c892",
+      "file": "challenges/c892_shamir_tompa_woll_cheating.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c893",
+      "file": "challenges/c893_paillier_evoting_ballot_stuffing.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c899",
+      "file": "challenges/c899_shamir_degenerate_zero_slope.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c901",
+      "file": "challenges/c901_shamir_unverified_share_cheating.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c904",
+      "file": "challenges/c904_sse_deterministic_trapdoor_frequency_inference.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c913",
+      "file": "challenges/c913_group_signature_revocation_list_bypass.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c914",
+      "file": "challenges/c914_attribute_based_encryption_collusion_test.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c916",
+      "file": "challenges/c916_timelock_puzzle_rsw_missing_phi_wipe.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c921",
+      "file": "challenges/c921_mpc_ot_chou_orlandi_malleability_check.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c924",
+      "file": "challenges/c924_feldman_vss_share_substitution_attack.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c927",
+      "file": "challenges/c927_elgamal_ciphertext_malleability.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c929",
+      "file": "challenges/c929_mpc_beaver_triple_reuse.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c931",
+      "file": "challenges/c931_gg20_mta_abort_bias.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    }
+  ]
+}

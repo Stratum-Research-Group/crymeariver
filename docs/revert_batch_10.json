@@ -1,0 +1,102 @@
+{
+  "batch": 10,
+  "range": "271..286 of 286",
+  "items": [
+    {
+      "id": "c941",
+      "file": "challenges/c941_feldman_vss_commitment_gap.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c942",
+      "file": "challenges/c942_dkg_rogue_key_biasing.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c944",
+      "file": "challenges/c944_paillier_reused_r_plaintext_leak.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c946",
+      "file": "challenges/c946_vdf_wesolowski_small_order.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "twin_call"
+    },
+    {
+      "id": "c953",
+      "file": "challenges/c953_tee_tcb_downgrade.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c954",
+      "file": "challenges/c954_mls_epoch_fork_race.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c95",
+      "file": "challenges/c95_chacha20_2round_diff.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c965",
+      "file": "challenges/c965_ssh_terrapin_prefix_truncation.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c96",
+      "file": "challenges/c96_salsa20_differential_bias_3round_distinguisher.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c971",
+      "file": "challenges/c971_mls_treekem_confirmation_fork.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c972",
+      "file": "challenges/c972_tls13_keyupdate_seq_reset.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c980",
+      "file": "challenges/c980_hpke_export_empty_context_cross_protocol.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "twin_call"
+    },
+    {
+      "id": "c989",
+      "file": "challenges/c989_http3_qpack_compression_breach_sidechannel.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c990",
+      "file": "challenges/c990_grpc_mtls_missing_san_uri_verification.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c992",
+      "file": "challenges/c992_ipsec_ikev2_null_auth_downgrade.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c994",
+      "file": "challenges/c994_asn1_ber_vs_der_signature_malleability.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    }
+  ]
+}
