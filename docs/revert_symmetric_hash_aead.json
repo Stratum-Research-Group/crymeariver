@@ -1,7 +1,7 @@
 {
   "family": "symmetric_hash_aead",
   "total": 40,
-  "executed": 1,
+  "executed": 2,
   "items": [
     {
       "id": "c109",
@@ -11,6 +11,15 @@
       "mitigation_site": "challenges/c109_rc4_systematic_bias_key_recovery.py:55",
       "revert_patch": "rng.randrange(256) -> (rc4_first_byte([3, 255, x] + secret) - x - 6) & 0xFF",
       "success_criterion": "ctrl_false_pos == 0/5 on uniform stream; 5/5 on RC4 FMS weak IVs"
+    },
+    {
+      "id": "c1146",
+      "file": "challenges/c1146_masked_aes_second_order_cpa.py",
+      "class": "two_arm_verified",
+      "revert_kind": "line_removed",
+      "mitigation_site": "challenges/c1146_masked_aes_second_order_cpa.py:53",
+      "revert_patch": "hw((pt ^ k) ^ m ^ m2) -> hw((pt ^ k) ^ m)",
+      "success_criterion": "ctrl_false_pos == 0/5 with 3-share masking; 5/5 when 3rd share m2 is removed"
     }
   ]
 }
