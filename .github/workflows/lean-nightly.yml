@@ -1,0 +1,31 @@
+name: Lean Mutation (Nightly)
+
+on:
+  schedule:
+    - cron: "0 3 * * *"
+  workflow_dispatch:
+
+jobs:
+  lean-mutation-full:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lean 4 via elan
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.33.1
+          echo "$HOME/.elan/bin" >> $GITHUB_PATH
+      - name: Cache pqc_and_formal/.lake (Mathlib v4.33.1)
+        uses: actions/cache@v4
+        with:
+          path: pqc_and_formal/.lake
+          key: lean-lake-${{ runner.os }}-${{ hashFiles('pqc_and_formal/lean-toolchain', 'pqc_and_formal/lake-manifest.json') }}
+      - name: Fetch Mathlib cache and run full mutation gate
+        run: |
+          (cd pqc_and_formal && lake exe cache get)
+          python3 scripts/lean_mutation_gate.py --json reports/lean_mutation_gate_nightly.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lean-mutation-nightly
+          path: reports/lean_mutation_gate_nightly.json
+          if-no-files-found: ignore
