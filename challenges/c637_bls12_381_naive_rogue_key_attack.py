@@ -11,6 +11,7 @@ key cancellation.
 from __future__ import annotations
 
 KIND = "attack"
+SCALE = "toy"
 
 import hashlib
 import secrets

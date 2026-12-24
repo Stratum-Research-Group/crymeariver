@@ -18,6 +18,7 @@ Fix:
 """
 
 KIND = "model"
+SCALE = "toy"
 import sys
 from pathlib import Path
 

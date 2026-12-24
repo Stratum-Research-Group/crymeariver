@@ -6,6 +6,7 @@ Verifies that daily blinded Ed25519 keys `A' = h_period * A` are unlinkable acro
 """
 
 KIND = "model"
+SCALE = "toy"
 import sys
 from pathlib import Path
 

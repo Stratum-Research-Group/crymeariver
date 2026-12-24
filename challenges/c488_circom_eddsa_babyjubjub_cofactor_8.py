@@ -6,6 +6,7 @@ Omitting cofactor-8 clearing on BabyJubjub public keys allows 8 equivalent publi
 """
 
 KIND = "model"
+SCALE = "toy"
 import sys
 from pathlib import Path
 

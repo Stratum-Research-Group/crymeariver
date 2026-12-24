@@ -11,6 +11,7 @@ update equation, an attacker can forge arbitrary leaf-update transitions.
 from __future__ import annotations
 
 KIND = "attack"
+SCALE = "toy"
 
 import secrets
 

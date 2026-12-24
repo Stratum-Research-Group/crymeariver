@@ -6,6 +6,7 @@ Opening `l + 1` concurrent blind Schnorr sessions allows solving a linear ROS sy
 """
 
 KIND = "model"
+SCALE = "toy"
 import sys
 from pathlib import Path
 

@@ -19,6 +19,7 @@ Fix:
 """
 
 KIND = "model"
+SCALE = "toy"
 import hashlib
 import sys
 from pathlib import Path

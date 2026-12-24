@@ -6,6 +6,7 @@ Omitting the initial shift point `P_0` in elliptic-curve Pedersen hashing allows
 """
 
 KIND = "model"
+SCALE = "toy"
 import sys
 from pathlib import Path
 

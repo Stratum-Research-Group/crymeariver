@@ -12,6 +12,7 @@ Control: QROM-secure binding c = H(dom || pk || R || m) rejects forgery (0/5).
 from __future__ import annotations
 
 KIND = "attack"
+SCALE = "toy"
 
 import hashlib
 import sys

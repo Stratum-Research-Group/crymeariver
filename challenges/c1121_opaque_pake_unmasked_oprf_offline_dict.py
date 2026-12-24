@@ -18,6 +18,7 @@ Fix:
 """
 
 KIND = "attack"
+SCALE = "toy"
 import hashlib
 import sys
 from pathlib import Path

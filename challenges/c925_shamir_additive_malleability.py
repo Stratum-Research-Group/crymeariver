@@ -19,6 +19,7 @@ if str(ROOT) not in sys.path:
 from challenges._common import seeded_rng
 
 KIND = "attack"
+SCALE = "toy"
 Q = 1000000289
 P = 2 * Q + 1
 G = 4

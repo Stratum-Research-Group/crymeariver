@@ -6,6 +6,7 @@ Non-canonical low-order points cause consensus splits when one node checks `8*s*
 """
 
 KIND = "model"
+SCALE = "toy"
 import sys
 from pathlib import Path
 
