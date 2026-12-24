@@ -37,7 +37,14 @@
       "revert_patch": "swap CT Montgomery ladder -> pow_mod_vartime",
       "success_criterion": "timing_detection (rounds=60, warmup=8): abs(vuln_t) > 4.5 and bits_matched >= 6/16"
     },
-    {"id": "c1110", "file": "challenges/c1110_hmac_timing.py", "class": "pending"},
+    {
+      "id": "c1110",
+      "file": "challenges/c1110_hmac_timing.py",
+      "class": "two_arm_verified",
+      "mitigation_site": "challenges/c1110_hmac_timing.py:49",
+      "revert_patch": "swap hmac.compare_digest -> naive_eq",
+      "success_criterion": "timing_detection (rounds=100, warmup=20): abs(naive_t) > 4.5; compare_digest median-of-3 does not trigger (|t|>=25.0 and ratio>=1.15)"
+    },
     {
       "id": "c1111",
       "file": "challenges/c1111_ct_memcmp.py",
