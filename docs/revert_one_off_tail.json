@@ -1,7 +1,7 @@
 {
   "family": "one_off_tail",
   "total": 54,
-  "executed": 3,
+  "executed": 4,
   "items": [
     {
       "id": "c1297",
@@ -26,6 +26,15 @@
       "file": "challenges/c298_poly1305_s_carry_wrap_attack.py",
       "class": "not_applicable_kat",
       "reason": "RFC 8439 Section 2.5.2 Poly1305 test vector + carry-wrap formula comparison; not a two-arm attack"
+    },
+    {
+      "id": "c2",
+      "file": "challenges/c2_atbash_involution_break.py",
+      "class": "two_arm_verified",
+      "revert_kind": "line_removed",
+      "mitigation_site": "challenges/c2_atbash_involution_break.py:40",
+      "revert_patch": "c_ct = ChaCha20(...) -> c_ct = ct",
+      "success_criterion": "chacha_ctrl == 0/20 with ChaCha20; 20/20 with Atbash"
     }
   ]
 }
