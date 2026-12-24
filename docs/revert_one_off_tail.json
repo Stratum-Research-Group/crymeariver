@@ -1,7 +1,7 @@
 {
   "family": "one_off_tail",
   "total": 54,
-  "executed": 13,
+  "executed": 14,
   "items": [
     {
       "id": "c1297",
@@ -110,6 +110,15 @@
       "mitigation_site": "challenges/c392_manger_oracle.py:78",
       "revert_patch": "lambda _ct: False -> ge_B_oracle",
       "success_criterion": "uniform_ctrl == 0/5 with uniform-error oracle; 5/5 with ge_B_oracle"
+    },
+    {
+      "id": "c412",
+      "file": "challenges/c412_bleichenbacher.py",
+      "class": "two_arm_verified",
+      "revert_kind": "line_removed",
+      "mitigation_site": "challenges/c412_bleichenbacher.py:113",
+      "revert_patch": "lambda _c: False -> pkcs1_oracle",
+      "success_criterion": "ctrl_recovered == 0 with implicit-rejection oracle; recovered with pkcs1_oracle"
     }
   ]
 }
