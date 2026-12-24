@@ -1,7 +1,7 @@
 {
   "family": "public_key_classic",
   "total": 28,
-  "executed": 23,
+  "executed": 24,
   "items": [
     {
       "id": "c327",
@@ -194,6 +194,15 @@
       "mitigation_site": "challenges/c585_ed25519ph_domain_confusion.py:48",
       "revert_patch": "sig_dom2 = sk.sign(DOM2_PREFIX + digest) -> sk.sign(digest)",
       "success_criterion": "dom2_ctrl == 0/20 with DOM2_PREFIX; 20/20 when prefix removed"
+    },
+    {
+      "id": "c596",
+      "file": "challenges/c596_ecdsa_hnp_4bit_leakage_sweep.py",
+      "class": "two_arm_verified",
+      "revert_kind": "line_removed",
+      "mitigation_site": "challenges/c596_ecdsa_hnp_4bit_leakage_sweep.py:47",
+      "revert_patch": "k1_full = rng.randrange(1, n) -> k1_full = rng.randint(1, 255)",
+      "success_criterion": "ctrl_false_pos == 0/5 with full 48-bit nonce; 5/5 when reverted to short nonce"
     }
   ]
 }
