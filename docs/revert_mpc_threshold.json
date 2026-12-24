@@ -1,7 +1,7 @@
 {
   "family": "mpc_threshold",
   "total": 12,
-  "executed": 7,
+  "executed": 8,
   "items": [
     {
       "id": "c884",
@@ -65,6 +65,15 @@
       "mitigation_site": "challenges/c924_feldman_vss_share_substitution_attack.py:44",
       "revert_patch": "if pow(G, s_sub, P) == (c0 * c1) % P: -> if True:",
       "success_criterion": "ctrl_false_pos == 0/5 with Feldman VSS check; 5/5 when check removed"
+    },
+    {
+      "id": "c929",
+      "file": "challenges/c929_mpc_beaver_triple_reuse.py",
+      "class": "two_arm_verified",
+      "revert_kind": "line_removed",
+      "mitigation_site": "challenges/c929_mpc_beaver_triple_reuse.py:43",
+      "revert_patch": "d2_fresh = (x2 - a2) % Q -> d2_fresh = d2_reused",
+      "success_criterion": "ctrl_false_pos == 0/5 with fresh Beaver triple; 5/5 when reused"
     }
   ]
 }
