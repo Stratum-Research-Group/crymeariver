@@ -1,7 +1,7 @@
 {
   "family": "one_off_tail",
   "total": 54,
-  "executed": 50,
+  "executed": 51,
   "items": [
     {
       "id": "c1297",
@@ -440,6 +440,15 @@
       "mitigation_site": "challenges/c916_timelock_puzzle_rsw_missing_phi_wipe.py:48",
       "revert_patch": "e_bad = pow(2, t_steps, N_RSA) -> pow(2, t_steps, PHI_N)",
       "success_criterion": "ctrl_false_pos == 0/5 without phi(N); 5/5 with leaked phi(N)"
+    },
+    {
+      "id": "c927",
+      "file": "challenges/c927_elgamal_ciphertext_malleability.py",
+      "class": "two_arm_verified",
+      "revert_kind": "line_removed",
+      "mitigation_site": "challenges/c927_elgamal_ciphertext_malleability.py:52",
+      "revert_patch": "if hmac.compare_digest(tag, tag_mal): -> if True:",
+      "success_criterion": "ctrl_false_pos == 0/5 with MAC check; 5/5 when removed"
     }
   ]
 }
