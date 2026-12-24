@@ -1,7 +1,7 @@
 {
   "family": "symmetric_hash_aead",
   "total": 40,
-  "executed": 2,
+  "executed": 3,
   "items": [
     {
       "id": "c109",
@@ -20,6 +20,12 @@
       "mitigation_site": "challenges/c1146_masked_aes_second_order_cpa.py:53",
       "revert_patch": "hw((pt ^ k) ^ m ^ m2) -> hw((pt ^ k) ^ m)",
       "success_criterion": "ctrl_false_pos == 0/5 with 3-share masking; 5/5 when 3rd share m2 is removed"
+    },
+    {
+      "id": "c132",
+      "file": "challenges/c132_sha3_sponge_immunity.py",
+      "class": "demo_no_mitigation",
+      "reason": "tests SHA3-256 immunity only; no vulnerable SHA-256 arm in file (references C22)"
     }
   ]
 }
