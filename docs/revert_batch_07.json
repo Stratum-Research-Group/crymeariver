@@ -1,0 +1,186 @@
+{
+  "batch": 7,
+  "range": "181..210 of 286",
+  "items": [
+    {
+      "id": "c566",
+      "file": "challenges/c566_pohlig_hellman.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c56",
+      "file": "challenges/c56_aes_cbc_chosen_iv_distinguisher.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c570",
+      "file": "challenges/c570_schnorr_rogue_key.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c576",
+      "file": "challenges/c576_ecdsa_cross_user_nonce_reuse.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c577",
+      "file": "challenges/c577_elgamal_small_order_gen.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c584",
+      "file": "challenges/c584_ecdsa_cross_domain_k_reuse.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c585",
+      "file": "challenges/c585_ed25519ph_domain_confusion.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c588",
+      "file": "challenges/c588_batch_verify_rogue_cancellation.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c596",
+      "file": "challenges/c596_ecdsa_hnp_4bit_leakage_sweep.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c59",
+      "file": "challenges/c59_tea_equivalent_keys_property.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c602",
+      "file": "challenges/c602_ecdsa_rfc6979_fault_lattice.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c609",
+      "file": "challenges/c609_invalid_curve_param_recovery.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c616",
+      "file": "challenges/c616_ecdsa_batch_verify_weight_cancellation.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c618",
+      "file": "challenges/c618_x25519_clamp_omission_key_recovery.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c629",
+      "file": "challenges/c629_eip4844_blob_kzg_versioned_hash.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c636",
+      "file": "challenges/c636_zk_kzg_trusted_setup_toxic_waste_tau_forgery.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c638",
+      "file": "challenges/c638_brainpool_a_minus3_jacobian_mismatch_attack.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c640",
+      "file": "challenges/c640_kzg_trusted_setup_tau_leak.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c641",
+      "file": "challenges/c641_kzg_degree_bound_forge_attack.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c643",
+      "file": "challenges/c643_sidh_castryck_decru_full.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c64",
+      "file": "challenges/c64_aes128_5round_impossible_differential.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c653",
+      "file": "challenges/c653_kzg_degree_bound_forgery.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c660",
+      "file": "challenges/c660_pqc_mceliece_gjs_reaction_decoding_failure.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c665",
+      "file": "challenges/c665_hqc_decryption_failure_oracle.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c66",
+      "file": "challenges/c66_aes_invariant_subspace_trail.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c67",
+      "file": "challenges/c67_aes_yoyo_distinguisher.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c689",
+      "file": "challenges/c689_uov_oil_subspace_linearization.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "twin_call"
+    },
+    {
+      "id": "c696",
+      "file": "challenges/c696_mldsa_missing_ctilde_check.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "twin_call"
+    },
+    {
+      "id": "c698",
+      "file": "challenges/c698_kyber_fo_implicit_rejection_oracle.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c69",
+      "file": "challenges/c69_aes128_dfa_piret_quisquater.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    }
+  ]
+}
