@@ -28,5 +28,5 @@ Dated record of methodology and gate changes for `crymeariver` (methodology item
 
 ## 2026-12-24 — Band 1 near-duplicate retirement (`>= 0.85`, no renumbering)
 - **Decision:** Retire 23 unambiguous duplicate challenge files from the 21 clusters at Jaccard `>= 0.85`, keeping the revert-census survivor where one exists and leaving holes in `c1..c1377` (no renumbering). Map recorded in `docs/RETIRED_CHALLENGES.md`.
-- **Held:** `c835` ↔ `c867` (`0.876`) are both in `docs/revert_zk_proofs.json`; held so the `232/276` ratchet does not move silently.
+- **Resolved (`c867` -> `c835`):** Both files were byte-for-byte identical except for ID/seed (`10835` vs `10867`). Retired `c867`, removed its row from `docs/revert_zk_proofs.json` (`20 -> 19`), and re-baselined `scripts/revert_census_ratchet.py` to `231/275` (`line_removed=231, twin_call=0`).
 - **Pending:** Band 2 (`0.75..0.85`, 63 pairs) requires hand-read against primitive, technique, and pass condition before quoting any final de-duplicated suite count (current headline remains `1377`, de-duplicated count pending).

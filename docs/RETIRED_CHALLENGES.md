@@ -2,7 +2,7 @@
 
 No renumbering is performed. Holes remain in `c1..c1377` so existing references and the revert census remain valid.
 
-## Band 1: Jaccard >= 0.85 (23 retired, 1 census-conflict held)
+## Band 1: Jaccard >= 0.85 (24 retired, 0 held)
 
 | Retired | Survivor | Reason |
 |---|---|---|
@@ -29,9 +29,7 @@ No renumbering is performed. Holes remain in `c1..c1377` so existing references 
 | `c940` | `c901` | Shamir share substitution cheating (census survivor `c901`) |
 | `c937` | `c903` | Chou-Orlandi OT missing sender check |
 | `c934` | `c920` | MuSig2/FROST rogue-key aggregation |
-
-### Held for census decision
-- `c835` ↔ `c867` (Bulletproofs unconstrained bit decomposition, Jaccard `0.876`): **both** are in `docs/revert_zk_proofs.json`; left in place so the `232/276` ratchet does not move silently.
+| `c867` | `c835` | Bulletproofs unconstrained bit decomposition (byte-for-byte duplicate; census re-baselined to `231/275`) |
 
 ## Band 2: Jaccard 0.75..0.85
 - Pending hand-read (63 nominated pairs). Do not quote a final de-duplicated suite count until both bands are resolved; current headline remains `1377` (de-duplicated count pending).

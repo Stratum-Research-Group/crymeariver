@@ -27,10 +27,10 @@ FAMILIES = [
     "hardware_tee_fault",
 ]
 
-MIN_VERIFIED = 232
+MIN_VERIFIED = 231
 MAX_VACUOUS = 0
 MAX_TWIN_CALL = 0
-EXPECTED_TOTAL = 276
+EXPECTED_TOTAL = 275
 
 
 def main() -> int:
