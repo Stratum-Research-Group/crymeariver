@@ -1,0 +1,15 @@
+{
+  "batch": 1,
+  "range": "1..20 of 286",
+  "intact_3_seed_pass": "20/20",
+  "items": [
+    {
+      "id": "c1000",
+      "file": "challenges/c1000_mls_treekem_unmerged_leaf_desync_attack.py",
+      "class": "two_arm_verified",
+      "mitigation_site": "challenges/c1000_mls_treekem_unmerged_leaf_desync_attack.py:16",
+      "revert_patch": "hashlib.sha256(tree_root + repr(sorted(unmerged)).encode()).digest() -> hashlib.sha256(tree_root).digest()",
+      "success_criterion": "guarded_sync is False with unmerged bound; True when omitted"
+    }
+  ]
+}
