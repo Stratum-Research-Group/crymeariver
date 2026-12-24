@@ -1,7 +1,7 @@
 {
   "family": "nonce_rng_entropy",
   "total": 21,
-  "executed": 16,
+  "executed": 17,
   "items": [
     {
       "id": "c103",
@@ -143,6 +143,15 @@
       "mitigation_site": "challenges/c481_schnorr_partial_nonce_coppersmith.py:47",
       "revert_patch": "s1_rand = rng.randrange(1, q) -> s1_rand = s1",
       "success_criterion": "ctrl_false_pos == 0/5 with random s1_rand; 5/5 with leaked-LSB s1"
+    },
+    {
+      "id": "c526",
+      "file": "challenges/c526_ecdsa_public_only_nonce.py",
+      "class": "two_arm_verified",
+      "revert_kind": "line_removed",
+      "mitigation_site": "challenges/c526_ecdsa_public_only_nonce.py:48",
+      "revert_patch": "k_rfc = hmac.new(d, msg, ...) -> k_rfc = k_pub",
+      "success_criterion": "recovered_rfc6979 == 0/20 with HMAC(d, msg); 20/20 with public k_pub"
     }
   ]
 }
