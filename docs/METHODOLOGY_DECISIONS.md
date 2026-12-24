@@ -28,5 +28,6 @@ Dated record of methodology and gate changes for `crymeariver` (methodology item
 
 ## 2026-12-24 — Band 1 near-duplicate retirement (`>= 0.85`, no renumbering)
 - **Decision:** Retire 23 unambiguous duplicate challenge files from the 21 clusters at Jaccard `>= 0.85`, keeping the revert-census survivor where one exists and leaving holes in `c1..c1377` (no renumbering). Map recorded in `docs/RETIRED_CHALLENGES.md`.
-- **Resolved (`c867` -> `c835`):** Both files were byte-for-byte identical except for ID/seed (`10835` vs `10867`). Retired `c867`, removed its row from `docs/revert_zk_proofs.json` (`20 -> 19`), and re-baselined `scripts/revert_census_ratchet.py` to `231/275` (`line_removed=231, twin_call=0`).
+- **Resolved (`c867` -> `c835`):** Both files were byte-for-byte identical except for ID/seed (`10835` vs `10867`). Retired `c867`, removed its row from `docs/revert_zk_proofs.json` (`20 -> 19`), folded seed `10867` into `c835` (`seeds = (10835, 10867)`), and re-baselined `scripts/revert_census_ratchet.py` to `231/275` (`line_removed=231, twin_call=0`).
+- **Seed-union rule:** Where two merged challenges differ only in RNG seed, the merge is a seed union in the survivor rather than dropping the retired file's draw (applies to Band 2).
 - **Pending:** Band 2 (`0.75..0.85`, 63 pairs) requires hand-read against primitive, technique, and pass condition before quoting any final de-duplicated suite count (current headline remains `1377`, de-duplicated count pending).
