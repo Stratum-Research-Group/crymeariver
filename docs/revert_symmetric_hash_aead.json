@@ -1,7 +1,7 @@
 {
   "family": "symmetric_hash_aead",
   "total": 40,
-  "executed": 39,
+  "executed": 40,
   "items": [
     {
       "id": "c109",
@@ -344,6 +344,15 @@
       "mitigation_site": "challenges/c95_chacha20_2round_diff.py:70",
       "revert_patch": "chacha_block(st1/st2, 10) -> chacha_block(st1/st2, 1)",
       "success_criterion": "dist_20r_ctrl == 0/5 with 20-round ChaCha20; 5/5 when reverted to 2-round ChaCha20"
+    },
+    {
+      "id": "c96",
+      "file": "challenges/c96_salsa20_differential_bias_3round_distinguisher.py",
+      "class": "two_arm_verified",
+      "revert_kind": "line_removed",
+      "mitigation_site": "challenges/c96_salsa20_differential_bias_3round_distinguisher.py:74",
+      "revert_patch": "salsa_rounds(s1/s2, rounds=20) -> salsa_rounds(s1/s2, rounds=1)",
+      "success_criterion": "full_bias_hits == 0/200 with 20-round Salsa20; 200/200 when reverted to 1-round Salsa20"
     }
   ]
 }
