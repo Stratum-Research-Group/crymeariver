@@ -1,7 +1,7 @@
 {
   "family": "constant_time_sidechannel",
   "total": 16,
-  "executed": 3,
+  "executed": 4,
   "items": [
     {
       "id": "c1055",
@@ -20,6 +20,12 @@
       "file": "challenges/c1085_ct_gf256_aes_mul.py",
       "class": "not_applicable_kat",
       "reason": "exhaustive differential conformance check of C++20 ct_gf256_mul kernel vs Python reference; not an attack"
+    },
+    {
+      "id": "c1086",
+      "file": "challenges/c1086_ct_chacha20_quarter_round.py",
+      "class": "not_applicable_kat",
+      "reason": "RFC 8439 test vector + differential check of C++20 ct_chacha20_qr kernel; not an attack"
     }
   ]
 }
