@@ -1,0 +1,13 @@
+{
+  "family": "public_key_classic",
+  "total": 28,
+  "executed": 1,
+  "items": [
+    {
+      "id": "c327",
+      "file": "challenges/c327_accumulators_rsa_missing_coprime_poe.py",
+      "class": "demo_no_mitigation",
+      "reason": "checks only pow(wit, 7, N) == acc and pow(wit, 11, N) != acc; no PoE-omission forgery or two-arm comparison"
+    }
+  ]
+}
