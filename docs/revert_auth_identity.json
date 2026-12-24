@@ -1,7 +1,7 @@
 {
   "family": "auth_identity",
   "total": 8,
-  "executed": 6,
+  "executed": 7,
   "items": [
     {
       "id": "c1148",
@@ -53,6 +53,15 @@
       "mitigation_site": "challenges/c191_jwt_key_confusion.py:46",
       "revert_patch": "allowlist = {\"RS256\"} -> allowlist = {\"RS256\", \"none\", \"HS256\"}",
       "success_criterion": "strict_ctrl == 0/2 with RS256 allowlist; 2/2 when alg:none/HS256 allowed"
+    },
+    {
+      "id": "c226",
+      "file": "challenges/c226_jwt_jku_ssrf_jwk_injection_attack.py",
+      "class": "two_arm_verified",
+      "revert_kind": "line_removed",
+      "mitigation_site": "challenges/c226_jwt_jku_ssrf_jwk_injection_attack.py:17",
+      "revert_patch": "if \"jwk\" in hdr or \"jku\" in hdr: return False -> pass",
+      "success_criterion": "evil_hdr rejected with jwk/jku check; accepted when removed"
     }
   ]
 }
