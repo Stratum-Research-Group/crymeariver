@@ -49,22 +49,26 @@ def shor_factor(n: int, rng) -> tuple[int, int] | None:
 
 
 def main() -> dict[str, int]:
-    rng = seeded_rng(10682)
+    seeds = (10682, 10709)
     semiprimes = [15, 21, 35, 77, 143]
     primes = [17, 23, 37, 79, 149]
+    total_semi = len(semiprimes) * len(seeds)
+    total_prime = len(primes) * len(seeds)
     recovered = 0
     ctrl_false_pos = 0
 
-    for n_semi, n_prime in zip(semiprimes, primes):
-        res = shor_factor(n_semi, rng)
-        if res is not None and res[0] * res[1] == n_semi:
-            recovered += 1
-        if shor_factor(n_prime, rng) is not None:
-            ctrl_false_pos += 1
+    for seed in seeds:
+        rng = seeded_rng(seed)
+        for n_semi, n_prime in zip(semiprimes, primes):
+            res = shor_factor(n_semi, rng)
+            if res is not None and res[0] * res[1] == n_semi:
+                recovered += 1
+            if shor_factor(n_prime, rng) is not None:
+                ctrl_false_pos += 1
 
-    assert recovered == len(semiprimes), f"expected {len(semiprimes)}/{len(semiprimes)}, got {recovered}"
-    assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{len(primes)}"
-    print(f"C682 Shor and Resources: recovered={recovered}/{len(semiprimes)}, ctrl={ctrl_false_pos}/{len(primes)} PASS")
+    assert recovered == total_semi, f"expected {total_semi}/{total_semi}, got {recovered}"
+    assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{total_prime}"
+    print(f"C682 Shor and Resources: recovered={recovered}/{total_semi}, ctrl={ctrl_false_pos}/{total_prime} PASS")
     return {"recovered": recovered, "ctrl": ctrl_false_pos}
 
 
