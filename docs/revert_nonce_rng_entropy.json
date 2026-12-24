@@ -1,7 +1,7 @@
 {
   "family": "nonce_rng_entropy",
   "total": 21,
-  "executed": 17,
+  "executed": 18,
   "items": [
     {
       "id": "c103",
@@ -152,6 +152,15 @@
       "mitigation_site": "challenges/c526_ecdsa_public_only_nonce.py:48",
       "revert_patch": "k_rfc = hmac.new(d, msg, ...) -> k_rfc = k_pub",
       "success_criterion": "recovered_rfc6979 == 0/20 with HMAC(d, msg); 20/20 with public k_pub"
+    },
+    {
+      "id": "c527",
+      "file": "challenges/c527_vm_fork_prng_ecdsa_reuse.py",
+      "class": "two_arm_verified",
+      "revert_kind": "line_removed",
+      "mitigation_site": "challenges/c527_vm_fork_prng_ecdsa_reuse.py:50",
+      "revert_patch": "k2_re = random.Random(vm_seed ^ ...) -> k2_re = k1",
+      "success_criterion": "recovered_reseeded == 0/20 with re-seeded PRNG; 20/20 with reused k1"
     }
   ]
 }
