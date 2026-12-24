@@ -1,7 +1,7 @@
 {
   "family": "nonce_rng_entropy",
   "total": 21,
-  "executed": 1,
+  "executed": 2,
   "items": [
     {
       "id": "c103",
@@ -11,6 +11,15 @@
       "mitigation_site": "challenges/c103_truncated_lcg_crack.py:63",
       "revert_patch": "c0, c1, c_next = secrets.randbits(32) -> o0, o1, future_true[0]",
       "success_criterion": "csprng_ctrl == 0/10 with CSPRNG outputs; 10/10 when reverted to LCG outputs"
+    },
+    {
+      "id": "c105",
+      "file": "challenges/c105_xorshift32_state_inversion.py",
+      "class": "two_arm_verified",
+      "revert_kind": "line_removed",
+      "mitigation_site": "challenges/c105_xorshift32_state_inversion.py:70",
+      "revert_patch": "c1, c2 = secrets.randbits(32) -> c1, c2 = s0, out1",
+      "success_criterion": "csprng_ctrl == 0/20 with CSPRNG outputs; 20/20 when reverted to xorshift32"
     }
   ]
 }
