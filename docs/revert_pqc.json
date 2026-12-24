@@ -1,7 +1,7 @@
 {
   "family": "pqc",
   "total": 17,
-  "executed": 14,
+  "executed": 15,
   "items": [
     {
       "id": "c478",
@@ -128,6 +128,12 @@
       "mitigation_site": "challenges/c753_mldsa_ctilde_omission_forgery.py:32",
       "revert_patch": "return hmac.compare_digest(c_tilde, expected_c_tilde) -> return True",
       "success_criterion": "ctrl_false_pos == 0/5 with c_tilde check; 5/5 when check removed"
+    },
+    {
+      "id": "c756",
+      "file": "challenges/c756_ntru_hybrid_mitm_lattice.py",
+      "class": "demo_no_mitigation",
+      "reason": "control merely passes shifted target outside sparse space; no toggleable defence"
     }
   ]
 }
