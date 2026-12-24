@@ -58,6 +58,14 @@
       "mitigation_site": "challenges/c1021_quic_version_negotiation_downgrade.py:45",
       "revert_patch": "accept_vn_strict(...) -> accept_vn_vuln(chosen_ver, supported)",
       "success_criterion": "ctrl_false_pos == 0/5 with authenticated version_information; 5/5 when reverted"
+    },
+    {
+      "id": "c1022",
+      "file": "challenges/c1022_noise_kci_static_compromise.py",
+      "class": "two_arm_verified",
+      "mitigation_site": "challenges/c1022_noise_kci_static_compromise.py:58",
+      "revert_patch": "omit dh(e_r, S_i) from k_resp_se (revert to k_resp_es)",
+      "success_criterion": "ctrl_false_pos == 0/5 with se mixed; 5/5 when omitted"
     }
   ]
 }
