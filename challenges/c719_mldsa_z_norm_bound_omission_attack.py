@@ -32,23 +32,26 @@ def verify_strict(z: int, a: int, target: int) -> bool:
 
 
 def main() -> dict[str, int]:
-    rng = seeded_rng(10719)
-    trials = 5
+    seeds = (10719, 10735)
+    trials_per_seed = 5
+    trials = trials_per_seed * len(seeds)
     recovered = 0
     ctrl_false_pos = 0
 
-    for _ in range(trials):
-        a = rng.randrange(2, Q)
-        target = rng.randrange(2, Q)
-        z_forged = (target * pow(a, -1, Q)) % Q
-        while z_forged < BOUND:
+    for seed in seeds:
+        rng = seeded_rng(seed)
+        for _ in range(trials_per_seed):
             a = rng.randrange(2, Q)
+            target = rng.randrange(2, Q)
             z_forged = (target * pow(a, -1, Q)) % Q
+            while z_forged < BOUND:
+                a = rng.randrange(2, Q)
+                z_forged = (target * pow(a, -1, Q)) % Q
 
-        if verify_vuln(z_forged, a, target):
-            recovered += 1
-        if verify_strict(z_forged, a, target):
-            ctrl_false_pos += 1
+            if verify_vuln(z_forged, a, target):
+                recovered += 1
+            if verify_strict(z_forged, a, target):
+                ctrl_false_pos += 1
 
     assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
     assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"

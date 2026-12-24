@@ -29,7 +29,7 @@ def h_challenge(data: bytes) -> int:
 
 
 def main() -> dict[str, int]:
-    seeds = (10839, 10844)
+    seeds = (10839, 10844, 10871)
     trials_per_seed = 5
     trials = trials_per_seed * len(seeds)
     recovered = 0
