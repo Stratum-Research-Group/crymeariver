@@ -1,7 +1,7 @@
 {
   "family": "stream_prng_crc",
   "total": 6,
-  "executed": 1,
+  "executed": 2,
   "items": [
     {
       "id": "c115",
@@ -11,6 +11,15 @@
       "mitigation_site": "challenges/c115_trivium_cube_attack_iv_recovery.py:45",
       "revert_patch": "range(8) -> range(4)",
       "success_criterion": "ctrl_false_pos == 0/5 with full 3D cube; non-zero with 2D cube"
+    },
+    {
+      "id": "c118",
+      "file": "challenges/c118_a5_2_ciphertext_only_break.py",
+      "class": "two_arm_verified",
+      "revert_kind": "line_removed",
+      "mitigation_site": "challenges/c118_a5_2_ciphertext_only_break.py:61",
+      "revert_patch": "bad_rhs = random -> bad_rhs = rhs",
+      "success_criterion": "ctrl_false_pos == 0/5 with inconsistent RHS; 5/5 with consistent RHS"
     }
   ]
 }
