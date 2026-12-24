@@ -5,7 +5,14 @@
     {"id": "c1371", "file": "challenges/c1371_frodokem_reconciliation_oracle.py", "class": "two_arm_verified", "upstream": "liboqs"},
     {"id": "c1373", "file": "challenges/c1373_threshold_mldsa_abort_bias.py", "class": "two_arm_verified", "upstream": "mldsa-native"},
     {"id": "c1380", "file": "challenges/c1380_uov_oil_subspace_linearization.py", "class": "two_arm_verified", "upstream": "pqov"},
-    {"id": "c1060", "file": "challenges/c1060_ct_sbox_lookup.py", "class": "pending"},
+    {
+      "id": "c1060",
+      "file": "challenges/c1060_ct_sbox_lookup.py",
+      "class": "two_arm_verified",
+      "mitigation_site": "libcrypto_kernels.so:c_sbox_ct_lookup",
+      "revert_patch": "swap sbox_ct_lookup -> early-exit _leaky_sbox_ns",
+      "success_criterion": "timing_detection (n_samples=2000): leaky_t > 60.0; CT median-of-3 dudect_sbox_t(10000) < 60.0"
+    },
     {
       "id": "c1062",
       "file": "challenges/c1062_ct_cswap_u64.py",
