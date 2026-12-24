@@ -1,0 +1,13 @@
+{
+  "family": "protocol_handshake",
+  "total": 10,
+  "executed": 1,
+  "items": [
+    {
+      "id": "c241",
+      "file": "challenges/c241_scrypt_tmto_downgrade.py",
+      "class": "demo_no_mitigation",
+      "reason": "control uses random 16-byte target instead of stronger scrypt N; no toggleable KDF cost parameter"
+    }
+  ]
+}
