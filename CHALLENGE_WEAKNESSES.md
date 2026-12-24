@@ -2125,14 +2125,14 @@
 | `C1368` | `c1368_lora_adapter_sleeper_backdoor_attack.py` | `web3_supply_ai` | `attack` | `library` | `self_check` | C1368: LoRA adapter sleeper backdoor vs Ed25519 weight-hash + norm guard. |
 | `C1369` | `c1369_rowhammer_bitflip_key_fault.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C1369 [MODEL]: Rowhammer Bit-Flip Fault on Key Schedule (CRC/MAC Integrity). |
 | `C1370` | `c1370_mcp_sampling_elicitation_exfil.py` | `web3_supply_ai` | `model` | `self-built` | `self_check` | C1370: MCP sampling/elicitation prompt exfiltration guard. |
-| `C1371` | `c1371_frodokem_reconciliation_oracle.py` | `general` | `model` | `self-built` | `self_check` | C1371: FrodoKEM Reconciliation Failure / Decryption-Failure Oracle Attack |
+| `C1371` | `c1371_frodokem_reconciliation_oracle.py` | `general` | `model` | `self-built` | `self_check` | C1371: liboqs FrodoKEM-640-AES FO Validity-Oracle Bypass |
 | `C1372` | `c1372_pq_vrf_unverified_proof.py` | `general` | `model` | `self-built` | `self_check` | C1372: PQ-VRF Unverified Proof Output-Equivocation Attack |
-| `C1373` | `c1373_threshold_mldsa_abort_bias.py` | `general` | `attack` | `library` | `self_check` | C1373: ML-DSA-44 Signature Malleability / Abort-Bias Attack (dilithium-py) |
+| `C1373` | `c1373_threshold_mldsa_abort_bias.py` | `general` | `attack` | `library` | `self_check` | C1373: mldsa-native (PQ Code Package) Signature Verification Bypass |
 | `C1374` | `c1374_sparse_lpn_linearization.py` | `general` | `model` | `self-built` | `self_check` | C1374: Sparse-LPN Low-Weight Parity Linearization Attack |
 | `C1375` | `c1375_bitcoin_hybrid_shrincs_bypass.py` | `general` | `model` | `self-built` | `self_check` | C1375: Bitcoin Hybrid P-521 + SHRINCS Single-Leg Spend Bypass |
 | `C1376` | `c1376_pq_zcash_nullifier_linkability.py` | `general` | `model` | `self-built` | `self_check` | C1376: PQ-Zcash Shielded Nullifier Cross-Pool Linkability Attack |
 | `C1377` | `c1377_hash_based_ppss_share_forgery.py` | `general` | `model` | `self-built` | `self_check` | C1377: Hash-Based PPSS Share Forgery Attack |
 | `C1378` | `c1378_threshold_mpcith_view_equivocation.py` | `general` | `model` | `self-built` | `self_check` | C1378: Threshold MPC-in-the-Head View Equivocation Attack |
 | `C1379` | `c1379_fast_hash_to_group_non_ct_swu.py` | `general` | `model` | `self-built` | `self_check` | C1379: Fast P-384/P-521 Hash-to-Group Non-CT Try-and-Increment Timing Leak |
-| `C1380` | `c1380_uov_oil_subspace_linearization.py` | `general` | `model` | `self-built` | `self_check` | C1380: UOV Oil-Subspace Linearization Key-Recovery Attack |
+| `C1380` | `c1380_uov_oil_subspace_linearization.py` | `general` | `model` | `self-built` | `self_check` | C1380: pqov (UOV) Signature Verification Bypass (Real C Revert) |
 <!-- END GENERATED REGISTRY INDEX -->
