@@ -1,7 +1,7 @@
 {
   "family": "constant_time_sidechannel",
   "total": 16,
-  "executed": 15,
+  "executed": 16,
   "items": [
     {
       "id": "c1055",
@@ -110,6 +110,15 @@
       "mitigation_site": "challenges/c555_branchy_montgomery_ladder_leak_attack.py:39",
       "revert_patch": "trace.append(\"MS\") -> trace.append(\"S\" if bit == \"0\" else \"SM\")",
       "success_criterion": "ct_leak_diffs == 0 with uniform MS trace; >0 when branch exposed"
+    },
+    {
+      "id": "c989",
+      "file": "challenges/c989_http3_qpack_compression_breach_sidechannel.py",
+      "class": "two_arm_verified",
+      "revert_kind": "line_removed",
+      "mitigation_site": "challenges/c989_http3_qpack_compression_breach_sidechannel.py:36",
+      "revert_patch": "len(secret + prefix_match) < len(secret + prefix_miss) -> len(zlib.compress(...)) < len(zlib.compress(...))",
+      "success_criterion": "ctrl_false_pos == 0/5 with compression disabled; 5/5 with zlib compression"
     }
   ]
 }
