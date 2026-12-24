@@ -1,0 +1,186 @@
+{
+  "batch": 6,
+  "range": "151..180 of 286",
+  "items": [
+    {
+      "id": "c43",
+      "file": "challenges/c43_openpgp_efail_cfb_malleability_gadget.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c441",
+      "file": "challenges/c441_roca_fingerprint_bloom_1e5.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c450",
+      "file": "challenges/c450_babai_cvp.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c464",
+      "file": "challenges/c464_coppersmith_bivariate_resultant_vs_groebner.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c472",
+      "file": "challenges/c472_hidden_subset_sum_nguyen_stern.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c474",
+      "file": "challenges/c474_truncated_lcg_cvp_state_recovery.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c478",
+      "file": "challenges/c478_ntru_overstretched_dimension_sweep.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c481",
+      "file": "challenges/c481_schnorr_partial_nonce_coppersmith.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c487",
+      "file": "challenges/c487_secp256r1_invalid_point_infinity_bypass.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "twin_call"
+    },
+    {
+      "id": "c48",
+      "file": "challenges/c48_aes_cbc_iv_equals_key.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c493",
+      "file": "challenges/c493_pqxdh_opk_exhaustion_downgrade.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c501",
+      "file": "challenges/c501_forward_secrecy_ecdhe.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c502",
+      "file": "challenges/c502_ed25519_batch_verify.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c515",
+      "file": "challenges/c515_ecdsa_low_r_grinding_distinguisher.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c517",
+      "file": "challenges/c517_mov_supersingular_ecdlp.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c51",
+      "file": "challenges/c51_ctr_many_time_pad_crack.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c523",
+      "file": "challenges/c523_dh_logjam_precomputation.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c526",
+      "file": "challenges/c526_ecdsa_public_only_nonce.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c527",
+      "file": "challenges/c527_vm_fork_prng_ecdsa_reuse.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c528",
+      "file": "challenges/c528_ed25519_noncanonical_r_encoding.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c536",
+      "file": "challenges/c536_ecdsa_polynonce_quadratic_relation_recovery.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c540",
+      "file": "challenges/c540_dsks_ecdsa_public_key_recovery_claim.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "twin_call"
+    },
+    {
+      "id": "c542",
+      "file": "challenges/c542_tls_logjam_512bit_export_dh_downgrade.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c544",
+      "file": "challenges/c544_x25519_all_zero_shared_secret_check.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c54",
+      "file": "challenges/c54_aes_ofb_iv_reuse.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c555",
+      "file": "challenges/c555_branchy_montgomery_ladder_leak_attack.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c556",
+      "file": "challenges/c556_ed25519_small_order_malleability_attack.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c557",
+      "file": "challenges/c557_x25519_all_zero_shared_secret_attack.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c560",
+      "file": "challenges/c560_ed25519ph_pure_domain_confusion_attack.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    },
+    {
+      "id": "c561",
+      "file": "challenges/c561_ecdsa_zero_r_s_check_omission_attack.py",
+      "class": "pending_revert_patch",
+      "revert_kind": "line_removed"
+    }
+  ]
+}
