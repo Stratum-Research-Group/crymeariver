@@ -1,7 +1,7 @@
 {
   "family": "nonce_rng_entropy",
   "total": 21,
-  "executed": 9,
+  "executed": 10,
   "items": [
     {
       "id": "c103",
@@ -80,6 +80,15 @@
       "mitigation_site": "challenges/c243_hkdf_salt_omission_cross_protocol.py:39",
       "revert_patch": "salt_dom = b\"proto-v2:\" + ... -> salt_dom = bytes(32)",
       "success_criterion": "ctrl_false_pos == 0/5 with domain-separated salt; 5/5 with zero salt"
+    },
+    {
+      "id": "c251",
+      "file": "challenges/c251_chacha20_nonce_reuse.py",
+      "class": "two_arm_verified",
+      "revert_kind": "line_removed",
+      "mitigation_site": "challenges/c251_chacha20_nonce_reuse.py:38",
+      "revert_patch": "ct2_u = chacha20_enc(key, os.urandom(16), pt2) -> chacha20_enc(key, nonce, pt2)",
+      "success_criterion": "unique_ctrl == 0/50 with unique nonce; 50/50 when nonce reused"
     }
   ]
 }
