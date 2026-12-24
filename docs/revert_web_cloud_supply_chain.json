@@ -1,7 +1,7 @@
 {
   "family": "web_cloud_supply_chain",
   "total": 14,
-  "executed": 7,
+  "executed": 8,
   "items": [
     {
       "id": "c1196",
@@ -56,6 +56,12 @@
       "mitigation_site": "challenges/c1279_websocket_cswsh_origin_bypass.py:16",
       "revert_patch": "return origin in allowlist and csrf_ok -> return True",
       "success_criterion": "evil origin rejected with allowlist+CSRF check; accepted when removed"
+    },
+    {
+      "id": "c1283",
+      "file": "challenges/c1283_redos_catastrophic_backtracking.py",
+      "class": "demo_no_mitigation",
+      "reason": "checks only safe_re = ^a+$ on two strings; no ReDoS pattern or attack arm"
     }
   ]
 }
