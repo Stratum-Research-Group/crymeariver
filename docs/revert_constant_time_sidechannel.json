@@ -1,7 +1,7 @@
 {
   "family": "constant_time_sidechannel",
   "total": 16,
-  "executed": 11,
+  "executed": 12,
   "items": [
     {
       "id": "c1055",
@@ -74,6 +74,15 @@
       "file": "challenges/c1191_spectre_v1_secret_branch.py",
       "class": "demo_no_mitigation",
       "reason": "single-arm safe_masked_lookup test; no speculative OOB leak arm"
+    },
+    {
+      "id": "c1341",
+      "file": "challenges/c1341_spectre_v1_bounds_bypass_attack.py",
+      "class": "two_arm_verified",
+      "revert_kind": "line_removed",
+      "mitigation_site": "challenges/c1341_spectre_v1_bounds_bypass_attack.py:34",
+      "revert_patch": "safe_idx = 4 & (public_len - 1) -> safe_idx = 4",
+      "success_criterion": "safe_ctrl_leaked is False with index masking; True when mask removed"
     }
   ]
 }
