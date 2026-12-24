@@ -1,7 +1,7 @@
 {
   "family": "symmetric_hash_aead",
   "total": 40,
-  "executed": 5,
+  "executed": 6,
   "items": [
     {
       "id": "c109",
@@ -44,6 +44,15 @@
       "mitigation_site": "challenges/c1377_hash_based_ppss_share_forgery.py:42",
       "revert_patch": "hmac.compare_digest(hashlib.sha256(b\"ppss-srv1:\" + s_forged).digest(), commit) -> True",
       "success_criterion": "ctrl_false_pos == 0/5 with share commitment check; 5/5 when bypassed"
+    },
+    {
+      "id": "c151",
+      "file": "challenges/c151_hash_domain_suffix_extension_attack.py",
+      "class": "two_arm_verified",
+      "revert_kind": "line_removed",
+      "mitigation_site": "challenges/c151_hash_domain_suffix_extension_attack.py:28",
+      "revert_patch": "drop len(a)/len(b) prefixes in h_len_prefixed (a + b)",
+      "success_criterion": "guarded_collision is False with length prefixes; True when dropped"
     }
   ]
 }
