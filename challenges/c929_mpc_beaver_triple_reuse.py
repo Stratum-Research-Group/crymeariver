@@ -24,26 +24,29 @@ Q = 1000000289
 
 
 def main() -> dict[str, int]:
-    rng = seeded_rng(10929)
-    trials = 5
+    seeds = (10883, 10929)
+    trials_per_seed = 5
+    trials = trials_per_seed * len(seeds)
     recovered = 0
     ctrl_false_pos = 0
 
-    for _ in range(trials):
-        x1 = rng.randrange(1, Q)
-        x2 = rng.randrange(1, Q)
-        a1 = rng.randrange(1, Q)
-        d1 = (x1 - a1) % Q
-        d2_reused = (x2 - a1) % Q
-        if (d1 - d2_reused) % Q == (x1 - x2) % Q:
-            recovered += 1
+    for seed in seeds:
+        rng = seeded_rng(seed)
+        for _ in range(trials_per_seed):
+            x1 = rng.randrange(1, Q)
+            x2 = rng.randrange(1, Q)
+            a1 = rng.randrange(1, Q)
+            d1 = (x1 - a1) % Q
+            d2_reused = (x2 - a1) % Q
+            if (d1 - d2_reused) % Q == (x1 - x2) % Q:
+                recovered += 1
 
-        a2 = rng.randrange(1, Q)
-        while a2 == a1:
             a2 = rng.randrange(1, Q)
-        d2_fresh = (x2 - a2) % Q
-        if (d1 - d2_fresh) % Q == (x1 - x2) % Q:
-            ctrl_false_pos += 1
+            while a2 == a1:
+                a2 = rng.randrange(1, Q)
+            d2_fresh = (x2 - a2) % Q
+            if (d1 - d2_fresh) % Q == (x1 - x2) % Q:
+                ctrl_false_pos += 1
 
     assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
     assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"

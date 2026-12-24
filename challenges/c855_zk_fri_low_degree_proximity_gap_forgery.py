@@ -25,7 +25,7 @@ def fri_soundness_weak(num_queries: int, bits_per_query: int = 2, target_bits: i
 
 
 def main() -> dict[str, int]:
-    seeds = (10855, 10864)
+    seeds = (10829, 10855, 10864)
     trials_per_seed = 5
     trials = trials_per_seed * len(seeds)
     recovered = 0
