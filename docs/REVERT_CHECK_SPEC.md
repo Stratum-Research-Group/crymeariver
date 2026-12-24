@@ -12,7 +12,8 @@ Each participating challenge declares three fields:
 - **`two_arm_verified` (PASS):**
   - *Mitigation present:* attack fails for the stated reason.
   - *Mitigation reverted:* attack succeeds across **3 distinct seeds** and satisfies `success_criterion`.
-- **`unmeasured`:** mitigation lives in an upstream library that cannot be patched; counted and listed separately (not a failure).
+- **`demo_no_mitigation`:** attack demonstration with no mitigation arm in the file (out of scope for two-arm revert; counted separately).
+- **`unmeasured_upstream`:** mitigation exists in an upstream library that cannot be patched (real gap to close later; counted separately).
 - **`fail`:** either arm fails its contract.
 
 ## Timing Items (`timing_detection` criterion)
