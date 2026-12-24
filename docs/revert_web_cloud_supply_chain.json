@@ -1,7 +1,7 @@
 {
   "family": "web_cloud_supply_chain",
   "total": 14,
-  "executed": 6,
+  "executed": 7,
   "items": [
     {
       "id": "c1196",
@@ -47,6 +47,15 @@
       "file": "challenges/c1270_evm_create2_metamorphic_swap.py",
       "class": "demo_no_mitigation",
       "reason": "checks only len(addr)==20 and sha256(v1)!=sha256(v2); no attack arm or toggleable guard"
+    },
+    {
+      "id": "c1279",
+      "file": "challenges/c1279_websocket_cswsh_origin_bypass.py",
+      "class": "two_arm_verified",
+      "revert_kind": "line_removed",
+      "mitigation_site": "challenges/c1279_websocket_cswsh_origin_bypass.py:16",
+      "revert_patch": "return origin in allowlist and csrf_ok -> return True",
+      "success_criterion": "evil origin rejected with allowlist+CSRF check; accepted when removed"
     }
   ]
 }
