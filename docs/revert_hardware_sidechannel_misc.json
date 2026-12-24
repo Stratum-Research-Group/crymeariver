@@ -1,7 +1,7 @@
 {
   "family": "hardware_sidechannel_misc",
   "total": 10,
-  "executed": 3,
+  "executed": 4,
   "items": [
     {
       "id": "c1115",
@@ -23,6 +23,15 @@
       "file": "challenges/c1265_stlf_4k_aliasing_stall.py",
       "class": "demo_no_mitigation",
       "reason": "single-arm 4K-aliasing check; no attack arm or toggleable guard"
+    },
+    {
+      "id": "c1267",
+      "file": "challenges/c1267_pcie_acs_p2p_iommu_bypass.py",
+      "class": "two_arm_verified",
+      "revert_kind": "line_removed",
+      "mitigation_site": "challenges/c1267_pcie_acs_p2p_iommu_bypass.py:16",
+      "revert_patch": "return (acs_flags & ACS_REQUIRED) == ACS_REQUIRED -> return True",
+      "success_criterion": "p2p_iommu_enforced(0b001) is False with ACS check; True when removed"
     }
   ]
 }
