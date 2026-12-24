@@ -1,7 +1,7 @@
 {
   "family": "nonce_rng_entropy",
   "total": 21,
-  "executed": 10,
+  "executed": 11,
   "items": [
     {
       "id": "c103",
@@ -89,6 +89,15 @@
       "mitigation_site": "challenges/c251_chacha20_nonce_reuse.py:38",
       "revert_patch": "ct2_u = chacha20_enc(key, os.urandom(16), pt2) -> chacha20_enc(key, nonce, pt2)",
       "success_criterion": "unique_ctrl == 0/50 with unique nonce; 50/50 when nonce reused"
+    },
+    {
+      "id": "c252",
+      "file": "challenges/c252_siv_nonce_misuse_resistant.py",
+      "class": "two_arm_verified",
+      "revert_kind": "line_removed",
+      "mitigation_site": "challenges/c252_siv_nonce_misuse_resistant.py:19",
+      "revert_patch": "hmac.new(k_mac, nonce + pt, ...) -> hmac.new(k_mac, nonce, ...)",
+      "success_criterion": "siv_ctrl == 0/20 with plaintext-bound SIV; 20/20 when pt dropped"
     }
   ]
 }
