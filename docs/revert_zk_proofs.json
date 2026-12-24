@@ -1,7 +1,7 @@
 {
   "family": "zk_proofs",
   "total": 20,
-  "executed": 18,
+  "executed": 19,
   "items": [
     {
       "id": "c629",
@@ -158,6 +158,12 @@
       "mitigation_site": "challenges/c867_bulletproofs_unconstrained_bit_decomposition.py:35",
       "revert_patch": "if (b_nonbool * (b_nonbool - 1)) % Q == 0: -> if b_nonbool != 0:",
       "success_criterion": "ctrl_false_pos == 0/5 with booleanity check; 5/5 when check removed"
+    },
+    {
+      "id": "c869",
+      "file": "challenges/c869_circom_underconstrained_signal_double_spend.py",
+      "class": "demo_no_mitigation",
+      "reason": "checks only forged_out != expected_out vs == expected_out; tautology with no circuit verifier or toggleable defence"
     }
   ]
 }
