@@ -30,6 +30,8 @@ jobs:
           python3 crymeariver_cli.py check-docs
           python3 crymeariver_cli.py audit-depth
           python3 scripts/vacuous_tautology_gate.py
+          pytest tests/test_vacuous_tautology_gate.py -v
+          python3 scripts/revert_census_ratchet.py
       - name: Build C++20 kernels
         run: make clean && make all
       - name: CT asm gate
