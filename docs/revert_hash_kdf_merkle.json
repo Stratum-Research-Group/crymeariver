@@ -1,7 +1,7 @@
 {
   "family": "hash_kdf_merkle",
   "total": 8,
-  "executed": 3,
+  "executed": 4,
   "items": [
     {
       "id": "c133",
@@ -26,6 +26,15 @@
       "mitigation_site": "challenges/c172_blake2b_boomerang_collision.py:44",
       "revert_patch": "if d1 == d2: -> if d1[:3] == d2[:3]:",
       "success_criterion": "ctrl_false_pos == 0/5 with full 512-bit digest; 5/5 when truncated to 24 bits"
+    },
+    {
+      "id": "c175",
+      "file": "challenges/c175_groestl_rebound_collision.py",
+      "class": "two_arm_verified",
+      "revert_kind": "line_removed",
+      "mitigation_site": "challenges/c175_groestl_rebound_collision.py:37",
+      "revert_patch": "SBOX[g ^ 0] -> SBOX[g ^ dx]",
+      "success_criterion": "ctrl_false_pos == 0/5 with impossible 0->dy diff; 5/5 with active dx"
     }
   ]
 }
