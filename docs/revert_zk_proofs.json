@@ -1,7 +1,7 @@
 {
   "family": "zk_proofs",
   "total": 20,
-  "executed": 8,
+  "executed": 9,
   "items": [
     {
       "id": "c629",
@@ -71,6 +71,15 @@
       "mitigation_site": "challenges/c799_zkvm_memory_alignment.py:29",
       "revert_patch": "return addr >= 0 and (addr % 4) == 0 -> return addr >= 0",
       "success_criterion": "ctrl_false_pos == 0/5 with alignment check; 5/5 when check removed"
+    },
+    {
+      "id": "c816",
+      "file": "challenges/c816_zkvm_memory_timestamp_forge.py",
+      "class": "two_arm_verified",
+      "revert_kind": "line_removed",
+      "mitigation_site": "challenges/c816_zkvm_memory_timestamp_forge.py:37",
+      "revert_patch": "if clk_write_future < clk_read: -> if clk_write_future >= 0:",
+      "success_criterion": "ctrl_false_pos == 0/5 with timestamp check; 5/5 when check removed"
     }
   ]
 }
