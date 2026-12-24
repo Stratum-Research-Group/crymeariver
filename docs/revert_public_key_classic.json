@@ -1,7 +1,7 @@
 {
   "family": "public_key_classic",
   "total": 28,
-  "executed": 17,
+  "executed": 18,
   "items": [
     {
       "id": "c327",
@@ -149,6 +149,12 @@
       "mitigation_site": "challenges/c556_ed25519_small_order_malleability_attack.py:34",
       "revert_patch": "guarded_canonical = malleated_s < ED25519_L -> guarded_canonical = True",
       "success_criterion": "guarded_canonical is False with S < L check; True when check bypassed"
+    },
+    {
+      "id": "c557",
+      "file": "challenges/c557_x25519_all_zero_shared_secret_attack.py",
+      "class": "demo_no_mitigation",
+      "reason": "single-arm check that cryptography X25519PrivateKey.exchange rejects all-zero pubkey; no toggleable defence in file"
     }
   ]
 }
