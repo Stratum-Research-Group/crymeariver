@@ -23,7 +23,7 @@ Q = 65537
 
 
 def main() -> dict[str, int]:
-    seeds = (10713, 10716)
+    seeds = (10688, 10713, 10716)
     trials_per_seed = 5
     trials = trials_per_seed * len(seeds)
     recovered = 0

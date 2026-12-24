@@ -32,18 +32,21 @@ def accept_query_strict(y_items: list[int]) -> bool:
 
 
 def main() -> dict[str, int]:
-    rng = seeded_rng(10882)
-    trials = 5
+    seeds = (10882, 10938)
+    trials_per_seed = 5
+    trials = trials_per_seed * len(seeds)
     recovered = 0
     ctrl_false_pos = 0
 
-    for _ in range(trials):
-        x_target = rng.randrange(1, 10000)
-        y_probe = [x_target] * MIN_SIZE
-        if accept_query_vuln(y_probe):
-            recovered += 1
-        if accept_query_strict(y_probe):
-            ctrl_false_pos += 1
+    for seed in seeds:
+        rng = seeded_rng(seed)
+        for _ in range(trials_per_seed):
+            x_target = rng.randrange(1, 10000)
+            y_probe = [x_target] * MIN_SIZE
+            if accept_query_vuln(y_probe):
+                recovered += 1
+            if accept_query_strict(y_probe):
+                ctrl_false_pos += 1
 
     assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
     assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"
