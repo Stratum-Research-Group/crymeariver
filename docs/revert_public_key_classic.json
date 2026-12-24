@@ -1,7 +1,7 @@
 {
   "family": "public_key_classic",
   "total": 28,
-  "executed": 11,
+  "executed": 12,
   "items": [
     {
       "id": "c327",
@@ -95,6 +95,15 @@
       "mitigation_site": "challenges/c502_ed25519_batch_verify.py:19",
       "revert_patch": "return False -> pass (in verify_batch except block)",
       "success_criterion": "caught == 20/20 with verify_batch rejecting invalid signatures; 0/20 when removed"
+    },
+    {
+      "id": "c515",
+      "file": "challenges/c515_ecdsa_low_r_grinding_distinguisher.py",
+      "class": "two_arm_verified",
+      "revert_kind": "line_removed",
+      "mitigation_site": "challenges/c515_ecdsa_low_r_grinding_distinguisher.py:41",
+      "revert_patch": "unif_rs = [uniform nonce r] -> unif_rs = ground_rs",
+      "success_criterion": "uniform_ctrl == 0/20 with uniform nonces; 20/20 when reverted to ground_rs"
     }
   ]
 }
