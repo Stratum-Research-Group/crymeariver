@@ -1,7 +1,7 @@
 {
   "family": "mpc_threshold",
   "total": 12,
-  "executed": 11,
+  "executed": 12,
   "items": [
     {
       "id": "c884",
@@ -101,6 +101,15 @@
       "mitigation_site": "challenges/c942_dkg_rogue_key_biasing.py:48",
       "revert_patch": "if hashlib.sha256(f\"{y2_rogue}:\".encode() + r2).digest() == commit2: -> if True:",
       "success_criterion": "ctrl_false_pos == 0/5 with commit-before-reveal; 5/5 when check removed"
+    },
+    {
+      "id": "c944",
+      "file": "challenges/c944_paillier_reused_r_plaintext_leak.py",
+      "class": "two_arm_verified",
+      "revert_kind": "line_removed",
+      "mitigation_site": "challenges/c944_paillier_reused_r_plaintext_leak.py:56",
+      "revert_patch": "enc(m2, r2) -> enc(m2, r1)",
+      "success_criterion": "ctrl_false_pos == 0/5 with fresh blinding r2; 5/5 when reused r1"
     }
   ]
 }
