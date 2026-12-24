@@ -1,7 +1,7 @@
 {
   "family": "symmetric_hash_aead",
   "total": 40,
-  "executed": 11,
+  "executed": 12,
   "items": [
     {
       "id": "c109",
@@ -98,6 +98,12 @@
       "mitigation_site": "challenges/c214_siphash_key_recovery_short_rounds.py:104",
       "revert_patch": "siphash_cd(..., c=2, d=4) -> siphash_cd(..., c=0, d=0)",
       "success_criterion": "fixed_same_lsb <= 2/400 with SipHash-2-4; 400/400 when reverted to c=0, d=0"
+    },
+    {
+      "id": "c217",
+      "file": "challenges/c217_rfc5869_hkdf_sha256_test_vector.py",
+      "class": "not_applicable_kat",
+      "reason": "RFC 5869 Appendix A.1 HKDF-SHA256 conformance KAT test vector; not a two-arm attack"
     }
   ]
 }
