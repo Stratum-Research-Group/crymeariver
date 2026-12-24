@@ -1,7 +1,7 @@
 {
   "family": "zk_proofs",
   "total": 20,
-  "executed": 4,
+  "executed": 5,
   "items": [
     {
       "id": "c629",
@@ -35,6 +35,15 @@
       "mitigation_site": "challenges/c641_kzg_degree_bound_forge_attack.py:81",
       "revert_patch": "guarded_ctrl = trials if pairing(shift_g2, acc_c_forged) == pairing(G2, acc_c_shift) else 0 -> guarded_ctrl = trials",
       "success_criterion": "guarded_ctrl == 0/5 with degree-shift pairing check; 5/5 when check removed (requires py_ecc)"
+    },
+    {
+      "id": "c653",
+      "file": "challenges/c653_kzg_degree_bound_forgery.py",
+      "class": "two_arm_verified",
+      "revert_kind": "line_removed",
+      "mitigation_site": "challenges/c653_kzg_degree_bound_forgery.py:61",
+      "revert_patch": "deg_ok = kzg_ok and (len(coeffs) - 1 <= d_max) -> deg_ok = kzg_ok",
+      "success_criterion": "ctrl_false_pos == 0/5 with degree-bound check; 5/5 when check removed"
     }
   ]
 }
