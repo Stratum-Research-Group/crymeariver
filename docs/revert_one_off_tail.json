@@ -1,7 +1,7 @@
 {
   "family": "one_off_tail",
   "total": 54,
-  "executed": 22,
+  "executed": 23,
   "items": [
     {
       "id": "c1297",
@@ -191,6 +191,15 @@
       "mitigation_site": "challenges/c450_babai_cvp.py:86",
       "revert_patch": "e_large -> e_small",
       "success_criterion": "ctrl_ok == 0/20 with large noise; 20/20 with small noise"
+    },
+    {
+      "id": "c464",
+      "file": "challenges/c464_coppersmith_bivariate_resultant_vs_groebner.py",
+      "class": "two_arm_verified",
+      "revert_kind": "line_removed",
+      "mitigation_site": "challenges/c464_coppersmith_bivariate_resultant_vs_groebner.py:46",
+      "revert_patch": "(x0 + 1) -> x0",
+      "success_criterion": "ctrl_false_pos == 0/5 on perturbed x0+1; 5/5 on exact root x0"
     }
   ]
 }
