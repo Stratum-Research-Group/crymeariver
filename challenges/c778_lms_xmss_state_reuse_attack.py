@@ -21,7 +21,7 @@ from challenges._common import seeded_rng
 
 
 def main() -> dict[str, int]:
-    seeds = (10778, 10779)
+    seeds = (10773, 10778, 10779)
     trials_per_seed = 5
     trials = trials_per_seed * len(seeds)
     recovered = 0

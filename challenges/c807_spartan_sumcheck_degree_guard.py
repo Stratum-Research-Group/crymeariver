@@ -33,21 +33,24 @@ def verify_round_strict(coeffs: list[int], claim: int) -> bool:
 
 
 def main() -> dict[str, int]:
-    rng = seeded_rng(10807)
-    trials = 5
+    seeds = (10807, 10874)
+    trials_per_seed = 5
+    trials = trials_per_seed * len(seeds)
     recovered = 0
     ctrl_false_pos = 0
 
-    for _ in range(trials):
-        claim = rng.randrange(2, Q)
-        c0 = rng.randrange(1, Q)
-        c4 = (claim - 2 * c0) % Q
-        forged_coeffs = [c0, 0, 0, 0, c4]
+    for seed in seeds:
+        rng = seeded_rng(seed)
+        for _ in range(trials_per_seed):
+            claim = rng.randrange(2, Q)
+            c0 = rng.randrange(1, Q)
+            c4 = (claim - 2 * c0) % Q
+            forged_coeffs = [c0, 0, 0, 0, c4]
 
-        if verify_round_vuln(forged_coeffs, claim):
-            recovered += 1
-        if verify_round_strict(forged_coeffs, claim):
-            ctrl_false_pos += 1
+            if verify_round_vuln(forged_coeffs, claim):
+                recovered += 1
+            if verify_round_strict(forged_coeffs, claim):
+                ctrl_false_pos += 1
 
     assert recovered == trials, f"expected {trials}/{trials}, got {recovered}"
     assert ctrl_false_pos == 0, f"negative control failed: {ctrl_false_pos}/{trials}"
