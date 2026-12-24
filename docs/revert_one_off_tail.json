@@ -1,7 +1,7 @@
 {
   "family": "one_off_tail",
   "total": 54,
-  "executed": 9,
+  "executed": 10,
   "items": [
     {
       "id": "c1297",
@@ -77,6 +77,15 @@
       "mitigation_site": "challenges/c353_roca_primorial_factoring.py:99",
       "revert_patch": "rp, rq = gen_random_prime -> p, q",
       "success_criterion": "rand_ctrl == 0/5 with random RSA primes; 5/5 with ROCA primes"
+    },
+    {
+      "id": "c371",
+      "file": "challenges/c371_pollard_kangaroo_bounded_dlog.py",
+      "class": "two_arm_verified",
+      "revert_kind": "line_removed",
+      "mitigation_site": "challenges/c371_pollard_kangaroo_bounded_dlog.py:76",
+      "revert_patch": "x_full = rng.randrange(b + 10_000_000, Q - 1) -> x_full = x_true",
+      "success_criterion": "pollard_kangaroo returns None for full-range x_full; recovers bounded x_true"
     }
   ]
 }
