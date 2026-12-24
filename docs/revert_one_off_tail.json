@@ -1,7 +1,7 @@
 {
   "family": "one_off_tail",
   "total": 54,
-  "executed": 6,
+  "executed": 7,
   "items": [
     {
       "id": "c1297",
@@ -50,6 +50,15 @@
       "file": "challenges/c332_roca_weak_prime_fingerprint.py",
       "class": "demo_no_mitigation",
       "reason": "single-arm mod-11 ROCA fingerprint check on two hardcoded integers; no factoring/attack arm"
+    },
+    {
+      "id": "c348",
+      "file": "challenges/c348_dixon_random_squares.py",
+      "class": "two_arm_verified",
+      "revert_kind": "line_removed",
+      "mitigation_site": "challenges/c348_dixon_random_squares.py:135",
+      "revert_patch": "pr = rand_prime(28) -> pr = n",
+      "success_criterion": "prime_ctrl == 0/10 on prime moduli; 10/10 on semiprimes"
     }
   ]
 }
