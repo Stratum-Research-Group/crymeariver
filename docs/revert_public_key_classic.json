@@ -1,7 +1,7 @@
 {
   "family": "public_key_classic",
   "total": 28,
-  "executed": 7,
+  "executed": 8,
   "items": [
     {
       "id": "c327",
@@ -62,6 +62,15 @@
       "mitigation_site": "challenges/c380_rsa_crt_qinv_sign_leak_attack.py:33",
       "revert_patch": "guarded_valid = pow(faulty_sig, e, n) == m -> guarded_valid = True",
       "success_criterion": "guarded_valid is False with post-sign verify; True when check bypassed"
+    },
+    {
+      "id": "c382",
+      "file": "challenges/c382_rsa_multiprime_unbalanced_factor_attack.py",
+      "class": "two_arm_verified",
+      "revert_kind": "line_removed",
+      "mitigation_site": "challenges/c382_rsa_multiprime_unbalanced_factor_attack.py:25",
+      "revert_patch": "guarded_balanced = min(p.bit_length(), q.bit_length(), r_small.bit_length()) >= 10 -> guarded_balanced = True",
+      "success_criterion": "guarded_balanced is False with bit-length check; True when check bypassed"
     }
   ]
 }
