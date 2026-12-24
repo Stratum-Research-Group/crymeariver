@@ -1,7 +1,7 @@
 {
   "family": "public_key_classic",
   "total": 28,
-  "executed": 8,
+  "executed": 9,
   "items": [
     {
       "id": "c327",
@@ -71,6 +71,15 @@
       "mitigation_site": "challenges/c382_rsa_multiprime_unbalanced_factor_attack.py:25",
       "revert_patch": "guarded_balanced = min(p.bit_length(), q.bit_length(), r_small.bit_length()) >= 10 -> guarded_balanced = True",
       "success_criterion": "guarded_balanced is False with bit-length check; True when check bypassed"
+    },
+    {
+      "id": "c398",
+      "file": "challenges/c398_rsa_leaked_d_factoring.py",
+      "class": "two_arm_verified",
+      "revert_kind": "line_removed",
+      "mitigation_site": "challenges/c398_rsa_leaked_d_factoring.py:61",
+      "revert_patch": "wrong_d = secrets.randbelow(n - 2) + 2 -> wrong_d = d",
+      "success_criterion": "wrong_d_ctrl == 0/20 with random wrong_d; 20/20 when reverted to true d"
     }
   ]
 }
