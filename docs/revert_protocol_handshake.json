@@ -1,7 +1,7 @@
 {
   "family": "protocol_handshake",
   "total": 10,
-  "executed": 4,
+  "executed": 5,
   "items": [
     {
       "id": "c241",
@@ -29,6 +29,12 @@
       "mitigation_site": "challenges/c754_pqc_hybrid_combiner_downgrade.py:31",
       "revert_patch": "hashlib.sha256(b\"KEM-COMBINE|\" + kem_id + ss1 + ss2 + ct1 + ct2) -> hashlib.sha256(ss1 + ss2)",
       "success_criterion": "ctrl_false_pos == 0/5 with domain-separated combiner; 5/5 when kem_id dropped"
+    },
+    {
+      "id": "c953",
+      "file": "challenges/c953_tee_tcb_downgrade.py",
+      "class": "demo_no_mitigation",
+      "reason": "trivial integer comparison downgraded_svn < MIN_TCB_SVN vs >= MIN_TCB_SVN; no verifier or quote"
     }
   ]
 }
