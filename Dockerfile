@@ -27,4 +27,5 @@ RUN pip install --no-cache-dir /wheels/* && rm -rf /wheels
 COPY . .
 COPY --from=builder /build/crypto_kernels /build/libcrypto_kernels.so ./
 
+# Timing challenges are excluded from container runs because a shared runner cannot measure cycles.
 CMD ["python3", "challenges/run_all.py", "--fast", "--json", "--summary", "--jobs", "4", "--seed", "1337", "--skip-timing"]
