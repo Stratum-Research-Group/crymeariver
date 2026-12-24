@@ -1,7 +1,7 @@
 {
   "family": "hardware_sidechannel_misc",
   "total": 10,
-  "executed": 8,
+  "executed": 9,
   "items": [
     {
       "id": "c1115",
@@ -62,6 +62,15 @@
       "mitigation_site": "challenges/c577_elgamal_small_order_gen.py:54",
       "revert_patch": "P_SAFE / 3 -> P_SMALL / g_weak (lines 53-55)",
       "success_criterion": "full_order_ctrl == 0/20 with M127 full-order gen; 20/20 with weak q=256 gen"
+    },
+    {
+      "id": "c638",
+      "file": "challenges/c638_brainpool_a_minus3_jacobian_mismatch_attack.py",
+      "class": "two_arm_verified",
+      "revert_kind": "line_removed",
+      "mitigation_site": "challenges/c638_brainpool_a_minus3_jacobian_mismatch_attack.py:51",
+      "revert_patch": "m = (3 * x * x + A * z4) % P -> m = (3 * (x - z2) * (x + z2)) % P",
+      "success_criterion": "ctrl == 0/5 with general doubling formula; 5/5 with a=-3 shortcut"
     }
   ]
 }
