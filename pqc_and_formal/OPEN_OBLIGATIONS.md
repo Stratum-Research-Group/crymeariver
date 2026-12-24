@@ -3,9 +3,10 @@
 Source corpus cited read-only: `anthropics/crypto-notes` at `a9d52cd52f439085d5bcb306a8c318cd258878e9` (Lean `v4.34.1`, verified builds for `000212`, `000213`, `000214`, `000156`).
 
 ## Proved from Concrete Definitions (Mathlib `v4.33.1`)
+- `CommonMathlib.lean`: `matrix_unscramble_iff`, `geom_sum_eq_zero_of_pow_eq_one`.
 - `CN000003_FastNttIdentity.lean`: `omega17_isPrimitiveRoot`, `orthogonality_sum_17`, `intt256_ntt256_identity` over `ZMod 3329`.
 - `CN000028_EkemMatrixIdentity.lean`: `receiver_unscramble_iff` over `Matrix (Fin m) (Fin m) (ZMod 37)`.
-- `CN000016_FastHashToGroup.lean`: `swu_gx2_eq`, `swu_exceptional_x1_mul` over any `[Field F]`.
+- `CN000016_FastHashToGroup.lean`: `swu_gx2_eq`, `swu_exceptional_x1_mul`, `swu_either_isSquare` over any odd-characteristic finite field.
 
 ## Proved Concrete Witnesses / Refutations (`decide` is intentional here)
 - `CN000037_DualDistanceRefutation.lean`: `dual_distance_not_sufficient` — uses `decide` on the concrete counterexample `linearCounterexample`.
