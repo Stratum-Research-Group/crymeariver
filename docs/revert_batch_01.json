@@ -18,6 +18,14 @@
       "mitigation_site": "challenges/c1001_noise_prologue_bypass_mitm_attack.py:16",
       "revert_patch": "hashlib.sha256(h + data).digest() -> hashlib.sha256(h).digest()",
       "success_criterion": "guarded_collision is False with MixHash(prologue); True when omitted"
+    },
+    {
+      "id": "c1006",
+      "file": "challenges/c1006_emv_unpredictable_number_replay_attack.py",
+      "class": "two_arm_verified",
+      "mitigation_site": "challenges/c1006_emv_unpredictable_number_replay_attack.py:35",
+      "revert_patch": "fresh_un = rng.randbytes(4) -> fresh_un = predictable_un",
+      "success_criterion": "guarded_replay_ok is False with fresh UN; True when reverted to predictable_un"
     }
   ]
 }
