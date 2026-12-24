@@ -1,7 +1,7 @@
 {
   "family": "web_cloud_supply_chain",
   "total": 14,
-  "executed": 4,
+  "executed": 5,
   "items": [
     {
       "id": "c1196",
@@ -35,6 +35,12 @@
       "mitigation_site": "challenges/c1256_hls_ext_x_key_ssrf.py:17",
       "revert_patch": "if \"169.254.\" in uri or \"127.0.0.1\" in uri: return False -> pass",
       "success_criterion": "evil_uri rejected with SSRF host guard; accepted when removed"
+    },
+    {
+      "id": "c1258",
+      "file": "challenges/c1258_trojan_source_bidi_override.py",
+      "class": "demo_no_mitigation",
+      "reason": "single-arm Unicode BiDi character detector; no bypass or two-arm attack"
     }
   ]
 }
